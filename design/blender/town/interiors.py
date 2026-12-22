@@ -88,7 +88,7 @@ W, H = .68, 1.0
 def drapes(c, thin=.45, k=.30, y=.42): cloth(-W * .66, -W * .02, -.05, H + .16, -.07, c, 7, .020, (y, k, -1), thin); cloth(W * .02, W * .66, -.05, H + .16, -.07, c, 7, .020, (y, k, 1), thin)
 def halfnet(c="#F1ECDF", h=.46, z=-.05): cloth(-W * .66, W * .66, -.03, h, z, c, 15, .012, None, .6, .012); box(0, h, z, W * 1.34, .010, .010, "#A88B4A", 0, metal=1, rough=.3)
 def win_0(): room(W, H, "#C9B083"); drapes("#E9E1CF"); pendant(.02, .66, -.75, .15); frame(-.20, .42, -1.46, .26, .30); frame(.22, .36, -1.46, .20, .38, pic="#9A8A5E"); potted(.02, 0, -.12, .9)
-def win_1(): room(W, H, "#B9C0A6", power=13); halfnet(); potted(-.17, .0, -.14, 1.1, bloom="#B23A3F"); potted(.16, 0, -.14, 1.0, "#5B7A3F", bloom="#D9C9D2"); shelf(1.0, [.62, .88], -1.38, .18, h=1.1); [jar(-.36 + i * .12, .62, -1.36, .042, .13 + .04 * (i % 3), ("#A56A3A", "#8F9A6A", "#C9B48A", "#7A4A3A")[i % 4]) for i in range(7)]; pendant(.05, .72, -.8, .12, "#7F9A8E")
+def win_1(): room(W, H, "#B9C0A6", power=13); halfnet(h=.36, z=-.04); potted(-.17, .0, -.20, 1.25, bloom="#B23A3F"); potted(.16, 0, -.20, 1.2, "#5B7A3F", bloom="#D9C9D2"); shelf(1.0, [.62, .88], -1.38, .18, h=1.1); [jar(-.36 + i * .12, .62, -1.36, .042, .13 + .04 * (i % 3), ("#A56A3A", "#8F9A6A", "#C9B48A", "#7A4A3A")[i % 4]) for i in range(7)]; pendant(.05, .72, -.8, .12, "#7F9A8E")
 def win_2(): room(W, H, "#8D7A66", power=17); shelf(1.0, [-.10, .18, .46, .74], -1.36, .22, h=1.2); [books(-.47, .47, y, -1.34, .23) for y in (-.10, .18, .46, .74)]; drapes("#52687C", .25, .24); turn(.16, 0, -.55, [(.05, 0), (.012, .02), (.012, .28)], "#8A6B3A", metal=1, rough=.35); turn(.16, .26, -.55, [(.13, 0), (.075, .15)], "#F0DDB4", thin=.6, glow=1.3); lamp(.16, .32, -.55, 1.5, .04, down=False)
 def win_3(): room(W, H, "#D6CBB0", power=18, dado=(.75, "#9FB0A8")); shelf(.9, [.50, .78], -1.40, .16, "#8A6844", h=1.0); [jar(-.34 + i * .115, .50, -1.38, .04, .10 + .05 * (i % 2), ("#B8512F", "#D8C49A", "#5B7A4A")[i % 3]) for i in range(7)]; [turn(-.30 + i * .15, .78, -1.38, [(.03, 0), (.055, .03), (.06, .06)], ("#D9D2C2", "#6F8FA5")[i % 2], rough=.25) for i in range(5)]; cloth(-W * .66, W * .66, H - .26, H + .16, -.05, "#B9584A", 10, .016, None, .3, .02); potted(-.18, 0, -.13, .85, "#5E7C3C"); potted(.02, 0, -.13, .7, "#6F8C4A"); jar(.19, 0, -.13, .045, .15, "#7FA0B4"); pendant(0, .78, -.8, .11, "#B8B2A2")
 def win_4(): room(W, H, "#BFA98A"); cloth(-W * .66, -.02, -.05, H + .16, -.07, "#DCCFB2", 9, .022, None, .55); cloth(.05, W * .66, -.05, H + .16, -.08, "#DCCFB2", 9, .022, None, .55); pendant(.0, .60, -.7, .14, "#C9A05A")
@@ -143,7 +143,7 @@ def shop_imbiss():
     for i in range(6): x_ = -.72 + i * .20; ball(x_, .175, -.36, .085, .030, .042, "#C08F52"); box(x_, .165, -.36, .15, .010, .10, "#7FA04A", .003); box(x_, .175, -.36, .14, .012, .085, "#C2584A" if i % 2 else "#E0B85A", .003); ball(x_, .20, -.36, .083, .034, .042, "#B27A3E")
     for i, c in enumerate(("#A8261E", "#D8A62A", "#E9E2D2")): turn(.50 + i * .085, .13, -.36, [(.030, 0), (.030, .11), (.010, .15), (.005, .19)], c, rough=.3)
     box(-.05, .46, -1.27, 1.2, .42, .02, "#2F3A34"); box(-.05, .44, -1.265, 1.26, .02, .03, "#7A5636"); [words(t, -.58 + (i % 2) * .62, .76 - (i // 2) * .11, -1.255, .085, "#E6E2D6", "LEFT") for i, t in enumerate(("Käsebrot 3 €", "Suppe 4 €", "Salat 4 €", "Saft 2 €", "Tee 2 €", "Wasser 1 €"))]
-    pendant(-.4, .72, -.7, .10, "#A8472E"); pendant(.4, .72, -.7, .10, "#A8472E")
+    pendant(-.66, .84, -.7, .09, "#A8472E"); pendant(.66, .84, -.7, .09, "#A8472E")
 def shop_klasse():
     room(SW, H, "#D3C7A6", "#8A6844", 1.95, -.55, .35, power=34); box(-.05, .20, -1.92, 1.15, .56, .02, "#2F4A40"); [box(-.05, y, -1.91, 1.21, .03, .04, "#8A6844", .004) for y in (.17, .76)]
     words("Guten Morgen!", -.05, .56, -1.905, .13, "#EDEBE2"); words("A  B  C  D  E", -.05, .38, -1.905, .10, "#E6D9A6"); words("1 + 2 = 3", -.05, .25, -1.905, .08, "#E3C2C0"); box(.78, .22, -1.91, .32, .44, .01, "#B9C9B0"); ball(.76, .46, -1.90, .08, .10, .004, "#C9A86A", 0, .3); ball(.83, .36, -1.90, .06, .07, .004, "#8FA86A", 0, .3)
@@ -168,9 +168,9 @@ def render(name):
     day = D.lights.new("d", "AREA"); day.shape = "RECTANGLE"; day.size, day.size_y = w, H; day.energy = 11 * w; day.color = (.80, .90, 1); ob = D.objects.new("d", day); ob.location = V(0, H / 2, .05); ob.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(ob); ob.visible_camera = False
     cam = D.cameras.new("c"); cam.sensor_fit = "HORIZONTAL"; cam.sensor_width = 36; cam.lens = 36 * DIST / (w * OVER); co = D.objects.new("c", cam); co.location = V(0, H * .5, DIST); co.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(co); sc.camera = co
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; r.resolution_x, r.resolution_y, r.resolution_percentage = pw, ph, 100; k = (w / H) / (pw / ph); r.pixel_aspect_x, r.pixel_aspect_y = (k, 1) if k >= 1 else (1, 1 / k)
-    sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"
-    vl.material_override = None; sc.cycles.samples = 96; sc.cycles.use_denoising = True; r.filepath = f + ".png"; bpy.ops.render.render(write_still=True)
-    vl.material_override = depth_material(); sc.cycles.samples = 8; sc.cycles.use_denoising = False; r.filepath = f + "-d.png"; bpy.ops.render.render(write_still=True); vl.material_override = None
+    sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.color_depth = "16"
+    vl.material_override = None; sc.view_settings.exposure = -1.6; sc.cycles.samples = 96; sc.cycles.use_denoising = True; r.filepath = f + ".png"; bpy.ops.render.render(write_still=True)
+    vl.material_override = depth_material(); sc.view_settings.exposure = 0; sc.cycles.samples = 8; sc.cycles.use_denoising = False; r.filepath = f + "-d.png"; bpy.ops.render.render(write_still=True); vl.material_override = None
     p, d = load(f + ".png")[..., :3], load(f + "-d.png")[..., 0] ** 2.2 * DEEP; print(f"  {name}: mean brightness {p.mean():.2f}, depth {d.min():.2f} to {d.max():.2f}, {time.time() - t:.0f} s", flush=True)
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -181,7 +181,7 @@ def main():
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
             if not n.startswith(pre) or not os.path.exists(q + "-d.png"): continue
-            p = load(q + ".png")[..., :3]; img[y:y + h, x:x + w] = np.clip(p * min(1.6, max(.6, .36 / max(.02, p.mean()))), 0, 1); dep[y:y + h, x:x + w] = (load(q + "-d.png")[..., :1] ** 2.2)   # all rooms equally bright
+            p = load(q + ".png")[..., :3]; p = p * .40 / max(.02, p.mean()); img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; dep[y:y + h, x:x + w] = (load(q + "-d.png")[..., :1] ** 2.2)   # all rooms equally bright
         save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=80)
 if __name__ == "__main__":
     try: main()
