@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 77, in <module>
+    {"body": build_body, "clips": build_clips}.get(what, lambda: build_parts(what))(); print("time", round(time.time() - T0, 1))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 77, in <lambda>
+    {"body": build_body, "clips": build_clips}.get(what, lambda: build_parts(what))(); print("time", round(time.time() - T0, 1))
+                                                                 ~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 20, in build_parts
+    r = fn(B, q)
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 116, in <lambda>
+    PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 116, in <lambda>
+    PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}
+                                                            ~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 90, in shoulder
+    for i in range(int(c * m)): t = pi + lerp(-1.45, 1.45, (i + r.uniform(.2, .8)) / int(c * m)); H.card(H.drop(H.lay((t, max(y, ln(t) + .03)), (0, -1, 0), .16, (.004, lift), 3), end(wrap(t)) + r.uniform(-.05, .06), lift, close=.8), wd(.150), tone=tn)
+                                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 77, in card
+    n = max(3, [min(len(P), 9), 5, 4, 3][s.q]); Q = spline(P, n); B = s.B; s.pts += Q; w = F(width); a, b = s._strip(kind); fr = []; side0 = None
+                                                                                           ^
+NameError: name 'F' is not defined
+
+Error: script failed, file: 'design/blender/people/build.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
