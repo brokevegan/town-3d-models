@@ -1,0 +1,17 @@
+{
+ "name": "town-build-baum-baum2-baum3-ba-63de9",
+ "id": "1797982530",
+ "exit": 0,
+ "seconds": 8,
+ "files": [
+  "js/town/assets/town/baum.bin",
+  "js/town/assets/town/baum2.bin",
+  "js/town/assets/town/baum4.near.bin",
+  "js/town/assets/town/baum2.near.bin",
+  "js/town/assets/town/baum3.near.bin",
+  "js/town/assets/town/baum3.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/baum.near.bin",
+  "js/town/assets/town/baum4.bin"
+ ]
+}
