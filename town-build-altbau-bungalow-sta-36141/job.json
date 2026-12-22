@@ -1,0 +1,27 @@
+{
+ "name": "town-build-altbau-bungalow-sta-36141",
+ "id": "1797982503",
+ "exit": 0,
+ "seconds": 23,
+ "files": [
+  "design/blender/town/heads/wohnhaus.json",
+  "design/blender/town/heads/altbau.json",
+  "design/blender/town/heads/stadtvilla.json",
+  "design/blender/town/heads/wohnhaus2.json",
+  "design/blender/town/heads/rathaus.json",
+  "design/blender/town/heads/bungalow.json",
+  "js/town/assets/town/wohnhaus.bin",
+  "js/town/assets/town/wohnhaus.near.bin",
+  "js/town/assets/town/bungalow.bin",
+  "js/town/assets/town/altbau.near.bin",
+  "js/town/assets/town/bungalow.near.bin",
+  "js/town/assets/town/altbau.bin",
+  "js/town/assets/town/rathaus.near.bin",
+  "js/town/assets/town/stadtvilla.bin",
+  "js/town/assets/town/rathaus.bin",
+  "js/town/assets/town/wohnhaus2.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/stadtvilla.near.bin",
+  "js/town/assets/town/wohnhaus2.bin"
+ ]
+}
