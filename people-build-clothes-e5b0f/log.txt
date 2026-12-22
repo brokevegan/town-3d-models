@@ -1,8 +1,8 @@
-  top:shirt: 3654 / 964 / 360 / 200 triangles, 2.6 s
-  bottom:jeans: 2108 / 616 / 256 / 88 triangles, 1.1 s
-  shoes:sneakers: 2400 / 1120 / 396 / 124 triangles, 1.9 s
-written kB [60, 122]
-time 16.3
+  top:shirt: 3654 / 964 / 360 / 200 triangles, 1.4 s
+  bottom:jeans: 2108 / 616 / 256 / 88 triangles, 0.6 s
+  shoes:sneakers: 2400 / 1120 / 396 / 124 triangles, 1.1 s
+written kB [60, 121]
+time 9.2
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
