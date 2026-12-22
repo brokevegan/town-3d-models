@@ -1,0 +1,8 @@
+{
+ "id": "1797980844",
+ "script": "design/blender/animals2/build.py",
+ "args": [
+  "hund",
+  "fast"
+ ]
+}
