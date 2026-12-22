@@ -1,0 +1,24 @@
+{
+ "name": "town-build-tanne-tanne2-tanne3-7ed2d",
+ "id": "1797982520",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "design/blender/town/heads/bank.json",
+  "js/town/assets/town/tanne3.bin",
+  "js/town/assets/town/tanne2.bin",
+  "js/town/assets/town/tanne2.near.bin",
+  "js/town/assets/town/grasbueschel.near.bin",
+  "js/town/assets/town/bank.bin",
+  "js/town/assets/town/laterne.near.bin",
+  "js/town/assets/town/zaun.bin",
+  "js/town/assets/town/tanne.bin",
+  "js/town/assets/town/tanne.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/laterne.bin",
+  "js/town/assets/town/grasbueschel.bin",
+  "js/town/assets/town/bank.near.bin",
+  "js/town/assets/town/tanne3.near.bin",
+  "js/town/assets/town/zaun.near.bin"
+ ]
+}

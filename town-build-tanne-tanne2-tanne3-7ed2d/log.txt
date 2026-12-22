@@ -1,0 +1,11 @@
+  tanne            triangles near/middle/far [[2088, 428, 106]]  near 22 KB, rest 9 KB, height 2.683, 0 s
+  tanne2           triangles near/middle/far [[1904, 394, 124]]  near 20 KB, rest 8 KB, height 3.083, 0 s
+  tanne3           triangles near/middle/far [[4156, 1020, 156]]  near 34 KB, rest 13 KB, height 2.856, 1 s
+  grasbueschel     triangles near/middle/far [[16, 4, 4]]  near 0 KB, rest 0 KB, height 0.184, 0 s
+  laterne          triangles near/middle/far [[982, 386, 217]]  near 8 KB, rest 4 KB, height 1.529, 0 s
+  bank             triangles near/middle/far [[1044, 192, 24]]  near 7 KB, rest 2 KB, height 0.381, 0 s
+  zaun             triangles near/middle/far [[696, 260, 72]]  near 6 KB, rest 3 KB, height 0.406, 0 s
+index: 20 models, 41 KB; middle and far 40 KB, near 96 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
