@@ -493,11 +493,12 @@ class Kit:
     def clockhands(k, r, x=0, y=0, z=.012, name="uhr", color="#2B2622"):
         """The two hands on a clock face of radius r (picture "clock"), in front of it at z. In the game they show the time."""
         if k.far: return
+        N_ = k.m.Z; ax = max(range(3), key=lambda i: abs(N_[i])); sg = 1 if N_[ax] > 0 else -1
         for part, l, w, sp, dz, turn in (("h", .50, .085, 1, 0, -.9), ("m", .76, .055, 12, .004, 1.05)):
             with k.part(f"{name}-{part}", (x, y, z + dz)):
-                P = [(-w, -.14), (w, -.14), (w * .75, l * .8), (0, l), (-w * .75, l * .8)]; q = [(x + a * r, y + b * r, z + dz) for a, b in P]
+                P = [(-w, -.14), (w, -.14), (w * .75, l * .8), (0, l), (-w * .75, l * .8)]; t = 0 if k.near else turn; q = [(x + (a * math.cos(t) + b * math.sin(t)) * r, y + (b * math.cos(t) - a * math.sin(t)) * r, z + dz) for a, b in P]   # farther away the hands stand still
                 k.poly(q, [(p[0], p[1]) for p in q], color, "metal", (0, 0, 1)); k.poly(q[::-1], [(p[0], p[1]) for p in q[::-1]], color, "metal", (0, 0, -1)) if k.near else None
-            k.anim(f"{name}-{part}", "clock", "z", sp)
+            k.anim(f"{name}-{part}", "clock", "xyz"[ax], sp * sg)
     def walllamp(k, x, y, s=1):
         """A small iron lantern on a scrolled bracket."""
         if not k.far:
