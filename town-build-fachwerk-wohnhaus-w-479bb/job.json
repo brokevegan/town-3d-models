@@ -1,0 +1,18 @@
+{
+ "name": "town-build-fachwerk-wohnhaus-w-479bb",
+ "id": "1797982118",
+ "exit": 0,
+ "seconds": 14,
+ "files": [
+  "design/blender/town/heads/fachwerk.json",
+  "design/blender/town/heads/wohnhaus.json",
+  "design/blender/town/heads/wohnhaus2.json",
+  "js/town/assets/town/wohnhaus.bin",
+  "js/town/assets/town/wohnhaus.near.bin",
+  "js/town/assets/town/fachwerk.bin",
+  "js/town/assets/town/wohnhaus2.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/wohnhaus2.bin",
+  "js/town/assets/town/fachwerk.near.bin"
+ ]
+}

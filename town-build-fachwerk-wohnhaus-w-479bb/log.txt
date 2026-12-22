@@ -1,0 +1,7 @@
+  fachwerk         triangles near/middle/far [[16723, 3699, 652]]  near 145 KB, rest 55 KB, height 3.2, 2 s
+  wohnhaus         triangles near/middle/far [[12074, 2546, 546]]  near 112 KB, rest 41 KB, height 2.14, 2 s
+  wohnhaus2        triangles near/middle/far [[13392, 2802, 681]]  near 115 KB, rest 44 KB, height 2.881, 2 s
+index: 19 models, 37 KB; middle and far 140 KB, near 372 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
