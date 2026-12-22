@@ -61,7 +61,7 @@ def feat(v):
     """1 bill, 2 legs and feet, 3 the wing bar"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["bill"], (r == n["leg"]) | (r == n["foot"]), r == n["wing"]], [1, 2, 3], 4)
 VARIANTS = {
-    "erpel": dict(c=["#B9B5AC", "#123F2C", "#F1EEE6", "#5B3524", "#6D665E"], f=["#2A1A10", "#C9A63C", "#D9702A", "#2C4C9A", "#24201C"], rag=.25, soft=.05, rough=.62, fuzz=.25, gloss=[.08, .38, .5, .35, .6]),
+    "erpel": dict(c=["#B9B5AC", "#F1EEE6", "#123F2C", "#5B3524", "#6D665E"], f=["#2A1A10", "#C9A63C", "#D9702A", "#2C4C9A", "#24201C"], rag=.25, soft=.05, rough=.62, fuzz=.25, gloss=[.08, .38, .5, .35, .6]),
     "stockente": dict(c=["#A98A63", "#D6C09A", "#E8DCC4", "#6A4B31", "#4A3323"], f=["#2A1A10", "#B8763A", "#D06F30", "#2C4C9A", "#2E241C"], rag=.4, soft=.20, rough=.72, fuzz=.3, gloss=[.08, .42, .5, .35, .6]),
     "weiss": dict(c=["#F1EFE8", "#F7F3E6", "#FFFFFF", "#E6DDC8", "#D9D3C6"], f=["#25384A", "#E8912D", "#E6862C", "#ECE9E1", "#5A3A22"], rag=.2, soft=.2, rough=.7, fuzz=.35, gloss=[.08, .4, .5, .6, .6]),
 }
@@ -69,8 +69,8 @@ LOOK = ["side", "front", "back", "q", "head", "headq", "q@stockente", "q@weiss",
 def coat(var, v):
     P = v.p; x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; hd = v.r("head"); w = v.r("wing"); tl = v.r("tail"); nh = np.clip(hd + v.r("bill") + v.r("neck"), 0, 1); up = .92 * (y - .268) + .39 * (z - .148); t = np.clip((.112 - z) / .337, 0, 1)
     if var == "erpel":
-        nr = ss(.05, .08, z) * (1 - w); green = nr * ss(.0052, .0095, up); ring = nr * ss(-.0085, -.0045, up) * ss(.0105, .0065, up); breast = ss(.055, .085, z + (.2 - y) * .15) * ss(-.002, -.006, up) * (1 - w); rump = ss(-.135, -.155, z) * (1 - w) * (1 - ss(.232, .240, y) * 0) * (1 - tl); back = ss(.235, .262, y) * (1 - w) * ss(.10, .06, z); nh = np.clip(nh, 0, 1)
-        return np.stack([np.maximum(np.where(green > .4, green, 0), rump), np.maximum(ring, tl * .9 + 0 * y), np.clip(np.maximum.reduce([breast * .95, .45 * back, w * (.30 + .35 * ss(.55, .8, t))]), 0, 1), .30 * (1 - nh) * (1 - w) * (1 - rump) + .25 * w], 1)
+        collar = half(-up - .0062, .022); green = half(-up + .0062, .022); breast = ss(.055, .085, z + (.2 - y) * .15) * ss(-.002, -.006, up) * (1 - w); rump = ss(-.135, -.155, z) * (1 - w) * (1 - ss(.232, .240, y) * 0) * (1 - tl); back = ss(.235, .262, y) * (1 - w) * ss(.10, .06, z); nh = np.clip(nh, 0, 1)
+        return np.stack([np.maximum(collar, tl * .9), np.maximum(green, rump), np.clip(np.maximum.reduce([breast * .95, .45 * back, w * (.30 + .35 * ss(.55, .8, t))]), 0, 1), .30 * (1 - nh) * (1 - w) * (1 - rump) + .25 * w], 1)
     if var == "stockente":
         eye_l = hd * half(np.abs(y - (H(.03, .0125)[1] - (z - H(.03)[2]) * .08)) - .0035, .004); return np.stack([np.clip(.55 * hd + .35 * nh + .30 * ss(.16, .12, y), 0, 1), 0 * y, np.clip(np.maximum(eye_l * .9, .55 * hd * ss(.385, .402, y)) + .15 * w, 0, 1), np.clip(.95 - .45 * nh - .15 * ss(.15, .11, y), 0, 1)], 1)
     return np.stack([.3 * nh, 0 * y, .55 * ss(.17, .11, y) * (1 - nh), .10 + 0 * y], 1)

@@ -6,7 +6,7 @@ from registry import asset
 from kit import *
 from models_trees import pathway, along
 
-SAND, SAND2, OAK, OAK2, LIME = "#D8C6A2", "#BFA983", "#4C382B", "#6A4E39", "#EDE6D6"
+SAND, SAND2, OAK, OAK2, LIME = "#EDE7DC", "#D9CDB8", "#4C382B", "#6A4E39", "#EDE6D6"   # the stone colours are tints: ashlar is beige by itself
 
 # ---------- helpers ----------
 def lite(k, p, q, w, h, color, surf="timber", up=(0, 0, 1), hide="", keep=False, grid=0):
@@ -44,15 +44,15 @@ def climber(k, pts, name="rose", s=.17, gap=.075, spread=.07, stem=True, seed=1,
 def hedge(k, x0, x1, z0, z1, h=.30, pic="shrub", seed=1, tone=(.72, 1.02), size=.155, gap=.092):
     """A clipped hedge: a dark core and twigs that grow out of it on all sides."""
     r = random.Random(seed); w, d, xm, zm = x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2; k.block(x0, x1, z0, z1)
-    k.box(w - .05, h - .05, d - .05, "#7E8C66", xm, 0, zm, surf="grass", b=.02, hide="-y", keep=True, wob=0)
+    c_ = .078 if min(w, d) > .11 else .05; k.box(w - c_, h - .045, d - c_, "#8E9C78", xm, 0, zm, surf="grass", b=.02, hide="-y", keep=True, wob=0)
     g = gap * (1, 1.75, 4)[k.lod]; s = size * (1, 1.6, 3)[k.lod]; mid = (xm, h * .3, zm)
     for n, u, v, o in (((0, 0, 1), w, h, d / 2), ((0, 0, -1), w, h, d / 2), ((1, 0, 0), d, h, w / 2), ((-1, 0, 0), d, h, w / 2), ((0, 1, 0), w, d, h)):
         if k.far and n[1] == 0: continue
         nu, nv = max(1, round(u / g)), max(1, round(v / g)); U = (0, 0, 1) if n[0] else (1, 0, 0); V = (0, 0, 1) if n[1] else (0, 1, 0)
         for i in range(nu):
             for j in range(nv):
-                a, b = (i + .2 + .6 * r.random()) / nu - .5, (j + .1 + .6 * r.random()) / nv - (.5 if n[1] else 0); q = add((xm, 0, zm), add(mul(U, a * u * .94), add(mul(V, b * v * .92), mul(n, o - .035)))); dd = norm(add(mul(n, .60), (r.uniform(-.55, .55), .55 + r.random() * .4, r.uniform(-.55, .55)))); lit = .45 + .55 * min(1, q[1] / h)
-                k.spray(add(q, mul(dd, -s * .42)), dd, s * r.uniform(.85, 1.2), pic, r.uniform(-.4, .4), .2, 1, mid, (.38 * lit, lit), f"leaf*{round(r.uniform(*tone), 2)}", (.05, .22), 1, .6)
+                a, b = (i + .2 + .6 * r.random()) / nu - .5, (j + .1 + .6 * r.random()) / nv - (.5 if n[1] else 0); q = add((xm, 0, zm), add(mul(U, a * u * .94), add(mul(V, b * v * .92), mul(n, o - .045)))); dd = norm(add(mul(n, .50), (r.uniform(-.55, .55), .55 + r.random() * .4, r.uniform(-.55, .55)))); lit = .62 + .38 * min(1, q[1] / h)
+                k.spray(add(q, mul(dd, -s * .24)), dd, s * r.uniform(.85, 1.2), pic, r.uniform(-.4, .4), .2, 1, mid, (.55 * lit, lit), f"leaf*{round(r.uniform(*tone), 2)}", (.05, .22), 1, .6)
 def shrub(k, x, z, w=.26, h=.28, pic="shrub", n=15, y=0, seed=1, tone=(.8, 1.08)):
     """A loose bush: twigs from the ground, leaning outwards."""
     r = random.Random(seed); n = max(3, round(n * (1, .45, .2)[k.lod])); g = (1, 1.25, 1.7)[k.lod]
@@ -67,7 +67,7 @@ def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size
     with k.at(x, 0, z):
         k.block(-r0 * 1.3, r0 * 1.3, -r0 * 1.3, r0 * 1.3); P = pathway(r, (0, -.02, 0), (r.uniform(-.16, .16), 1, r.uniform(-.16, .16)), H * .74, 6, .3, .4); k.tube(P, [r0 * (1.25, 1, .92, .80, .62, .42, .2)[i] for i in range(7)], bark, 7, "bark", keep=True)
         c = (P[4][0], H - R * flat, P[4][2])
-        for i in range(6 if not k.far else 0): p, _ = along(P, min(.97, first / .74 + (.95 - first / .74) * i / 5)); a = i * 2.4 + seed; k.tube([p, add(p, (math.sin(a) * R * .34, R * .20, math.cos(a) * R * .34)), add(p, (math.sin(a) * R * .72, R * .46, math.cos(a) * R * .72))], [r0 * .46, r0 * .30, r0 * .12], bark, 5, "bark")
+        for i in range(6 if not k.far else 0): p, _ = along(P, min(.97, first / .74 + (.95 - first / .74) * i / 5)); a = i * 2.4 + seed; e = add(c, (math.sin(a) * R * .62, R * flat * (-.45 + .16 * i), math.cos(a) * R * .62)); e = (e[0], max(e[1], p[1] + R * .25), e[2]); k.tube([p, add(lerp(p, e, .5), (0, R * .05, 0)), e], [r0 * .46, r0 * .30, r0 * .12], bark, 5, "bark")
         m = max(6, round(n * (1, .42, .16)[k.lod])); g = (1, 1.4, 2.1)[k.lod]; ph = [r.uniform(0, 6) for _ in range(3)]
         for i in range(m):
             v = 1 - 1.72 * (i + .5) / m; a = i * 2.39996; s = math.sqrt(max(0, 1 - v * v)); lump = 1 + .17 * math.sin(2 * a + ph[0] + 3 * v) + .10 * math.sin(3 * a + ph[1]); f = r.uniform(.42, .78) * lump; q = add(c, (s * math.sin(a) * R * f, v * R * flat * f, s * math.cos(a) * R * f)); d = norm((s * math.sin(a) + r.uniform(-.4, .4), v * .8 + .25 + r.uniform(-.3, .3), s * math.cos(a) + r.uniform(-.4, .4))); e = min(1, f / .85)
@@ -150,28 +150,28 @@ def joists(k, x0, x1, y, z0, z1, n, color=OAK, w=.055, h=.060):
 @asset("fachwerk", 2, 2, "homes", seed=12, colors=dict(wall="#E9DFC9", roof="#97523D", door="#46614F"))
 def fachwerk(k):
     """A half-timbered house with its gable to the street: a stone ground floor, an upper floor that stands out on its beams, a steep roof."""
-    Z, gw, gd, w, d, P, H1, H2, rise = -.20, 1.20, 1.10, 1.34, 1.24, .12, .93, 1.82, 1.04; f0, f = Z + gd / 2, Z + d / 2; T_ = lambda *a, **o: tim(k, *a, **o)
+    Z, gw, gd, w, d, P, H1, H2, rise = -.20, 1.20, 1.10, 1.34, 1.24, .12, .93, 1.82, 1.04; Ht = H1 + .034; f0, f = Z + gd / 2, Z + d / 2; T_ = lambda *a, **o: tim(k, *a, **o)
     k.patch([(-.42, .98), (-.03, .98), (-.02, f0 - .02), (-.44, f0 - .02)], "paving"); k.plinth(gw, gd, P, z=Z)
     win = dict(frame="#EAE3D2", bars=(2, 1), sill=None, depth=.05)
     # ---- ground floor: rubble stone, a round-arched door
     with k.on("+z", f0):
-        k.wall(-gw / 2, gw / 2, .10, H1, BRICK, [k.door(-.22, .075, .34, .78, "door", arch=.10, trim=SAND, frame=OAK, step=2, lamp=False), k.win(.30, .42, .27, .36, trim=SAND, bars=(2, 1), box="red", shutters="door")], surf="stonewall", ground=False, reveal=LIME)
+        k.wall(-gw / 2, gw / 2, .10, Ht, BRICK, [k.door(-.22, .075, .34, .78, "door", arch=.10, trim=SAND, frame=OAK, step=2, lamp=False, kind="board"), k.win(.30, .42, .27, .36, 4, trim=SAND, bars=(2, 1), box="red", shutters="door")], surf="stonewall", ground=False, reveal=LIME)
         k.walllamp(-.49, .64); plate(k, .035, .66, "7"); climber(k, [(.56, .05), (.555, .55), (.52, .90)], "rose", .17, .070, .035, seed=3)
         joists(k, -gw / 2 + .03, gw / 2 - .03, H1 + .002, -.02, f - f0 + .012, 8)
     for s, face in ((1, "+x"), (-1, "-x")):
         with k.on(face, gw / 2, -s * Z):
-            k.wall(-gd / 2, gd / 2, .10, H1, BRICK, [k.win(-.30, .42, .24, .34, trim=SAND, bars=(2, 1))] if s > 0 else [k.win(.02, .42, .26, .34, trim=SAND, bars=(2, 1), shutters="door")], surf="stonewall", ground=False, reveal=LIME)
+            k.wall(-gd / 2, gd / 2, .10, Ht, BRICK, [k.win(-.30, .42, .24, .34, 1, trim=SAND, bars=(2, 1))] if s > 0 else [k.win(.02, .42, .26, .34, 0, trim=SAND, bars=(2, 1), shutters="door")], surf="stonewall", ground=False, reveal=LIME)
             joists(k, -gd / 2 + .06, gd / 2 - .06, H1 + .002, -.02, w / 2 - gw / 2 + .012, 6)
     with k.on("-z", -(Z - gd / 2)):
-        k.wall(-gw / 2, gw / 2, .10, H1, BRICK, [k.win(-.30, .42, .24, .34, trim=SAND, bars=(2, 1)), k.door(.22, .06, .32, .74, "door", step=1, lamp=False, glass=False, name=None, kind="board", frame=OAK)], surf="stonewall", ground=False, reveal=LIME); joists(k, -gw / 2 + .03, gw / 2 - .03, H1 + .002, -.02, d / 2 - gd / 2 + .012, 8)
+        k.wall(-gw / 2, gw / 2, .10, Ht, BRICK, [k.win(-.30, .42, .24, .34, trim=SAND, bars=(2, 1)), k.door(.22, .06, .32, .74, "door", step=1, lamp=False, glass=False, name=None, kind="board", frame=OAK)], surf="stonewall", ground=False, reveal=LIME); joists(k, -gw / 2 + .03, gw / 2 - .03, H1 + .002, -.02, d / 2 - gd / 2 + .012, 8)
     # ---- upper floor: the timber frame
     y0, y1 = H1 + .032, H2; sy = y0 + .41
     def corner(x0, x1, lo, hi, flip=1):   # a leaning brace in a narrow panel
         a, b = (x0, x1) if flip > 0 else (x1, x0); T_((a, lo), (b, hi), w=.040)
     with k.on("+z", f):
-        k.wall(-w / 2, w / 2, y0, y1, "wall", [k.win(-.33, sy, .245, .34, box="red", **win), k.win(.33, sy, .245, .34, box="red", **win), k.win(0, H2 + .20, .22, .28, **win), k.win(0, H2 + .635, .13, .15, look="dark", frame=OAK, bars=(1, 1), sill=None, depth=.03)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010)
-        T_((-w / 2, y0 + .035), (w / 2, y0 + .035), w=.075, t=.030); T_((-w / 2, y1 - .035), (w / 2, y1 - .035), w=.062, t=.016); T_((-w / 2, y1 + .035), (w / 2, y1 + .035), w=.062, t=.032)
-        for x in (-.645, -.478, -.182, .182, .478, .645): T_((x, y0 + .07), (x, y1 - .065), w=.050)
+        k.wall(-w / 2, w / 2, y0, y1, "wall", [k.win(-.33, sy, .245, .34, 3, box="red", **win), k.win(.33, sy, .245, .34, 0, box="red", **win), k.win(0, H2 + .20, .22, .28, 5, **win), k.win(0, H2 + .635, .13, .15, look="dark", frame=OAK, bars=(1, 1), sill=None, depth=.03)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010)
+        k.bar((-w / 2 - .030, y0 + .035, .015), (w / 2 + .030, y0 + .035, .015), .075, .030, OAK, "timber", (0, 0, 1), .005, .002, .27, "-z", "flat", keep=True); T_((-w / 2 - .010, y1 - .035), (w / 2 + .010, y1 - .035), w=.062, t=.016); T_((-w / 2, y1 + .035), (w / 2, y1 + .035), w=.062, t=.032)
+        for x in (-.655, -.478, -.182, .182, .478, .655): T_((x, y0 + .07), (x, y1 - .065), w=.050)
         T_((0, y0 + .07), (0, y1 - .065), w=.054)
         for s in (-1, 1):
             T_((s * .182, sy - .02), (s * .478, sy - .02), w=.044, t=.016); T_((s * .182, sy + .362), (s * .478, sy + .362), w=.040)
@@ -185,8 +185,8 @@ def fachwerk(k):
         for x, y in ((0, rise - .075), (-.335, rise * .5 - .060), (.335, rise * .5 - .060), (-.655, -.020), (.655, -.020)): head(k, x, y1 + y, -.02, .115, OAK, .056, .064)   # the purlins that carry the eaves of the gable
     for s, face in ((1, "+x"), (-1, "-x")):
         with k.on(face, w / 2, -s * Z):
-            k.wall(-d / 2, d / 2, y0, y1, "wall", [k.win(-.30, sy, .235, .31, box="mix" if s < 0 else None, **win), k.win(.30, sy, .235, .31, **win)], ground=False, corners=.010); T_((-d / 2, y0 + .035), (d / 2, y0 + .035), w=.075, t=.030); T_((-d / 2, y1 - .10), (d / 2, y1 - .10), w=.052, t=.016)
-            for x in (-.595, -.440, -.160, .160, .440, .595): T_((x, y0 + .07), (x, y1 - .12), w=.046)
+            k.wall(-d / 2, d / 2, y0, y1, "wall", [k.win(-.30, sy, .235, .31, 7 if s < 0 else 5, box="mix" if s < 0 else None, **win), k.win(.30, sy, .235, .31, 0 if s < 0 else 1, **win)], ground=False, corners=.010); T_((-d / 2, y0 + .035), (d / 2, y0 + .035), w=.075, t=.030); T_((-d / 2, y1 - .10), (d / 2, y1 - .10), w=.052, t=.016)
+            for x in (-.605, -.440, -.160, .160, .440, .605): T_((x, y0 + .07), (x, y1 - .12), w=.046)
             for q in (-1, 1): T_((q * .16, sy - .02), (q * .44, sy - .02), w=.040, t=.016); T_((q * .575, y0 + .08), (q * .455, y0 + .58), w=.036); T_((q * .18, y0 + .09), (q * .42, sy - .045), w=.034)
             T_((-.145, y0 + .08), (.145, y1 - .13), w=.038); T_((-.145, sy + .06), (.145, sy + .06), w=.034)
     with k.on("-z", -(Z - d / 2)):
@@ -206,11 +206,11 @@ def fachwerk(k):
         woodpile(k, x0 + .05, x1 - .05, .015, .40, .205, 5); k.box(.05, .02, .19, OAK, x0 + .03, .0, .11, b=0, surf="timber"); k.box(.05, .02, .19, OAK, x1 - .03, .0, .11, b=0, surf="timber")
     # ---- the front garden: fence, flower bed, a well, a bench under the window
     pickets(k, (-.94, .94), (-.45, .94), seed=2); pickets(k, (-.01, .94), (.94, .94), seed=3); pickets(k, (.94, .92), (.94, .12), seed=4, posts=(0, 1)); hedge(k, -.97, -.84, -.62, .88, .31, seed=6)
-    with k.at(-.44, 0, .955, ry=-1.95): pickets(k, (0, 0), (.36, 0), .31, posts=(0, 0), seed=8)     # the gate stands open
+    with k.at(-.44, 0, .955, ry=1.30): pickets(k, (0, 0), (.36, 0), .31, posts=(0, 0), seed=8)     # the gate stands open
     stool(k, .33, f0 + .135, .40); tub(k, -.50, f0 + .13, "daisy", .95); tub(k, .045, f0 + .10, "lavender", .82); wateringcan(k, .60, f0 + .16, -.6, y=0)
     with k.having(moss=1.5): k.patch([(.06, .90), (.90, .90), (.90, .76), (.06, .78)], "soil", .012)
     for i in range(7 if not k.far else 0): k.plant(("tulip", "lavender", "daisy", "poppy", "lavender", "tulip", "daisy")[i], .12 + .125 * i, .01, .835 + .02 * (i % 2), .19, .19, n=2 if k.near else 1)
-    well(k, .62, .52); treelet(k, .80, -.80, 1.55, .40, 5, ("beech0", "linden"), fruit=("#B23A2C", .022))
+    well(k, .66, .58); treelet(k, .80, -.80, 1.55, .40, 5, ("beech0", "linden"), fruit=("#B23A2C", .022))
     for x, z, s in ((-.70, .62, 1), (-.66, .30, 2)): shrub(k, x, z, .28, .30, "rose" if s == 1 else "leafy", 12, seed=s)
     k.anchor("work", .10, 0, .66); k.seam(gw + .04, gd + .04, 0, Z, skip=[(-.42, .0, .2, .6)]); k.tufts([(-.93, .80), (-.52, .95), (.30, .97), (.93, .5), (.93, -.35), (-.9, -.85), (-.2, -.95), (.5, -.95)])
 
@@ -219,6 +219,9 @@ def well(k, x, z):
     if k.far: return k.lathe([(.135, 0), (.14, .21)], "#FFFFFF", 14, x, 0, z, surf="stonewall", keep=True)
     with k.at(x, 0, z, ry=.18):
         k.block(-.14, .14, -.14, .14); k.lathe([(.138, 0), (.130, .175), (.142, .180), (.146, .205), (.138, .215), (.100, .215), (.096, .200), (.096, .08)], "#FFFFFF", 16, surf="stonewall", cap=False, rough=.05, keep=True); k.disc(.098, "#3D5A60", 0, .10, 0, 12, surf="painted")
-        for s in (-1, 1): k.box(.030, .52, .034, OAK2, s * .128, .08, 0, surf="timber", vert=True, b=.004, wob=.002, seg=9)
+        for s in (-1, 1): k.box(.030, .56, .034, OAK2, s * .128, .10, 0, surf="timber", vert=True, b=.004, wob=.002, seg=9)
         k.tube([(-.150, .43, 0), (.165, .43, 0)], .018, OLDWOOD, 7, "timber"); k.tube([(.165, .43, 0), (.170, .37, .02), (.205, .365, .02)], .005, IRON, 5); k.tube([(.01, .425, .016), (.012, .30, .018)], .004, "#B9A57E", 4, "straw"); bucket(k, .012, .21, .018, .85, "#8A6A4A")
-        k.gable(.25, .19, .575, .115, "#7D7163", over=.045, ends=.045, thick=.014, barge=None, rafters=None, sag=.004, gutter=False, surf="shingle")
+        for s in (-1, 1):   # two slopes of boards on a ridge pole
+            with k.at(0, .705, 0, ry=0 if s > 0 else math.pi, rx=.72):
+                for i in range(3 if k.near else 1): k.box(.36 + .012 * (i % 2), .012, .068 if k.near else .19, f"#8B7E70*{(.92, 1.08, 1.0)[i]}", .004 * (i - 1), -.004 * i, .034 + .060 * i if k.near else .09, b=.003, surf="timber", wob=0, keep=True)
+        lite(k, (-.19, .706, 0), (.19, .706, 0), .030, .022, OAK2, up=(0, 1, 0))

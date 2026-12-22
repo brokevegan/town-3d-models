@@ -13,7 +13,7 @@ GAIN = {"head": 1.5, "headu": 1.2, "earo": 1.0, "eari": 1.25, "body": .95, "fsol
 KITZ = dict(hips=.355, trunk=[.58, .58, .54], neck=.56, head=.72, leg=.60, ear=.84, tail=[.6, .6, .6])
 def solids():
     s = Solid("body"); s.tris = (5500, 1450, 300); b = torso(J, (-.11, .07), .075)
-    s.add(loft([(-.375, .655, .520, .042), (-.345, .705, .465, .080), (-.265, .738, .418, .104), (-.15, .728, .402, .106, .05), (-.02, .706, .378, .112, .05), (.10, .700, .360, .110, .05), (.20, .708, .368, .096), (.28, .695, .405, .076), (.345, .645, .470, .048)], ends=(.035, .035)), b, .025, "body", (0, -.25, -1), soft=.025)
+    s.add(loft([(-.375, .655, .520, .042), (-.345, .705, .465, .080), (-.265, .738, .418, .104), (-.15, .728, .402, .106, .05), (-.02, .708, .372, .114, .05), (.10, .704, .348, .114, .05), (.20, .716, .354, .102), (.28, .704, .392, .082), (.345, .645, .470, .048)], ends=(.035, .035)), b, .025, "body", (0, -.25, -1), soft=.025)
     s.add(cap((.050, .640, .165), (.070, .465, .250), .036, .044, ((1, 0, 0), .6)), "chest", .04, "body", (0, -.8, -.5))
     s.add(tube([(0, .575, .265), (0, .690, .345), (0, .805, .415), (0, .905, .465)], [.108, .076, .056, .049], flat=((1, 0, 0), .84)), along((0, .84, .54), [("chest", -9), ("neck1", .69), ("neck2", .83), ("head", .985)], .035), .045, "neck", (0, -.85, -.45), soft=.02)
     hoofed(s, J, dict(f=dict(up=(.048, .036), mid=(.0275, .0150), joint=.0170, bone=.0112, hoof=.0185), h=dict(up=(.080, .054), mid=(.043, .0160), joint=.0170, bone=.0118, hoof=.0180, flat=.60)))
@@ -21,7 +21,7 @@ def solids():
     s.add(loft([(-.015, .022, -.045, .034), (.018, .040, -.062, .0455), (.050, .042, -.066, .0490, .1), (.085, .034, -.060, .0420, .1), (.120, .023, -.049, .0310), (.155, .019, -.042, .0255), (.185, .017, -.038, .0245, 0, 2.3), (.212, .005, -.030, .0185)], o=H.o, fwd=H.f, ends=(.028, .014)), "head", .016, "head", H.d(-1, -.15), soft=.008)
     s.add(ell(H(.045, -.030, .026), (.021, .032, .042), H.f), "head", .018, "head", H.d(-1, -.4)); s.add(cap(H(.055, -.048), H(.185, -.034), .022, .0130, (H.l, 1.3)), "jaw", .007, "head", H.d(-1), soft=.004)
     s.add(ell(H(.2065, .0005), (.0178, .0145, .0105), H.f), "head", .004, "nose", soft=.0024)
-    fn, k = eye(s, H(.072, .0105, .0395), .0165, H.d(.36, .10, .93), H.d(-.12, 1), slit=(1.24, .84), tilt=.06, lid=.12); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
+    fn, k = eye(s, H(.072, .0100, .0378), .0152, H.d(.36, .10, .93), H.d(-.12, 1), slit=(1.24, .84), tilt=.06, lid=.12); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
     s.add(leaf(H(.004, .020, .028), (.118, 1.062, .408), (.55, -.35, .55), .0385, .0100, cup=-.40, curve=-.05, wmid=.50, base_w=.40), "earL", .009, "ear", (.6, .8, -.2), soft=.006)
     s.sub(ell(H(.2145, .0015, .0085), (.0032, .0034, .0060), H.d(1, .1, .6)), .002); s.disp(groove([H(.2145, -.016, .002), H(.203, -.0225, .012), H(.180, -.0245, .0215), H(.150, -.0230, .0255), H(.128, -.0170, .0310)], .0026, .0034)); s.disp(groove([H(.219, -.004), H(.216, -.016)], .0016, .002))
     floor(s, .0025); s.detail = lambda P: np.clip(ss(.44, .49, P[:, 2]) * ss(.7, .8, P[:, 1]) + .8 * ss(.94, .98, P[:, 1]) + .7 * ss(.07, .03, P[:, 1]) + .45 * ss(.36, .26, P[:, 1]), 0, 1)
@@ -43,16 +43,16 @@ def spots(P):
         for i in range(n): zz = -.31 + (i + .5 * (r % 2)) * .052 + .008 * math.sin(i * 5 + r); g = np.maximum(g, ss(.0115, .0072, np.hypot(y - yy - .010 * math.sin(i * 2.1 + r) - .02 * ss(.1, -.1, z), z - zz) * (1 + .15 * math.sin(i * 3 + r))))
     return g * ss(-.33, -.30, z) * ss(.29, .24, z)
 def paint(px):
-    hd = px.r("head", "nose"); lg = px.r("fleg", "hleg"); short = np.clip(hd + lg, 0, 1); h, s, tip = fur(px, .0042, .030, .00095, .034, .009, .0115, .0009, 5, .85 * (1 - .7 * short)); ax = np.stack([px.x, px.y, px.z], 1); nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); d = np.linalg.norm(ax - V(*H(.072, .0105, .0395)), axis=1) / .0165; lid = ss(1.24, 1.10, d); inn = ear_in(px) * .55; pore = skin.cells3(px.p, 380, 2)[0]
+    hd = px.r("head", "nose"); lg = px.r("fleg", "hleg"); short = np.clip(hd + lg, 0, 1); h, s, tip = fur(px, .0042, .030, .00095, .034, .009, .0115, .0009, 5, .85 * (1 - .7 * short)); ax = np.stack([px.x, px.y, px.z], 1); nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); d = np.linalg.norm(ax - V(*H(.072, .0100, .0378)), axis=1) / .0152; lid = ss(1.17, 1.08, d); inn = ear_in(px) * .55; pore = skin.cells3(px.p, 380, 2)[0]
     f = np.clip(np.maximum.reduce([nose, hoof, lid, inn]), 0, 1); f2 = np.clip(nose + hoof + lid, 0, 1); hole = ss(1.5, .8, np.linalg.norm(ax - V(*H(.216, .0015, .0095)), axis=1) / .005); return dict(h=h * (1 - f2) + nose * pore * .0004, s=s * (1 - f2) + f2 * (.80 + .15 * pore * nose + .06 * np.sin(px.y * 1000) * hoof) - .4 * hole * nose, feat=f, pat=spots(px.p) * (1 - short))
 def feat(v):
     """1 nose and lids, 2 hoof, 3 inside of the ear"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["ear"], v.p[:, 1] < .1], [2, 3, 2], 1)
 _g = [.06, .32, .5, .75]
 VARIANTS = {
-    "sommer": dict(c=["#A55E2E", "#E9D6BA", "#F4EEE2", "#6A3A1E", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#D9B8A0"], rag=.5, soft=.20, gloss=_g),
+    "sommer": dict(c=["#985B36", "#E9D6BA", "#F4EEE2", "#6A3A1E", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#D9B8A0"], rag=.5, soft=.20, gloss=_g),
     "winter": dict(c=["#7D6B5A", "#CDBFAC", "#F2EDE3", "#4A3D33", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#CDB3A2"], rag=.55, soft=.20, gloss=_g),
-    "kitz": dict(c=["#A9683A", "#EAD9C0", "#F4EEE2", "#6A3F22", "#F6EFE2"], f=["#20130C", "#1E1918", "#2A231F", "#DDBCA6"], rag=.45, soft=.20, gloss=_g),
+    "kitz": dict(c=["#9C6540", "#EAD9C0", "#F4EEE2", "#6A3F22", "#F6EFE2"], f=["#20130C", "#1E1918", "#2A231F", "#DDBCA6"], rag=.45, soft=.20, gloss=_g),
 }
 SHAPES = {"kitz": KITZ}
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@winter", "q@kitz", "clay_side", "foot", "headf", "lod2"]

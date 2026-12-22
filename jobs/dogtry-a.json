@@ -1,0 +1,10 @@
+{
+ "id": "1797981203",
+ "script": "design/blender/sources/dogtry/build.py",
+ "args": [
+  "hunda",
+  "fast",
+  "big",
+  "look=clay_side,side,back,q,foot,under"
+ ]
+}

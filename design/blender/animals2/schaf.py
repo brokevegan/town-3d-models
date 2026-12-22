@@ -8,8 +8,8 @@ J = dict(hips=(0, .58, -.25), spine=(0, .60, -.09), chest=(0, .57, .12), neck1=(
 BONES = quad_bones(J); MIRROR = mirror_of(BONES); MARKS = dict(nose=H(.272, -.015), belly=(0, .27, 0), top=(0, .95, .52))
 REGS = ["wool", "head", "nose", "ear", "tail", "fleg", "hleg", "hoof", "body", "topknot"]
 HEAD = (H(.10, .0), .46); FOOT = ((.09, .15, .22), .42)
-EYE = dict(pupil=(.66, .32), shape="slot", iris=.84, light=(.16, .36)); CARDS = dict(wisp=(96, 128, "down"))
-GAIN = {"head": 1.55, "headu": 1.2, "earo": 1.2, "eari": 1.2, "wool": .92, "fsole": .4, "hsole": .4, "fhoofi": .8, "hhoofi": .8, "tail": .8}
+EYE = dict(pupil=(.76, .42), shape="slot", iris=.88, light=(.16, .36)); CARDS = dict(wisp=(96, 128, "down"))
+GAIN = {"head": 1.55, "headu": 1.2, "earo": 1.2, "eari": 1.2, "woolf": .92, "woolh": .92, "neck": .95, "top": .95, "fsole": .4, "hsole": .4, "fhoofi": .8, "hhoofi": .8, "tail": .8}
 LAMB = dict(hips=.355, trunk=[.62, .60, .56], neck=.60, head=.80, leg=.72, ear=.86, tail=[.55, 1.0, .55])  # read by animal.js (shapes)
 
 def curls(P):
@@ -27,11 +27,11 @@ def solids():
     s.add(loft([(-.015, .030, -.062, .042), (.020, .048, -.088, .058, .1), (.060, .050, -.094, .063, .2), (.100, .046, -.088, .056, .15), (.145, .041, -.074, .044), (.190, .034, -.062, .0385), (.228, .025, -.055, .0385, 0, 2.3), (.262, .008, -.044, .029)], o=H.o, fwd=H.f, ends=(.03, .02)), "head", .014, "head", H.d(-1, -.2), soft=.008)
     s.add(ell(H(.055, -.045, .034), (.026, .042, .050), H.f), "head", .025, "head", H.d(-1, -.4)); s.add(cap(H(.07, -.072), H(.228, -.052), .030, .0195, (H.l, 1.3)), "jaw", .010, "head", H.d(-1), soft=.005)
     s.add(ell(H(.255, -.012), (.026, .017, .013), H.f), "head", .007, "nose", soft=.004)
-    fn, k = eye(s, H(.082, .014, .0525), .0170, H.d(.34, .10, .94), H.d(-.10, 1), slit=(1.2, .82), tilt=0, lid=.13); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
+    fn, k = eye(s, H(.082, .014, .0525), .0168, H.d(.36, .06, .93), H.d(-.10, 1), slit=(1.22, .66), tilt=-.03, lid=.13, low=-.06); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
     s.add(leaf(H(.012, .010, .046), (.178, .845, .468), (0, 1, .35), .030, .0115, cup=.32, curve=-.08, wmid=.5, base_w=.42), "earL", .010, "ear", (1, -.2, -.1), soft=.005)
-    tk = ell(H(-.018, .034), (.058, .036, .052), H.f); s.add(lambda P: tk(P) - curls(P)[0] * .55, "head", .016, "topknot", H.d(.6, -.5), soft=.006)
+    tk = ell(H(-.016, .026), (.062, .030, .062), H.f); s.add(lambda P: tk(P) - curls(P)[0] * .55, "head", .016, "topknot", H.d(.6, -.5), soft=.006)
     s.sub(ell(H(.268, -.004, .0135), (.0036, .0030, .0078), H.d(1, .2, .7)), .002); s.disp(groove([H(.274, -.010), H(.270, -.024)], .0022, .003)); s.disp(groove([H(.267, -.026, .002), H(.252, -.034, .018), H(.222, -.036, .034), H(.185, -.037, .037), H(.160, -.030, .042)], .0032, .0042))
-    floor(s, .003); s.detail = lambda P: np.clip(ss(.50, .56, P[:, 2]) * ss(.6, .7, P[:, 1]) + .6 * ss(.07, .04, P[:, 1]) + .25 * ss(.26, .20, P[:, 1]), 0, 1)
+    floor(s, .003); s.detail = lambda P: np.clip(ss(.50, .56, P[:, 2]) * ss(.6, .7, P[:, 1]) + .6 * ss(.07, .04, P[:, 1]) + .45 * ss(.32, .24, P[:, 1]), 0, 1)
     s.grid = (axis(-.012, .245, .0090, [(-.012, .075, .0046)]), axis(-.02, .985, .0092, [(-.02, .05, .0045), (.70, .93, .0048)]), axis(-.545, .775, .0095, [(.54, .775, .0046), (.215, .28, .005), (-.355, -.29, .005)])); return [s]
 _W = None
 def wool_at(P, s):
@@ -41,7 +41,8 @@ def chart(q, reg):
     out = []
     for r, n, p in zip(reg, q.n, q.p):
         if r in ("fleg", "hleg", "hoof"): out.append(hoof_chart(r, n, p))
-        elif r in ("wool", "body", "topknot"): out.append("wool")
+        elif r == "topknot": out.append("top")
+        elif r in ("wool", "body"): out.append("neck" if p[1] - .62 > (.33 - p[2]) * 1.4 else "woolf" if p[2] > .02 else "woolh")
         elif r in ("head", "nose"): out.append("headu" if n @ H.u < -.6 and (p - H.o) @ H.f < .24 else "head")
         elif r == "ear": out.append("earo" if n[1] > .0 else "eari")
         else: out.append(r)
@@ -49,15 +50,15 @@ def chart(q, reg):
 def paint(px):
     ax = np.stack([px.x, px.y, px.z], 1); wo = np.clip(px.r("wool", "tail", "topknot", "body"), 0, 1); hf, sf, _ = fur(px, .0042, .024, .0008, .024, .007, .009, .0007, 3, .6 * np.ones(len(px.p), F)); amp, d, d2 = curls(px.p); d3, r3 = skin.cells3(px.p, (95, 105, 95), 8); swirl = np.sin((d2 * 7 + r3 * 2 + d * 3)) * .5 + .5; fine = skin.strands(px.p, px.flow, .0048, .02, 4)
     hw = (1 - np.clip(d3, 0, 1) ** 2) * .0036 + swirl * .0016 + fine * .0008; sw = .74 + .16 * (1 - np.clip(d, 0, 1.1) ** 2) + .16 * (1 - np.clip(d2, 0, 1) ** 2) + .16 * (1 - np.clip(d3, 0, 1) ** 2) - .13 + .08 * (fine - .5) + .05 * (swirl - .5); h, s = mix(hf, hw, wo), mix(sf, sw, wo)
-    nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); e = np.linalg.norm(ax - V(*H(.082, .014, .0525)), axis=1) / .0170; lid = ss(1.24, 1.11, e); ein = px.r("ear") * ss(.05, -.45, px.n[:, 1]) * .85; f = np.clip(np.maximum.reduce([nose, hoof, lid, ein]), 0, 1); hole = ss(1.5, .8, np.linalg.norm(ax - V(*H(.272, -.004, .0145)), axis=1) / .006)
+    nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); e = np.linalg.norm(ax - V(*H(.082, .014, .0525)), axis=1) / .0168; lid = ss(1.17, 1.08, e); ein = px.r("ear") * ss(.05, -.45, px.n[:, 1]) * .85; f = np.clip(np.maximum.reduce([nose, hoof, lid, ein]), 0, 1); hole = ss(1.5, .8, np.linalg.norm(ax - V(*H(.272, -.004, .0145)), axis=1) / .006)
     return dict(h=h * (1 - f), s=s * (1 - f) + f * (.86 + .08 * np.sin(px.y * 900) * hoof) - .45 * hole * nose, feat=f)
 def feat(v):
     """1 nose and lids, 2 hoof, 3 inside of the ear"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["ear"], v.p[:, 1] < .1], [2, 3, 2], 1)
 _v = dict(rag=.35, soft=.10, rough=.93, fuzz=.7, gloss=[.1, .4, .55, .7])
 VARIANTS = {
-    "weiss": dict(c=["#E6DECB", "#EFE8DC", "#EFE8DC", "#B7A78C", "#B7A78C"], f=["#8A6A2C", "#C79A8E", "#5B5048", "#DBAA9C"], **_v),
-    "schwarzkopf": dict(c=["#E6DECB", "#2A2422", "#2A2422", "#B7A78C", "#B7A78C"], f=["#7A5A24", "#1C1818", "#2A2624", "#5A4642"], **_v),
+    "weiss": dict(c=["#E6DECB", "#EFE8DC", "#EFE8DC", "#B7A78C", "#B7A78C"], f=["#7A5426", "#C79A8E", "#5B5048", "#DBAA9C"], **_v),
+    "schwarzkopf": dict(c=["#E6DECB", "#2A2422", "#2A2422", "#B7A78C", "#B7A78C"], f=["#7A5426", "#1C1818", "#2A2624", "#5A4642"], **_v),
     "fuchs": dict(c=["#DCC7A4", "#8A4F2C", "#8A4F2C", "#A98A62", "#A98A62"], f=["#6A4A1E", "#5A342A", "#4A3C34", "#B9806C"], **_v),
     "lamm": dict(c=["#EFE9DC", "#F3ECE0", "#F3ECE0", "#CFC2AB", "#CFC2AB"], f=["#4A3A22", "#D9A398", "#5B5048", "#E6B7AA"], **_v),
 }

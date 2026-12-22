@@ -21,8 +21,8 @@ def solids():
     s.add(cap((.017, .056, .044), (.0215, .037, .027), .0125, .0092, ((1, 0, 0), .85)), "f1L", .007, "fleg", (0, -1, -.3)); s.add(cap((.0215, .038, .0265), (.0185, .0135, .041), .0082, .0050), "f2L", .005, "fleg", (0, -1, .3)); s.add(cap((.0185, .0130, .0415), (.018, .0055, .046), .0048, .0046), "f3L", .003, "paw", (0, -1, .5)); s.add(ell((.018, .0046, .0500), (.0055, .0045, .0068)), "f4L", .0025, "paw", (0, -.1, 1)); toes(s, (.018, 0, .0560), (.05, 0, 1), "f4L", 4, .0030, (.0018, .0028, .0060), .0009, arc=.0011, fan=.16)
     tl = tube(TAIL, TR, flat=((1, 0, 0), .86)); s.add(tl, tailw, .010, "tail", (0, .7, -.7), soft=.006)
     s.add(loft([(-.006, .0070, -.0110, .0115), (.006, .0165, -.0165, .0172), (.018, .0180, -.0172, .0186, -.05), (.029, .0140, -.0160, .0165, -.1), (.039, .0080, -.0138, .0120, -.1), (.047, .0035, -.0105, .0086)], o=H.o, fwd=H.f, ends=(.009, .006)), "head", .007, "head", H.d(-1, -.1), soft=.004)
-    s.add(ell(H(.021, -.0065, .0125), (.0080, .0090, .0115), H.f), "head", .005, "head", H.d(-1, -.4)); s.add(ell(H(.0425, -.0058, .0044), (.0056, .0052, .0064), H.f), "head", .0024, "head", H.d(-1, -.2)); s.add(ell(H(.0380, -.0125, 0), (.0054, .0034, .0064), H.f), "jaw", .003, "head", H.d(-1), soft=.002); s.add(ell(H(.0495, -.0010, 0), (.0032, .0025, .0022), H.f), "head", .0010, "nose", soft=.0007)
-    fn, k = eye(s, H(.0245, .0045, .0143), .0064, H.d(.40, .14, .90), H.d(-.05, 1), slit=(1.14, .94), tilt=.05, lid=.13, k=.4); s.add(fn, "head", k, "head", H.d(-1)); finish_eyes(s)
+    s.add(ell(H(.021, -.0065, .0125), (.0080, .0090, .0115), H.f), "head", .005, "head", H.d(-1, -.4)); s.add(ell(H(.0425, -.0058, .0044), (.0056, .0052, .0064), H.f), "head", .0024, "head", H.d(-1, -.2)); s.add(ell(H(.0380, -.0125, 0), (.0054, .0034, .0064), H.f), "jaw", .003, "head", H.d(-1), soft=.002); s.add(ell(H(.0482, -.0012, 0), (.0034, .0027, .0030), H.f), "head", .0016, "nose", soft=.0007)
+    fn, k = eye(s, H(.0245, .0042, .0138), .0057, H.d(.40, .14, .90), H.d(-.05, 1), slit=(1.14, .94), tilt=.05, lid=.13, k=.4); s.add(fn, "head", k, "head", H.d(-1)); finish_eyes(s)
     s.add(leaf(H(.006, .009, .0095), H(.001, .0385, .0150), H.d(-.5, 0, 1), .0098, .0038, cup=-.42, wmid=.35, base_w=.80), "earL", .003, "ear", H.d(-.1, 1, .15), soft=.002)
     s.disp(groove([H(.0510, -.0030), H(.0495, -.0082)], .0006, .0011)); s.disp(groove([H(.0490, -.0086, .0004), H(.0465, -.0108, .0040), H(.0410, -.0112, .0080)], .0007, .0011)); s.disp(groove([(.0465, .076, -.030), (.0500, .060, .004), (.0455, .034, .013)], .0040, .0024))
     floor(s, .0009); s.detail = lambda P: np.clip(ss(.055, .066, P[:, 2]) * ss(.08, .09, P[:, 1]) + .6 * ss(.016, .007, P[:, 1]), 0, 1)
@@ -41,8 +41,8 @@ def chart(q, reg):
     return out
 def ear_in(v): return v.r("ear") * ss(.05, .5, v.n @ unit(H.d(.85, 0, .5)))
 def paint(px):
-    hd = px.r("head", "nose"); tl = px.r("tail"); sh = np.clip(hd + px.r("paw") + px.r("ear"), 0, 1); fl = tail_flow(px); px.flow = skin.tangent(px.flow * (1 - tl)[:, None] + fl * tl[:, None], px.n); ln = .0095 - .003 * sh + .017 * tl
-    h, s, tip = fur(px, np.where(tl > .5, .0016, .0012), .008 + .012 * tl, .00026, ln, ln * .28, ln * .33, .00026, 8, np.clip(1 - .75 * sh, 0, 1)); ax = np.stack([px.x, px.y, px.z], 1); nose = ss(.35, .75, px.r("nose")); d = np.linalg.norm(ax - V(*H(.0245, .0045, .0143)), axis=1) / .0064; lid = ss(1.22, 1.11, d); f = np.clip(np.maximum.reduce([nose, lid, ear_in(px) * .5]), 0, 1); f2 = np.clip(nose + lid, 0, 1); return dict(h=h * (1 - f2) * (1 + .6 * tl), s=(s + .10 * tl * (tip - .4)) * (1 - f2) + f2 * .86, feat=f, pat=tl * tip)
+    hd = px.r("head", "nose"); tl = px.r("tail"); sh = np.clip(hd + px.r("paw") + px.r("ear"), 0, 1); fl = tail_flow(px); px.flow = skin.tangent(px.flow * (1 - tl)[:, None] + fl * tl[:, None], px.n); ln = .0095 - .003 * sh + .024 * tl; brush = skin.strands(px.p, px.flow if False else tail_flow(px), .0030, .040, 21, 3)
+    h, s, tip = fur(px, np.where(tl > .5, .0016, .0012), .008 + .012 * tl, .00026, ln, ln * (.28 - .06 * tl), ln * (.33 - .07 * tl), .00026, 8, np.clip(1 - .75 * sh - .35 * tl, 0, 1)); ax = np.stack([px.x, px.y, px.z], 1); nose = ss(.35, .75, px.r("nose")); d = np.linalg.norm(ax - V(*H(.0245, .0042, .0138)), axis=1) / .0057; lid = ss(1.17, 1.08, d); f = np.clip(np.maximum.reduce([nose, lid, ear_in(px) * .5]), 0, 1); f2 = np.clip(nose + lid, 0, 1); return dict(h=h * (1 - f2) * (1 + .6 * tl), s=(s + .22 * tl * (brush - .5)) * (1 - f2) + f2 * .86, feat=f, pat=tl * np.clip(.15 + .75 * brush, 0, 1))
 def tail_flow(px):
     d, t = seg_dist(np.stack([px.x * 0, px.y, px.z], 1), _TQ); i = np.clip((t * (len(_TQ) - 1)).astype(int), 0, len(_TQ) - 2); f = _TQ[i + 1] - _TQ[i]; f /= np.linalg.norm(f, axis=1, keepdims=True); o = px.p - (_TQ[i] + f * ((px.p - _TQ[i]) * f).sum(1, keepdims=True)); o /= np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-6); return f + .35 * o
 def feat(v):
@@ -50,7 +50,7 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; q = np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - H.o; return np.select([r == n["ear"], (q @ H.f) > .040], [3, 1], 2)
 _g = [.05, .4, .5, .75]
 VARIANTS = {
-    "fuchsrot": dict(c=["#A64A1E", "#F2E6D2", "#F2E6D2", "#7E3214", "#D9803E"], f=["#1A0F0A", "#3A2420", "#2A1A14", "#B98468"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
+    "fuchsrot": dict(c=["#8F4A28", "#F2E6D2", "#F2E6D2", "#6A301A", "#B4703F"], f=["#1A0F0A", "#3A2420", "#2A1A14", "#B98468"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
     "dunkelbraun": dict(c=["#4E3426", "#EFE4D4", "#EFE4D4", "#2E1E17", "#7A5238"], f=["#1A0F0A", "#2E201C", "#1E1412", "#8A6A5A"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
     "schwarz": dict(c=["#27211F", "#E9E0D2", "#E9E0D2", "#171313", "#4A3A32"], f=["#1A0F0A", "#241C1A", "#15100F", "#6A544A"], rag=.5, soft=.10, fuzz=.6, gloss=_g),
 }

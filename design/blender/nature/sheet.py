@@ -58,10 +58,9 @@ def clover():
         a = i * 2.0944 - math.pi / 2; x, y = B / 2 + math.cos(a) * 40, B / 2 + math.sin(a) * 40; shape(d, petal(x, y, a, 440, .47, .60, .09, 40), hx("#4C6E2C")); shape(d, petal(x, y, a, 418, .44, .60, .09, 40), hx("#658B3C")); q = petal(x, y, a, 300, .33, .62, 0, 30); d.line(q[4:-4], fill=hx("#A9C084") + (255,), width=26, joint="curve"); d.line([(x, y), (x + math.cos(a) * 380, y + math.sin(a) * 380)], fill=hx("#527632") + (255,), width=10)
     return im
 def ear():
-    im, d = new(); d.line([(512, 1010), (512, 120)], fill=hx("#9A9A5C") + (255,), width=16)
-    for i in range(40):
-        t = i / 40; y = 90 + t * 560; s = 1 if i % 2 else -1; L = 60 + 190 * t ** .8; a = -math.pi / 2 + s * (.5 + .35 * t); x2, y2 = 512 + math.cos(a) * L, y + 60 + math.sin(a) * L * .6; d.line([(512, y + 60), (x2, y2)], fill=hx("#A3A062") + (255,), width=7)
-        for j in range(3): q = .5 + j * .25; shape(d, petal(512 + (x2 - 512) * q, y + 60 + (y2 - y - 60) * q, a + R.uniform(-.3, .3), 78, .19, .45), mul(hx(R.choice(("#B8A86C", "#A79A5E", "#C7B983", "#8F8A54"))), R.uniform(.9, 1.1)))
+    im, d = new(); d.line([(512, 1010), (512, 60)], fill=hx("#8E8F52") + (255,), width=26)
+    for i in range(54):   # a slim, nodding spike
+        t = i / 54; y = 60 + t * 640; s = 1 if i % 2 else -1; w = 90 * math.sin(math.pi * (.12 + .82 * t)) ** .7; a = -math.pi / 2 + s * R.uniform(.25, .6); shape(d, petal(512 + s * w * R.uniform(.1, .6), y + 90, a, 150, .20, .45), mul(hx(R.choice(("#A3965A", "#8F8A4C", "#B0A268", "#7F8046"))), R.uniform(.86, 1.08)))
     return im
 def leaf(out, c1, c2, vein, stalk=120, veins=7, spread=.75):
     im, d = new(); pts = [(B / 2 + x * 860, 930 - stalk - y * (900 - stalk)) for x, y in out]; shape(d, pts, hx(c1)); m = Image.new("L", (B, B), 0); ImageDraw.Draw(m).polygon(pts, fill=255); lay = Image.new("RGBA", (B, B), hx(c1) + (255,)); g = ImageDraw.Draw(lay)

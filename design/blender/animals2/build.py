@@ -81,8 +81,8 @@ def main():
             for i, so in enumerate(solids):
                 f = fs == i
                 if not so.tris[lv]: continue
-                us = np.unique(T[f]); mp = np.full(len(P), -1); mp[us] = np.arange(len(us)); w = so.detail(P[us]) * (1, 1, .2)[lv] if so.detail else None
-                a, b, c_ = mesh.lod_from(P[us], mp[T[f]], U[f], so.tris[lv] // 2, so, w); A[0].append(a); A[1].append(b + k); A[2].append(c_); A[3].append(np.full(len(b), i)); k += len(a)
+                us = np.unique(T[f]); mp = np.full(len(P), -1); mp[us] = np.arange(len(us)); w = so.detail(P[us]) if so.detail else None
+                a, b, c_ = mesh.lod_from(P[us], mp[T[f]], U[f], so.tris[lv] // 2, so, w) if lv == 1 else mesh.far_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, S, 1 + 3 * np.clip(.9 * ss(.62 * S, .42 * S, P[us][:, 1] - getattr(kind, "GROUND", 0)) + (0 if w is None else .3 * w), 0, 1)); A[0].append(a); A[1].append(b + k); A[2].append(c_); A[3].append(np.full(len(b), i)); k += len(a)
             Pl, Tl, Ul, sl = [np.concatenate(a) for a in A]
         # split at the picture's seams
         key = np.concatenate([Tl.reshape(-1, 1).astype(np.float64), np.round(Ul.reshape(-1, 2) * 8)], 1); uq, first, ix = np.unique(key, axis=0, return_index=True, return_inverse=True); ix = ix.reshape(-1, 3)
@@ -90,7 +90,7 @@ def main():
         n_ = vnormals(solids, sv, p_, S * (0.006, 0.015, 0.03)[lv]); mir = p_[:, 0] != 0; mp = np.where(mir, len(p_) + np.cumsum(mir) - 1, np.arange(len(p_)))
         PP = np.concatenate([p_, p_[mir] * [-1, 1, 1]]).astype(F); NN = np.concatenate([n_, n_[mir] * [-1, 1, 1]]).astype(F); UU = np.concatenate([u_, u_[mir]]); TT = np.concatenate([ix, mp[ix][:, ::-1]]); SV = np.concatenate([sv, sv[mir]])
         v = Pts(kind, PP, NN, SV, solids); w = v.W.copy(); right = PP[:, 0] < 0; sw = kind.MIRROR; w[right] = w[right][:, sw]
-        fe = kind.feat(v).astype(np.uint8); co = [np.clip(kind.coat(k, v), 0, 1) for k in kind.VARIANTS]
+        v.lod = lv; fe = kind.feat(v).astype(np.uint8); co = [np.clip(kind.coat(k, v), 0, 1) for k in kind.VARIANTS]
         ex = []
         if lv < 2: ex += eyes(kind, solids, lv, W)
         if lv < 2: ex += cards(kind, solids, lv, W)
@@ -120,9 +120,10 @@ def paint_strip(kind, n, s, m, W):
 def card_tex(kd, w, h, seed):
     """A lock of hair, a soft fringe or feathers: along x from root (left) to tip, with its cut-out."""
     y, x = np.mgrid[0:h, 0:w] + 0.5; t = x / w; b = (y / h) * 2 - 1; r = np.random.default_rng(seed); A = np.zeros((h, w)); Z = np.full((h, w), -1.0); S = np.full((h, w), 0.5); G = np.zeros((h, w))
-    n = dict(hair=54, fringe=60, feather=1, down=26)[kd]
+    n = dict(hair=54, fringe=60, feather=1, down=26, whisker=7)[kd]
     for i in range(n):
         if kd == "feather": c, wd, ln, cu = 0.0, 0.92, 0.99, 0.0
+        elif kd == "whisker": c, wd, ln, cu = (i - 3) / 3.6, 0.034, 1 - .05 * abs(i - 3), (i - 3) * -.03
         elif kd == "down": c, wd, ln, cu = r.uniform(-0.8, 0.8), 0.2, r.uniform(0.6, 0.97), r.uniform(-0.2, 0.2)
         else: c = r.uniform(-0.84, 0.84); wd = r.uniform(0.10, 0.24); ln = (1 - 0.42 * abs(c) ** 1.6) * r.uniform(0.62, 0.99) if kd == "hair" else r.uniform(0.45, 0.95); cu = r.uniform(-0.25, 0.25)
         cc = c * (1 - 0.35 * t * (kd == "hair")) + cu * t * t; u = t / ln; q = (b - cc) / wd
@@ -130,7 +131,7 @@ def card_tex(kd, w, h, seed):
         k = np.abs(q) < lim; z = r.random(); k &= z > Z; Z[k] = z; A[k] = 1; S[k] = (0.36 + 0.22 * (1 - (q / np.maximum(lim, 1e-3)) ** 2) + r.uniform(-0.08, 0.08) + 0.10 * u)[k]; G[k] = (q / np.maximum(lim, 1e-3))[k]
     if kd == "feather":
         S = S + 0.05 * np.sin((t * 60 - np.abs(b) * 26)) - 0.10 * (np.abs(b) < 0.035) + 0.03; cut = np.sin(t * 9.0 + np.abs(b) * 3) > 0.985; A[cut & (np.abs(b) > 0.45)] = 0
-    A = np.maximum(A, (t < (0.4 if kd == "hair" else 0.2) * (1 - 0.6 * np.abs(b) ** 2)) * (np.abs(b) < 0.86) * (kd != "feather")); nx = np.zeros((h, w, 3)); nx[..., 1] = np.clip(G * 0.55, -0.7, 0.7); nx[..., 2] = np.sqrt(1 - nx[..., 1] ** 2); return A, np.clip(S, 0, 1), nx * 0.5 + 0.5
+    A = np.maximum(A, (t < (0.4 if kd == "hair" else 0.2) * (1 - 0.6 * np.abs(b) ** 2)) * (np.abs(b) < 0.86) * (kd not in ("feather", "whisker"))); nx = np.zeros((h, w, 3)); nx[..., 1] = np.clip(G * 0.55, -0.7, 0.7); nx[..., 2] = np.sqrt(1 - nx[..., 1] ** 2); return A, np.clip(S, 0, 1), nx * 0.5 + 0.5
 
 def eyes(kind, solids, lv, W):
     """The eyeballs: caps that sit behind the lids."""
