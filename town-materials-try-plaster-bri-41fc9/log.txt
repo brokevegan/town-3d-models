@@ -1,0 +1,18 @@
+saved town-m-plaster.webp 1024 1024 110 KB
+saved town-r-plaster.webp 1024 1024 47 KB
+ready: plaster, photo, mean colour #BCBCBC, 0.7 s
+saved town-m-brick.webp 1024 1024 260 KB
+saved town-r-brick.webp 1024 1024 87 KB
+ready: brick, photo, mean colour #8D6253, 0.6 s
+saved town-m-soil.webp 1024 1024 156 KB
+saved town-r-soil.webp 1024 1024 231 KB
+ready: soil, photo, mean colour #5D452E, 0.6 s
+saved town-m-gravel.webp 1024 1024 156 KB
+saved town-r-gravel.webp 1024 1024 161 KB
+ready: gravel, photo, mean colour #93856F, 0.6 s
+saved town-m-grass.webp 1024 1024 281 KB
+saved town-r-grass.webp 1024 1024 179 KB
+ready: grass, photo, mean colour #9E974B, 0.6 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

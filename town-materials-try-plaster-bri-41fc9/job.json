@@ -1,0 +1,18 @@
+{
+ "name": "town-materials-try-plaster-bri-41fc9",
+ "id": "1797982156",
+ "exit": 0,
+ "seconds": 19,
+ "files": [
+  "design/blender/town/work/try/town-m-gravel.webp",
+  "design/blender/town/work/try/town-m-brick.webp",
+  "design/blender/town/work/try/town-r-plaster.webp",
+  "design/blender/town/work/try/town-r-gravel.webp",
+  "design/blender/town/work/try/town-r-brick.webp",
+  "design/blender/town/work/try/town-m-grass.webp",
+  "design/blender/town/work/try/town-r-grass.webp",
+  "design/blender/town/work/try/town-m-plaster.webp",
+  "design/blender/town/work/try/town-r-soil.webp",
+  "design/blender/town/work/try/town-m-soil.webp"
+ ]
+}
