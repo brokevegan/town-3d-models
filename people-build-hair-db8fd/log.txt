@@ -1,28 +1,7 @@
-  style:shoulder: 7546 / 1012 / 394 / 102 triangles, 4.4 s
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 77, in <module>
-    {"body": build_body, "clips": build_clips}.get(what, lambda: build_parts(what))(); print("time", round(time.time() - T0, 1))
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 77, in <lambda>
-    {"body": build_body, "clips": build_clips}.get(what, lambda: build_parts(what))(); print("time", round(time.time() - T0, 1))
-                                                                 ~~~~~~~~~~~^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 20, in build_parts
-    r = fn(B, q)
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 142, in <lambda>
-    PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}
-                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 142, in <lambda>
-    PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}
-                                                            ~~^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 135, in side
-    H.card(H.lay((t, y + .06 + r.uniform(-.015, .015)), (math.sin(t) * .2, -1, -.55 * smooth(2.4, 1.6, a)), r.uniform(.15, .20), (.006, lerp(.014, .034, y)), 5, stop=ln), w(.120), "short", lerp(.80, .98, y / .75) * r.uniform(.95, 1.04))
-           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 65, in lay
-    if stop and len(P) > 2 and (P[-1][1] - CHIN) / CROWN < stop(math.atan2(P[-1][0], P[-1][2] - s.B.SC[2])): break
-                                                   ^^^^^
-NameError: name 'CROWN' is not defined
-
-Error: script failed, file: 'design/blender/people/build.py', exiting.
+  style:shoulder: 7546 / 1012 / 394 / 102 triangles, 2.5 s
+  style:side: 6148 / 1172 / 352 / 91 triangles, 1.5 s
+written kB [64, 237]
+time 9.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
