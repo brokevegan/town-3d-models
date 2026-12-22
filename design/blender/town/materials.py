@@ -186,18 +186,22 @@ def computed(name):
 PAINTED, TRY = "--painted" in sys.argv, "--try" in sys.argv    # --painted: without the photos; --try: writes to work/try/ and changes nothing else
 TO = os.path.join(WORK, "try") if TRY else OUT; os.makedirs(TO, exist_ok=True)
 def run(names):
-    if not PAINTED and any(n in PHOTOS for n in names) and not os.path.isdir(PH): sys.exit("the photo sets (../src/ph) are not here: run this on the computer that has them")
+    if not PAINTED and any(n in PHOTOS for n in names) and not os.path.isdir(PH): sys.exit("the photo sets (../src/ph) are not here")
     for name in names:
         if LAYERS[name].get("drawn"): continue
-        t0 = time.time(); got = None if PAINTED else photo(name); C, *planes = got or computed(name); save(os.path.join(TO, f"town-m-{name}.webp"), small(C, 1024), quality=74); save(os.path.join(TO, f"town-r-{name}.webp"), np.repeat(grey4(planes, LAYERS[name].get("hi", 512))[..., None], 3, -1), quality=LAYERS[name].get("q", 62))
-        print("ready:", name, "photo" if got else "computed", round(time.time() - t0), "s", flush=True)
-        if TRY: continue
-        mean = (np.clip(small(C, 256), 0, 1) ** 2.2).mean((0, 1)); mf = os.path.join(HERE, "surfaces.json"); ms = json.load(open(mf)) if os.path.exists(mf) else {}; ms[name] = [round(float(v), 4) for v in mean]; json.dump(ms, open(mf, "w"), indent=0, sort_keys=True); np.save(os.path.join(WORK, f"low-{name}.npy"), np.concatenate([small(C, 128), np.stack([small(a, 128) for a in planes], -1)], -1).astype(f32)); print(f"  {name}: {'photo' if got else 'computed'}, mean colour {hexc_(C.mean((0, 1)))}, {time.time()-t0:.1f}s", flush=True); del C, planes, got; gc.collect()
-    if TRY: return
-    low = np.zeros((1024, 1024, 7)); ok = 0   # 8 x 8 places of 128
-    for name, L in LAYERS.items():
-        f = os.path.join(WORK, f"low-{name}.npy"); i = L["i"]
-        if os.path.exists(f): low[i // 8 * 128:i // 8 * 128 + 128, i % 8 * 128:i % 8 * 128 + 128] = np.load(f); ok += 1
-    low = low[:128 * math.ceil(len(LAYERS) / 8)]; save(os.path.join(OUT, "town-m-low.webp"), low[..., :3], quality=78); save(os.path.join(OUT, "town-r-low.webp"), np.repeat(np.concatenate([low[..., 3 + j] for j in range(4)], 0)[..., None], 3, -1), quality=82); print(ok, "of", len(LAYERS), "layers in the small sheets")
-hexc_ = lambda c: "#%02X%02X%02X" % tuple(int(v * 255) for v in c)
-if __name__ == "__main__": a = [a for a in sys.argv[sys.argv.index("--") + 1:] if a in LAYERS] if "--" in sys.argv else []; run(a or list(LAYERS))
+        t0 = time.time(); got = None if PAINTED else photo(name); C, *planes = got or computed(name); save(os.path.join(TO, f"town-m-{name}.webp"), small(C, 1024), quality=LAYERS[name].get("mq", 74)); save(os.path.join(TO, f"town-r-{name}.webp"), np.repeat(grey4(planes, LAYERS[name].get("hi", 512))[..., None], 3, -1), quality=LAYERS[name].get("q", 62))
+        print(f"ready: {name}, {'photo' if got else 'computed'}, mean colour {hexc_(C.mean((0, 1)))}, {time.time() - t0:.1f} s", flush=True); del C, planes, got; gc.collect()
+    if not TRY: sheets()
+def sheets():
+    """The small sheets for the first second (every surface at 128 x 128) and surfaces.json (mean colours), from the finished pictures."""
+    have = lambda n: os.path.exists(os.path.join(OUT, f"town-m-{n}.webp")) and os.path.exists(os.path.join(OUT, f"town-r-{n}.webp")); want = [n for n, L in LAYERS.items() if not L.get("drawn")]
+    if not all(have(n) for n in want): return print("small sheets not made (some surfaces are not here): run  materials.py sheets  where all are")
+    low = np.zeros((1024, 1024, 7)); mean = {}
+    for name in want:
+        i = LAYERS[name]["i"]; m = load(os.path.join(OUT, f"town-m-{name}.webp"))[..., :3]; r = load(os.path.join(OUT, f"town-r-{name}.webp"))[..., 0]; h = r.shape[0] // 2; low[i // 8 * 128:i // 8 * 128 + 128, i % 8 * 128:i % 8 * 128 + 128] = np.concatenate([small(m, 128), np.stack([small(p, 128) for p in (r[:h, :h], r[:h, h:], r[h:, :h], r[h:, h:])], -1)], -1); mean[name] = [round(float(v), 4) for v in (small(m, 256) ** 2.2).mean((0, 1))]
+    json.dump(mean, open(os.path.join(HERE, "surfaces.json"), "w"), indent=0, sort_keys=True); low = low[:128 * math.ceil(len(LAYERS) / 8)]; save(os.path.join(OUT, "town-m-low.webp"), low[..., :3], quality=78); save(os.path.join(OUT, "town-r-low.webp"), np.repeat(np.concatenate([low[..., 3 + j] for j in range(4)], 0)[..., None], 3, -1), quality=82); print("small sheets and mean colours of", len(want), "surfaces")
+hexc_ = lambda c: "#%02X%02X%02X" % tuple(int(max(0, min(1, v)) * 255) for v in c)
+if __name__ == "__main__":
+    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if a == ["sheets"]: sheets()
+    else: run([n for n in a if n in LAYERS] or list(LAYERS))

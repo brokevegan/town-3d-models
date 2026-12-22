@@ -73,6 +73,21 @@ class Body:
             q, n, d, f = s.near(p, regs)
             if d < least: m.v[i] = q + n * least; c += 1
         return c
+    # ---- the foot of the neck: it lies low in front and high at the nape, so collars, necklaces and scarves follow this line
+    def _nk(s):
+        if "neck" not in s._h:
+            nt, Y = 48, np.arange(5.34, 4.70, -.02); T = s.tree(("neck", "torso", "head"))[0]; R = np.ones((len(Y), nt)) * .9
+            for j, y in enumerate(Y):
+                for i in range(nt): t = 2 * math.pi * i / nt; h = T.ray_cast(Vector((0, y, -.01)), Vector((math.sin(t), 0, math.cos(t))), .9); R[j, i] = h[3] if h[0] is not None else .9
+            lo = int(np.argmin(np.abs(Y - 5.22))); L = []
+            for i in range(nt): j0 = lo + int(np.argmin(R[lo:lo + 14, i])); j = next((j for j in range(j0, len(Y)) if R[j, i] > R[j0, i] + .055), len(Y) - 1); L.append(Y[j])
+            L = np.array(L)
+            for _ in range(4): L = (np.roll(L, 1) + 2 * L + np.roll(L, -1)) / 4
+            s._h["neck"] = (Y, R, L)
+        return s._h["neck"]
+    def neck(s, t, h=0.0, off=0.0):
+        """A point h above the foot of the neck in direction t (0 ahead, + the figure's left), off outside the skin."""
+        Y, R, L = s._nk(); a = (t / (2 * math.pi) * 48) % 48; i, u = int(a) % 48, a - int(a); k = (i + 1) % 48; y = L[i] * (1 - u) + L[k] * u + h; b = min(max((Y[0] - y) / .02, 0), len(Y) - 1.001); j, v = int(b), b - int(b); r = (R[j, i] * (1 - u) + R[j, k] * u) * (1 - v) + (R[j + 1, i] * (1 - u) + R[j + 1, k] * u) * v + off; return V3(math.sin(t) * r, y, -.01 + math.cos(t) * r)
     # ---- the head as a map: t = angle round it (0 ahead, + = the figure's left), y = height from chin 0 to crown 1
     SC = V3(0, CHIN + .470, .015)     # the middle of the skull
     def _map(s):
@@ -90,7 +105,7 @@ class Body:
         if not d: return p
         e = .04; q = max(ph, .03); b = dr(t, q + e) * s.radius(t, q + e) - dr(t, q - e) * s.radius(t, q - e); a = dr(t + e, q) * s.radius(t + e, q) - dr(t - e, q) * s.radius(t - e, q); n = np.cross(b, a); n = unit(n); return p + (n if np.dot(n, dr(t, q)) > 0 else -n) * d
     def ph_of(s, t, y):
-        Y = CHIN + y * .867; lo, hi = 0.0, math.pi * .91
+        Y = CHIN + y * CROWN; lo, hi = 0.0, math.pi * .91
         for _ in range(22): m = (lo + hi) / 2; lo, hi = (m, hi) if s.SC[1] + math.cos(m) * s.radius(t, m) > Y else (lo, m)
         return (lo + hi) / 2
     def on_head(s, t, y, d=0.0): return s.at_ph(t, s.ph_of(t, y), d)
@@ -121,7 +136,8 @@ class Body:
     def as_mesh(s, zones=None):
         m = Mesh(); m.v = [p for p in s.V]; m.w = [w for w in s.W]; keep = [i for i, z in enumerate(s.zone) if zones is None or z in zones]; m.f = [s.F[i] for i in keep]; m.a = [("skin", 1.0, s.reg[i]) for i in keep]; return m
 
-HEAD_K = .867   # the head net is 1 high; a grown-up is 7 heads tall
+HEAD_K = .867; CROWN = .81   # the crown of a grown-up is .81 above the chin
+# the head net is 1 high; a grown-up is 7 heads tall
 def cc0():
     """The base body, its shapes and its face shapes."""
     import mh, head

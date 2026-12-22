@@ -3,9 +3,13 @@
 #   other in layers, on top of a thin opaque under-layer that hides the scalp.
 #   1. @style("shoulder") names it (ids: PARTS2.style in js/cast2/parts.js).  fn(H, q) gets a Hair kit H and the level q.
 #   2. H.under(line)            the under-layer down to the hairline (hairline() gives a normal one)
-#   3. H.comb(root, way, …)     grows one card: it starts on the scalp at root = (t, y), sets off in direction `way`, falls with
-#                               `heavy`, keeps `lift` off the skin, neck and shoulders, and stops at height `end` or length `long`
-#   4. Work from the lowest layer (nape) up to the top layer (parting); darker tone below, lighter on top.
+#   3. Every lock is a line of points, made from these pieces, then H.card(points, width, …) lays a card along it:
+#        H.over(root, (t, y))      from the parting over the head to a place on its side (lift, bulge, sway)
+#        H.lay((t, y), way, long)  a lock lying on the head, for short hair and for the lower layers
+#        H.drop(points, end)       lets it hang on from there, round neck and shoulders, down to `end` (body units above the chin)
+#        H.parting(x, z)           a point on top of the head (x to the side, z forward from the middle of the skull)
+#      Several layers with a growing lift; the lower ones darker (tone), the top one lighter. Roots start at the parting or the hairline.
+#   4. Hair that covers the ears sets H.meta["noears"] = 1 (the app presses the ears flat under it).
 #   Levels 2 and 3 are made by themselves (one soft shape round all cards). Cards that a hat must remove (buns, tails on
 #   top of the head) get reg="updo"; everything else is pressed flat under a hat by the app.
 # Goals: level 0 up to 5000 triangles, 1 up to 1500, 2 about 350, 3 about 90.
@@ -22,7 +26,7 @@ def hairline(front=.80, temple=.70, burn=.44, ear=.56, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1)."""
     f = table([(0, front), (.45, front - .005), (.80, temple), (1.10, lerp(temple, burn, .5)), (1.32, burn), (1.50, burn + .02), (1.72, ear), (2.0, ear - .14), (2.35, back + .10), (2.8, back + .01), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:
-    def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts = B, q, Mesh(), [], [], np.random.default_rng(seed), []
+    def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
     def _strip(s, kind): k = [n for n in sheets.STRIPS if n.rstrip("0123456789") == kind]; return sheets.STRIPS[k[int(s.r.integers(len(k)))]]
     def under(s, line, lift=.014, kind="straight", tone=.62):
         """The opaque under-layer. Its edge ends in painted tips."""
@@ -31,18 +35,43 @@ class Hair:
         for k in range(rows):
             for i in range(n): j = (i + 1) % n; u = (a, b) if i % 2 else (b, a); v = lambda q: .06 + .5 * q / rows if q < rows else (.97 if abs(wrap(T[i])) > .9 else .62); s.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone * (.8 if k == rows - 1 else 1), reg="under"); s.uv.append([(u[0], v(k)), (u[1], v(k)), (u[1], v(k + 1)), (u[0], v(k + 1))])
     def _v(s, p, B, t=None, n=None): s.N.append(unit(p - B.SC) if n is None else n); return s.m.vert(p, "head")
-    def path(s, root, way, long=9, end=-9, lift=(.02, .05), heavy=2.0, wild=.0, step=.07, press=("head", "neck", "torso"), free=1.12, close=.22):
-        """Grows one strand. root: (t, y) on the scalp or a point; way: direction it sets off in; heavy: how fast it falls;
-        close: how strongly it is drawn back to head and neck; free: the face stays clear up to this angle from the front (0 = fringe allowed)."""
-        B = s.B; p = B.on_head(*root, .004) if len(root) == 2 else np.array(root, float); d = unit(np.array(way, float)); P = [p]; L = 0
-        while L < long and p[1] > end and len(P) < 60:
-            f = min(1, L / .35); d = unit(d + V3(0, -1, 0) * heavy * step * (1.2 + L) + s.r.normal(0, 1, 3) * wild * step); q = p + d * step; c, n, h, _ = B.near(q, press); w = lerp(lift[0], lift[1], f)
-            q = c + n * w if h < w else q + (c - q) * min(1, (h - w) / max(h, 1e-6)) * close * f
-            if free:
-                t, _, _ = B.where(q); lim = free * smooth(.80, .60, (q[1] - CHIN) / .867) * (1 if q[1] > CHIN - .1 else smooth(CHIN - .5, CHIN - .1, q[1]) * .5 + .5)
-                if abs(t) < lim: r_ = math.hypot(q[0], q[2] - B.SC[2]); a = math.copysign(lim, t if abs(t) > .02 else d[0]); q = V3(math.sin(a) * r_, q[1], B.SC[2] + math.cos(a) * r_)
-            d = unit(q - p); p = q; L += step; P.append(p)
+    AX = -.01   # hanging hair is measured from an upright line through the neck
+    def _around(s):
+        """How far skin reaches from that line, per angle and height, with shoulders."""
+        if not hasattr(s.B, "_ar"):
+            M = np.zeros((41, 48)); T = s.B.tree(("head", "neck", "torso"))[0]
+            for j in range(41):
+                for i in range(48): t = 2 * pi * i / 48; d = V3(math.sin(t), 0, math.cos(t)); h = T.ray_cast(Vector(V3(0, CHIN + .6 - .04 * j, s.AX) + d * 1.1), Vector(-d), 1.1); M[j, i] = 1.1 - h[3] if h[0] is not None else .12
+            for _ in range(2): M = np.maximum(M, (np.roll(M, 1, 1) + np.roll(M, -1, 1) + M) / 3)
+            s.B._ar = M
+        return s.B._ar
+    def around(s, t, y):
+        M = s._around(); a = (t / (2 * pi) * 48) % 48; b = min(max((.6 - y) / .04, 0), 39.999); i, j = int(a) % 48, int(b); u, v = a - int(a), b - j; k = (i + 1) % 48; return lerp(lerp(M[j, i], M[j, k], u), lerp(M[j + 1, i], M[j + 1, k], u), v)
+    def parting(s, x, z):
+        z = z + s.B.SC[2]; h = s.B.tree(("head",))[0].ray_cast(Vector((x, 9, z)), Vector((0, -1, 0))); return np.array(h[0]) if h[0] is not None else s.B.on_head(pi if z < 0 else 0, .92)
+    def _u(s, a): return unit((s.B.on_head(*a) if len(a) == 2 else np.array(a, float)) - s.B.SC)
+    def _on(s, u, d): return s.B.at_ph(math.atan2(u[0], u[2]), math.acos(max(-1, min(1, u[1]))), d)
+    def over(s, a, b, lift=.05, start=.006, rise=.30, bulge=0.0, n=10, sway=0.0):
+        """The shortest way over the head from a to b; lift: how far off the skin at the end, bulge: more in the middle, sway: to the side."""
+        u, v = s._u(a), s._u(b); w = math.acos(max(-1, min(1, float(np.dot(u, v))))); P = []; sd = unit(np.cross(u, v)) if w > .02 else V3(0, 0, 0)
+        for i in range(n + 1): k = i / n; q = (u * math.sin((1 - k) * w) + v * math.sin(k * w)) / math.sin(w) if w > .02 else u; q = unit(q + sd * sway * math.sin(k * pi)); P.append(s._on(q, lerp(start, lift, smooth(0, rise, k)) + bulge * math.sin(k * pi)))
         return P
+    def lay(s, root, way, long=.3, lift=(.006, .035), n=6, bend=0.0):
+        """A lock lying on the head, from root in direction way."""
+        u = s._u(root); w = np.array(way, float); P = [s._on(u, lift[0])]; R = np.linalg.norm(P[0] - s.B.SC)
+        for i in range(n): t = w - u * np.dot(w, u); t = unit(t) if np.linalg.norm(t) > 1e-6 else V3(0, 0, -1); t = unit(t + np.cross(u, t) * bend * (i + 1) / n); u = unit(u + t * long / n / R); w = t; P.append(s._on(u, lerp(*lift, smooth(0, 1, (i + 1) / n))))
+        return P
+    def drop(s, P, end, lift=.05, close=.6, drift=0.0, curl=0.0, step=.075):
+        """Hangs on from the last point. end: body units above the chin; close: how much it is drawn to the neck; curl: the tips turn in."""
+        p = P[-1]; a = math.atan2(p[0], p[2] - s.AX); r0 = math.hypot(p[0], p[2] - s.AX); y0 = y = p[1] - CHIN; L = []; last = r0; sg = 1 if a > 0 else -1
+        while y > end + step * .4 and len(L) < 40:
+            y = max(end, y - step); a += drift * step * sg; b = s.around(a, y) + lift; r = max(b, lerp(r0, min(r0, b), close * smooth(0, .75, y0 - y)))
+            if b > last + .075 and abs(math.sin(a)) > .6: break      # it has reached the shoulder
+            last = r; L.append([a, y, r])
+        n = len(L)
+        for _ in range(2):
+            for i in range(1, n - 1): L[i][2] = max(s.around(L[i][0], L[i][1]) + lift * .8, (L[i - 1][2] + 2 * L[i][2] + L[i + 1][2]) / 4)
+        return list(P) + [V3(math.sin(a) * (r - curl * smooth(.6, 1, (i + 1) / n)), CHIN + y, s.AX + math.cos(a) * (r - curl * smooth(.6, 1, (i + 1) / n))) for i, (a, y, r) in enumerate(L)]
     def card(s, P, width, kind="straight", tone=1.0, reg="", bone=None, tip=1.0, face=None):
         """Lays a card along points P. width: a number or a function of 0 root … 1 tip. face: direction its flat side looks (default: away from the head)."""
         n = max(3, [min(len(P), 9), 5, 4, 3][s.q]); Q = spline(P, n); B = s.B; s.pts += Q; w = F(width); a, b = s._strip(kind); fr = []; side0 = None
@@ -52,54 +81,36 @@ class Hair:
         for i, p in enumerate(Q): k = i / (n - 1); h = w(k); o, sd = fr[i]; R.append([s._v(p + sd * h * x / 2 + o * h * .16 * c, B, n=unit(o * 1.0 + sd * x * .55)) for x, c in cols]); [s.m.w.__setitem__(j, bone(p) if callable(bone) else W(**{bone: 1})) for j in R[-1] if bone]
         for i in range(n - 1):
             for j in range(len(cols) - 1): f = lambda jj: lerp(a, b, jj / (len(cols) - 1)); g = lambda ii: ii / (n - 1) * tip; s.m.face((R[i][j], R[i][j + 1], R[i + 1][j + 1], R[i + 1][j]), slot="hair", tone=tone * lerp(.74, 1.0, smooth(0, .35, (i + .5) / n)), reg=reg); s.uv.append([(f(j), g(i)), (f(j + 1), g(i)), (f(j + 1), g(i + 1)), (f(j), g(i + 1))])
-    def comb(s, root, way, width=.13, kind="straight", tone=1.0, reg="", bone=None, tip=1.0, **k): s.card(s.path(root, way, **k), width, kind, tone, reg, bone, tip)
-    def done(s):
-        if s.q < 2: return s.m, dict(corner=s.uv, normals=s.N, asis=True, noao=True, meta=dict(card=1))
-        # further away: one soft shape round everything
-        from mathutils.kdtree import KDTree
-        P = [p for a in (s.pts[i:i + 2] for i in range(len(s.pts) - 1)) for p in a] + [p for p in s.m.v[::2]]; X = np.array(P); lo, hi = X.min(axis=0) - .12, X.max(axis=0) + .12; f = lambda q: sdf.smin(np.sqrt(((q[:, None, :] - X[None, ::max(1, len(X) // 260), :]) ** 2).sum(axis=2)).min(axis=1) - .075, sdf.ell(q, s.B.SC + V3(0, .02, -.02), (.29, .33, .36)), .06)
-        g = lambda q: np.concatenate([f(q[i:i + 20000]) for i in range(0, len(q), 20000)]); m = sdf.organic(g, lo, hi, .055 if s.q == 2 else .07, [0, 0, 420, 110][s.q], slot="hair"); m.bone("head"); keep = [i for i, t in enumerate(m.f) if s._seen(np.mean([m.v[j] for j in t], axis=0))]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]; m.map(lambda p: s._clear(p)); u0, u1 = sheets.STRIPS["straight0"]
-        uv = []
-        for t in m.f: a = [math.atan2(m.v[i][0], m.v[i][2] + .04) for i in t]; a = [x + round((a[0] - x) / (2 * pi)) * 2 * pi for x in a]; uv.append([(lerp(u0, u1, .28 + .44 * abs((x * 3) % 2 - 1)), min(.55, max(.05, (CHIN + 1 - m.v[i][1]) * .3))) for x, i in zip(a, t)])
-        return m, dict(corner=uv, asis=False, noao=True, meta=dict(card=1))
-    def _clear(s, p): q, n, d, _ = s.B.near(p, ("head", "neck", "torso")); return q + n * .02 if d < .02 else p
-    def _seen(s, p): # the face stays free
-        t, ph, d = s.B.where(p); return d > .045 or not (abs(t) < 1.15 and p[1] < CHIN + .80 * .867 and p[1] > CHIN - .1)
-def F(v): return v if callable(v) else (lambda t: v)
-
 @style("shoulder")
 def shoulder(H, q):
-    """Example hairstyle: a side parting, combed to both sides, ending on the shoulders."""
-    B, r = H.B, H.r; H.under(hairline()); n = [1.0, .45, .5, .4][q]; px = .16; E = CHIN - .42; wd = lambda k: (lambda t: k * (1 if q == 0 else 1.5) * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .6, smooth(.75, 1, t)))
-    for y, m, lift, tn in ((.20, 15, .020, .62), (.38, 17, .028, .70), (.54, 19, .036, .78)): # layers from the nape up, only behind the ears' line
-        for i in range(int(m * n)): t = pi + lerp(-1.62, 1.62, (i + r.uniform(.2, .8)) / int(m * n)); y_ = max(y, hairline()(t) + .02); H.comb((t, y_ + r.uniform(-.02, .02)), (math.sin(t) * .3, -1, math.cos(t) * .3), wd(.150), tone=tn, end=E + r.uniform(-.05, .08), lift=(lift, lift + .02), heavy=2.5)
-    m = int(17 * n); part = lambda k: (px * lerp(1, .3, k), lerp(.12, 1.0, k)) # the parting runs from the forehead to the crown
-    for layer, lift, tn, dy in ((0, .034, .86, 0), (1, .048, .96, .5), (2, .060, 1.04, .25)):
+    """Example of long hair: a side parting, combed to both sides, ending on the shoulders."""
+    r = H.r; ln = hairline(); H.under(ln, tone=.72); H.meta["noears"] = 1; m = [1.0, .42, .5, .4][q]; k_ = [1, 1.75, 1.5, 1.6][q]; wd = lambda w: (lambda t: w * k_ * lerp(.80, 1, smooth(0, .25, t)) * lerp(1, .62, smooth(.72, 1, t))); px = .15
+    end = lambda t: lerp(-.50, -.40, smooth(2.9, 2.0, abs(t))) if abs(t) > 1.9 else lerp(-.30, -.48, smooth(1.5, 1.05, abs(t)))
+    for y, c, lift, tn in ((.22, 15, .022, .66), (.40, 17, .034, .72)):     # the nape, hidden but dense
+        for i in range(int(c * m)): t = pi + lerp(-1.45, 1.45, (i + r.uniform(.2, .8)) / int(c * m)); H.card(H.drop(H.lay((t, max(y, ln(t) + .03)), (0, -1, 0), .16, (.004, lift), 3), end(wrap(t)) + r.uniform(-.05, .06), lift, close=.8), wd(.150), tone=tn)
+    c = int(19 * m)
+    for lift, tn, sh in ((.042, .84, 0), (.058, .95, .5), (.072, 1.05, .25)):     # three layers from the parting
         for sd in (1, -1):
-            for i in range(m):
-                k = (i + dy + r.uniform(-.15, .15)) / m; a = lerp(-.02, 2.6, k); z = lerp(.30, -.33, min(k * 1.25, 1)); x = px * lerp(1, .15, min(1, k * 1.2)); o = V3(x + sd * .008, 0, z) + V3(0, 9, 0); h = B.tree(("head",))[0].ray_cast(Vector(o), Vector((0, -1, 0))); p = np.array(h[0]) if h[0] is not None else B.on_head(pi, .9, .004)
-                back = lerp(.10 if sd > 0 else -.05, -1.6, smooth(0, .9, k)); H.comb(p, (sd * 1.0, .12, back), wd(.155), tone=tn * r.uniform(.94, 1.05), end=E + r.uniform(-.07, .06) + (.10 if k < .2 else 0), lift=(lift * .55, lift + .012 * layer), heavy=1.9 if sd < 0 else 2.2, wild=.25)
+            for i in range(c):
+                k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.265, -.300, k ** .9); root = H.parting(px * lerp(1, .15, smooth(.35, 1, k)) + sd * .006, z); t1 = sd * lerp(1.16, 3.05, k ** .85); P = H.over(root, (t1, .50), lift, rise=.38, bulge=.018 * (1 - k), sway=sd * .10 * (1 - k))
+                H.card(H.drop(P, end(t1) + r.uniform(-.06, .05), lift, close=.62, drift=.10 if abs(t1) > 1.5 else -.06, curl=.03), wd(.150), tone=tn * r.uniform(.93, 1.05))
     if q == 0:
-        for i in range(16): t = r.uniform(-2.9, 2.9); H.comb((t, max(hairline()(t) + .04, .62)), (math.sin(t), .1, math.cos(t)), .10, "wisp", 1.1, end=E + r.uniform(-.1, .2), lift=(.07, .095), heavy=2.0, wild=.8)
+        for sd in (1, -1):     # a few loose strands by the face
+            for i in range(5): t1 = sd * r.uniform(1.02, 1.2); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .082, rise=.5, bulge=.02, sway=sd * .16), r.uniform(-.35, -.15), .07, close=.35, drift=-.05), .085, "wisp", 1.10)
 
 @style("side")
 def side(H, q):
-    """A short cut with a parting: the top combed over in overlapping rows, sides and back short and close."""
-    B, r = H.B, H.r; ln = hairline(burn=.46, back=.13); H.under(ln, tone=.72); n = [1.0, .5, .5, .4][q]; k_ = 1 if q == 0 else 1.45
-    for y, m in ((.16, 13), (.24, 16), (.33, 18), (.42, 22), (.51, 26), (.60, 28), (.69, 26)): # short layers round the back and sides
-        for i in range(int(m * n)):
-            t = pi + lerp(-1.95, 1.95, (i + r.uniform(.2, .8)) / int(m * n))
-            if y + .03 < ln(t) or (abs(wrap(t)) < 1.55 and y < .5): continue
-            H.comb((t, y + .07 + r.uniform(-.02, .02)), (math.sin(t) * .15, -1, math.cos(t) * .15 - .25 * (abs(wrap(t)) < 2)), .135 * k_, "short", lerp(.74, .95, y / .7), long=r.uniform(.17, .24), lift=(.008, lerp(.016, .035, y)), heavy=.5, wild=.4)
-    px = .17
-    for row in range(int([11, 7, 6, 4][q])): # the top, from the crown forwards, each row over the one behind it
-        z = lerp(-.36, .315, row / ([11, 7, 6, 4][q] - 1)); vol = lerp(.045, .115, smooth(-.2, .30, z))
-        for i in range(int(8 * n) + 1):
-            x = px + .012 - (i / (int(8 * n) + 1)) * .36; h = B.tree(("head",))[0].ray_cast(Vector((x, 9, z + r.uniform(-.02, .02))), Vector((0, -1, 0)))
-            if h[0] is None: continue
-            front = smooth(.05, .30, z); H.comb(np.array(h[0]), (-1, .75 * front + .25, .45 * front - .35 * (1 - front)), .150 * k_, "short", r.uniform(.94, 1.08), long=r.uniform(.34, .46), lift=(.02, vol), heavy=1.3, wild=.35)
-        h = B.tree(("head",))[0].ray_cast(Vector((px + .015, 9, z)), Vector((0, -1, 0)))
-        if h[0] is not None:
-            for i in range(2): H.comb(np.array(h[0]), (1, .1, -.25), .14 * k_, "short", .95, long=r.uniform(.26, .34), lift=(.012, .034), heavy=2.0, wild=.3)
+    """Example of short hair: sides and back in short rows, the top combed over from a parting."""
+    r = H.r; ln = hairline(burn=.40, back=.13); H.under(ln, lift=.012, tone=.80); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.55, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .7, smooth(.7, 1, t)))
+    for y, c in ((.20, 13), (.27, 16), (.34, 18), (.42, 20), (.50, 24), (.58, 26), (.66, 26), (.73, 24)):
+        for i in range(int(c * m)):
+            t = pi + lerp(-2.05, 2.05, (i + r.uniform(.2, .8)) / int(c * m)); a = abs(wrap(t))
+            if y + .05 < ln(t): continue
+            H.card(H.lay((t, y + .06 + r.uniform(-.015, .015)), (math.sin(t) * .2, -1, -.55 * smooth(2.4, 1.6, a)), r.uniform(.15, .20), (.006, lerp(.014, .034, y)), 4), w(.120), "short", lerp(.80, .98, y / .75) * r.uniform(.95, 1.04))
+    c = int([15, 9, 7, 5][q])
+    for lift, tn, sh in ((.040, .90, 0), (.060, 1.0, .5), (.078, 1.07, .25)):
+        for i in range(c):
+            k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.272, -.300, k); fr = 1 - smooth(0, .55, k); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift * lerp(1, 1.15, fr), start=.012, rise=.32, bulge=.034 * fr, sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
+        for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .012, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .55, rise=.5), w(.130), "short", tn * r.uniform(.92, 1.02))
 
 PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}

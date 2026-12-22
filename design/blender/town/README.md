@@ -19,6 +19,18 @@ an iPhone 16 Pro Max. All designs are our own.
 
 Ask the lead for a missing kit part, a new sign or a new plant; until then put a small helper into your own file.
 
+## News from the lead (newest first; look here before asking)
+
+- **Signs and boards** added: `sign:sandwichladen`, `sign:biergarten`, `sign:blumen`, `sign:obst` ("Obst & Gemüse"), `sign:kaese` ("Käse & Wurst"), `sign:baustelle`; boards 3:4 `menu:eis`, `menu:friseur`,
+  `menu:kiosk`; door sign 3:2 `offen`. All names: `layout.SIGNS`, `layout.B`, `layout.W`.
+- **Rooms behind windows**: `k.win(..., "win:<0-7>")` and `"shop:<brot|cafe|eis|buch|friseur|imbiss|klasse|bahn>"` show a furnished room that moves behind the glass when you walk past, and that glows at night.
+  Do not build rooms yourself any more; a few low goods in front of or right behind the glass are welcome. The names work in `k.win`, `k.pic`, `k.arcpane` and `k.quad`; the right sheet is chosen by itself.
+- **Roofs**: `k.slope` has dark boards right under the tiles near, so no light falls through the joints. **Flowers**: the third row of `k.flowers` now sits against the box.
+- **Cheaper**: benches, frames, arches and thin glazing bars. Please rebuild finished models once.
+- **Building sites**: `site` (2 x 2) and `site-3x2`; the loader maps `opts.site` to them (3 x 2 plots: `site-3x2`, all others: `site`, scaled to the plot). Anchor `door`: the gap in the fence; `read`: in front of the sign.
+- `!!` in the build output: something solid stands in front of an anchor (door, queue, read). Move it.
+- Surfaces come from photos now where these looked better (`textures_layout.PHOTOS`); names, tints and tile sizes stay the same, so models need no change.
+
 ## Building (new since 2026-12-22, 5:15 PM)
 
 `sh design/blender/town/queue.sh design/blender/town/build.py <id>` runs on this laptop if nobody is waiting, otherwise on GitHub's machines (up to 12 jobs

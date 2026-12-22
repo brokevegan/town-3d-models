@@ -60,7 +60,9 @@ def cage(B=None, torso=(), neck=(), arms=None, legs=None, off=0.03, aoff=None, l
     off/aoff/loff: how far the cloth stands off, a number or a function."""
     m = Mesh(); off, aoff, loff = F(off), F(aoff if aoff is not None else off), F(loff if loff is not None else off); neckoff = F(neckoff if neckoff is not None else off); R, ys = [], []
     for y in torso: r = B.hang(y, off(y), drape) if B else torso_ring(y, off(y)); R.append(m.ring(r, [torso_w(y, p[0]) for p in r])); ys.append(y)
-    for y in neck: r = B.ring(y, neckoff(y), neck=True) if B else torso_ring(y, neckoff(y), neck=True); R.append(m.ring(r, [torso_w(y, p[0]) for p in r])); ys.append(y)
+    for y in neck:
+        if isinstance(y, tuple): r = [B.neck(math.pi / 2 - a, y[0], y[1]) for a in A12]; R.append(m.ring(r, "chest")); ys.append(9); continue    # (height over the foot of the neck, distance)
+        r = B.ring(y, neckoff(y), neck=True) if B else torso_ring(y, neckoff(y), neck=True); R.append(m.ring(r, [torso_w(y, p[0]) for p in r])); ys.append(y)
     hole = [k for k in range(len(ys) - 1) if arms and ys[k] >= LO - .01 and ys[k + 1] <= HI + .01]
     for k in range(len(R) - 1):
         for i in range(12):
