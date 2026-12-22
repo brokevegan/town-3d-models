@@ -1,0 +1,12 @@
+{
+ "name": "town-build-schule-f63db",
+ "id": "1797982404",
+ "exit": 0,
+ "seconds": 12,
+ "files": [
+  "design/blender/town/heads/schule.json",
+  "js/town/assets/town/schule.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/schule.near.bin"
+ ]
+}
