@@ -5,7 +5,7 @@
   far head 2 584
   far head 3 168
 written kB [435, 147] face sets 75 triangles [9440, 3674]
-time 21.0
+time 22.5
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
