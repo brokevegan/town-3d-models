@@ -29,8 +29,9 @@ FACES = {
     "smile": {E_ + "mouth-corner-puller": .75, E_ + "eye-left-slit": .18, E_ + "eye-right-slit": .18, "cheek/l-cheek-volume-incr": .18}, "grin": {E_ + "mouth-corner-puller": .80, E_ + "mouth-parling": .60, E_ + "eye-left-slit": .30, E_ + "eye-right-slit": .30, "cheek/l-cheek-volume-incr": .25}, "laugh": {E_ + "mouth-corner-puller": .85, E_ + "mouth-open": .45, E_ + "mouth-parling": .40, E_ + "eye-left-slit": .40, E_ + "eye-right-slit": .40, "cheek/l-cheek-volume-incr": .30},
     "frown": {E_ + "mouth-depression": .70}, "aa": {E_ + "mouth-open": .42}, "oo": {E_ + "mouth-pursing": .70, E_ + "mouth-open": .12}, "ee": {E_ + "mouth-retraction": .50, E_ + "mouth-parling": .55}, "oh": {E_ + "mouth-open": .45, E_ + "mouth-pursing": .45}, "smirk": {E_ + "mouth-corner-puller": .80}, "press": {E_ + "mouth-compression": .70},
     "brow_up": {E_ + "eyebrows-left-up": .80, E_ + "eyebrows-right-up": .80}, "brow_down": {E_ + "eyebrows-left-down": .80, E_ + "eyebrows-right-down": .80}, "brow_sad": {E_ + "eyebrows-left-inner-up": .85, E_ + "eyebrows-right-inner-up": .85}, "brow_one": {E_ + "eyebrows-left-up": 1.0}, "blink_l": {E_ + "eye-left-closure": 1.0}, "blink_r": {E_ + "eye-right-closure": 1.0}}
+EARS = {"small": {"ears/l-ear-scale-decr": .55}, "big": {"ears/l-ear-scale-incr": .60, "ears/l-ear-wing-incr": .40}, "long": {"ears/l-ear-scale-vert-incr": .60, "ears/l-ear-lobe-incr": .50}}
 WHO = ["fem", "masc", "kid", "elder", "heavy", "slim", "strong"]
-GROUPS = (("face", FACE_SHAPES), ("nose", NOSES), ("eyes", EYES), ("mouth", MOUTHS), ("x", FACES))
+GROUPS = (("face", FACE_SHAPES), ("nose", NOSES), ("eyes", EYES), ("mouth", MOUTHS), ("ears", EARS), ("x", FACES))
 
 # ---------- the net ----------
 def hits(o, d, P, T, far=9.):
@@ -43,13 +44,18 @@ def hits(o, d, P, T, far=9.):
 tris = lambda F: np.array([(f[0], f[i], f[i + 1]) for f in F for i in range(1, len(f) - 1)])
 BS, BA = 20, [0, 9, 17, 25, 29, 42, 58, 80]      # the eyeball: points round it, rings (degrees)
 class Net:
-    """n points: first those of the base head (s.src = their numbers there), then two eyeballs of our own."""
+    """n points: first those of the base (s.src = their numbers there), then two eyeballs of our own.
+    faces: (points, slot); slot "ghost" = one more row down the neck, never drawn, only there so that the light runs on over the seam."""
     def __init__(s):
-        D = mh.data(); P, X = mh.people()["mean"]; G = D["groups"]; W = D["W"]; hw = W[:, BI["head"]] + W[:, BI["tail"]]; s.P = P
-        body = [f for f in G["body"] if all(hw[i] > .5 for i in f)]; teeth = G["helper-upper-teeth"] + G["helper-lower-teeth"]; tongue = G["helper-tongue"]; use = sorted({i for f in body + teeth + tongue for i in f}); s.src = np.array(use); at = {j: i for i, j in enumerate(use)}; m = lambda F: [tuple(at[i] for i in f) for f in F]
-        s.faces = [(f, "skin") for f in m(body)]; s.nskin = len(body); X0 = (P[s.src] - O) / HEAD_K; T = tris([f for f, _ in s.faces]); N = np.zeros_like(X0)
+        D = mh.data(); P, X = mh.people()["mean"]; G = D["groups"]; W = D["W"]; hw = W[:, BI["head"]] + W[:, BI["tail"]]; s.P = P; grp = lambda *k: [f for q in k for f in G[q]]
+        body = [f for f in G["body"] if all(hw[i] > .5 for i in f)]; on = {i for f in body for i in f}; ghost = [f for f in G["body"] if any(i in on for i in f) and not all(hw[i] > .5 for i in f)]
+        teeth, tongue, lash = grp("helper-upper-teeth", "helper-lower-teeth"), grp("helper-tongue"), grp("helper-l-eyelashes-2", "helper-r-eyelashes-2"); use = sorted({i for f in body + ghost + teeth + tongue + lash for i in f}); s.src = np.array(use); at = {j: i for i, j in enumerate(use)}; m = lambda F: [tuple(at[i] for i in f) for f in F]
+        s.faces = [(f, "skin") for f in m(body)]; s.nskin = len(body); s.neck = 1 - hw[s.src]; X0 = (P[s.src] - O) / HEAD_K; T = tris([f for f, _ in s.faces]); N = np.zeros_like(X0)
         for f, _ in s.faces: q = X0[list(f)]; n = np.cross(q[2] - q[0], q[-1] - q[1]); N[list(f)] += n
-        s.N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); mouth = X0[[at[i] for i in sorted({i for f in teeth for i in f})]]; mid = mouth.mean(axis=0); s.teeth_mid = mid
+        s.N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); s.nb = {}
+        for f, _ in s.faces:
+            for i in range(len(f)): s.nb.setdefault(f[i], set()).add(f[i - 1]); s.nb.setdefault(f[i - 1], set()).add(f[i])
+        e = mh.delta({"ears/l-ear-scale-incr": 1.0})[s.src]; s.ears = {i for i in np.where(np.abs(e).max(axis=1) > .004)[0].tolist() if i in s.nb}; s.rim = sorted({at[i] for f in ghost for i in f if i in on})
         # inside of the mouth: points that no direction from outside reaches, joined to the ones behind the teeth
         near = np.where((np.abs(X0[:, 0]) < .20) & (X0[:, 1] > .02) & (X0[:, 1] < .34) & (X0[:, 2] > -.12) & (np.abs(N).sum(1) > 0))[0]; hid = np.ones(len(near), bool)
         for d in ((0, 0, 1), (.5, 0, .85), (-.5, 0, .85), (0, .5, .85), (0, -.5, .85), (0, -.9, .4), (.9, 0, .3), (-.9, 0, .3)):
@@ -61,7 +67,7 @@ class Net:
         seed = min((i for i in hid if abs(X0[i, 0]) < .02 and .1 < X0[i, 1] < .22), key=lambda i: abs(X0[i, 2] - .312)); todo, s.inner = [seed], {seed}
         while todo:
             for j in nb[todo.pop()] - s.inner: s.inner.add(j); todo.append(j)
-        s.faces = [(f, "maw" if sum(i in s.inner for i in f) >= 2 else "skin") for f, _ in s.faces] + [(f, "teeth") for f in m(teeth)] + [(f, "maw") for f in m(tongue)]; s.tongue = {at[i] for f in tongue for i in f}; s.tth = [sorted({at[i] for f in G[k] for i in f}) for k in ("helper-upper-teeth", "helper-lower-teeth")]
+        s.faces = [(f, "maw" if sum(i in s.inner for i in f) >= 2 else "skin") for f, _ in s.faces] + [(f, "teeth") for f in m(teeth)] + [(f, "maw") for f in m(tongue)] + [(f, "lash") for f in m(lash)] + [(f, "ghost") for f in m(ghost)]; s.tongue = {at[i] for f in tongue for i in f}; s.tth = [sorted({at[i] for f in G[k] for i in f}) for k in ("helper-upper-teeth", "helper-lower-teeth")]; s.lash = sorted({at[i] for f in lash for i in f})
         s.eye_src = [np.array(sorted({i for f in G[f"helper-{c}-eye"] for i in f})) for c in "lr"]; s.balls = []; base = len(use)
         for k in range(2):
             ids = [base] + [base + 1 + (r - 1) * BS + i for r in range(1, len(BA)) for i in range(BS)]; s.balls.append(ids); g = lambda r, i: ids[0] if r == 0 else ids[1 + (r - 1) * BS + i % BS]
@@ -69,8 +75,7 @@ class Net:
             for r in range(2, len(BA)):
                 for i in range(BS): s.faces.append(((g(r, i), g(r, i + 1), g(r - 1, i + 1), g(r - 1, i)), "eye"))
             base += len(ids)
-        s.n = base; s.X0 = s.with_balls(P); s.rim = sorted({i for f in body for i in f if hw[i] < .62})
-        s._features()
+        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.X0 = s.with_balls(P); s._features()
     def ball(s, k, P):
         """Our eyeball where the base's eye helper is, for people points P (body units) -> head units."""
         E = P[s.eye_src[k]]; c = (E.max(axis=0) + E.min(axis=0)) / 2; r = np.ptp(E, axis=0).mean() / 2 / HEAD_K; c = (c - O) / HEAD_K; o = []
@@ -84,6 +89,20 @@ class Net:
         for q in range(2):   # a larger or smaller eye
             i = s.eye_src[q]; P = mh.data()["V"][i]; c = P.mean(axis=0); g = ((P + D[i] - (P + D[i]).mean(axis=0)) * (P - c)).sum() / ((P - c) ** 2).sum() - 1; B = s.X0[s.balls[q]]; e[q] += (B - B.mean(axis=0)) * g * [1, 1, 1]
         return np.vstack([X, *e])
+    def person(s, name):
+        """One of the people of mh.py: the turn-and-stretch of the whole head H (4x3: x, y, z, 1 -> body units), and what its points do beyond that."""
+        X = s.with_balls(mh.people()[name][0]); k = [i for i in s.nb if i not in s.inner and i not in s.ears and X0[i, 1] > .30]; A = np.hstack([O + X0[k] * HEAD_K, np.ones((len(k), 1))]); H = np.linalg.lstsq(A, O + X[k] * HEAD_K, rcond=None)[0]; B = np.vstack([H.T, [0, 0, 0, 1]]); R = np.hstack([O + X * HEAD_K, np.ones((len(X), 1))]) @ np.linalg.inv(B).T; return H, (R[:, :3] - O) / HEAD_K - X0
+    def flat_ears(s):
+        """Ears pressed against the head, for hair and hats that cover them."""
+        D_ = np.zeros_like(s.X0); E = np.array(sorted(s.ears)); ed = [i for i in E if any(j not in s.ears for j in s.nb[i])]; r = np.abs(X0[ed, 0]).mean()
+        D_[E, 0] = -np.sign(X0[E, 0]) * np.maximum(0, np.abs(X0[E, 0]) - r) * .80; return D_
+    def blink(s, k):
+        """Closes eye k completely, also when it is larger than a real one, and keeps the lid outside the ball."""
+        M = s.moves({E_ + ("eye-left-closure", "eye-right-closure")[k]: 1.0}); c = s.eye_c[k]; r = np.ptp(s.X0[s.balls[k]][:, 0]) / 2; lid = np.array(sorted({i for i in s.nb if np.hypot(*(X0[i, :2] - c[:2])) < .10 and X0[i, 2] > c[2] + r * .3})); top = lid[M[lid, 1] < M[lid, 1].min() * .8]; gap = lambda X: np.mean(np.sort(X[top, 1])[:3]) - s.low_lid(k); g0, g1 = gap(X0), gap(X0 + M); f = max(1, min(1.8, g0 / max(g0 - g1, 1e-6))); M = M * f
+        q = X0 + M - c; d = np.linalg.norm(q, axis=1); w = np.array([i for i in list(s.nb) + s.lash if abs(M[i]).max() > .002 and d[i] < r * 1.035 and q[i, 2] > 0], int)
+        if len(w): M[w] += q[w] / d[w][:, None] * (r * 1.035 - d[w])[:, None]
+        return M
+    def low_lid(s, k): return float(np.min(s.lids[k][:, 1]))
     def _features(s):
         """Where eyes, lips, nose lie on this head, as lines of points: the painter needs them."""
         X = s.X0; vis = np.array(sorted({i for f, sl in s.faces if sl == "skin" for i in f if i not in s.inner})); s.lids, s.eye_c = [], []; T = tris([f for f, sl in s.faces[:s.nskin]])
@@ -92,22 +111,30 @@ class Net:
             for i in range(n):
                 a = pi - 2 * pi * i / n; R = np.linspace(.004, .100, m); o = np.column_stack([c[0] + np.cos(a) * sg * R, c[1] + np.sin(a) * R, np.full(m, 1.0)]); z = 1.0 - hits(o, np.tile([0, 0, -1.], (m, 1)), X, near); ball = c[2] + np.sqrt(np.maximum(0, r * r - R * R)); j = np.where((z > ball - .001) & (z > -5))[0]; j = j[0] if len(j) else m - 1; L.append((o[j][0], o[j][1], z[j] if z[j] > -5 else ball[j]))
             L = np.array(L); L = (np.roll(L, 1, 0) + 2 * L + np.roll(L, -1, 0)) / 4; s.lids.append(L)
-        mo = s.moves({E_ + "mouth-open": 1.0}); lipf = {k for k in (i for i in vis) if True}; import json, gzip
-        F = mh.data()["groups"]; allf = []; [allf.append(f) for f in F["body"]]; lip = {int(i) for i in json.load(gzip.open(mh.at("uv_layers", "lips_solid.json.gz")))}; at = {j: i for i, j in enumerate(s.src)}; s.lipv = sorted({at[i] for k in lip if k < len(allf) for i in allf[k] if i in at}); lv = np.array([i for i in s.lipv if i not in s.inner]); low = mo[lv, 1] < mo[lv, 1].min() * .45; U, Lw = X[lv[~low]], X[lv[low]]
-        w = np.abs(X[lv, 0]).max() * .985; n = 28; ed, li = [], []
-        def at_x(P, x, f, r=.016): k = np.abs(P[:, 0] - x) < r; return f(P[k, 1]) if k.any() else None
-        ymid = np.median(X[lv, 1])
-        for i in range(n):
-            t = i if i < n // 2 else n - i; x = -math.cos(pi * t / (n // 2)) * w; top = i < n // 2; a = at_x(U, x, np.max); b = at_x(Lw, x, np.min); c1 = at_x(U, x, np.min); c2 = at_x(Lw, x, np.max); m_ = np.mean([v for v in (c1, c2) if v is not None]) if (c1 is not None or c2 is not None) else ymid; e = (a if top else b); ed.append((x, m_ if e is None or abs(x) > w * .985 else e)); li.append((x, m_))
-        s.lip_edge, s.lip_line = np.array(ed), np.array(li); s.mouth_y = float(np.mean(li, axis=0)[1]); nose = X[vis][np.abs(X[vis][:, 0]) < .02]; tip = nose[np.argmax(nose[:, 2])]; s.tip = tip
-        base_ = nose[(nose[:, 1] < tip[1] - .01) & (nose[:, 1] > s.mouth_y + .04)]; s.nose_base = float(base_[np.argmin(np.abs(base_[:, 2] - (tip[2] - .10))), 1]) if len(base_) else float(tip[1] - .04)
-        ri = nose[(nose[:, 1] > s.eye_c[0][1] + .02) & (nose[:, 1] < s.eye_c[0][1] + .2)]; s.brow_y = float(ri[np.argmax(ri[:, 2]), 1]) if len(ri) else s.eye_c[0][1] + .09
+        # rings of points round the mouth: 2 lies where the lips meet, 7 is the border of the lips
+        ring, cur, R = set(s.inner), {i for i in s.inner if X[i, 2] > .29 and X[i, 1] < .19}, []; ring |= cur
+        for _ in range(8): cur = {j for i in cur for j in s.nb[i] if j not in ring}; ring |= cur; R.append(cur)
+        s.lipv = sorted(set().union(*R[1:7])); my = np.mean([X[i, 1] for i in R[1] if abs(X[i, 0]) < .004])
+        def loop(P, n=28):  # from the figure's right corner over the top to the left one and back below
+            P = X[list(P)]; w = np.abs(P[:, 0]).max(); a = np.arctan2((P[:, 1] - my) * 2.2, P[:, 0]); o = np.argsort(a); a, P = a[o], P[o]; t = [pi - 2 * pi * i / n for i in range(n)]; t = [v if v <= pi else v - 2 * pi for v in t]; return np.column_stack([np.interp(t, np.r_[a - 2 * pi, a, a + 2 * pi], np.tile(P[:, c], 3)) for c in range(3)])
+        s.lip_edge = loop(R[6]); s.lip_line = loop(R[1]); s.mouth_y = float(my); nose = X[vis][np.abs(X[vis][:, 0]) < .02]; tip = nose[np.argmax(nose[:, 2])]; s.tip = tip
+        below = nose[(nose[:, 1] < tip[1]) & (nose[:, 1] > s.mouth_y + .06)]; s.nose_base = float(below[np.argmin(np.abs(below[:, 2] - (tip[2] - .045))), 1])
+        ri = nose[(nose[:, 1] > s.eye_c[0][1] + .02) & (nose[:, 1] < s.eye_c[0][1] + .2)]; s.brow_y = float(s.eye_c[0][1] + .095)
         z = lambda y: np.interp(y, [v for v, _ in sorted((v[1], v[2]) for v in nose)], [v for _, v in sorted((v[1], v[2]) for v in nose)]); s.zfront = z
 NET = Net(); X0 = NET.X0
+MOVES = {}
+def moves(name):
+    """The moves of one set, by its name in the app: "nose:snub", "x:smile", "who:kid" …"""
+    if name not in MOVES:
+        g, k = name.split(":"); D_ = NET.person(k)[1] if g == "who" else NET.flat_ears() if name == "ears:flat" else NET.blink(0 if k == "blink_l" else 1) if k[:5] == "blink" else NET.moves(dict(GROUPS)[g][k])
+        if k in ("grin", "laugh", "aa", "ee", "oh"): pass
+        MOVES[name] = D_
+    return MOVES[name]
+ALL = [g + ":" + k for g, t in GROUPS for k, v in t.items() if v] + ["ears:flat"] + ["who:" + k for k in WHO]
 def points(sets=()):
     """The net for a list of (group:id, weight)."""
-    X = X0.copy(); G = dict(GROUPS)
-    for name, w in sets: g, k = name.split(":"); X = X + w * NET.moves(G[g][k])
+    X = X0.copy()
+    for name, w in sets: X = X + w * moves(name) if name in ALL else X
     return X
 
 # ---------- the face picture: ±90 degrees round and heights -.08 … .90 fill its upper 80 %; below lie the eye, teeth and plain colours ----------
@@ -127,8 +154,8 @@ def net_uv():
             for i in range(BS if q else 1): t = 2 * pi * i / BS; U[ids[k]] = (.10 + math.cos(t) * r * .092, .90 - math.sin(t) * r * .092); k += 1
     return U
 def lines():
-    """Eyelid edges (from the inner corner over the top), lip border and mouth line as places on the picture."""
-    z = lambda x, y: NET.zfront(y) - .9 * x * x; L = [[pic(p) for p in l] for l in NET.lids]; return dict(lids=L, lip=[pic((x, y, z(x, y))) for x, y in NET.lip_edge], line=[pic((x, y, z(x, y))) for x, y in NET.lip_line])
+    """Eyelid edges (from the outer … over the top), lip border and mouth line as places on the picture."""
+    return dict(lids=[[pic(p) for p in l] for l in NET.lids], lip=[pic(p) for p in NET.lip_edge], line=[pic(p) for p in NET.lip_line])
 def surface():
     """Per point: roughness and shade (0..1): wet lips, dark mouth."""
     ro, sh = np.full(NET.n, .47), np.ones(NET.n); lip = set(NET.lipv)
@@ -138,3 +165,49 @@ def surface():
     for b in NET.balls: ro[b] = .055
     return ro, sh
 def far_faces(): return [f for f, s in NET.faces[:NET.nskin] if s == "skin"]
+
+# ---------- fewer triangles for people further away: points are only left out, never moved, so every set still fits ----------
+def fewer(F, X, n, keep):
+    """F: triangles, n: how many should stay, keep(i) -> 0 (free) … 1 (must stay). -> triangles"""
+    import heapq
+    F = [tuple(f) for f in F]; at = {}; Q = {}; alive = [True] * len(F); cnt = {}
+    for k, f in enumerate(F):
+        nn = np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]]); ar = np.linalg.norm(nn); v = np.append(nn / max(ar, 1e-12), 0); v[3] = -v[:3] @ X[f[0]]; q = np.outer(v, v) * ar
+        for i in f: at.setdefault(i, set()).add(k); Q[i] = Q.get(i, np.zeros((4, 4))) + q
+        for i in range(3): e = frozenset((f[i], f[i - 1])); cnt[e] = cnt.get(e, 0) + 1
+    fix = {i for e, c in cnt.items() if c != 2 for i in e} | {i for i in at if keep(i) >= 1}; left, h = len(F), []
+    nbs = lambda i: {j for k in at[i] for j in F[k]} - {i}
+    def push(u):
+        if u in fix: return
+        best = None
+        for v in nbs(u): p = np.append(X[v], 1); c = float(p @ Q[u] @ p) * (1 + 30 * keep(u)) + 1e-9 * np.linalg.norm(X[u] - X[v]) * (1 + 30 * keep(u)); best = min(best, (c, u, v)) if best else (c, u, v)
+        if best: heapq.heappush(h, best)
+    for u in at: push(u)
+    while left > n and h:
+        c, u, v = heapq.heappop(h)
+        if not at.get(u) or v not in nbs(u) or len(nbs(u) & nbs(v)) != 2: continue
+        bad = False; new = []
+        for k in at[u]:
+            f = F[k]
+            if v in f: continue
+            g = tuple(v if i == u else i for i in f); a = np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]]); b = np.cross(X[g[1]] - X[g[0]], X[g[2]] - X[g[0]])
+            if a @ b < .45 * np.linalg.norm(a) * np.linalg.norm(b): bad = True; break
+            new.append((k, g))
+        if bad: heapq.heappush(h, (c * 8 + 1e-7, u, v)) if c < .1 else None; continue
+        for k in list(at[u]):
+            if v in F[k]:
+                for i in F[k]: at[i].discard(k)
+                alive[k] = False; left -= 1
+        for k, g in new: F[k] = g; at[v].add(k)
+        at[u] = set(); Q[v] = Q[v] + Q[u]
+        for w in nbs(v) | {v}: push(w)
+    return [f for f, a in zip(F, alive) if a]
+def triangles(level):
+    """(points, slot) of the net at level 0 (everything) or 1 (about 3600); the ghost row comes last."""
+    T = [((f[0], f[i], f[i + 1]), s) for f, s in NET.faces for i in range(1, len(f) - 1)]
+    if level:
+        care = np.zeros(NET.n); care[list(set(NET.lipv) | set(NET.rim))] = 1
+        for c in NET.eye_c: care = np.maximum(care, np.clip(1.6 - np.hypot(X0[:, 0] - c[0], X0[:, 1] - c[1]) / .085, 0, .9) * (X0[:, 2] > c[2] - .02))
+        nose = np.linalg.norm(X0 - (NET.tip - [0, .02, .05]), axis=1); care = np.maximum(care, np.clip(1.3 - nose / .12, 0, .5)); care[sorted(NET.ears)] = np.maximum(care[sorted(NET.ears)], .06); sk = fewer([f for f, s in T if s == "skin"], X0, 2350, lambda i: care[i]); mw = fewer([f for f, s in T if s == "maw"], X0, 420, lambda i: 0); T = [(f, "skin") for f in sk] + [(f, "maw") for f in mw] + [t for t in T if t[1] not in ("skin", "maw")]
+    return [t for t in T if t[1] != "ghost"], [t for t in T if t[1] == "ghost"]
+
