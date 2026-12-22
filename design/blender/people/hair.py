@@ -68,12 +68,12 @@ class Hair:
         """Hangs on from the last point. end: body units above the chin; close: how much it is drawn to the neck; curl: the tips turn in."""
         p = P[-1]; a = math.atan2(p[0], p[2] - s.AX); r0 = math.hypot(p[0], p[2] - s.AX); y0 = y = p[1] - CHIN; L = []; last = r0; sg = 1 if a > 0 else -1
         while y > end + step * .4 and len(L) < 40:
-            y = max(end, y - step); a += drift * step * sg; b = s.around(a, y) + lift; r = max(b, lerp(r0, min(r0, b), close * smooth(0, .75, y0 - y)))
+            y = max(end, y - step); a += drift * step * sg; b = s.around(a, y) + lift + .050 * smooth(.04, -.08, y); r = max(b, lerp(r0, min(r0, b), close * smooth(0, .75, y0 - y)))
             if b > last + .075 and abs(math.sin(a)) > .6: break      # it has reached the shoulder
             last = r; L.append([a, y, r])
         n = len(L)
         for _ in range(2):
-            for i in range(1, n - 1): L[i][2] = max(s.around(L[i][0], L[i][1]) + lift * .8, (L[i - 1][2] + 2 * L[i][2] + L[i + 1][2]) / 4)
+            for i in range(1, n - 1): L[i][2] = max(s.around(L[i][0], L[i][1]) + lift * .8 + .045 * smooth(.04, -.08, L[i][1]), (L[i - 1][2] + 2 * L[i][2] + L[i + 1][2]) / 4)
         return list(P) + [V3(math.sin(a) * (r - curl * smooth(.6, 1, (i + 1) / n)), CHIN + y, s.AX + math.cos(a) * (r - curl * smooth(.6, 1, (i + 1) / n))) for i, (a, y, r) in enumerate(L)]
     def fringe(s, line, way, a=1.25, n=64, tone=.80):
         """Fine short hair along the hairline, tips towards the face, so that it never ends in a hard edge. way(t): direction the hair is combed in."""

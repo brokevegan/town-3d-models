@@ -62,7 +62,7 @@ def shirt(B, q):
 def jeans(B, q):
     """Straight jeans with a waistband, back pockets and turned hems."""
     T = [2.90, 3.04, 3.20, 3.36, 3.46] if q < 3 else [2.90, 3.40]; L = [2.66, 2.36, 2.06, 1.84, 1.66, 1.46, 1.16, .84, .54, .34, .24] if q < 2 else [2.5, 1.95, 1.66, 1.2, .3] if q < 3 else [1.66, .3]
-    m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .085, smooth(1.9, .5, y)), slot="bottom", drape=0, crotch=2.84)
+    m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .098, smooth(1.9, .4, y)), slot="bottom", drape=0, crotch=2.84)
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.10 and a[2] == "torso" else a[2]))
     if q < 2: m.hem(.016, .05)
