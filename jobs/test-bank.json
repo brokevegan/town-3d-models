@@ -1,0 +1,7 @@
+{
+ "id": "1797980841",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "bank"
+ ]
+}

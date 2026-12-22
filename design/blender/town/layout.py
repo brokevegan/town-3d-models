@@ -3,10 +3,14 @@ SIZE_B, SIZE_L = (1024, 1024), (2048, 2048)
 SIGNS = [("baeckerei", "Bäckerei"), ("cafe", "Café"), ("eisdiele", "Eisdiele"), ("friseur", "Friseur"),
          ("gasthaus", "Gasthaus"), ("sandwich", "Imbiss"), ("rathaus", "Rathaus"), ("schule", "Schule"),
          ("buecherei", "Bücherei"), ("bahnhof", "Bahnhof"), ("kiosk", "Kiosk"), ("markt", "Wochenmarkt"),
-         ("foerster", "Försterhaus"), ("muehle", "Mühle"), ("bauernhof", "Bauernhof"), ("spielplatz", "Spielplatz")]
-B = {f"sign:{k}": ((i % 4) * 256, (i // 4) * 64, 256, 64) for i, (k, _) in enumerate(SIGNS)}
-for i in range(8): B[f"win:{i}"] = (i * 128, 256, 128, 128)
-for i, n in enumerate(["brot", "cafe", "eis", "buch", "friseur", "imbiss", "klasse", "bahn"]): B[f"shop:{n}"] = ((i % 4) * 256, 384 + (i // 4) * 128, 256, 128)
+         ("foerster", "Försterhaus"), ("muehle", "Mühle"), ("bauernhof", "Bauernhof"), ("spielplatz", "Spielplatz"),
+         ("sandwichladen", "Sandwichladen"), ("biergarten", "Biergarten"), ("blumen", "Blumen"), ("obst", "Obst & Gemüse"), ("kaese", "Käse & Wurst")]
+B = {f"sign:{k}": ((i % 3) * 304, (i // 3) * 76, 304, 76) for i, (k, _) in enumerate(SIGNS)}
+for i, (n, h) in enumerate((("menu:eis", 128), ("menu:friseur", 128), ("offen", 64), ("menu:kiosk", 128))): B[n] = (920, (0, 130, 260, 326)[i], 96, h)
+# Rooms behind the windows (interiors.py): the layers "windows" and "shops", 1024 x 1024 each. The opening is the middle 80 % of its
+# picture; the rest shows when you look in from the side (the loader shifts the picture by its depth).
+W = {f"win:{i}": ((i % 4) * 256, (i // 4) * 512, 256, 512) for i in range(8)}
+for i, n in enumerate(["brot", "cafe", "eis", "buch", "friseur", "imbiss", "klasse", "bahn"]): W[f"shop:{n}"] = ((i % 2) * 512, (i // 2) * 256, 512, 256)
 x = 0
 for n, w in (("louvre", 64), ("heart", 64), ("dark", 64), ("lead", 64), ("clock", 128), ("menu", 96), ("poster1", 80), ("poster2", 80), ("times", 128), ("map", 128), ("menu2", 96)):
     B[n] = (x, 640, w, 128); x += w

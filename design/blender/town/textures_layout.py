@@ -7,4 +7,4 @@ LAYERS = {n: dict(i=i, size=s, **o) for i, (n, s, o) in enumerate([
     ("shingle", 1.0, dict(tint=1, grid=(12, 10))), ("stonewall", 1.0, dict(hi=1024)), ("ashlar", 1.0, {}), ("brick", .72, dict(grid=(7, 20))),
     ("cobble", 1.0, dict(hi=1024, grid=(14, 14))), ("paving", 1.0, {}), ("bark", .55, {}), ("painted", .60, dict(tint=1)),
     ("metal", .50, dict(tint=1)), ("straw", .60, {}), ("grass", .75, {}), ("soil", 1.0, {}),
-    ("gravel", 1.0, {}), ("rock", .90, {}), ("art", 1.0, dict(drawn=1)), ("windows", 1.0, dict(drawn=1))])}
+    ("gravel", 1.0, {}), ("rock", .90, {}), ("art", 1.0, dict(drawn=1)), ("windows", 1.0, dict(drawn=1)), ("shops", 1.0, dict(drawn=1))])}

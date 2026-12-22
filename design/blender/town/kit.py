@@ -43,7 +43,7 @@ STONE, STONE2, WOOD, DARKWOOD, OLDWOOD, WHITE, CLAY, SOOT = "#C9BEA8", "#A79E8E"
 BRICK = "#FFFFFF"      # stone, brick, soil and so on have their own colours: white = as painted
 METALS = {IRON: 4, ZINC: 5, LEAD: 5, GOLD: 6}      # finish of the metal colours
 FINISH = dict(dull=0, satin=1, varnish=2, glass=3, iron=4, zinc=5, brass=6, wet=7)
-NODARK = {"art", "cut", "leaf"}
+NODARK = {"art", "cut", "leaf", "windows", "shops"}
 
 class Kit:
     def __init__(k, lod=0, seed=1):
@@ -97,16 +97,19 @@ class Kit:
     @staticmethod
     def cell(name, u0=0, v0=0, u1=1, v1=1):
         """Corners of a drawn picture (bottom left, bottom right, top right, top left)."""
-        x, y, w, h = (layout.B if name in layout.B else layout.L)[name]; e = 1.2 if name in layout.B else 4
+        if name in layout.W: x, y, w, h = layout.W[name]; x, y, w, h, e = x + w * .1, y + h * .1, w * .8, h * .8, 0
+        else: x, y, w, h = (layout.B if name in layout.B else layout.L)[name]; e = 1.2 if name in layout.B else 4
         X0, X1, Y0, Y1 = x + e + (w - 2 * e) * u0, x + e + (w - 2 * e) * u1, y + h - e - (h - 2 * e) * v0, y + h - e - (h - 2 * e) * v1
         return [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
+    @staticmethod
+    def sheet(name, surf="art"): return ("shops" if name.startswith("shop") else "windows") if name in layout.W and surf == "art" else surf   # rooms have their own layers
     def _surf(k, color, surf):   # metal colours bring their own surface and shine
         return ("metal", METALS[color]) if color in METALS and surf not in NODARK else (surf, None)
     # ----- simple shapes -----
-    def quad(k, pts, name, color="#FFFFFF", surf="art", **o): k.poly(pts, k.cell(name) if isinstance(name, str) else name, color, surf, **o)
+    def quad(k, pts, name, color="#FFFFFF", surf="art", **o): k.poly(pts, k.cell(name) if isinstance(name, str) else name, color, k.sheet(name, surf) if isinstance(name, str) else surf, **o)
     def pic(k, x, y, w, h, name, z=0, color="#FFFFFF", surf="art", crop=(0, 0, 1, 1), **o):
         """A drawn picture standing on a wall, centred on x, bottom at y."""
-        k.poly([(x - w / 2, y, z), (x + w / 2, y, z), (x + w / 2, y + h, z), (x - w / 2, y + h, z)], k.cell(name, *crop), color, surf, **o)
+        k.poly([(x - w / 2, y, z), (x + w / 2, y, z), (x + w / 2, y + h, z), (x - w / 2, y + h, z)], k.cell(name, *crop), color, k.sheet(name, surf), **o)
     def bar(k, p, q, w, h, color, surf="timber", up=(0, 0, 1), b=.007, wob=None, seg=.16, hide="", caps=True, keep=False, taper=1, grid=0):
         """A beam, post, board or block from p to q: w across, h along `up`, with worn round edges, a little crooked.
         The grain runs from p to q. hide: sides nobody sees, in its own frame (x along, y across, z up). wob: crookedness.
@@ -371,7 +374,7 @@ class Kit:
         pts = [(X0, Y0), (X1, Y0), (X1, Y1 - ar)]
         if ar: N = (12 if h["w"] > .4 else 8, 6, 4)[k.lod]; pts += [(h["x"] + h["w"] / 2 * math.cos(math.pi * i / N), Y1 - ar + ar * math.sin(math.pi * i / N)) for i in range(1, N)]
         pts.append((X0, Y1 - ar))
-        with k.having(finish=finish): k.poly([(p[0], p[1], dp) for p in pts], [uv(*p) for p in pts], color, surf, (0, 0, 1))
+        with k.having(finish=finish): k.poly([(p[0], p[1], dp) for p in pts], [uv(*p) for p in pts], color, k.sheet(name, surf), (0, 0, 1))
     def win(k, x, y, w, h, look=None, arch=0, frame="#E9E3D4", trim=None, sill=STONE, shutters=None, box=None, bars=(1, 1), depth=.065, leaf="louvre", tw=.034, hood=False, t=.020, trimsurf=None):
         """A window: x middle, y bottom edge. look: which view (0-7) or a picture name. trim: colour of a surround (stone or wood).
         shutters: colour. box: "red" or "mix" flowers. bars: panes across and up. Returns a hole for k.wall()."""
@@ -484,7 +487,7 @@ class Kit:
         N = 12 if k.near else 6; pts = [(x + rx * math.cos(math.pi * i / N), y + ry * math.sin(math.pi * i / N), z) for i in range(N + 1)]
         if name:
             c = k.cell(name); uvs = [(c[0][0] + (c[1][0] - c[0][0]) * ((p[0] - x) / rx * .5 + .5), c[0][1] + (c[3][1] - c[0][1]) * (.3 + .5 * (p[1] - y) / ry)) for p in pts]
-            with k.having(finish="glass"): k.poly(pts, uvs, "#FFFFFF", "art", (0, 0, 1))
+            with k.having(finish="glass"): k.poly(pts, uvs, "#FFFFFF", k.sheet(name), (0, 0, 1))
         else: k.poly(pts, [(p[1] / .8, -p[0] / .8) for p in pts], color, "planks", (0, 0, 1))
     def walllamp(k, x, y, s=1):
         """A small iron lantern on a scrolled bracket."""

@@ -10,7 +10,7 @@ from mathutils import Vector
 import kit, registry, layout
 from textures_layout import LAYERS
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "js", "town", "assets", "town")); HEADS = os.path.join(HERE, "heads"); os.makedirs(OUT, exist_ok=True); os.makedirs(HEADS, exist_ok=True)
-SHEET = {"art": layout.SIZE_B, "cut": layout.SIZE_B, "leaf": layout.SIZE_L}; KIND = {"cut": 1, "leaf": 2}; MOSSY = {"rooftile": 1.0, "shingle": .9, "stonewall": .75, "ashlar": .6, "paving": .7, "cobble": .5, "rock": 1.0, "straw": .7, "brick": .35, "planks": .4, "timber": .3, "plaster": .25, "bark": .9}
+SHEET = {"windows": (1024, 1024), "shops": (1024, 1024), "art": layout.SIZE_B, "cut": layout.SIZE_B, "leaf": layout.SIZE_L}; KIND = {"cut": 1, "leaf": 2}; MOSSY = {"rooftile": 1.0, "shingle": .9, "stonewall": .75, "ashlar": .6, "paving": .7, "cobble": .5, "rock": 1.0, "straw": .7, "brick": .35, "planks": .4, "timber": .3, "plaster": .25, "bark": .9}
 POS = 7000
 
 def blocked(name, k):
@@ -76,7 +76,7 @@ def bake(k, a, lod):
                 x, y, z = p; ns = n3(x * 6, y * 6, z * 6, seed); dirt = max(0, 1 - y / .34) ** 1.6 * (.55 + .5 * ns) + (1 - A) * .30 + (.28 * max(0, n3(x * 17, y * 1.3, z * 17, 3)) if abs(n[1]) < .4 else 0); moss = 0
                 if surf in MOSSY: up = min(1, max(0, n[1] + .15)); patch = .5 + .5 * n3(x * 2.6, y * 2.6, z * 2.6, seed + 9); moss = MOSSY[surf] * (up * (.20 + .80 * patch) * .72 + max(0, 1 - y / .20) * patch * .55 + (1 - A) * .22 * patch)
                 b3 = (q16(dirt * di), q16(moss * mo), q16(wear[i]))
-                if surf == "art": b3 = (q16(dirt * di * .5), 0, 0)
+                if surf in ("art", "windows", "shops"): b3 = (q16(dirt * di * .5), 0, 0)
             vert = (tuple(round(c * POS) for c in p), tuple(round(c * 127) for c in n), (round(t[0]), round(t[1])), s, round(max(0, min(1, A)) * 63) * 4, lay + 32 * fin, *b3); j = part["v"].get(vert)
             if j is None: j = part["v"][vert] = len(part["V"]); part["V"].append(vert)
             ids.append(j)

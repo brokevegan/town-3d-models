@@ -38,7 +38,9 @@ SIGN = {  # board, rim, letters, font, size, little emblem
     "buecherei": ("#6B2F35", "#D9B25F", "#F9E8C2", "Georgia", 34, "buch"), "bahnhof": ("#24508A", "#F3EDDD", "#FFFFFF", "Candara", 39, None),
     "kiosk": ("#D9543F", "#FFF1D2", "#FFF6DF", "Candara", 42, None), "markt": ("#F3E3BD", "#6E4522", "#4F2E12", "Georgia", 28, None),
     "foerster": ("#8A5E35", "#4B3019", "#FBE9C4", "Georgia", 27, None), "muehle": ("#EFE0BC", "#70502D", "#543615", "Georgia", 38, None),
-    "bauernhof": ("#A8402F", "#F3E3C4", "#FFF2D6", "Georgia", 29, None), "spielplatz": ("#F6C94F", "#3B7FB5", "#2B5E8A", "Segoe Print", 27, None)}
+    "bauernhof": ("#A8402F", "#F3E3C4", "#FFF2D6", "Georgia", 29, None), "spielplatz": ("#F6C94F", "#3B7FB5", "#2B5E8A", "Segoe Print", 27, None),
+    "sandwichladen": ("#E9D9AE", "#2F5B45", "#24513C", "Candara", 27, "brot"), "biergarten": ("#2C5240", "#C9A24A", "#F3E6C6", "Georgia", 31, "krug"), "blumen": ("#E6E3D2", "#56705C", "#3E5A45", "Gabriola", 47, "blume"),
+    "obst": ("#3F5A3E", "#D9C38A", "#F4EBCF", "Georgia", 25, None), "kaese": ("#EBD9A6", "#7A4A2E", "#5A3018", "Georgia", 25, None)}
 def emblem(k, x, y, c, c2):
     if k == "brezel": return f'<g transform="translate({x-21} {y-19}) scale(.35)">' + line("M89 69C80 64.6 68 53 60 47C52.8 41.6 47.5 26 38.5 26C28.5 26 21 42 21 60C21 82 37 101 60 101C83 101 99 82 99 60C99 42 91.5 26 81.5 26C72.5 26 67.2 41.6 60 47C52 53 40 64.6 31 69", c, 12) + "</g>"
     if k == "tasse": return path(f"M{x-13} {y-5}h22v8q0 9-11 9t-11-9z", c) + line(f"M{x+9} {y-2}q8 0 7 5t-8 4", c, 3) + line(f"M{x-15} {y+15}h27", c, 3) + line(f"M{x-6} {y-11}q-3-4 0-7M{x+2} {y-11}q-3-4 0-7", c, 2.4)
@@ -46,6 +48,7 @@ def emblem(k, x, y, c, c2):
     if k == "schere": return line(f"M{x-9} {y-16}L{x+6} {y+8}M{x+9} {y-16}L{x-6} {y+8}", c, 4) + f'<circle cx="{x-9}" cy="{y+12}" r="5" fill="none" stroke="{c2}" stroke-width="3.4"/><circle cx="{x+9}" cy="{y+12}" r="5" fill="none" stroke="{c2}" stroke-width="3.4"/>'
     if k == "krug": return rect(x - 11, y - 10, 19, 25, "#E9B442", 3) + ell(x - 2, y - 11, 13, 6, "#FFFDF4") + line(f"M{x+9} {y-5}q9 1 8 8t-8 7", "#E9B442", 4)
     if k == "brot": return ell(x, y + 6, 17, 6, "#C98A3A") + rect(x - 17, y - 1, 34, 5, "#5FA04A", 2) + rect(x - 16, y - 5, 32, 4, "#D9543F", 2) + path(f"M{x-17} {y-5}q17-20 34 0z", "#DDA24E")
+    if k == "blume": return "".join(ell(x + math.cos(a) * 9, y - 4 + math.sin(a) * 9, 6.4, 4.6, "#B4566C", 1, math.degrees(a)) for a in (i * 1.2566 for i in range(5))) + circ(x, y - 4, 5, "#D9A93A") + line(f"M{x} {y+6}v14M{x} {y+16}q8-1 10-7", c, 2.6)
     if k == "buch": return path(f"M{x} {y-8}q-10-6-18-2v20q9-4 18 2q9-6 18-2v-20q-9-4-18 2z", c) + line(f"M{x} {y-8}v20", c2, 2)
     return ""
 def sign(k, label):
@@ -188,6 +191,12 @@ def bits(n, w, h):
         o = rect(0, 0, w, h, "#7A5230") + rect(6, 6, w - 12, h - 12, "#2C3A38") + rect(6, 6, w - 12, 5, "#161D1C", 0, .6) + text(w / 2, 32, "Heute", 20, "#F7E9C2", "Segoe Print") + line(f"M20 39q28 5 56 0", "#E58A9A", 2)
         for i, s in enumerate(L_): o += f'<text x="14" y="{62+i*21}" font-size="11" font-family="Segoe Print" fill="#F3F0E6">{s}</text>' + f'<text x="{w-13}" y="{62+i*21}" font-size="11" text-anchor="end" font-family="Segoe Print" fill="#F6D98A">{(3,2,4)[i]} €</text>'
         return o
+    if n in ("menu:eis", "menu:friseur", "menu:kiosk"):
+        head, rows = {"menu:eis": ("Eis", (("1 Kugel", "1,50 €"), ("2 Kugeln", "2,80 €"), ("3 Kugeln", "4,00 €"))), "menu:friseur": ("Preise", (("Waschen", "5 €"), ("Schneiden", "20 €"), ("Färben", "40 €"))), "menu:kiosk": ("Kiosk", (("Wasser", "1 €"), ("Saft", "2 €"), ("Brezel", "2 €")))}[n]
+        o = rect(0, 0, w, h, "#6A4A33") + rect(5, 5, w - 10, h - 10, "#EFE6CF" if n != "menu:kiosk" else "#2C3A38"); ink, red = ("#3A2E26", "#A33B3F") if n != "menu:kiosk" else ("#F3F0E6", "#F6D98A"); o += text(w / 2, 32, head, 21, red, "Georgia", 'font-weight="bold"') + line(f"M18 40H{w-18}", red, 1.6)
+        for i, (a, b) in enumerate(rows): o += f'<text x="10" y="{61+i*21}" font-size="11.5" font-family="Candara" font-weight="bold" fill="{ink}">{a}</text><text x="{w-10}" y="{61+i*21}" font-size="11.5" text-anchor="end" font-family="Candara" font-weight="bold" fill="{ink}">{b}</text>'
+        return o
+    if n == "offen": return rect(0, 0, w, h, "#5A4030", 6) + rect(4, 4, w - 8, h - 8, "#E9DFC6", 4) + text(w / 2, 41, "Offen", 27, "#35603F", "Georgia", 'font-weight="bold"')
     if n == "poster1": return rect(0, 0, w, h, "#F4E8CC") + rect(5, 5, w - 10, h - 10, "#D9543F") + circ(40, 56, 24, "#F6C94F") + path("M22 104q18-52 36 0z", "#FFF1D2") + text(40, 26, "Fest", 20, "#FFF1D2", "Georgia", 'font-weight="bold"') + text(40, 118, "Samstag", 13, "#FFF1D2", "Candara", 'font-weight="bold"')
     if n == "poster2": return rect(0, 0, w, h, "#F7F2E2") + rect(5, 5, w - 10, h - 10, "#4E8FA8") + path("M5 92q20-34 36-10q14-26 34 4v37h-70z", "#5C9A5A") + circ(56, 38, 10, "#F6D98A") + text(40, 116, "Wandern", 14, "#FFFFFF", "Candara", 'font-weight="bold"')
     if n == "times":
@@ -218,15 +227,13 @@ def bits(n, w, h):
         return o
 def atlas_b():
     o = ""; lay = layout.B
-    for k, label in layout.SIGNS: o += cell(lay[f"sign:{k}"], sign(k, label))
-    for i in range(8): o += cell(lay[f"win:{i}"], window(i))
+    for k, label in layout.SIGNS: o += cell(lay[f"sign:{k}"], f'<g transform="scale({lay[f"sign:{k}"][2] / 256})">{sign(k, label.replace("&", "&amp;"))}</g>')
     for n, b in lay.items():
-        if n.startswith("shop:"): o += cell(b, shop(n[5:]))
-        elif n.startswith("fill:"): o += cell(b, produce(n[5:]))
+        if n.startswith("fill:"): o += cell(b, produce(n[5:]))
         elif n in ("white",): o += rect(b[0], b[1], b[2], b[3], "#FFFFFF")
         elif n == "metal": d, g = grad("#FFFFFF", "#A9AFB8"); o += cell(b, d + rect(0, 0, 32, 64, g))
         elif n == "lamp": o += cell(b, rect(0, 0, 32, 32, "#FFE7AC") + circ(16, 16, 11, "#FFF8E0"))
-        elif ":" not in n: o += cell(b, bits(n, b[2], b[3]))
+        elif not n.startswith("sign:"): o += cell(b, bits(n, b[2], b[3]))
     return o
 
 # ---------- atlas L: leaves ----------
