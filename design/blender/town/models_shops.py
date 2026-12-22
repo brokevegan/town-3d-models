@@ -264,7 +264,7 @@ def cafe(k):
     # the terrace
     table(k, .68, .72, .120, top="#DDD7CA", surf="painted"); chair(k, .68 + .17, .72 + .10, -2.1); chair(k, .68 - .15, .72 + .14, 2.35); cup(k, .72, .285, .75); cup(k, .645, .285, .76, turn=2)
     table(k, .02, .68, .115, ry=.5, top="#DDD7CA", surf="painted"); chair(k, .02 + .19, .68 + .02, -1.7); chair(k, .02 - .16, .68 + .11, 2.1); cup(k, .06, .285, .70, "#C9A59C"); cake(k, -.02, .285, .72, .022, .020, "#6A3F2A", "#EADFC8", None)
-    aboard(k, -.90, .52, .35, "menu", wineD); ballplant(k, -.86, f + .10, .95); k.anchor("queue", X - .38, 0, f + .56, PI)
+    aboard(k, -.90, .52, .35, "menu", "#6B4A33"); ballplant(k, -.86, f + .10, .95); k.anchor("queue", X - .38, 0, f + .56, PI)
     k.seam(bw + .04, bd + .04, X, Z, skip=[(-.80, -.36, f - .1, f + .3), (.0, .9, f - .3, f + .5)]); k.tufts([(-.95, .85), (-.94, -.88), (.94, -.90), (.96, .30), (.40, .95), (-.20, -.94), (.95, .95)])
     with k.level(1, 1): parasol(k, .66, .64, .97, .315, (wine, "#E6DCC6"), tilt=.05)
     with k.level(2):
@@ -495,7 +495,7 @@ def sandwichladen(k):
         k.sign("sandwichladen" if have("sign:sandwichladen", "") else "sandwich", -.10, 1.036, .82, .012); k.walllamp(.200, .82); corner(k, -bw / 2, .42, 1.13, side=-1, h=.115); corner(k, bw / 2, .94, 1.13, side=1, h=.10); k.anchor("shelf", -.21, .44, .05)
         if k.near: sandwich(k, -.42, .428, .085, 1.0, .3); sandwich(k, -.31, .428, .095, .95, 1.2); k.lathe([(.020, 0), (.026, .040), (.024, .042)], "#D8CDB8", 9, .02, .428, .085, cap=False); [k.tube([(.02 + a, .432, .085), (.02 + a * 2.2, .492, .085 + c)], .0026, c_, 3) for a, c, c_ in ((-.007, .004, "#A8382C"), (.006, -.004, "#E9E1CF"), (.001, .008, "#3E5F56"))]
         with k.level(1, 1):   # the wooden flap, held up by two irons
-            with k.at(-.21, .872, .016, rx=-.10): k.box(.70, .022, .30, green, 0, 0, .15, surf="planks", b=.005, keep=True, grid=12); [k.box(.036, .018, .27, greenD, s * .27, -.018, .15, surf="timber", b=.003) for s in (-1, 1)]
+            with k.at(-.21, .872, .016, rx=-.10): k.box(.70, .022, .30, "#7E5A3E", 0, 0, .15, surf="planks", b=.005, keep=True, grid=12); [k.box(.036, .018, .27, "#5B4030", s * .27, -.018, .15, surf="timber", b=.003) for s in (-1, 1)]
             [k.tube([(-.21 + s * .32, .60, .006), (-.21 + s * .32, .880, .270)], .0045, IRON, 4) for s in (-1, 1)]
         with k.level(2): k.awning(-.21, .935, .80, .30, ("#B24A3C" if False else green, creme), drop=.10); k.anchor("light", -.21, .80, .16); garland(k, (-.60, .845, .285), (.18, .845, .285), 8, .025, .011)
     k.anchor("work", X - .21, 0, f - .28)
@@ -515,7 +515,7 @@ def sandwichladen(k):
         k.lathe([(.075, 0), (.060, .018), (.036, .030), (.030, .052), (.050, .060)], ZINC, 14, cap=False, keep=True)
         with k.part("sandwich", (0, .06, 0)): bigsandwich(k, 0, .060, 0, 1.12)
     k.anim("sandwich", "spin", "y", .35); k.anim("schild", "sway", "x", 1.2, .07)
-    aboard(k, .46, .86, .25, "menu2", greenD); ballplant(k, X + .425 + .29, f + .10, .92, what="leafy"); k.anchor("queue", X - .21, 0, f + .50, PI)
+    aboard(k, .46, .86, .25, "menu2", "#6B4A33"); ballplant(k, X + .425 + .29, f + .10, .92, what="leafy"); k.anchor("queue", X - .21, 0, f + .50, PI)
     k.seam(bw + .04, bd + .04, X, Z, skip=[(.05, .50, f - .1, f + .3)]); k.tufts([(-.95, .92), (-.95, -.9), (.94, -.90), (.96, .60), (.10, .95), (-.35, -.95)])
     with k.level(1, 1): k.crate(.66, .016, .12, "salat", ry=.2); k.crate(.70, .016, -.10, "tomate", ry=-.15); k.crate(.67, .118, .08, "karotte", ry=.35)
     with k.level(2):
@@ -524,16 +524,17 @@ def sandwichladen(k):
     with k.level(3):
         x0, x1, z0, z1, V0, V1 = X + bw / 2, .93, -.82, .06, .80, 1.00; k.box(x1 - x0, .07, z1 - z0, "#FFFFFF", (x0 + x1) / 2, .0, (z0 + z1) / 2, surf="ashlar", keep=True); k.block(x0, x1 + .02, z0, z1 + .02); wood = green
         with k.on("+x", x1 - .02, -(z0 + z1) / 2):
-            W = z1 - z0; n = 4; pw = W / n; k.wall(-W / 2, W / 2, .07, V0, wood, [shopwin(k, -W / 2 + pw * (i + .5), .36, pw - .055, .40, ("win:3", "win:7", "win:0", "win:4")[i], (0, 0, 1, 1), .045, (1, 2), creme, t=.016, front=.016, board=None) for i in range(n)], surf="planks", ground=False, corners=0, detail=.6)
-            for i in range(n + 1): k.box(.040, V0 - .07, .034, wood, -W / 2 + pw * i, .07, .004, surf="timber", vert=True, b=.006, keep=not k.far, hide="-z")
-            k.box(W + .03, .036, .050, wood, 0, V0 - .036, .004, surf="timber", b=.006, keep=True); k.box(W + .03, .026, .040, creme, 0, .334, .006, b=.005, hide="-z")
+            W = z1 - z0; n = 4; pw = W / n; k.wall(-W / 2, W / 2, .07, V0, wood, [shopwin(k, -W / 2 + pw * (i + .5), .36, pw - .055, .40, ("win:3", "win:7", "win:0", "win:4")[i], (0, 0, 1, 1), .045, (1, 2), creme, t=.016, front=.016, board=None) for i in range(n)], surf="painted", ground=False, corners=0, detail=.6)
+            for i in range(n + 1): k.box(.040, V0 - .07, .034, wood, -W / 2 + pw * i, .07, .004, surf="painted", vert=True, b=.006, keep=not k.far, hide="-z")
+            k.far or [k.plaque(-W / 2 + pw * (i + .5), .205, pw - .085, .19, .012, greenD, b=.007, wob=0) for i in range(n)]
+            k.box(W + .03, .036, .050, wood, 0, V0 - .036, .004, surf="painted", b=.006, keep=True); k.box(W + .03, .026, .040, creme, 0, .334, .006, b=.005, hide="-z")
         with k.on("+z", z1 - .02, (x0 + x1) / 2):
             W = x1 - x0
             def bits(k): sandwich(k, -.07, .001, -.03, .8, .4); bottle(k, .06, 0, -.03, "#CFA23A", .065); bottle(k, .09, 0, -.035, "#A8382C", .065)
-            k.wall(-W / 2, W / 2, .07, V0, wood, [shopwin(k, 0, .40, W - .10, .33, "shop:imbiss", (.55, .10, 1, .9), .08, (1, 1), creme, goods=bits, t=.018, front=.020)], surf="planks", ground=False, corners=0, detail=.6); k.poly([(-W / 2, V0, 0), (W / 2, V0, 0), (-W / 2, V1, 0)], [(0, 0), (.5, 0), (0, .3)], wood, "planks", (0, 0, 1))
-            for s in (-1, 1): k.box(.040, V0 - .07, .034, wood, s * (W / 2 - .02), .07, .004, surf="timber", vert=True, b=.006, keep=not k.far, hide="-z")
+            k.wall(-W / 2, W / 2, .07, V0, wood, [shopwin(k, 0, .40, W - .10, .33, "shop:imbiss", (.55, .10, 1, .9), .08, (1, 1), creme, goods=bits, t=.018, front=.020)], surf="painted", ground=False, corners=0, detail=.6); k.poly([(-W / 2, V0, 0), (W / 2, V0, 0), (-W / 2, V1, 0)], [(0, 0), (.5, 0), (0, .3)], wood, "painted", (0, 0, 1))
+            for s in (-1, 1): k.box(.040, V0 - .07, .034, wood, s * (W / 2 - .02), .07, .004, surf="painted", vert=True, b=.006, keep=not k.far, hide="-z")
             k.box(W - .02, .030, .13, "#9A7048", 0, .380, .055, surf="planks", b=.006, keep=True); k.awning(0, .83, W - .02, .20, (green, creme), drop=.07, valance=.04); k.anchor("shelf", 0, .41, .05)
-        with k.on("-z", -z0 - .0, -(x0 + x1) / 2), plain(k): W = x1 - x0; k.wall(-W / 2, W / 2, .07, V0, wood, [], surf="planks", ground=False, corners=0, detail=.6); k.poly([(-W / 2, V0, 0), (W / 2, V0, 0), (W / 2, V1, 0)], [(0, 0), (.5, 0), (.5, .3)], wood, "planks", (0, 0, 1))
+        with k.on("-z", -z0 - .0, -(x0 + x1) / 2), plain(k): W = x1 - x0; k.wall(-W / 2, W / 2, .07, V0, wood, [], surf="painted", ground=False, corners=0, detail=.6); k.poly([(-W / 2, V0, 0), (W / 2, V0, 0), (W / 2, V1, 0)], [(0, 0), (.5, 0), (.5, .3)], wood, "painted", (0, 0, 1))
         k.slope((x1 + .06, V0 - .012, z1 + .05), (x1 + .06, V0 - .012, z0 - .04), (x0, V1 + .02, z0 - .04), (x0, V1 + .02, z1 + .05), ZINC, .018, "metal") if False else None
         rf = lambda u, v: (x1 + .06 - (x1 + .06 - x0) * u, V0 - .012 + (V1 - V0 + .032) * u, z1 + .05 - (z1 - z0 + .09) * v); sheet(k, rf, 1, 1, "#7E8A88", "metal", under=.6)
         if not k.far: [k.bar(add(rf(0, i / 7), (0, .006, 0)), add(rf(1, i / 7), (0, .006, 0)), .012, .014, "#7E8A88", "metal", b=0, wob=0, caps="flat", keep=True) for i in range(8)]
@@ -567,7 +568,7 @@ def tent(k, x, y, z, prof, cols, per=3, valance=.06, seams=True, sides=range(8))
             if i not in sides: continue
             for j in range(q_):
                 c = cols[(i * per + j) % len(cols)] if not k.far else cols[i % len(cols)]; t0, t1 = j / q_, (j + 1) / q_
-                def f(u, v): w = u * (len(sm) - 1); m = min(len(sm) - 2, int(w)); r, h = lerp(sm[m], sm[m + 1], w - m); p = pt(A, B, t0 + (t1 - t0) * v, r); return (p[0], h, p[1])
+                def f(u, v): w = u * (len(sm) - 1); m = min(len(sm) - 2, int(w)); r, h = lerp(sm[m], sm[m + 1], w - m); p = pt(A, B, t1 + (t0 - t1) * v, r); return (p[0], h, p[1])
                 sheet(k, f, len(sm) - 1, 1, c, "metal", under=0)
                 if valance and not k.far:
                     r, h = prof[0]; sheet(k, lambda u, v: (lambda p: (p[0], h - u * valance * (.35 + .65 * math.sin(PI * v)), p[1]))(pt(A, B, t0 + (t1 - t0) * v, r + .004)), 1, 5 if k.near else 2, c, "painted", under=.6)
@@ -598,7 +599,8 @@ def eisdiele(k):
         if i in (0,): continue
         with k.at(X, 0, Z, ry=a), k.at(0, 0, ap):
             vis = i in (2, 6, 3, 5); hol = [k.win(0, .40, .27, .50, "win:%d" % (0, 0, 3, 7, 0, 5, 0, 0)[i], arch=.12, frame=creme, bars=(2, 2), sill=None)] if vis else [k.door(0, .10, .30, .74, roseD, frame=creme, step=1, lamp=False, glass=False, name=None, kind="board")] if i == 4 else []
-            k.wall(-s8 / 2, s8 / 2, .10, H, creme, hol, surf="planks", ground=False, corners=0, detail=.5)
+            k.wall(-s8 / 2, s8 / 2, .10, H, creme, hol, surf="painted", ground=False, corners=0, detail=.5)
+            if k.near: [k.plaque(xx, (.40 + H - .09) / 2 if vis else (H + .02) / 2, .016, H - .49 if vis else H - .16, .010, creme, z=0, b=0, wob=0, slim=True) for xx in ((-.175, .175) if vis else (-.2, -.1, 0, .1, .2) if i != 4 else (-.2, .2))]
             if vis: k.plaque(0, .235, s8 - .12, .18, .012, mint, wob=0, b=.007); k.box(s8 - .02, .022, .040, creme, 0, .368, .012, hide="-z", b=.005)
             k.far or k.box(s8 + .01, .040, .026, rose, 0, H - .075, .010, hide="-z", b=.005)
     for i, am, A, B in facet(k, 1):
@@ -621,13 +623,13 @@ def eisdiele(k):
         k.anchor("shelf", -.165, .44, .06)
     for s in (-1, 1):   # the cheeks of the shop front and its lead roof
         with k.on("+x" if s > 0 else "-x", X * s + PW / 2, -(pf + pb) / 2 * s): d = pf - pb; k.wall(-d / 2, d / 2, .10, H, creme, [k.win(-.06 * s, .42, .22, .42, 3 if s > 0 else 0, frame=creme, bars=(1, 2), sill=None)] if False else [], ground=False, corners=(.014, 0) if s > 0 else (0, .014), detail=.5); k.pic(-.02 * s, .46, .21, .28, "menu:eis", .018); k.plaque(-.02 * s, .60, .235, .305, .016, roseD, b=.005, wob=0); k.plaque(-.02 * s, .24, d - .14, .17, .012, mint, b=.007, wob=0)
-    ns = (12, 6, 3)[k.lod]; sheet(k, lambda u, v: (X - PW / 2 + PW * v, top(-PW / 2 + PW * v) + .004 if abs(-PW / 2 + PW * v) < PW / 2 - .10 else H + .012, pf - .004 - (pf - pb - .02) * u), 1, ns, LEAD, "metal", under=0)
+    ns = (12, 6, 3)[k.lod]; hd = lambda v: top(PW / 2 - PW * v) + .004 if abs(PW / 2 - PW * v) < PW / 2 - .10 else H + .012; sheet(k, lambda u, v: (X + PW / 2 - PW * v, hd(v), pf - .004 - (pf - pb - .02) * u), 1, ns, LEAD, "metal", under=0)
     k.anchor("work", X - .165, 0, pf - .30); k.anchor("queue", X - .165, 0, pf + .46, PI)
     E = [(R + .115, 0), (R + .02, .055), (.50, .150), (.34, .275), (.205, .420), (.115, .560)]
     k.lathe([(R - .01, -.03), (R + .110, -.004)], creme, octa(k), X, H + .015, Z, smooth=False, start=PI / 8, cap=False)
     with k.level(1, 2):
         tent(k, X, H + .02, Z, E, (rose, creme)); k.lathe([(.125, 0), (.135, .020), (.110, .045), (.070, .060), (.040, .095)], LEAD, 16, X, H + .565, Z, cap=False, surf="metal", keep=True)
-        with k.part("eis", (X, H + .65, Z)): icecream(k, X, H + .640, Z, .98)
+        with k.part("eis", (X, H + .65, Z)): icecream(k, X, H + .625, Z, .98)
     with k.level(3):
         tent(k, X, H + .02, Z, [(R + .115, 0), (R + .02, .055), (.52, .135), (.435, .205)], (rose, creme)); y = H + .20; r2 = .41; a2 = r2 * math.cos(PI / 8); w2 = 2 * r2 * math.sin(PI / 8); h2 = .40
         for i in range(8):
@@ -643,7 +645,7 @@ def eisdiele(k):
     ballplant(k, X + PW / 2 + .06, pf + .10, .9, pot="#B9AF9C"); ballplant(k, X - PW / 2 - .01, pf + .13, .9, pot="#B9AF9C"); k.tufts([(-.95, .92), (-.95, -.9), (.94, -.90), (.95, .62), (.30, .95), (-.60, -.95)]); k.seam(1.30, 1.30, X, Z, skip=[(-1, .5, .0, .6)])
     with k.level(1, 1): k.bench(.62, -.52, -PI / 2, .56, "#A98458")
     with k.level(2):
-        for x, z, r in ((-.72, .76, .4), (.18, .80, 2.2)): table(k, x, z, .112, top="#EFE9DC", surf="painted", ry=r, legs="#7F8F86"); chair(k, x + .17, z + .03, -1.6, rose, "#E4DCCB"); chair(k, x - .165, z + .05, 1.75, rose, "#E4DCCB"); [glass(k, x + dx, .285, z + dz, c, .046, .016, "#F2E8D4") for dx, dz, c in ((.04, .02, "#C9808A"), (-.045, -.01, "#D9A05A"))]
+        for x, z, r in ((-.72, .76, .4), (.18, .80, 2.2)): table(k, x, z, .112, top="#EFE9DC", surf="painted", ry=r, legs="#7F8F86"); chair(k, x + .17, z + .03, -1.6, "#9A6E4C", "#E4DCCB"); chair(k, x - .165, z + .05, 1.75, "#9A6E4C", "#E4DCCB"); [glass(k, x + dx, .285, z + dz, c, .046, .016, "#F2E8D4") for dx, dz, c in ((.04, .02, "#C9808A"), (-.045, -.01, "#D9A05A"))]
         parasol(k, -.72, .70, .96, .30, (mint, creme), tilt=.05); planter(k, .70, -.36, .44, .12, .15, PI / 2, flowers="mix"); planter(k, .70, -.80, .30, .12, .15, PI / 2); k.bench(.90, -.52, -PI / 2, .50, "#A98458")
     with k.level(3):
         for x, z in ((.92, .92), (-.92, .92)): k.lathe([(.034, 0), (.034, .02), (.020, .045), (.0135, .10), (.0115, 1.08), (.020, 1.10), (.020, 1.115), (.010, 1.125), (.017, 1.145), (.0, 1.165)], "#EFE6D4", 8, x, .012, z, keep=not k.far, surf="metal"); garland(k, (x, 1.08, z), (X + (PW / 2 - .02) * (1 if x > 0 else -1), H + .02, pf + .03), 9, .07)
@@ -668,11 +670,11 @@ def barberpole(k, x, y, z, h=.40, r=.040, name="stab"):
         for i, c in enumerate(cols): f = lambda u, v: (lambda a: (x + math.sin(a) * r, y + h * u, z + math.cos(a) * r))(2 * PI * (i / 4 + v / 4 + u * 1.15)); sheet(k, lambda u, v: f(u, v), nu, nv, c, under=0)
     k.anim(name, "spin", "y", 1.6)
 
-@asset("friseur", 2, 2, "shops", seed=37, colors=dict(roof="#5F6468", door="#4C6A70"))
+@asset("friseur", 2, 2, "shops", seed=37, colors=dict(roof="#5F6468", door="#5A6E70"))
 def friseur(k):
     """A narrow town house: a wooden shop front with a deep window, a flat above with flower boxes, a slate mansard with two dormers, golden
     shears on an iron arm and a turning striped pole."""
-    wall, creme, teal, tealD = "#DCCFB4", "#EFE8D8", "#54727A", "#3F5860"; X, Z, bw, bd, H, U = -.14, -.32, 1.36, 1.04, 1.16, .84; f = Z + bd / 2; Y = H + U; plr = dict(trimsurf="plaster")
+    wall, creme, teal, tealD = "#E2D3B4", "#EFE8D8", "#64787A", "#4C5F62"; X, Z, bw, bd, H, U = -.14, -.32, 1.36, 1.04, 1.16, .84; f = Z + bd / 2; Y = H + U; plr = dict(trimsurf="plaster")
     k.patch(k.rectpts(-.97, .97, -.95, .97), "paving"); k.plinth(bw, bd, .13, x=X, z=Z)
     with side(k, "f", X, Z, bw, bd):
         def goods(k):
@@ -693,7 +695,7 @@ def friseur(k):
             k.plaque(0, 0, .040, .16, .010, IRON); k.tube([(0, .04, 0), (0, .05, .16), (0, .04, .34)], .0080, IRON, 6, keep=not k.far); k.tube([(0, -.05, .006), (0, -.02, .09), (0, .035, .17)], .0060, IRON, 5); k.ball(.014, GOLD, 0, .04, .345, seg=8)
             with k.part("schere", (0, .04, .22)):
                 k.far or [k.tube([(0, .04, .22 + q * .045), (0, -.028, .22 + q * .045)], .0032, IRON, 4) for q in (-1, 1)]
-                with k.at(0, -.150, .22, ry=PI / 2): scissors(k, .78)
+                with k.at(0, -.165, .22, ry=.72): scissors(k, .95)
         k.anim("schere", "sway", "x", 1.1, .08); k.anchor("light", -.36, .86, .20)
     for s in "lr":
         with side(k, s, X, Z, bw, bd):
@@ -710,8 +712,114 @@ def friseur(k):
         k.pipe(-bw / 2 + .045, .012, oz + .012, bd / 2 + .024, -Y + .03) if False else None
         k.box(2 * ix + .05, .040, 2 * iz + .05, creme, 0, mh - .012, 0, b=.010, surf="plaster", keep=True)
     k.hip(2 * ix, 2 * iz, Y + mh + .034, .20, "roof", ridge=.50, x=X, z=Z, surf="shingle", over=.045, gutter=False, fascia=None); k.chimney(X + .40, Y + mh + .02, Z - .20, .46, .16, pots=2)
-    for x, l in ((-.32, 3), (.32, 6)): k.dormer(X + x, Y + .055, f + .010, .34, .32, .34, creme, "roof", l, trim=teal, rise=.17)
+    for x, l in ((-.32, 3), (.32, 6)): k.dormer(X + x, Y + .055, f + .010, .34, .32, .34, creme, "roof", l, trim=creme, rise=.17)
     ballplant(k, X + .215, f + .17, .82, stem=.16, pot="#B9AF9C") if False else None
-    ballplant(k, X + .77, f + .10, .92, stem=.20, pot="#B9AF9C"); k.bench(X - .28, f + .42, 0, .56, "#7E8F80"); aboard(k, X + .20, .74, .2, "menu:friseur", tealD); k.anchor("work", X - .10, 0, f - .35); k.anchor("queue", X + .44, 0, f + .58, PI); bike(k, .72, -.42, PI / 2, "#7A4A42", .13) if False else None
+    ballplant(k, X + .77, f + .10, .92, stem=.20, pot="#B9AF9C"); k.bench(X - .30, f + .34, 0, .56, "#8A6440"); aboard(k, X + .20, .74, .2, "menu:friseur", "#6B4A33"); k.anchor("work", X - .10, 0, f - .35); k.anchor("queue", X + .44, 0, f + .58, PI); bike(k, .72, -.42, PI / 2, "#7A4A42", .13) if False else None
     planter(k, .72, -.50, .44, .12, .15, PI / 2, flowers="mix"); bike(k, -.915, .02, PI / 2, "#7A4A42", .10, ())
     k.seam(bw + .04, bd + .04, X, Z, skip=[(.05, .55, f - .1, f + .3)]); k.tufts([(-.95, .92), (-.95, -.9), (.94, -.90), (.96, .30), (.10, .95), (.70, .94)])
+
+# ---------- Wochenmarkt ----------
+def cloth(k, x0, x1, zb, yb, zf, yf, cols, n=8, sag=.035, val=.055, side_=True):
+    """A stall roof of striped cloth from the back beam (zb, yb) down to the front beam (zf, yf); it sags between them."""
+    sw = (x1 - x0) / n; rows = (4, 2, 1)[k.lod]
+    for i in range(n):
+        a, c = x0 + sw * i, cols[i % len(cols)]; g = lambda u, v: (a + sw * v, yf + (yb - yf) * u - sag * math.sin(PI * u) * (.7 + .3 * math.sin(PI * (a + sw * v - x0) / (x1 - x0))), zf + (zb - zf) * u)
+        sheet(k, lambda u, v: g(u, 1 - v), rows, 1, c, under=.6 if not k.far else 0)
+        if not k.far: sheet(k, lambda u, v: (lambda p: (p[0], p[1] - u * val * (.55 + .45 * math.sin(PI * v)), p[2] + .004))(g(0, v)), 1, 4 if k.near else 1, c, under=.62)
+def tray(k, x, y, z, fill, w=.215, d=.165, rx=.30, h=.060, wood="#9C7A54"):
+    """A flat fruit crate that leans towards the customer."""
+    with k.at(x, y, z, rx=rx):
+        if k.far: k.heap(fill, w, d, h * .7); return
+        for s in (-1, 1): k.box(w, h, .010, wood, 0, 0, s * (d / 2 - .005), b=0, surf="planks", grid=12); k.box(.010, h, d - .02, wood, s * (w / 2 - .005), 0, 0, b=0, surf="planks", grid=12)
+        k.heap(fill, w - .022, d - .022, h * .72, .030)
+def bucket(k, x, y, z, flower, s=1.0, c=ZINC, h=.20, w=.17, n=4):
+    if k.far: k.plant(flower, x, y, z, w * 1.2, h + .10, n=1); return
+    k.lathe([(.040 * s, 0), (.052 * s, .092 * s), (.056 * s, .096 * s), (.050 * s, .096 * s), (.046 * s, .070 * s)], c, 11, x, y, z, cap=False, surf="metal" if c in (ZINC, LEAD) else "plaster"); k.disc(.047 * s, "#FFFFFF", x, y + .074 * s, z, 8, surf="soil"); k.plant(flower, x, y + .070 * s, z, w * s, h * s, n=n if k.near else 2)
+def cheese(k, x, y, z, r=.050, h=.034, c="#D9A545", cut=.9, ry=0):
+    if k.far: return
+    arc = 2 * PI - cut; k.lathe([(r * .96, 0), (r, h * .2), (r, h * .8), (r * .94, h), (0, h)], c, 14, x, y, z, cap=False, surf="plaster", arc=arc, start=ry)
+    if k.near and cut:
+        for a, sg in ((ry, -1), (ry + arc, 1)): p = [(0, 0, 0), (math.sin(a) * r, 0, math.cos(a) * r), (math.sin(a) * r, h, math.cos(a) * r), (0, h, 0)]; p = [add(q, (x, y, z)) for q in p]; k.poly(p if sg > 0 else p[::-1], [(0, 0), (.1, 0), (.1, .1), (0, .1)], "#EFD58C", "plaster")
+def loaf(k, x, y, z, w=.085, r=.030, c="#A9713A", ry=0):
+    if k.far: return
+    with k.at(x, y, z, ry=ry): k.ball(r, c, 0, r * .66, 0, sx=w / r / 2, sy=.78, seg=9 if k.near else 6, surf="plaster", rough=.05, seed=x * 7); k.near and [k.box(.006, .003, .036, "#E2C08A", q * w * .24, r * 1.42 - abs(q) * .003, 0, b=0, ry=.5, surf="plaster") for q in (-1, 0, 1)]
+def sack(k, x, z, h=.17, r=.075, fill=None, c="#A58F6A", seed=1):
+    k.lathe([(r * .92, 0), (r * 1.08, h * .22), (r, h * .60), (r * .86, h * .84), (r * 1.0, h * 1.0), (r * .90, h * 1.02), (r * .76, h * .86)], c, 13, x, .012, z, cap=False, surf="plaster", rough=.10, keep=not k.far)
+    if fill and not k.far:
+        with k.at(x, 0, z): k.heap(fill, r * 1.35, r * 1.35, h * .84, .028)
+def pennants(k, a, b, n=9, sag=.10, cols=("#A8534A", "#E6DCC6", "#5F7F72", "#C79A4A")):
+    """A string of small flags."""
+    P = lambda t: add(lerp(a, b, t), (0, -sag * 4 * t * (1 - t), 0)); k.tube([P(i / 6) for i in range(7)], .0032, "#E6DCC6", 3)
+    if k.far: return
+    d = norm(sub((b[0], 0, b[2]), (a[0], 0, a[2]))); nn = (-d[2], 0, d[0]); L = math.dist(a, b) / n * .36
+    for i in range(n):
+        t = (i + .5) / n; p = P(t); q = (k.R.random() - .5) * .05; f = [add(p, mul(d, -L)), add(add(p, (0, -.085, 0)), mul(nn, q)), add(p, mul(d, L))]; c = cols[i % len(cols)]; uv = [(0, .1), (.05, 0), (.1, .1)]; m = nn if nn[2] >= 0 else mul(nn, -1); w = cross(sub(f[1], f[0]), sub(f[2], f[0])); f = f if dot(w, m) > 0 else f[::-1]; k.poly(f, uv, c, "painted", m); k.poly(f[::-1], uv[::-1], c, "painted", mul(m, -1), ao=.7)
+
+@asset("markt", 3, 2, "shops", seed=43)
+def markt(k):
+    """Market day on cobbles: a fruit stall under striped cloth, a cheese wagon on spoked wheels, a flower stand under a big umbrella,
+    a wooden gate with the name, flags, crates and sacks."""
+    wood, woodL, creme, green, red, ochre = "#6E5139", "#9C7A54", "#EADFC8", "#66785A", "#9A4F45", "#C09A55"
+    k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
+    # 1: fruit and vegetables
+    X, Z = -.95, -.50; w, zb, zf = .84, Z - .24, Z + .30
+    for sx in (-1, 1): k.post(X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); k.post(X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or k.bar((X + sx * (w / 2 - .02), .86, zb), (X + sx * (w / 2 - .02), 1.02, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False)
+    for zz, yy in ((zb, 1.20), (zf - .02, 1.05)): k.bar((X - w / 2 - .02, yy, zz), (X + w / 2 + .02, yy, zz), .034, .030, wood, "timber", (0, 1, 0), .004, keep=True)
+    cloth(k, X - w / 2 - .05, X + w / 2 + .05, zb - .04, 1.235, zf + .10, 1.050, (green, creme), 9)
+    with k.at(0, 0, zf + .108): k.sign("obst", X, 1.115, .60, 0)
+    k.block(X - w / 2, X + w / 2, Z - .16, zf + .02); k.box(w - .06, .024, .20, woodL, X, .300, zf - .10, surf="planks", keep=True, rx=.22); k.box(w - .06, .024, .19, woodL, X, .425, Z - .02, surf="planks", keep=True, rx=.22); k.box(w - .05, .30, .016, "#7E8C6A", X, .012, zf - .005, surf="planks", grid=12, b=.004, keep=True)
+    for sx in (-1, 1): k.box(.026, .40, .40, wood, X + sx * (w / 2 - .055), .010, Z + .06, surf="planks", b=.004, vert=True) if not k.far else None
+    for i, (a, b) in enumerate((("apfel", "salat"), ("tomate", "karotte"), ("orange", "kartoffel"))): xx = X - .245 + .245 * i; tray(k, xx, .325, zf - .10, a, .235, .185, .22); tray(k, xx, .450, Z - .02, b, .235, .175, .22)
+    if k.near:
+        for i, xx in enumerate((-.245, 0, .245)): k.box(.050, .034, .003, "#F1EBDD", X + xx, .405, zf - .035, b=0, rx=-.15); k.box(.036, .005, .0035, "#7A3B34", X + xx, .420, zf - .033, b=0, rx=-.15)
+        # the hanging scales
+        sx = X + .30; sz = zf - .04; k.tube([(sx, 1.04, sz), (sx, .93, sz)], .003, IRON, 3); k.lathe([(.034, -.012), (.034, .012)], "#E9E3D4", 12, 0, 0, 0) if False else None
+        with k.at(sx, .895, sz, rx=PI / 2): k.lathe([(.038, -.010), (.040, 0), (.038, .010)], ZINC, 12); k.disc(.033, "#F1EBDD", 0, .0115, 0, 12)
+        [k.tube([(sx, .86, sz), (sx + math.sin(a) * .060, .735, sz + math.cos(a) * .060)], .0022, IRON, 3) for a in (0, 2.09, 4.19)]; k.lathe([(.020, -.022), (.052, -.010), (.066, .004)], ZINC, 12, sx, .735, sz, cap=False); k.lathe([(.064, .004), (.050, -.008), (.0, -.016)], ZINC, 12, sx, .735, sz, cap=False)
+        [k.ball(.020, c, sx + dx, .745, sz + dz, seg=7, surf="plaster") for dx, dz, c in ((-.02, 0, "#A8382C"), (.018, .012, "#B5452F"), (.004, -.022, "#C08A3A"))]
+    k.crate(X - .56 + .10, .014, zf + .16, "kartoffel", ry=.2); sack(k, X + .46, zf - .16, .19, .070, "kartoffel"); k.crate(X + .10, .014, Z - .38, None, ry=.1) if False else None; k.crate(X - .50, .014, Z - .06, "karotte", ry=1.5)
+    k.anchor("work", X, 0, Z - .36); k.anchor("queue", X, 0, zf + .42, PI); k.anchor("shelf", X, .42, zf - .10)
+    # 2: the cheese wagon
+    X, Z = .03, -.50; w, d = .86, .44; y0, y1 = .150, 1.02; zf = Z + d / 2; zb = Z - d / 2; k.block(X - w / 2, X + w / 2, zb, zf + .05)
+    k.box(w, .040, d, wood, X, y0 - .035, Z, surf="timber", b=.006, keep=True); k.box(w - .02, y1 - y0, .020, red, X, y0, zb + .01, surf="painted", b=.004, keep=True)
+    for s in (-1, 1): k.box(.020, y1 - y0, d - .01, red, X + s * (w / 2 - .010), y0, Z, surf="painted", b=.005, keep=True); k.box(.034, y1 - y0, .034, mixhex(red, "#3A2420", .35), X + s * (w / 2 - .016), y0, zf - .012, surf="painted", b=.006, vert=True, keep=not k.far)
+    k.box(w - .04, .250, .022, red, X, y0, zf - .012, surf="painted", b=.005, keep=True); k.far or [k.plaque(X + q * .262, y0 + .125, .235, .175, .010, creme, z=zf - .003, b=.008, wob=0) for q in (-1, 0, 1)]
+    k.box(w + .02, .026, .165, woodL, X, .402, zf + .030, surf="planks", b=.007, keep=True); k.poly([(X - w / 2 + .02, .428, zf - .04), (X + w / 2 - .02, .428, zf - .04), (X + w / 2 - .02, .428, zb + .02), (X - w / 2 + .02, .428, zb + .02)], [(0, 0), (1, 0), (1, .5), (0, .5)], woodL, "planks", (0, 1, 0))
+    k.poly([(X - w / 2 + .02, y0, zb + .021), (X + w / 2 - .02, y0, zb + .021), (X + w / 2 - .02, y1, zb + .021), (X - w / 2 + .02, y1, zb + .021)], [(0, 0), (1.2, 0), (1.2, 1.2), (0, 1.2)], "#D9CBA8", "painted", (0, 0, 1))
+    for yy in (.600, .765): k.box(w - .04, .014, .11, woodL, X, yy, zb + .075, surf="planks", b=0, hide="-z")
+    for i in range(6 if not k.far else 0): xx = X - .34 + .136 * i; cheese(k, xx, .614, zb + .075, .046, .032 + .012 * (i % 3), ("#D9A545", "#E2C98A", "#B8492F", "#D9A545", "#E8DDBB", "#C98A35")[i], .9 if i % 2 else 0, i * 1.1 - .4); loaf(k, xx, .779, zb + .075, .090 + .02 * (i % 2), .032, ("#A9713A", "#8A5630", "#B98245")[i % 3], .3 * (i % 3) - .3)
+    for i in range(3): cheese(k, X - .33 + .125 * i, .428, zf + .045, .052, .040, ("#D9A545", "#E8DDBB", "#C98A35")[i], (1.1, .8, 0)[i], .5 * i - .6)
+    if not k.far:
+        with k.at(X + .19, 0, zf + .035): k.box(.27, .050, .105, "#A07B4C", 0, .428, 0, surf="planks", hide="-y+y", b=.004); k.heap("brot", .25, .09, .470, .026)
+        k.tube([(X - w / 2 + .03, .925, zf - .06), (X + w / 2 - .03, .925, zf - .06)], .0055, IRON, 5); [k.tube([(X - .33 + .066 * i, .92, zf - .06), (X - .33 + .066 * i + .004, .92 - (.09 + .03 * (i % 3)), zf - .058)], [.0035, .0125 + .003 * (i % 2)], ("#8A4438", "#A65A44", "#6E342C")[i % 3], 6 if k.near else 4, "plaster") for i in range(11)]
+    # its rounded roof with a scalloped board, the name on top
+    n = (10, 6, 3)[k.lod]; ns = 6 if not k.far else 1; sw = (w + .14) / ns
+    rf = lambda u: (Z - (d / 2 + .10) * math.cos(PI * u), y1 + .005 + .165 * math.sin(PI * u) ** .8)
+    for i in range(ns): a = X - w / 2 - .07 + sw * i; sheet(k, lambda u, v: (a + sw * (1 - v), rf(1 - u)[1], rf(1 - u)[0]), n, 1, (ochre, creme)[i % 2], "painted", under=0)
+    pts = [rf(i / n) for i in range(n + 1)]
+    for s in (-1, 1): xe = X + s * (w / 2 + .060); q = [(xe, yy, zz) for zz, yy in pts]; q = q[::-1] if s < 0 else q; q = q[::-1]; k.poly(q, [(p[2], p[1]) for p in q], red, "painted", (s, 0, 0)); k.poly(q[::-1], [(p[2], p[1]) for p in q[::-1]], red, "painted", (-s, 0, 0))
+    if not k.far:
+        for i in range(8): sw2 = (w + .14) / 8; a = X - w / 2 - .07 + sw2 * i; sheet(k, lambda u, v: (a + sw2 * v, y1 + .012 - u * .062 * (.5 + .5 * math.sin(PI * v)), Z + d / 2 + .101), 1, 5 if k.near else 2, (creme, ochre)[i % 2], "painted", under=.6)
+    with k.at(0, 0, zf + .108): k.sign("kaese", X, 1.105, .58, 0)
+    for s in (-1, 1):
+        for zz in (zf + .012, zb - .012): k.pic(X + s * .27, .0, .26, .26, "wheel", zz, surf="cut", two=True) if not k.far else None
+        k.tube([(X + s * .27, .13, zb - .02), (X + s * .27, .13, zf + .02)], .010, IRON, 5); k.near and k.lathe([(.020, 0), (.016, .012), (0, .016)], IRON, 8) if False else None
+    k.tube([(X + w / 2, .13, Z), (X + w / 2 + .12, .12, Z), (X + w / 2 + .17, .03, Z)], .011, wood, 6, "timber"); k.box(.26, .04, .15, wood, X - .20, .012, zb - .10, surf="planks", b=.006) if not k.far else None; k.box(.26, .04, .08, wood, X - .20, .052, zb - .065, surf="planks", b=.006) if not k.far else None
+    k.anchor("work", X, 0, zb - .14); k.anchor("queue", X, 0, zf + .44, PI); k.anchor("shelf", X, .45, zf + .03)
+    # 3: flowers under a big umbrella
+    X, Z = .98, -.48; parasol(k, X, Z - .02, 1.32, .52, ("#A86A5E", creme), tilt=.03, wood=wood); k.block(X - .38, X + .38, Z - .20, Z + .24)
+    for i, (yy, zz) in enumerate(((.34, -.14), (.21, .02), (.08, .18))):
+        k.box(.78, .022, .150, woodL, X, yy, Z + zz, surf="planks", b=.005, keep=True); k.far or [k.box(.022, yy, .12, wood, X + s * .35, 0.012, Z + zz, surf="timber", b=.003, vert=True) for s in (-1, 1)]
+        F = (("sunflower", "rose", "lavender", "sunflower"), ("tulip", "daisy", "poppy", "tulip"), ("rose", "lavender", "daisy", "poppy"))[i]
+        for j in range(4): fl = F[j]; bucket(k, X - .285 + .19 * j, yy + .022, Z + zz, fl, .92, (ZINC, ZINC, "#A9573B", ZINC)[(i + j) % 4], h=.30 if fl == "sunflower" else .20, w=.15 if fl == "sunflower" else .19)
+    k.sign("blumen", X - .02, .125, .46, 0) if False else None
+    with k.at(X - .05, .012, Z + .345, rx=-.14): k.box(.50, .15, .014, wood, 0, 0, 0, surf="planks", b=.004); k.sign("blumen", 0, .076, .46, .008)
+    for x_, z_, fl in ((X - .47, Z + .16, "sunflower"), (X + .40, Z + .33, "rose"), (X - .46, Z - .08, "leafy")): bucket(k, x_, .014, z_, fl, 1.15, "#A9573B" if fl == "leafy" else ZINC, h=.26, w=.20)
+    k.anchor("work", X, 0, Z - .36); k.anchor("queue", X, 0, Z + .72, PI); k.anchor("shelf", X, .30, Z + .02)
+    # the gate with the name, flags, odds and ends
+    for x_ in (-1.38, -.34): k.post(x_, .84, 1.30, wood, .046, y=.010); k.far or (k.lathe([(.040, 0), (.044, .012), (.012, .030), (.020, .050), (0, .070)], wood, 9, x_, 1.31, .84, cap=False, surf="timber"), k.bar((x_, 1.00, .84), (x_ + (.16 if x_ < -1 else -.16), 1.16, .84), .024, .026, wood, "timber", (0, 0, 1), .003, wob=0, caps=False))
+    k.bar((-1.46, 1.185, .84), (-.26, 1.185, .84), .040, .046, wood, "timber", (0, 1, 0), .005, keep=True); k.sign("markt", -.86, 1.345, .98, .840); k.box(1.0, .262, .012, wood, -.86, 1.215, .834, surf="planks", b=.003, keep=True)
+    for x_ in (.52, 1.38): k.post(x_, .84, 1.22, wood, .034, y=.010)
+    pennants(k, (-.32, 1.24, .84), (.52, 1.20, .84), 8, .07); pennants(k, (.52, 1.20, .84), (1.38, 1.20, .84), 8, .07); pennants(k, (1.38, 1.20, .84), (1.42, 1.10, -.86), 13, .16) if False else None
+    for x_ in (-1.38, 1.38): bucket(k, x_ + (.0 if x_ < 0 else -.0), .014, .72, "tulip" if x_ < 0 else "daisy", 1.25, "#A9573B", h=.18, w=.20)
+    barrel(k, 1.38, .014, .30, .075, .19); k.crate(1.33, .014, .06, None, ry=.3) if False else None; k.crate(-.42, .014, -.80, "salat", ry=.1); k.crate(-.42, .118, -.80, "tomate", ry=-.2); k.near and k.tufts([(-1.44, .30), (1.44, -.90), (-1.40, -.93), (.52, .90)], h=.09)
