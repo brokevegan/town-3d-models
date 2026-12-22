@@ -95,7 +95,7 @@ class Net:
     def flat_ears(s):
         """Ears pressed against the head, for hair and hats that cover them."""
         D_ = np.zeros_like(s.X0); E = np.array(sorted(s.ears)); ed = [i for i in E if any(j not in s.ears for j in s.nb[i])]; r = np.abs(X0[ed, 0]).mean()
-        D_[E, 0] = -np.sign(X0[E, 0]) * np.maximum(0, np.abs(X0[E, 0]) - r) * .80; return D_
+        D_[E, 0] = -np.sign(X0[E, 0]) * np.maximum(0, np.abs(X0[E, 0]) - r) * .97; return D_
     def blink(s, k):
         """Closes eye k completely, also when it is larger than a real one, and keeps the lid outside the ball."""
         M = s.moves({E_ + ("eye-left-closure", "eye-right-closure")[k]: 1.0}); c = s.eye_c[k]; r = np.ptp(s.X0[s.balls[k]][:, 0]) / 2; lid = np.array(sorted({i for i in s.nb if np.hypot(*(X0[i, :2] - c[:2])) < .10 and X0[i, 2] > c[2] + r * .3})); top = lid[M[lid, 1] < M[lid, 1].min() * .8]; gap = lambda X: np.mean(np.sort(X[top, 1])[:3]) - s.low_lid(k); g0, g1 = gap(X0), gap(X0 + M); f = max(1, min(1.8, g0 / max(g0 - g1, 1e-6))); M = M * f

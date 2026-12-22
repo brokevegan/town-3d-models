@@ -75,7 +75,7 @@ def head_marks():
         D = data(); V = D["V"]; n = D["body"]; W = D["W"]; h = [i for i in range(n) if W[i, BI["head"]] > .6]; mid = [i for i in h if abs(V[i][0]) < .02]; top = max(h, key=lambda i: V[i][1]); eye = V[sorted({i for f in D["groups"]["helper-l-eye"] for i in f})]; front = [i for i in mid if V[i][2] > eye[:, 2].min()]
         tip = max(front, key=lambda i: V[i][2]); low = [i for i in front if V[i][1] < V[tip][1] - .55]; chin = min((i for i in low if V[i][2] > V[tip][2] - .62), key=lambda i: V[i][1]); _D["marks"] = dict(crown=top, tip=tip, chin=chin)
     return _D["marks"]
-LOOK = {"eyes/l-eye-scale-incr": .45, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-angles-up": .22, "mouth/mouth-scale-horiz-decr": .08, "cheek/l-cheek-volume-incr": .14}   # our own look, on everybody
+LOOK = {"eyes/l-eye-scale-incr": .45, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-angles-up": .35, "mouth/mouth-scale-horiz-decr": .08, "cheek/l-cheek-volume-incr": .14}   # our own look, on everybody
 _P = {}
 def people():
     """{shape: (points in body units, joints)}; "mean" is halfway between the woman and the man, the others are what the app mixes in."""
