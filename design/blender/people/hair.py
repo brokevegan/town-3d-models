@@ -81,6 +81,21 @@ class Hair:
         for i, p in enumerate(Q): k = i / (n - 1); h = w(k); o, sd = fr[i]; R.append([s._v(p + sd * h * x / 2 + o * h * .16 * c, B, n=unit(o * 1.0 + sd * x * .55)) for x, c in cols]); [s.m.w.__setitem__(j, bone(p) if callable(bone) else W(**{bone: 1})) for j in R[-1] if bone]
         for i in range(n - 1):
             for j in range(len(cols) - 1): f = lambda jj: lerp(a, b, jj / (len(cols) - 1)); g = lambda ii: ii / (n - 1) * tip; s.m.face((R[i][j], R[i][j + 1], R[i + 1][j + 1], R[i + 1][j]), slot="hair", tone=tone * lerp(.74, 1.0, smooth(0, .35, (i + .5) / n)), reg=reg); s.uv.append([(f(j), g(i)), (f(j + 1), g(i)), (f(j + 1), g(i + 1)), (f(j), g(i + 1))])
+    def done(s):
+        if s.q < 2: return s.m, dict(corner=s.uv, normals=s.N, asis=True, noao=True, meta=s.meta)
+        # further away: one soft shape round everything
+        from mathutils.kdtree import KDTree
+        P = [p for a in (s.pts[i:i + 2] for i in range(len(s.pts) - 1)) for p in a] + [p for p in s.m.v[::2]]; X = np.array(P); lo, hi = X.min(axis=0) - .12, X.max(axis=0) + .12; f = lambda q: sdf.smin(np.sqrt(((q[:, None, :] - X[None, ::max(1, len(X) // 260), :]) ** 2).sum(axis=2)).min(axis=1) - .075, sdf.ell(q, s.B.SC + V3(0, .02, -.01), (.30, .33, .33)), .06)
+        g = lambda q: np.concatenate([f(q[i:i + 20000]) for i in range(0, len(q), 20000)]); m = sdf.organic(g, lo, hi, .055 if s.q == 2 else .07, [0, 0, 420, 110][s.q], slot="hair"); m.bone("head"); keep = [i for i, t in enumerate(m.f) if s._seen(np.mean([m.v[j] for j in t], axis=0))]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]; m.map(lambda p: s._clear(p)); u0, u1 = sheets.STRIPS["straight0"]
+        uv = []
+        for t in m.f: a = [math.atan2(m.v[i][0], m.v[i][2] + .04) for i in t]; a = [x + round((a[0] - x) / (2 * pi)) * 2 * pi for x in a]; uv.append([(lerp(u0, u1, .28 + .44 * abs((x * 3) % 2 - 1)), min(.55, max(.05, (CHIN + 1 - m.v[i][1]) * .3))) for x, i in zip(a, t)])
+        return m, dict(corner=uv, asis=False, noao=True, meta=s.meta)
+    def _clear(s, p): q, n, d, _ = s.B.near(p, ("head", "neck", "torso")); return q + n * .02 if d < .02 else p
+    def _seen(s, p): # the face stays free
+        t, ph, d = s.B.where(p); return d > .045 or not (abs(t) < 1.15 and p[1] < CHIN + .80 * .867 and p[1] > CHIN - .1)
+def F(v): return v if callable(v) else (lambda t: v)
+
+
 @style("shoulder")
 def shoulder(H, q):
     """Example of long hair: a side parting, combed to both sides, ending on the shoulders."""

@@ -45,7 +45,8 @@ def half_lowpoly(solid, tris):
     mid = P[:, 0] == 0 if solid.half else np.zeros(len(P), bool); P2 = solid.onto(P, 2, cap=0.004); P2[mid, 0] = 0
     keep = np.ones(len(T), bool)
     if solid.half: keep = ~(mid[T].all(1)) # no walls on the middle plane
-    T = T[keep]; used = np.unique(T); m = np.full(len(P), -1); m[used] = np.arange(len(used)); return P2[used], m[T], fine
+    T = T[keep]; _, ix, cn = np.unique(np.sort(T, 1), axis=0, return_inverse=True, return_counts=True); T = T[cn[ix.reshape(-1)] == 1]; used = np.unique(T); # no double faces (thin ear tips)
+    m = np.full(len(P), -1); m[used] = np.arange(len(used)); return P2[used], m[T], fine
 
 # ---------- charts ----------
 def neighbours(T):
