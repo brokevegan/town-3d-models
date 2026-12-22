@@ -1,0 +1,18 @@
+{
+ "name": "town-build-cafe-gasthaus-sandw-e6bda",
+ "id": "1797982408",
+ "exit": 0,
+ "seconds": 23,
+ "files": [
+  "design/blender/town/heads/sandwichladen.json",
+  "design/blender/town/heads/gasthaus.json",
+  "design/blender/town/heads/cafe.json",
+  "js/town/assets/town/cafe.bin",
+  "js/town/assets/town/sandwichladen.bin",
+  "js/town/assets/town/sandwichladen.near.bin",
+  "js/town/assets/town/gasthaus.near.bin",
+  "js/town/assets/town/gasthaus.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/cafe.near.bin"
+ ]
+}
