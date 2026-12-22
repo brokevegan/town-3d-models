@@ -1,0 +1,8 @@
+{
+ "id": "1797983020",
+ "script": "design/blender/town/count.py",
+ "args": [
+  "schule",
+  "0"
+ ]
+}
