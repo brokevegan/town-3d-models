@@ -954,7 +954,7 @@ def barrow(k, x, z, ry=0):
     with k.at(x, .014, z, ry=ry):
         T_, B_ = [(-.10, .175, .075), (.115, .165, .060), (.115, .165, -.060), (-.10, .175, -.075)], [(-.055, .085, .045), (.060, .080, .038), (.060, .080, -.038), (-.055, .085, -.045)]
         for i in range(4): j = (i + 1) % 4; flat(k, [B_[i], B_[j], T_[j], T_[i]], "#6E8577", "metal", two=True)
-        flat(k, B_[::-1], "#6E8577", "metal"); k.poly([lerp(p, q, .75) for p, q in zip(B_, T_)], [(0, 0), (.3, 0), (.3, .2), (0, .2)], "#E0C898", "plaster", (0, 1, 0))
+        flat(k, B_[::-1], "#6E8577", "metal"); k.poly([lerp(p, q, .75) for p, q in zip(B_, T_)], [(0, 0), (.3, 0), (.3, .2), (0, .2)], "#D0B078", "plaster", (0, 1, 0))
         with k.at(.150, .048, 0, rx=math.pi / 2): k.lathe([(.018, -.010), (.044, -.010), (.047, 0), (.044, .010), (.018, .010)], "#2E2F31", 12)
         for q in (-1, 1): k.tube([(.150, .048, q * .018), (.02, .078, q * .045), (-.215, .150, q * .066)], .0062, "#8A5A34", 5, "timber"); k.tube([(-.045, .085, q * .045), (-.065, .0, q * .055)], .0055, "#3D4246", 5)
 def cabin(k, x, z, ry=0, color="#3F6C86"):
@@ -983,7 +983,7 @@ def baustelle(k, w, d):
     crane(k, hw - .20, -hd + .20)
     # material
     X = hw - .22; pallet(k, X, .02 * d); pallet(k, X + .02, -.17 * d, ry=.08); pallet(k, X - .36 if w > 2.5 else X, .17 * d + .02, "sack", -.06)
-    k.lathe([(.205, 0), (.150, .060), (.085, .125), (.030, .165), (0, .172)], "#E6CF9F", 18, hw - .30, .008, hd - .30, surf="plaster", rough=.16, sx=1.12, sz=.86, keep=True); k.block(hw - .48, hw - .12, hd - .44, hd - .16)
+    k.lathe([(.205, 0), (.150, .060), (.085, .125), (.030, .165), (0, .172)], "#D6B67E", 18, hw - .30, .008, hd - .30, surf="plaster", rough=.16, sx=1.12, sz=.86, keep=True); k.block(hw - .48, hw - .12, hd - .44, hd - .16)
     if not k.far: k.tube([(hw - .33, .13, hd - .31), (hw - .27, .46, hd - .35)], .0070, "#8A5A34", 5, "timber"); k.box(.060, .075, .008, "#6B7176", hw - .335, .090, hd - .305, rx=.12, rz=-.16, b=.002, surf="metal", wob=0); k.tube([(hw - .295, .462, hd - .35), (hw - .245, .458, hd - .35)], .0070, "#8A5A34", 5, "timber")
     mixer(k, x0 + bw * .56, hd - .20, -.5); barrow(k, x0 + bw * .28, hd - .19, .35); cabin(k, -hw + .15, -hd + .15, .06)
     for i in range(5 if not k.far else 0): y, xx = (.040, i) if i < 3 else (.090, i - 2.5); k.tube([(-hw + .10 + xx * .055, y, .06), (-hw + .10 + xx * .055, y, .62)], .026, "#A35B3C", 8, "plaster", keep=True)   # drain pipes
@@ -1146,5 +1146,5 @@ def buecherei(k):
         if not k.far: [k._flat(q * .108, .41, .016, .56, .100, TV, "painted", 0, 0, True) for q in (-1, 1)]; [k._flat(0, y, .23, .014, .100, TV, "painted", 0, 0, False) for y in (.135, .325, .515, .690)]
     parkbench(k, .50, .50, 0, .40); bike(k, -.80, -.18, math.pi / 2, "#4C6E72", -.10)
     if not k.far: k.box(.075, .012, .055, "#EFE9DA", .42, .182, .51, b=.002, wob=0, ry=.3); k.box(.080, .004, .060, "#A8453A", .42, .178, .51, b=0, wob=0, ry=.3)
-    hedge(k, -.94, -.34, .84, .95, .24, seed=4, size=.13, gap=.085); beds(k, -.92, -.34, .66, .80, ("lavender", "daisy", "rose", "leafy"), seed=5); treelet(k, .72, -.86, 2.0, .42, 9, ("linden", "beech1"), n=60, size=.27); stonetub(k, .275, f + .12, .066, .080, 7)
+    hedge(k, -.94, -.34, .84, .95, .24, seed=4, size=.13, gap=.085); beds(k, -.92, -.34, .66, .80, ("lavender", "daisy", "rose", "leafy"), seed=5); treelet(k, .92, -.93, 2.0, .42, 9, ("linden", "beech1"), n=60, size=.27); stonetub(k, .275, f + .12, .066, .080, 7)
     k.anchor("queue", 0, 0, .86, math.pi); k.anchor("work", .20, 0, .58); k.anchor("read", x, 0, z + .34, math.pi); k.seam(bw + .04, bd + .04, 0, Z, skip=[(-.35, .9, .2, .7)]); k.tufts([(-.95, .6), (-.95, -.2), (.94, -.2), (.90, .95), (.3, .97), (-.6, -.95), (.2, -.95)])
