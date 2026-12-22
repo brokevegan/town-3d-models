@@ -16,6 +16,16 @@ def side(k, s, X, Z, w, d, out=0):
 def plain(k):
     """For the back of a house: every part is there, but without rounded edges; at middle distance flat (saves triangles)."""
     return k.having(near=False) if k.lod != 1 else k.having(far=True, lod=2)
+@contextmanager
+def plainback(k):
+    """Inside, the second plane of a roof (the one away from the street) is laid with drawn instead of single tiles: a third fewer triangles."""
+    real, n = k.slope, [0]
+    def slope(*a, **o):
+        n[0] += 1
+        if n[0] == 2 and k.near:
+            with k.having(near=False): real(*a, **o)
+        else: real(*a, **o)
+    k.slope = slope; yield; del k.slope
 def corner(k, x, y0, y1, side=1, h=.12, **o):
     """Corner stones: k.quoins, with larger ones at a distance."""
     if k.far: k._flat(x - side * .05, (y0 + y1) / 2, .10, y1 - y0, .008, "#FFFFFF", "ashlar", 0, 0, True)
@@ -257,7 +267,9 @@ def cafe(k):
         bsign(k, "schild", bd / 2 - .13, 1.06, emblem); climber(k, -.40, .0, .26, .92, 11, "rose"); k.bare(.36, .30, .13, .16, "brick", 4)
     with side(k, "b", X, Z, bw, bd), plain(k):
         k.wall(-bw / 2, bw / 2, .10, H, wall, [k.door(-.30, .06, .32, .72, wineD, trim=cream, trimsurf="plaster", step=1, lamp=False, glass=False, name=None, kind="board"), k.win(.28, .46, .30, .38, trim=cream, trimsurf="plaster", bars=(2, 1))], ground=False); [corner(k, s * bw / 2, .14, H - .06, side=s) for s in (-1, 1)]; k.box(bw, .034, .030, cream, 0, H - .055, .008, surf="plaster", hide="-z")
-    def roof(y): k.hip(bw, bd, y, .56, "roof", ridge=.42, x=X, z=Z, surf="shingle", over=.10); k.far or [k.ball(.030, "roof", X + a * (bw / 2 + .092), y + .026, Z + c * (bd / 2 + .092), sy=.8, seg=7, surf="plaster") for a in (-1, 1) for c in (-1, 1)]; k.chimney(X - .30, y + .22, Z - .22, .52, .15, pots=2)
+    def roof(y):
+        with plainback(k): k.hip(bw, bd, y, .56, "roof", ridge=.42, x=X, z=Z, surf="shingle", over=.10)
+        k.far or [k.ball(.030, "roof", X + a * (bw / 2 + .092), y + .026, Z + c * (bd / 2 + .092), sy=.8, seg=7, surf="plaster") for a in (-1, 1) for c in (-1, 1)]; k.chimney(X - .30, y + .22, Z - .22, .52, .15, pots=2)
     def pipes(y):
         with k.at(X, y, Z): k.pipe(-bw / 2 + .045, .015, bd / 2 + .115, bd / 2 + .024, -y + .03); k.pipe(bw / 2 - .05, .015, -(bd / 2 + .115), -(bd / 2 + .024), -y + .03)
     with k.level(1, 2): roof(H); bell(H + .010); pipes(H)
@@ -369,16 +381,17 @@ def gasthaus(k):
     with side(k, "b", UX, UZ, uw, ud), plain(k):
         k.wall(-uw / 2, uw / 2, H, T1, fill, [k.win(x, wy, .24, wh, None, bars=(2, 1), sill=None) for x in (-.5, .0, .5)], ground=False, corners=0); b(-uw / 2, H + .03, uw / 2, H + .03, .060); b(-uw / 2, T1 - .02, uw / 2, T1 - .02, .046)
         if not k.far: b(-uw / 2, wy - .022, uw / 2, wy - .022, .040); [b(x, H + .06, x, T1 - .04, .040) for x in (-.80, -.64, -.36, -.14, .14, .36, .64, .80)]; b(-.33, H + .28, -.17, T1 - .05, .034); b(.33, H + .28, .17, T1 - .05, .034)
-    k.gable(uw, ud, T1, rise, "roof", x=UX, z=UZ, barge=wood, over=.13, ends=.12, rafters=wood, rafter_gap=.26, pipes=[(uw / 2 - .05, -T1 + 1.0)]); k.chimney(-.86, T1 + .44, UZ - .24, .68, .18, .16, pots=2)
+    with plainback(k): k.gable(uw, ud, T1, rise, "roof", x=UX, z=UZ, barge=wood, over=.13, ends=.12, rafters=wood, rafter_gap=.26, pipes=[(uw / 2 - .05, -T1 + 1.0)])
+    k.chimney(-.86, T1 + .44, UZ - .24, .68, .18, .16, pots=2)
     # the cellar wing: field stones, a round gate, a low roof
     with side(k, "f", WX, WZ, ww, wd):
         k.wall(-ww / 2, ww / 2, 0, WH, "#FFFFFF", [k.door(.01, .030, .44, .74, "#6B4B34", arch=.20, trim=sand, frame="#4A3A2C", step=1, lamp=False, glass=False, name=None, kind="board")], surf="stonewall", ground=False)
     with side(k, "r", WX, WZ, ww, wd), plain(k): k.wall(-wd / 2, wd / 2, 0, WH, "#FFFFFF", [k.win(0, .50, .22, .22, 6, trim=sand, bars=(3, 1))], surf="stonewall", gable=(0, WH + .60, wd / 2), ground=False); b(-wd / 2 + .06, WH + .02, wd / 2 - .06, WH + .02, .05) if not k.far else None
     with side(k, "b", WX, WZ, ww, wd), plain(k): k.wall(-ww / 2, ww / 2, 0, WH, "#FFFFFF", [k.win(0, .50, .22, .22, 6, trim=sand, bars=(3, 1))], surf="stonewall", ground=False)
-    k.gable(ww, wd, WH, .60, "roof", x=WX, z=WZ, barge=wood, over=.11, ends=.10, rafters=None, sag=.02, pipes=[(ww / 2 - .03, -WH + .02)])
+    with plainback(k): k.gable(ww, wd, WH, .60, "roof", x=WX, z=WZ, barge=wood, over=.11, ends=.10, rafters=None, sag=.02, pipes=[(ww / 2 - .03, -WH + .02)])
     # yard
     barrel(k, .60, .016, .30, .070, .19); barrel(k, 1.07, .016, .26, .078, .20, .4); barrel(k, 1.11, .016, .43, .062, .15, .8)
-    beerset(k, -.90, .665, mugs=3, cloth="#A8453C"); yardtree(k, 1.20, .60, 2.45, .58, .058, .58, 7, 104, seed=6)
+    beerset(k, -.90, .665, mugs=3, cloth="#A8453C"); yardtree(k, 1.20, .60, 2.45, .58, .058, .58, 7, 88, seed=6)
     ballplant(k, -.30, f + .12, 1.0); ballplant(k, .29, f + .12, .95); aboard(k, -.36, .86, .25, "menu2", wood)
     k.anchor("queue", 0, 0, f + .52, PI); k.anchor("work", .30, 0, f + .22); k.anchor("shelf", -.90, .30, .665)
     k.seam(bw + .04, bd + .04, X, Z, skip=[(-.26, .26, f - .1, f + .3)]); k.seam(ww + .04, wd + .04, WX, WZ, skip=[(.55, 1.1, .0, .3)]); k.tufts([(-1.45, .90), (-1.44, -.40), (1.30, .74), (1.12, .74), (1.42, -.9), (-.40, .95), (.50, .96), (1.45, .95), (-1.44, .35)])
@@ -435,7 +448,7 @@ def bigsandwich(k, x, y, z, s=1.0):
             for i in range(34):
                 t = math.sqrt((i + .5) / 34) * .86; a = i * 2.39996; r = .160 * t; yy = .219 - .080 * t ** 3.2 - .008 * t; k.ball(.0085, "#EFE0B8", math.sin(a) * r * 1.12, yy + .001, math.cos(a) * r, sx=.55, sy=.5, sz=1.0, seg=5, surf="plaster")
         k.tube([(.01, .20, 0), (.014, .345, 0)], .0062, "#C9A46A", 5, "timber"); k.ball(.026, "#7F8A3C", .013, .305, 0, sy=1.2, seg=9, surf="painted", keep=True); k.near and k.ball(.009, "#A83A2B", .0135, .335, 0, seg=6)
-def tiles(k, x0, x1, y0, y1, cols=("#3F6B5C", "#4A7867", "#355E52", "#547F6C"), w=.085, h=.062, z=.012):
+def tiles(k, x0, x1, y0, y1, cols=("#4F7264", "#5A7D6E", "#46685B", "#648576"), w=.085, h=.062, z=.012):
     """Glazed wall tiles, each a little out of line; a rounded course on top."""
     if not k.near: k._flat((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, z, cols[0], "painted", 0, 0, False); k.box(x1 - x0, .026, .026, cols[2], (x0 + x1) / 2, y1 - .004, .012, b=0, hide="-z", keep=not k.far); return
     nx, ny = max(1, round((x1 - x0) / w)), max(1, round((y1 - y0) / h)); w, h = (x1 - x0) / nx, (y1 - y0) / ny; g = .0022; k._flat((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, z - .004, "#B9B2A2", "plaster", 0, 0, False)
@@ -468,11 +481,11 @@ def cargobike(k, x, z, ry=0, color="#3E5F56", box="#B08A58"):
         with k.at(.215, .150, -.0835, ry=PI): k.pic(0, 0, .20, .050, have("sign:sandwichladen", "sign:sandwich"), .001)
         if k.near: k.lathe([(.032, 0), (.032, .006)], ZINC, 10, -.055, .097, .010); k.box(.12, .006, .07, IRON, -.225, .262, 0, b=0); t([(-.215, .125, .012), (-.235, .262, .03)], .003, IRON, 3); t([(-.215, .125, -.012), (-.235, .262, -.03)], .003, IRON, 3); [k.tube([(-.055 + sg * .03, .100 - sg * .034, sg * .02), (-.055 + sg * .03, .100 - sg * .034, sg * .05)], .0055, IRON, 4) for sg in (-1, 1)]
 
-@asset("sandwichladen", 2, 2, "shops", seed=23, colors=dict(roof="#74493B", door="#4F6B60"))
+@asset("sandwichladen", 2, 2, "shops", seed=23, colors=dict(roof="#74493B", door="#5A6F65"))
 def sandwichladen(k):
     """A narrow brick house with a stepped gable, a wide serving hatch over green glazed tiles, and a giant sandwich turning on the top step.
     Level 2: striped blind, standing tables, delivery bicycle. Level 3: a glazed timber veranda with a second hatch, lamps."""
-    brick, stone, green, greenD, creme = "#FFFFFF", "#E9DFCB", "#4F6B60", "#435A51", "#E9E1CF"; X, Z, bw, bd, H, rise = -.18, -.36, 1.36, .98, 1.02, .60; f = Z + bd / 2; steps = ((.70, 1.20), (.53, 1.38), (.345, 1.56), (.17, 1.72)); sb = dict(surf="ashlar", b=.007, wob=.0015)
+    brick, stone, green, greenD, creme = "#FFFFFF", "#E9DFCB", "#5A6F65", "#4B5F56", "#E9E1CF"; X, Z, bw, bd, H, rise = -.18, -.36, 1.36, .98, 1.02, .60; f = Z + bd / 2; steps = ((.70, 1.20), (.53, 1.38), (.345, 1.56), (.17, 1.72)); sb = dict(surf="ashlar", b=.007, wob=.0015)
     k.patch(k.rectpts(-.97, .97, -.95, .97), "paving"); k.plinth(bw, bd, .10, x=X, z=Z); o = dict(surf="brick", ground=False, reveal=stone)
     with side(k, "f", X, Z, bw, bd):
         def lunch(k):
