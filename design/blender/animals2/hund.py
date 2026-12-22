@@ -71,7 +71,7 @@ def paint(px):
     ln = .022 + .034 * L - .010 * short + .012 * ear; h, s, tip = fur(px, .0034, .024, .0010, ln, ln * .26, ln * .31, .0011, 3, np.clip(1 - .75 * short, 0, 1))
     q = px.p - H.o; t, y = q @ H.f, q @ H.u; x = px.x
     mouth = np.exp(-(seg(px.p, [H(.243, -.023, .002), H(.236, -.028, .012), H(.215, -.0345, .0235), H(.185, -.0375, .032), H(.150, -.033, .039), H(.118, -.019, .046)]) / .0026) ** 2) * hd
-    e = SOL_EYE(); d = np.linalg.norm(px.p * np.array([1, 1, 1]) - e["c"], axis=1) / e["r"]; lid = ss(1.27, 1.13, d); pore = skin.cells3(px.p, 420, 2)[0]
+    e = SOL_EYE(); d = np.linalg.norm(px.p * np.array([1, 1, 1]) - e["c"], axis=1) / e["r"]; lid = ss(1.19, 1.09, d); pore = skin.cells3(px.p, 420, 2)[0]
     h = h * (1 - nose) * (1 - .9 * lid) + nose * .0005 * pore; s = s * (1 - nose) + nose * (.72 + .25 * pore); feat = np.clip(np.maximum(np.maximum(nose, lid), mouth * .9), 0, 1)
     pads = ss(-.55, -.85, px.n[:, 1]) * px.r("paw") * ss(.014, .006, px.y); cl = claws(px); feat = np.maximum(feat, np.maximum(pads, cl)); return dict(h=h, s=s, feat=feat)
 def seg(P, pts): return seg_dist(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), pts)[0]
@@ -84,13 +84,13 @@ def claws(px):
             q = i - 1.5; p = V(*c) + l * (q * .0137) - f * (abs(q) ** 1.6 * .004) + u * .010 + f * .0195; m = np.maximum(m, ss(.0062, .0042, np.linalg.norm((px.p - p) * [1.5, 1, .8], axis=1)))
     return m
 def feat(v):
-    """Which feature colour: 1 nose, lips and lids, 2 pads and claws."""
-    return np.where(v.p[:, 1] < .1, 2, 1)
+    """Which feature colour: 1 nose and lips, 2 pads and claws, 3 lids."""
+    return np.where(v.p[:, 1] < .1, 2, np.where(near_eye(v, H(.122, .0185, .0345), .0140), 3, 1))
 
 VARIANTS = {
-    "gold": dict(c=["#C28A4A", "#E9CFA0", "#F3E4C6", "#8E5526", "#5A3416"], f=["#5B3418", "#241B1A", "#2E2624", "#C99A86"], rag=.5, soft=.22),
-    "schwarz": dict(c=["#1F1B1B", "#A4602C", "#F2EDE4", "#0E0C0D", "#0E0C0D"], f=["#4A2A14", "#151213", "#231F1F", "#6E5550"], rag=.55, soft=.07),
-    "braun": dict(c=["#6B3D22", "#F1E8DA", "#F1E8DA", "#43230F", "#43230F"], f=["#7A5226", "#3A2119", "#4A332B", "#B98A7A"], rag=.55, soft=.07),
+    "gold": dict(c=["#C28A4A", "#E9CFA0", "#F3E4C6", "#8E5526", "#5A3416"], f=["#5B3418", "#241B1A", "#2E2624", "#4A3426"], rag=.5, soft=.22),
+    "schwarz": dict(c=["#1F1B1B", "#A4602C", "#F2EDE4", "#0E0C0D", "#0E0C0D"], f=["#4A2A14", "#151213", "#231F1F", "#1C1817"], rag=.55, soft=.07),
+    "braun": dict(c=["#6B3D22", "#F1E8DA", "#F1E8DA", "#43230F", "#43230F"], f=["#7A5226", "#3A2119", "#4A332B", "#45291E"], rag=.55, soft=.07),
 }
 LOOK = ["side", "front", "back", "q", "top", "head", "headf", "headq", "q@schwarz", "q@braun", "clay_side", "clay_headq", "foot", "lod1", "lod2", "under"]
 def coat(var, v):
@@ -108,4 +108,5 @@ def locks():
     o = []; T = Table([(0, .512, -.270), (1, .482, -.360), (2, .435, -.445), (3, .400, -.535), (4, .402, -.620)])
     for i, t in enumerate((.9, 1.6, 2.3, 3.0, 3.6)):
         y, z = T(np.array([t]))[0]; ln = (.09, .11, .115, .10, .075)[i]; o.append(dict(pts=[(0, y - .005, z), (0, y - ln * .5, z - .025), (0, y - ln * .95, z - .06)], w=(.085, .10, .085), side=(0, -.25, 1), card="tail", both=False, n=(.55, .5, 0), bone="tail1" if t < 1.2 else "tail2" if t < 2.4 else "tail3", **{"from": (.004, y, z)}, lod=1 if i in (1, 3) else 0))
+    o.append(dict(pts=[(0, .401, -.580), (0, .403, -.640), (0, .392, -.700)], w=(.055, .070, .050), side=(0, 1, -.1), card="tail", both=False, n=(.55, .5, 0), bone="tail3", lod=1, **{"from": (.004, .40, -.60)})); o.append(dict(pts=[(0, .404, -.580), (0, .404, -.640), (0, .394, -.690)], w=(.050, .064, .045), side=(1, 0, 0), card="tail", both=False, n=(0, .9, -.3), bone="tail3", **{"from": (.004, .40, -.60)}))
     return o

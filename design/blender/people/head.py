@@ -94,8 +94,9 @@ class Net:
         X = s.with_balls(mh.people()[name][0]); k = [i for i in s.nb if i not in s.inner and i not in s.ears and X0[i, 1] > .30]; A = np.hstack([O + X0[k] * HEAD_K, np.ones((len(k), 1))]); H = np.linalg.lstsq(A, O + X[k] * HEAD_K, rcond=None)[0]; B = np.vstack([H.T, [0, 0, 0, 1]]); R = np.hstack([O + X * HEAD_K, np.ones((len(X), 1))]) @ np.linalg.inv(B).T; return H, (R[:, :3] - O) / HEAD_K - X0
     def flat_ears(s):
         """Ears pressed against the head, for hair and hats that cover them."""
-        D_ = np.zeros_like(s.X0); E = np.array(sorted(s.ears)); ed = [i for i in E if any(j not in s.ears for j in s.nb[i])]; r = np.abs(X0[ed, 0]).mean()
-        D_[E, 0] = -np.sign(X0[E, 0]) * np.maximum(0, np.abs(X0[E, 0]) - r) * .97; return D_
+        D_ = np.zeros_like(s.X0); E = np.array(sorted(s.ears)); ed = [i for i in E if any(j not in s.ears for j in s.nb[i])]; A = np.abs(X0[ed])
+        for i in E: w = 1 / (np.linalg.norm(A[:, 1:] - np.abs(X0[i, 1:]), axis=1) + .004) ** 3; r = (A[:, 0] * w).sum() / w.sum() - .006; D_[i, 0] = -np.sign(X0[i, 0]) * (abs(X0[i, 0]) - r) if i not in ed else 0
+        return D_
     def blink(s, k):
         """Closes eye k completely, also when it is larger than a real one, and keeps the lid outside the ball."""
         M = s.moves({E_ + ("eye-left-closure", "eye-right-closure")[k]: 1.0}); c = s.eye_c[k]; r = np.ptp(s.X0[s.balls[k]][:, 0]) / 2; lid = np.array(sorted({i for i in s.nb if np.hypot(*(X0[i, :2] - c[:2])) < .10 and X0[i, 2] > c[2] + r * .3})); top = lid[M[lid, 1] < M[lid, 1].min() * .8]; gap = lambda X: np.mean(np.sort(X[top, 1])[:3]) - s.low_lid(k); g0, g1 = gap(X0), gap(X0 + M); f = max(1, min(1.8, g0 / max(g0 - g1, 1e-6))); M = M * f

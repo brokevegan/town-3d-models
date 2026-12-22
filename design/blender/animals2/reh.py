@@ -46,13 +46,13 @@ def paint(px):
     hd = px.r("head", "nose"); lg = px.r("fleg", "hleg"); short = np.clip(hd + lg, 0, 1); h, s, tip = fur(px, .0042, .030, .00095, .034, .009, .0115, .0009, 5, .85 * (1 - .7 * short)); ax = np.stack([px.x, px.y, px.z], 1); nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); d = np.linalg.norm(ax - V(*H(.072, .0100, .0378)), axis=1) / .0152; lid = ss(1.17, 1.08, d); inn = ear_in(px) * .55; pore = skin.cells3(px.p, 380, 2)[0]
     f = np.clip(np.maximum.reduce([nose, hoof, lid, inn]), 0, 1); f2 = np.clip(nose + hoof + lid, 0, 1); hole = ss(1.5, .8, np.linalg.norm(ax - V(*H(.216, .0015, .0095)), axis=1) / .005); return dict(h=h * (1 - f2) + nose * pore * .0004, s=s * (1 - f2) + f2 * (.80 + .15 * pore * nose + .06 * np.sin(px.y * 1000) * hoof) - .4 * hole * nose, feat=f, pat=spots(px.p) * (1 - short))
 def feat(v):
-    """1 nose and lids, 2 hoof, 3 inside of the ear"""
-    r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["ear"], v.p[:, 1] < .1], [2, 3, 2], 1)
-_g = [.06, .32, .5, .75]
+    """1 nose, 2 hoof, 3 inside of the ear, 4 lids"""
+    r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([near_eye(v, H(.072, .0100, .0378), .0152), r == n["hoof"], r == n["ear"], v.p[:, 1] < .1], [4, 2, 3, 2], 1)
+_g = [.06, .32, .5, .75, .6]
 VARIANTS = {
-    "sommer": dict(c=["#8A5E40", "#E9D6BA", "#F4EEE2", "#6A3A1E", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#D9B8A0"], rag=.5, soft=.20, gloss=_g),
-    "winter": dict(c=["#7D6B5A", "#CDBFAC", "#F2EDE3", "#4A3D33", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#CDB3A2"], rag=.55, soft=.20, gloss=_g),
-    "kitz": dict(c=["#906848", "#EAD9C0", "#F4EEE2", "#6A3F22", "#F6EFE2"], f=["#20130C", "#1E1918", "#2A231F", "#DDBCA6"], rag=.45, soft=.20, gloss=_g),
+    "sommer": dict(c=["#8A5E40", "#E9D6BA", "#F4EEE2", "#6A3A1E", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#D9B8A0", "#2E211B"], rag=.5, soft=.20, gloss=_g),
+    "winter": dict(c=["#7D6B5A", "#CDBFAC", "#F2EDE3", "#4A3D33", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#CDB3A2", "#2A211C"], rag=.55, soft=.20, gloss=_g),
+    "kitz": dict(c=["#906848", "#EAD9C0", "#F4EEE2", "#6A3F22", "#F6EFE2"], f=["#20130C", "#1E1918", "#2A231F", "#DDBCA6", "#33251E"], rag=.45, soft=.20, gloss=_g),
 }
 SHAPES = {"kitz": KITZ}
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@winter", "q@kitz", "clay_side", "foot", "headf", "lod2"]

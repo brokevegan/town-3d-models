@@ -22,9 +22,9 @@ def style(*names):
         return fn
     return deco
 def wrap(t): return (t + pi) % (2 * pi) - pi
-def hairline(front=.80, temple=.70, burn=.44, ear=.56, back=.10):
+def hairline(front=.825, temple=.70, burn=.44, ear=.56, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1)."""
-    f = table([(0, front), (.45, front - .005), (.80, temple), (1.10, lerp(temple, burn, .5)), (1.32, burn), (1.50, burn + .02), (1.72, ear), (2.0, ear - .14), (2.35, back + .10), (2.8, back + .01), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
+    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.82, temple), (1.10, lerp(temple, burn, .5)), (1.32, burn), (1.50, burn + .02), (1.72, ear), (2.0, ear - .14), (2.35, back + .10), (2.8, back + .01), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:
     def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
     def _strip(s, kind): k = [n for n in sheets.STRIPS if n.rstrip("0123456789") == kind]; return sheets.STRIPS[k[int(s.r.integers(len(k)))]]
@@ -117,7 +117,7 @@ def shoulder(H, q):
                 H.card(H.drop(P, end(t1) + r.uniform(-.06, .05), lift, close=lerp(.10, .60, smooth(1.4, 2.4, abs(t1))), drift=lerp(.55, 0, smooth(1.2, 1.9, abs(t1))), curl=.03), wd(.125), tone=tn * r.uniform(.90, 1.06))
     if q == 0:
         for sd in (1, -1):     # a few loose strands by the face
-            for i in range(5): t1 = sd * r.uniform(1.02, 1.2); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .082, rise=.5, bulge=.02, sway=sd * .16), r.uniform(-.35, -.15), .075, close=.10, drift=.45), .085, "wisp", 1.10)
+            for i in range(7): t1 = sd * r.uniform(1.02, 1.2); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .082, rise=.5, bulge=.02, sway=sd * .16), r.uniform(-.35, -.15), .075, close=.10, drift=.45), .085, "wisp", 1.10)
         H.fringe(ln, lambda t: (.9 * (1 if t > .16 else -1), -.55, 0))
 
 @style("side")
@@ -130,9 +130,9 @@ def side(H, q):
             if y + .05 < ln(t): continue
             H.card(H.lay((t, y + .06 + r.uniform(-.015, .015)), (math.sin(t) * .2, -1, -.55 * smooth(2.4, 1.6, a)), r.uniform(.15, .20), (.006, lerp(.014, .034, y)), 4), w(.120), "short", lerp(.80, .98, y / .75) * r.uniform(.95, 1.04))
     c = int([15, 9, 7, 5][q])
-    for lift, tn, sh in ((.040, .90, 0), (.060, 1.0, .5), (.078, 1.07, .25)):
+    for lift, tn, sh in ((.030, .90, 0), (.044, 1.0, .5), (.056, 1.07, .25)):
         for i in range(c):
-            k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.272, -.300, k); fr = 1 - smooth(0, .55, k); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift * lerp(1, 1.15, fr), start=.012, rise=.32, bulge=.034 * fr, sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
+            k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.272, -.300, k); fr = 1 - smooth(0, .55, k); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift * lerp(1, 1.15, fr), start=.012, rise=.32, bulge=.026 * fr, sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .012, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .55, rise=.5), w(.130), "short", tn * r.uniform(.92, 1.02))
 
 PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}

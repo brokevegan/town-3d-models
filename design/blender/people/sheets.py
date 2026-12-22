@@ -41,6 +41,14 @@ def micro():
     h = straw(16); L["straw"] = (blur(h, .9), .62 + .42 * blur(h, .8) + .06 * noise(n, 20, 4, 21), 1.2); u, v = X + Y, X - Y; h = (S(3, u) * S(3, v)) ** .45; L["quilt"] = (h * 3.2 + .12 * weave(48), .74 + .28 * h, 1.4)
     g = noise(n, 40, 5, 22) + .5 * noise(n, 60, 2.4, 23); L["wood"] = (g * .5, .86 + .13 * g, .7); f = noise(n, 7, seed=24); L["fleece"] = (np.abs(f) * -1.2 + .3 * noise(n, 3, seed=25), .92 - .13 * np.abs(f), .9); h = S(11, X) ** .6; L["corduroy"] = (h + .10 * noise(n, 6, 2, 26), .66 + .40 * h, 1.3)
     return [L[k] for k in MICRO]
+# Cloth photographed from life (CC0, see src/SOURCES.md): which one stands for which surface, how strong its relief is
+PHOTO = {"cotton": ("cotton_jersey", 1.5), "denim": ("denim_fabric", 1.7), "wool": ("poly_wool_herringbone", 1.4), "fleece": ("knitted_fleece", 1.4), "corduroy": ("ribbed_corduroy", 1.3), "canvas": ("rough_linen", 1.5), "leather": ("brown_leather", 1.3)}
+def photo(name, k, n=256):
+    """-> slope across, slope up, shade (threads, dirt and hollows without the photo's own colour), n x n, tiling"""
+    import bpy
+    def load(kind):
+        d = os.path.join(HERE, "..", "src", "ph"); f = next(os.path.join(d, x) for x in sorted(os.listdir(d)) if x.startswith(name + "_" + kind)); im = bpy.data.images.load(os.path.abspath(f)); im.colorspace_settings.name = "Non-Color"; w, h = im.size; px = np.empty(w * h * 4, "f4"); im.pixels.foreach_get(px); bpy.data.images.remove(im); a = px.reshape(h, w, 4)[::-1, :, :3]; q = w // n; return a[:n * q, :n * q].reshape(n, q, n, q, 3).mean(axis=(1, 3))
+    no, ar = load("nor_gl") * 2 - 1, load("arm"); co = load("diff" if name != "brown_leather" else "albedo").mean(axis=2); co = co / np.maximum(blur(co, 40), .02); nx, ny = (no[..., 0] - no[..., 0].mean()) * k, (no[..., 1] - no[..., 1].mean()) * k; ao = ar[..., 0] / max(ar[..., 0].mean(), .05); return np.clip(nx, -.9, .9), np.clip(ny, -.9, .9), np.clip(.97 * co ** .9 * ao ** .6, 0, 1.25) / 1.25
 def slopes(h, k, wrap_=True):
     gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2 if wrap_ else np.gradient(h, axis=1); gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / 2 if wrap_ else np.gradient(h, axis=0); nx, ny = -gx * k, gy * k; l = np.sqrt(nx * nx + ny * ny + 1); return nx / l, ny / l     # y runs down in the picture, up on the cloth
 
@@ -132,7 +140,7 @@ def grid(T, cols): r = [np.concatenate(T[i:i + cols] + [np.full_like(T[0], .5)] 
 if __name__ == "__main__":
     what = sys.argv[sys.argv.index("--") + 1:] or ["micro", "folds", "hair"]; os.makedirs(OUT, exist_ok=True); lit = lambda nx, ny, sh: np.clip((nx * -.45 + ny * .5 + np.sqrt(np.clip(1 - nx * nx - ny * ny, 0, 1)) * .74) * sh, 0, 1)
     if "micro" in what:
-        T = []; [T.append((*slopes(h - h.mean(), 2.6 * k), np.clip(sh, 0, 1.25) / 1.25)) for h, sh, k in micro()]; picture(grid([t for nx, ny, sh in T for t in (nx * .5 + .5, ny * .5 + .5, sh)], 12), os.path.join(OUT, "people-micro.webp"), 86); picture(grid([lit(a, b, c * 1.25) for a, b, c in T], 8), os.path.join(OUT, "view-micro.png"), png=True)
+        T = []; [T.append((*slopes(h - h.mean(), 2.6 * k), np.clip(sh, 0, 1.25) / 1.25)) for h, sh, k in micro()]; T = [photo(*PHOTO[k]) if k in PHOTO else t for k, t in zip(MICRO, T)]; picture(grid([t for nx, ny, sh in T for t in (nx * .5 + .5, ny * .5 + .5, sh)], 12), os.path.join(OUT, "people-micro.webp"), 86); picture(grid([lit(a, b, c * 1.25) for a, b, c in T], 8), os.path.join(OUT, "view-micro.png"), png=True)
     if "folds" in what:
         T = []
         for c in folds():

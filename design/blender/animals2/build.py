@@ -93,7 +93,7 @@ def main():
         v.lod = lv; fe = kind.feat(v).astype(np.uint8); co = [np.clip(kind.coat(k, v), 0, 1) for k in kind.VARIANTS]
         ex = []
         if lv < 2: ex += eyes(kind, solids, lv, W)
-        if lv < 2: ex += cards(kind, solids, lv, W)
+        ex += cards(kind, solids, lv, W)
         for e in ex:
             TT = np.concatenate([TT, e["T"] + len(PP)]); PP = np.concatenate([PP, e["P"]]); NN = np.concatenate([NN, e["N"]]); UU = np.concatenate([UU, e["U"]]); w = np.concatenate([w, e["W"]]); fe = np.concatenate([fe, np.full(len(e["P"]), e["fe"], np.uint8)]); co = [np.concatenate([a, b]) for a, b in zip(co, e["co"])]
         j4 = np.argsort(-w, 1)[:, :4]; w4 = np.take_along_axis(w, j4, 1); w4 = np.where(w4 < 0.02, 0, w4); w4 /= w4.sum(1, keepdims=True); wi = np.round(w4 * 255).astype(int); wi[:, 0] += 255 - wi.sum(1)

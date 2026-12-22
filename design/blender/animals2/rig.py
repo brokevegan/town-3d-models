@@ -61,6 +61,7 @@ def hoofed(s, J, r, flow_up=True):
         h = R["hoof"]
         for sx in (-1, 1): s.add(loft([(-h * .80, h * .95, -h, h * .44), (-h * .2, h * 1.02, -h, h * .55), (h * .55, h * .52, -h, h * .52), (h * 1.45, -h * .45, -h, h * .30)], o=(d[0] + sx * h * .56, h * 1.0, d[2] + h * .35), fwd=(-sx * .07, 0, 1), ends=(h * .4, h * .25)), l + "4L", h * .10, "hoof", (0, -1, .5), soft=h * .06)
         s.add(ell(fet + V(0, -h * .25, -R["bone"] * 1.55), (R["bone"] * .75, R["bone"] * .5, R["bone"] * .5)), l + "4L", R["bone"] * .3, "hoof", soft=h * .05)  # dew claws
+def near_eye(v, c, r): return np.linalg.norm(np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - V(*c), axis=1) < r * 1.7
 def leg_marks(px): return ss(.35, .65, px.r("hoof"))
 def hoof_chart(r, n, p):
     f = "f" if p[2] > 0 else "h"

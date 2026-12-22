@@ -39,7 +39,7 @@ def shirt(B, q):
     """Example garment: a button-up shirt with collar, placket, cuffs, a pocket and a curved hem."""
     T = [3.04, 3.14, 3.28, 3.45, 3.64, 3.86, 4.08, 4.30, 4.52, 4.72] if q < 2 else [3.06, 3.36, 3.70, 4.08, 4.30, 4.52, 4.72] if q < 3 else [3.08, 3.62, 4.30, 4.52, 4.72]
     A = [.05, .20, .42, .66, .86, 1.02, 1.12, 1.24, 1.44, 1.66, 1.84, 1.93] if q < 2 else [.05, .5, 1.02, 1.3, 1.9] if q < 3 else [.05, 1.0, 1.9]
-    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: .055 if y < 3.7 else lerp(.055, .034, smooth(3.7, 4.6, y)), aoff=lambda d: .046 if d < 1.86 else .030, neckoff=lambda y: .024, slot="top", drape=.8)
+    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: .055 if y < 3.7 else lerp(.055, .034, smooth(3.7, 4.6, y)), aoff=lambda d: .046 if d < 1.86 else .030, neckoff=lambda y: .024, slot="top", drape=.5)
     m.map(lambda p: V3(p[0], p[1] - .10 * smooth(.42, .05, abs(p[0])) * smooth(3.22, 3.04, dn(p[1])), p[2]) if dn(p[1]) < 3.22 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .018 if q < 2 else .026)
@@ -48,7 +48,7 @@ def shirt(B, q):
     if q > 1: return m, opt
     # collar: a stand round the neck and two leaves folded over it
     n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
-    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .056, .35), (.004, .052, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
+    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
     ys = np.linspace(B.neck(0, .0)[1], up(3.08) - .085, 14 if q == 0 else 7); P, N = zip(*[on_front(B, m, y, 0, .002) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
@@ -62,7 +62,7 @@ def shirt(B, q):
 def jeans(B, q):
     """Straight jeans with a waistband, back pockets and turned hems."""
     T = [2.90, 3.04, 3.20, 3.36, 3.46] if q < 3 else [2.90, 3.40]; L = [2.66, 2.36, 2.06, 1.84, 1.66, 1.46, 1.16, .84, .54, .34, .24] if q < 2 else [2.5, 1.95, 1.66, 1.2, .3] if q < 3 else [1.66, .3]
-    m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .075, smooth(1.9, .5, y)), slot="bottom", drape=0, crotch=2.84)
+    m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .085, smooth(1.9, .5, y)), slot="bottom", drape=0, crotch=2.84)
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.10 and a[2] == "torso" else a[2]))
     if q < 2: m.hem(.016, .05)
@@ -82,8 +82,8 @@ def sneakers(B, q):
     foot_w = lambda p: wmix(W(footL=1), W(toeL=1), smooth(.30, .50, p[2])); K = 1.08   # the shoe is drawn a little smaller than the foot is: x across the sole's middle line, z along it
     at = lambda p: np.column_stack([(np.abs(p[:, 0]) - foot_x(p[:, 2])) / K, p[:, 1], (p[:, 2] - .012) / K])
     def upper(p):
-        P = at(p); u = cap(P, (0, .20, -.115), (0, .150, .34), .142, .122, flat=((1, 0, 0), .90)); u = smin(u, ell(P, (.004, .130, .43), (.140, .100, .205)), .07); u = smin(u, cap(P, (0, .24, -.085), (0, .47, -.055), .122, .124), .09); u = smax(u, P[:, 1] - .44 - .16 * np.clip(-P[:, 2] - .02, -.1, .16), .02)
-        u = smax(u, -cap(P, (0, .42, -.055), (0, .60, -.050), .098, .110), .012); u = smin(u, ell(P, (0, .385, .035), (.070, .110, .045)), .02)           # opening and tongue
+        P = at(p); u = cap(P, (0, .20, -.115), (0, .150, .34), .142, .122, flat=((1, 0, 0), .90)); u = smin(u, ell(P, (.004, .130, .43), (.140, .100, .205)), .07); u = smin(u, cap(P, (0, .24, -.085), (0, .47, -.055), .122, .124), .09); u = smax(u, P[:, 1] - .385 - .16 * np.clip(-P[:, 2] - .02, -.1, .16), .02)
+        u = smax(u, -cap(P, (0, .42, -.055), (0, .60, -.050), .098, .110), .012); u = smin(u, ell(P, (0, .345, .040), (.070, .095, .045)), .02)           # opening and tongue
         if q < 2:
             for z, y in ((.075, .372), (.135, .338), (.195, .308), (.255, .280)): u = smin(u, cap(P, (-.058, y - .022, z), (.058, y - .022, z), .015), .006)
         return smax(u, .06 - P[:, 1], .01)

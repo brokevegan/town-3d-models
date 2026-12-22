@@ -57,7 +57,7 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.where((r == n["beak"])  | (r == n["foot"]) | (r == n["leg"]), 1, 2)
 _c = dict(rag=.25, soft=.12, rough=.74, fuzz=.35, gloss=[.08, .42, .48])
 VARIANTS = {
-    "bunt": dict(c=["#7A3018", "#17241F", "#C98A34", "#5A1F10", "#10201A"], f=["#B4641E", "#C9A23C", "#B3201C"], **_c),
+    "bunt": dict(c=["#6E3522", "#18241F", "#BF8C48", "#4E2214", "#10201A"], f=["#B4641E", "#C9A23C", "#B3201C"], **_c),
     "weiss": dict(c=["#EFECE4", "#F7F4EC", "#F4EAD2", "#D8D0C0", "#D8D0C0"], f=["#B4641E", "#D9A83A", "#B8231E"], **_c),
     "gesperbert": dict(c=["#BDBAB2", "#2A2826", "#D8D5CC", "#8A867E", "#4A4744"], f=["#B4641E", "#D3AF5C", "#B3201C"], **_c),
 } if ROOSTER else {
@@ -75,6 +75,11 @@ def coat(var, v):
     if var == "gesperbert": return np.stack([o, .6 * nk, .15 + o, .82 - .2 * nk], 1)
     if var == "creme": return np.stack([.8 * fluff, .6 * nk, .35 * tl + .25 * w * ss(.4, .8, t) + .10, .10 + .12 * w], 1)
     return np.stack([.4 * fluff, .45 * nk, .20 * tl + .15 * w * ss(.4, .8, t), .10 + o], 1)
+def curve(p, n):
+    """A smooth line through the points p."""
+    p = np.array(p, float); m = np.gradient(p, axis=0); k = len(p) - 1; out = []
+    for t in np.linspace(0, k, n): i = min(int(t), k - 1); u = t - i; out.append((2 * u ** 3 - 3 * u ** 2 + 1) * p[i] + (u ** 3 - 2 * u ** 2 + u) * m[i] + (-2 * u ** 3 + 3 * u ** 2) * p[i + 1] + (u ** 3 - u ** 2) * m[i + 1])
+    return np.array(out)
 def locks():
     o = []
     if not ROOSTER:
@@ -82,7 +87,8 @@ def locks():
             d = V(.10 + .05 * i, math.sin(e), -math.cos(e)); d = d / np.linalg.norm(d); p = V(x, .305 - .008 * i, -.128 + .004 * i); o.append(dict(pts=[p, p + d * l * .5 + V(.006, 0, 0), p + d * l], w=(.026, .038, .030), side=np.cross((1, .1, .1), d), card="tail", bone="tail1", n=(.92, .25, -.2), lod=1 if i % 2 == 0 else 0, **{"from": (.01, .335, -.155)}))
     else:
         for i, (up, back, dn, x, wd) in enumerate(((.150, .150, .100, .004, .034), (.125, .165, .150, .010, .034), (.095, .150, .170, .017, .032), (.060, .125, .165, .024, .030), (.120, .095, .040, .007, .030), (.085, .090, .075, .014, .030))): # sickle feathers
-            p = V(x * .6, .325, -.135); o.append(dict(pts=[p, p + V(x * .5, up * .72, -back * .22), p + V(x * .9, up, -back * .58), p + V(x * 1.3, up * .86, -back * .92), p + V(x * 1.6, up - dn * .55, -back * 1.10), p + V(x * 1.8, up - dn, -back * 1.14)], w=(.020, wd, wd * 1.08, wd, wd * .8, wd * .45), side=np.array([np.cross((1, 0, 0), unit(q)) * 1.0 for q in ((0, 1, -.25), (0, .7, -.7), (0, -.05, -1), (0, -.5, -.85), (0, -.9, -.4), (0, -1, -.1))]), card="sickle", bone="tail1", n=(.92, .3, -.1), lod=1 if i in (0, 2, 3) else 0, **{"from": (.01, .345, -.160)}))
+            p = V(x * .6, .325, -.135); q = curve([p, p + V(x * .5, up * .72, -back * .22), p + V(x * .9, up, -back * .58), p + V(x * 1.3, up * .86, -back * .92), p + V(x * 1.6, up - dn * .55, -back * 1.10), p + V(x * 1.8, up - dn, -back * 1.14)], 9 if i < 4 else 7); d = np.gradient(q, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True)
+            o.append(dict(pts=q, w=np.interp(np.linspace(0, 1, len(q)), (0, .2, .45, .7, .9, 1), (.6 * wd, wd, 1.08 * wd, wd, .75 * wd, .4 * wd)), side=np.cross((1, 0, 0), d), card="sickle", bone="tail1", n=(.92, .3, -.1), lod=(2, 1, 2, 1, 0, 0)[i], **{"from": (.01, .345, -.160)}))
         for i in range(3): z = -.070 - i * .022; o.append(dict(pts=[(.046 - i * .008, .285, z), (.064 - i * .008, .252, z - .016), (.066 - i * .008, .205, z - .026)], w=(.034, .042, .036), side=(.15, .1, 1), card="hackle", bone="hips", n=(.95, .2, -.1), **{"from": (.02, .296, -.095)})) # the saddle hangs down
     for i in range(4 if ROOSTER else 3): # hackle: the long neck feathers lie over the shoulders
         a = .55 + i * .62; r = .052; p = V(r * math.sin(a), .275 + NY * .4 - .012 * (1 - math.cos(a)), .098 + r * .72 * math.cos(a)); d = V(math.sin(a) * .35, -1, -.32 + .2 * math.cos(a)); d /= np.linalg.norm(d); o.append(dict(pts=[p - d * .012 - V(math.sin(a), 0, math.cos(a)) * .008, p + d * .018, p + d * .046], w=(.034, .042, .038), side=(math.cos(a), 0, -math.sin(a)), card="hackle", bone="neck1", n=(math.sin(a), .25, math.cos(a)), **{"from": (.03, .300 + NY * .3, .115)}))

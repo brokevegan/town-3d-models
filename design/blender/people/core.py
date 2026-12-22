@@ -278,7 +278,7 @@ def box(c, s, r=0.0, w=None, m=None, seg=2, **k):
 # surface it has (MICRO, a tiling weave or grain), how rough and how metallic it is. A part can choose another surface
 # for a slot: meta["mats"] = {"jacket": ["leather", .45]}.
 MICRO = ["plain", "skin", "cotton", "denim", "twill", "knit", "rib", "wool", "leather", "suede", "canvas", "straw", "quilt", "wood", "fleece", "corduroy"]
-MICRO_SIZE = [1, .30, .20, .26, .24, .34, .30, .60, .42, .40, .30, .42, .75, 1.2, .55, .42]   # how much cloth one tile covers, in body units
+MICRO_SIZE = [1, .30, .62, .72, .24, .34, .30, .80, .62, .40, .60, .42, .75, 1.2, .80, .62]   # how much cloth one tile covers, in body units
 SLOT = { # name: (surface, roughness, metal)
     "skin": ("skin", .50, 0), "hair": ("plain", .50, 0), "top": ("cotton", .88, 0), "top2": ("cotton", .88, 0), "bottom": ("twill", .86, 0), "bottom2": ("twill", .86, 0), "jacket": ("twill", .82, 0), "jacket2": ("twill", .82, 0), "shoes": ("leather", .46, 0), "shoes2": ("leather", .55, 0),
     "sole": ("plain", .80, 0), "hat": ("wool", .90, 0), "hat2": ("wool", .90, 0), "acc": ("cotton", .70, 0), "metal": ("plain", .30, 1), "frame": ("plain", .28, 0), "glass": ("plain", .06, 0), "white": ("cotton", .84, 0), "dark": ("plain", .60, 0), "leather": ("leather", .50, 0), "wood": ("wood", .62, 0),

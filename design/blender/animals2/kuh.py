@@ -44,17 +44,17 @@ def chart(q, reg):
     return out
 def paint(px):
     hd = px.r("head", "nose"); h, s, tip = fur(px, .0085, .06, .0016, .05, .013, .017, .0010, 3, .55 * (1 - hd)); nose = ss(.35, .75, px.r("nose")); horn = ss(.3, .7, px.r("horn")); hoof = leg_marks(px); ud = ss(.3, .75, px.r("udder")); ax = np.stack([px.x, px.y, px.z], 1)
-    d = np.linalg.norm(ax - V(*H(.158, .026, .099)), axis=1) / .0345; lid = ss(1.24, 1.11, d); ear_in = px.r("ear") * ss(.0, .5, px.n[:, 2]) * ss(1.0, .6, np.abs((ax - V(.21, 1.355, 1.09)) @ V(0, 1, .2)) / .055); wet = skin.cells3(px.p, 95, 2)[0]
+    d = np.linalg.norm(ax - V(*H(.158, .026, .099)), axis=1) / .0345; lid = ss(1.18, 1.08, d); ear_in = px.r("ear") * ss(.0, .5, px.n[:, 2]) * ss(1.0, .6, np.abs((ax - V(.21, 1.355, 1.09)) @ V(0, 1, .2)) / .055); wet = skin.cells3(px.p, 95, 2)[0]
     ring = .5 + .5 * np.sin(px.y * 420) ; f = np.maximum.reduce([nose, horn, hoof, ud * .92, lid, ear_in * .8]); f1 = np.clip(f, 0, 1); hole = ss(1.6, .8, np.linalg.norm((ax - V(*H(.535, -.002, .050))) / .017, axis=1)) * nose
     h = h * (1 - f1) + nose * wet * .0022 + hoof * ring * .0008 + horn * (.5 + .5 * np.sin(px.x * 300)) * .0008 + ud * skin.fbm3(px.p, 40, 3) * .003; s = s * (1 - f1) + f1 * (.86 + .12 * skin.fbm3(px.p, 60, 1)) - nose * .15 * wet - hole * .5
     tag = ss(1.15, .9, np.maximum(np.abs(ax @ V(1, 0, 0) - .235) / .026, np.abs(px.y - 1.352) / .032)) * px.r("ear") * ss(-.3, -.6, px.n[:, 2]); return dict(h=h * (1 - tag), s=s * (1 - tag) + tag * .95, feat=np.maximum(f1, tag))
 def feat(v):
-    """1 nose and lids, 2 hoof, 3 udder and ear, 4 horn, 5 ear tag"""
-    r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["udder"], r == n["horn"], (r == n["ear"]) & (v.n[:, 2] < -.1) & (v.lod == 0) & (np.abs(np.abs(v.p[:, 0]) - .235) < .06), r == n["ear"], v.p[:, 1] < .2], [2, 3, 4, 5, 3, 2], 1)
+    """1 nose and lids, 2 hoof, 3 udder and ear, 4 horn, 5 ear tag, 6 lids"""
+    r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([near_eye(v, H(.158, .026, .099), .0345), r == n["hoof"], r == n["udder"], r == n["horn"], (r == n["ear"]) & (v.n[:, 2] < -.1) & (v.lod == 0) & (np.abs(np.abs(v.p[:, 0]) - .235) < .06), r == n["ear"], v.p[:, 1] < .2], [6, 2, 3, 4, 5, 3, 2], 1)
 VARIANTS = {
-    "schwarzbunt": dict(c=["#ECE7DE", "#1D1A1B", "#1D1A1B", "#C9BCA8", "#1D1A1B"], f=["#3A2414", "#4A3638", "#4A4038", "#E3A595", "#D8C9A6", "#E9B21E"], rag=.45, soft=.05, gloss=[.1, .32, .5, .7, .45, .5]),
-    "fleckvieh": dict(c=["#EDE5D8", "#7C4830", "#7C4830", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E"], rag=.45, soft=.06, gloss=[.1, .32, .5, .7, .45, .5]),
-    "braunvieh": dict(c=["#8C7562", "#5A4638", "#E3D9C9", "#4B3A30", "#4B3A30"], f=["#33200F", "#2B2425", "#3B332E", "#D09C8E", "#D9CDB4", "#E9B21E"], rag=.5, soft=.30, gloss=[.1, .3, .5, .7, .45, .5]),
+    "schwarzbunt": dict(c=["#ECE7DE", "#1D1A1B", "#1D1A1B", "#C9BCA8", "#1D1A1B"], f=["#3A2414", "#4A3638", "#4A4038", "#E3A595", "#D8C9A6", "#E9B21E", "#2A2020"], rag=.45, soft=.05, gloss=[.1, .32, .5, .7, .45, .5, .6]),
+    "fleckvieh": dict(c=["#EDE5D8", "#7C4830", "#7C4830", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E", "#B98272"], rag=.45, soft=.06, gloss=[.1, .32, .5, .7, .45, .5, .6]),
+    "braunvieh": dict(c=["#8C7562", "#5A4638", "#E3D9C9", "#4B3A30", "#4B3A30"], f=["#33200F", "#2B2425", "#3B332E", "#D09C8E", "#D9CDB4", "#E9B21E", "#33281F"], rag=.5, soft=.30, gloss=[.1, .3, .5, .7, .45, .5, .6]),
 }
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@fleckvieh", "q@braunvieh", "clay_side", "foot", "lod1", "lod2"]
 def coat(var, v):
