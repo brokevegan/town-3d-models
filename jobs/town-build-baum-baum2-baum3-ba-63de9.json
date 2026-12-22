@@ -1,0 +1,10 @@
+{
+ "id": "1797982530",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "baum",
+  "baum2",
+  "baum3",
+  "baum4"
+ ]
+}
