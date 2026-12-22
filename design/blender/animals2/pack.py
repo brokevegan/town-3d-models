@@ -48,6 +48,6 @@ while len(blob) % 4: blob.append(0)
 js = json.dumps(head, separators=(",", ":")).encode(); js += b" " * (-len(js) % 4); raw = b"ANM1" + struct.pack("<I", len(js)) + js + bytes(blob)
 gz = gzip.compress(raw, 9, mtime=0); open(os.path.join(OUT, "animals.bin"), "wb").write(gz); print("animals.bin", len(raw) // 1024, "KB raw", len(gz) // 1024, "KB"); total += len(gz)
 M2 = (M[0::2, 0::2] + M[1::2, 0::2] + M[0::2, 1::2] + M[1::2, 1::2]) / 4
-total += save(os.path.join(OUT, "animals-s.webp"), S, 78); total += save(os.path.join(OUT, "animals-n.webp"), N, 80); total += save(os.path.join(OUT, "animals-m.webp"), M2, 92)
+total += save(os.path.join(OUT, "animals-s.webp"), S, 86); total += save(os.path.join(OUT, "animals-n.webp"), N, 90); total += save(os.path.join(OUT, "animals-m.webp"), M2, 92)
 for t in table: print(*t)
 print("all files %.2f MB" % (total / 1048576))
