@@ -1,7 +1,7 @@
-  style:shoulder: 5432 / 720 / 397 / 143 triangles, 4.1 s
-  style:side: 5240 / 1144 / 356 / 99 triangles, 2.9 s
-written kB [58, 184]
-time 18.0
+  style:shoulder: 8684 / 816 / 379 / 125 triangles, 3.6 s
+  style:side: 5840 / 1144 / 361 / 98 triangles, 2.3 s
+written kB [61, 242]
+time 14.0
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
