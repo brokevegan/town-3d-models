@@ -24,12 +24,11 @@ for row in ROWS:
         f = os.path.join(WORK, name + ".npz"); mod = importlib.import_module(name) if os.path.exists(os.path.join(HERE, name + ".py")) else None
         w, h = mod.SIZE if mod else (512, 680); assert x0 + w <= A, name
         if mod and os.path.exists(f):
-            G = getattr(mod, "GROUND", 0.0); z = np.load(f); S[y0:y0 + h, x0:x0 + w] = z["tex_s"] / 255; N[y0:y0 + h, x0:x0 + w] = z["tex_n"] / 255; M[y0:y0 + h, x0:x0 + w] = z["tex_m"] / 255
+            G = getattr(mod, "GROUND", 0.0); un = getattr(mod, "UNIT", 1.0); z = np.load(f); S[y0:y0 + h, x0:x0 + w] = z["tex_s"] / 255; N[y0:y0 + h, x0:x0 + w] = z["tex_n"] / 255; M[y0:y0 + h, x0:x0 + w] = z["tex_m"] / 255
             P0 = z["l0_P"]; lo, hi = P0.min(0), P0.max(0)
             for i in (1, 2): lo = np.minimum(lo, z[f"l{i}_P"].min(0)); hi = np.maximum(hi, z[f"l{i}_P"].max(0))
-            off = (lo + hi) / 2; sc = float((hi - lo).max() / 2 * 1.0001); bones = [[b[0], next((i for i, c in enumerate(mod.BONES) if c[0] == b[1]), -1), *[round(float(v), 5) for v in np.array(b[2]) - ([0, G, 0] if b[0] != "root" else [0, 0, 0])]] for b in mod.BONES]
-            if hasattr(mod, "SHAPES"): pass
-            k = dict(bones=bones, off=[round(float(v), 6) for v in off], sc=round(sc, 7), height=round(float(hi[1]), 4), len=round(float(hi[2] - lo[2]), 4), lo=[round(float(v), 4) for v in lo], hi=[round(float(v), 4) for v in hi], marks={a: [round(float(v), 4) for v in np.array(b) - [0, G, 0]] for a, b in mod.MARKS.items()}, rig=getattr(mod, "RIG", "quad"), shapes=getattr(mod, "SHAPES", {}), lods=[], coats={})
+            off = (lo + hi) / 2; sc = float((hi - lo).max() / 2 * 1.0001); bones = [[b[0], next((i for i, c in enumerate(mod.BONES) if c[0] == b[1]), -1), *[round(float(v), 5) for v in (np.array(b[2]) - ([0, G, 0] if b[0] != "root" else [0, 0, 0])) * un]] for b in mod.BONES]
+            k = dict(bones=bones, off=[round(float(v), 6) for v in off], sc=round(sc, 7), height=round(float(hi[1]), 4), len=round(float(hi[2] - lo[2]), 4), lo=[round(float(v), 4) for v in lo], hi=[round(float(v), 4) for v in hi], marks={a: [round(float(v), 4) for v in (np.array(b) - [0, G, 0]) * un] for a, b in mod.MARKS.items()}, rig=getattr(mod, "RIG", "quad"), shapes=getattr(mod, "SHAPES", {}), lods=[], coats={})
             for v, c in mod.VARIANTS.items(): k["coats"][v] = {a: b for a, b in c.items()}
             tr = []
             for i in range(3):

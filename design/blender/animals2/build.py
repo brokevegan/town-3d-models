@@ -43,7 +43,7 @@ def main():
     c = P[T].mean(1); fn = norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])); q = Pts(kind, c, fn, fs, solids); reg = q.Rg.argmax(1); names = list(kind.REGS); lab = np.zeros(len(T), np.int64); keys = {}
     ch = kind.chart(q, np.array(names)[reg])
     for i, k in enumerate(ch): lab[i] = keys.setdefault((int(fs[i]), str(k)), len(keys))
-    isl, lab = mesh.charts(P, T, lab); U = mesh.unwrap(P, T, isl); inv = {v: k for k, v in keys.items()}
+    isl, lab = mesh.charts(P, T, lab); U = mesh.unwrap(P, T, isl, getattr(kind, "IRON", 0)); inv = {v: k for k, v in keys.items()}
     gain = {int(i): kind.GAIN.get(inv[int(np.bincount(lab[isl == i]).argmax())][1], 1.0) for i in np.unique(isl)}
     U, ppm = mesh.pack(U, isl, gain, W, H - STRIP); U[..., 1] += STRIP; say("packed: %.0f texels per metre (%.2f mm)" % (ppm, 1000 / ppm))
     # ----- texels -----
@@ -100,7 +100,8 @@ def main():
         lods.append(dict(cards=np.array(sum(len(e["T"]) for e in ex if e["fe"] != 0)), P=PP, N=NN, U=UU, T=TT.astype(np.int32), J=j4.astype(np.uint8), W=wi.astype(np.uint8), fe=fe, co=co)); say("level", lv, len(TT), "triangles", len(PP), "vertices")
     # ----- save and look -----
     G = getattr(kind, "GROUND", 0.0) # some kinds are drawn with their feet a little above 0
-    for l in lods: l["P"] = l["P"] - np.array([0, G, 0], F)
+    for l in lods: l["P"] = (l["P"] - np.array([0, G, 0], F)) * getattr(kind, "UNIT", 1.0)
+    kind.HEAD, kind.FOOT = [((np.array(c) - [0, G, 0]) * getattr(kind, "UNIT", 1.0), sp * getattr(kind, "UNIT", 1.0)) for c, sp in (kind.HEAD, kind.FOOT)]
     d = {f"tex_{k}": np.round(v * 255).astype(np.uint8) for k, v in tex.items()}
     for i, l in enumerate(lods):
         d[f"l{i}_cards"] = l["cards"]
@@ -175,8 +176,8 @@ def sheet(kind, lods, tex, look, name, S):
         clay = v.startswith("clay_"); v = v[5:] if clay else v; var = None
         if "@" in v: v, var = v.split("@")
         yaw, pit = VIEWS[v]; l = lods[{"lod1": 1, "lod2": 2}.get(v, 0)]; k = vs.index(var) if var else 0; at = sp = None
-        if v.startswith("head"): at, sp = kind.HEAD; at = np.array(at) - [0, getattr(kind, "GROUND", 0), 0]
-        if v == "foot": at, sp = kind.FOOT; at = np.array(at) - [0, getattr(kind, "GROUND", 0), 0]
+        if v.startswith("head"): at, sp = kind.HEAD
+        if v == "foot": at, sp = kind.FOOT
         cells.append(view.render((l["P"], l["N"], l["U"], l["T"], l["co"][k], l["fe"]), tex, None if clay else kind.VARIANTS[vs[k]], (w, h), yaw, pit, at, sp))
     while len(cells) % cols: cells.append(np.ones((h, w, 3)) * 0.8)
     view.save(os.path.join(WORK, name + ".png"), np.concatenate([np.concatenate(cells[i:i + cols], 1) for i in range(0, len(cells), cols)], 0))

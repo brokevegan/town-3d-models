@@ -447,6 +447,7 @@ class Kit:
                 pts = [sub(o, X), add(o, X), add(add(o, X), up), add(sub(o, X), up)]; k.poly(pts, k.cell(name, u, 0, u + 1.25 / ar, 1), "#FFFFFF", "leaf", [(-.3, .5, 1), (.3, .5, 1), (.3, 1, .7), (-.3, 1, .7)], ao=[a * .60, a * .60, a, a], wind=[0, 0, .25, .25])
     def door(k, x, y, w, h, color="door", arch=0, glass=True, frame="#E3DBC9", trim=None, step=2, lamp=True, kind="panel", name="door", depth=.075, tw=.042, number=None, trimsurf=None, surf="planks"):
         """A door: x middle, y sill. The leaf is its own node, hinged on its left, so it can open. Behind it is a dark hall."""
+        surf = "painted" if kind == "panel" and surf == "planks" else surf   # panelled doors are painted; board doors show their planks
         H = dict(x=x, y=y, w=w, h=h, depth=depth, arch=arch, open_bottom=True); ts = trimsurf or ("timber" if trim and lum(trim) < .30 else "ashlar")
         def make(k):
             Y1 = y + h - arch; X = w / 2; d = -depth
@@ -472,7 +473,7 @@ class Kit:
                     if k.near: [k.ball(.0045, IRON, x - lw * .40 + lw * .2 * i, y + leafh * q, zf + .020, sz=.6, seg=6) for q in (.16, .80) for i in range(4)]
                 else:
                     for r0, rh in (((.09, .34),) if gl else ((.07, .38), (.52, .38))):
-                        for sx in (-1, 1): k.plaque(x + sx * lw * .22, y + leafh * (r0 + rh / 2), lw * .33, leafh * rh, .012, color, b=.009, vert=True, wob=0, **dict(o, surf="timber"))
+                        for sx in (-1, 1): k.plaque(x + sx * lw * .22, y + leafh * (r0 + rh / 2), lw * .33, leafh * rh, .012, color, b=.009, vert=True, wob=0, **dict(o, surf="painted" if surf == "painted" else "timber"))
                 k.box(.022, .070, .005, GOLD, x + lw * .39, y + leafh * .43, zf + .002, b=.002); k.ball(.0095, GOLD, x + lw * .39, y + leafh * .48, zf + .022, seg=8); k.tube([(x + lw * .39, y + leafh * .48, zf + .02), (x + lw * .27, y + leafh * .482, zf + .024)], .0045, GOLD, 5)
             k.box(w, .014, .10, "#FFFFFF", x, y - .010, d + .06, b=.003, surf="ashlar", hide="-y")
             if trim:
@@ -489,6 +490,14 @@ class Kit:
             c = k.cell(name); uvs = [(c[0][0] + (c[1][0] - c[0][0]) * ((p[0] - x) / rx * .5 + .5), c[0][1] + (c[3][1] - c[0][1]) * (.3 + .5 * (p[1] - y) / ry)) for p in pts]
             with k.having(finish="glass"): k.poly(pts, uvs, "#FFFFFF", k.sheet(name), (0, 0, 1))
         else: k.poly(pts, [(p[1] / .8, -p[0] / .8) for p in pts], color, "planks", (0, 0, 1))
+    def clockhands(k, r, x=0, y=0, z=.012, name="uhr", color="#2B2622"):
+        """The two hands on a clock face of radius r (picture "clock"), in front of it at z. In the game they show the time."""
+        if k.far: return
+        for part, l, w, sp, dz, turn in (("h", .50, .085, 1, 0, -.9), ("m", .76, .055, 12, .004, 1.05)):
+            with k.part(f"{name}-{part}", (x, y, z + dz)):
+                P = [(-w, -.14), (w, -.14), (w * .75, l * .8), (0, l), (-w * .75, l * .8)]; q = [(x + a * r, y + b * r, z + dz) for a, b in P]
+                k.poly(q, [(p[0], p[1]) for p in q], color, "metal", (0, 0, 1)); k.poly(q[::-1], [(p[0], p[1]) for p in q[::-1]], color, "metal", (0, 0, -1)) if k.near else None
+            k.anim(f"{name}-{part}", "clock", "z", sp)
     def walllamp(k, x, y, s=1):
         """A small iron lantern on a scrolled bracket."""
         if not k.far:

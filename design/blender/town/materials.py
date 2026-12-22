@@ -70,7 +70,9 @@ def stoneface(ed, ident, lx, ly, seed, relief, edge, pal, chisel=0, joint_col="#
     c = over(c, "#6F6456", sm(.60, .85, n2(16, 16, seed + 6, 4)) * .30) * (1 + .10 * np.exp(-((ed - edge * .8) / (edge * .5)) ** 2))[..., None]; c = np.where((ed > 0)[..., None], c, tint(joint_col, .92 + (g - .5) * .5 + (med - .5) * .3))
     return c, H, np.where(ed > 0, .82 + (g - .5) * .16 - (med - .5) * .10, .95)
 def m_ashlar():
-    ed, i, lx, ly = grid_stones(6, [4, 3, 4, 4, 3, 4], 41, .0035, .012, .30, .004, np.array([0, .165, .345, .50, .68, .83, 1.0])); return stoneface(ed, i, lx, ly, 42, .0090, .010, ("#CDBFA3", "#C2B294", "#D6C9AF", "#B8AA90", "#CBB993"), chisel=46, joint_col="#A79A82", tilt=.0008, vary=.12, chips=.30)
+    """Dressed sandstone in one piece, without joints: it is used for sills, steps, corner stones and door frames, which are single stones."""
+    one = np.ones((N, N), f32); c, H, ro = stoneface(one * .2, np.zeros((N, N), np.int32), one * 0, one * 0, 42, .0060, .010, ("#CDBFA3",), 0, vary=0, chips=0); bed = n2(3, 26, 44, 4) - .5; big = n2(4, 4, 45, 4) - .5
+    r = np.random.default_rng(46); pits = sm(.70, .82, n2(70, 60, 47, 3)); return over(c * (1 + bed * .16 + big * .16)[..., None], "#8D7E66", pits * .35), H - pits * .0022 + bed * .0012, ro
 def m_stonewall():
     ed, i, dx, dy = voronoi(N, N, 9, 8, 61, .62, .92); ed = ed + (n2(12, 12, 62, 4) - .5) * .16; return stoneface((ed - .075) / 8.5, i, dx * 2, dy * 2, 64, .0150, .017, ("#9F968A", "#B1A48E", "#8C8780", "#BCAE94", "#A08F78", "#978D7F", "#7F7C78"), joint_col="#A2967F", tilt=.0045, vary=.26, chips=.30)
 def m_brick():

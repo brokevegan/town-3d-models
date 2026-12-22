@@ -79,9 +79,14 @@ def charts(P, T, lab, small=10, rounds=4):
         if not done: break
     return comps()[0], lab
 
-def unwrap(P, T, isl):
+def smooth(P, T, n):
+    """Irons out lumps (only for the unwrap)."""
+    E = np.unique(np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); P = P.astype(np.float64); c = np.bincount(E.ravel(), minlength=len(P))[:, None]
+    for _ in range(n): s = np.zeros_like(P); np.add.at(s, E[:, 0], P[E[:, 1]]); np.add.at(s, E[:, 1], P[E[:, 0]]); P = .4 * P + .6 * s / np.maximum(c, 1)
+    return P.astype(F)
+def unwrap(P, T, isl, iron=0):
     """Blender's unwrap, one island per chart. → uv per corner (n, 3, 2), scaled so that 1 unit = 1 metre of skin."""
-    o = fast_obj(P, T); me = o.data
+    o = fast_obj(smooth(P, T, iron) if iron else P, T); me = o.data
     ek = {}
     for i, t in enumerate(T):
         for a in range(3): ek.setdefault(tuple(sorted((int(t[a]), int(t[a - 2])))), []).append(isl[i])

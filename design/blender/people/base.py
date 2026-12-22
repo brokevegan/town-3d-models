@@ -43,7 +43,9 @@ class Body:
     def _radii(s, y, n, neck):
         o = V3(0, up(y), lerp(.03, -.05, smooth(4.6, 4.9, y))); R = []
         for i in range(n):
-            a = 2 * math.pi * i / n; d = V3(math.cos(a), 0, math.sin(a)); lim = s.HOLE / max(abs(d[0]), .05) if y > 4.0 else 1.2; R.append(s._out(o, d, ("neck", "torso", "head") if neck else ("torso", "neck", "armL", "armR", "legL", "legR"), lim, lim if y > 4.0 else .3))
+            a = 2 * math.pi * i / n; d = V3(math.cos(a), 0, math.sin(a)); lim = s.HOLE / max(abs(d[0]), .05) if y > 4.0 else 1.2
+            if y < 3.4: h = s.tree(("torso", "legL", "legR"))[0].ray_cast(Vector(o + d * 1.3), Vector(-d), 1.3); R.append(1.3 - h[3] if h[0] is not None else .3); continue      # from outside: between the legs there is nothing in the middle
+            R.append(s._out(o, d, ("neck", "torso", "head") if neck else ("torso", "neck", "armL", "armR", "legL", "legR"), lim, lim if y > 4.0 else .3))
         return o, np.array(R)
     def ring(s, y, off=0.0, n=12, neck=False):
         """A section through the trunk at (pattern) height y, widened by off. Point 0 = the figure's left, then the front."""

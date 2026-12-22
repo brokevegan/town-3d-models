@@ -1,7 +1,7 @@
 # The sheep („das Schaf“) and, with the same mesh and other proportions, its lamb („das Lamm“): thick curled wool in locks,
 # a smooth face with a gentle Roman nose, ears held out to the sides, slim legs with cloven hooves. Withers 0.76 m in the wool.
 from rig import *
-SCALE = .76; SIZE = (512, 680)
+SCALE = .76; SIZE = (512, 680); IRON = 10
 H = Local((0, .885, .515), (0, -.50, .866))
 J = dict(hips=(0, .58, -.25), spine=(0, .60, -.09), chest=(0, .57, .12), neck1=(0, .62, .33), neck2=(0, .73, .44), head=(0, .825, .535), jaw=H(.05, -.045), ear=H(.02, .012, .050), tail1=(0, .63, -.42), tail2=(0, .53, -.475), tail3=(0, .45, -.48),
          f1=(.095, .46, .30), f2=(.105, .355, .205), f3=(.090, .200, .232), f4=(.088, .036, .240), h1=(.09, .52, -.27), h2=(.118, .365, -.185), h3=(.095, .245, -.362), h4=(.092, .036, -.330))
