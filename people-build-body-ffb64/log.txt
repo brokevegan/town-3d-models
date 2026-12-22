@@ -1,11 +1,11 @@
-  skin 0 5590
-  skin 1 2472
+  skin 0 5583
+  skin 1 2467
   skin 2 762
-  skin 3 265
-  far head 2 590
-  far head 3 169
-written kB [429, 118] face sets 75 triangles [9440, 3674]
-time 15.0
+  skin 3 266
+  far head 2 585
+  far head 3 168
+written kB [429, 119] face sets 75 triangles [9440, 3674]
+time 15.2
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
