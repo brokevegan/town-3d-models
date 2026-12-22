@@ -1,0 +1,9 @@
+{
+ "name": "smoke-machine",
+ "id": "1797980733",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "design/blender/sources/smoke.png"
+ ]
+}

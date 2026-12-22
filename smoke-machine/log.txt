@@ -1,0 +1,9 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/sources/smoke.py:8: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new("m"); m.use_nodes = True; o.data.materials.append(m); im = bpy.data.images.new("ao", 512, 512); n = m.node_tree.nodes.new("ShaderNodeTexImage"); n.image = im; m.node_tree.nodes.active = n
+Blender 5.3.1 Python 3.13.13 cores 4
+MemTotal:       16366600 kB
+Info: Baking map saved to internal image, save it externally or pack it
+bake done in 2.3 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
