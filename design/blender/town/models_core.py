@@ -13,8 +13,12 @@ def pretzel(k, x, y, z, size, thick, color="#A8652A", tube=48, seg=9, surf="pain
             u = (si + t) / 8; rad.append(r * (.62 + .62 * math.sin(math.pi * u) ** .7))
     k.tube(pts, rad, color, seg, surf=surf, keep=keep)
 def loaf(k, x, y, z, s=1, ry=0, color="#B06E33"):
-    """A round or long country loaf, dusted with flour."""
-    with k.at(x, y, z, ry=ry): k.ball(.045 * s, color, 0, .022 * s, 0, sx=1.35, sy=.72, sz=.95, seg=10, surf="plaster", rough=.05, seed=x * 9)
+    """A long country loaf with three floury cuts."""
+    with k.at(x, y, z, ry=ry):
+        k.ball(.045 * s, color, 0, .022 * s, 0, sx=1.42, sy=.72, sz=.92, seg=10, surf="plaster", rough=.05, seed=x * 9)
+        if k.near:
+            for i in (-1, 0, 1):
+                with k.at(i * .027 * s, (.022 + .0324 * math.sqrt(1 - (i * .027 / .064) ** 2) - .0012) * s, 0, ry=.55, rz=-i * .32): k.ball(.024 * s, "#E4CA9C", 0, 0, 0, sx=.25, sy=.17, sz=1, seg=6, surf="plaster")
 
 @asset("baeckerei", 2, 2, "core", seed=4, colors=dict(roof="#8E5341"))
 def baeckerei(k):
@@ -43,7 +47,7 @@ def baeckerei(k):
     with k.on("-z", -(Z - bd / 2)):
         k.wall(-bw / 2, bw / 2, .10, H, wall, [k.win(-.42, .46, .26, .36, trim=cream), k.win(.42, .46, .26, .36, trim=cream), k.door(0, .06, .32, .72, "#6B3F26", trim=cream, step=1, lamp=False, glass=False, name=None, kind="board")], ground=False)
         for s in (-1, 1): k.quoins(s * bw / 2, .13, H - .03, side=s)
-    k.gable(bw, bd, H, rise, "roof", z=Z, barge=wood, over=.13, ends=.10, rafters=wood, pipes=[(-bw / 2 + .035, -H + .02), (bw / 2 - .035, -H + .02)])
+    k.gable(bw, bd, H, rise, "roof", z=Z, barge=wood, over=.13, ends=.10, rafters=wood, pipes=[(-bw / 2 + .035, -H + .02)])
     # the oven: a brick stack that climbs the side of the house
     with k.at(bw / 2 + .10, 0, Z - .24):
         k.block(-.12, .125, -.19, .19)
