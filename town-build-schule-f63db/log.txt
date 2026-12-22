@@ -1,5 +1,5 @@
-  schule           triangles near/middle/far [[21956, 4348, 798]]  near 165 KB, rest 58 KB, height 2.935, 5 s
-index: 31 models, 74 KB; middle and far 57 KB, near 165 KB
+  schule           triangles near/middle/far [[21048, 4348, 798]]  near 161 KB, rest 58 KB, height 2.935, 3 s
+index: 31 models, 74 KB; middle and far 57 KB, near 160 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
