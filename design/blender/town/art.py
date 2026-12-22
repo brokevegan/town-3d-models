@@ -1,11 +1,10 @@
-"""Draws the two picture atlases as SVG (kept in work/), renders them with Inkscape and packs them:
-  town-b.webp  signs, window views, shop windows, shutters, produce, railings        town-b-e.webp  what glows at night
-  town-l.webp  leaves, needles, flowers, grass, crops (cut-outs)
-  blender --background --factory-startup --python design/blender/town/art.py"""
-import sys, os, math, random, subprocess; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+"""Draws the sheet of single pictures as SVG (kept in work/), renders it with Inkscape and packs it:
+  town-b.webp  signs, boards, clock, produce, railings        town-b-e.webp  what glows at night
+  python design/blender/run.py design/blender/town/art.py      (the finished pictures are kept: nobody else needs Inkscape)"""
+import sys, os, math, random, subprocess, shutil; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paint import *
 import layout
-INK = r"C:\Program Files\Inkscape\bin\inkscape.com"
+INK = os.environ.get("INKSCAPE") or shutil.which("inkscape") or os.path.join(os.environ.get("ProgramFiles", ""), "Inkscape", "bin", "inkscape.com")
 R = random.Random(5)
 def u(a, b): return a + (b - a) * R.random()
 def mixh(a, b, t):
@@ -348,15 +347,6 @@ def crop(n):
         if n == "tomato":
             for i in range(13): x, y = 64 + u(-34, 34), u(80, 236); c = R.choice(["#E0452F", "#E0452F", "#F08A32"]); o += circ(x, y, 12.5, dark(c, .3)) + circ(x - 1, y - 1, 11, c) + ell(x - 4, y - 5, 3.6, 2.4, "#FFF3E0", .8) + path(f"M{x:.0f} {y-8:.0f}l-8-4l7 0l1-5l2 5l7 0l-7 4z", "#4C8E4A")
     return o
-def atlas_l():
-    lay = layout.L; o = ""
-    for i in range(3): o += cell(lay[f"clump{i}"], clump(256, 46, 46, 30 + i, PALE))
-    o += cell(lay["birch"], clump(256, 62, 32, 40, ["#7E9A5C", "#A6C07A", "#CBDD9C", "#EAF3BE"], .5))
-    o += cell(lay["fir"], firfringe()) + cell(lay["pine"], pine()) + cell(lay["hedge"], hedge())
-    o += cell(lay["row:red"], flowerrow(["#DE3B4B", "#E85A78", "#C92F45"], 51)) + cell(lay["row:mix"], flowerrow(["#F4B83E", "#FFFFFF", "#9B7FE0", "#F08BA6"], 52))
-    for n in ("tulip", "daisy", "lavender", "rose", "grass0", "grass1", "fern", "reed"): o += cell(lay[n], clumpplant(n))
-    for n in ("wheat", "oats", "corn", "sunflower", "leafy", "potato", "tomato", "berry"): o += cell(lay[n], crop(n))
-    return o
 def render(name, body):
     svg = os.path.join(WORK, name + ".svg"); png = os.path.join(WORK, name + ".png")
     open(svg, "w", encoding="utf-8").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>')
@@ -368,13 +358,11 @@ def dilate(pre, a, n=24):
     for r in (1, 2, 4, 8, 16):
         bc = np.stack([blur(c[..., i], r) for i in range(3)], -1); bw = blur(w, r); fresh = ~known & (bw > 1e-4); out[fresh] = (bc / np.maximum(bw, 1e-6)[..., None])[fresh]; known |= fresh
     out[~known] = (.3, .4, .25); return np.clip(out, 0, 1)
-which = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["b", "l"]
+which = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["b"]
 if "b" in which:
     pre, a = render("town-b", atlas_b()); c = dilate(pre, a); save(os.path.join(OUT, "town-b.webp"), c, a, 86)
     e = np.zeros_like(c)
     for n, (x, y, w, h) in layout.B.items():
-        if n.startswith(("win:", "shop:")) or n in ("lead", "lamp", "dark"): e[y:y + h, x:x + w] = np.clip(c[y:y + h, x:x + w] * .9 + .1, 0, 1)
+        if n in ("lead", "lamp", "dark"): e[y:y + h, x:x + w] = np.clip(c[y:y + h, x:x + w] * .9 + .1, 0, 1)
     for _ in range(2): e = down2(e)
     save(os.path.join(OUT, "town-b-e.webp"), e, quality=75)
-if "l" in which:
-    pre, a = render("town-l", atlas_l()); save(os.path.join(OUT, "town-l.webp"), dilate(pre, a), a, 84)

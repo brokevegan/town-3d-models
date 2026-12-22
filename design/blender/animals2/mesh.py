@@ -21,14 +21,14 @@ def tris_of(me, uv=False):
     L = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("loops", L); U = np.empty(len(me.loops) * 2, F); me.uv_layers.active.data.foreach_get("uv", U)
     return P, T, U.reshape(-1, 2)[L].reshape(-1, 3, 2)
 
-def decimate(o, tris, weight=None, symmetric=False):
+def decimate(o, tris, weight=None, factor=1.0):
     n0 = len(o.data.loop_triangles) if False else sum(p.loop_total - 2 for p in o.data.polygons)
     if weight is not None:
         g = o.vertex_groups.new(name="keep"); q = np.round((1 - 0.72 * np.clip(weight, 0, 1)) * 20) / 20 # Decimate removes MORE where the group weight is high
         for v in np.unique(q):
             if v > 0: g.add(np.nonzero(q == v)[0].tolist(), float(v), "REPLACE")
     m = o.modifiers.new("d", "DECIMATE"); m.decimate_type = "COLLAPSE"; m.ratio = min(1.0, tris / max(n0, 1)); m.use_collapse_triangulate = True
-    if weight is not None: m.vertex_group = "keep"; m.vertex_group_factor = 1.0
+    if weight is not None: m.vertex_group = "keep"; m.vertex_group_factor = factor
     dg = bpy.context.evaluated_depsgraph_get(); dg.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); return me
 
 def half_lowpoly(solid, tris):
@@ -151,12 +151,77 @@ def pack(U, isl, gain, W, H, margin=5, q=4):
         out[isl == i] = (v + np.array([x, y], F)) * q
     return out, sc
 
-def lod_from(P, T, U, tris, solid, weight=None):
+def lod_from(P, T, U, tris, solid, weight=None, factor=1.0):
     """A lighter version of a finished half mesh, keeping its place in the picture."""
     o = fast_obj(P, T); me = o.data; me.uv_layers.new(name="uv"); me.uv_layers.active.data.foreach_set("uv", U.astype(F).ravel())
-    m2 = decimate(o, tris, weight); P2, T2, U2 = tris_of(m2, True); kill(o); bpy.data.meshes.remove(m2)
+    m2 = decimate(o, tris, weight, factor); P2, T2, U2 = tris_of(m2, True); kill(o); bpy.data.meshes.remove(m2)
     if solid is not None and solid.half: # the open edge stays on the middle plane, so the two halves meet
         N = neighbours(T2)
         for a in range(3): e = N[:, a] < 0; P2[T2[e][:, [(a + 1) % 3, (a + 2) % 3]].ravel(), 0] = 0
         P2[:, 0] = np.maximum(P2[:, 0], 0)
+    return P2, T2, U2
+
+# ---------- the far level: Blender's Decimate gets rough below a few hundred triangles, so this one is our own ----------
+def simplify(P, T, tris, weight=None):
+    """Edge collapse by area-weighted plane errors. weight: importance per point (thin legs, the head). Points on the middle
+    plane (x = 0, open edge) stay on it. → P, T"""
+    import heapq
+    P = P.astype(np.float64); n = len(P); w = np.ones(n) if weight is None else weight.astype(np.float64); N = neighbours(T); edge = np.zeros(n, bool)
+    for a in range(3): e = N[:, a] < 0; edge[T[e][:, [(a + 1) % 3, (a + 2) % 3]].ravel()] = True
+    c = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); ar = np.linalg.norm(c, axis=1); nn = c / np.maximum(ar, 1e-20)[:, None]; pl = np.concatenate([nn, -(nn * P[T[:, 0]]).sum(1, keepdims=True)], 1); K = pl[:, :, None] * pl[:, None, :] * (ar * w[T].mean(1))[:, None, None]
+    Q = np.zeros((n, 4, 4)); [np.add.at(Q, T[:, a], K) for a in range(3)]; F_ = [set() for _ in range(n)]; tri = [list(map(int, t)) for t in T]; alive = [True] * len(tri); gone = [False] * n; stamp = [0] * n
+    for i, t in enumerate(tri):
+        for v in t: F_[v].add(i)
+    ring = lambda v: {u for f in F_[v] for u in tri[f]} - {v}
+    def best(a, b):
+        q = Q[a] + Q[b]; ea, eb = edge[a], edge[b]; m = (P[a] + P[b]) / 2; m = P[a].copy() if ea and not eb else P[b].copy() if eb and not ea else m; e = 1e-3 * (np.trace(q[:3, :3]) / 3 + 1e-18); A = q[:3, :3] + e * np.eye(3); r = -q[:3, 3] + e * m
+        x = np.concatenate([[0], np.linalg.solve(A[1:, 1:], r[1:])]) if ea or eb else np.linalg.solve(A, r)
+        L = np.linalg.norm(P[a] - P[b])
+        if np.linalg.norm(x - m) > L * 1.5: x = m
+        h = np.append(x, 1); return float(h @ q @ h) + 1e-7 * L ** 4 * (w[a] + w[b]), x
+    heap = []
+    def push(a, b):
+        if edge[a] and edge[b] and len(F_[a] & F_[b]) != 1: return
+        c_, x = best(a, b); heapq.heappush(heap, (c_, a, b, stamp[a], stamp[b], tuple(x)))
+    for a in range(n):
+        for b in ring(a):
+            if a < b: push(a, b)
+    left = len(tri)
+    while left > tris and heap:
+        _, a, b, sa, sb, x = heapq.heappop(heap)
+        if gone[a] or gone[b] or stamp[a] != sa or stamp[b] != sb: continue
+        sh = F_[a] & F_[b]
+        if len(ring(a) & ring(b)) != len(sh): continue
+        x = np.array(x); ok = True
+        for v in (a, b):
+            for f in F_[v] - sh:
+                p = [P[u] for u in tri[f]]; q = [x if u == v else P[u] for u in tri[f]]; n0 = np.cross(p[1] - p[0], p[2] - p[0]); n1 = np.cross(q[1] - q[0], q[2] - q[0]); l0, l1 = np.linalg.norm(n0), np.linalg.norm(n1); e2 = max(((q[i] - q[i - 1]) ** 2).sum() for i in range(3))
+                if n0 @ n1 < .25 * l0 * l1 or l1 < .06 * e2: ok = False; break
+            if not ok: break
+        if not ok: continue
+        P[a] = x; Q[a] = Q[a] + Q[b]; edge[a] = edge[a] or edge[b]; w[a] = max(w[a], w[b]); gone[b] = True
+        for f in list(F_[b]):
+            if f in sh:
+                alive[f] = False; left -= 1
+                for u in tri[f]: F_[u].discard(f)
+            else: tri[f][tri[f].index(b)] = a; F_[a].add(f)
+        stamp[a] += 1; r = ring(a)
+        for u in r: stamp[u] += 1
+        for u in r:
+            push(a, u)
+            for v in ring(u):
+                if v != a and (v not in r or u < v): push(u, v)
+    T2 = np.array([t for i, t in enumerate(tri) if alive[i]]); us = np.unique(T2); mp = np.full(n, -1); mp[us] = np.arange(len(us)); return P[us].astype(F), mp[T2]
+def nearest(X, NX, P, T, bias):
+    """Closest triangle of (P, T) that looks the same way. → triangle, barycentric weights"""
+    A, B, C = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]; ab, ac = B - A, C - A; n = np.cross(ab, ac); l = np.maximum(np.linalg.norm(n, axis=1), 1e-12); n = n / l[:, None]; out, bar = [], []
+    d00, d01, d11 = (ab * ab).sum(1), (ab * ac).sum(1), (ac * ac).sum(1); den = np.maximum(d00 * d11 - d01 * d01, 1e-20)
+    for x, nx in zip(X, NX):
+        q = x - A; d20, d21 = (q * ab).sum(1), (q * ac).sum(1); v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den; b = np.stack([1 - v - w, v, w], 1); b = np.clip(b, 0, None); b /= b.sum(1, keepdims=True); p = A * b[:, :1] + B * b[:, 1:2] + C * b[:, 2:]; d = ((p - x) ** 2).sum(1) + bias ** 2 * (1 - n @ nx); i = int(d.argmin()); out.append(i); bar.append(b[i])
+    return np.array(out), np.array(bar)
+def far_lod(P, T, U, isl, tris, S, weight=None):
+    """→ P, T, uv per corner; every triangle takes its picture from one island only."""
+    P2, T2 = simplify(P, T, tris, weight); c = np.cross(P2[T2[:, 1]] - P2[T2[:, 0]], P2[T2[:, 2]] - P2[T2[:, 0]]); c /= np.maximum(np.linalg.norm(c, axis=1, keepdims=True), 1e-20); ti, _ = nearest(P2[T2].mean(1), c, P, T, S * .12); U2 = np.zeros((len(T2), 3, 2), F)
+    for k in np.unique(isl[ti]):
+        f = np.nonzero(isl[ti] == k)[0]; g = np.nonzero(isl == k)[0]; j, b = nearest(P2[T2[f]].reshape(-1, 3), np.repeat(c[f], 3, 0), P, T[g], S * .02); U2[f] = (U[g[j]] * b[:, :, None]).sum(1).reshape(-1, 3, 2)
     return P2, T2, U2

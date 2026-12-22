@@ -1,5 +1,5 @@
 # Town people, part 1: a small modelling kit for scripts (runs inside Blender's Python: numpy + mathutils).
-# Units: "body units": the chin of a grown-up is 5.2 above the ground. Heads are modelled 1.0 high and shown at 0.867,
+# Units: "body units": the chin of a grown-up is 5.2 above the ground. Heads are described 1.0 high and shown at 0.867,
 # so a grown-up is 7 heads tall (6.07 body units) and a child about 5. App frame: x = the figure's left, y up, z forward.
 # A Mesh keeps, per vertex, its position and bone weights; per face, a colour slot, a tone and a region name.
 import math, json, struct, os, zlib
@@ -22,25 +22,21 @@ V3 = lambda *a: np.array(a, dtype=float)
 unit = lambda v: v / (np.linalg.norm(v) or 1.0)
 ARM_DIR = unit(V3(1, -1, 0))
 CHIN = 5.2                             # height of the chin of a grown-up; the head is described from there (chin 0, crown 1)
-J = {"root": V3(0, 0, 0), "hips": V3(0, 3.18, 0), "spine": V3(0, 3.60, 0), "chest": V3(0, 4.08, -0.03), "neck": V3(0, 4.90, -0.10), "head": V3(0, 5.30, -0.09), "tail": V3(0, CHIN + .50, -0.42)}
-SH = V3(0.575, 4.61, -0.03)
-UPPER, FORE = 1.10, 0.92
+# The skeleton at rest (measured on the average grown-up of mh.py): arms straight at 45 degrees, legs upright. Clips depend only on this.
+J = {"root": V3(0, 0, 0), "hips": V3(0, 3.200, -.037), "spine": V3(0, 3.706, -.115), "chest": V3(0, 3.966, -.110), "neck": V3(0, 5.110, -.063), "head": V3(0, 5.440, .040), "tail": V3(0, 5.70, -.24)}
+SH = V3(.646, 4.774, -.011)
+UPPER, FORE = .868, .862
 for s, k in (("L", 1), ("R", -1)):
-    m = V3(k, 1, 1)
-    J["clav" + s] = V3(0.10, 4.76, 0.0) * m
-    J["arm" + s] = SH * m
-    J["fore" + s] = (SH + ARM_DIR * UPPER) * m
-    w = SH + ARM_DIR * (UPPER + FORE)
-    J["hand" + s] = w * m
-    J["thumb" + s] = (w + ARM_DIR * 0.075 + V3(0, 0, 0.085)) * m
-    J["fing" + s] = (w + ARM_DIR * 0.325) * m
-    J["tip" + s] = (w + ARM_DIR * 0.465) * m
-    J["indx" + s] = (w + ARM_DIR * 0.320 + V3(0, 0, .098)) * m
-    J["indt" + s] = (w + ARM_DIR * 0.450 + V3(0, 0, .105)) * m
-    J["leg" + s] = V3(0.265, 3.04, 0.0) * m
-    J["shin" + s] = V3(0.250, 1.64, 0.022) * m
-    J["foot" + s] = V3(0.250, 0.27, -0.045) * m
-    J["toe" + s] = V3(0.250, 0.09, 0.37) * m
+    m = V3(k, 1, 1); w = SH + ARM_DIR * (UPPER + FORE)
+    J.update({"clav" + s: V3(.084, 4.857, -.003) * m, "arm" + s: SH * m, "fore" + s: (SH + ARM_DIR * UPPER) * m, "hand" + s: w * m, "thumb" + s: V3(1.955, 3.450, .076) * m, "indx" + s: V3(2.118, 3.281, .082) * m, "indt" + s: V3(2.161, 3.201, .096) * m,
+              "fing" + s: V3(2.127, 3.294, -.011) * m, "tip" + s: V3(2.176, 3.185, -.026) * m, "leg" + s: V3(.361, 3.169, -.065) * m, "shin" + s: V3(.361, 1.755, .054) * m, "foot" + s: V3(.361, .246, -.005) * m, "toe" + s: V3(.403, .050, .410) * m})
+# Clothes, folds and skin zones are cut on "pattern" heights, which mean the same place on every body:
+#   ankle .27, knee 1.64, crotch 2.84, waistband 3.46, waist 3.62, chest 4.30, armhole 4.30-4.72, foot of the neck 4.85, under the chin 5.20
+# and on distances along the arm: elbow 1.10, wrist 2.02. up/dn turn a pattern height into the body's and back, ua/da the same along the arm.
+_PAT = np.array([(-1, -1), (0, 0), (.27, .25), (1.64, 1.755), (2.84, 2.745), (3.10, 3.00), (3.46, 3.56), (3.62, 3.80), (4.08, 4.16), (4.30, 4.42), (4.72, 4.885), (4.85, 4.985), (4.92, 5.035), (5.02, 5.095), (5.20, 5.20), (7, 7)]); _PAR = np.array([(-1, -1), (0, 0), (1.10, UPPER), (2.02, UPPER + FORE), (3, UPPER + FORE + .98)])
+up = lambda y: float(np.interp(y, _PAT[:, 0], _PAT[:, 1])); dn = lambda y: float(np.interp(y, _PAT[:, 1], _PAT[:, 0])); ua = lambda d: float(np.interp(d, _PAR[:, 0], _PAR[:, 1])); da = lambda d: float(np.interp(d, _PAR[:, 1], _PAR[:, 0]))
+# The foot: the line through the middle of the sole (x per z) and its half width, for shoes.
+FOOT = np.array([(-.21, .365, .060), (-.12, .381, .085), (-.04, .390, .107), (.04, .396, .118), (.20, .414, .136), (.36, .408, .160), (.52, .410, .152), (.60, .393, .121), (.69, .356, .055)]); foot_x = lambda z: np.interp(z, FOOT[:, 0], FOOT[:, 1])
 
 def smooth(a, b, x):
     t = max(0.0, min(1.0, (x - a) / (b - a))) if a != b else float(x >= a)

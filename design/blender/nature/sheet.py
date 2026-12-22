@@ -31,7 +31,7 @@ def dots(d, x, y, r, n, cols, s):
 def daisy(): im, d = flower(19, 370, .115, hx("#F6F4EC"), hx("#CFCFD2"), .72, .05, 90, 2, .05, 2); d.ellipse([B / 2 - 135, B / 2 - 135, B / 2 + 135, B / 2 + 135], fill=hx("#C9921F") + (255,)); dots(d, B / 2, B / 2, 128, 110, ("#F0BE2E", "#E6A922", "#F7CE4A"), 14); return im
 def buttercup(): im, d = flower(5, 420, .43, hx("#F4CB1E"), hx("#C99512"), .66, .05, 30, 1, .05, 5); d.ellipse([B / 2 - 95, B / 2 - 95, B / 2 + 95, B / 2 + 95], fill=hx("#C9A21C") + (255,)); dots(d, B / 2, B / 2, 150, 60, ("#E8C02A", "#F6DC58", "#A8B03A"), 15); return im
 def blossom():
-    im, d = new(); c = (B / 2, B / 2)
+    im, d = new(); c = (B / 2, B / 2); d.ellipse([230, 250, 794, 790], fill=hx("#C795AC") + (255,))
     for i in range(150):
         t = i / 150; ph = math.acos(1 - 1.86 * t); a = i * 2.39996; x, y = math.sin(ph) * math.cos(a), -math.cos(ph)
         if math.sin(ph) * math.sin(a) < -.25: continue
@@ -68,7 +68,7 @@ def leaf(out, c1, c2, vein, stalk=120, veins=7, spread=.75):
     for i in range(500): x, y, r = R.uniform(0, B), R.uniform(0, B), R.uniform(12, 70); g.ellipse([x - r, y - r, x + r, y + r], fill=mul(mix(hx(c1), hx(c2), R.random()), R.uniform(.88, 1.08)) + (255,))
     lay = lay.filter(ImageFilter.GaussianBlur(9)); g = ImageDraw.Draw(lay); g.line([(B / 2, 960), (B / 2, 60)], fill=hx(vein) + (255,), width=17)
     for i in range(veins): y = 930 - stalk - (i + .6) / veins * (820 - stalk); [g.line([(B / 2, y), (B / 2 + s * 400, y - 400 * spread)], fill=hx(vein) + (255,), width=9) for s in (-1, 1)]
-    im.paste(lay, (0, 0), m); ImageDraw.Draw(im).line([(B / 2, 1000), (B / 2, 930 - stalk)], fill=hx(vein) + (255,), width=20); return im
+    im.paste(lay, (0, 0), m); ImageDraw.Draw(im).line([(B / 2, 1000), (B / 2, 930 - stalk - 190)], fill=hx(vein) + (255,), width=20); return im
 def outline(f, n=80): r = [(f(i / n), i / n) for i in range(n + 1)]; return r + [(-x, y) for x, y in reversed(r)]
 beech = outline(lambda t: .30 * math.sin(math.pi * t ** .85) ** .8 + .006 * math.cos(t * 50)); birch = outline(lambda t: .36 * (math.sin(math.pi * min(1, t ** .55)) ** .9) + .012 * math.cos(t * 90)); oak = outline(lambda t: (.13 + .22 * math.sin(math.pi * min(1, t * .95 + .02)) ** .8) * (.72 + .34 * math.cos(t * 6.2832 * 3.6 + 2.6)) * min(1, (1 - t) * 9) * min(1, t * 6 + .15))
 def star():

@@ -7,7 +7,7 @@
 import json, gzip, os
 import numpy as np
 from core import HERE, BONES, BI, NB, PARENT, V3, unit, ARM_DIR, CHIN
-SRC = os.path.normpath(os.path.join(HERE, "..", "src", "body")); BU = .3592; HU = 1.11        # body units per dm; the head is a little larger than life
+SRC = os.path.normpath(os.path.join(HERE, "..", "src", "body")); BU = .3596; ZS = -.05; HU = 1.11        # body units per dm; the head is a little larger than life
 _D = {}; _T = {}
 def at(*p): p = os.path.normpath(os.path.join(SRC, *p)); return "\\\\?\\" + p if os.name == "nt" else p   # long folder names
 def data():
@@ -51,9 +51,9 @@ def align(a, b):
 def posed(V, J2=None, hu=HU, bu=BU):
     """Arms straight at 45 degrees, legs upright, feet on the ground, head enlarged round its joint. J2: joints to fit exactly (default: this person's own)."""
     D = data(); j = joints(V); n = D["body"]; low = V[:n, 1].min(); z0 = (j["hips"][2] + j["neck"][2]) / 2; T = {}   # bone -> (3x3, joint in dm, joint in body units)
-    plain = lambda p: V3(p[0], p[1] - low, p[2] - z0) * bu; S = np.eye(3) * bu; X = {}
+    plain = lambda p: V3(p[0], p[1] - low, p[2] - z0) * bu + V3(0, 0, ZS); S = np.eye(3) * bu; X = {}
     for b in ("root", "hips", "spine", "chest", "neck", "head"): X[b] = plain(j[b]) if b != "root" else V3(0, 0, 0); T[b] = (S if b != "head" else S * hu, j[b])
-    T["root"] = (S, V3(0, low, z0))
+    T["root"] = (S, V3(0, low, z0 - ZS / bu))
     for s, m in (("L", 1), ("R", -1)):
         f = V3(m, 1, 1); X["clav" + s] = plain(j["clav" + s]); T["clav" + s] = (S, j["clav" + s]); X["arm" + s] = plain(j["arm" + s]); a = ARM_DIR * f
         for b, c in (("arm", "fore"), ("fore", "hand"), ("hand", "fing")): v = j[c + s] - j[b + s]; R = align(v, a); T[b + s] = (R * bu, j[b + s]); X[c + s] = X[b + s] + a * np.linalg.norm(v) * bu
@@ -75,6 +75,16 @@ def head_marks():
         D = data(); V = D["V"]; n = D["body"]; W = D["W"]; h = [i for i in range(n) if W[i, BI["head"]] > .6]; mid = [i for i in h if abs(V[i][0]) < .02]; top = max(h, key=lambda i: V[i][1]); eye = V[sorted({i for f in D["groups"]["helper-l-eye"] for i in f})]; front = [i for i in mid if V[i][2] > eye[:, 2].min()]
         tip = max(front, key=lambda i: V[i][2]); low = [i for i in front if V[i][1] < V[tip][1] - .55]; chin = min((i for i in low if V[i][2] > V[tip][2] - .62), key=lambda i: V[i][1]); _D["marks"] = dict(crown=top, tip=tip, chin=chin)
     return _D["marks"]
+LOOK = {"eyes/l-eye-scale-incr": .45, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-lowerlip-volume-incr": .20, "cheek/l-cheek-volume-incr": .12}   # our own look, on everybody
+_P = {}
+def people():
+    """{shape: (points in body units, joints)}; "mean" is halfway between the woman and the man, the others are what the app mixes in."""
+    if _P: return _P
+    pair = lambda *a, **k: (person("female", *a, tweak={**LOOK, **k}) + person("male", *a, tweak={**LOOK, **k})) / 2; J = {**globals()["J0"]}
+    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-corner2-up": .10, "mouth/mouth-upperlip-volume-incr": .15}), "masc": person("male", tweak={**LOOK, "chin/chin-width-incr": .10}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .9}), "elder": pair("old"), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
+    for k, v in V.items(): _P[k] = posed(v, J if k == "mean" else None, hu={"kid": 1.24}.get(k, HU))
+    return _P
+from core import J as J0
 if __name__ == "__main__":
     np.set_printoptions(precision=3, suppress=True); D = data(); mk = head_marks(); print("marks", {k: D["V"][i] for k, i in mk.items()})
     for nm, a in (("woman", ("female",)), ("man", ("male",)), ("child f", ("female", "child")), ("old man", ("male", "old")), ("heavy man", ("male", "young", "average", "max"))):

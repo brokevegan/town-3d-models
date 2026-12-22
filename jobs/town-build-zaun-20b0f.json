@@ -1,0 +1,7 @@
+{
+ "id": "1797981043",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "zaun"
+ ]
+}
