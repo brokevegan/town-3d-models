@@ -1,0 +1,14 @@
+{
+ "name": "town-build-schule-baeckerei-45f36",
+ "id": "1797983305",
+ "exit": 0,
+ "seconds": 18,
+ "files": [
+  "design/blender/town/heads/baeckerei.json",
+  "js/town/assets/town/schule.near.bin",
+  "js/town/assets/town/schule.bin",
+  "js/town/assets/town/baeckerei.bin",
+  "js/town/assets/town/baeckerei.near.bin",
+  "js/town/assets/town/index.json"
+ ]
+}
