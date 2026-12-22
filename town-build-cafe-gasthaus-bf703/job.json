@@ -1,8 +1,8 @@
 {
  "name": "town-build-cafe-gasthaus-bf703",
- "id": "1797981868",
+ "id": "1797982068",
  "exit": 0,
- "seconds": 28,
+ "seconds": 17,
  "files": [
   "design/blender/town/heads/gasthaus.json",
   "design/blender/town/heads/cafe.json",
