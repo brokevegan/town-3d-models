@@ -1,6 +1,6 @@
-total 21956
-called by the model: [('wall', 6930), ('gable', 5784), ('quoins', 1320), ('box', 1020), ('bench', 1000), ('patch', 756), ('hip', 700), ('chimney', 676), ('walllamp', 560), ('lathe', 544), ('plinth', 532), ('pot', 500), ('post', 488), ('plaque', 232), ('tufts', 176), ('bar', 156), ('sign', 150), ('ball', 148)]
-made by: [('bar', 9422), ('slope', 3228), ('wall', 2264), ('lathe', 1604), ('ridgetiles', 1128), ('tube', 1068), ('arc', 1040), ('patch', 756), ('ball', 532), ('plant', 412), ('gutter', 240), ('disc', 118)]
+total 21048
+called by the model: [('wall', 6662), ('gable', 5528), ('quoins', 1320), ('box', 924), ('bench', 804), ('patch', 756), ('hip', 700), ('chimney', 676), ('lathe', 544), ('plinth', 532), ('walllamp', 528), ('pot', 500), ('post', 488), ('tufts', 184), ('plaque', 168), ('seam', 160), ('bar', 156), ('ball', 148)]
+made by: [('bar', 8486), ('slope', 3228), ('wall', 2264), ('lathe', 1604), ('ridgetiles', 1128), ('tube', 1068), ('arc', 1040), ('patch', 756), ('ball', 532), ('plant', 440), ('gutter', 240), ('disc', 118)]
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
