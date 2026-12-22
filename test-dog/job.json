@@ -1,0 +1,10 @@
+{
+ "name": "test-dog",
+ "id": "1797980844",
+ "exit": 0,
+ "seconds": 53,
+ "files": [
+  "design/blender/animals2/work/hund.png",
+  "design/blender/animals2/work/hund.npz"
+ ]
+}
