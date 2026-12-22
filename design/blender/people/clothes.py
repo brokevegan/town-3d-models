@@ -121,7 +121,7 @@ def sneakers(B, q):
     if q == 0:      # laces: crossed, with a bow
         E = [(lambda t: V3(t[0] + .012, t[1] + .010, t[2]))(top(u)) for u in (.76, .67, .58, .49, .42)]; r = (.0115, .0055)
         for i in range(4):
-            for sg in (1, -1): a, b = E[i] * V3(sg, 1, 1), E[i + 1] * V3(-sg, 1, 1); c = (a + b) / 2 + V3(0, .020 + .004 * sg, .012); tube([shoe_at(*p) for p in spline([a, c, b], 5)], r, 4, m=m, slot="lace", reg="shoe", caps=(False, False))
-        k = (E[4] * V3(0, 1, 1)) + V3(0, .026, .020); ball(shoe_at(*k), (.017, .013, .014), 6, 4, m=m, slot="lace", reg="shoe")
-        for sg in (1, -1): tube([shoe_at(*(k + V3(sg * x, y, z))) for x, y, z in ((0, 0, 0), (.040, .022, .030), (.082, .004, .052), (.084, -.024, .056), (.046, -.012, .040), (.004, 0, .006))], r, 4, m=m, slot="lace", reg="shoe", caps=(False, False)); tube([shoe_at(*(k + V3(sg * x, y, z))) for x, y, z in ((0, 0, 0), (.022, -.012, .050), (.052, -.044, .098))], (.009, .005), 4, m=m, slot="lace", reg="shoe")
+            for sg in (1, -1): a, b = E[i] * V3(sg, 1, 1), E[i + 1] * V3(-sg, 1, 1); c = (a + b) / 2 + V3(0, .020 + .004 * sg, .012); tube([shoe_at(*p) for p in spline([a, c, b], 5)], r, 4, m=m, slot="white", reg="shoe", caps=(False, False))
+        k = (E[4] * V3(0, 1, 1)) + V3(0, .026, .020); ball(shoe_at(*k), (.017, .013, .014), 6, 4, m=m, slot="white", reg="shoe")
+        for sg in (1, -1): tube([shoe_at(*(k + V3(sg * x, y, z))) for x, y, z in ((0, 0, 0), (.040, .022, .030), (.082, .004, .052), (.084, -.024, .056), (.046, -.012, .040), (.004, 0, .006))], r, 4, m=m, slot="white", reg="shoe", caps=(False, False)); tube([shoe_at(*(k + V3(sg * x, y, z))) for x, y, z in ((0, 0, 0), (.022, -.012, .050), (.052, -.044, .098))], (.009, .005), 4, m=m, slot="white", reg="shoe")
     m.weigh(shoe_w); return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), meta=dict(hide=["foot"]))

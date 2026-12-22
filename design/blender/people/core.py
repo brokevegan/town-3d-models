@@ -28,8 +28,8 @@ SH = V3(.646, 4.774, -.011)
 UPPER, FORE = .868, .862
 for s, k in (("L", 1), ("R", -1)):
     m = V3(k, 1, 1); w = SH + ARM_DIR * (UPPER + FORE)
-    J.update({"clav" + s: V3(.084, 4.857, -.003) * m, "arm" + s: SH * m, "fore" + s: (SH + ARM_DIR * UPPER) * m, "hand" + s: w * m, "thumb" + s: V3(1.955, 3.450, .076) * m, "indx" + s: V3(2.118, 3.281, .082) * m, "indt" + s: V3(2.161, 3.201, .096) * m,
-              "fing" + s: V3(2.127, 3.294, -.011) * m, "tip" + s: V3(2.176, 3.185, -.026) * m, "leg" + s: V3(.361, 3.169, -.065) * m, "shin" + s: V3(.361, 1.755, .054) * m, "foot" + s: V3(.361, .246, -.005) * m, "toe" + s: V3(.403, .050, .410) * m})
+    J.update({"clav" + s: V3(.084, 4.857, -.003) * m, "arm" + s: SH * m, "fore" + s: (SH + ARM_DIR * UPPER) * m, "hand" + s: w * m, "thumb" + s: V3(1.955, 3.450, .076) * m, "indx" + s: V3(2.118, 3.281, .082) * m, "indt" + s: V3(2.157, 3.198, .074) * m,
+              "fing" + s: V3(2.127, 3.294, -.011) * m, "tip" + s: V3(2.171, 3.182, -.025) * m, "leg" + s: V3(.361, 3.169, -.065) * m, "shin" + s: V3(.361, 1.755, .054) * m, "foot" + s: V3(.361, .246, -.005) * m, "toe" + s: V3(.403, .050, .410) * m})
 # Clothes, folds and skin zones are cut on "pattern" heights, which mean the same place on every body:
 #   ankle .27, knee 1.64, crotch 2.84, waistband 3.46, waist 3.62, chest 4.30, armhole 4.30-4.72, foot of the neck 4.85, under the chin 5.20
 # and on distances along the arm: elbow 1.10, wrist 2.02. up/dn turn a pattern height into the body's and back, ua/da the same along the arm.
