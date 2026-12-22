@@ -175,14 +175,14 @@ def render(name):
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in layout.W:
-        if n in a or not a: render(n)
+        if n in a or not a: render(n)    # "pack": only puts the finished pictures together again
     for f, pre in (("town-w", "win"), ("town-s", "shop")):
         img = np.zeros((1024, 1024, 3), np.float32) + .1; dep = np.zeros((1024, 1024, 3), np.float32) + .5
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
             if not n.startswith(pre) or not os.path.exists(q + "-d.png"): continue
-            p = load(q + ".png")[..., :3]; p = p * .40 / max(.02, p.mean()); img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; dep[y:y + h, x:x + w] = (load(q + "-d.png")[..., :1] ** 2.2)   # all rooms equally bright
-        save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=80)
+            p = load(q + ".png")[..., :3]; p = p * .40 / max(.02, p.mean()); img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0] ** 2.2; e = np.pad(d, 1, mode="edge"); dep[y:y + h, x:x + w] = np.min([e[1 + i:1 + i + h, 1 + j:1 + j + w] for i in (-1, 0, 1) for j in (-1, 0, 1)], 0)[..., None]   # all rooms equally bright; near things are one point larger in the depth, so that their edges do not flicker
+        save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=93)
 if __name__ == "__main__":
     try: main()
     except Exception:

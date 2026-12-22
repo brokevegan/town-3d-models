@@ -34,6 +34,14 @@ def bend(k, seed, wob):
         g = min(1, max(0, y / .30)); g = g * g * (3 - 2 * g); w = wob * g; h = w * .32
         return (x + w * (S(2.1 * y + 1.3 * z + ph[0]) + .5 * S(4.7 * y - 2.2 * x + ph[1])) + h * S(11 * y + 8 * z + ph[6]) * S(7 * z + ph[7]), y + dy + w * .64 * (S(2.6 * x + ph[2]) + .5 * S(3.9 * z + 1.1 * x + ph[3])), z + w * (S(2.3 * y + 1.6 * x + ph[4]) + .5 * S(5.2 * x + ph[5])) + h * S(10 * y + 9 * x + ph[8]) * S(8 * x + ph[9]))
     return f
+def board(f, P):
+    """Door leaves move as one stiff board: the bend of the four corners, spread evenly, so that glass and panels stay in front of the leaf."""
+    lo, hi = [min(p[i] for p in P) for i in range(3)], [max(p[i] for p in P) for i in range(3)]; a = 0 if hi[0] - lo[0] > hi[2] - lo[2] else 2; c = 2 - a; mid = (lo[c] + hi[c]) / 2; K = {}
+    for i, u in enumerate((lo[a], hi[a])):
+        for j, y in enumerate((lo[1], hi[1])): q = [0, y, 0]; q[a], q[c] = u, mid; K[i, j] = kit.sub(f(q), q)
+    def g(p):
+        u, v = (p[a] - lo[a]) / max(1e-6, hi[a] - lo[a]), (p[1] - lo[1]) / max(1e-6, hi[1] - lo[1]); return tuple(p[i] + (K[0, 0][i] * (1 - u) + K[1, 0][i] * u) * (1 - v) + (K[0, 1][i] * (1 - u) + K[1, 1][i] * u) * v for i in range(3))
+    return g
 def rays(n): return [((r := math.sqrt((i + .5) / n)) * math.cos(i * 2.39996), r * math.sin(i * 2.39996), math.sqrt(1 - r * r)) for i in range(n)]
 def occlusion(tree, p, n, reach, R):
     nv = Vector(n); u = nv.cross(Vector((0, 1, 0)) if abs(n[1]) < .9 else Vector((1, 0, 0))).normalized(); v = nv.cross(u); o = Vector(p) + nv * .004; occ = 0
@@ -48,7 +56,7 @@ def occlusion(tree, p, n, reach, R):
     return occ / len(R)
 
 def bake(k, a, lod):
-    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); polys = [(q[0], q[1], [f(p) for p in q[2]], *q[3:]) for q in k.polys]; R = rays((30, 24, 20)[lod]); n3 = kit.noise3
+    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; R = rays((30, 24, 20)[lod]); n3 = kit.noise3
     levels = sorted({n["lv"][0] for n in k.nodes.values()}); trees = {}
     for L in levels:
         vs, fs = [], []
