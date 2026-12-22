@@ -1,16 +1,15 @@
-  fachwerk         triangles near/middle/far [[16797, 3469, 630]]  near 146 KB, rest 53 KB, height 3.171, 2 s
-  rathaus          triangles near/middle/far [[20258, 5025, 891]]  near 169 KB, rest 69 KB, height 4.619, 6 s
+  fachwerk         triangles near/middle/far [[16797, 3469, 630]]  near 146 KB, rest 53 KB, height 3.171, 3 s
+  rathaus          triangles near/middle/far [[20258, 5025, 887]]  near 169 KB, rest 69 KB, height 4.619, 8 s
   wohnhaus         triangles near/middle/far [[12262, 2280, 524]]  near 114 KB, rest 39 KB, height 2.14, 2 s
-  wohnhaus2        triangles near/middle/far [[14236, 2532, 651]]  near 122 KB, rest 42 KB, height 2.881, 2 s
-  altbau           triangles near/middle/far [[15742, 4032, 751]]  near 134 KB, rest 54 KB, height 4.104, 3 s
-  bungalow         triangles near/middle/far [[8816, 2464, 600]]  near 85 KB, rest 39 KB, height 2.227, 1 s
-  stadtvilla       triangles near/middle/far [[15411, 3593, 742]]  near 131 KB, rest 51 KB, height 3.049, 2 s
-  site             triangles near/middle/far [[12718, 2992, 857]]  near 110 KB, rest 44 KB, height 3.216, 2 s
-  site-3x2         triangles near/middle/far [[13342, 3248, 927]]  near 114 KB, rest 47 KB, height 3.215, 2 s
-  bahnhof          triangles near/middle/far [[15722, 3991, 639]]  near 132 KB, rest 54 KB, height 2.715, 3 s
-!! buecherei: something solid blocks the read at 0.48, 0.4: {'x': [-0.71, 0.71], 'z': [-0.82, 0.34], 'lv': [1, 9]}
-  buecherei        triangles near/middle/far [[13901, 3030, 661]]  near 120 KB, rest 46 KB, height 2.309, 2 s
-index: 31 models, 74 KB; middle and far 535 KB, near 1377 KB
+  wohnhaus2        triangles near/middle/far [[14236, 2532, 651]]  near 122 KB, rest 42 KB, height 2.881, 3 s
+  altbau           triangles near/middle/far [[15742, 4032, 743]]  near 134 KB, rest 54 KB, height 4.104, 3 s
+  bungalow         triangles near/middle/far [[8816, 2464, 600]]  near 85 KB, rest 39 KB, height 2.227, 2 s
+  stadtvilla       triangles near/middle/far [[15411, 3593, 730]]  near 131 KB, rest 51 KB, height 3.049, 3 s
+  site             triangles near/middle/far [[13064, 3138, 779]]  near 114 KB, rest 44 KB, height 3.216, 2 s
+  site-3x2         triangles near/middle/far [[13684, 3394, 817]]  near 117 KB, rest 47 KB, height 3.215, 2 s
+  bahnhof          triangles near/middle/far [[15522, 3991, 639]]  near 131 KB, rest 54 KB, height 2.715, 4 s
+  buecherei        triangles near/middle/far [[14057, 3046, 677]]  near 122 KB, rest 46 KB, height 2.309, 3 s
+index: 31 models, 74 KB; middle and far 537 KB, near 1384 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
