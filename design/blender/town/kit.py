@@ -360,13 +360,13 @@ class Kit:
                 with k.on(s, o / 2 + out):
                     k.wall(-L / 2 - out, L / 2 + out, 0, h, color, surf=surf, corners=.012)
                     if ledge and not k.far: S = LAYERS[surf]["size"]; X = L / 2 + out; k.poly([(-X, h, 0), (X, h, 0), (X - out, h + out * .8, -out), (-X + out, h + out * .8, -out)], [(-X / S, h / S), (X / S, h / S), (X / S, (h + out) / S), (-X / S, (h + out) / S)], color, surf, [(0, .5, .8), (0, .5, .8), (0, .8, .5), (0, .8, .5)], wear=.7)
-    def bare(k, x, y, w, h, surf="brick", seed=0, color="#FFFFFF"):
+    def bare(k, x, y, w, h, surf="brick", seed=0, color="#FFFFFF", edge="#CDBF9F"):
         """A place where the plaster has come off and shows the brick below."""
         if not k.near: return
         n = 13; S = LAYERS[surf]["size"]; r = random.Random(seed * 31 + 7); o = [(x + math.cos(6.2832 * i / n) * w / 2 * (f := .68 + .5 * r.random()), y + math.sin(6.2832 * i / n) * h / 2 * f) for i in range(n)]; i_ = [(x + (a - x) * .93, y + (b - y) * .90) for a, b in o]
         k.poly([(a, b, .0035) for a, b in i_], [(a / S, b / S) for a, b in i_], color, surf, (0, 0, 1), ao=.80)
         for i in range(n):
-            j = (i + 1) % n; k.poly([(*o[i], .0012), (*o[j], .0012), (*i_[j], .0066), (*i_[i], .0066)], [(o[i][0], o[i][1]), (o[j][0], o[j][1]), i_[j], i_[i]], "#E9E1D1", "plaster", [(math.cos(6.2832 * i / n) * .6, math.sin(6.2832 * i / n) * .6, .7), (math.cos(6.2832 * j / n) * .6, math.sin(6.2832 * j / n) * .6, .7), (0, 0, 1), (0, 0, 1)]); k.poly([(*i_[i], .0066), (*i_[j], .0066), (*i_[j], .0030), (*i_[i], .0030)], [i_[i], i_[j], i_[j], i_[i]], "#CFC3AE", "plaster", (-math.cos(6.2832 * i / n), -math.sin(6.2832 * i / n), .3), ao=.55)
+            j = (i + 1) % n; k.poly([(*o[i], .0012), (*o[j], .0012), (*i_[j], .0066), (*i_[i], .0066)], [(o[i][0], o[i][1]), (o[j][0], o[j][1]), i_[j], i_[i]], edge, "plaster", [(math.cos(6.2832 * i / n) * .6, math.sin(6.2832 * i / n) * .6, .7), (math.cos(6.2832 * j / n) * .6, math.sin(6.2832 * j / n) * .6, .7), (0, 0, 1), (0, 0, 1)]); k.poly([(*i_[i], .0066), (*i_[j], .0066), (*i_[j], .0030), (*i_[i], .0030)], [i_[i], i_[j], i_[j], i_[i]], "#CFC3AE", "plaster", (-math.cos(6.2832 * i / n), -math.sin(6.2832 * i / n), .3), ao=.55)
     # ----- openings -----
     def pane(k, h, name, dp, surf="art", color="#FFFFFF", finish="glass"):
         X0, X1, Y0, Y1 = h["x"] - h["w"] / 2, h["x"] + h["w"] / 2, h["y"], h["y"] + h["h"]; c = k.cell(name); ar = h.get("arch", 0)

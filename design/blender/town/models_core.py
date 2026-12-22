@@ -29,7 +29,6 @@ def baeckerei(k):
         k.box(.88, .030, .100, wood, .27, .286, .036, surf="timber", hide="-z"); k.box(bw + .03, .040, .068, wood, 0, .880, .026, surf="timber", hide="-z"); k.box(bw + .01, .022, .040, wood, 0, .858, .014, surf="timber", hide="-z")
         k.sign("baeckerei", .16, 1.075, .92, .012); k.awning(.27, .872, .92, .34, ["#8F3F2E", "#E2D8C2"], z=.03); k.walllamp(-.70, .80); k.anchor("shelf", .24, .30, .02)
         for s in (-1, 1): k.quoins(s * bw / 2, .92, H - .02, side=s)
-        k.bare(-.66, .30, .14, .20, "brick", 3)
     with k.on("+x", bw / 2, -Z):
         k.wall(-bd / 2, bd / 2, .10, H, wall, [k.win(-.24, .46, .26, .38, shutters=green, trim=cream, box="red", bars=(2, 1)), k.win(0, H + .16, .22, .28, trim=wood, bars=(2, 1))], gable=(0, H + rise, bd / 2), ground=False); y = lambda x: H + rise * (1 - abs(x) / (bd / 2)) - .05
         k.timber((-bd / 2, H + .01), (bd / 2, H + .01), wood, .062, .020); k.timber((-.31, H + .47), (.31, H + .47), wood, .046)

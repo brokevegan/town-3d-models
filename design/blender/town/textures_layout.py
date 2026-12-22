@@ -7,7 +7,7 @@ cc0: words to find a downloaded photo set in design/blender/town/cc0/<name>/ (se
 # is not here is computed in materials.py (compared side by side: straw, planks, shingles, roof tiles and dressed stone look better or fit the models better).
 PHOTOS = {
     "plaster": ("painted_plaster_wall", 0, 0, 1, 0, (1, 1, 1), 1, 1.7), "timber": ("rough_wood", 0, 0, 1, 1, (1, 1, 1), .8, 1), "stonewall": ("rustic_stone_wall_02", 0, 0, 1, 0, (1.12, 1.12, 1.12), .75, 1),
-    "brick": ("red_brick_03", 0, 0, 1, 0, (1.34, 1.18, 1.10), .95, 1), "cobble": ("cobblestone_floor_04", 0, 0, 1, 0, (.95, .95, .95), .8, 1), "bark": ("bark_brown_02", 0, 0, 1, 0, (1.05, 1.05, 1.05), .7, 1),
+    "brick": ("red_brick_03", 0, 0, 1, 0, (1.42, 1.17, 1.02), .95, 1), "cobble": ("cobblestone_floor_04", 0, 0, 1, 0, (.95, .95, .95), .8, 1), "bark": ("bark_brown_02", 0, 0, 1, 0, (1.05, 1.05, 1.05), .7, 1),
     "soil": ("brown_mud_02", 0, 0, 1, 0, (1.22, 1.02, .84), 1, 1.2), "gravel": ("ganges_river_pebbles", 0, 0, 1, 0, (1.20, 1.13, 1.0), .5, 1), "rock": ("mossy_rock", 0, 0, 1, 0, (1.1, 1.1, 1.1), .8, 1), "grass": ("leafy_grass", 0, 0, 1, 0, (1.05, 1.15, .85), 1, 1)}
 LAYERS = {n: dict(i=i, size=s, **o) for i, (n, s, o) in enumerate([
     ("plaster", 1.0, dict(tint=1)), ("timber", .70, dict(tint=1)), ("planks", .80, dict(tint=1, grid=(1, 12))), ("rooftile", 1.0, dict(tint=1, hi=1024, grid=(12, 12))),

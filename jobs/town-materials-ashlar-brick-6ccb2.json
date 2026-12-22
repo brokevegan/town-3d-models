@@ -1,0 +1,8 @@
+{
+ "id": "1797983014",
+ "script": "design/blender/town/materials.py",
+ "args": [
+  "ashlar",
+  "brick"
+ ]
+}
