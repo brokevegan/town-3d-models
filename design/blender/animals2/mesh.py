@@ -96,13 +96,29 @@ def unwrap(P, T, isl):
     n = len(T); U = np.empty(n * 6, F); me.uv_layers.active.data.foreach_get("uv", U); U = U.reshape(n, 3, 2); V = np.empty(n * 3, np.int32); me.loops.foreach_get("vertex_index", V)
     assert (V.reshape(n, 3) == T).all(); kill(o)
     a3 = np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) / 2; d1 = U[:, 1] - U[:, 0]; d2 = U[:, 2] - U[:, 0]; a2 = (d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2
-    flips = 0
+    U = unfold(U, T, isl, a3); d1 = U[:, 1] - U[:, 0]; d2 = U[:, 2] - U[:, 0]; a2 = (d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2; flips = 0
     for i in np.unique(isl):
         f = isl == i; s = math.sqrt(a3[f].sum() / max(np.abs(a2[f]).sum(), 1e-12)); U[f] *= s
         if a2[f].sum() < 0: U[f, :, 0] *= -1; a2[f] *= -1
         flips += int((a2[f] <= 0).sum())
     print("  charts", len(np.unique(isl)), "flipped triangles", flips, "of", n); return U
 
+def unfold(U, T, isl, a3):
+    """Opens folds and pinched spots of an unwrap: their points move to the middle of their neighbours, the outline stays."""
+    U = U.copy()
+    for k in np.unique(isl):
+        f = np.nonzero(isl == k)[0]; q, ix = np.unique(np.concatenate([T[f].reshape(-1, 1).astype(np.float64), np.round(U[f].reshape(-1, 2), 6)], 1), axis=0, return_inverse=True); ix = ix.reshape(-1, 3); p = q[:, 1:].copy(); n = len(p); N = neighbours(ix); rim = np.zeros(n, bool)
+        for a in range(3): e = N[:, a] < 0; rim[ix[e][:, [(a + 1) % 3, (a + 2) % 3]].ravel()] = True
+        def area(): a, b = p[ix[:, 1]] - p[ix[:, 0]], p[ix[:, 2]] - p[ix[:, 0]]; return (a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) / 2
+        s = np.sign(area().sum()); r = np.abs(area()).sum() / max(a3[f].sum(), 1e-12); E = np.concatenate([ix[:, [0, 1]], ix[:, [1, 2]], ix[:, [2, 0]]]); E = np.unique(np.sort(E, 1), axis=0)
+        for it in range(240):
+            bad = area() * s < .22 * r * a3[f]
+            if not bad.any(): break
+            m = np.zeros(n, bool); m[ix[bad].ravel()] = True; m[E[m[E].any(1)].ravel()] = True; m &= ~rim; sm = np.zeros((n, 2)); c = np.zeros(n)
+            for a, b in ((0, 1), (1, 0)): np.add.at(sm, E[:, a], p[E[:, b]]); np.add.at(c, E[:, a], 1)
+            p[m] = .35 * p[m] + .65 * (sm[m] / c[m, None])
+        U[f] = p[ix]
+    return U.astype(F)
 def pack(U, isl, gain, W, H, margin=5, q=4):
     """Places the islands in a W x H picture, as large as they fit. gain: extra sharpness per island. → uv in pixels, pixels per metre."""
     ids = np.unique(isl); shapes = []

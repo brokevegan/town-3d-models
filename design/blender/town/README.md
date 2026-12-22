@@ -28,6 +28,7 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 - **Roofs**: `k.slope` has dark boards right under the tiles near, so no light falls through the joints. **Flowers**: the third row of `k.flowers` now sits against the box.
 - **Cheaper**: benches, frames, arches and thin glazing bars. Please rebuild finished models once.
 - **Building sites**: `site` (2 x 2) and `site-3x2`; the loader maps `opts.site` to them (3 x 2 plots: `site-3x2`, all others: `site`, scaled to the plot). Anchor `door`: the gap in the fence; `read`: in front of the sign.
+- **Tall models** (over 4.6 high or wide) now get their own scale: towers, cranes and spires may be as high as you like. Rebuild with queue.sh if yours was shown broken.
 - `!!` in the build output: something solid stands in front of an anchor (door, queue, read). Move it.
 - Surfaces come from photos now where these looked better (`textures_layout.PHOTOS`); names, tints and tile sizes stay the same, so models need no change.
 

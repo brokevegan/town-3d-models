@@ -59,7 +59,7 @@ LOOK = ["side", "front", "back", "q", "head", "headq", "q@winter", "q@kitz", "cl
 def coat(var, v):
     P = v.p; ax = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1); x, y, z = ax.T; q = ax - H.o; t, u = q @ H.f, q @ H.u; hd = v.r("head", "nose"); ear = v.r("ear"); lg = v.r("fleg", "hleg", "hoof")
     belly = np.maximum.reduce([ss(.44, .37, y) * (1 - lg) * ss(.09, .05, x), .55 * lg * ss(.03, -.02, v.n[:, 0] * np.sign(P[:, 0] + 1e-6)), hd * ss(-.020, -.038, u) * ss(.17, .10, t), .55 * ear_in(v)]); rump = ss(1.12, .92, np.linalg.norm((ax - V(0, .600, -.375)) / V(.075, .090, .060), axis=1)) * (1 - lg)
-    chin = hd * np.maximum(ss(-.018, -.026, u) * ss(.145, .165, t), blob(ax, H(.196, .004, .020), (.007, .007, .009), .6) * .8); dark = np.clip(.45 * ss(.68, .72, y) * (1 - hd) * (1 - ear) + .75 * hd * ss(.165, .188, t) * ss(-.018, -.010, u) + .30 * hd * ss(.02, .04, u) * ss(.12, .06, t) + .35 * lg * ss(.2, .06, y) + .5 * ear * ss(1.02, 1.055, y), 0, 1)
+    chin = hd * np.maximum(ss(-.018, -.026, u) * ss(.145, .165, t), 0 * y); dark = np.clip(.45 * ss(.68, .72, y) * (1 - hd) * (1 - ear) + .75 * hd * ss(.165, .188, t) * ss(-.018, -.010, u) + .30 * hd * ss(.02, .04, u) * ss(.12, .06, t) + .35 * lg * ss(.2, .06, y) + .5 * ear * ss(1.02, 1.055, y), 0, 1)
     return np.stack([np.clip(belly, 0, 1), np.maximum(rump, chin), dark, (var == "kitz") * np.ones(len(y))], 1)
 def locks():
     return [dict(pts=[(.030, .655 - i * .055, -.368 + i * .004), (.034, .632 - i * .055, -.385 + i * .006), (.036, .600 - i * .055, -.384 + i * .010)], w=(.05, .058, .045), side=(.95, 0, .3), card="rump", n=(.25, .1, -.95)) for i in (0, 1)]

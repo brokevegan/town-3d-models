@@ -75,13 +75,13 @@ def head_marks():
         D = data(); V = D["V"]; n = D["body"]; W = D["W"]; h = [i for i in range(n) if W[i, BI["head"]] > .6]; mid = [i for i in h if abs(V[i][0]) < .02]; top = max(h, key=lambda i: V[i][1]); eye = V[sorted({i for f in D["groups"]["helper-l-eye"] for i in f})]; front = [i for i in mid if V[i][2] > eye[:, 2].min()]
         tip = max(front, key=lambda i: V[i][2]); low = [i for i in front if V[i][1] < V[tip][1] - .55]; chin = min((i for i in low if V[i][2] > V[tip][2] - .62), key=lambda i: V[i][1]); _D["marks"] = dict(crown=top, tip=tip, chin=chin)
     return _D["marks"]
-LOOK = {"eyes/l-eye-scale-incr": .45, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-lowerlip-volume-incr": .20, "cheek/l-cheek-volume-incr": .12}   # our own look, on everybody
+LOOK = {"eyes/l-eye-scale-incr": .45, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-angles-up": .22, "mouth/mouth-scale-horiz-decr": .08, "cheek/l-cheek-volume-incr": .14}   # our own look, on everybody
 _P = {}
 def people():
     """{shape: (points in body units, joints)}; "mean" is halfway between the woman and the man, the others are what the app mixes in."""
     if _P: return _P
     pair = lambda *a, **k: (person("female", *a, tweak={**LOOK, **k}) + person("male", *a, tweak={**LOOK, **k})) / 2; J = {**globals()["J0"]}
-    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-corner2-up": .10, "mouth/mouth-upperlip-volume-incr": .15}), "masc": person("male", tweak={**LOOK, "chin/chin-width-incr": .10}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .9}), "elder": pair("old"), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
+    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-scale-incr": .62, "eyes/l-eye-height2-incr": .40, "eyes/l-eye-corner2-up": .15, "chin/chin-width-decr": .15, "nose/nose-point-width-decr": .15}), "masc": person("male", tweak={**LOOK, "eyes/l-eye-scale-incr": .34, "eyes/l-eye-height2-incr": .10, "head/head-square": .30, "chin/chin-width-incr": .22, "chin/chin-prominent-incr": .15, "eyebrows/eyebrows-trans-forward": .35}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .9}), "elder": pair("old"), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
     for k, v in V.items(): _P[k] = posed(v, J if k == "mean" else None, hu={"kid": 1.24}.get(k, HU))
     return _P
 from core import J as J0

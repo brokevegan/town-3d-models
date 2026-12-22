@@ -53,7 +53,7 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["udder"], r == n["horn"], (r == n["ear"]) & (v.n[:, 2] < -.1) & (v.lod == 0) & (np.abs(np.abs(v.p[:, 0]) - .235) < .06), r == n["ear"], v.p[:, 1] < .2], [2, 3, 4, 5, 3, 2], 1)
 VARIANTS = {
     "schwarzbunt": dict(c=["#ECE7DE", "#1D1A1B", "#1D1A1B", "#C9BCA8", "#1D1A1B"], f=["#3A2414", "#4A3638", "#4A4038", "#E3A595", "#D8C9A6", "#E9B21E"], rag=.45, soft=.05, gloss=[.1, .32, .5, .7, .45, .5]),
-    "fleckvieh": dict(c=["#EDE5D8", "#87482A", "#87482A", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E"], rag=.45, soft=.06, gloss=[.1, .32, .5, .7, .45, .5]),
+    "fleckvieh": dict(c=["#EDE5D8", "#7C4830", "#7C4830", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E"], rag=.45, soft=.06, gloss=[.1, .32, .5, .7, .45, .5]),
     "braunvieh": dict(c=["#8C7562", "#5A4638", "#E3D9C9", "#4B3A30", "#4B3A30"], f=["#33200F", "#2B2425", "#3B332E", "#D09C8E", "#D9CDB4", "#E9B21E"], rag=.5, soft=.30, gloss=[.1, .3, .5, .7, .45, .5]),
 }
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@fleckvieh", "q@braunvieh", "clay_side", "foot", "lod1", "lod2"]
@@ -61,8 +61,8 @@ def coat(var, v):
     P = v.p; ax = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1); y, z = P[:, 1], P[:, 2]; q = ax - H.o; t, u = q @ H.f, q @ H.u; hd = v.r("head", "nose", "horn"); ear = v.r("ear"); dirt = np.clip(.35 * ss(.5, .1, y) + .25 * ss(.80, .6, y) * v.r("body"), 0, 1)
     if var == "braunvieh": return np.stack([np.clip(ss(.9, 1.3, np.abs(z)) * .6 + .55 * ss(.7, .3, y) + hd * .5 + .3 * ss(1.25, 1.38, y), 0, 1), np.maximum(ss(.33, .37, t) * ss(.475, .43, t) * hd, .7 * ear * ss(.2, .6, v.n[:, 2])), .3 * ss(.5, .1, y), 0 * y], 1)
     n = skin.fbm3(P, 1.55, 11 if var == "schwarzbunt" else 23, 2, .35) + .05 * (skin.fbm3(P, 9, 3, 2) - .5)
-    if var == "schwarzbunt": m = half(.50 - n - .06 * ss(.75, .55, y), .045); m = np.maximum(m * (1 - hd) * (1 - ear), np.maximum(hd * half(.020 + .030 * ss(.30, .1, t) - ax[:, 0], .018) * ss(.47, .42, t), ear)); m = m * ss(.36, .60, y) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
-    else: m = half(.44 - n - .12 * ss(.75, .55, y), .045); m = np.maximum(m * (1 - hd) * (1 - ear), np.maximum(ear, .9 * hd * blob(ax, H(.150, .03, .110), (.05, .06, .06), .4))); m = m * ss(.45, .55, y) * (1 - ss(1.02, 1.12, z) * (1 - hd) * (1 - ear)) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
+    if var == "schwarzbunt": m = half(.50 - n - .06 * ss(.75, .55, y), .045); m = m * np.clip(1 - hd - ear, 0, 1) * (1 - v.r("fleg", "hleg")) + hd * half(.020 + .030 * ss(.30, .1, t) - ax[:, 0], .018) * ss(.47, .42, t) + ear; m = m * ss(.36, .60, y) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
+    else: m = half(.44 - n - .12 * ss(.75, .55, y), .045); m = m * np.clip(1 - hd - ear, 0, 1) + ear + .9 * hd * blob(ax, H(.150, .03, .110), (.05, .06, .06), .4); m = m * ss(.45, .55, y) * (1 - ss(1.02, 1.12, z) * (1 - hd) * (1 - ear)) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
     return np.stack([m, 0 * y, dirt * (1 - m), 0 * y], 1)
 def locks():
     o = []

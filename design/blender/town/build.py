@@ -11,7 +11,7 @@ import kit, registry, layout
 from textures_layout import LAYERS
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "js", "town", "assets", "town")); HEADS = os.path.join(HERE, "heads"); os.makedirs(OUT, exist_ok=True); os.makedirs(HEADS, exist_ok=True)
 SHEET = {"windows": (1024, 1024), "shops": (1024, 1024), "art": layout.SIZE_B, "cut": layout.SIZE_B, "leaf": layout.SIZE_L}; KIND = {"cut": 1, "leaf": 2}; MOSSY = {"rooftile": 1.0, "shingle": .9, "stonewall": .75, "ashlar": .6, "paving": .7, "cobble": .5, "rock": 1.0, "straw": .7, "brick": .35, "planks": .4, "timber": .3, "plaster": .25, "bark": .9}
-POS = 7000
+POS = 7000    # steps per unit; models that reach farther than 4.5 get a coarser step (stored as "q")
 
 def blocked(name, k):
     """Warns when a door or a waiting place cannot be reached because something solid stands in the way."""
@@ -102,11 +102,14 @@ def index():
     size = lambda *e: sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.endswith(e)); n = size(".near.bin"); print(f"index: {len(head)} models, {len(t) // 1024} KB; middle and far {(size('.bin') - n) // 1024} KB, near {n // 1024} KB")
 
 def build(a):
-    t0 = time.time(); H = dict(w=a["w"], d=a["d"], parts=[], nodes=[], pal=[], tris=[]); names = []; blobs = {}; 
+    global POS; POS = 7000; t0 = time.time(); H = dict(w=a["w"], d=a["d"], parts=[], nodes=[], pal=[], tris=[]); names = []; blobs = {}; 
     if a["colors"]: H["colors"] = a["colors"]
     if a["kind"] != "building": H["kind"] = a["kind"]
     for lod in (0, 1, 2):
-        k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod); H["pal"].append(pal); blob = b""
+        k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod); far = max(abs(c) for p in parts.values() for v in p["V"] for c in v[0])
+        if lod and far > 32700: print("!!", a["id"], "level of detail", lod, "is much larger than the near shape")
+        if lod == 0 and far > 30500: POS = int(POS * 30000 / far); H["q"] = POS; k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod)
+        H["pal"].append(pal); blob = b""
         if lod == 0:
             names = list(k.nodes); H["nodes"] = [dict(n=n, **{q: v for q, v in d.items() if q != "pivot" or any(v)}) for n, d in k.nodes.items()]; blocked(a["id"], k); H["anchors"] = k.anchors; H["blocks"] = k.blocks; allp = [v[0] for p in parts.values() for v in p["V"]]; H["h"] = round(max(p[1] for p in allp) / POS, 3); H["r"] = round(max(math.hypot(*p) for p in allp) / POS, 3)
         for (node, kind), p in parts.items():

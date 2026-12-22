@@ -37,23 +37,23 @@ def ribbon(m, P, N, w, slot, reg="torso", h=.010, tone=1.0, ws=None):
 @part("top:shirt")
 def shirt(B, q):
     """Example garment: a button-up shirt with collar, placket, cuffs, a pocket and a curved hem."""
-    T = [2.86, 2.98, 3.18, 3.40, 3.62, 3.84, 4.08, 4.30, 4.52, 4.72] if q < 2 else [2.90, 3.30, 3.70, 4.08, 4.30, 4.52, 4.72] if q < 3 else [2.92, 3.62, 4.30, 4.52, 4.72]
+    T = [3.04, 3.14, 3.28, 3.45, 3.64, 3.86, 4.08, 4.30, 4.52, 4.72] if q < 2 else [3.06, 3.36, 3.70, 4.08, 4.30, 4.52, 4.72] if q < 3 else [3.08, 3.62, 4.30, 4.52, 4.72]
     A = [.05, .20, .42, .66, .86, 1.02, 1.12, 1.24, 1.44, 1.66, 1.84, 1.93] if q < 2 else [.05, .5, 1.02, 1.3, 1.9] if q < 3 else [.05, 1.0, 1.9]
     m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: .055 if y < 3.7 else lerp(.055, .034, smooth(3.7, 4.6, y)), aoff=lambda d: .046 if d < 1.86 else .030, neckoff=lambda y: .024, slot="top", drape=.8)
-    m.map(lambda p: V3(p[0], p[1] - .13 * smooth(.42, .05, abs(p[0])) * smooth(3.0, 2.86, dn(p[1])), p[2]) if dn(p[1]) < 3.0 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
+    m.map(lambda p: V3(p[0], p[1] - .10 * smooth(.42, .05, abs(p[0])) * smooth(3.22, 3.04, dn(p[1])), p[2]) if dn(p[1]) < 3.22 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .018 if q < 2 else .026)
     if q < 2: m.hem(.016, .06, keep=lambda p: dn(p[1]) > 4.8)
-    opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"], covers=["waist"]))
+    opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "collar"], covers=["waist"]))
     if q > 1: return m, opt
     # collar: a stand round the neck and two leaves folded over it
-    n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .15 * gauss(fr(a) - .30, .26)
-    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.112, .056, 0), (.05, .066, .35), (-.022, .070, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
+    n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
+    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .056, .35), (.004, .052, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
-    ys = np.linspace(B.neck(0, .0)[1], up(2.90) - .11, 14 if q == 0 else 7); P, N = zip(*[on_front(B, m, y, 0, .002) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
+    ys = np.linspace(B.neck(0, .0)[1], up(3.08) - .085, 14 if q == 0 else 7); P, N = zip(*[on_front(B, m, y, 0, .002) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
     if q == 0:
-        for y in np.linspace(4.88, 3.02, 7): p, nn = on_front(B, m, y, 0, 0); button(m, p, nn, w=wt(B, [p])[0])
+        for y in np.linspace(4.88, 3.10, 7): p, nn = on_front(B, m, y, 0, 0); button(m, p, nn, w=wt(B, [p])[0])
         g = [[on_front(B, m, lerp(4.56, 4.28, j / 3) - (.03 if j == 3 and i == 2 else 0), lerp(.14, .36, i / 4), .008) for i in range(5)] for j in range(4)]; R = [m.ring([p for p, _ in r], wt(B, [p for p, _ in r])) for r in g]
         for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="top", reg="torso", tone=1.02)
     return m, opt

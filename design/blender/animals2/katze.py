@@ -56,10 +56,10 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; q = np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - H.o; t, u = q @ H.f, q @ H.u; return np.select([r == n["ear"], (t > .088) & (u > -.0095) & (r != n["paw"]), v.p[:, 1] < .03], [3, 1, 1], 2)
 _g = [.06, .45, .5, .7]
 VARIANTS = {
-    "rot": dict(c=["#C98142", "#F3EADB", "#F3EADB", "#E2B27C", "#8E4A1F"], f=["#A98A2A", "#C98A7E", "#4A2A1C", "#DDAA98"], rag=.5, soft=.10, gloss=_g),
+    "rot": dict(c=["#B87B49", "#F3EADB", "#F3EADB", "#DDB586", "#83492A"], f=["#A98A2A", "#C98A7E", "#4A2A1C", "#DDAA98"], rag=.5, soft=.10, gloss=_g),
     "grau": dict(c=["#8F877B", "#F1EDE6", "#F1EDE6", "#B9AF9F", "#2F2A28"], f=["#7E9A34", "#B9766C", "#231C1A", "#C99C90"], rag=.5, soft=.10, gloss=_g),
     "schwarz": dict(c=["#201D1F", "#F1EEE8", "#F1EEE8", "#2E2A2B", "#161415"], f=["#B79B22", "#5A4444", "#141112", "#6B5552"], rag=.5, soft=.06, gloss=_g),
-    "dreifarbig": dict(c=["#F2ECE1", "#C47A38", "#2B2423", "#E9DCC8", "#7E431D"], f=["#86A03A", "#D08F86", "#2E2220", "#DCAA9C"], rag=.5, soft=.05, gloss=_g),
+    "dreifarbig": dict(c=["#F2ECE1", "#B87443", "#2B2423", "#E9DCC8", "#7E431D"], f=["#86A03A", "#D08F86", "#2E2220", "#DCAA9C"], rag=.5, soft=.05, gloss=_g),
 }
 LOOK = ["side", "front", "back", "q", "head", "headf", "headq", "q@grau", "q@schwarz", "q@dreifarbig", "foot", "lod2"]
 def coat(var, v):
