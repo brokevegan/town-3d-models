@@ -50,7 +50,7 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; q = np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - H.o; return np.select([r == n["ear"], (q @ H.f) > .040], [3, 1], 2)
 _g = [.05, .4, .5, .75]
 VARIANTS = {
-    "fuchsrot": dict(c=["#8F4A28", "#F2E6D2", "#F2E6D2", "#6A301A", "#B4703F"], f=["#1A0F0A", "#3A2420", "#2A1A14", "#B98468"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
+    "fuchsrot": dict(c=["#844A2C", "#F2E6D2", "#F2E6D2", "#62301C", "#A86C42"], f=["#1A0F0A", "#3A2420", "#2A1A14", "#B98468"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
     "dunkelbraun": dict(c=["#4E3426", "#EFE4D4", "#EFE4D4", "#2E1E17", "#7A5238"], f=["#1A0F0A", "#2E201C", "#1E1412", "#8A6A5A"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
     "schwarz": dict(c=["#27211F", "#E9E0D2", "#E9E0D2", "#171313", "#4A3A32"], f=["#1A0F0A", "#241C1A", "#15100F", "#6A544A"], rag=.5, soft=.10, fuzz=.6, gloss=_g),
 }

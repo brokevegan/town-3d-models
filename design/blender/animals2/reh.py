@@ -50,9 +50,9 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["ear"], v.p[:, 1] < .1], [2, 3, 2], 1)
 _g = [.06, .32, .5, .75]
 VARIANTS = {
-    "sommer": dict(c=["#985B36", "#E9D6BA", "#F4EEE2", "#6A3A1E", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#D9B8A0"], rag=.5, soft=.20, gloss=_g),
+    "sommer": dict(c=["#8A5E40", "#E9D6BA", "#F4EEE2", "#6A3A1E", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#D9B8A0"], rag=.5, soft=.20, gloss=_g),
     "winter": dict(c=["#7D6B5A", "#CDBFAC", "#F2EDE3", "#4A3D33", "#F2EADC"], f=["#20130C", "#1A1615", "#231E1B", "#CDB3A2"], rag=.55, soft=.20, gloss=_g),
-    "kitz": dict(c=["#9C6540", "#EAD9C0", "#F4EEE2", "#6A3F22", "#F6EFE2"], f=["#20130C", "#1E1918", "#2A231F", "#DDBCA6"], rag=.45, soft=.20, gloss=_g),
+    "kitz": dict(c=["#906848", "#EAD9C0", "#F4EEE2", "#6A3F22", "#F6EFE2"], f=["#20130C", "#1E1918", "#2A231F", "#DDBCA6"], rag=.45, soft=.20, gloss=_g),
 }
 SHAPES = {"kitz": KITZ}
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@winter", "q@kitz", "clay_side", "foot", "headf", "lod2"]
