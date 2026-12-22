@@ -100,7 +100,11 @@ def unwrap(P, T, isl, iron=0):
     bpy.ops.object.mode_set(mode="OBJECT")
     n = len(T); U = np.empty(n * 6, F); me.uv_layers.active.data.foreach_get("uv", U); U = U.reshape(n, 3, 2); V = np.empty(n * 3, np.int32); me.loops.foreach_get("vertex_index", V)
     assert (V.reshape(n, 3) == T).all(); kill(o)
-    a3 = np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) / 2; d1 = U[:, 1] - U[:, 0]; d2 = U[:, 2] - U[:, 0]; a2 = (d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2
+    c3 = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); a3 = np.linalg.norm(c3, axis=1) / 2
+    for i in np.unique(isl): # an island Blender could not open is laid flat along its mean direction
+        f = isl == i; u = U[f]; e1, e2 = u[:, 1] - u[:, 0], u[:, 2] - u[:, 0]
+        if np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]).sum() < 1e-9: n_ = unit(c3[f].sum(0)); t_ = unit(np.cross(n_, (0, 0, 1) if abs(n_[2]) < .9 else (0, 1, 0))); U[f] = np.stack([P[T[f]] @ t_, P[T[f]] @ np.cross(n_, t_)], -1); print("  laid flat: island", i, int(f.sum()), "triangles")
+    d1 = U[:, 1] - U[:, 0]; d2 = U[:, 2] - U[:, 0]; a2 = (d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2
     U = unfold(U, T, isl, a3); d1 = U[:, 1] - U[:, 0]; d2 = U[:, 2] - U[:, 0]; a2 = (d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2; flips = 0
     for i in np.unique(isl):
         f = isl == i; s = math.sqrt(a3[f].sum() / max(np.abs(a2[f]).sum(), 1e-12)); U[f] *= s
