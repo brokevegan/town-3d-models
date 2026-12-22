@@ -1,0 +1,13 @@
+{
+ "id": "1797982520",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "tanne",
+  "tanne2",
+  "tanne3",
+  "grasbueschel",
+  "laterne",
+  "bank",
+  "zaun"
+ ]
+}
