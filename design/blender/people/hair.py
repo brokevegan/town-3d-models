@@ -62,7 +62,7 @@ class Hair:
         """A lock lying on the head, from root in direction way. stop: a hairline it does not grow past (needed round the ears)."""
         u = s._u(root); w = np.array(way, float); P = [s._on(u, lift[0])]; R = np.linalg.norm(P[0] - s.B.SC)
         for i in range(n):
-            if stop and len(P) > 2 and (P[-1][1] - CHIN) / CROWN < stop(math.atan2(P[-1][0], P[-1][2] - s.B.SC[2])): break
+            if stop and len(P) > 2 and (P[-1][1] - CHIN) / .81 < stop(math.atan2(P[-1][0], P[-1][2] - s.B.SC[2])): break
             if P[-1][1] < s.B.SC[1] - .16:   # below the ears the head is a neck: go straight down round it
                 p = P[-1]; a = math.atan2(p[0], p[2] - s.AX) + way[0] * long / n * .5; y = p[1] - long / n; k = lerp(*lift, smooth(0, 1, (i + 1) / n)); r = s.around(a, y - CHIN) + k; r0 = math.hypot(p[0], p[2] - s.AX); r = max(r, lerp(r0, r, .75)); P.append(V3(math.sin(a) * r, y, s.AX + math.cos(a) * r)); continue
             t = w - u * np.dot(w, u); t = unit(t) if np.linalg.norm(t) > 1e-6 else V3(0, 0, -1); t = unit(t + np.cross(u, t) * bend * (i + 1) / n); u = unit(u + t * long / n / R); w = t; P.append(s._on(u, lerp(*lift, smooth(0, 1, (i + 1) / n))))
