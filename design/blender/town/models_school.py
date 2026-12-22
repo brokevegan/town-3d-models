@@ -42,12 +42,12 @@ def schule(k):
     for s, face in ((1, "+x"), (-1, "-x")):
         with k.on(face, pw / 2, -s * (pf + f) / 2): k.wall(-(pf - f) / 2, (pf - f) / 2, .12, PH, B, [], surf="brick", ground=False)
         with k.on(face, bw / 2, -s * Z):
-            k.wall(-bd / 2, bd / 2, .12, H, B, [k.win(-.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.08), k.win(.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.08), k.win(0, H + .16, .24, .30, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.10)], surf="brick", gable=(0, H + rise, bd / 2), ground=False)
+            k.wall(-bd / 2, bd / 2, .12, H, B, [k.win(-.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)), k.win(.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)), k.win(0, H + .16, .24, .30, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.10)], surf="brick", gable=(0, H + rise, bd / 2), ground=False)
             k.box(bd + .01, .044, .034, SAND, 0, H - .02, .010, surf="ashlar", hide="-z")
             k.quoins(s * bd / 2, .16, H - .03, side=s)
     with k.on("-z", -(Z - bd / 2)):
-        k.wall(-bw / 2, bw / 2, .12, H, B, [k.win(x, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.08) for x in (-.62, .82)] + [k.door(.28, .06, .32, .72, "door", trim=SAND, step=1, lamp=False, glass=False, name=None, kind="board")], surf="brick", ground=False)
-    k.gable(bw, bd, H, rise, SLATE, z=Z, barge="#D8CFBC", over=.12, ends=.08, surf="shingle", rafters="#6A5240", pipes=[(-bw / 2 + .035, -H + .02), (bw / 2 - .035, -H + .02)])
+        k.wall(-bw / 2, bw / 2, .12, H, B, [k.win(x, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)) for x in (-.62, .82)] + [k.door(.28, .06, .32, .72, "door", trim=SAND, step=1, lamp=False, glass=False, name=None, kind="board")], surf="brick", ground=False)
+    k.gable(bw, bd, H, rise, SLATE, z=Z, barge="#D8CFBC", over=.12, ends=.08, surf="shingle", rafters="#6A5240", rafter_gap=.27, pipes=[(-bw / 2 + .035, -H + .02), (bw / 2 - .035, -H + .02)])
     k.gable(pf + .34, pw, PH, pr, SLATE, z=(pf - .34) / 2, ridge="z", barge="#D8CFBC", over=.09, ends=.07, surf="shingle", rafters=None, sag=.008, gutter=False)
     k.chimney(-.86, H + .46, Z - .20, .56, .15, pots=2)
     # the bell turret, astride the ridge

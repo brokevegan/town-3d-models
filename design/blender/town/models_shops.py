@@ -30,6 +30,9 @@ def corner(k, x, y0, y1, side=1, h=.12, **o):
     """Corner stones: k.quoins, with larger ones at a distance."""
     if k.far: k._flat(x - side * .05, (y0 + y1) / 2, .10, y1 - y0, .008, "#FFFFFF", "ashlar", 0, 0, True)
     else: k.quoins(x, y0, y1, side=side, h=h if k.near else h * 2.1, w=.13 if k.near else .115, **o)
+def calm(k):
+    """At a distance walls are single large faces and windows lie flat on them: less crookedness there, or the windows would sink in."""
+    if not k.near: k.wob = .0025
 def octa(k): return {0: 8, 1: 15, 2: 22}[k.lod]     # number of sides for k.lathe that stays 8 in every detail level
 
 # ---------- bent surfaces ----------
@@ -81,7 +84,7 @@ def chair(k, x, z, ry=0, c="#7A4A34", metal=IRON):
         hoop = lambda R, y, z0: [(math.cos(a) * -R, y + math.sin(a) * R * 1.05, z0 - .014 * math.sin(a)) for a in ([PI * i / 6 for i in range(7)] if k.near else [0, PI / 3, 2 * PI / 3, PI])]
         t([(-.052, 0, -.066), (-.047, .165, -.048)] + hoop(.047, .258, -.060) + [(.047, .165, -.048), (.052, 0, -.066)], .0055)
         for s in (-1, 1): t([(s * .038, .163, .040), (s * .050, 0, .060)], .0050, 4)
-        if k.near: t([(-.026, .170, -.050)] + hoop(.026, .236, -.060) + [(.026, .170, -.050)], .0040, 4); t([(-.045, .080, -.057), (0, .070, .0), (.045, .080, -.057)], .0032, 3); t([(-.044, .080, .050), (0, .070, .0), (.044, .080, .050)], .0032, 3)
+        if k.near: t([(-.026, .170, -.050)] + hoop(.026, .236, -.060) + [(.026, .170, -.050)], .0040, 4); t([(-.045, .080, -.057), (0, .070, .0), (.045, .080, -.057)], .0032, 3)
 def cup(k, x, y, z, c="#EFE9DC", s=1.0, fill="#4A2E1E", turn=0):
     if k.lod: return
     with k.at(x, y, z, ry=turn, s=s): k.lathe([(.008, .001), (.025, .005)], c, 9, cap=False, surf="painted"); k.lathe([(.009, .004), (.015, .012), (.0165, .027)], c, 8, cap=False); k.disc(.0152, fill, 0, .023, 0, 8); k.tube([(.014, .022, 0), (.024, .021, 0), (.024, .012, 0), (.013, .010, 0)], .0022, c, 3)
@@ -119,7 +122,7 @@ def bulb(k, x, y, z, r=.013):
     with k.having(finish="glass", solid=False):
         for i in range(3):
             for yy in (r * 1.15, -r * 1.35): f = [R[i], R[(i + 1) % 3], (0, yy, 0)]; f = f if yy > 0 else f[::-1]; k.poly([add(p, (x, y, z)) for p in f], uv, "#FFF1C4", "art", [norm(p) for p in f], ao=1)
-    if k.near: k.box(r * .9, r * 1.1, r * .9, IRON, x, y + r * .8, z, b=0)
+    if k.near and r > .0125: k.box(r * .9, r * 1.1, r * .9, IRON, x, y + r * .8, z, b=0)
 def garland(k, a, b, n=8, sag=.10, r=.012):
     """A string of lamps between two points."""
     P = [add(lerp(a, b, i / n), (0, -sag * 4 * (i / n) * (1 - i / n), 0)) for i in range(n + 1)]; k.tube(P, .0030, "#2E2A28", 3)
@@ -134,7 +137,7 @@ def planter(k, x, z, w, d=.13, h=.15, ry=0, what=("leafy", "shrub"), wood="#7A5B
             for s in (-1, 1): [k.box(.026, h + .022, .026, wood, s * (w / 2 - .013), .006, q * (d / 2 - .013), b=.003, surf="timber", wob=0) for q in (-1, 1)]
         k.poly([(-w / 2 + .015, h - .012, d / 2 - .015), (w / 2 - .015, h - .012, d / 2 - .015), (w / 2 - .015, h - .012, -d / 2 + .015), (-w / 2 + .015, h - .012, -d / 2 + .015)], [(0, 0), (w, 0), (w, d), (0, d)], "#FFFFFF", "soil", (0, 1, 0))
         if flowers: k.flowers(0, h - .01, 0, w * .92, flowers, .13); return
-        m = n or max(2, round(w / (.055 if k.near else .13))); mid = (0, h - .02, 0)
+        m = n or max(2, round(w / (.078 if k.near else .15))); mid = (0, h - .02, 0)
         for i in range(m if not k.far else 2):
             for s in ((-1, 1) if k.near else (0,)): xx = -w / 2 + w * (i + .5) / (m if not k.far else 2); k.spray((xx, h - .03, s * d * .16), (k.R.uniform(-.25, .25), 1, s * .25), tall * k.R.uniform(.85, 1.15) * (1 if k.near else 1.15), what[i % len(what)], k.R.uniform(-.7, .7), .05, (.8, 1.1, 1.9)[k.lod], (xx, h - .05, 0), (.45, 1), wind=(0, .25), segs=1 if k.lod else 2)
 def ballplant(k, x, z, s=1.0, pot="#8C8578", what="shrub", stem=.0, R=.105, potsurf="ashlar"):
@@ -226,6 +229,7 @@ def mixhex(a, b, t): return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t)
 def cafe(k):
     """A corner café: a plastered house with a glazed, eight-sided bay under a bell roof. Level 2: parasols, hedges and strings of lamps on
     the terrace. Level 3: a flat above, and the bay becomes a little tower."""
+    calm(k)
     wall, cream, wine, wineD = "#BFC4AC", "#E7DFCC", "#743A44", "#5E2F38"; X, Z, bw, bd, H, U = -.20, -.36, 1.30, 1.00, 1.20, .84; f = Z + bd / 2; cx, cz, R = X + bw / 2 - .02, f - .01, .30; ap = R * math.cos(PI / 8); s8 = 2 * R * math.sin(PI / 8)
     k.patch(k.rectpts(-.97, .97, -.95, .97), "paving"); k.plinth(bw, bd, .13, x=X, z=Z); k.block(cx - .22, cx + .28, cz - .2, cz + .28)
     sides = lambda: [(i * PI / 4) for i in (-1, 0, 1, 2, 3)]
@@ -337,6 +341,7 @@ def yardtree(k, x, z, H, R, r0=.055, first=.42, limbs=7, cards=95, pics=("beech1
 def gasthaus(k):
     """An old inn: plaster below, a half-timbered storey that leans out above, a steep roof, and a low cellar wing of field stones.
     Level 2: a pergola with hops, a second table, lamps. Level 3: a gabled bay in the roof and a long balcony full of geraniums."""
+    calm(k)
     plas, fill, wood, sand, green = "#D6C29A", "#E8DEC8", "#523D2F", "#F6ECD8", "#4C6552"; X, Z, bw, bd, H, U, rise, J = -.325, -.30, 1.65, 1.20, 1.18, .76, .96, .05; f = Z + bd / 2; T1 = H + U; WX, WZ, ww, wd, WH = .825, -.36, .67, 1.02, 1.0
     k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "gravel", .012); k.patch(k.rectpts(-.23, .23, f, .97), "paving", .022)
     k.plinth(bw, bd, .17, x=X, z=Z); k.plinth(ww, wd, .10, x=WX, z=WZ)
@@ -401,7 +406,7 @@ def gasthaus(k):
     k.anim("schild", "sway", "x", 1.1, .06)
     with k.level(2):   # the beer garden
         beerset(k, .62, .69, PI / 2, w=.46, mugs=2)
-        for x in (-1.37, -.92, -.47): k.post(x, .925, .98, wood, .042, y=.010)
+        for x in (-1.37, -.92, -.47): pole(k, x, .925, .98, wood, .042, y=.010)
         k.bar((-1.45, 1.000, .925), (-.39, 1.000, .925), .046, .050, wood, "timber", (0, 1, 0), .005, keep=True); k.bar((-1.45, 1.040, f + .03), (-.44, 1.040, f + .03), .030, .050, wood, "timber", (0, 1, 0), .005)
         for i in range(8 if not k.far else 3): xx = -1.40 + .97 * i / (7 if not k.far else 2); k.bar((xx, 1.075, f + .01), (xx, 1.035, .985), .026, .034, wood, "timber", (0, 1, 0), .004, wob=0, caps="flat", keep=True)
         if not k.far: [k.tube([(x + .026 * math.sin(i * 1.25), .02 + .20 * i, .925 + .026 * math.cos(i * 1.25)) for i in range(6)], .0055, "#6E6A48", 4, "bark") for x in (-1.37, -.47)]
@@ -485,6 +490,7 @@ def cargobike(k, x, z, ry=0, color="#3E5F56", box="#B08A58"):
 def sandwichladen(k):
     """A narrow brick house with a stepped gable, a wide serving hatch over green glazed tiles, and a giant sandwich turning on the top step.
     Level 2: striped blind, standing tables, delivery bicycle. Level 3: a glazed timber veranda with a second hatch, lamps."""
+    calm(k)
     brick, stone, green, greenD, creme = "#FFFFFF", "#E9DFCB", "#5A6F65", "#4B5F56", "#E9E1CF"; X, Z, bw, bd, H, rise = -.18, -.36, 1.36, .98, 1.02, .60; f = Z + bd / 2; steps = ((.70, 1.20), (.53, 1.38), (.345, 1.56), (.17, 1.72)); sb = dict(surf="ashlar", b=.007, wob=.0015)
     k.patch(k.rectpts(-.97, .97, -.95, .97), "paving"); k.plinth(bw, bd, .10, x=X, z=Z); o = dict(surf="brick", ground=False, reveal=stone)
     with side(k, "f", X, Z, bw, bd):
@@ -605,6 +611,7 @@ def icecart(k, x, z, ry=0, body="#EDE4D2", trim="#A8606A"):
 def eisdiele(k):
     """An ice-cream pavilion like in an old spa garden: eight-sided, with a hollow-curved roof of striped sheet metal, a curved shop front with
     a counter, and a giant cone on top. Level 2: a terrace with tables and parasol. Level 3: a glazed lantern storey lifts the cone."""
+    calm(k)
     creme, rose, roseD, mint, wood = "#EFE6D4", "#B26C74", "#8C4F59", "#9DB5A6", "#A98458"; X, Z, R, H = -.20, -.34, .66, 1.08; ap = R * math.cos(PI / 8); s8 = 2 * R * math.sin(PI / 8); PW, pf = 1.10, .44; pb = Z + .10; k.dirt = .45; k.moss = .5
     k.patch(k.rectpts(-.97, .97, -.95, .97), "paving"); k.lathe([(R + .030, 0), (R + .030, .10), (R + .004, .118)], "#FFFFFF", octa(k), X, 0, Z, surf="stonewall", smooth=False, start=PI / 8, cap=False, keep=True); k.block(X - .56, X + .56, Z - .56, Z + .56)
     # the eight walls: white boards, tall round-headed windows; the front three are covered by the shop front
@@ -658,11 +665,11 @@ def eisdiele(k):
     ballplant(k, X + PW / 2 + .06, pf + .10, .9, pot="#B9AF9C"); ballplant(k, X - PW / 2 - .01, pf + .13, .9, pot="#B9AF9C"); k.tufts([(-.95, .92), (-.95, -.9), (.94, -.90), (.95, .62), (.30, .95), (-.60, -.95)]); k.seam(1.30, 1.30, X, Z, skip=[(-1, .5, .0, .6)])
     with k.level(1, 1): k.bench(.62, -.52, -PI / 2, .56, "#A98458")
     with k.level(2):
-        for x, z, r in ((-.72, .76, .4), (.18, .80, 2.2)): table(k, x, z, .112, top="#EFE9DC", surf="painted", ry=r, legs="#7F8F86"); chair(k, x + .17, z + .03, -1.6, "#9A6E4C", "#E4DCCB"); chair(k, x - .165, z + .05, 1.75, "#9A6E4C", "#E4DCCB"); [glass(k, x + dx, .285, z + dz, c, .046, .016, "#F2E8D4") for dx, dz, c in ((.04, .02, "#C9808A"), (-.045, -.01, "#D9A05A"))]
+        for x, z, r in ((-.72, .76, .4), (.42, .85, 2.2)): table(k, x, z, .112, top="#EFE9DC", surf="painted", ry=r, legs="#7F8F86"); chair(k, x + .17, z + .03, -1.6, "#9A6E4C", "#E4DCCB"); chair(k, x - .165, z + .05, 1.75, "#9A6E4C", "#E4DCCB"); [glass(k, x + dx, .285, z + dz, c, .046, .016, "#F2E8D4") for dx, dz, c in ((.04, .02, "#C9808A"), (-.045, -.01, "#D9A05A"))]
         parasol(k, -.72, .70, .96, .30, (mint, creme), tilt=.05); planter(k, .70, -.36, .44, .12, .15, PI / 2, flowers="mix"); planter(k, .70, -.80, .30, .12, .15, PI / 2); k.bench(.90, -.52, -PI / 2, .50, "#A98458")
     with k.level(3):
         for x, z in ((.92, .92), (-.92, .92)): k.lathe([(.034, 0), (.034, .02), (.020, .045), (.0135, .10), (.0115, 1.08), (.020, 1.10), (.020, 1.115), (.010, 1.125), (.017, 1.145), (.0, 1.165)], "#EFE6D4", 8, x, .012, z, keep=not k.far, surf="metal"); garland(k, (x, 1.08, z), (X + (PW / 2 - .02) * (1 if x > 0 else -1), H + .02, pf + .03), 9, .07)
-        garland(k, (-.92, 1.08, .92), (.92, 1.08, .92), 18, .12); planter(k, -.30, .945, .40, .11, .14, flowers="red")
+        garland(k, (-.92, 1.08, .92), (.92, 1.08, .92), 18, .12); planter(k, -.04, .945, .30, .11, .14, flowers="red")
 
 # ---------- Friseur ----------
 def scissors(k, s=1.0, metal=GOLD):
@@ -687,6 +694,7 @@ def barberpole(k, x, y, z, h=.40, r=.040, name="stab"):
 def friseur(k):
     """A narrow town house: a wooden shop front with a deep window, a flat above with flower boxes, a slate mansard with two dormers, golden
     shears on an iron arm and a turning striped pole."""
+    calm(k)
     wall, creme, teal, tealD = "#E2D3B4", "#EFE8D8", "#64787A", "#4C5F62"; X, Z, bw, bd, H, U = -.14, -.32, 1.36, 1.04, 1.16, .84; f = Z + bd / 2; Y = H + U; plr = dict(trimsurf="plaster")
     k.patch(k.rectpts(-.97, .97, -.95, .97), "paving"); k.plinth(bw, bd, .13, x=X, z=Z)
     with side(k, "f", X, Z, bw, bd):
@@ -732,12 +740,13 @@ def friseur(k):
     k.seam(bw + .04, bd + .04, X, Z, skip=[(.05, .55, f - .1, f + .3)]); k.tufts([(-.95, .92), (-.95, -.9), (.94, -.90), (.96, .30), (.10, .95), (.70, .94)])
 
 # ---------- Wochenmarkt ----------
+def pole(k, x, z, h, color, w=.03, y=0): k.box(w, h, w, color, x, y, z, surf="timber", vert=True, b=.006, keep=True, hide="-y+y" if k.far else "-y")
 def cloth(k, x0, x1, zb, yb, zf, yf, cols, n=8, sag=.035, val=.055, side_=True):
     """A stall roof of striped cloth from the back beam (zb, yb) down to the front beam (zf, yf); it sags between them."""
     sw = (x1 - x0) / n; rows = (4, 2, 1)[k.lod]
     for i in range(n):
         a, c = x0 + sw * i, cols[i % len(cols)]; g = lambda u, v: (a + sw * v, yf + (yb - yf) * u - sag * math.sin(PI * u) * (.7 + .3 * math.sin(PI * (a + sw * v - x0) / (x1 - x0))), zf + (zb - zf) * u)
-        sheet(k, lambda u, v: g(u, 1 - v), rows, 1, c, under=.6 if not k.far else 0)
+        sheet(k, lambda u, v: g(u, 1 - v), rows, 1, c, under=.6)
         if not k.far: sheet(k, lambda u, v: (lambda p: (p[0], p[1] - u * val * (.55 + .45 * math.sin(PI * v)), p[2] + .004))(g(0, v)), 1, 4 if k.near else 1, c, under=.62)
 def tray(k, x, y, z, fill, w=.215, d=.165, rx=.30, h=.060, wood="#9C7A54"):
     """A flat fruit crate that leans towards the customer."""
@@ -787,11 +796,12 @@ def pennants(k, a, b, n=9, sag=.10, cols=("#A8534A", "#E6DCC6", "#5F7F72", "#C79
 def markt(k):
     """Market day on cobbles: a fruit stall under striped cloth, a cheese wagon on spoked wheels, a flower stand under a big umbrella,
     a wooden gate with the name, flags, crates and sacks."""
+    calm(k)
     wood, woodL, creme, green, red, ochre = "#6E5139", "#9C7A54", "#EADFC8", "#66785A", "#9A4F45", "#C09A55"
-    k.wob = .005; k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
+    k.wob = min(k.wob, .005); k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
     # 1: fruit and vegetables
     X, Z = -.95, -.50; w, zb, zf = .84, Z - .24, Z + .30
-    for sx in (-1, 1): k.post(X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); k.post(X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or k.bar((X + sx * (w / 2 - .02), .86, zb), (X + sx * (w / 2 - .02), 1.02, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False)
+    for sx in (-1, 1): pole(k, X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); pole(k, X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or k.bar((X + sx * (w / 2 - .02), .86, zb), (X + sx * (w / 2 - .02), 1.02, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False)
     for zz, yy in ((zb, 1.20), (zf - .02, 1.05)): k.bar((X - w / 2 - .02, yy, zz), (X + w / 2 + .02, yy, zz), .034, .030, wood, "timber", (0, 1, 0), .004, keep=True)
     cloth(k, X - w / 2 - .05, X + w / 2 + .05, zb - .04, 1.235, zf + .10, 1.050, (green, creme), 9)
     with k.at(0, 0, zf + .108): k.sign("obst", X, 1.115, .60, 0)
@@ -851,9 +861,9 @@ def markt(k):
     for x_, z_, fl in ((X - .47, Z + .16, "sunflower"), (X + .40, Z + .33, "rose"), (X - .46, Z - .08, "leafy")): bucket(k, x_, .014, z_, fl, 1.15, "#A9573B" if fl == "leafy" else ZINC, h=.26, w=.20)
     k.anchor("work", X, 0, Z - .36); k.anchor("queue", X, 0, Z + .72, PI); k.anchor("shelf", X, .30, Z + .02)
     # the gate with the name, flags, odds and ends
-    for x_ in (-1.38, -.34): k.post(x_, .84, 1.30, wood, .046, y=.010); k.far or (k.lathe([(.040, 0), (.044, .012), (.012, .030), (.020, .050), (0, .070)], wood, 9, x_, 1.31, .84, cap=False, surf="timber"), k.bar((x_, 1.00, .84), (x_ + (.16 if x_ < -1 else -.16), 1.16, .84), .024, .026, wood, "timber", (0, 0, 1), .003, wob=0, caps=False))
+    for x_ in (-1.38, -.34): pole(k, x_, .84, 1.30, wood, .046, y=.010); k.far or (k.lathe([(.040, 0), (.044, .012), (.012, .030), (.020, .050), (0, .070)], wood, 9, x_, 1.31, .84, cap=False, surf="timber"), k.bar((x_, 1.00, .84), (x_ + (.16 if x_ < -1 else -.16), 1.16, .84), .024, .026, wood, "timber", (0, 0, 1), .003, wob=0, caps=False))
     k.bar((-1.46, 1.185, .84), (-.26, 1.185, .84), .040, .046, wood, "timber", (0, 1, 0), .005, keep=True); k.sign("markt", -.86, 1.345, .98, .840); k.box(1.0, .262, .012, wood, -.86, 1.215, .834, surf="planks", b=.003, keep=True)
-    k.post(1.40, .84, 1.26, wood, .034, y=.010)
+    pole(k, 1.40, .84, 1.26, wood, .034, y=.010)
     pennants(k, (-.32, 1.27, .84), (1.40, 1.24, .84), 16, .12); pennants(k, (1.38, 1.20, .84), (1.42, 1.10, -.86), 13, .16) if False else None
     for x_ in (-1.38, 1.38): bucket(k, x_ + (.0 if x_ < 0 else -.0), .014, .72, "tulip" if x_ < 0 else "daisy", 1.25, "#A9573B", h=.18, w=.20)
     barrel(k, 1.38, .014, .30, .075, .19); k.crate(1.33, .014, .06, None, ry=.3) if False else None; k.crate(-.42, .014, -.80, "salat", ry=.1); k.crate(-.42, .118, -.80, "tomate", ry=-.2); lamps = [bulb(k, xx, 1.0, -.30, .018) for xx in (-1.12, -.78)]; k.anchor("light", -.95, .98, -.22); k.anchor("light", .03, .95, -.30); k.far or bulb(k, .03, .985, -.40, .022); k.near and k.tufts([(-1.44, .30), (1.44, -.90), (-1.40, -.93), (.52, .90)], h=.09)
@@ -864,7 +874,8 @@ def logs(k, x, y, z, h, r, c, n=8): k.lathe([(r, 0), (r * 1.02, h * .5), (r * .9
 def spielplatz(k):
     """A playground of round timber: a climbing tower with a crooked shingle roof and a steel slide, swings, a sand pit, a rocking bird on a
     spring, and a small kiosk with rounded corners under a wide flat roof."""
-    wood, woodL, creme, blue, red, ochre = "#7A5A3E", "#A07B50", "#EDE5D3", "#748A90", "#A0524A", "#C39A4C"; k.wob = .007
+    calm(k)
+    wood, woodL, creme, blue, red, ochre = "#7A5A3E", "#A07B50", "#EDE5D3", "#748A90", "#A0524A", "#C39A4C"; k.wob = min(k.wob, .007)
     k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "gravel", .012); k.patch(k.rectpts(-1.47, -.42, -.16, .55), "paving", .020)
     # the kiosk: rounded front corners, tiles below, a wide window, a flat roof that hangs over
     X, Z, w, d, H = -.88, -.52, .98, .66, .98; f = Z + d / 2; r = .16; k.block(X - w / 2, X + w / 2, Z - d / 2, f + .06); n = 5 if k.near else 3 if not k.far else 1; dark = "#66777A"
