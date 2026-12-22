@@ -1,0 +1,12 @@
+{
+ "id": "1797982503",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "altbau",
+  "bungalow",
+  "stadtvilla",
+  "wohnhaus",
+  "wohnhaus2",
+  "rathaus"
+ ]
+}
