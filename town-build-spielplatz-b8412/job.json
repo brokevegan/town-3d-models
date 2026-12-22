@@ -1,0 +1,12 @@
+{
+ "name": "town-build-spielplatz-b8412",
+ "id": "1797983125",
+ "exit": 0,
+ "seconds": 19,
+ "files": [
+  "design/blender/town/heads/spielplatz.json",
+  "js/town/assets/town/spielplatz.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/spielplatz.bin"
+ ]
+}
