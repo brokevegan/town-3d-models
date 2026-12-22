@@ -1,0 +1,11 @@
+  skin 0 8365
+  skin 1 3955
+  skin 2 1359
+  skin 3 402
+  far head 2 260
+  far head 3 80
+written kB [360, 190] face sets 70
+time 51.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
