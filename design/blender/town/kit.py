@@ -118,6 +118,7 @@ class Kit:
         if L < 1e-5: return
         if k.far and not keep and (max(w, h) < .05 or L < .14): return
         if k.lod == 1 and not keep and (max(w, h, L) < .035 or (max(w, h) < .010)): return
+        if caps is True and min(w, h) < .027 and max(w, h) < .07: caps = "flat"   # nobody sees round ends on such thin pieces
         surf, fin = k._surf(color, surf); S = LAYERS[surf]["size"] if surf in LAYERS and surf not in NODARK else 1; X = norm(dv); Z = norm(sub(up, mul(X, dot(up, X)))); Y = cross(Z, X); hid = {hide[i:i + 2] for i in range(0, len(hide), 2)}
         of = k.finish; k.finish = fin if fin is not None else of; b = min(b, w * .32, h * .32, L * .3) if k.near and min(w, h) > .0065 else 0; wob = (min(.0035, .05 * min(w, h)) if surf in ("timber", "stonewall", "ashlar") else 0) if wob is None else wob; wob = wob if k.near else 0
         n = max(1, round(L / seg)) if wob > .0005 and k.near else 1; ou, ov = k.R.random() * 7, k.R.random() * 7

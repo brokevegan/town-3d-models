@@ -23,7 +23,25 @@ def data():
     for k, L in w.items():
         s = {"_l": "L", "_r": "R"}.get(k[-2:], ""); n = k[:-2] if s else k; b = {"Root": "hips", "pelvis": "hips", "spine_01": "spine", "spine_02": "spine", "spine_03": "chest", "neck_01": "neck", "head": "head", "clavicle": "clav", "upperarm": "arm", "lowerarm": "fore", "hand": "hand", "thigh": "leg", "calf": "shin", "foot": "foot", "ball": "toe"}.get(n) or ("thumb" if n[:5] == "thumb" else ("indx" if n[-1] == "1" else "indt") if n[:5] == "index" else "fing" if n[-1] == "1" else "tip")
         for i, x in L: M[i, BI[b + s]] += x
-    M /= np.maximum(M.sum(axis=1, keepdims=True), 1e-9); _D["W"] = M; return _D
+    M /= np.maximum(M.sum(axis=1, keepdims=True), 1e-9); _D["W"] = M; _D["fingers"] = {}
+    for q, nm in enumerate(("thumb", "index", "middle", "ring", "pinky"), 1):
+        for sd in "lr":
+            a = np.zeros(len(V))
+            for j in (1, 2, 3):
+                for i, x in w[f"{nm}_0{j}_{sd}"]: a[i] += x
+            for j in range(2, 5): a[_D["joint"].get(f"{sd}-finger-{q}-{j}", [])] = 1
+            _D["fingers"][q, sd] = np.minimum(a, 1)
+    return _D
+def turn(v, ax, a): ax = unit(ax); return v * np.cos(a) + np.cross(ax, v) * np.sin(a) + np.outer(v @ ax, ax) * (1 - np.cos(a))
+def relax(V):
+    """The free body spreads its fingers; at rest they lie together, more bent towards the little finger, the thumb nearer to the palm."""
+    V = V.copy(); D = data(); c = lambda k: V[D["joint"][k]].mean(axis=0)
+    for s in "lr":
+        k = lambda f, j: c(f"{s}-finger-{f}-{j}"); d3 = unit(k(3, 2) - k(3, 1)); lat = k(2, 1) - k(5, 1); lat = unit(lat - d3 * (lat @ d3)); palm = unit(k(3, 4) - k(3, 3)); nn = np.cross(d3, lat); nn = nn if palm @ nn > 0 else -nn
+        for f, keep, curl in ((2, .15, .03), (3, 1, .05), (4, .10, .10), (5, .20, .17)):
+            o = k(f, 1); d = unit(k(f, 2) - o); a = np.arctan2(d @ lat, d @ d3); ax = np.cross(d3, lat); w = D["fingers"][f, s][:, None]; V += w * (turn(turn(V - o, ax, -a * (1 - keep)), np.cross(d3, nn), curl) + o - V)
+        o = k(1, 1); d = unit(k(1, 2) - o); w = D["fingers"][1, s][:, None]; ax = np.cross(d, d3); V += w * (turn(V - o, ax, .22) + o - V)
+    return V
 def target(name):
     """One shape change as (points, their moves)."""
     if name not in _T:
@@ -50,7 +68,7 @@ def align(a, b):
     a, b = unit(a), unit(b); v = np.cross(a, b); c = float(np.dot(a, b)); K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K / (1 + c)
 def posed(V, J2=None, hu=HU, bu=BU):
     """Arms straight at 45 degrees, legs upright, feet on the ground, head enlarged round its joint. J2: joints to fit exactly (default: this person's own)."""
-    D = data(); j = joints(V); n = D["body"]; low = V[:n, 1].min(); z0 = (j["hips"][2] + j["neck"][2]) / 2; T = {}   # bone -> (3x3, joint in dm, joint in body units)
+    V = relax(V); D = data(); j = joints(V); n = D["body"]; low = V[:n, 1].min(); z0 = (j["hips"][2] + j["neck"][2]) / 2; T = {}   # bone -> (3x3, joint in dm, joint in body units)
     plain = lambda p: V3(p[0], p[1] - low, p[2] - z0) * bu + V3(0, 0, ZS); S = np.eye(3) * bu; X = {}
     for b in ("root", "hips", "spine", "chest", "neck", "head"): X[b] = plain(j[b]) if b != "root" else V3(0, 0, 0); T[b] = (S if b != "head" else S * hu, j[b])
     T["root"] = (S, V3(0, low, z0 - ZS / bu))
@@ -75,13 +93,13 @@ def head_marks():
         D = data(); V = D["V"]; n = D["body"]; W = D["W"]; h = [i for i in range(n) if W[i, BI["head"]] > .6]; mid = [i for i in h if abs(V[i][0]) < .02]; top = max(h, key=lambda i: V[i][1]); eye = V[sorted({i for f in D["groups"]["helper-l-eye"] for i in f})]; front = [i for i in mid if V[i][2] > eye[:, 2].min()]
         tip = max(front, key=lambda i: V[i][2]); low = [i for i in front if V[i][1] < V[tip][1] - .55]; chin = min((i for i in low if V[i][2] > V[tip][2] - .62), key=lambda i: V[i][1]); _D["marks"] = dict(crown=top, tip=tip, chin=chin)
     return _D["marks"]
-LOOK = {"eyes/l-eye-scale-incr": .45, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-angles-up": .35, "mouth/mouth-scale-horiz-decr": .08, "cheek/l-cheek-volume-incr": .14}   # our own look, on everybody
+LOOK = {"eyes/l-eye-scale-incr": .55, "eyes/l-eye-height2-incr": .30, "head/head-fat-incr": .10, "nose/nose-scale-vert-decr": .18, "nose/nose-scale-horiz-decr": .12, "mouth/mouth-angles-up": .35, "mouth/mouth-scale-horiz-decr": .08, "cheek/l-cheek-volume-incr": .14}   # our own look, on everybody
 _P = {}
 def people():
     """{shape: (points in body units, joints)}; "mean" is halfway between the woman and the man, the others are what the app mixes in."""
     if _P: return _P
     pair = lambda *a, **k: (person("female", *a, tweak={**LOOK, **k}) + person("male", *a, tweak={**LOOK, **k})) / 2; J = {**globals()["J0"]}
-    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-scale-incr": .62, "eyes/l-eye-height2-incr": .40, "eyes/l-eye-corner2-up": .15, "chin/chin-width-decr": .15, "nose/nose-point-width-decr": .15}), "masc": person("male", tweak={**LOOK, "eyes/l-eye-scale-incr": .34, "eyes/l-eye-height2-incr": .10, "head/head-square": .30, "chin/chin-width-incr": .22, "chin/chin-prominent-incr": .15, "eyebrows/eyebrows-trans-forward": .35}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .9}), "elder": pair("old"), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
+    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-scale-incr": .82, "eyes/l-eye-height2-incr": .38, "eyes/l-eye-corner2-up": .20, "head/head-fat-incr": 0, "cheek/l-cheek-volume-incr": .06, "chin/chin-width-decr": .38, "nose/nose-point-width-decr": .20}), "masc": person("male", tweak={**LOOK, "eyes/l-eye-scale-incr": .42, "eyes/l-eye-height2-incr": .12, "head/head-square": .12, "chin/chin-width-incr": .08, "chin/chin-prominent-incr": .15, "eyebrows/eyebrows-trans-forward": .35}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .9}), "elder": pair("old"), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
     for k, v in V.items(): _P[k] = posed(v, J if k == "mean" else None, hu={"kid": 1.24}.get(k, HU))
     return _P
 from core import J as J0

@@ -22,21 +22,22 @@ def style(*names):
         return fn
     return deco
 def wrap(t): return (t + pi) % (2 * pi) - pi
-def hairline(front=.825, temple=.70, burn=.44, ear=.56, back=.10):
-    """Height of the edge of the hair, all the way round (chin 0, crown 1)."""
-    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.82, temple), (1.10, lerp(temple, burn, .5)), (1.32, burn), (1.50, burn + .02), (1.72, ear), (2.0, ear - .14), (2.35, back + .10), (2.8, back + .01), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
+def hairline(front=.825, temple=.72, burn=.40, ear=.66, back=.10):
+    """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
+    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.06, burn + .015), (1.10, burn), (1.19, burn), (1.25, lerp(burn, ear, .80)), (1.34, ear), (1.60, ear - .01), (1.85, ear - .09), (2.0, .44), (2.12, .33), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:
     def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
     def _strip(s, kind): k = [n for n in sheets.STRIPS if n.rstrip("0123456789") == kind]; return sheets.STRIPS[k[int(s.r.integers(len(k)))]]
     def under(s, line, lift=.014, kind="straight", tone=.62):
         """The opaque under-layer. Its edge ends in painted tips."""
-        n, rows = [(44, 7), (28, 5), (20, 4), (10, 3)][s.q]; B = s.B; G = []; T = [2 * pi * i / n for i in range(n)]; u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .28), lerp(u0, u1, .72)
+        n, rows = [(44, 7), (28, 5), (20, 4), (10, 3)][s.q]; B = s.B; G = []; T = [2 * pi * i / n for i in range(n)] if s.q else [x for a, b, k in ((0, .84, 6), (.84, 1.38, 9), (1.38, 1.84, 4), (1.84, 2.14, 4), (2.14, pi, 7)) for x in np.linspace(a, b, k, endpoint=False)]; T = T if s.q else T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .28), lerp(u0, u1, .72)
         for k in range(rows + 1): G.append([s._v(B.at_ph(t, max(.03, B.ph_of(t, line(t)) * (k / rows) ** .85), lift if k < rows else .004), B, t) for t in T])
         top = s._v(B.at_ph(0, 0.0) + V3(0, lift * 1.1, 0), B, 0)
         for i in range(n): u = (a, b) if i % 2 else (b, a); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .06), (u[1], .06)])
         for k in range(rows):
             for i in range(n): j = (i + 1) % n; u = (a, b) if i % 2 else (b, a); v = lambda q: .06 + .66 * q / (rows - 1) if q < rows else .985; s.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone * (.8 if k == rows - 1 else 1), reg="under"); s.uv.append([(u[0], v(k)), (u[1], v(k)), (u[1], v(k + 1)), (u[0], v(k + 1))])
-    def _v(s, p, B, t=None, n=None): s.N.append(unit(p - B.SC) if n is None else n); return s.m.vert(p, "head")
+    def _v(s, p, B, t=None, n=None):
+        k = .72 * smooth(.02, -.38, p[1] - CHIN); s.N.append(unit(p - B.SC) if n is None else n); return s.m.vert(p, W(head=1 - k, neck=k * .45, chest=k * .55))      # what lies on the shoulders stays there when the head turns
     AX = -.01   # hanging hair is measured from an upright line through the neck
     def _around(s):
         """How far skin reaches from that line, per angle and height, with shoulders."""
@@ -130,7 +131,7 @@ def side(H, q):
     r = H.r; ln = hairline(burn=.40, back=.13); H.under(ln, lift=.012, tone=.80); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.55, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .7, smooth(.7, 1, t)))
     for y, c in ((.20, 13), (.27, 16), (.34, 18), (.42, 20), (.50, 24), (.58, 26), (.66, 26), (.73, 24)):
         for i in range(int(c * m)):
-            t = pi + lerp(-2.05, 2.05, (i + r.uniform(.2, .8)) / int(c * m)); a = abs(wrap(t))
+            t = pi + lerp(-2.10, 2.10, (i + r.uniform(.2, .8)) / int(c * m)); a = abs(wrap(t))
             if y + .05 < ln(t): continue
             H.card(H.lay((t, y + .06 + r.uniform(-.015, .015)), (math.sin(t) * .2, -1, -.55 * smooth(2.4, 1.6, a)), r.uniform(.15, .20), (.006, lerp(.014, .034, y)), 5, stop=ln), w(.120), "short", lerp(.80, .98, y / .75) * r.uniform(.95, 1.04))
     c = int([15, 9, 7, 5][q])
@@ -138,5 +139,6 @@ def side(H, q):
         for i in range(c):
             k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.272, -.300, k); fr = 1 - smooth(0, .55, k); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift * lerp(1, 1.15, fr), start=.012, rise=.32, bulge=.026 * fr, sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .012, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .55, rise=.5), w(.130), "short", tn * r.uniform(.92, 1.02))
+    if q == 0: H.fringe(ln, lambda t: (-.9, .30, .1) if abs(t) < .62 else (0, -.62, -.62), a=1.12, n=60, tone=.92)
 
 PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}

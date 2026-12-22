@@ -29,7 +29,7 @@ def micro():
     def weave(k, over=1, soft=.5, tw=0): # threads: k across; twill when tw
         i, j = np.floor(X * k), np.floor(Y * k); a, b = S(k, X), S(k, Y); up = ((i + j) % 2 == 0) if not tw else ((i + j) % 3 != 0); h = np.where(up, a ** .6 * (.55 + .45 * b), b ** .6 * (.42 + .38 * a)); return h
     yarn = noise(n, 5, 2, 1) * .5 + noise(n, 2, 6, 2) * .5
-    L["plain"] = (noise(n, 18, seed=3) * .03, 1 + 0 * X, .0); d1, d2 = cells(n, 30, 4); e = np.clip((d2 - d1) * 2.4, 0, 1); L["skin"] = (blur(e, .8) * .55 - .6 * np.exp(-(d1 / .16) ** 2) + noise(n, 14, seed=5) * .25, .93 + .09 * blur(e, 1), .55)
+    L["plain"] = (noise(n, 18, seed=3) * .03, 1 + 0 * X, .0); d1, d2 = cells(n, 30, 4); e = np.clip((d2 - d1) * 2.4, 0, 1); L["skin"] = (blur(e, .8) * .55 - .6 * np.exp(-(d1 / .16) ** 2) + noise(n, 14, seed=5) * .25, .93 + .09 * blur(e, 1), .30)
     h = weave(36); L["cotton"] = (blur(h, .7) + .18 * yarn, .88 + .16 * blur(h, .7) + .03 * yarn, .55); h = weave(30, tw=1); fl = noise(n, 3, 5, 9) * .5 + .5; dg = np.sin(pi2 * 22 * (X + Y)) * .30; L["denim"] = (blur(h, .7) * .7 + dg + .22 * yarn, .72 + .24 * blur(h, .6) + .3 * dg + .16 * (fl - .5) + .05 * noise(n, 40, seed=8), .8)
     L["twill"] = (blur(weave(34, tw=1), .7) * .5 + dg + .12 * yarn, .86 + .18 * blur(weave(34, tw=1), .7), .6)
     def knit(k, v): # columns of little V-shaped stitches

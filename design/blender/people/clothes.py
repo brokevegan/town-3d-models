@@ -76,19 +76,52 @@ def jeans(B, q):
     if q < 2: p, n = on_front(B, m, up(3.42), 0, 0); button(m, p, n, .026, wt(B, [p])[0], "gold", "waist")
     return m, dict(uv=cloth_uv, sheet="jeans", meta=dict(hide=["hips", "thighA", "thighB", "shinA", "shinB"], mats={"bottom": ["denim", .88]}))
 
+# Shoes are lofted: columns stand on the edge of the sole and rise to the edge of the opening, so every border is a clean line.
+#   last(z)        half width of the sole along the foot (z .-.33 heel … .645 toe; shoe coordinates: x from the middle line of the foot)
+#   sole(m, …)     a flat-sided sole;  upper(m, top, …)  the shoe itself, top(u) = opening (x, y, z) for u 0 heel … 1 front;  laces, tongue
+_LAST = table([(0, 0), (.015, .052), (.05, .092), (.13, .124), (.28, .124), (.44, .130), (.60, .156), (.73, .164), (.84, .150), (.92, .117), (.975, .064), (1, 0)]); Z0, Z1 = -.325, .640
+def last(u): return float(_LAST(u)[0])
+def shoe_at(x, y, z): return V3(foot_x(z) + x - .022 * smooth(.34, .64, z), y, z)      # the tip leans to the big toe
+def foot_w(p): return wmix(W(footL=1), W(toeL=1), smooth(.30, .50, p[2]))
+def shoe_w(p): return foot_w(p) if p[1] < .30 else wmix(foot_w(p), leg_w(p[1]), .5 * smooth(.30, .5, p[1]))
+def outline(n, out=0.0):
+    """n columns round the sole, starting at the heel, over the outer side to the toe and back: (u, x, z)."""
+    L = []
+    for i in range(n):
+        th = 2 * math.pi * i / n; u = .5 - .5 * math.cos(th); sg = 1 if th < math.pi else -1; u = lerp(u, smooth(0, 1, u), -.25); u = min(1, max(0, u)); x, z = sg * last(u), lerp(Z0, Z1, u); L.append([u, x, z])
+    X = np.array([[x, z] for _, x, z in L]); T = np.roll(X, -1, 0) - np.roll(X, 1, 0); N = np.column_stack([T[:, 1], -T[:, 0]]); N /= np.linalg.norm(N, axis=1)[:, None]; N = N if (N[:, 0] * X[:, 0]).sum() > 0 else -N; return [(u, x + a * out, z + b * out) for (u, x, z), (a, b) in zip(L, N)]
+def spring(z): return .034 * smooth(.42, .72, z)      # the toe points up a little
+def sole(m, n, rings, slot="sole"):
+    """rings: (height, how far out) from below to above; a pair at the same place makes a crisp edge."""
+    R = [m.ring([shoe_at(x, y + spring(z), z) for u, x, z in outline(n, o)], None) for y, o in rings]; m.cap(R[0], slot=slot, reg="shoe", tone=.7)
+    for i, (a, b) in enumerate(zip(R, R[1:])):
+        if rings[i] != rings[i + 1]: m.bridge(a, b, slot=slot, reg="shoe", tone=.62 if rings[i][1] > rings[i + 1][1] + .003 and rings[i + 1][0] > .02 and i < len(rings) - 3 else 1.0)
+def upper(m, n, rows, top, y0=.085, puff=1.0, inset=.010, slots=None, lip=.014):
+    """top(u) -> (half width, height, z) of the opening. slots(u, s) -> slot of a face (s 0 sole … 1 opening)."""
+    O = outline(n, -inset); C = []
+    for u, x, z in O:
+        sg = 1 if x >= 0 else -1; b = V3(x, y0 + spring(z), z); tx, ty, tz = top(u); t = V3(sg * tx, ty, tz); c = V3(b[0] * 1.03, b[1] + .80 * (t[1] - b[1]) * puff + .012, lerp(b[2], t[2], .10)); C.append((u, b, c, t))
+    R = []
+    for s in rows: R.append(m.ring([shoe_at(*((1 - s) ** 2 * b + 2 * s * (1 - s) * c + s * s * t)) for u, b, c, t in C], None))
+    for k, (a, b) in enumerate(zip(R, R[1:])):
+        for i in range(n): j = (i + 1) % n; u = (C[i][0] + C[j][0]) / 2; m.face((a[i], a[j], b[j], b[i]), slot=slots(u, (rows[k] + rows[k + 1]) / 2) if slots else "shoes", reg="shoe")
+    mid = np.mean([t for _, _, _, t in C], axis=0); inn = lambda d, dy: m.ring([shoe_at(*(t + unit((mid - t) * V3(1, 0, 1)) * d + V3(0, dy, 0))) for _, _, _, t in C], None); e = inn(lip, .006); f = inn(lip * 1.1, -.07); m.bridge(R[-1], e, slot="shoes", reg="shoe"); m.bridge(e, f, slot="shoes", reg="shoe", tone=.4); return C
+
 @part("shoes:sneakers")
 def sneakers(B, q):
-    """Example of sculpted (organic) parts: the upper and the sole are two soft bodies that sit in each other, so their border is a clean line."""
-    foot_w = lambda p: wmix(W(footL=1), W(toeL=1), smooth(.30, .50, p[2])); K = 1.08   # the shoe is drawn a little smaller than the foot is: x across the sole's middle line, z along it
-    at = lambda p: np.column_stack([(np.abs(p[:, 0]) - foot_x(p[:, 2])) / K, p[:, 1], (p[:, 2] - .012) / K])
-    def upper(p):
-        P = at(p); u = cap(P, (0, .20, -.115), (0, .150, .34), .142, .122, flat=((1, 0, 0), .90)); u = smin(u, ell(P, (.004, .130, .43), (.140, .100, .205)), .07); u = smin(u, cap(P, (0, .24, -.085), (0, .47, -.055), .122, .124), .09); u = smax(u, P[:, 1] - .385 - .16 * np.clip(-P[:, 2] - .02, -.1, .16), .02)
-        u = smax(u, -cap(P, (0, .42, -.055), (0, .60, -.050), .098, .110), .012); u = smin(u, ell(P, (0, .345, .040), (.070, .095, .045)), .02)           # opening and tongue
-        if q < 2:
-            for z, y in ((.075, .372), (.135, .338), (.195, .308), (.255, .280)): u = smin(u, cap(P, (-.058, y - .022, z), (.058, y - .022, z), .015), .006)
-        return smax(u, .06 - P[:, 1], .01)
-    def sole(p):
-        P = at(p); s = bar(P, (.002, .056, .165), (.158, .056, .480), .045); s = smax(s, ell(P, (.002, .056, .160), (.172, .6, .500)), .03); s = smax(s, -ell(P, (-.17, .0, .10), (.05, .3, .16)), .05); return smax(s, .004 + .035 * sm(.42, .70, p[:, 2]) - P[:, 1], .01)
-    n = [900, 420, 150, 44][q]; h = .015 if q < 2 else .024; lace = lambda c: .055 < c[2] < .325 and c[1] > .26 and abs(abs(c[0]) - foot_x(c[2])) < .069
-    m = organic(upper, (.14, .03, -.34), (.66, .60, .80), h, n, slot="shoes", reg="shoe"); m.paint(lambda c, a: ("shoes2" if lace(c) and q == 0 else "shoes", 1.0, "shoe")); m.add(organic(sole, (.12, -.02, -.38), (.68, .14, .82), h, n // 3, slot="sole", reg="shoe"))
-    m.weigh(lambda p: foot_w(p) if p[1] < .30 else wmix(foot_w(p), leg_w(p[1]), .5 * smooth(.30, .5, p[1]))); return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), meta=dict(hide=["foot"]))
+    """Example shoe: a low lace-up trainer with a flat-sided rubber sole, a toe cap, a heel tab, a padded edge, a tongue and laces."""
+    m = Mesh(); n = [32, 20, 12, 8][q]; tp = table([(0, 0, .425, -.262), (.03, .050, .420, -.250), (.10, .098, .385, -.185), (.22, .112, .345, -.085), (.34, .098, .350, .010), (.44, .074, .352, .070), (.56, .062, .318, .145), (.70, .055, .275, .225), (.84, .038, .248, .278), (1, 0, .240, .292)]); top = lambda u: tuple(tp(u))
+    sole(m, n, [(.004, -.022), (.014, .004), (.014, .004), (.044, .008), (.044, .008), (.049, .002), (.054, .008), (.054, .008), (.094, .002), (.094, .002), (.098, -.012)] if q == 0 else [(.004, -.018), (.014, .004), (.014, .004), (.094, .004), (.094, .004), (.098, -.012)] if q == 1 else [(.004, 0), (.094, 0)])
+    slots = lambda u, s: "shoes2" if (u > .86 and s < .50) or (u < .07 and s > .40) or (.36 < u < .90 and s > .80) else "shoes"
+    C = upper(m, n, [0, .10, .24, .42, .60, .80, .80, .93, 1] if q == 0 else [0, .22, .50, .80, 1] if q == 1 else [0, .45, 1], top, slots=slots if q < 2 else None)
+    if q < 2:      # tongue
+        P = spline([(0, .215, .300), (0, .262, .235), (0, .318, .130), (0, .372, .045), (0, .445, -.010)], 6 if q == 0 else 4); w = lambda t: lerp(.050, .064, t); xs = (-1, -.55, 0, .55, 1); fw = lambda x: -.022 * x * x; back = V3(0, -.006, -.016)
+        A = [m.ring([shoe_at(*(p + V3(x * w(i / (len(P) - 1)), fw(x), 0))) for x in xs], None) for i, p in enumerate(P)]; A.append(m.ring([shoe_at(*(P[-1] + back + V3(x * w(1) * .96, fw(x), 0))) for x in xs], None)); A.append(m.ring([shoe_at(*(P[-3] + back * 1.4 + V3(x * w(1) * .9, fw(x), 0))) for x in xs], None))
+        for a, b in zip(A, A[1:]): m.bridge(a, b, closed=False, slot="shoes", reg="shoe")
+    if q == 0:      # laces: crossed, with a bow
+        E = [(lambda t: V3(t[0] + .012, t[1] + .010, t[2]))(top(u)) for u in (.76, .67, .58, .49, .42)]; r = (.0115, .0055)
+        for i in range(4):
+            for sg in (1, -1): a, b = E[i] * V3(sg, 1, 1), E[i + 1] * V3(-sg, 1, 1); c = (a + b) / 2 + V3(0, .020 + .004 * sg, .012); tube([shoe_at(*p) for p in spline([a, c, b], 5)], r, 4, m=m, slot="lace", reg="shoe", caps=(False, False))
+        k = (E[4] * V3(0, 1, 1)) + V3(0, .026, .020); ball(shoe_at(*k), (.017, .013, .014), 6, 4, m=m, slot="lace", reg="shoe")
+        for sg in (1, -1): tube([shoe_at(*(k + V3(sg * x, y, z))) for x, y, z in ((0, 0, 0), (.040, .022, .030), (.082, .004, .052), (.084, -.024, .056), (.046, -.012, .040), (.004, 0, .006))], r, 4, m=m, slot="lace", reg="shoe", caps=(False, False)); tube([shoe_at(*(k + V3(sg * x, y, z))) for x, y, z in ((0, 0, 0), (.022, -.012, .050), (.052, -.044, .098))], (.009, .005), 4, m=m, slot="lace", reg="shoe")
+    m.weigh(shoe_w); return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), meta=dict(hide=["foot"]))
