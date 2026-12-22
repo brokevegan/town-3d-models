@@ -1,0 +1,6 @@
+  cafe             triangles near/middle/far [[16571, 4089, 777], [20711, 4985, 1111], [25125, 6045, 1443]]  near 236 KB, rest 94 KB, height 3.064, 6 s
+  gasthaus         triangles near/middle/far [[24255, 4162, 743], [26669, 4658, 862], [30315, 5236, 1036]]  near 246 KB, rest 75 KB, height 3.145, 7 s
+index: 17 models, 29 KB; middle and far 169 KB, near 481 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
