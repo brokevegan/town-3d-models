@@ -150,6 +150,7 @@ def pic(p): a, y = canon(p); return (.5 + max(-1, min(1, a / 90)) * .5, min(.794
 def net_uv():
     U = np.array([pic(p) for p in X0]); maw = {i for f, s in NET.faces if s == "maw" for i in f if i in NET.inner or i in NET.tongue}
     for i in maw: U[i] = (.40, .90)
+    U[NET.lash] = (.47, .90)
     for g in NET.tth: Y = X0[g]; lo, hi = Y.min(axis=0), Y.max(axis=0); U[g] = np.column_stack([.23 + .10 * (Y[:, 0] - lo[0]) / (hi[0] - lo[0]), .83 + .14 * (hi[1] - Y[:, 1]) / (hi[1] - lo[1])])
     for ids in NET.balls:
         k = 0
@@ -167,6 +168,7 @@ def surface():
     for i in NET.inner | NET.tongue: ro[i], sh[i] = .45, .42
     for g in NET.tth: ro[g] = .22; sh[g] = .82
     for b in NET.balls: ro[b] = .055
+    ro[NET.lash] = .75; sh[NET.lash] = .8
     return ro, sh
 def far_faces(): return [f for f, s in NET.faces[:NET.nskin] if s == "skin"]
 

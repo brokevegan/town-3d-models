@@ -2,6 +2,7 @@
 building site. The first part of the file holds small helpers (hedge, fence, little tree, climbing plants, firewood, bicycle ...) that are
 cheaper in triangles than the big parts of the kit; every house below is one function."""
 import random
+from contextlib import contextmanager
 from registry import asset
 from kit import *
 from models_trees import pathway, along
@@ -61,7 +62,7 @@ def shrub(k, x, z, w=.26, h=.28, pic="shrub", n=15, y=0, seed=1, tone=(.8, 1.08)
     for i in range(n): a = i * 2.39996 + r.random(); t = (i + .5) / n; inc = .15 + 1.05 * t; d = (math.sin(a) * math.sin(inc), math.cos(inc), math.cos(a) * math.sin(inc)); k.spray((x + d[0] * w * .10, y - .02, z + d[2] * w * .10), d, h * (1.12 - .30 * t) * g * r.uniform(.85, 1.1), pic, r.uniform(-.5, .5), .22, .95, (x, y + h * .30, z), (.42, 1), f"leaf*{round(r.uniform(*tone), 2)}", (.05, .5), soft=.5)
 def boxball(k, x, z, r0=.10, y=0, seed=1, pic="shrub"):
     """A clipped ball of box."""
-    r = random.Random(seed); k.ball(r0 * .82, "#D8E0C4", x, y + r0 * .92, z, seg=9, surf="grass", keep=True); n = round(26 * (1, .4, .0)[k.lod])
+    r = random.Random(seed); k.ball(r0 * .82, "#D8E0C4", x, y + r0 * .92, z, seg=8 if not k.far else 9, surf="grass", keep=True); n = round(26 * (1, .4, .0)[k.lod])
     for i in range(n): c = 1 - 1.75 * (i + .5) / n; a = i * 2.39996; s = math.sqrt(1 - c * c); d = (s * math.sin(a), c, s * math.cos(a)); q = (x + d[0] * r0 * .55, y + r0 * .92 + c * r0 * .55, z + d[2] * r0 * .55); k.spray(q, norm(add(d, (0, .4, 0))), r0 * (1.05 if k.near else 1.5) * r.uniform(.8, 1.05), pic, r.uniform(-.6, .6), .3, 1, (x, y + r0 * .9, z), (.45, .75 + .25 * max(0, c)), f"leaf*{round(r.uniform(.72, 1.0), 2)}", (.02, .12), 1, .7)
 def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size=.25, fruit=None, r0=.032, first=.40, tone=(.82, 1.12), bark="#FFFFFF", flat=.88):
     """A small garden tree (about 700 triangles near)."""
@@ -106,13 +107,14 @@ def letterbox(k, x, y, color="#4B5A50", news=True):
     if news: k.tube([(x - .052, y - .080, .030), (x + .052, y - .080, .030)], .013, "#D9D5C8", 7, "plaster"); k.tube([(x, y - .080, .030), (x + .004, y - .080, .030)], .0138, "#B5483C", 7)
 def woodpile(k, x0, x1, y0, h, z=0, seed=1):
     """Stacked firewood: the ends of the logs, round and split (in the frame of a wall)."""
-    r = random.Random(seed); s = (.050, .10, .2)[k.lod]; rows = max(1, round(h / (s * .86))); cols = max(1, round((x1 - x0) / s)); k.poly([(x0, y0, z - .02), (x1, y0, z - .02), (x1, y0 + h * .97, z - .02), (x0, y0 + h * .97, z - .02)], [(0, 0), (.5, 0), (.5, .5), (0, .5)], "#4A3A2E", "timber", (0, 0, 1), ao=.3)
+    r = random.Random(seed); s = (.062, .11, .2)[k.lod]; rows = max(1, round(h / (s * .86))); cols = max(1, round((x1 - x0) / s)); k.poly([(x0, y0, z - .02), (x1, y0, z - .02), (x1, y0 + h * .97, z - .02), (x0, y0 + h * .97, z - .02)], [(0, 0), (.5, 0), (.5, .5), (0, .5)], "#4A3A2E", "timber", (0, 0, 1), ao=.3)
     for j in range(rows):
         for i in range(cols):
             x = x0 + (x1 - x0) * (i + .5 + (.25 if j % 2 else -.25)) / cols; y = y0 + h * (j + .5) / rows; zz = z + r.uniform(-.012, .014); q = r.random(); m = 3 if q < .25 else 4 if q < .4 else 6; ra = s * .53 * (1.12 if m < 6 else 1) * r.uniform(.86, 1.06); a0 = r.random() * 6; P = [(x + math.cos(a0 + 6.2832 * t / m) * ra * r.uniform(.9, 1.05), y + math.sin(a0 + 6.2832 * t / m) * ra * .95) for t in range(m)]; o = r.random() * 3
             k.poly([(*p, zz) for p in P], [(p[0] * 1.2 + o, p[1] * 1.2 + o) for p in P], ("#C8A274", "#B98F62", "#A98259", "#CDB08A")[int(r.random() * 4)], "timber", (0, 0, 1), wear=.6, ao=.92)
             if k.near:
-                for p, q in zip(P, P[1:] + P[:1]): k.poly([(*p, zz), (*p, zz - .03), (*q, zz - .03), (*q, zz)], [(0, 0), (.06, 0), (.06, .05), (0, .05)], "#7A614A", "bark", norm((q[1] - p[1], p[0] - q[0], 0)), ao=[.7, .25, .25, .7])
+                for p, q in zip(P, P[1:] + P[:1]):
+                    if p[0] > q[0]: k.poly([(*p, zz), (*p, zz - .03), (*q, zz - .03), (*q, zz)], [(0, 0), (.06, 0), (.06, .05), (0, .05)], "#7A614A", "bark", norm((q[1] - p[1], p[0] - q[0], 0)), ao=[.7, .25, .25, .7])
 def stool(k, x, z, w=.40, ry=0, color="#8B7B69", h=.172):
     """A plain garden bench: one thick board on two legs."""
     with k.at(x, 0, z, ry=ry):
@@ -148,7 +150,103 @@ def joists(k, x0, x1, y, z0, z1, n, color=OAK, w=.055, h=.060):
     elif not k.far: lite(k, (x0, y, z1 - .02), (x1, y, z1 - .02), .03, h, color, up=(0, 1, 0), keep=True)
     S = .8; k.poly([(x0 - .05, y + h / 2, z0), (x1 + .05, y + h / 2, z0), (x1 + .05, y + h / 2, z1), (x0 - .05, y + h / 2, z1)], [(x0 / S, 0), (x1 / S, 0), (x1 / S, .1), (x0 / S, .1)], OLDWOOD, "planks", (0, -1, 0), ao=.35)
 
-def cornerstones(k, x, y0, y1, side=1, h=.145, w=.15, t=.012, color=SAND, surf="ashlar"):
+# ---------- cheaper versions of kit parts (large houses would need 35,000 triangles with the full ones) ----------
+@contextmanager
+def low(k, lod=1):
+    """Everything inside is drawn as it looks from farther away: for sides hardly anybody sees."""
+    old = (k.lod, k.near, k.far); l = max(lod, k.lod); k.lod, k.near, k.far = l, l == 0, l == 2; yield; k.lod, k.near, k.far = old
+def slab(k, w, h, d, color, x=0, y=0, z=0, surf="ashlar", b=.007, hide="", vert=False, keep=False, wob=0, grid=0, seg=9):
+    """Like k.box, with rounded edges but flat ends (28 triangles instead of 60 to 110)."""
+    ax = "y" if vert else max((("x", w), ("z", d), ("y", h)), key=lambda t: t[1])[0]; hid = [hide[i:i + 2] for i in range(0, len(hide), 2)]
+    P, up, dims, names = {"x": (((x - w / 2, y + h / 2, z), (x + w / 2, y + h / 2, z)), (0, 1, 0), (d, h), {"x": ("x", 1), "y": ("z", 1), "z": ("y", -1)}), "y": (((x, y, z), (x, y + h, z)), (0, 0, 1), (w, d), {"y": ("x", 1), "z": ("z", 1), "x": ("y", 1)}), "z": (((x, y + h / 2, z - d / 2), (x, y + h / 2, z + d / 2)), (0, 1, 0), (w, h), {"z": ("x", 1), "y": ("z", 1), "x": ("y", 1)})}[ax]
+    fl = lambda q, sg: q if sg > 0 else ("-" if q == "+" else "+"); k.bar(P[0], P[1], dims[0], dims[1], color, surf, up, b, wob, seg, "".join(fl(q[0], names[q[1]][1]) + names[q[1]][0] for q in hid), "flat", keep, 1, grid)
+def fen(k, x, y, w, h, look=0, arch=0, frame="#E9E3D4", trim=None, sill=SAND, shutters=None, box=None, bars=(2, 1), depth=.060, tw=.032, t=.019, trimsurf=None, leaf="louvre", hood=False, finish="glass"):
+    """A window for k.wall() at a third of the cost of k.win(): the same look from two steps away."""
+    look = f"win:{look}" if isinstance(look, int) else look; H = dict(x=x, y=y, w=w, h=h, depth=depth, arch=arch); ts = trimsurf or ("timber" if trim and lum(trim) < .30 else "ashlar")
+    def make(k):
+        X, Y1, d = w / 2, y + h - arch, -depth
+        if k.far:
+            k.pane(H, look, .008); k._flat(x, y - .014, w + .08, .034, .016, sill, "ashlar", 0, 0, False) if sill and w > .2 else None
+            if shutters: [k._flat(x + s * w * .77, y + h / 2, w * .48, h, .014, shutters, "planks", 0, 0, True) for s in (-1, 1)]
+            if box: k.pic(x, y - .05, w + .06, .13, "row:" + box, .05, surf="leaf", n=(0, .5, .8))
+            return
+        k.pane(H, look, d + .003, finish=finish); fl = lambda xm, ym, ww, hh, z, c, sf="painted", v=None: k._flat(xm, ym, ww, hh, z, c, sf, d, 0, hh > ww if v is None else v)
+        if k.near:   # frame: a face and the side towards the glass
+            z = .024
+            for s in (-1, 1): k.bar((x + s * (X - t / 2), y, d + z / 2), (x + s * (X - t / 2), Y1, d + z / 2), t, z, frame, "painted", (0, 0, 1), 0, 0, 9, "-z" + ("+y" if s > 0 else "-y"), False, True)
+            k.bar((x - X, y + t * .6, d + z / 2), (x + X, y + t * .6, d + z / 2), t * 1.2, z + .004, frame, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True)
+            if arch: k.arc(x, Y1, X - t / 2, arch - t / 2, t, z, frame, z=d, n=6)
+            else: k.bar((x - X, y + h - t / 2, d + z / 2), (x + X, y + h - t / 2, d + z / 2), t, z, frame, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True)
+        else:
+            for s in (-1, 1): fl(x + s * (X - t * .6), (y + Y1) / 2, t * 1.2, Y1 - y, .024, frame)
+            fl(x, y + t * .7, w, t * 1.4, .025, frame); fl(x, y + h - t * .6 - arch * .2, w * (1 if not arch else .7), t * 1.2, .025, frame)
+        for q in range(1, bars[0]):
+            bx = x - X + w * q / bars[0]; tp = Y1 + (arch * math.sqrt(max(0, 1 - ((bx - x) / X) ** 2)) if arch else 0); main = bars[0] == 2 or (bars[0] == 4 and q == 2); ww = t * (1.25 if main else .60)
+            if k.near: k.bar((bx, y + t, d + .011), (bx, tp - t * .5, d + .011), ww, .022 if main else .014, frame, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True)
+            elif main or k.lod == 1 and bars[0] < 4: fl(bx, (y + tp) / 2, ww * 1.15, tp - y - t, .020, frame)
+        for q in range(1, bars[1]):
+            yy = y + (Y1 - y) * (q / bars[1] if bars[1] > 2 else .66)
+            if k.near: k.bar((x - X + t, yy, d + .008), (x + X - t, yy, d + .008), t * .60, .016, frame, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True)
+            else: fl(x, yy, w - t, t * .75, .016, frame)
+        if trim:
+            for s in (-1, 1): k.bar((x + s * (X + tw / 2), y, .008), (x + s * (X + tw / 2), Y1, .008), tw, .016, trim, ts, (0, 0, 1), .005, 0, 9, "-z" + ("" if k.near else ("-y" if s > 0 else "+y")), False, True) if k.near else k._flat(x + s * (X + tw / 2), (y + Y1) / 2, tw, Y1 - y, .014, trim, ts, 0, 0, True)
+            if arch: k.arc(x, Y1, X + tw / 2, arch + tw / 2, tw, .016, trim, surf=ts, n=7 if k.near else 5); k.plaque(x, y + h + tw * .5, tw * 1.2, tw * 1.7, .026, trim, surf=ts, b=0, slim=True) if k.near else None
+            elif k.near: k.bar((x - X - tw - .012, y + h + tw * .6, .011), (x + X + tw + .012, y + h + tw * .6, .011), tw * 1.25, .022, trim, ts, (0, 0, 1), .006, 0, 9, "-z", "flat", True)
+            else: k._flat(x, y + h + tw * .6, w + tw * 2 + .024, tw * 1.25, .020, trim, ts, 0, 0, False)
+        if hood: slab(k, w + .13, .026, .055, trim or sill, x, y + h + tw * 1.15, .024, ts, hide="-z") if k.near else k._flat(x, y + h + tw * 1.6, w + .13, .03, .05, trim or sill, ts, 0, 0, False)
+        if box: k.flowerbox(x, y - .012, w + .05, box)
+        if sill: e = .035 + (tw if trim else 0); k.bar((x - X - e, y - .012, .014), (x + X + e, y - .012, .014), .075, .028, sill, "timber" if sill[0] == "#" and lum(sill) < .30 else "ashlar", norm((0, 1, .10)), .006, 0, 9, "" if k.near else "-z", "flat", True)
+        if shutters:
+            for s in (-1, 1): k.shutter(x + s * (X + (tw if trim else .006)), y - .004, s * w * .5, Y1 - y + .008 + arch * .5, shutters, leaf)
+    H["make"] = make; return H
+def tuer(k, x, y, w, h, color="door", trim=None, frame=OAK, step=True, arch=0, tw=.036, straps=True):
+    """A plain door of boards for a back or side entrance (about 100 triangles; the front door comes from the kit and opens)."""
+    H = dict(x=x, y=y, w=w, h=h, depth=.055, arch=arch, open_bottom=True)
+    def make(k):
+        X, Y1 = w / 2, y + h - arch; S = LAYERS["planks"]["size"]; o = math.floor(k.R.random() * 12) / 12; z = -.055 if not k.far else .004; N = 6
+        pts = [(x - X, y), (x + X, y), (x + X, Y1)] + [(x + X * math.cos(math.pi * i / N), Y1 + arch * math.sin(math.pi * i / N)) for i in range(1, N)] * (arch > 0) + [(x - X, Y1)]
+        k.poly([(*p, z) for p in pts], [(p[1] / S, -p[0] / S + o) for p in pts], color, "planks", (0, 0, 1))
+        if not k.far:
+            for s in (-1, 1): k.bar((x + s * (X - .010), y, z + .012), (x + s * (X - .010), Y1, z + .012), .020, .024, frame, "timber", (0, 0, 1), 0, 0, 9, "-z", False, True)
+            if straps:
+                for q in (.16, .80): k.bar((x - X * .85, y + (h - arch) * q, z + .004), (x + X * .5, y + (h - arch) * q, z + .004), .016, .008, IRON, "metal", (0, 0, 1), 0, 0, 9, "-z", True)
+            if k.near: k.box(.016, .060, .006, IRON, x + X * .74, y + (h - arch) * .46, z + .003, b=0, surf="metal"); k.tube([(x + X * .74, y + (h - arch) * .53, z + .004), (x + X * .74, y + (h - arch) * .53, z + .024), (x + X * .46, y + (h - arch) * .53, z + .026)], .0045, IRON, 5)
+            if trim:
+                ts = "timber" if lum(trim) < .30 else "ashlar"
+                for s in (-1, 1): k.bar((x + s * (X + tw / 2), y, .009), (x + s * (X + tw / 2), Y1, .009), tw, .018, trim, ts, (0, 0, 1), .005, 0, 9, "-z", False, True)
+                if arch: k.arc(x, Y1, X + tw / 2, arch + tw / 2, tw, .018, trim, surf=ts, n=7)
+                else: k.bar((x - X - tw - .01, y + h + tw * .6, .011), (x + X + tw + .01, y + h + tw * .6, .011), tw * 1.25, .024, trim, ts, (0, 0, 1), .006, 0, 9, "-z", "flat", True)
+        if step: slab(k, w + .12, .040, .15, "#FFFFFF", x, y - .042, .055, hide="-y", b=.010, keep=not k.far)
+    H["make"] = make; return H
+def roof2(k, *a, **o):
+    """k.gable with a simple back slope."""
+    n = [0]; full = Kit.slope
+    def slope(*q, **p):
+        n[0] += 1
+        if n[0] == 2:
+            with low(k): full(k, *q, **p)
+        else: full(k, *q, **p)
+    k.slope = slope; k.gable(*a, **o); del k.slope
+def gaube(k, x, y, z, w, h, d, wall, roof, look=0, face=0, rise=None, trim=None, frame="#E9E3D4", surf="plaster", **o):
+    """A dormer with a cheap window."""
+    with k.at(x, y, z, ry=face):
+        r = rise or w * .48; k.wall(-w / 2, w / 2, 0, h, wall, [fen(k, 0, h * .18, w * .58, h * .66, look, frame=frame, depth=.03, trim=trim, **o)], gable=(0, h + r, w / 2), ground=False, detail=.6, surf=surf, corners=0); S = LAYERS[surf]["size"]
+        for s in (-1, 1): p = [(s * w / 2, 0, 0), (s * w / 2, 0, -d), (s * w / 2, h, -d), (s * w / 2, h, 0)]; p = p if s > 0 else p[::-1]; k.poly(p, [(-q[2] * s / S, q[1] / S) for q in p], wall, surf)
+        k.gable(d, w, h, r, roof, over=.035, ends=.045, ridge="z", z=-d / 2, thick=.02, rafters=None, sag=0, gutter=False, barge=None)
+        if not k.far:
+            for s in (-1, 1): n = norm((r, w / 2, 0)); k.bar((s * (w / 2 + .032), h - .032 * r * 2 / w - .010, .040), (0, h + r - .010, .040), .034, .014, trim or "#E9E0CC", "timber" if trim and lum(trim) < .3 else "painted", (s * n[0], n[1], 0), 0, 0, 9, "", False, True)
+def parkbench(k, x, z, ry=0, w=.60, color="#8A6440"):
+    """A town bench: two cast-iron sides, slats (about 300 triangles)."""
+    with k.at(x, 0, z, ry=ry):
+        for s in (-1, 1):
+            X = s * (w / 2 - .055)
+            if not k.far: k.tube([(X, .016, .105), (X, .09, .094), (X, .160, .112)], .0095, IRON, 5, keep=True); k.tube([(X, .016, -.110), (X, .13, -.072), (X, .20, -.084), (X, .37, -.140)], .0090, IRON, 5, keep=True); k.tube([(X, .155, .112), (X, .152, -.074)], .008, IRON, 5)
+            if k.near: k.tube([(X, .158, .110), (X, .236, .112), (X, .248, .04), (X, .240, -.094)], .0075, IRON, 5)
+        for zz in ((-.042, .004, .050, .092) if k.near else (.024,)): k.bar((-w / 2, .168, zz), (w / 2, .168, zz), .040 if k.near else .17, .018, color, "timber", (0, 1, 0), .004 if zz > .06 else 0, 0, 9, "", "flat", True)
+        for yy, zz in (((.245, -.088), (.305, -.107), (.357, -.124)) if k.near else ((.30, -.105),)): k.bar((-w / 2, yy, zz), (w / 2, yy, zz), .046 if k.near else .15, .016, color, "timber", (0, .30, 1), 0, 0, 9, "", "flat", True)
+        k.block(-w / 2, w / 2, -.12, .10); k.anchor("seat", -w * .24, .177, .02); k.anchor("seat", w * .24, .177, .02)
+
+def cornerstones(k, x, y0, y1, side=1, h=.165, w=.15, t=.012, color=SAND, surf="ashlar"):
     """Corner stones up the edge of a wall (10 triangles each); do it on both faces. side 1: the wall lies to the left of x."""
     if k.far: return
     h *= (1, 1.9)[k.lod]; n = max(1, round((y1 - y0) / h)); hh = (y1 - y0) / n; f = abs(k.m.X[0]) > .5
@@ -168,10 +266,12 @@ def ironrail(k, a, b, y, h=.17, color=IRON):
         k.bar((-.006, h, 0), (L + .006, h, 0), .016, .010, color, "metal", (0, 1, 0), .002, 0, 9, caps="flat", keep=not k.far)
 def lamppost(k, x, z, h=1.35, y=.016):
     """A street lamp like the one of the town, simpler."""
-    k.block(x - .05, x + .05, z - .05, z + .05); k.lathe([(.060, 0), (.056, .03), (.036, .10), (.022, .17), (.015, .40), (.012, h - .20), (.018, h - .17), (.010, h - .12)], IRON, 9, x, y, z, keep=True); k.tube([(x - .07, y + h - .25, z), (x + .07, y + h - .25, z)], .005, IRON, 5); k.lantern(x, y + h - .115, z, 1.35); k.anchor("light", x, y + h - .03, z)
+    k.block(x - .05, x + .05, z - .05, z + .05)
+    if k.far: k.tube([(x, y, z), (x, y + h - .1, z)], .02, IRON, 3, keep=True); k.lathe([(.05, 0), (.07, .12), (.01, .22)], "#D9CBA0", 11, x, y + h - .11, z, keep=True, surf="painted"); k.anchor("light", x, y + h - .03, z); return
+    k.lathe([(.060, 0), (.056, .03), (.036, .10), (.022, .17), (.015, .40), (.012, h - .20), (.018, h - .17), (.010, h - .12)], IRON, 9, x, y, z, keep=True); k.tube([(x - .07, y + h - .25, z), (x + .07, y + h - .25, z)], .005, IRON, 5); k.lantern(x, y + h - .115, z, 1.35); k.anchor("light", x, y + h - .03, z)
 def oct_(k, prof, color, x=0, y=0, z=0, surf="metal", n=8, **o):
     """An eight-sided turned shape (the same eight sides at every distance)."""
-    k.lathe(prof, color, n / (1, .55, .36)[k.lod], x, y, z, surf=surf, smooth="facet", start=math.pi / 8, keep=True, **o)
+    prof = prof if k.near or len(prof) < 4 else [prof[0]] + prof[1:-1][1::2 if k.lod == 1 else 5] + [prof[-1]]; k.lathe(prof, color, n / (1, .55, .36)[k.lod], x, y, z, surf=surf, smooth="facet", start=math.pi / 8, keep=True, **o)
 def cloth(k, w, h, colors, amp=.020, seed=0, z=0):
     """A hanging flag in upright stripes: its top edge from (0, 0) to (w, 0), falling to -h, in soft folds."""
     r = random.Random(seed); ph = r.uniform(0, 6); cols, rows = ((3 * len(colors) + (len(colors) % 2), 9), (len(colors) * 2, 3), (len(colors), 1))[k.lod]; S = LAYERS["painted"]["size"]
@@ -190,21 +290,21 @@ def fachwerk(k):
     win = dict(frame="#EAE3D2", bars=(2, 1), sill=None, depth=.05)
     # ---- ground floor: rubble stone, a round-arched door
     with k.on("+z", f0):
-        k.wall(-gw / 2, gw / 2, .10, Ht, BRICK, [k.door(-.22, .075, .34, .78, "door", arch=.10, trim=SAND, frame=OAK, step=2, lamp=False, kind="board"), k.win(.30, .42, .27, .36, 4, trim=SAND, bars=(2, 1), box="red", shutters="door")], surf="stonewall", ground=False, reveal=LIME)
+        k.wall(-gw / 2, gw / 2, .10, Ht, BRICK, [k.door(-.22, .075, .34, .78, "door", arch=.10, trim=SAND, frame=OAK, step=2, lamp=False, kind="board"), fen(k, .30, .42, .27, .36, 4, trim=SAND, bars=(2, 1), box="red", shutters="door")], surf="stonewall", ground=False, reveal=LIME)
         k.walllamp(-.49, .64); plate(k, .035, .66, "7"); climber(k, [(.56, .05), (.555, .55), (.52, .90)], "rose", .17, .070, .035, seed=3)
         joists(k, -gw / 2 + .03, gw / 2 - .03, H1 + .002, -.02, f - f0 + .012, 8)
     for s, face in ((1, "+x"), (-1, "-x")):
         with k.on(face, gw / 2, -s * Z):
-            k.wall(-gd / 2, gd / 2, .10, Ht, BRICK, [k.win(-.30, .42, .24, .34, 1, trim=SAND, bars=(2, 1))] if s > 0 else [k.win(.02, .42, .26, .34, 0, trim=SAND, bars=(2, 1), shutters="door")], surf="stonewall", ground=False, reveal=LIME)
+            k.wall(-gd / 2, gd / 2, .10, Ht, BRICK, [fen(k, -.30, .42, .24, .34, 1, trim=SAND, bars=(2, 1))] if s > 0 else [fen(k, .02, .42, .26, .34, 0, trim=SAND, bars=(2, 1), shutters="door")], surf="stonewall", ground=False, reveal=LIME)
             joists(k, -gd / 2 + .06, gd / 2 - .06, H1 + .002, -.02, w / 2 - gw / 2 + .012, 6)
     with k.on("-z", -(Z - gd / 2)):
-        k.wall(-gw / 2, gw / 2, .10, Ht, BRICK, [k.win(-.30, .42, .24, .34, trim=SAND, bars=(2, 1)), k.door(.22, .06, .32, .74, "door", step=1, lamp=False, glass=False, name=None, kind="board", frame=OAK)], surf="stonewall", ground=False, reveal=LIME); joists(k, -gw / 2 + .03, gw / 2 - .03, H1 + .002, -.02, d / 2 - gd / 2 + .012, 8)
+        k.wall(-gw / 2, gw / 2, .10, Ht, BRICK, [fen(k, -.30, .42, .24, .34, trim=SAND, bars=(2, 1)), tuer(k, .22, .06, .32, .74)], surf="stonewall", ground=False, reveal=LIME); joists(k, -gw / 2 + .03, gw / 2 - .03, H1 + .002, -.02, d / 2 - gd / 2 + .012, 8)
     # ---- upper floor: the timber frame
     y0, y1 = H1 + .032, H2; sy = y0 + .41
     def corner(x0, x1, lo, hi, flip=1):   # a leaning brace in a narrow panel
         a, b = (x0, x1) if flip > 0 else (x1, x0); T_((a, lo), (b, hi), w=.040)
     with k.on("+z", f):
-        k.wall(-w / 2, w / 2, y0, y1, "wall", [k.win(-.33, sy, .245, .34, 3, box="red", **win), k.win(.33, sy, .245, .34, 0, box="red", **win), k.win(0, H2 + .20, .22, .28, 5, **win), k.win(0, H2 + .635, .13, .15, look="dark", frame=OAK, bars=(1, 1), sill=None, depth=.03)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010)
+        k.wall(-w / 2, w / 2, y0, y1, "wall", [fen(k, -.33, sy, .245, .34, 3, box="red", **win), fen(k, .33, sy, .245, .34, 0, box="red", **win), fen(k, 0, H2 + .20, .22, .28, 5, **win), fen(k, 0, H2 + .635, .13, .15, look="dark", frame=OAK, bars=(1, 1), sill=None, depth=.03)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010)
         k.bar((-w / 2 - .030, y0 + .035, .015), (w / 2 + .030, y0 + .035, .015), .075, .030, OAK, "timber", (0, 0, 1), .005, .002, .27, "-z", "flat", keep=True); T_((-w / 2 - .010, y1 - .035), (w / 2 + .010, y1 - .035), w=.062, t=.016); T_((-w / 2, y1 + .035), (w / 2, y1 + .035), w=.062, t=.032)
         for x in (-.655, -.478, -.182, .182, .478, .655): T_((x, y0 + .07), (x, y1 - .065), w=.050)
         T_((0, y0 + .07), (0, y1 - .065), w=.054)
@@ -220,18 +320,18 @@ def fachwerk(k):
         for x, y in ((0, rise - .075), (-.335, rise * .5 - .060), (.335, rise * .5 - .060), (-.655, -.020), (.655, -.020)): head(k, x, y1 + y, -.02, .115, OAK, .056, .064)   # the purlins that carry the eaves of the gable
     for s, face in ((1, "+x"), (-1, "-x")):
         with k.on(face, w / 2, -s * Z):
-            k.wall(-d / 2, d / 2, y0, y1, "wall", [k.win(-.30, sy, .235, .31, 7 if s < 0 else 5, box="mix" if s < 0 else None, **win), k.win(.30, sy, .235, .31, 0 if s < 0 else 1, **win)], ground=False, corners=.010); T_((-d / 2, y0 + .035), (d / 2, y0 + .035), w=.075, t=.030); T_((-d / 2, y1 - .10), (d / 2, y1 - .10), w=.052, t=.016)
+            k.wall(-d / 2, d / 2, y0, y1, "wall", [fen(k, -.30, sy, .235, .31, 7 if s < 0 else 5, box="mix" if s < 0 else None, **win), fen(k, .30, sy, .235, .31, 0 if s < 0 else 1, **win)], ground=False, corners=.010); T_((-d / 2, y0 + .035), (d / 2, y0 + .035), w=.075, t=.030); T_((-d / 2, y1 - .10), (d / 2, y1 - .10), w=.052, t=.016)
             for x in (-.605, -.440, -.160, .160, .440, .605): T_((x, y0 + .07), (x, y1 - .12), w=.046)
             for q in (-1, 1): T_((q * .16, sy - .02), (q * .44, sy - .02), w=.040, t=.016); T_((q * .592, y0 + .08), (q * .447, y0 + .58), w=.036); T_((q * .18, y0 + .09), (q * .42, sy - .045), w=.034)
             T_((-.145, y0 + .08), (.145, y1 - .13), w=.038); T_((-.145, sy + .06), (.145, sy + .06), w=.034)
     with k.on("-z", -(Z - d / 2)):
-        k.wall(-w / 2, w / 2, y0, y1, "wall", [k.win(-.30, sy, .24, .32, 2, **win)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010); T_((-w / 2, y0 + .035), (w / 2, y0 + .035), w=.075, t=.030); T_((-w / 2, y1), (w / 2, y1), w=.066, t=.026); T_((-.300, y1 + .565), (.300, y1 + .565), w=.050, t=.018)
+        k.wall(-w / 2, w / 2, y0, y1, "wall", [fen(k, -.30, sy, .24, .32, 2, **win)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010); T_((-w / 2, y0 + .035), (w / 2, y0 + .035), w=.075, t=.030); T_((-w / 2, y1), (w / 2, y1), w=.066, t=.026); T_((-.300, y1 + .565), (.300, y1 + .565), w=.050, t=.018)
         for x in (-.645, -.45, -.15, .15, .45, .645): T_((x, y0 + .07), (x, y1 - .03), w=.050)
         for s in (-1, 1): T_((s * .150, y1 + .03), (s * .150, y1 + .56), w=.044); T_((s * .400, y1 + .03), (s * .400, y1 + .375), w=.044); T_((s * .625, y0 + .08), (s * .47, y0 + .66), w=.040)
         T_((-.45, sy - .02), (.45, sy - .02), w=.040)
     # ---- the roof, a dormer to the garden side, the chimney
-    k.gable(d, w, y1, rise, "roof", ridge="z", z=Z, over=.125, ends=.125, barge=OAK2, rafters=OAK, rafter_gap=.21, sag=.034, pipes=[(d / 2 - .02, -y1 + .02)])
-    k.dormer(-.475, y1 + .275, Z + .06, .34, .29, .36, "wall", "roof", frame="#EAE3D2", trim=OAK, face=-math.pi / 2)
+    roof2(k, d, w, y1, rise, "roof", ridge="z", z=Z, over=.125, ends=.125, barge=OAK2, rafters=OAK, rafter_gap=.21, sag=.034, pipes=[(d / 2 - .02, -y1 + .02)])
+    gaube(k, -.475, y1 + .275, Z + .06, .34, .29, .36, "wall", "roof", trim=OAK, face=-math.pi / 2)
     k.chimney(.30, y1 + .42, Z - .28, .86, .17, pots=1)
     for z, s in ((f + .125, 1), (Z - d / 2 - .125, -1)): k.ball(.042, "roof", 0, y1 + rise + .012, z - s * .012, sz=.7, seg=8, surf="plaster") if k.near else None   # the last ridge tiles are closed
     # ---- the lean-to with the firewood, on the right side
@@ -267,8 +367,8 @@ def well(k, x, z):
 def rathaus(k):
     """The town hall: vaulted arches below, tall windows above, a stepped gable over the balcony, and a clock tower with a copper roof."""
     Z, bw, bd, P, H, rise, MF = -.50, 2.30, 1.30, .16, 2.08, .98, 1.12; f = Z + bd / 2; pw, pf, PH = .92, .32, 2.24; TV = "#EAE3D2"
-    k.patch(k.rectpts(-1.44, 1.44, -1.26, 1.44), "paving", cell=.20); k.plinth(bw, bd, P, z=Z); k.plinth(pw, pf - f + .10, P, z=(pf + f - .10) / 2)
-    big = dict(frame=TV, trim=SAND, bars=(2, 3), tw=.030)
+    k.patch(k.rectpts(-1.44, 1.44, -1.26, 1.44), "paving", cell=.30); k.plinth(bw, bd, P, z=Z); k.plinth(pw, pf - f + .10, P, z=(pf + f - .10) / 2)
+    big = dict(frame=TV, trim=SAND, bars=(2, 2), tw=.030)
     def niche(x, w, h, arch, fill):   # a deep vault in the wall with something of its own inside
         D = .17; o = dict(x=x, y=P, w=w, h=h, depth=D, arch=arch, open_bottom=True)
         def make(k):
@@ -281,65 +381,66 @@ def rathaus(k):
     with k.on("+z", f):
         for s in (-1, 1):
             a, b = sorted((s * pw / 2, s * bw / 2)); m = s * .805
-            arch = niche(m, .50, .80, .22, (lambda k: k.door(0, P + .01, .34, .68, "door*.8", kind="board", glass=False, step=0, lamp=False, name=None, frame=OAK)) if s < 0 else (lambda k: k.win(0, P + .27, .30, .36, 2, frame=OAK, bars=(2, 2), trim=SAND, depth=.03)))
-            k.wall(a, b, .12, H, "wall", [arch] + [k.win(m + q * .165, MF + .24, .20, .50, (0, 5, 3, 6)[(s > 0) * 2 + (q > 0)], box="red", **big) for q in (-1, 1)], ground=False, corners=(0, .016) if s > 0 else (.016, 0)); cornerstones(k, s * bw / 2, P + .02, MF - .03, s); cornerstones(k, s * bw / 2, MF + .04, H - .05, s)
+            arch = niche(m, .50, .80, .22, (lambda k: tuer(k, 0, P + .01, .34, .66, "door*.8", step=False)) if s < 0 else (lambda k: fen(k, 0, P + .27, .30, .36, 2, frame=OAK, bars=(2, 2), trim=SAND, depth=.03)))
+            k.wall(a, b, .12, H, "wall", [arch] + [fen(k, m + q * .165, MF + .24, .20, .50, (0, 5, 3, 6)[(s > 0) * 2 + (q > 0)], box="red", **big) for q in (-1, 1)], ground=False, corners=(0, .016) if s > 0 else (.016, 0), detail=(.24, .7, 9)[k.lod]); cornerstones(k, s * bw / 2, P + .02, MF - .03, s); cornerstones(k, s * bw / 2, MF + .04, H - .05, s)
             course(k, a, b + (.012 if s > 0 else 0), MF, .050, .040); course(k, a, b, H - .025, .060, .046); course(k, a, b, MF + .785, .028, .034)
     with k.on("+z", pf):   # the middle: door, balcony, name, stepped gable
-        k.wall(-pw / 2, pw / 2, .12, PH, "wall", [k.door(0, P - .01, .46, .84, "door", arch=.17, trim=SAND, tw=.052, frame=OAK, step=3, lamp=False), k.win(0, 1.185, .32, .66, 7, arch=.13, frame=TV, trim=SAND, bars=(2, 3), sill=None, tw=.040)], ground=False)
+        k.wall(-pw / 2, pw / 2, .12, PH, "wall", [k.door(0, P - .01, .46, .84, "door", arch=.17, trim=SAND, tw=.052, frame=OAK, step=3, lamp=False), fen(k, 0, 1.185, .32, .66, 7, arch=.13, frame=TV, trim=SAND, bars=(2, 3), sill=None, tw=.040)], ground=False)
         for s in (-1, 1):
             cornerstones(k, s * pw / 2, P + .02, MF - .04, s); cornerstones(k, s * pw / 2, MF + .06, PH - .05, s); k.walllamp(s * .355, .68)
-            for y, d in ((1.045, .16), (.985, .09)): k.box(.070, .062, d, SAND, s * .30, y, d / 2 - .01, surf="ashlar", b=.010, wob=0, hide="-z", keep=k.near)
-        k.box(.86, .050, .250, SAND, 0, 1.107, .118, surf="ashlar", b=.010, hide="-z", keep=True); course(k, -pw / 2 - .012, pw / 2 + .012, PH - .022, .050, .044)
+            for y, d in ((1.045, .16), (.985, .09)): slab(k, .070, .062, d, SAND, s * .30, y, d / 2 - .01, surf="ashlar", b=.010, hide="-z", keep=k.near)
+        slab(k, .86, .050, .250, SAND, 0, 1.107, .118, surf="ashlar", b=.010, hide="-z", keep=True); course(k, -pw / 2 - .012, pw / 2 + .012, PH - .022, .050, .044)
         ironrail(k, (-.415, .225), (.415, .225), 1.157); [ironrail(k, (s * .415, .005), (s * .415, .225), 1.157) for s in (-1, 1)]
-        for s in (-1, 1): k.box(.018, .185, .018, IRON, s * .415, 1.157, .225, surf="metal", b=.002); k.ball(.014, GOLD, s * .415, 1.355, .225, seg=7)
+        for s in (-1, 1): slab(k, .018, .185, .018, IRON, s * .415, 1.157, .225, surf="metal", b=.002); k.ball(.014, GOLD, s * .415, 1.355, .225, seg=7)
         k.flowers(0, 1.215, .245, .80, "red", .135); k.box(.80, .060, .055, "#6E5138", 0, 1.165, .262, surf="planks", b=.004) if not k.far else None
         # the stepped gable
         k.sign("rathaus", 0, 2.352, .72, .010); D = .15
         for w, y0, y1 in ((.92, PH, 2.47), (.70, 2.47, 2.69), (.48, 2.69, 2.91), (.25, 2.91, 3.11)):
-            if w == .92 or w == .25: k.box(w, y1 - y0, D, "wall", 0, y0, -D / 2, surf="plaster", b=.010, hide="-y", keep=True, wob=0)
-            for s in (-1, 1): q = {.92: .70, .70: .48, .48: .25, .25: .0}[w]; m = (w - q) / 2 + .030; k.box(m, .036, D + .050, SAND, s * (w / 2 + .022 - m / 2), y1 - .002, -D / 2, surf="ashlar", b=.009, wob=0, keep=not k.far) if w > .25 else None
-        k.box(.70, .22, D, "wall", 0, 2.47, -D / 2, surf="plaster", b=.010, hide="-y+z", keep=True, wob=0); k.box(.48, .22, D, "wall", 0, 2.69, -D / 2, surf="plaster", b=.010, hide="-y+z", keep=True, wob=0)
-        k.wall(-.24, .24, 2.47, 2.91, "wall", [k.win(0, 2.545, .19, .29, 4, arch=.08, frame=TV, trim=SAND, bars=(2, 2), depth=.05)], ground=False, corners=0); [k.wall(min(s * .24, s * .35), max(s * .24, s * .35), 2.47, 2.69, "wall", [], ground=False, corners=0) for s in (-1, 1)]
-        k.box(.32, .040, D + .06, SAND, 0, 3.108, -D / 2, surf="ashlar", b=.010, keep=True, wob=0)
-        spike = lambda x, y, q=1: k.lathe([(.030 * q, 0), (.030 * q, .022 * q), (.018 * q, .032 * q), (.026 * q, .050 * q), (.012 * q, .120 * q), (.016 * q, .132 * q), (0, .150 * q)], SAND, 8, x, y, -D / 2, surf="ashlar")
+            if w == .92 or w == .25: slab(k, w, y1 - y0, D, "wall", 0, y0, -D / 2, surf="plaster", b=.010, hide="-y", keep=True, wob=0)
+            for s in (-1, 1): q = {.92: .70, .70: .48, .48: .25, .25: .0}[w]; m = (w - q) / 2 + .030; None if k.far else slab(k, m, .036, D + .050, SAND, s * (w / 2 + .022 - m / 2), y1 - .002, -D / 2, surf="ashlar", b=.009, keep=not k.far) if w > .25 else None
+        slab(k, .70, .22, D, "wall", 0, 2.47, -D / 2, surf="plaster", b=.010, hide="-y+z", keep=True, wob=0); slab(k, .48, .22, D, "wall", 0, 2.69, -D / 2, surf="plaster", b=.010, hide="-y+z", keep=True, wob=0)
+        k.wall(-.24, .24, 2.47, 2.91, "wall", [fen(k, 0, 2.545, .19, .29, 4, arch=.08, frame=TV, trim=SAND, bars=(2, 2), depth=.05)], ground=False, corners=0); [k.wall(min(s * .24, s * .35), max(s * .24, s * .35), 2.47, 2.69, "wall", [], ground=False, corners=0) for s in (-1, 1)]
+        slab(k, .32, .040, D + .06, SAND, 0, 3.108, -D / 2, surf="ashlar", b=.010, keep=True, wob=0)
+        spike = lambda x, y, q=1: k.near and k.lathe([(.030 * q, 0), (.026 * q, .030 * q), (.026 * q, .050 * q), (.010 * q, .125 * q), (0, .150 * q)], SAND, 6, x, y, -D / 2, surf="ashlar")
         for s in (-1, 1): spike(s * .405, 2.50); spike(s * .295, 2.72); spike(s * .185, 2.94)
         spike(0, 3.146, 1.35)
         with k.at(0, 2.985, .010): shield(k, .052)
     for s, face in ((1, "+x"), (-1, "-x")):
         with k.on(face, pw / 2, -s * (pf + f) / 2): k.wall(-(pf - f) / 2, (pf - f) / 2, .12, PH, "wall", [], ground=False, corners=0, detail=.4)
         with k.on(face, bw / 2, -s * Z):   # the gable ends rise above the roof and carry a stone coping
-            holes = [k.win(-.33, .52, .24, .42, 1, **big), k.win(.33, .52, .24, .42, 6, **big)] if s > 0 else [k.win(.33, .52, .24, .42, 0, **big)]
-            k.wall(-bd / 2, bd / 2, .12, H, "wall", holes + [k.win(q * .33, MF + .24, .22, .48, 3 + int(q > 0) * 4, **big) for q in (-1, 1)] + [k.win(0, H + .20, .22, .34, 5, arch=.09, frame=TV, trim=SAND, bars=(2, 2))], gable=(0, H + rise + .075, bd / 2 + .032), ground=False); course(k, -bd / 2, bd / 2, MF, .050, .040); course(k, -bd / 2, bd / 2, H - .025, .055, .040)
+            holes = [fen(k, -.33, .52, .24, .42, 1, **big), fen(k, .33, .52, .24, .42, 6, **big)] if s > 0 else [fen(k, .33, .52, .24, .42, 0, **big)]
+            k.wall(-bd / 2, bd / 2, .12, H, "wall", holes + [fen(k, q * .33, MF + .24, .22, .48, 3 + int(q > 0) * 4, **big) for q in (-1, 1)] + [fen(k, 0, H + .20, .22, .34, 5, arch=.09, frame=TV, trim=SAND, bars=(2, 2))], gable=(0, H + rise + .075, bd / 2 + .032), ground=False, detail=(.30, .7, 9)[k.lod]); course(k, -bd / 2, bd / 2, MF, .050, .040); course(k, -bd / 2, bd / 2, H - .025, .055, .040)
             for q in (-1, 1): cornerstones(k, q * bd / 2, P + .02, MF - .03, q); cornerstones(k, q * bd / 2, MF + .04, H - .05, q)
             n = norm((rise, bd / 2, 0))
-            for q in (-1, 1): k.bar((q * (bd / 2 + .055), H - .020, -.050), (q * .02, H + rise + .085, -.050), .135, .040, SAND, "ashlar", (q * n[0], n[1], 0), .010, .002, .22, "-z", "flat", keep=True); k.box(.13, .075, .145, SAND, q * (bd / 2 + .015), H - .065, -.050, surf="ashlar", b=.012, wob=0, keep=not k.far)
+            for q in (-1, 1): k.bar((q * (bd / 2 + .055), H - .020, -.050), (q * .02, H + rise + .085, -.050), .135, .040, SAND, "ashlar", (q * n[0], n[1], 0), .010, .002, .22, "-z", "flat", keep=True); slab(k, .13, .075, .145, SAND, q * (bd / 2 + .015), H - .065, -.050, surf="ashlar", b=.012, keep=not k.far)
             k.ball(.036, SAND, 0, H + rise + .150, -.050, seg=9, surf="ashlar", keep=not k.far)
     with k.on("-z", -(Z - bd / 2)):
-        k.wall(-bw / 2, bw / 2, .12, H, "wall", [k.win(-.72, .52, .24, .42, 1, **big), k.win(.72, .52, .24, .42, 6, **big), k.win(-.36, MF + .24, .22, .48, 0, **big), k.win(.36, MF + .24, .22, .48, 3, **big), k.door(0, .08, .34, .76, "door", step=1, lamp=False, glass=False, name=None, kind="board", frame=OAK, trim=SAND)], ground=False); course(k, -bw / 2, bw / 2, MF, .050, .040)
+        k.wall(-bw / 2, bw / 2, .12, H, "wall", detail=(.34, .7, 9)[k.lod], holes=[fen(k, -.72, .52, .24, .42, 1, **big), fen(k, .72, .52, .24, .42, 6, **big), fen(k, -.36, MF + .24, .22, .48, 0, **big), fen(k, .36, MF + .24, .22, .48, 3, **big), tuer(k, 0, .08, .34, .76, trim=SAND)], ground=False); course(k, -bw / 2, bw / 2, MF, .050, .040)
         for s in (-1, 1): cornerstones(k, s * bw / 2, P + .02, H - .05, s)
     # ---- roofs
-    k.gable(bw - .10, bd, H, rise, "roof", z=Z, over=.10, ends=-.045, barge=None, rafters=OAK2, rafter_gap=.24, sag=.022, pipes=[(-bw / 2 + .10, -H + .03), (bw / 2 - .10, -H + .03)])
-    k.gable(.62, pw, 2.18, .74, "roof", z=-.15, ridge="z", barge=None, over=.05, ends=0, rafters=None, sag=.004, gutter=False)
-    for x in (-.80, .80): k.dormer(x, H + .30, f - .175, .30, .27, .40, "wall", "roof", 2 if x < 0 else 5, frame=TV, trim=SAND)
+    roof2(k, bw - .10, bd, H, rise, "roof", z=Z, over=.10, ends=-.045, barge=None, rafters=OAK2, rafter_gap=.24, sag=.022, pipes=[(-bw / 2 + .10, -H + .03), (bw / 2 - .10, -H + .03)])
+    with low(k): k.gable(.62, pw, 2.18, .74, "roof", z=-.15, ridge="z", barge=None, over=.05, ends=0, rafters=None, sag=.004, gutter=False)   # hidden behind the stepped gable
+    for x in (-.80, .80): gaube(k, x, H + .30, f - .175, .30, .27, .40, "wall", "roof", 2 if x < 0 else 5, frame=TV, trim=SAND)
     k.chimney(-.86, H + .40, Z - .26, .74, .16, pots=1)
     # ---- the tower
     with k.at(0, 0, -.62):
         a = .30
         for s in ("+z", "+x", "-x", "-z"):
-            with k.on(s, a): k.wall(-a, a, 2.40, 3.16, "wall", [k.win(0, 2.86 if s != "+z" else 2.94, .11, .19 if s != "+z" else .16, "dark", arch=.05, frame=OAK, sill=None, depth=.04, bars=(1, 1))] if s != "-z" else [], ground=False, detail=.3); [cornerstones(k, q * a, 2.62, 3.13, q, .13, .11) for q in (-1, 1)]
-            with k.on(s, a - .015): k.wall(-a + .015, a - .015, 3.20, 3.78, "wall", [], ground=False, detail=.4)
+            with k.on(s, a): k.wall(-a, a, 2.40, 3.16, "wall", [fen(k, 0, 2.86 if s != "+z" else 2.94, .11, .19 if s != "+z" else .16, "dark", arch=.05, frame=OAK, sill=None, depth=.04, bars=(1, 1))] if s != "-z" else [], ground=False, detail=9); [cornerstones(k, q * a, 2.62, 3.13, q, .13, .11) for q in (-1, 1)]
+            with k.on(s, a - .015): k.wall(-a + .015, a - .015, 3.20, 3.78, "wall", [], ground=False, detail=9)
             with k.on(s, a - .012):
-                if not k.far or s != "-z":
-                    with k.at(0, 3.485, .006, rx=math.pi / 2): k.disc(.185, "#FFFFFF", 0, .010, 0, (26, 20, 20)[k.lod], pic="clock"); k.lathe([(.180, 0), (.222, 0), (.222, .020), (.205, .032), (.180, .020)], SAND, (26, 22, 20)[k.lod], surf="ashlar", cap=False)
-                if k.near:
+                if s != "-z":
+                    with k.at(0, 3.485, .006, rx=math.pi / 2): k.disc(.185, "#FFFFFF", 0, .010, 0, (20, 16, 20)[k.lod], pic="clock"); k.lathe([(.222, 0), (.222, .022), (.180, .026), (.180, .010)] if k.near else [(.222, .008), (.180, .020)], SAND, 20, surf="ashlar", cap=False) if not k.far else None
+                if k.near and s != "-z":
                     for ang, L, w in ((-1.05, .085, .014), (.62, .128, .010)): k.bar((0, 3.485, .0195), (math.sin(ang) * L, 3.485 + math.cos(ang) * L, .0195), w, .004, "#23232A", "painted", (0, 0, 1), 0, 0, 9, "-z")
                     [k.plaque(q * .245, 3.485, .055, .50, .012, SAND, surf="ashlar", b=.004, slim=True) for q in (-1, 1)]
-        for y, w, h in ((3.155, .68, .050), (3.755, .66, .035), (3.785, .72, .045)): k.box(w, h, w, SAND, 0, y, 0, surf="ashlar", b=.012, wob=0, keep=True)
-        for i in range(8):   # the open bell room
+        for y, w, h in ((3.155, .68, .050), (3.755, .66, .035), (3.785, .72, .045)): slab(k, w, h, w, SAND, 0, y, 0, surf="ashlar", b=.012, keep=True)
+        if k.far: oct_(k, [(.27, 0), (.27, .33)], "#6B6257", 0, 3.83, 0, "painted")
+        for i in range(0 if k.far else 8):   # the open bell room
             t = math.pi / 8 + i * math.pi / 4
-            with k.at(math.sin(t) * .262, 3.83, math.cos(t) * .262, ry=t): k.box(.046, .33, .046, TV, 0, 0, 0, surf="painted", vert=True, b=.005, keep=True)
-            with k.at(0, 3.83, 0, ry=i * math.pi / 4): k.box(.16, .075, .020, TV, 0, 0, .243, b=.004); k.box(.16, .030, .030, TV, 0, .30, .243, b=.004) if k.near else None
-        k.lathe([(.012, .150), (.036, .146), (.052, .125), (.060, .085), (.072, .040), (.096, .012), (.098, 0), (.086, .004), (.060, .040)], GOLD, 16, 0, 3.93, 0, cap=False); k.box(.44, .030, .034, OAK, 0, 4.09, 0, surf="timber", b=.004)
+            with k.at(math.sin(t) * .262, 3.83, math.cos(t) * .262, ry=t): slab(k, .046, .33, .046, TV, 0, 0, 0, surf="painted", vert=True, b=.005, keep=True)
+            with k.at(0, 3.83, 0, ry=i * math.pi / 4): slab(k, .16, .075, .020, TV, 0, 0, .243, "painted", .004, "-z"); slab(k, .16, .030, .030, TV, 0, .30, .243, "painted", 0) if k.near else None
+        k.lathe([(.012, .150), (.036, .146), (.052, .125), (.060, .085), (.072, .040), (.096, .012), (.098, 0), (.086, .004), (.060, .040)][::1 if k.near else 2], GOLD, 14, 0, 3.93, 0, cap=False) if not k.far else None; k.box(.44, .030, .034, OAK, 0, 4.09, 0, surf="timber", b=.004)
         oct_(k, [(.300, 0), (.335, .012), (.335, .034), (.300, .055), (.262, .100), (.225, .170), (.205, .240), (.170, .310), (.115, .365), (.082, .390)], COPPER, 0, 4.150, 0); k.disc(.30, OLDWOOD, 0, 4.152, 0, 8, -1, "planks")
         oct_(k, [(.070, 0), (.070, .115)], TV, 0, 4.535, 0, "painted"); oct_(k, [(.075, 0), (.112, .010), (.108, .028), (.070, .070), (.040, .140), (.022, .260), (.006, .420)], COPPER, 0, 4.645, 0)
         k.ball(.030, GOLD, 0, 5.075, 0, seg=9, keep=True); k.tube([(0, 5.09, 0), (0, 5.26, 0)], .006, GOLD, 5, keep=True)
@@ -352,7 +453,7 @@ def rathaus(k):
         k.block(s * .62 - .05, s * .62 + .05, .93, 1.03); k.lathe([(.050, 0), (.046, .045), (.022, .060)], "#FFFFFF", 9, s * .62, .012, .98, surf="ashlar"); k.tube([(s * .62, .05, .98), (s * .62, 1.2, .98), (s * .62, 2.40, .98)], [.0165, .0135, .009], "#E8E4DA", 7, keep=True); k.ball(.024, GOLD, s * .62, 2.42, .98, seg=8)
         with k.part("flagge" + ("1" if s < 0 else "2"), (s * .62, 2.3, .98)): k.tube([(s * .62, 2.335, .98), (s * .62 + s * .250, 2.335, .98)], .006, IRON, 5); [cloth(k, .225, .88, ("#67588C", "#CFA64B"), .020, 3 + s)] if False else flag(k, s)
         k.anim("flagge" + ("1" if s < 0 else "2"), "sway", "y", .9, .16, s)
-        lamppost(k, s * 1.28, 1.26); k.bench(s * 1.02, .60, -s * .12, .58); stonetub(k, s * .46, .60)
+        parkbench(k, s * 1.02, .60, -s * .12); stonetub(k, s * .46, .60)
     board = lambda: (k.box(.40, .34, .050, OAK2, 0, .50, .026, surf="timber", b=.006, wob=0), k.pic(-.09, .535, .15, .26, "times", .054), k.pic(.09, .545, .13, .22, "poster1", .054), course(k, -.23, .23, .865, .026, .085, OAK2, surf="timber"))
     with k.on("-x", bw / 2, Z - .33): board() if not k.far else None
     k.anchor("read", -bw / 2 - .42, 0, Z - .33, math.pi / 2); bike(k, bw / 2 + .12, Z + .02, math.pi / 2, "#7C3F38", -.10)
@@ -369,4 +470,4 @@ def shield(k, r):
     k.bar((-.8 * r, .25 * r, .016), (.8 * r, .25 * r, .016), .016, .004, "#EFE9DC", "painted", (0, 0, 1), 0, 0, 9, "-z")
 def stonetub(k, x, z, r=.115, ball=.115, seed=2):
     """A stone tub with a clipped ball of box."""
-    k.block(x - r, x + r, z - r, z + r); k.lathe([(r * .60, 0), (r * .66, .030), (r * .60, .040), (r * .95, .125), (r * 1.06, .135), (r * 1.06, .160), (r * .90, .160), (r * .86, .140)], "#FFFFFF", 12, x, .016, z, surf="ashlar", cap=False, keep=not k.far); k.disc(r * .9, "#FFFFFF", x, .160, z, 9, surf="soil"); boxball(k, x, z, ball, .150, seed)
+    k.block(x - r, x + r, z - r, z + r); k.lathe([(r * .62, 0), (r * .66, .030), (r * .98, .128), (r * 1.06, .158), (r * .88, .150)], "#FFFFFF", 11, x, .016, z, surf="ashlar", cap=False, keep=not k.far); k.disc(r * .9, "#FFFFFF", x, .160, z, 7, surf="soil"); boxball(k, x, z, ball, .150, seed)

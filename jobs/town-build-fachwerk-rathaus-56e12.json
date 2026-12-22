@@ -1,0 +1,8 @@
+{
+ "id": "1797981506",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "fachwerk",
+  "rathaus"
+ ]
+}
