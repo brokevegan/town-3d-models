@@ -1,58 +1,58 @@
 /home/runner/work/town-3d-models/town-3d-models/design/blender/town/interiors.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m = D.materials.new("m"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = lin(c); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal
-00:28.307  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_0.png'
+00:29.551  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_0.png'
 /home/runner/work/town-3d-models/town-3d-models/design/blender/town/interiors.py:162: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m = D.materials.new("depth"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); c = nt.nodes.new("ShaderNodeCameraData"); s = nt.nodes.new("ShaderNodeMath"); s.operation = "SUBTRACT"; s.inputs[1].default_value = DIST; d = nt.nodes.new("ShaderNodeMath"); d.operation = "DIVIDE"; d.inputs[1].default_value = DEEP; d.use_clamp = True
-00:28.489  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_0-d.png'
-  win:0: mean brightness 0.74, depth 0.00 to 1.52, 25 s
-00:48.817  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_1.png'
-00:49.015  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_1-d.png'
-  win:1: mean brightness 0.70, depth 0.00 to 1.52, 21 s
-01:04.908  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_2.png'
-01:05.119  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_2-d.png'
-  win:2: mean brightness 0.37, depth 0.00 to 1.52, 16 s
-01:22.927  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_3.png'
-01:23.102  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_3-d.png'
-  win:3: mean brightness 0.58, depth 0.00 to 1.52, 18 s
-01:43.962  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_4.png'
-01:44.132  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_4-d.png'
-  win:4: mean brightness 0.74, depth 0.00 to 1.52, 21 s
-02:01.692  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_5.png'
-02:01.869  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_5-d.png'
-  win:5: mean brightness 0.64, depth 0.00 to 1.91, 18 s
-02:19.220  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_6.png'
-02:19.360  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_6-d.png'
-  win:6: mean brightness 0.68, depth 0.00 to 1.52, 17 s
-02:39.474  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_7.png'
-02:39.663  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_7-d.png'
-  win:7: mean brightness 0.69, depth 0.00 to 1.52, 20 s
-02:57.841  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_brot.png'
-02:58.191  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_brot-d.png'
-  shop:brot: mean brightness 0.46, depth 0.10 to 1.33, 19 s
-03:14.624  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_cafe.png'
-03:14.788  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_cafe-d.png'
-  shop:cafe: mean brightness 0.42, depth 0.13 to 1.72, 17 s
-03:34.317  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_eis.png'
-03:34.492  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_eis-d.png'
-  shop:eis: mean brightness 0.77, depth 0.16 to 1.43, 20 s
-03:50.331  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_buch.png'
-03:50.548  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_buch-d.png'
-  shop:buch: mean brightness 0.41, depth 0.19 to 1.43, 16 s
-04:09.159  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_friseur.png'
-04:09.321  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_friseur-d.png'
-  shop:friseur: mean brightness 0.69, depth 0.04 to 1.43, 19 s
-04:25.577  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_imbiss.png'
-04:25.751  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_imbiss-d.png'
-  shop:imbiss: mean brightness 0.54, depth 0.20 to 1.33, 16 s
-04:45.418  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_klasse.png'
-04:45.584  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_klasse-d.png'
-  shop:klasse: mean brightness 0.66, depth 0.00 to 1.97, 20 s
-05:03.644  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_bahn.png'
-05:03.786  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_bahn-d.png'
-  shop:bahn: mean brightness 0.56, depth 0.53 to 1.72, 18 s
-saved town-w.webp 1024 1024 40 KB
-saved town-w-d.webp 512 512 8 KB
-saved town-s.webp 1024 1024 44 KB
+00:29.731  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_0-d.png'
+  win:0: mean brightness 0.20, depth 0.00 to 1.06, 27 s
+00:49.963  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_1.png'
+00:50.163  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_1-d.png'
+  win:1: mean brightness 0.17, depth 0.00 to 1.06, 20 s
+01:06.144  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_2.png'
+01:06.356  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_2-d.png'
+  win:2: mean brightness 0.06, depth 0.00 to 1.06, 16 s
+01:24.308  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_3.png'
+01:24.489  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_3-d.png'
+  win:3: mean brightness 0.12, depth 0.00 to 1.06, 18 s
+01:45.468  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_4.png'
+01:45.651  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_4-d.png'
+  win:4: mean brightness 0.19, depth 0.00 to 1.06, 21 s
+02:03.232  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_5.png'
+02:03.415  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_5-d.png'
+  win:5: mean brightness 0.14, depth 0.00 to 1.79, 18 s
+02:20.912  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_6.png'
+02:21.049  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_6-d.png'
+  win:6: mean brightness 0.17, depth 0.00 to 1.06, 18 s
+02:41.275  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_7.png'
+02:41.463  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/win_7-d.png'
+  win:7: mean brightness 0.16, depth 0.00 to 1.06, 20 s
+02:59.927  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_brot.png'
+03:00.276  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_brot-d.png'
+  shop:brot: mean brightness 0.08, depth 0.00 to 0.78, 19 s
+03:16.921  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_cafe.png'
+03:17.090  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_cafe-d.png'
+  shop:cafe: mean brightness 0.06, depth 0.01 to 1.40, 17 s
+03:36.741  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_eis.png'
+03:36.920  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_eis-d.png'
+  shop:eis: mean brightness 0.22, depth 0.01 to 0.91, 20 s
+03:52.901  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_buch.png'
+03:53.128  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_buch-d.png'
+  shop:buch: mean brightness 0.06, depth 0.01 to 0.91, 16 s
+04:11.981  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_friseur.png'
+04:12.150  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_friseur-d.png'
+  shop:friseur: mean brightness 0.18, depth 0.00 to 0.91, 19 s
+04:28.675  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_imbiss.png'
+04:28.854  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_imbiss-d.png'
+  shop:imbiss: mean brightness 0.10, depth 0.01 to 0.78, 17 s
+04:48.711  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_klasse.png'
+04:48.886  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_klasse-d.png'
+  shop:klasse: mean brightness 0.16, depth 0.00 to 1.89, 20 s
+05:07.113  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_bahn.png'
+05:07.259  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_bahn-d.png'
+  shop:bahn: mean brightness 0.12, depth 0.11 to 1.40, 18 s
+saved town-w.webp 1024 1024 62 KB
+saved town-w-d.webp 512 512 6 KB
+saved town-s.webp 1024 1024 64 KB
 saved town-s-d.webp 512 512 10 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
