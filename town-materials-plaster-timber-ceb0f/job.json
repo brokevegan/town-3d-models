@@ -1,0 +1,28 @@
+{
+ "name": "town-materials-plaster-timber-ceb0f",
+ "id": "1797982400",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "js/town/assets/town-m-plaster.webp",
+  "js/town/assets/town-r-timber.webp",
+  "js/town/assets/town-m-soil.webp",
+  "js/town/assets/town-r-ashlar.webp",
+  "js/town/assets/town-m-rock.webp",
+  "js/town/assets/town-r-bark.webp",
+  "js/town/assets/town-m-gravel.webp",
+  "js/town/assets/town-r-brick.webp",
+  "js/town/assets/town-r-soil.webp",
+  "js/town/assets/town-m-brick.webp",
+  "js/town/assets/town-r-cobble.webp",
+  "js/town/assets/town-r-stonewall.webp",
+  "js/town/assets/town-r-plaster.webp",
+  "js/town/assets/town-m-timber.webp",
+  "js/town/assets/town-m-bark.webp",
+  "js/town/assets/town-m-cobble.webp",
+  "js/town/assets/town-m-ashlar.webp",
+  "js/town/assets/town-m-stonewall.webp",
+  "js/town/assets/town-r-rock.webp",
+  "js/town/assets/town-r-gravel.webp"
+ ]
+}
