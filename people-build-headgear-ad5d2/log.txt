@@ -1,7 +1,7 @@
-  hat:beanie: 1160 / 552 / 182 / 88 triangles, 0.7 s
-  glasses:round: 1232 / 404 / 178 / 138 triangles, 0.3 s
+  hat:beanie: 1160 / 552 / 182 / 88 triangles, 0.5 s
+  glasses:round: 1232 / 404 / 178 / 138 triangles, 0.2 s
 written kB [21, 28]
-time 10.6
+time 7.4
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
