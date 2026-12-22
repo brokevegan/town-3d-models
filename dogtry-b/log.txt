@@ -1,0 +1,18 @@
+    8.1s body grid [46, 154, 227] fine 54228 → half 2450
+Warning: Unwrap failed to solve 1 of 16 island(s), edge seams may need to be added
+  charts 14 flipped triangles 3 of 2450
+   10.8s packed: 531 texels per metre (1.88 mm)
+   11.1s texels 143890
+   24.1s contact shade
+   25.2s regions
+   34.7s painted
+   35.2s maps
+   35.3s level 0 5192 triangles 3157 vertices
+   35.3s level 1 1306 triangles 959 vertices
+   38.2s level 2 278 triangles 394 vertices
+   38.3s saved
+picture /home/runner/work/town-3d-models/town-3d-models/design/blender/sources/dogtry/work/hundb.png
+   41.3s done
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
