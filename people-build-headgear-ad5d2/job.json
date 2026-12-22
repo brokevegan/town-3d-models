@@ -1,0 +1,12 @@
+{
+ "name": "people-build-headgear-ad5d2",
+ "id": "1797981691",
+ "exit": 0,
+ "seconds": 26,
+ "files": [
+  "design/blender/people/out/people-headgear-hi.bin",
+  "design/blender/people/out/headgear.cache",
+  "design/blender/people/out/people-headgear.bin",
+  "design/blender/people/out/base.cache"
+ ]
+}
