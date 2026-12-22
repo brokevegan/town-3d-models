@@ -26,33 +26,35 @@ def build_parts(module):
     pk.extra.update(getattr(M, "EXTRA", {})); print("written kB", [round(x / 1024) for x in pk.write()])
 
 def build_body():
-    """Skeleton, shapes, the skin and the head. The face net keeps its own full list of points, because faces and expressions move them."""
-    import base, head, body
-    B = base.load(); pk = Pack("body", B); r4 = lambda a: [round(float(x), 4) for x in np.ravel(a)]
-    pk.extra.update(bones=BONES, parent=[BONES.index(PARENT[b]) if PARENT[b] else -1 for b in BONES], joints=[r4(J[b]) for b in BONES], slots=[[k, MICRO.index(v[0]), v[1], v[2]] for k, v in SLOT.items()], micro=MICRO_SIZE, sheets=[SHEET_BOX[k] for k in SHEETS], zones=ZONES, scale=7.0, headAt=[HEAD_K_ := base.HEAD_K, CHIN, -.015], skull=r4(B.SC))
+    """Skeleton, shapes, the skin that clothes leave free, and the head. The face net keeps its own full list of points, because faces and expressions move them."""
+    import base, head, body, sdf
+    B = base.load(); N = head.NET; pk = Pack("body", B); r4 = lambda a: [round(float(x), 4) for x in np.ravel(a)]
+    pk.extra.update(bones=BONES, parent=[BONES.index(PARENT[b]) if PARENT[b] else -1 for b in BONES], joints=[r4(J[b]) for b in BONES], slots=[[k, MICRO.index(v[0]), v[1], v[2]] for k, v in SLOT.items()], micro=MICRO_SIZE, sheets=[SHEET_BOX[k] for k in SHEETS], zones=ZONES, scale=7.0, headAt=[base.HEAD_K, CHIN, head.ZH], skull=r4(B.SC), mark={k: r4(v) for k, v in B.mark.items()})
     pk.extra["shapes"] = {k: dict(A=pk.put(np.array(S["A"], "<f4")), r=pk.put(np.array(S["r"], "<f4")), j=r4(S["j"]), H=r4(S["H"])) for k, S in B.shapes.items()}; pk.extra["cps"] = len(B.cp)
     pk.extra["heads"] = {k: pk.put(np.array(D, "<f4")) for k, D in B.heads.items()}
-    # skin below the head, reduced where nothing bends
-    full = B.as_mesh([z for z in ZONES if z not in ("head", "hand", "foot")]); used = sorted({i for f in full.f for i in f}); at = {j: i for i, j in enumerate(used)}; m = Mesh(); m.v = [full.v[i] for i in used]; m.w = [full.w[i] for i in used]; m.f = [tuple(at[i] for i in f) for f in full.f]; m.a = full.a
-    import sdf
-    for q, n in enumerate((5200, 2000, 640, 170)):
-        s = sdf.reduce(m, n); s.add(body.hand(q)).add(body.barefoot(q)); C = [np.mean([s.v[i] for i in f], axis=0) for f in s.f]; rg = [base.region(int(np.argmax(np.sum([s.w[i] for i in f], axis=0)))) for f in s.f]; zn = [base.zone_of(c, r) for c, r in zip(C, rg)]; s.a = [("skin", 1.0, r) for r in rg]; pk.part("skin", s, q, uv=body.cloth_uv, zone=[z if z != "head" else "neck" for z in zn]); print("  skin", q, len(s.f), flush=True)
-    # the face
-    X0 = head.places({}); uv = head.net_uv(); tri, slot = [], []
-    for f, sl, r in head.NET.faces:
-        for i in range(1, len(f) - 1): tri.append((f[0], f[i], f[i + 1])); slot.append(SI[sl])
-    ids = lambda pre, k=None: [i for i, kd in enumerate(head.NET.kind) if kd[0] == pre and (k is None or kd[1] == k)]; q = lambda a: np.clip(np.round(np.asarray(a) / 1.6 * 32767), -32768, 32767).astype("<i2")
-    fx = dict(n=len(X0), p=pk.put(q(X0)), uv=pk.put(np.array(uv, "<f4")), t=len(tri), i=pk.put(np.array(tri, "<u2")), s=pk.put(np.array(slot, "u1")), sets={})
-    for grp, sets in (("face", head.FACE_SHAPES), ("nose", head.NOSES), ("eyes", head.EYES), ("mouth", head.MOUTHS), ("who", head.WHO), ("x", head.FACES)):
-        for k, P in sets.items():
-            if not P: continue
-            D = head.places(P) - X0; live = np.where(np.abs(D).max(axis=1) > 4e-4)[0]; top = max(float(np.abs(D).max()), 1e-6); fx["sets"][grp + ":" + k] = [len(live), round(top, 5), pk.put(live.astype("<u2")), pk.put(np.round(D[live] / top * 127).astype("i1"))]
-    fx["lids"] = [[ids(e, k) for k in range(7)] for e in ("eL", "eR")]; fx["balls"] = [ids("bL"), ids("bR")]; fx["lips"] = [ids("m", k) for k in range(8)]; fx["teeth"] = [ids("tu"), ids("tl")]; fx["ballR"] = [head.BASE["ball"], head.BASE["eye_x"], head.BASE["eye_y"], head.BASE["ball_z"]]; fx["open"] = {k: round((P.get("eye_up", b_["eye_up"]) + .8 * P.get("eye_lo", b_["eye_lo"])) / (1.8 * .0305), 3) for b_ in (head.BASE,) for k, P in head.EYES.items()}; fx["bridge"] = {k: round(float(head.places(P)[head.NET.id[("g", head.RW[.488], head.C0)]][2] - X0[head.NET.id[("g", head.RW[.488], head.C0)]][2]) * base.HEAD_K, 4) for k, P in head.NOSES.items()}; pk.extra["mark"] = {k: r4(v) for k, v in B.mark.items()}; pk.extra["face"] = fx
-    put = lambda p: base.head_at(p - V3(0, CHIN, 0))
-    for k in ("normal", "small", "big", "long"):
-        for lv in range(3): e = head.ear(lv, "ear" if k == "normal" else k); e.v = [put(p) for p in e.v]; e.bone("head"); pk.part("ears:" + k, e, lv, uv=lambda p, a, c: (p[2] * .3, p[1] * .3))
-    for lv in (2, 3): h, fu = head.far_head(lv); P = list(h.v); h.v = [put(p) for p in h.v]; back = {tuple(np.round(a, 5)): b for a, b in zip(h.v, P)}; pk.part("farhead", h, lv, uv=lambda p, a, c: fu(back[tuple(np.round(p, 5))], a, (c - V3(0, CHIN, -.015)) / base.HEAD_K + V3(0, CHIN, 0)), noao=True); print("  far head", lv, len(h.f))
-    print("written kB", [round(x / 1024) for x in pk.write()], "face sets", len(fx["sets"]))
+    # Skin: only the zones that some garment leaves free (chest, belly and hips are always covered and stay out of the app). The neck runs on under the edge of the face, a little inside.
+    free = [z for z in ZONES if z not in ("head", "chest", "belly", "hips")]; ids = [i for i, z in enumerate(B.zone) if z in free and B.reg[i] not in ("head", "ear")]; on = {i for k in ids for i in B.F[k]}; rim = {int(N.src[i]) for i in N.rim}; n0 = len(N.src)
+    row = [i for i, f in enumerate(B.F) if B.reg[i] == "head" and any(j in rim for j in f)]; more = {j for i in row for j in B.F[i]}; row2 = [i for i, f in enumerate(B.F) if B.reg[i] == "head" and i not in row and any(j in more for j in f)]; ids += row + row2; nr = B.as_mesh().normals(); V = B.V.copy(); inside = {j for i in row + row2 for j in B.F[i]} - rim; V[sorted(inside)] -= np.array(nr)[sorted(inside)] * .010
+    used = sorted({i for k in ids for i in B.F[k]}); at = {j: i for i, j in enumerate(used)}; m = Mesh(); m.v = [V[i] for i in used]; m.w = [B.W[i] for i in used]; m.f = [tuple(at[i] for i in B.F[k]) for k in ids]; m.a = [("skin", 1.0, "hand" if B.zone[k] == "hand" else "foot" if B.zone[k] == "foot" else "neck" if k in set(row + row2) or B.reg[k] == "neck" else "skin") for k in ids]; m.orient(); rp = {tuple(np.round(B.V[i], 5)) for i in rim}
+    for q, (hand, foot, rest) in enumerate(((5200, 1700, 3400), (1700, 420, 1150), (420, 90, 380), (100, 40, 130))):
+        parts = []; s = Mesh()
+        for name, n in (("hand", hand), ("foot", foot), ("rest", rest)):
+            k = [i for i, a in enumerate(m.a) if (a[2] == name) or (name == "rest" and a[2] in ("neck", "skin"))]; u = sorted({i for j in k for i in m.f[j]}); t = {j: i for i, j in enumerate(u)}; w = Mesh(); w.v = [m.v[i] for i in u]; w.w = [m.w[i] for i in u]; w.f = [tuple(t[i] for i in m.f[j]) for j in k]; w.a = [m.a[j] for j in k]; s.add(sdf.reduce(w, n, keep=(lambda p: 1.0 if tuple(np.round(p, 5)) in rp else .0) if name == "rest" and q < 2 else None))
+        C = [np.mean([s.v[i] for i in f], axis=0) for f in s.f]; rg = [base.region(int(np.argmax(np.sum([s.w[i] for i in f], axis=0)))) for f in s.f]; zn = [base.zone_of(c, r) if a[2] != "neck" else ("neck" if dn(c[1]) > 4.93 else "collar") for c, r, a in zip(C, rg, s.a)]; zn = ["neck" if z == "head" else z for z in zn]; s.a = [("skin", 1.0, "torso" if r in ("neck", "head") else r) for r in rg]; pk.part("skin", s, q, uv=body.cloth_uv, zone=zn); print("  skin", q, len(s.f), flush=True)
+    # the face: level 0 and level 1 use the same points
+    X0 = head.X0; T0, ghost = head.triangles(0); T1, _ = head.triangles(1); q = lambda a: np.clip(np.round(np.asarray(a) / 1.6 * 32767), -32768, 32767).astype("<i2"); ro, sh = head.surface(); h = Mesh(); h.v = [x for x in X0]; h.f = [f for f, s in T0 if s != "lash"]; h.a = [("skin", 1, "")] * len(h.f); h.w = [W(head=1)] * len(X0); nn = np.array(h.normals()); ao = bake_ao(h, nn, dist=.16, strength=.62); ao[[i for b in N.balls for i in b]] = 1
+    F0 = [t for t in T0 if t[1] != "lash"] + [t for t in T0 if t[1] == "lash"]; F1 = [t for t in T1 if t[1] != "lash"] + [t for t in T1 if t[1] == "lash"]; tri = lambda T: pk.put(np.array([f for f, _ in T] + [f for f, _ in ghost], "<u2")); sl = np.zeros(N.n, "u1")
+    for f, s in T0:
+        for i in f: sl[i] = SI[s] if s != "skin" or sl[i] == 0 else sl[i]
+    fx = dict(n=N.n, p=pk.put(q(X0)), uv=pk.put(np.array(head.net_uv(), "<f4")), nk=pk.put(np.round(N.neck * 255).astype("u1")), ro=pk.put(np.round(ro * 255).astype("u1")), sh=pk.put(np.round(sh * ao * 255).astype("u1")), sl=pk.put(sl), i=[tri(F0), tri(F1)], t=[len(F0), len(F1)], ghost=len(ghost), sets={}, balls=[[b[0], len(b)] for b in N.balls])
+    for name in head.ALL:
+        D = head.moves(name); live = np.where(np.abs(D).max(axis=1) > 4e-4)[0]; top = max(float(np.abs(D).max()), 1e-6); fx["sets"][name] = [len(live), round(top, 5), pk.put(live.astype("<u2")), pk.put(np.round(D[live] / top * 127).astype("i1"))]
+    ln = head.lines(); fx.update(lids=[r4(l) for l in ln["lids"]], lip=r4(ln["lip"]), line=r4(ln["line"])); gap = lambda k: float(np.ptp(N.lids[0][:, 1]) + (head.moves("eyes:" + k)[N.top_lid].mean(axis=0)[1] - head.moves("eyes:" + k)[N.bot_lid].mean(axis=0)[1] if "eyes:" + k in head.ALL else 0)); fx["open"] = {k: round(max(.4, gap(k) / gap("almond")), 3) for k in head.EYES}; fx["bridge"] = {k: round(float(head.moves("nose:" + k)[B.bridge][2]) * base.HEAD_K, 4) if "nose:" + k in head.ALL else 0 for k in head.NOSES}; pk.extra["face"] = fx
+    # the head of people far away: one piece with the body
+    F = head.far_faces() + [f for f, s in N.faces if s == "eye"]; used = sorted({i for f in F for i in f}); at = {j: i for i, j in enumerate(used)}; uv = head.net_uv(); fl = X0.copy(); h = Mesh(); h.v = [base.head_at(fl[i]) for i in used]; h.w = [np.maximum(0, W(head=1) * (1 - N.neck[i]) + W(neck=1) * N.neck[i]) for i in used]; h.f = [tuple(at[i] for i in f) for f in F]; h.a = [("skin", 1.0, "head")] * len(F)
+    for lv, n in ((2, 620), (3, 170)):
+        r = sdf.reduce(h, n); pk.part("farhead", r, lv, uv=lambda p, a, c: head.pic((np.array(p) - head.O) / base.HEAD_K), noao=True); print("  far head", lv, len(r.f))
+    print("written kB", [round(x / 1024) for x in pk.write()], "face sets", len(fx["sets"]), "triangles", fx["t"])
 
 def build_clips():
     import clips, rig

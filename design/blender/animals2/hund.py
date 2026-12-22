@@ -1,3 +1,4 @@
+# 2026-12-22: hind legs changed at the user's wish (nothing may hang under the tail); keep the back of the thigh one clean line.
 # The dog („der Hund“): a friendly medium town dog with a soft coat, drop ears and a feathered tail. Shoulder height 0.56 m.
 from rig import *
 SCALE = 0.56; SIZE = (512, 680)
@@ -24,12 +25,12 @@ def solids():
     s.add(cap(J["f1"], J["f2"], .054, .040, ((1, 0, 0), .8)), "f1L", .035, "fleg", (0, -1, -.3))
     s.add(cap((.097, .315, .130), (.092, .15, .163), .0375, .0205), "f2L", .022, "fleg", (0, -1, 0)); s.add(ell((.097, .318, .112), (.018, .024, .02)), "f2L", .02, "fleg", (0, -1, -.2))
     s.add(ell((.090, .134, .167), (.0225, .025, .0225)), "f3L", .014, "fleg", (0, -1, 0)); s.add(cap((.090, .125, .168), (.090, .05, .188), .0195, .0205, ((1, 0, 0), 1.12)), "f3L", .012, "fleg", (0, -1, .1))
-    s.add(ell((.091, .028, .202), (.031, .027, .043)), "f4L", .014, "paw", (0, -.3, 1)); toes(s, (.092, 0, .236), (.06, 0, 1), "f4L", 4, .0155, (.0112, .0175, .021))
+    s.add(ell((.091, .028, .202), (.031, .027, .043)), "f4L", .014, "paw", (0, -.3, 1)); toes(s, (.092, 0, .236), (.06, 0, 1), "f4L", 4, .0138, (.0108, .0165, .024), .0075)
     # hind leg: thigh, stifle, second thigh, hock with its tendon, pastern, paw
-    s.add(cap((.074, .445, -.205), (.094, .325, -.142), .080, .053, ((1, 0, 0), .60)), "h1L", .045, "hleg", (0, -1, -.35)); s.add(ell((.082, .395, -.262), (.036, .075, .042)), "h1L", .04, "hleg", (0, -1, -.3))
+    s.add(cap((.074, .445, -.205), (.094, .325, -.142), .080, .053, ((1, 0, 0), .60)), "h1L", .045, "hleg", (0, -1, -.35)); s.add(tube([(0.062, 0.472, -0.246), (0.076, 0.4, -0.236), (0.087, 0.325, -0.212), (0.091, 0.255, -0.226)], [0.042, 0.043, 0.034, 0.021], flat=((1, 0, 0), 0.8)), "h1L", 0.035, "hleg", (0, -1, -.15)) # back of the thigh: one line from the seat bone to the hock, nothing may hang here
     s.add(cap(J["h2"], (.091, .178, -.292), .045, .0215, ((1, 0, 0), .85)), "h2L", .03, "hleg", (0, -1, -.4)); s.add(cap((.091, .27, -.235), (.090, .176, -.322), .018, .0115), "h2L", .02, "hleg", (0, -1, -.4))
     s.add(ell((.090, .166, -.308), (.0175, .021, .021)), "h3L", .012, "hleg", (0, -1, 0)); s.add(cap((.090, .158, -.306), (.090, .05, -.287), .0185, .0195, ((1, 0, 0), 1.05)), "h3L", .012, "hleg", (0, -1, .1))
-    s.add(ell((.091, .027, -.270), (.030, .026, .042)), "h4L", .014, "paw", (0, -.3, 1)); toes(s, (.092, 0, -.237), (.06, 0, 1), "h4L", 4, .015, (.0110, .017, .020))
+    s.add(ell((.091, .027, -.270), (.030, .026, .042)), "h4L", .014, "paw", (0, -.3, 1)); toes(s, (.092, 0, -.237), (.06, 0, 1), "h4L", 4, .0134, (.0105, .016, .023), .0075)
     # tail
     s.add(tube([(0, .512, -.270), (0, .482, -.360), (0, .435, -.445), (0, .400, -.535), (0, .402, -.620)], [.036, .030, .030, .026, .008], flat=((1, 0, 0), .85)), along((0, -.15, -1), [("tail1", -9), ("tail2", .315), ("tail3", .425)], .03), .03, "tail", (0, -.35, -1))
     # head: skull, stop, muzzle, cheeks, lips
@@ -64,7 +65,7 @@ for k in "fh": GAIN[k + "sole"] = .5; GAIN[k + "legi"] = .85
 def shag(P):
     """Where the coat is long: breast, neck, breeches, tail, belly."""
     x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
-    return np.clip(ss(.12, .26, z) * ss(.30, .36, y) * ss(.70, .62, y) + ss(-.17, -.27, z) * ss(.24, .32, y) + .8 * ss(.36, .29, y) * ss(.27, .30, y) * ss(.2, .1, np.abs(z)) + ss(-.33, -.38, z) * ss(.33, .36, y), 0, 1)
+    return np.clip(ss(.12, .26, z) * ss(.30, .36, y) * ss(.70, .62, y) + 0.35 * ss(-.20, -.29, z) * ss(.22, .30, y) * ss(.49, .43, y) + .8 * ss(.36, .29, y) * ss(.27, .30, y) * ss(.2, .1, np.abs(z)) + ss(-.33, -.38, z) * ss(.33, .36, y), 0, 1)
 def paint(px):
     L = shag(px.p); hd = px.r("head", "muzzle"); short = np.clip(hd + px.r("paw") + ss(.24, .14, px.y), 0, 1); nose = ss(.35, .75, px.r("nose")); ear = px.r("ear")
     ln = .022 + .034 * L - .010 * short + .012 * ear; h, s, tip = fur(px, .0034, .024, .0010, ln, ln * .26, ln * .31, .0011, 3, np.clip(1 - .75 * short, 0, 1))
@@ -80,7 +81,7 @@ def claws(px):
     for c in ((.092, 0, .236), (.092, 0, -.237)):
         f, u, l = frame((.06, 0, 1))
         for i in range(4):
-            q = i - 1.5; p = V(*c) + l * (q * .0155) - f * (abs(q) ** 1.6 * .004) + u * .010 + f * .0195; m = np.maximum(m, ss(.0062, .0042, np.linalg.norm((px.p - p) * [1.5, 1, .8], axis=1)))
+            q = i - 1.5; p = V(*c) + l * (q * .0137) - f * (abs(q) ** 1.6 * .004) + u * .010 + f * .0195; m = np.maximum(m, ss(.0062, .0042, np.linalg.norm((px.p - p) * [1.5, 1, .8], axis=1)))
     return m
 def feat(v):
     """Which feature colour: 1 nose, lips and lids, 2 pads and claws."""

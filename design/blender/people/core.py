@@ -33,7 +33,7 @@ for s, k in (("L", 1), ("R", -1)):
 # Clothes, folds and skin zones are cut on "pattern" heights, which mean the same place on every body:
 #   ankle .27, knee 1.64, crotch 2.84, waistband 3.46, waist 3.62, chest 4.30, armhole 4.30-4.72, foot of the neck 4.85, under the chin 5.20
 # and on distances along the arm: elbow 1.10, wrist 2.02. up/dn turn a pattern height into the body's and back, ua/da the same along the arm.
-_PAT = np.array([(-1, -1), (0, 0), (.27, .25), (1.64, 1.755), (2.84, 2.745), (3.10, 3.00), (3.46, 3.56), (3.62, 3.80), (4.08, 4.16), (4.30, 4.42), (4.72, 4.885), (4.85, 4.985), (4.92, 5.035), (5.02, 5.095), (5.20, 5.20), (7, 7)]); _PAR = np.array([(-1, -1), (0, 0), (1.10, UPPER), (2.02, UPPER + FORE), (3, UPPER + FORE + .98)])
+_PAT = np.array([(-1, -1), (0, 0), (.27, .25), (1.64, 1.755), (2.84, 2.69), (3.10, 3.00), (3.46, 3.56), (3.62, 3.80), (4.08, 4.16), (4.30, 4.42), (4.72, 4.885), (4.85, 4.985), (4.92, 5.035), (5.02, 5.095), (5.20, 5.20), (7, 7)]); _PAR = np.array([(-1, -1), (0, 0), (1.10, UPPER), (2.02, UPPER + FORE), (3, UPPER + FORE + .98)])
 up = lambda y: float(np.interp(y, _PAT[:, 0], _PAT[:, 1])); dn = lambda y: float(np.interp(y, _PAT[:, 1], _PAT[:, 0])); ua = lambda d: float(np.interp(d, _PAR[:, 0], _PAR[:, 1])); da = lambda d: float(np.interp(d, _PAR[:, 1], _PAR[:, 0]))
 # The foot: the line through the middle of the sole (x per z) and its half width, for shoes.
 FOOT = np.array([(-.21, .365, .060), (-.12, .381, .085), (-.04, .390, .107), (.04, .396, .118), (.20, .414, .136), (.36, .408, .160), (.52, .410, .152), (.60, .393, .121), (.69, .356, .055)]); foot_x = lambda z: np.interp(z, FOOT[:, 0], FOOT[:, 1])

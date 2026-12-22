@@ -102,6 +102,10 @@ class Net:
         q = X0 + M - c; d = np.linalg.norm(q, axis=1); w = np.array([i for i in list(s.nb) + s.lash if abs(M[i]).max() > .002 and d[i] < r * 1.035 and q[i, 2] > 0], int)
         if len(w): M[w] += q[w] / d[w][:, None] * (r * 1.035 - d[w])[:, None]
         return M
+    @property
+    def top_lid(s): c = s.eye_c[0]; r = s.lids[0][7]; return sorted((i for i in s.nb if X0[i, 2] > c[2]), key=lambda i: np.linalg.norm(X0[i] - r))[:3]
+    @property
+    def bot_lid(s): c = s.eye_c[0]; r = s.lids[0][21]; return sorted((i for i in s.nb if X0[i, 2] > c[2]), key=lambda i: np.linalg.norm(X0[i] - r))[:3]
     def low_lid(s, k): return float(np.min(s.lids[k][:, 1]))
     def _features(s):
         """Where eyes, lips, nose lie on this head, as lines of points: the painter needs them."""

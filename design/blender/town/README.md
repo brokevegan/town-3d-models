@@ -19,6 +19,13 @@ an iPhone 16 Pro Max. All designs are our own.
 
 Ask the lead for a missing kit part, a new sign or a new plant; until then put a small helper into your own file.
 
+## Building (new since 2026-12-22, 5:15 PM)
+
+`sh design/blender/town/queue.sh design/blender/town/build.py <id>` runs on this laptop if nobody is waiting, otherwise on GitHub's machines (up to 12 jobs
+at once, about 80 s each including the start). The files are copied into the project by themselves and `index.json` is joined, not overwritten. So several
+builds may be started side by side. Only scripts are sent: a job sees this folder, but not `work/` or other ignored folders; what a build needs must be made by
+the build. Never write a personal name, an e-mail address or a folder of this computer into a script: the repository is public.
+
 ## Units and frame
 
 - 1 unit = 1 town cell = about 2.6 m. x right, y up, z towards the viewer. **The front of every building is +z**, the origin is the
@@ -87,8 +94,8 @@ The whole picture may have 150 draw calls and 700,000 triangles with shadows. `p
 
 ## Making and looking
 
-1. `python design/blender/run.py design/blender/town/build.py <id> [<id> ...]` (also `group:<name>`, `all`, `index`). A building takes about 10 seconds. Exit code 75: other jobs kept the queue busy;
-   `sh design/blender/town/queue.sh design/blender/town/build.py <id>` tries again by itself. Start it in the background and write on meanwhile; one waiting job per designer.
+1. `sh design/blender/town/queue.sh design/blender/town/build.py <id> [<id> ...]` (also `group:<name>`, `all`, `index`). A building takes about 10 seconds. Exit code 75: not finished yet, see above;
+   Start builds in the background and write on meanwhile.
 2. The dev server runs at http://localhost:8765. Open `design/assets-test.html?bare=1&still=1&scene=new&id=<id>` in **your own** Browser tab and close the tab when you are not looking.
 3. Pictures: start `node design/blender/town/saver.mjs design/shots` once (port 8791; if it already answers, use it). Then in the page: `await T.four("cafe", { level: 1 }, "town2-<name>-cafe.jpg")`
    gives four views: from the street at eye level, close to the door, from the side, and the build view, in the light of the game (`js/town/gfx.js`; `&gfx=0` in the address: a plain light). `T.look(px, py, pz, tx, ty, tz, fov)` with `T.shot(name)` for any other view, `T.street()` for the street scene.

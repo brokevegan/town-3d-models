@@ -74,12 +74,14 @@ def cage(B=None, torso=(), neck=(), arms=None, legs=None, off=0.03, aoff=None, l
             prev = [hi[0], hi[1], mi[1], lo[1], lo[0], lo[11], mi[11], hi[11]] if s == "L" else [hi[6], hi[5], mi[5], lo[5], lo[6], lo[7], mi[7], hi[7]]; mm = V3(1 if s == "L" else -1, 1, 1)
             for d in arms: r = m.ring([p * mm for p in (B.arm(d, aoff(d)) if B else arm_ring(d, aoff(d)))], arm_w(d, s)); m.bridge(*((r, prev) if s == "L" else (prev, r)), slot=arm_slot or slot, reg="arm" + s); prev = r
     if legs:
-        bot = R[0]; cr = m.vert(V3(0, crotch - off(crotch) * .3, -.03), W(hips=.7, legL=.15, legR=.15))
+        bot = R[0]; cr = m.vert(V3(0, (up(crotch) if B else crotch) - off(crotch) * .3, -.03), W(hips=.7, legL=.15, legR=.15))
         for s in sides:
             prev = [bot[0], bot[1], bot[2], bot[3], cr, bot[9], bot[10], bot[11]] if s == "L" else [bot[6], bot[5], bot[4], bot[3], cr, bot[9], bot[8], bot[7]]; mm = V3(1 if s == "L" else -1, 1, 1)
             for y in legs: r = m.ring([p * mm for p in (B.leg(y, loff(y)) if B else leg_ring(y, loff(y), cx=legcx, z=legz))], leg_w(y, s)); m.bridge(*((r, prev) if s == "L" else (prev, r)), slot=leg_slot or slot, reg="leg" + s); prev = r
     m.rings = R; m.ys = ys
+    if B: m.weigh(lambda p: B.weights(p, SKIN))
     return m
+SKIN = ("torso", "neck", "armL", "armR", "legL", "legR", "handL", "handR", "footL", "footR")
 
 ARM_ROWS = [.04, .20, .46, .76, .98, 1.10, 1.22, 1.46, 1.76, 2.02]
 LEG_ROWS = [2.62, 2.26, 1.90, 1.74, 1.62, 1.48, 1.14, .74, .40, .24]
@@ -87,10 +89,10 @@ def cloth_uv(p, a, fc):
     """Cloth coordinates in head units: round the body or limb (0 = front middle, or the outside of an arm), and along it."""
     reg = a[2]; un = lambda a0, ac: a0 + round((ac - a0) / (2 * math.pi)) * 2 * math.pi
     if reg[:3] == "arm":
-        s = 1 if reg[3] == "L" else -1; rel = lambda q: V3(q[0] * s, q[1], q[2]) - SH; q, c = rel(p), rel(fc); up = V3(1, 1, 0) / math.sqrt(2); an = lambda r: math.atan2(r[2], np.dot(r, up)); return (un(an(q), an(c)) * .15, 4.6 - np.dot(q, ARM_DIR))
+        s = 1 if reg[3] == "L" else -1; rel = lambda q: V3(q[0] * s, q[1], q[2]) - SH; q, c = rel(p), rel(fc); up = V3(1, 1, 0) / math.sqrt(2); an = lambda r: math.atan2(r[2], np.dot(r, up)); return (un(an(q), an(c)) * .15, 4.6 - da(np.dot(q, ARM_DIR)))
     if reg[:3] == "leg":
-        s = 1 if reg[3] == "L" else -1; an = lambda r: math.atan2(r[0] * s - .255, r[2] + 1e-9); return (un(an(p), an(fc)) * .22, p[1])
-    an = lambda r: math.atan2(r[0], r[2] + 1e-9); return (un(an(p), an(fc)) * .45, p[1])
+        s = 1 if reg[3] == "L" else -1; an = lambda r: math.atan2(r[0] * s - .361, r[2] + 1e-9); return (un(an(p), an(fc)) * .22, dn(p[1]))
+    an = lambda r: math.atan2(r[0], r[2] + 1e-9); return (un(an(p), an(fc)) * .45, dn(p[1]))
 
 # ---------- skin pieces ----------
 def skin_neck(lod):
