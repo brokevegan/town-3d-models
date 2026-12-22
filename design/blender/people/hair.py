@@ -41,7 +41,7 @@ class Hair:
         if not hasattr(s.B, "_ar"):
             M = np.zeros((41, 48)); T = s.B.tree(("head", "neck", "torso"))[0]
             for j in range(41):
-                for i in range(48): t = 2 * pi * i / 48; d = V3(math.sin(t), 0, math.cos(t)); h = T.ray_cast(Vector(V3(0, CHIN + .6 - .04 * j, s.AX) + d * 1.1), Vector(-d), 1.1); M[j, i] = 1.1 - h[3] if h[0] is not None else .12
+                for i in range(48): t = 2 * pi * i / 48; d = V3(math.sin(t), 0, math.cos(t)); h = T.ray_cast(Vector(V3(0, CHIN + .6 - .04 * j, s.AX) + d * 2), Vector(-d), 2); M[j, i] = 2 - h[3] if h[0] is not None else .12
             for _ in range(2): M = np.maximum(M, (np.roll(M, 1, 1) + np.roll(M, -1, 1) + M) / 3)
             s.B._ar = M
         return s.B._ar
@@ -59,7 +59,10 @@ class Hair:
     def lay(s, root, way, long=.3, lift=(.006, .035), n=6, bend=0.0):
         """A lock lying on the head, from root in direction way."""
         u = s._u(root); w = np.array(way, float); P = [s._on(u, lift[0])]; R = np.linalg.norm(P[0] - s.B.SC)
-        for i in range(n): t = w - u * np.dot(w, u); t = unit(t) if np.linalg.norm(t) > 1e-6 else V3(0, 0, -1); t = unit(t + np.cross(u, t) * bend * (i + 1) / n); u = unit(u + t * long / n / R); w = t; P.append(s._on(u, lerp(*lift, smooth(0, 1, (i + 1) / n))))
+        for i in range(n):
+            if P[-1][1] < s.B.SC[1] - .16:   # below the ears the head is a neck: go straight down round it
+                p = P[-1]; a = math.atan2(p[0], p[2] - s.AX) + way[0] * long / n * .5; y = p[1] - long / n; k = lerp(*lift, smooth(0, 1, (i + 1) / n)); r = s.around(a, y - CHIN) + k; r0 = math.hypot(p[0], p[2] - s.AX); r = max(r, lerp(r0, r, .75)); P.append(V3(math.sin(a) * r, y, s.AX + math.cos(a) * r)); continue
+            t = w - u * np.dot(w, u); t = unit(t) if np.linalg.norm(t) > 1e-6 else V3(0, 0, -1); t = unit(t + np.cross(u, t) * bend * (i + 1) / n); u = unit(u + t * long / n / R); w = t; P.append(s._on(u, lerp(*lift, smooth(0, 1, (i + 1) / n))))
         return P
     def drop(s, P, end, lift=.05, close=.6, drift=0.0, curl=0.0, step=.075):
         """Hangs on from the last point. end: body units above the chin; close: how much it is drawn to the neck; curl: the tips turn in."""
@@ -105,7 +108,7 @@ def shoulder(H, q):
     r = H.r; ln = hairline(); H.under(ln, tone=.72); H.meta["noears"] = 1; m = [1.0, .42, .5, .4][q]; k_ = [1, 1.75, 1.5, 1.6][q]; wd = lambda w: (lambda t: w * k_ * lerp(.80, 1, smooth(0, .25, t)) * lerp(1, .62, smooth(.72, 1, t))); px = .15
     end = lambda t: lerp(-.50, -.40, smooth(2.9, 2.0, abs(t))) if abs(t) > 1.9 else lerp(-.30, -.48, smooth(1.5, 1.05, abs(t)))
     for y, c, lift, tn in ((.22, 15, .022, .66), (.40, 17, .034, .72)):     # the nape, hidden but dense
-        for i in range(int(c * m)): t = pi + lerp(-1.45, 1.45, (i + r.uniform(.2, .8)) / int(c * m)); H.card(H.drop(H.lay((t, max(y, ln(t) + .03)), (0, -1, 0), .16, (.004, lift), 3), end(wrap(t)) + r.uniform(-.05, .06), lift, close=.8), wd(.150), tone=tn)
+        for i in range(int(c * m)): t = pi + lerp(-1.45, 1.45, (i + r.uniform(.2, .8)) / int(c * m)); H.card(H.drop([H.B.on_head(t, max(y, ln(t) + .03), .008)], end(wrap(t)) + r.uniform(-.05, .06), lift, close=.8), wd(.150), tone=tn)
     c = int(23 * m)
     for lift, tn, sh in ((.042, .84, 0), (.058, .95, .5), (.072, 1.05, .25)):     # three layers from the parting
         for sd in (1, -1):
