@@ -1,0 +1,10 @@
+saved town-m-ashlar.webp 1024 1024 139 KB
+saved town-r-ashlar.webp 1024 1024 129 KB
+ready: ashlar, computed, mean colour #C3B79B, 5.5 s
+saved town-m-brick.webp 1024 1024 261 KB
+saved town-r-brick.webp 1024 1024 87 KB
+ready: brick, photo, mean colour #95614D, 0.6 s
+small sheets not made (some surfaces are not here): run  materials.py sheets  where all are
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

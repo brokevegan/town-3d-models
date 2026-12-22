@@ -1,0 +1,12 @@
+{
+ "name": "town-materials-ashlar-brick-6ccb2",
+ "id": "1797983014",
+ "exit": 0,
+ "seconds": 21,
+ "files": [
+  "js/town/assets/town-m-brick.webp",
+  "js/town/assets/town-r-brick.webp",
+  "js/town/assets/town-r-ashlar.webp",
+  "js/town/assets/town-m-ashlar.webp"
+ ]
+}
