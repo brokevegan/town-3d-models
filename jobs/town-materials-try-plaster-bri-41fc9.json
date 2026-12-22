@@ -1,0 +1,12 @@
+{
+ "id": "1797982156",
+ "script": "design/blender/town/materials.py",
+ "args": [
+  "--try",
+  "plaster",
+  "brick",
+  "soil",
+  "gravel",
+  "grass"
+ ]
+}

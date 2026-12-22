@@ -516,8 +516,9 @@ class Kit:
                 for q in range(nc):
                     f = [(x0 + (x1 - x0) * q / nc, t0), (x0 + (x1 - x0) * (q + 1) / nc, t0), (x2 + (x3 - x2) * (q + 1) / nc, t1), (x2 + (x3 - x2) * q / nc, t1)]; k.poly([PT(x, t, step * .6) for x, t in f], [(x / S + base / gx, (t * rows / gy) + 3) for x, t in f], color, surf, n)
         else:
-            nc = max(3, round(Wd / .35)); ex, ey_ = edges(.004), edges(.996)   # dark boards just under the tiles, so that no light falls through the joints
-            for q in range(nc): k.poly([PT(ex[0] + (ex[1] - ex[0]) * q / nc, .004, -.007), PT(ex[0] + (ex[1] - ex[0]) * (q + 1) / nc, .004, -.007), PT(ey_[0] + (ey_[1] - ey_[0]) * (q + 1) / nc, .996, -.007), PT(ey_[0] + (ey_[1] - ey_[0]) * q / nc, .996, -.007)], [(0, 0), (.3, 0), (.3, .3), (0, .3)], "#2A2320", "planks", n)
+            nc, nr = max(2, math.ceil(Wd / .28)), max(1, math.ceil(Ht / .28)); K = [.004 + .992 * j / nr for j in range(nr + 1)]; E_ = [edges(t) for t in K]; at_ = lambda q, j: PT(E_[j][0] + (E_[j][1] - E_[j][0]) * q / nc, K[j], -.011)
+            for q in range(nc):   # dark boards just under the tiles, so that no light falls through the joints
+                for j in range(nr): k.poly([at_(q, j), at_(q + 1, j), at_(q + 1, j + 1), at_(q, j + 1)][:3 if abs(E_[j + 1][1] - E_[j + 1][0]) < 1e-4 else 4], [(0, 0), (.3, 0), (.3, .3), (0, .3)][:3 if abs(E_[j + 1][1] - E_[j + 1][0]) < 1e-4 else 4], "#2A2320", "planks", n)
             for r in range(rows):
                 t0, t1 = r / rows, (r + 1) / rows; (x0, x1), (x2, x3) = edges(t0), edges(t1); row = R0 - r; sh = (row % 2) * .5 if surf == "rooftile" else 0; vb, vt = -(row + 1) / gy, -row / gy; w = tw if surf == "rooftile" else tw * 1.5; off = -((base + sh) % 1) * tw
                 lo, hi = min(x0, x2), max(x1, x3); i0 = math.floor((lo + sh * tw) / w); i1 = math.ceil((hi + sh * tw) / w)
@@ -537,7 +538,7 @@ class Kit:
     def gable(k, L, W, y, rise, color, over=.12, ends=.10, ridge="x", x=0, z=0, thick=.026, barge="#E9E0CC", rafters="#6E503A", sag=.030, caps=True, gutter=True, pipes=(), surf="rooftile", rafter_gap=.17):
         """A gable roof. L: length along the ridge, W: width across it (of the walls below), y: top of the walls."""
         with k.at(x, y, z, ry=0 if ridge == "x" else math.pi / 2):
-            hw = W / 2; s = rise / hw; ov = over; lx = L / 2 + ends; ey = -ov * s; ez = hw + ov; k.sags.append((k.m, lx, rise, sag, y + ey)); bs = "painted" if barge and lum(barge) > .3 else "timber"
+            hw = W / 2; s = rise / hw; ov = over; lx = L / 2 + ends; ey = -ov * s; ez = hw + ov; k.sags.append((k.m, lx, rise, sag, ey)); bs = "painted" if barge and lum(barge) > .3 else "timber"
             for f in (1, -1):
                 with k.at(ry=0 if f > 0 else math.pi):
                     k.slope((-lx, ey, ez), (lx, ey, ez), (lx, rise, 0), (-lx, rise, 0), color, thick, surf); n = norm((0, hw, rise))
@@ -580,7 +581,7 @@ class Kit:
         """A hipped roof (ridge 0: a pyramid)."""
         with k.at(x, y, z, ry=ry):
             lx, lz, r = L / 2 + over, W / 2 + over, ridge / 2; A_, B_, C_, D_ = (-lx, 0, lz), (lx, 0, lz), (lx, 0, -lz), (-lx, 0, -lz); P, Q = (-r, rise, 0), (r, rise, 0); o = dict(hidden_under=True, edge=False, surf=surf)
-            k.slope(A_, B_, Q, P, color, thick, **o); k.slope(C_, D_, P, Q, color, thick, **o); k.slope(B_, C_, Q, Q, color, thick, **o); k.slope(D_, A_, P, P, color, thick, **o); k.sags.append((k.m, lx, rise, .012, y))
+            k.slope(A_, B_, Q, P, color, thick, **o); k.slope(C_, D_, P, Q, color, thick, **o); k.slope(B_, C_, Q, Q, color, thick, **o); k.slope(D_, A_, P, P, color, thick, **o); k.sags.append((k.m, lx, rise, .012, 0))
             k.poly([D_, C_, B_, A_], [(p[0] / .8, p[2] / .8) for p in (D_, C_, B_, A_)], OLDWOOD, "planks")
             if fascia: k.box(2 * lx - .02, .055, 2 * lz - .02, fascia, 0, -.034, 0, hide="+y", keep=True)
             u = thick * .8
