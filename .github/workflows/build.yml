@@ -1,0 +1,55 @@
+# Runs the jobs that a push added to jobs/, or that came inside bundle.zip (one machine per job), and keeps each result on the branch "results".
+name: build models
+on:
+  push:
+    branches: [main]
+    paths: ["jobs/**", "bundle.zip"]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 2 }
+      - name: Unpack
+        run: if [ -f bundle.zip ]; then unzip -qo bundle.zip; fi
+      - id: list
+        run: python3 ci/plan.py >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    if: needs.plan.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unpack
+        run: if [ -f bundle.zip ]; then unzip -qo bundle.zip; fi
+      - name: Keep the free source files between runs
+        uses: actions/cache@v6
+        with:
+          path: design/blender/src
+          key: sources-${{ hashFiles('ci/sources.json', 'ci/sources.py') }}
+      - name: Free source files
+        run: python3 ci/sources.py
+      - name: Blender
+        run: sudo snap install blender --channel=5.3/stable --classic || sudo snap install blender --classic
+      - name: Run the job
+        env:
+          JOB: ${{ matrix.job }}
+          BLENDER: /snap/bin/blender
+        run: python3 ci/run_job.py "$JOB"
+      - name: Keep the result
+        if: always()
+        env:
+          JOB: ${{ matrix.job }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/keep.sh "$JOB"

@@ -1,0 +1,108 @@
+# Town models: how they are made
+
+Buildings, trees, plants and street furniture of the town game town. Everything is a Python script: no hand-made files, no
+downloaded models. The look: realistic materials and shapes a craftsman could have built, friendly German small town, tuned for
+an iPhone 16 Pro Max. All designs are our own.
+
+## Files
+
+| File | What it does | Who changes it |
+|---|---|---|
+| `kit.py` | the modelling kit: walls, windows, doors, roofs, beams, lamps, plants | lead only |
+| `registry.py`, `build.py`, `count.py` | list of models, builder, triangle counter | lead only |
+| `textures_layout.py`, `materials.py` | the tiling surfaces | lead only |
+| `foliage.py` | the sheet of leaves and plants | lead only |
+| `layout.py`, `art.py` | places on the two sheets, signs and windows (drawn as SVG, needs Inkscape) | lead only |
+| `models_core.py`, `models_trees.py`, `models_school.py` | the examples to copy: **bakery** (a shop with levels), **school** (a large house with a turret), **trees** | lead only |
+| `models_<name>.py` | one per designer: only your own group | the designer |
+| `heads/`, `work/` | written by the scripts | nobody |
+
+Ask the lead for a missing kit part, a new sign or a new plant; until then put a small helper into your own file.
+
+## Units and frame
+
+- 1 unit = 1 town cell = about 2.6 m. x right, y up, z towards the viewer. **The front of every building is +z**, the origin is the
+  middle of its plot on the ground.
+- People are 0.68 tall. Doors 0.72 to 0.78 high and 0.30 to 0.36 wide, storeys 0.90 to 1.00, window sills 0.40 to 0.46 above the floor,
+  benches 0.17, tables 0.28, counters 0.38, fences 0.30 to 0.40, street lamps 1.5, trees 2.0 to 3.1.
+- Keep the footprint (cells), the door side and the place of the walls of the old model with the same id (`js/town/models.js`). Heights are free.
+  A roof may hang over by 0.13; nothing solid may leave the plot, tree crowns may.
+- The player walks around at shoulder height and passes under the eaves: doors, signs, windows and roof edges are seen from 1 to 2.5 units away.
+
+## A model
+
+```python
+from registry import asset
+from kit import *
+
+@asset("cafe", 2, 2, "shops", seed=7, colors=dict(roof="#8A5640"))
+def cafe(k):
+    ...
+```
+
+`id` as in `js/town/catalog.js` (several shapes of one thing: `busch`, `busch2`, `busch3`; fields: `feld-weizen` with one level per growth
+stage). `colors` are the slots the player can repaint: `"wall"`, `"roof"`, `"door"`; use the slot name instead of a colour. Any slot or colour
+may carry a factor: `"leaf*0.9"`.
+
+The function runs three times: `k.lod` 0 near, 1 middle, 2 far (`k.near`, `k.far`). The kit already leaves small parts out, so mostly you write
+the model once. Use `if k.near:` for things only seen close up.
+
+**Colours are what the eye should see in even light.** Tinted surfaces (plaster, timber, planks, rooftile, shingle, painted, metal) take the colour
+exactly; stonewall, ashlar, brick, cobble, paving, bark, straw, grass, soil, gravel, rock have their own colours: give them `"#FFFFFF"`
+(or a light tint). Choose muted, natural colours; strong ones only for flowers, awnings and shutters.
+
+### The kit in short
+
+- Places: `with k.at(x, y, z, ry=...)`, `with k.on("+z", distance, middle)` to work on a wall (x along it, y up, z outwards).
+- Body: `k.plinth(w, d, h)`, `k.wall(x0, x1, y0, y1, colour, [openings], surf=, gable=(middle, top, half width), ground=)`, `k.quoins`, `k.timber(p, q)`
+  (half-timbering), `k.bare` (missing plaster), `k.gable`, `k.hip`, `k.dormer`, `k.chimney`.
+- Openings, put into the list of a wall: `k.win(x, y, w, h, look, trim=, shutters=, box="red", bars=(2, 2), arch=)`, `k.door(x, y, w, h, colour, kind="panel" | "board", ...)`.
+- Parts: `k.bar(p, q, w, h, colour, surf)` (beams, posts, boards: always better than `box` for long things), `k.box`, `k.plaque` (flat on a wall), `k.lathe` (turned),
+  `k.tube` (pipes, branches, rails), `k.ball`, `k.rock`, `k.mesh` (any sculpted shape with soft normals), `k.patch` (paving).
+- Things: `k.sign`, `k.bracketsign`, `k.awning`, `k.crate`, `k.heap`, `k.pot`, `k.bench`, `k.walllamp`, `k.flowerbox`, `k.plant`, `k.spray`, `k.tufts`, `k.seam` (weeds along the walls).
+- Levels: `with k.level(2):` shows from level 2 on, `k.level(1, 1)` only at level 1. An upgrade must be seen from the street: an extension, a dormer, a sign, a terrace.
+- Moving parts: `with k.part("fluegel", pivot):` then `k.anim("fluegel", "spin", "z", 0.5)`; kinds `spin`, `sway`, `bob`, and `free` (stands still until the game turns it, like the school bell). The leaf made by `k.door` is the part `door` already.
+- `with k.having(moss=1.5, dirt=1, finish="varnish")`: more or less moss and dirt, another shine (`satin`, `varnish`, `glass`, `iron`, `zinc`, `brass`, `wet`).
+
+Rubbed edges, dirt near the ground, rain streaks, moss, soft shadows in corners and the slight crookedness come from `build.py`; do not paint them. Never put a light direction into colours.
+
+### Anchors and walls (needed by the game)
+
+`k.anchor(kind, x, y, z, ry, ...)`, in the current place. `door` (made by `k.door`), `sign` (by `k.sign`), `smoke` (by `k.chimney`), `light` (by lamps),
+`seat` (by benches). Set by hand: `work` (where the shopkeeper stands; at least one), `queue` (where a customer waits, in front of the shop, facing it: `ry=math.pi`), `shelf` (goods on show), `read` (where somebody stands to read a noticeboard, facing it).
+In the game: `userData.anchors = { door: [{ p: [x, y, z], ry, lv, w, h, out }], ... }`; `lv` is the level from which it exists.
+
+`k.block(x0, x1, z0, z1)`: nobody can walk through here (`userData.blocks`). `k.plinth` and `k.bench` do it themselves; add blocks for sheds, ovens, wells, counters, tree trunks.
+Leave the way to the door, the queue and the seats free. Small things (pots, crates) need none.
+
+## Budgets (triangles near / middle / far)
+
+| | near | middle | far | file near + rest |
+|---|---|---|---|---|
+| building | 15,000 (at most 20,000 at level 1) | 3,000 (at most 4,000) | 400 (at most 700) | 180 + 60 KB |
+| tree | 5,000 | 1,200 | 150 | 50 + 20 KB |
+| prop, bush, crop cell | 1,000 | 300 | 60 | 10 + 5 KB |
+
+The whole picture may have 150 draw calls and 700,000 triangles with shadows. `python design/blender/run.py design/blender/town/count.py <id> 0` shows where the triangles of a model go.
+
+## Making and looking
+
+1. `python design/blender/run.py design/blender/town/build.py <id> [<id> ...]` (also `group:<name>`, `all`, `index`). A building takes about 10 seconds. Exit code 75: other jobs kept the queue busy;
+   `sh design/blender/town/queue.sh design/blender/town/build.py <id>` tries again by itself. Start it in the background and write on meanwhile; one waiting job per designer.
+2. The dev server runs at http://localhost:8765. Open `design/assets-test.html?bare=1&still=1&scene=new&id=<id>` in **your own** Browser tab and close the tab when you are not looking.
+3. Pictures: start `node design/blender/town/saver.mjs design/shots` once (port 8791; if it already answers, use it). Then in the page: `await T.four("cafe", { level: 1 }, "town2-<name>-cafe.jpg")`
+   gives four views: from the street at eye level, close to the door, from the side, and the build view, in the light of the game (`js/town/gfx.js`; `&gfx=0` in the address: a plain light). `T.look(px, py, pz, tx, ty, tz, fov)` with `T.shot(name)` for any other view, `T.street()` for the street scene.
+4. Judge hard, at eye level first: would it pass in a good mobile game? No visible boxes, cones, cylinders or flat empty walls. Does each side of the house have something to look at? Is the silhouette uneven?
+   Do things stand on the ground (plinth, weeds, paving) instead of ending on it? Then look at levels 2 and 3, lod `mid` and `far`, and hour 23 (`T.set("hour", 23)`).
+
+## How it reaches the game
+
+`js/town/assets3d.js` (lead only) loads `js/town/assets/town/index.json` and per model `<id>.bin` (middle and far) and `<id>.near.bin`. One material draws all solid parts from a texture array,
+so a building costs one draw call (plus one for its shadow), one for leaves and one for cut-outs (railings, wheels). Use cut-outs only where real bars would cost too much.
+
+Surfaces: `textures_layout.LAYERS`. Each surface is one height field in `materials.py`, from which colour, relief, roughness and crack shade are made
+(`town-m-<name>.webp`, `town-r-<name>.webp`). **Photo surfaces can replace them without touching a model:** put a public-domain set into `cc0/<name>/`
+(files with `color`/`diff`, `nor_gl`, `rough`, `ao` in their names; optional `crop.txt` with "x y size quarter-turns") and run `materials.py <name>`. The scale of a repeat, the number of boards or tiles
+(`grid`) and whether it is tinted stay in `textures_layout.py`; the roof tiles lie exactly on their picture, so set `grid` to what the photo shows.
+
+Nothing here depends on this computer except `art.py` (Inkscape) and `saver.mjs`; the finished sheets are stored, so a build elsewhere needs only Blender 5.3 and this folder.
