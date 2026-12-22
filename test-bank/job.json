@@ -1,0 +1,12 @@
+{
+ "name": "test-bank",
+ "id": "1797980841",
+ "exit": 0,
+ "seconds": 9,
+ "files": [
+  "design/blender/town/heads/bank.json",
+  "js/town/assets/town/bank.near.bin",
+  "js/town/assets/town/bank.bin",
+  "js/town/assets/town/index.json"
+ ]
+}

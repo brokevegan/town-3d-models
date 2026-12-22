@@ -1,0 +1,5 @@
+  bank             triangles near/middle/far [[1044, 192, 24]]  near 7 KB, rest 2 KB, height 0.381, 0 s
+index: 13 models, 15 KB; middle and far 2 KB, near 7 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
