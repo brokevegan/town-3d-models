@@ -39,7 +39,7 @@ SIGN = {  # board, rim, letters, font, size, little emblem
     "foerster": ("#8A5E35", "#4B3019", "#FBE9C4", "Georgia", 27, None), "muehle": ("#EFE0BC", "#70502D", "#543615", "Georgia", 38, None),
     "bauernhof": ("#A8402F", "#F3E3C4", "#FFF2D6", "Georgia", 29, None), "spielplatz": ("#F6C94F", "#3B7FB5", "#2B5E8A", "Segoe Print", 27, None),
     "sandwichladen": ("#E9D9AE", "#2F5B45", "#24513C", "Candara", 27, "brot"), "biergarten": ("#2C5240", "#C9A24A", "#F3E6C6", "Georgia", 31, "krug"), "blumen": ("#E6E3D2", "#56705C", "#3E5A45", "Gabriola", 47, "blume"),
-    "obst": ("#3F5A3E", "#D9C38A", "#F4EBCF", "Georgia", 25, None), "kaese": ("#EBD9A6", "#7A4A2E", "#5A3018", "Georgia", 25, None)}
+    "obst": ("#3F5A3E", "#D9C38A", "#F4EBCF", "Georgia", 25, None), "kaese": ("#EBD9A6", "#7A4A2E", "#5A3018", "Georgia", 25, None), "baustelle": ("#EDB32E", "#2B2926", "#1F1D1B", "Candara", 34, None)}
 def emblem(k, x, y, c, c2):
     if k == "brezel": return f'<g transform="translate({x-21} {y-19}) scale(.35)">' + line("M89 69C80 64.6 68 53 60 47C52.8 41.6 47.5 26 38.5 26C28.5 26 21 42 21 60C21 82 37 101 60 101C83 101 99 82 99 60C99 42 91.5 26 81.5 26C72.5 26 67.2 41.6 60 47C52 53 40 64.6 31 69", c, 12) + "</g>"
     if k == "tasse": return path(f"M{x-13} {y-5}h22v8q0 9-11 9t-11-9z", c) + line(f"M{x+9} {y-2}q8 0 7 5t-8 4", c, 3) + line(f"M{x-15} {y+15}h27", c, 3) + line(f"M{x-6} {y-11}q-3-4 0-7M{x+2} {y-11}q-3-4 0-7", c, 2.4)
@@ -358,7 +358,7 @@ def dilate(pre, a, n=24):
     for r in (1, 2, 4, 8, 16):
         bc = np.stack([blur(c[..., i], r) for i in range(3)], -1); bw = blur(w, r); fresh = ~known & (bw > 1e-4); out[fresh] = (bc / np.maximum(bw, 1e-6)[..., None])[fresh]; known |= fresh
     out[~known] = (.3, .4, .25); return np.clip(out, 0, 1)
-which = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["b"]
+which = ["b"]
 if "b" in which:
     pre, a = render("town-b", atlas_b()); c = dilate(pre, a); save(os.path.join(OUT, "town-b.webp"), c, a, 86)
     e = np.zeros_like(c)

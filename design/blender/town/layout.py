@@ -4,7 +4,7 @@ SIGNS = [("baeckerei", "Bäckerei"), ("cafe", "Café"), ("eisdiele", "Eisdiele")
          ("gasthaus", "Gasthaus"), ("sandwich", "Imbiss"), ("rathaus", "Rathaus"), ("schule", "Schule"),
          ("buecherei", "Bücherei"), ("bahnhof", "Bahnhof"), ("kiosk", "Kiosk"), ("markt", "Wochenmarkt"),
          ("foerster", "Försterhaus"), ("muehle", "Mühle"), ("bauernhof", "Bauernhof"), ("spielplatz", "Spielplatz"),
-         ("sandwichladen", "Sandwichladen"), ("biergarten", "Biergarten"), ("blumen", "Blumen"), ("obst", "Obst & Gemüse"), ("kaese", "Käse & Wurst")]
+         ("sandwichladen", "Sandwichladen"), ("biergarten", "Biergarten"), ("blumen", "Blumen"), ("obst", "Obst & Gemüse"), ("kaese", "Käse & Wurst"), ("baustelle", "Baustelle")]
 B = {f"sign:{k}": ((i % 3) * 304, (i // 3) * 76, 304, 76) for i, (k, _) in enumerate(SIGNS)}
 for i, (n, h) in enumerate((("menu:eis", 128), ("menu:friseur", 128), ("offen", 64), ("menu:kiosk", 128))): B[n] = (920, (0, 130, 260, 326)[i], 96, h)
 # Rooms behind the windows (interiors.py): the layers "windows" and "shops", 1024 x 1024 each. The opening is the middle 80 % of its

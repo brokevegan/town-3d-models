@@ -17,7 +17,9 @@ def head(k, x, y, z0, z1, color=OAK, w=.055, h=.062):
     k.bar((x, y, z0), (x, y, z1), w, h, color, "timber", (0, 1, 0), .006, 0, 9, "-x", "flat")
 def tim(k, p, q, w=.046, t=.013, color=OAK, z=0):
     """One beam of a timber frame that ends at other beams (no end faces: half the triangles of k.timber). Thin ones vanish far away."""
-    L = math.dist(p, q); w *= 1 + (k.R.random() - .5) * .16; j = [(k.R.random() - .5) * .008 if k.near else 0 for _ in range(4)]
+    L = math.dist(p, q)
+    if abs(p[0] - q[0]) > .02 and abs(p[1] - q[1]) > .02: u = ((q[0] - p[0]) / L * .022, (q[1] - p[1]) / L * .022); p, q, t = (p[0] - u[0], p[1] - u[1]), (q[0] + u[0], q[1] + u[1]), t * .74   # braces run in under the posts and rails
+    w *= 1 + (k.R.random() - .5) * .16; j = [(k.R.random() - .5) * .008 if k.near else 0 for _ in range(4)]
     if k.far:
         if w > .050 or L > .55: k._flat((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, L, w * 1.05, t, color, "timber", z, math.atan2(q[1] - p[1], q[0] - p[0]), False)
         return
@@ -44,24 +46,24 @@ def climber(k, pts, name="rose", s=.17, gap=.075, spread=.07, stem=True, seed=1,
 def hedge(k, x0, x1, z0, z1, h=.30, pic="shrub", seed=1, tone=(.72, 1.02), size=.155, gap=.092):
     """A clipped hedge: a dark core and twigs that grow out of it on all sides."""
     r = random.Random(seed); w, d, xm, zm = x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2; k.block(x0, x1, z0, z1)
-    c_ = .078 if min(w, d) > .11 else .05; k.box(w - c_, h - .045, d - c_, "#8E9C78", xm, 0, zm, surf="grass", b=.02, hide="-y", keep=True, wob=0)
-    g = gap * (1, 1.75, 4)[k.lod]; s = size * (1, 1.6, 3)[k.lod]; mid = (xm, h * .3, zm)
+    c_ = .078 if min(w, d) > .11 else .05; k.box(w - c_, h - .045, d - c_, "#D8E0C4", xm, 0, zm, surf="grass", b=.02, hide="-y", keep=True, wob=0)
+    g = gap * (1, 1.75, 4)[k.lod]; s = size * (1, 1.6, 3)[k.lod]; mid = (xm, -.05, zm)
     for n, u, v, o in (((0, 0, 1), w, h, d / 2), ((0, 0, -1), w, h, d / 2), ((1, 0, 0), d, h, w / 2), ((-1, 0, 0), d, h, w / 2), ((0, 1, 0), w, d, h)):
         if k.far and n[1] == 0: continue
         nu, nv = max(1, round(u / g)), max(1, round(v / g)); U = (0, 0, 1) if n[0] else (1, 0, 0); V = (0, 0, 1) if n[1] else (0, 1, 0)
         for i in range(nu):
             for j in range(nv):
                 a, b = (i + .2 + .6 * r.random()) / nu - .5, (j + .1 + .6 * r.random()) / nv - (.5 if n[1] else 0); q = add((xm, 0, zm), add(mul(U, a * u * .94), add(mul(V, b * v * .92), mul(n, o - .045)))); dd = norm(add(mul(n, .50), (r.uniform(-.55, .55), .55 + r.random() * .4, r.uniform(-.55, .55)))); lit = .62 + .38 * min(1, q[1] / h)
-                k.spray(add(q, mul(dd, -s * .24)), dd, s * r.uniform(.85, 1.2), pic, r.uniform(-.4, .4), .2, 1, mid, (.55 * lit, lit), f"leaf*{round(r.uniform(*tone), 2)}", (.05, .22), 1, .6)
+                k.spray(add(q, mul(dd, -s * .24)), dd, s * r.uniform(.85, 1.2), pic, r.uniform(-.4, .4), .2, 1, mid, (.72 * lit, lit), f"leaf*{round(r.uniform(*tone), 2)}", (.05, .22), 1, .3)
 def shrub(k, x, z, w=.26, h=.28, pic="shrub", n=15, y=0, seed=1, tone=(.8, 1.08)):
     """A loose bush: twigs from the ground, leaning outwards."""
     r = random.Random(seed); n = max(3, round(n * (1, .45, .2)[k.lod])); g = (1, 1.25, 1.7)[k.lod]
     for i in range(n): a = i * 2.39996 + r.random(); t = (i + .5) / n; inc = .15 + 1.05 * t; d = (math.sin(a) * math.sin(inc), math.cos(inc), math.cos(a) * math.sin(inc)); k.spray((x + d[0] * w * .10, y - .02, z + d[2] * w * .10), d, h * (1.12 - .30 * t) * g * r.uniform(.85, 1.1), pic, r.uniform(-.5, .5), .22, .95, (x, y + h * .30, z), (.42, 1), f"leaf*{round(r.uniform(*tone), 2)}", (.05, .5), soft=.5)
 def boxball(k, x, z, r0=.10, y=0, seed=1, pic="shrub"):
     """A clipped ball of box."""
-    r = random.Random(seed); k.ball(r0 * .82, "#7E8C66", x, y + r0 * .92, z, seg=9, surf="grass", keep=True); n = round(26 * (1, .4, .0)[k.lod])
+    r = random.Random(seed); k.ball(r0 * .82, "#D8E0C4", x, y + r0 * .92, z, seg=9, surf="grass", keep=True); n = round(26 * (1, .4, .0)[k.lod])
     for i in range(n): c = 1 - 1.75 * (i + .5) / n; a = i * 2.39996; s = math.sqrt(1 - c * c); d = (s * math.sin(a), c, s * math.cos(a)); q = (x + d[0] * r0 * .55, y + r0 * .92 + c * r0 * .55, z + d[2] * r0 * .55); k.spray(q, norm(add(d, (0, .4, 0))), r0 * (1.05 if k.near else 1.5) * r.uniform(.8, 1.05), pic, r.uniform(-.6, .6), .3, 1, (x, y + r0 * .9, z), (.45, .75 + .25 * max(0, c)), f"leaf*{round(r.uniform(.72, 1.0), 2)}", (.02, .12), 1, .7)
-def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size=.25, fruit=None, r0=.032, first=.40, tone=(.82, 1.12), bark="#FFFFFF", flat=.72):
+def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size=.25, fruit=None, r0=.032, first=.40, tone=(.82, 1.12), bark="#FFFFFF", flat=.88):
     """A small garden tree (about 700 triangles near)."""
     r = random.Random(seed)
     with k.at(x, 0, z):
@@ -176,8 +178,8 @@ def fachwerk(k):
         for s in (-1, 1):
             T_((s * .182, sy - .02), (s * .478, sy - .02), w=.044, t=.016); T_((s * .182, sy + .362), (s * .478, sy + .362), w=.040)
             T_((s * .20, y0 + .08), (s * .46, sy - .045), w=.036); T_((s * .46, y0 + .08), (s * .20, sy - .045), w=.036, t=.015)     # St. Andrew's crosses under the windows
-            T_((s * .160, y0 + .08), (s * .018, y0 + .56), w=.040); T_((s * .162, y1 - .075), (s * .018, y1 - .27), w=.036)       # the "wild man" in the middle
-            T_((s * .625, y0 + .08), (s * .495, y0 + .60), w=.040)
+            T_((s * .175, y0 + .08), (s * .010, y0 + .56), w=.040); T_((s * .175, y1 - .075), (s * .010, y1 - .29), w=.036)       # the "wild man" in the middle
+            T_((s * .640, y0 + .08), (s * .485, y0 + .62), w=.040)
             # the gable
             T_((s * .150, y1 + .066), (s * .150, y1 + .56), w=.044); T_((s * .400, y1 + .066), (s * .400, y1 + .375), w=.044); T_((s * .385, y1 + .075), (s * .170, y1 + .46), w=.036); T_((s * .535, y1 + .070), (s * .418, y1 + .255), w=.034)
             T_((s * .150, y1 + .60), (s * .030, y1 + .84), w=.034)
@@ -187,10 +189,10 @@ def fachwerk(k):
         with k.on(face, w / 2, -s * Z):
             k.wall(-d / 2, d / 2, y0, y1, "wall", [k.win(-.30, sy, .235, .31, 7 if s < 0 else 5, box="mix" if s < 0 else None, **win), k.win(.30, sy, .235, .31, 0 if s < 0 else 1, **win)], ground=False, corners=.010); T_((-d / 2, y0 + .035), (d / 2, y0 + .035), w=.075, t=.030); T_((-d / 2, y1 - .10), (d / 2, y1 - .10), w=.052, t=.016)
             for x in (-.605, -.440, -.160, .160, .440, .605): T_((x, y0 + .07), (x, y1 - .12), w=.046)
-            for q in (-1, 1): T_((q * .16, sy - .02), (q * .44, sy - .02), w=.040, t=.016); T_((q * .575, y0 + .08), (q * .455, y0 + .58), w=.036); T_((q * .18, y0 + .09), (q * .42, sy - .045), w=.034)
+            for q in (-1, 1): T_((q * .16, sy - .02), (q * .44, sy - .02), w=.040, t=.016); T_((q * .592, y0 + .08), (q * .447, y0 + .58), w=.036); T_((q * .18, y0 + .09), (q * .42, sy - .045), w=.034)
             T_((-.145, y0 + .08), (.145, y1 - .13), w=.038); T_((-.145, sy + .06), (.145, sy + .06), w=.034)
     with k.on("-z", -(Z - d / 2)):
-        k.wall(-w / 2, w / 2, y0, y1, "wall", [k.win(-.30, sy, .24, .32, **win), k.win(0, H2 + .20, .22, .28, **win)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010); T_((-w / 2, y0 + .035), (w / 2, y0 + .035), w=.075, t=.030); T_((-w / 2, y1), (w / 2, y1), w=.066, t=.026); T_((-.300, y1 + .565), (.300, y1 + .565), w=.050, t=.018)
+        k.wall(-w / 2, w / 2, y0, y1, "wall", [k.win(-.30, sy, .24, .32, 2, **win)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010); T_((-w / 2, y0 + .035), (w / 2, y0 + .035), w=.075, t=.030); T_((-w / 2, y1), (w / 2, y1), w=.066, t=.026); T_((-.300, y1 + .565), (.300, y1 + .565), w=.050, t=.018)
         for x in (-.645, -.45, -.15, .15, .45, .645): T_((x, y0 + .07), (x, y1 - .03), w=.050)
         for s in (-1, 1): T_((s * .150, y1 + .03), (s * .150, y1 + .56), w=.044); T_((s * .400, y1 + .03), (s * .400, y1 + .375), w=.044); T_((s * .625, y0 + .08), (s * .47, y0 + .66), w=.040)
         T_((-.45, sy - .02), (.45, sy - .02), w=.040)
@@ -198,6 +200,7 @@ def fachwerk(k):
     k.gable(d, w, y1, rise, "roof", ridge="z", z=Z, over=.125, ends=.125, barge=OAK2, rafters=OAK, rafter_gap=.21, sag=.034, pipes=[(d / 2 - .02, -y1 + .02)])
     k.dormer(-.475, y1 + .275, Z + .06, .34, .29, .36, "wall", "roof", frame="#EAE3D2", trim=OAK, face=-math.pi / 2)
     k.chimney(.30, y1 + .42, Z - .28, .86, .17, pots=1)
+    for z, s in ((f + .125, 1), (Z - d / 2 - .125, -1)): k.ball(.042, "roof", 0, y1 + rise + .012, z - s * .012, sz=.7, seg=8, surf="plaster") if k.near else None   # the last ridge tiles are closed
     # ---- the lean-to with the firewood, on the right side
     with k.on("+x", gw / 2, -Z):
         x0, x1 = -.06, .54; k.block(x0, x1, 0, .30); k.slope((x0 - .05, .60, .335), (x1 + .04, .60, .335), (x1 + .04, .83, .0), (x0 - .05, .83, .0), "#7D7163", .016, "shingle"); lite(k, (x0, .615, .275), (x1, .615, .275), .034, .038, OAK, keep=True)

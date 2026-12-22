@@ -45,7 +45,7 @@ def cloth(x0, x1, y0, y1, z, c, folds=7, deep=.022, tie=None, thin=.45, wave=0):
         if tie: q = math.exp(-((y - tie[0]) / ((y1 - y0) * .22)) ** 2); k = 1 - (1 - tie[1]) * q - (.12 * (1 - q) if y < tie[0] else 0); s = tie[2]
         for i in range(n + 1): u = i / n; xm = x0 + (x1 - x0) * ((u * k) if s < 0 else (1 - (1 - u) * k) if s > 0 else u); f = math.sin(u * folds * 6.283 + ph + .5 * math.sin(u * 9 + t * 2)) * deep * (.35 + .65 * min(1, t * 3)) * (1.4 - .4 * k); vs.append((xm, y + (wave * abs(math.sin(u * folds * 3.14)) if j == m else 0), z + f + .006 * math.sin(t * 7 + u * 20)))
     return obj(mesh(vs, [(j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1) for j in range(m) for i in range(n)]), c, True, thin=thin, rough=.9)
-def lamp(x, y, z, power, size=.25, col="#FFD9A6", down=True):
+def lamp(x, y, z, power, size=.25, col="#FFE6C8", down=True):
     l = D.lights.new("l", "AREA" if down else "POINT"); l.energy = power; l.color = lin(col)[:3]
     if down: l.shape = "DISK"; l.size = size
     else: l.shadow_soft_size = size
@@ -165,7 +165,7 @@ def render(name):
     global R; t = time.time(); R = random.Random(sum(map(ord, name)))
     for c in (D.objects, D.meshes, D.lights, D.curves, D.cameras): [c.remove(o) for o in list(c)]
     globals()[name.replace(":", "_")](); w = SW if name.startswith("shop") else W; _, _, pw, ph = layout.W[name]; sc = bpy.context.scene; vl = bpy.context.view_layer; f = os.path.join(DIR, name.replace(":", "_"))
-    day = D.lights.new("d", "AREA"); day.shape = "RECTANGLE"; day.size, day.size_y = w, H; day.energy = 7 * w; day.color = (.80, .90, 1); ob = D.objects.new("d", day); ob.location = V(0, H / 2, .05); ob.rotation_euler = (-math.pi / 2, 0, 0); bpy.context.collection.objects.link(ob); ob.visible_camera = False
+    day = D.lights.new("d", "AREA"); day.shape = "RECTANGLE"; day.size, day.size_y = w, H; day.energy = 11 * w; day.color = (.80, .90, 1); ob = D.objects.new("d", day); ob.location = V(0, H / 2, .05); ob.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(ob); ob.visible_camera = False
     cam = D.cameras.new("c"); cam.sensor_fit = "HORIZONTAL"; cam.sensor_width = 36; cam.lens = 36 * DIST / (w * OVER); co = D.objects.new("c", cam); co.location = V(0, H * .5, DIST); co.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(co); sc.camera = co
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; r.resolution_x, r.resolution_y, r.resolution_percentage = pw, ph, 100; k = (w / H) / (pw / ph); r.pixel_aspect_x, r.pixel_aspect_y = (k, 1) if k >= 1 else (1, 1 / k)
     sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"

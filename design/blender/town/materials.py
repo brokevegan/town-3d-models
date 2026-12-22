@@ -7,7 +7,7 @@ Each layer is 1024 x 1024 and repeats both ways; numbers and sizes: textures_lay
 The relief is worked out at 2048 px in real proportions, the shade by looking for the horizon in 12 directions."""
 import sys, os, time, gc, math, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paint import *
-from textures_layout import LAYERS
+from textures_layout import LAYERS, PHOTOS
 N = 2048; f32 = np.float32
 yy, xx = np.meshgrid((np.arange(N, dtype=f32) + .5) / N, (np.arange(N, dtype=f32) + .5) / N, indexing="ij")
 def n2(cy, cx, seed, o=4, g=.5): return fbm(N, N, cy, cx, seed, o, g)
@@ -155,25 +155,27 @@ def m_straw():
     C = tint("#7A602F", .7 + fine(171) * .5); H = n2(8, 8, 172, 4) * .010; strokes(5200, .10, .0040, ("#C9A557", "#B48F45", "#DCBD74", "#A5823E"), 173, H, C, (.004, .020), .25, (np.pi / 2, .75)); strokes(2600, .11, .0040, ("#DDBF78", "#CDAA5E", "#E6CD90"), 174, H, C, (.014, .028), .25, (np.pi / 2, .6)); return C, H, .80 + (fine(175) - .5) * .1
 
 CC0 = os.environ.get("TOWN_CC0", os.path.join(HERE, "cc0"))
+PH = os.path.normpath(os.path.join(HERE, "..", "src", "ph"))
 def photo(name):
-    """A downloaded public-domain set for this surface: cc0/<name>/ with *color|diff|albedo*, *nor_gl|normalgl*, *rough*, *ao*,
-    *disp|height* (any may be missing but the colour). crop.txt there may hold "x y size quarter-turns" (0..1) to choose a part that repeats."""
-    d = os.path.join(CC0, name)
-    if not os.path.isdir(d): return None
-    fs = sorted(f for f in os.listdir(d) if f.lower().endswith((".jpg", ".png", ".webp", ".exr"))); find = lambda *w: next((os.path.join(d, f) for q in w for f in fs if q in f.lower()), None); col = find("color", "diff", "albedo", "col_"); 
+    """A public-domain photo set for this surface, or None: cc0/<name>/ with *color|diff|albedo*, *nor_gl|normalgl*, *arm* or *rough* and *ao*
+    (optional crop.txt: "x y size quarter-turns"), else the set named in textures_layout.PHOTOS."""
+    d = os.path.join(CC0, name); crop, gain, own, pre = (0, 0, 1, 0), 1, 1, ""
+    if os.path.isdir(d): t = os.path.join(d, "crop.txt"); crop = open(t).read().split() if os.path.exists(t) else crop
+    elif name in PHOTOS and os.path.isdir(PH): d = PH; pre, x, y, s, q, gain, own = PHOTOS[name]; crop = (x, y, s, q)
+    else: return None
+    fs = sorted(f for f in os.listdir(d) if f.lower().endswith((".jpg", ".png", ".webp", ".exr")) and f.startswith(pre)); find = lambda *w: next((os.path.join(d, f) for q in w for f in fs if q in f.lower()[len(pre):]), None); col = find("color", "diff", "albedo")
     if not col: return None
-    crop = open(os.path.join(d, "crop.txt")).read().split() if os.path.exists(os.path.join(d, "crop.txt")) else (0, 0, 1, 0)
     def get(f):
-        a = load(f)[..., :3].astype(f32); n = min(a.shape[:2]); x, y, s = (float(q) for q in crop[:3]); a = a[int(y * n):int((y + s) * n), int(x * n):int((x + s) * n)]; a = np.rot90(a, int(crop[3])) if len(crop) > 3 else a; i = (np.arange(1024) + .5) / 1024 * a.shape[0]
-        if a.shape[0] >= 2048: a = down2(a[:a.shape[0] // 2 * 2, :a.shape[1] // 2 * 2]); i = i / 2
-        i = np.clip(i.astype(int), 0, a.shape[0] - 1); return a[np.ix_(i, i)]
-    C = get(col); L = LAYERS[name]; f = find("nor_gl", "normalgl", "_nrm", "normal", "nor_dx"); nn = get(f) if f else None; rough = get(find("rough"))[..., 0] if find("rough") else np.full((1024, 1024), .85, f32); ao = get(find("_ao", "ambient", "occl"))[..., 0] if find("_ao", "ambient", "occl") else np.ones((1024, 1024), f32); hf = find("disp", "height")
-    if len(crop) > 3 and int(crop[3]) % 4 and nn is not None: k = int(crop[3]) % 4; x, y = nn[..., 0] * 2 - 1, nn[..., 1] * 2 - 1; x, y = ((x, y), (-y, x), (-x, -y), (y, -x))[k]; nn = np.stack([x * .5 + .5, y * .5 + .5, nn[..., 2]], -1)
-    if nn is None:
-        h = get(hf)[..., 0] if hf else C.mean(-1); h = blur(h.astype(np.float64), 1, True); k = 3.0; gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 512 * k * .02, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 512 * k * .02; l = np.sqrt(gx * gx + gy * gy + 1); nn = np.stack([-gx / l * .5 + .5, gy / l * .5 + .5], -1)
-    if L.get("tint"):   # keep the drawing, take most of the colour out, bring the middle to a pale grey that the model tints
-        g = C @ np.array([.3, .59, .11], f32); C = (C / np.maximum(.02, C.mean((0, 1)))) * .35 + (g / g.mean())[..., None] * .65; big = blur(g.astype(np.float64), 90, True); C = np.clip(C * .74 * (1 + .6 * (g.mean() / big - 1))[..., None], 0, 1)
-    return C, nn[..., 0], nn[..., 1], rough, ao
+        a = load(f)[..., :3].astype(f32); n = min(a.shape[:2]); x, y, s = (float(q) for q in crop[:3]); a = np.rot90(a[int(y * n):int((y + s) * n), int(x * n):int((x + s) * n)], int(crop[3]) if len(crop) > 3 else 0)
+        if a.shape[0] >= 2048: a = down2(a[:a.shape[0] // 2 * 2, :a.shape[1] // 2 * 2])
+        i = np.clip(((np.arange(1024) + .5) / 1024 * a.shape[0]).astype(int), 0, a.shape[0] - 1); return a[np.ix_(i, i)]
+    C = get(col); one = np.ones((1024, 1024), f32); f = find("nor_gl", "normalgl"); nn = get(f) if f else None; f = find("_arm"); arm = get(f) if f else None; f, g = find("rough"), find("_ao"); rough = arm[..., 1] if arm is not None else get(f)[..., 0] if f else one * .85; ao = arm[..., 0] if arm is not None else get(g)[..., 0] if g else one
+    if nn is None: h = blur(C.mean(-1).astype(np.float64), 1, True); gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 30, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 30; l = np.sqrt(gx * gx + gy * gy + 1); nx, ny = -gx / l * .5 + .5, gy / l * .5 + .5
+    else: x, y = nn[..., 0] * 2 - 1, nn[..., 1] * 2 - 1; x, y = ((x, y), (-y, x), (-x, -y), (y, -x))[int(crop[3]) % 4 if len(crop) > 3 else 0]; nx, ny = x * .5 + .5, y * .5 + .5
+    g = C @ np.array([.3, .59, .11], f32); big = blur(g.astype(np.float64), 110, True)[..., None].astype(f32); even = 1 + .65 * (g.mean() / np.maximum(big, .02) - 1)    # large spots would show the repeat
+    if LAYERS[name].get("tint"): C = (C / np.maximum(.02, C.mean((0, 1)))) * .35 + (g / g.mean())[..., None] * .65; C = np.clip(C * .74 * even, 0, 1)    # pale and even: the model gives the colour
+    else: C = np.clip((g[..., None] + (C - g[..., None]) * own) * even * gain, 0, 1)
+    return C, nx, ny, rough, ao
 def small(a, n):
     while a.shape[0] > n: a = down2(a)
     return a
@@ -181,15 +183,21 @@ def grey4(planes, n): q = [np.clip(small(p, n), 0, 1) for p in planes]; return n
 def computed(name):
     L = LAYERS[name]; size = L["size"]; C, H, ro = globals()["m_" + name](); px = size / N; Hs = blur(H.astype(np.float64), 1, True).astype(f32); gx = (np.roll(Hs, -1, 1) - np.roll(Hs, 1, 1)) / (2 * px); gy = (np.roll(Hs, -1, 0) - np.roll(Hs, 1, 0)) / (2 * px); l = np.sqrt(gx * gx + gy * gy + 1); nx, ny = -gx / l * .5 + .5, gy / l * .5 + .5; ao = ao_of(H, size); ao = np.repeat(np.repeat(ao, 2, 0), 2, 1)
     return np.clip(C, 0, 1) * (.58 + .42 * ao ** 1.2)[..., None], nx, ny, np.clip(ro, .2, 1), ao    # part of the crack shade sits in the colour: it must also show in the sun
+PAINTED, TRY = "--painted" in sys.argv, "--try" in sys.argv    # --painted: without the photos; --try: writes to work/try/ and changes nothing else
+TO = os.path.join(WORK, "try") if TRY else OUT; os.makedirs(TO, exist_ok=True)
 def run(names):
+    if not PAINTED and any(n in PHOTOS for n in names) and not os.path.isdir(PH): sys.exit("the photo sets (../src/ph) are not here: run this on the computer that has them")
     for name in names:
         if LAYERS[name].get("drawn"): continue
-        t0 = time.time(); got = photo(name); C, *planes = got or computed(name); save(os.path.join(OUT, f"town-m-{name}.webp"), small(C, 1024), quality=74); save(os.path.join(OUT, f"town-r-{name}.webp"), np.repeat(grey4(planes, LAYERS[name].get("hi", 512))[..., None], 3, -1), quality=LAYERS[name].get("q", 62))
+        t0 = time.time(); got = None if PAINTED else photo(name); C, *planes = got or computed(name); save(os.path.join(TO, f"town-m-{name}.webp"), small(C, 1024), quality=74); save(os.path.join(TO, f"town-r-{name}.webp"), np.repeat(grey4(planes, LAYERS[name].get("hi", 512))[..., None], 3, -1), quality=LAYERS[name].get("q", 62))
+        print("ready:", name, "photo" if got else "computed", round(time.time() - t0), "s", flush=True)
+        if TRY: continue
         mean = (np.clip(small(C, 256), 0, 1) ** 2.2).mean((0, 1)); mf = os.path.join(HERE, "surfaces.json"); ms = json.load(open(mf)) if os.path.exists(mf) else {}; ms[name] = [round(float(v), 4) for v in mean]; json.dump(ms, open(mf, "w"), indent=0, sort_keys=True); np.save(os.path.join(WORK, f"low-{name}.npy"), np.concatenate([small(C, 128), np.stack([small(a, 128) for a in planes], -1)], -1).astype(f32)); print(f"  {name}: {'photo' if got else 'computed'}, mean colour {hexc_(C.mean((0, 1)))}, {time.time()-t0:.1f}s", flush=True); del C, planes, got; gc.collect()
+    if TRY: return
     low = np.zeros((1024, 1024, 7)); ok = 0   # 8 x 8 places of 128
     for name, L in LAYERS.items():
         f = os.path.join(WORK, f"low-{name}.npy"); i = L["i"]
         if os.path.exists(f): low[i // 8 * 128:i // 8 * 128 + 128, i % 8 * 128:i % 8 * 128 + 128] = np.load(f); ok += 1
     low = low[:128 * math.ceil(len(LAYERS) / 8)]; save(os.path.join(OUT, "town-m-low.webp"), low[..., :3], quality=78); save(os.path.join(OUT, "town-r-low.webp"), np.repeat(np.concatenate([low[..., 3 + j] for j in range(4)], 0)[..., None], 3, -1), quality=82); print(ok, "of", len(LAYERS), "layers in the small sheets")
 hexc_ = lambda c: "#%02X%02X%02X" % tuple(int(v * 255) for v in c)
-if __name__ == "__main__": run([a for a in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 1 else list(LAYERS))
+if __name__ == "__main__": a = [a for a in sys.argv[sys.argv.index("--") + 1:] if a in LAYERS] if "--" in sys.argv else []; run(a or list(LAYERS))

@@ -442,7 +442,7 @@ class Kit:
         """Flowers over the edge of a box, in overlapping bunches; y is the edge of the box."""
         n = max(2, round(w / (.052 if k.near else .12))); name = "row:" + kind; ar = layout.L[name][2] / layout.L[name][3]
         for i in range(n):
-            for (dz, dy, tilt, sc, a) in (((-.012, .006, -.10, 1.0, .72), (.030, -.012, .60, 1.05, .95), (.045, -.060, 1.0, .80, 1.0)) if k.near else ((.01, -.01, .3, 1.15, .95),)):
+            for (dz, dy, tilt, sc, a) in (((-.012, .006, -.10, 1.0, .72), (.030, -.012, .60, 1.05, .95), (.045, -.030, .85, .80, 1.0)) if k.near else ((.01, -.01, .3, 1.15, .95),)):
                 cx = x - w / 2 + w * (i + .5 + (k.R.random() - .5) * .7) / n; hh = h * sc * (.80 + k.R.random() * .45); ww = hh * (1.25 if k.near else 1.6); u = k.R.random() * (1 - 1.25 / ar); s, c = math.sin(tilt + (k.R.random() - .5) * .4), math.cos(tilt); yaw = (k.R.random() - .5) * .9; X = (math.cos(yaw) * ww / 2, (k.R.random() - .5) * .02, -math.sin(yaw) * ww / 2); up = (0, c * hh, s * hh * .8); o = (cx, y + dy, z + dz)
                 pts = [sub(o, X), add(o, X), add(add(o, X), up), add(sub(o, X), up)]; k.poly(pts, k.cell(name, u, 0, u + 1.25 / ar, 1), "#FFFFFF", "leaf", [(-.3, .5, 1), (.3, .5, 1), (.3, 1, .7), (-.3, 1, .7)], ao=[a * .60, a * .60, a, a], wind=[0, 0, .25, .25])
     def door(k, x, y, w, h, color="door", arch=0, glass=True, frame="#E3DBC9", trim=None, step=2, lamp=True, kind="panel", name="door", depth=.075, tw=.042, number=None, trimsurf=None, surf="planks"):
@@ -516,6 +516,8 @@ class Kit:
                 for q in range(nc):
                     f = [(x0 + (x1 - x0) * q / nc, t0), (x0 + (x1 - x0) * (q + 1) / nc, t0), (x2 + (x3 - x2) * (q + 1) / nc, t1), (x2 + (x3 - x2) * q / nc, t1)]; k.poly([PT(x, t, step * .6) for x, t in f], [(x / S + base / gx, (t * rows / gy) + 3) for x, t in f], color, surf, n)
         else:
+            nc = max(3, round(Wd / .35)); ex, ey_ = edges(.004), edges(.996)   # dark boards just under the tiles, so that no light falls through the joints
+            for q in range(nc): k.poly([PT(ex[0] + (ex[1] - ex[0]) * q / nc, .004, -.007), PT(ex[0] + (ex[1] - ex[0]) * (q + 1) / nc, .004, -.007), PT(ey_[0] + (ey_[1] - ey_[0]) * (q + 1) / nc, .996, -.007), PT(ey_[0] + (ey_[1] - ey_[0]) * q / nc, .996, -.007)], [(0, 0), (.3, 0), (.3, .3), (0, .3)], "#2A2320", "planks", n)
             for r in range(rows):
                 t0, t1 = r / rows, (r + 1) / rows; (x0, x1), (x2, x3) = edges(t0), edges(t1); row = R0 - r; sh = (row % 2) * .5 if surf == "rooftile" else 0; vb, vt = -(row + 1) / gy, -row / gy; w = tw if surf == "rooftile" else tw * 1.5; off = -((base + sh) % 1) * tw
                 lo, hi = min(x0, x2), max(x1, x3); i0 = math.floor((lo + sh * tw) / w); i1 = math.ceil((hi + sh * tw) / w)
