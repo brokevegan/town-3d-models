@@ -1,0 +1,16 @@
+  fachwerk         triangles near/middle/far [[16797, 3531, 630]]  near 146 KB, rest 54 KB, height 3.171, 3 s
+  rathaus          triangles near/middle/far [[20786, 5271, 935]]  near 174 KB, rest 71 KB, height 4.619, 6 s
+  wohnhaus         triangles near/middle/far [[12262, 2378, 524]]  near 114 KB, rest 40 KB, height 2.14, 2 s
+  wohnhaus2        triangles near/middle/far [[14476, 2646, 651]]  near 122 KB, rest 43 KB, height 2.881, 2 s
+  altbau           triangles near/middle/far [[15790, 4380, 803]]  near 135 KB, rest 58 KB, height 4.104, 3 s
+  bungalow         triangles near/middle/far [[8816, 2514, 600]]  near 85 KB, rest 40 KB, height 2.227, 1 s
+  stadtvilla       triangles near/middle/far [[15435, 3741, 742]]  near 132 KB, rest 52 KB, height 3.049, 2 s
+  site             triangles near/middle/far [[12718, 2992, 857]]  near 110 KB, rest 44 KB, height 3.216, 2 s
+  site-3x2         triangles near/middle/far [[13342, 3248, 927]]  near 114 KB, rest 47 KB, height 3.215, 2 s
+  bahnhof          triangles near/middle/far [[15766, 4131, 639]]  near 134 KB, rest 55 KB, height 2.715, 3 s
+!! buecherei: something solid blocks the read at 0.48, 0.4: {'x': [-0.71, 0.71], 'z': [-0.82, 0.34], 'lv': [1, 9]}
+  buecherei        triangles near/middle/far [[13927, 3162, 661]]  near 120 KB, rest 47 KB, height 2.309, 2 s
+index: 30 models, 70 KB; middle and far 549 KB, near 1386 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
