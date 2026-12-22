@@ -504,7 +504,7 @@ def sandwichladen(k):
             for i in range(15 if k.near else 0): k.box(.045, .034, .022, brick, -bw / 2 + .055 + (bw - .11) * i / 14, 1.140, .010, surf="brick", b=0, hide="-z")
             k.box(bw + .02, .026, .034, stone, 0, 1.174, .012, hide="-z", **sb)
             for s in (-1, 1): k.plaque(s * .43, 1.275, .012, .13, .012, IRON, rz=s * .7); k.plaque(s * .43, 1.275, .012, .13, .012, IRON, rz=-s * .7)
-        tiles(k, -bw / 2 + .012, .262, .115, .385); k.box(.80, .036, .165, "#9A7048", -.21, .392, .078, surf="planks", b=.008, keep=True, hide="-z"); [k.bar((-.21 + s * .30, .392, .125), (-.21 + s * .30, .250, .016), .026, .030, "#6E4F34", "timber", (0, 1, 0), .004, wob=0, caps=False) for s in (-1, 1)]
+        tiles(k, -bw / 2 + .012, .262, .115, .385, z=.019); k.box(.80, .036, .165, "#9A7048", -.21, .392, .078, surf="planks", b=.008, keep=True, hide="-z"); [k.bar((-.21 + s * .30, .392, .125), (-.21 + s * .30, .250, .016), .026, .030, "#6E4F34", "timber", (0, 1, 0), .004, wob=0, caps=False) for s in (-1, 1)]
         k.sign("sandwichladen" if have("sign:sandwichladen", "") else "sandwich", -.10, 1.036, .82, .012); k.walllamp(.200, .82); corner(k, -bw / 2, .42, 1.13, side=-1, h=.115); corner(k, bw / 2, .94, 1.13, side=1, h=.10); k.anchor("shelf", -.21, .44, .05)
         if k.near: sandwich(k, -.42, .428, .085, 1.0, .3); sandwich(k, -.31, .428, .095, .95, 1.2); k.lathe([(.020, 0), (.026, .040), (.024, .042)], "#D8CDB8", 9, .02, .428, .085, cap=False); [k.tube([(.02 + a, .432, .085), (.02 + a * 2.2, .492, .085 + c)], .0026, c_, 3) for a, c, c_ in ((-.007, .004, "#A8382C"), (.006, -.004, "#E9E1CF"), (.001, .008, "#3E5F56"))]
         with k.level(1, 1):   # the wooden flap, held up by two irons
@@ -788,7 +788,7 @@ def markt(k):
     """Market day on cobbles: a fruit stall under striped cloth, a cheese wagon on spoked wheels, a flower stand under a big umbrella,
     a wooden gate with the name, flags, crates and sacks."""
     wood, woodL, creme, green, red, ochre = "#6E5139", "#9C7A54", "#EADFC8", "#66785A", "#9A4F45", "#C09A55"
-    k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
+    k.wob = .005; k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
     # 1: fruit and vegetables
     X, Z = -.95, -.50; w, zb, zf = .84, Z - .24, Z + .30
     for sx in (-1, 1): k.post(X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); k.post(X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or k.bar((X + sx * (w / 2 - .02), .86, zb), (X + sx * (w / 2 - .02), 1.02, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False)
@@ -864,7 +864,7 @@ def logs(k, x, y, z, h, r, c, n=8): k.lathe([(r, 0), (r * 1.02, h * .5), (r * .9
 def spielplatz(k):
     """A playground of round timber: a climbing tower with a crooked shingle roof and a steel slide, swings, a sand pit, a rocking bird on a
     spring, and a small kiosk with rounded corners under a wide flat roof."""
-    wood, woodL, creme, blue, red, ochre = "#7A5A3E", "#A07B50", "#EDE5D3", "#748A90", "#A0524A", "#C39A4C"
+    wood, woodL, creme, blue, red, ochre = "#7A5A3E", "#A07B50", "#EDE5D3", "#748A90", "#A0524A", "#C39A4C"; k.wob = .007
     k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "gravel", .012); k.patch(k.rectpts(-1.47, -.42, -.16, .55), "paving", .020)
     # the kiosk: rounded front corners, tiles below, a wide window, a flat roof that hangs over
     X, Z, w, d, H = -.88, -.52, .98, .66, .98; f = Z + d / 2; r = .16; k.block(X - w / 2, X + w / 2, Z - d / 2, f + .06); n = 5 if k.near else 3 if not k.far else 1; dark = "#66777A"
@@ -880,8 +880,8 @@ def spielplatz(k):
         def goods(k):
             for i, c in enumerate(("#A8382C", "#C9A04A", "#6F8A5A", "#7FA0A4")): bottle(k, -.27 + .042 * i, 0, -.045 - .010 * (i % 2), c, .080, .014)
             for i, c in enumerate(("#D98F98", "#E8DDBB", "#8FB0A0")): k.near and (k.lathe([(.022, 0), (.026, .010), (.026, .045), (.018, .055)], "#DDE3DF", 9, .02 + .060 * i, 0, -.055, cap=False), k.ball(.020, c, .02 + .060 * i, .030, -.055, seg=7, surf="plaster"), k.ball(.012, IRON, .02 + .060 * i, .062, -.055, seg=6))
-        k.wall(-W / 2, W / 2, .02, H, creme, [shopwin(k, 0, .425, W - .02, .42, "shop:imbiss", (0, .10, 1, .98), .13, (3, 1), dark, goods=goods, t=.018, front=.012)], ground=False, corners=0)
-        tiles(k, -W / 2, W / 2, .02, .405, ("#6F8488", "#7D9094", "#647A7F", "#EDE5D3"), .083, .064, .013); k.box(W + .10, .026, .15, woodL, 0, .418, .062, surf="planks", b=.007, keep=True, hide="-z"); k.anchor("shelf", 0, .44, .05)
+        k.wall(-W / 2, W / 2, .39, H, creme, [shopwin(k, 0, .425, W - .02, .42, "shop:imbiss", (0, .10, 1, .98), .13, (3, 1), dark, goods=goods, t=.018, front=.012)], ground=False, corners=0)
+        tiles(k, -W / 2, W / 2, .02, .405, ("#6F8488", "#7D9094", "#647A7F", "#EDE5D3"), .083, .064, .010); k.box(W + .10, .026, .15, woodL, 0, .418, .062, surf="planks", b=.007, keep=True, hide="-z"); k.anchor("shelf", 0, .44, .05)
         k.near and [k.pic(-.44 + .0, .0, .0, .0, "poster1", 0) for _ in ()]
     with k.on("-x", w / 2 - X, Z): k.pic(-.06, .47, .20, .27, "menu:kiosk", .014); k.plaque(-.06, .605, .225, .295, .012, dark, b=.004, wob=0); k.pic(-.06, .06, .20, .30, "poster1", .018)
     with k.on("+x", X + w / 2, -Z):   # a rack with papers and picture cards
