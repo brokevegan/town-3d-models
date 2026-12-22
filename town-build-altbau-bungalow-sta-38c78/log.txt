@@ -1,0 +1,9 @@
+  altbau           triangles near/middle/far [[15778, 4314, 803]]  near 135 KB, rest 58 KB, height 4.104, 3 s
+  bungalow         triangles near/middle/far [[8804, 2504, 600]]  near 84 KB, rest 40 KB, height 2.227, 2 s
+  stadtvilla       triangles near/middle/far [[15427, 3701, 742]]  near 132 KB, rest 52 KB, height 3.049, 3 s
+  site             triangles near/middle/far [[13338, 3000, 1083]]  near 115 KB, rest 47 KB, height 3.216, 2 s
+  site-3x2         triangles near/middle/far [[13954, 3256, 1185]]  near 119 KB, rest 50 KB, height 3.215, 2 s
+index: 25 models, 56 KB; middle and far 245 KB, near 585 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
