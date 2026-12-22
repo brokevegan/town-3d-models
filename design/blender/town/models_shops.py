@@ -670,7 +670,7 @@ def eisdiele(k):
         parasol(k, -.72, .70, .96, .30, (mint, creme), tilt=.05); planter(k, .70, -.36, .44, .12, .15, PI / 2, flowers="mix"); planter(k, .70, -.80, .30, .12, .15, PI / 2); k.bench(.90, -.52, -PI / 2, .50, "#A98458")
     with k.level(3):
         for x, z in ((.92, .92), (-.92, .92)): lamppost(k, x, z, "#EFE6D4"); garland(k, (x, 1.08, z), (X + (PW / 2 - .02) * (1 if x > 0 else -1), H + .02, pf + .03), 9, .07)
-        garland(k, (-.92, 1.08, .92), (.92, 1.08, .92), 18, .12); planter(k, -.04, .945, .30, .11, .14, flowers="red")
+        garland(k, (-.92, 1.08, .92), (.92, 1.08, .92), 18, .12); planter(k, -.11, .945, .30, .11, .14, flowers="red")
 
 # ---------- Friseur ----------
 def scissors(k, s=1.0, metal=GOLD):
