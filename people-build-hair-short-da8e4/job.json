@@ -1,12 +1,12 @@
 {
  "name": "people-build-hair-short-da8e4",
- "id": "1798020064",
+ "id": "1798026208",
  "exit": 0,
- "seconds": 45,
+ "seconds": 40,
  "files": [
-  "design/blender/people/out/hair_short.cache",
-  "design/blender/people/out/people-hair_short.bin",
   "design/blender/people/out/people-hair_short-hi.bin",
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-hair_short.bin",
+  "design/blender/people/out/hair_short.cache"
  ]
 }
