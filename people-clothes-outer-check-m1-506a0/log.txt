@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 907, in <module>
+    if a[0] == "check": check(B, rest or ["jacket:", "neck:"], opt)
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 900, in check
+    for spec in ("idle", "walk@0.1", "walk@0.35", "sit"): z = poke(B, m, x[0], sk, WHO[who], spec); w += [(max(z, key=lambda k: k[0]), len(z), who, spec)] if z else []
+                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 879, in poke
+    u = without(under, skip); u.orient(); used = sorted({i for f in u.f for i in f}); P = np.array(u.v)[used]; Uw = np.array(u.w)[used]; Q = posed(B, P, Uw, mix, spec); N = posed(B, P + .02 * np.array([B.near(p)[1] for p in P]), Uw, mix, spec) - Q; N /= np.linalg.norm(N, axis=1)[:, None]; o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); t = o.bvh(); out = []
+                                                                                                                                             ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 828, in posed
+    P = B.shaped(P, Wt, mix, face); Wt = np.asarray(Wt); L, hp, e = clip_pose(spec); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/base.py", line 134, in shaped
+    P = np.asarray(P, float); Wt = np.asarray(Wt, float); I, w = s.bind(P); w = w / 255.; out = P.copy(); X = P - (s.CP[I] * w[..., None]).sum(axis=1)
+                                                                 ~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/base.py", line 127, in bind
+    w = np.vstack(Wt); q = np.round(w * 255).astype(int); q[:, 0] += 255 - q.sum(axis=1); return np.vstack(I), q
+  File "/snap/blender/8106/5.3/python/lib/python3.13/site-packages/numpy/_core/shape_base.py", line 292, in vstack
+    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate
+
+Error: script failed, file: 'design/blender/people/clothes_outer.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
