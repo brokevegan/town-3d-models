@@ -112,6 +112,7 @@ def unfold(m, times=6):
         new = {i: lerp(m.v[i], np.mean([m.v[j] for j in E[i]], axis=0), .6) for i in bad}
         for i, p in new.items(): m.v[i] = p
     return m
+def root(p): r = V3(abs(p[0]), p[1], p[2]) - SH; return 1.0 if .21 < float(np.dot(r, ARM_DIR)) < .34 and math.hypot(float(np.dot(r, UPV)), r[2]) < .33 else 0      # the ring of the sleeve at the armpit stays: without it one long face would run from the ribs to the sleeve's end
 def follow(m):
     """Far levels: past the armpit every point of a sleeve goes with the arm. One point left behind on the ribs would tear the inner side open as soon as the arm hangs down."""
     arm = {s: [BONES.index(b + s) for b in ("arm", "fore", "hand")] for s in "LR"}
@@ -407,7 +408,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
-    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 192), (9999, 540, 310, 196))[sk][q] - 56 * len(todo), None, (1, .60, .40, .30)[q]); m.orient()
+    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 192), (9999, 540, 310, 196))[sk][q] - 56 * len(todo), root if q == 1 else None, (1, .60, .40, .30)[q]); m.orient()
     if q: room(m, .012, .022, 3); follow(m)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()

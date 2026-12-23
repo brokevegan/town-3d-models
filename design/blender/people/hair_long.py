@@ -667,9 +667,10 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x and x != "view"] or [n[6:] for n in PARTS if OWNER.get(n) == __name__]
     if ids[:1] == ["folk"]: folk(ids[1], ids[2].split(","), opt); sys.exit(0)
     if ids[:1] == ["wear"]:      # how far shirt and jackets stand off the body, round the body (left to right) and downwards
-        import base, clothes, clothes_outer; B = base.load(); H = Long(B, 1); ta = [0, .4, .8, 1.2, 1.57, 1.9, 2.2, 2.5, 2.8, pi]; ys = [0, -.08, -.16, -.24, -.32, -.42, -.54, -.68, -.84, -1.0, -1.16]
-        for n in ["top:shirt"] + ["jacket:" + x for x in "cardigan blazer denim leather bomber puffer raincoat coat fleece uniform labcoat hivis".split()]:
-            m = ({**clothes.PARTS, **clothes_outer.PARTS})[n](B, 1)[0]; T_ = m.bvh(); T_ = T_[0] if isinstance(T_, tuple) else T_; print(n)
+        import base, clothes, clothes_outer; kit = clothes.PARTS["top:shirt"]; import clothes_tops; B = base.load(); H = Long(B, 1); ta = [0, .4, .8, 1.2, 1.57, 1.9, 2.2, 2.5, 2.8, pi]; ys = [0, -.08, -.16, -.24, -.32, -.42, -.54, -.68, -.84, -1.0, -1.16]
+        ys = [.35, .28, .21, .14, .07] + ys[:11]
+        for n in ["kit", "style:long", "top:shirt", "top:polo", "top:turtle", "top:mandarin", "top:sweater", "top:hoodie"] + ["jacket:" + x for x in "blazer denim bomber puffer raincoat coat fleece".split()]:
+            m = (kit if n == "kit" else {**PARTS, **clothes.PARTS, **clothes_outer.PARTS, **clothes_tops.PARTS}[n])(B, 1)[0]; T_ = m.bvh(); T_ = T_[0] if isinstance(T_, tuple) else T_; print(n)
             for y in ys:
                 row = []
                 for t in ta:
