@@ -147,7 +147,7 @@ def under(B, q, m, gap=.011):
     for _ in range(2): G = .5 * G + .25 * np.roll(G, 1, 1) + .25 * np.roll(G, -1, 1); G = .5 * G + .25 * np.vstack([G[1:], G[-1:]]) + .25 * np.vstack([G[:1], G[:-1]])
     for i, d, o, room, a, y in K:
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o - max(0, top - room)
-        if x < .006 and q < 3: x = min(o, .006 - .012 * (1 - math.exp((x - .006) / .012)))      # the inner layers go a little under the skin, the outer one stays above it
+        if q < 3 and top > room: x = min(o, max(x, lerp(-.008, max(room, .012), min(1, max(0, (o / top - .30) / .70)))))      # the inner layers go a little under the skin, the outer ones stay above it in their order
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
@@ -160,6 +160,13 @@ def poke(B, q, m):
         h = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d / l), 1.0)
         if h[0] is not None and l > h[3]: n += 1; x = max(x, l - h[3])
     return n, round(x, 3)
+def seen(m):
+    """Without the faces that nobody can see from outside (skin and lining deep in the shoe): with few triangles they would come through the leather."""
+    t = m.bvh(); D = [Vector((math.sin(p) * math.cos(a), math.cos(p), math.sin(p) * math.sin(a))) for p, n in ((.25, 4), (.7, 8), (1.15, 12), (1.6, 12), (2.2, 8), (2.9, 4)) for a in [TAU * (i + .5 * (n > 8)) / n for i in range(n)]]; keep = []
+    for k, f in enumerate(m.f):
+        P = [m.v[i] for i in f]; c = np.mean(P, axis=0)
+        if any(t.ray_cast(Vector(p) + d * .0015, d, 2.0)[0] is None for p in [c] + [c + (x - c) * .85 for x in P] for d in D): keep.append(k)
+    m.f, m.a = [m.f[k] for k in keep], [m.a[k] for k in keep]; return m
 SHOES = {}
 def shoe(*names):
     """fn(B, q, id) -> (left shoe, meta) for q 0 and 1; the levels 2 and 3 are the same shape with fewer triangles."""
@@ -172,7 +179,7 @@ def shoe(*names):
                 if q > 1:      # from afar the skin stays well inside the shoe
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
-                if q: m = orient(slim(m, b))
+                if q: m = orient(slim(seen(m), b))
                 under(B, q, m)
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
