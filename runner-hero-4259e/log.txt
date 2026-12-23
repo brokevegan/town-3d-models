@@ -1,7 +1,7 @@
 saved hero-c.webp 2048 512 112 KB
 saved hero-h.webp 2048 512 61 KB
 salt 150
-triangles: 26116 points: 17232 parts: [13520, 15020, 17152, 19764, 25156, 26116]
+triangles: 26036 points: 17120 parts: [13520, 15020, 17152, 19764, 25076, 26036]
 hero.bin 75 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
