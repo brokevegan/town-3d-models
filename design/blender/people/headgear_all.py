@@ -824,7 +824,7 @@ def look(B, name, want, opt):
     out=.05: bags as if the app moved them outwards over a jacket. tuck=.08: hijab and hood as if the app put them inside the collar of a jacket."""
     import bpy, importlib, colorsys; from mathutils import Matrix
     for f in sorted(os.listdir(HERE)):
-        if f.endswith(".py") and f[:-3].split("_")[0] in ("clothes", "hair") : importlib.import_module(f[:-3])
+        if f.endswith(".py") and f[:-3].split("_")[0] in ("clothes", "hair") + (("clips",) if "pose" in opt else ()): importlib.import_module(f[:-3])
     import hair, clothes; ALL = {**hair.PARTS, **clothes.PARTS, **PARTS}; made = {}; q = int(opt.get("q", 0)); lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); lum = lambda c: float(np.dot(c, (.3, .59, .11))); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c)
     def part_(n, q=q):
         if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
