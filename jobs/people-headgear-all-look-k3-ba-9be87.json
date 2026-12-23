@@ -1,0 +1,32 @@
+{
+ "id": "1798029923",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "k3",
+  "bag:shoulder,bag:backpack,bag:beltbag,bag:toolbelt",
+  "near=torso",
+  "out=.05",
+  "sun=cam",
+  "with=top:shirt+bottom:jeans+jacket:denim",
+  "who=woman@-40/40/180",
+  "then",
+  "m2",
+  "hat:hijab,hat:hood",
+  "near=head",
+  "zoom=1.3",
+  "lift=-.32",
+  "with=top:shirt",
+  "sun=cam",
+  "who=woman@0/180,heavy@150,old@-110",
+  "then",
+  "m7",
+  "hat:hijab,hat:hood",
+  "near=head",
+  "zoom=1.3",
+  "lift=-.32",
+  "with=top:shirt+jacket:denim",
+  "sun=cam",
+  "who=woman@30/180"
+ ]
+}
