@@ -1,0 +1,21 @@
+{
+ "id": "1798044615",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "turn_l,turn_r",
+  "n=8",
+  "who=kid",
+  "turn=0,180",
+  "px=170",
+  "out=f2",
+  "/",
+  "look",
+  "sit_down,stand_up",
+  "n=10",
+  "who=man",
+  "turn=90,-40",
+  "px=160",
+  "out=f3"
+ ]
+}
