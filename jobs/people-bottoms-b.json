@@ -1,12 +1,13 @@
 {
- "id": "1798012827",
+ "id": "1798013140",
  "script": "design/blender/people/clothes_bottoms.py",
  "args": [
   "look",
   "first",
   "trousers,skirt,overalls",
-  "who=woman",
-  "turn=25,90,180",
-  "pose=idle,walk@.05"
+  "who=heavy,child",
+  "turn=30,180",
+  "pose=idle,sit",
+  "near=body"
  ]
 }
