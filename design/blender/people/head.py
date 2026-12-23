@@ -101,6 +101,8 @@ class Net:
         fr = np.clip((z - .16) / .10, 0, 1) * (sk | (lip > .3)); D[:, 2] -= .011 * np.exp(-(x / .115) ** 2 - ((y - .160) / .062) ** 2) * fr; D[:, 2] += .013 * np.exp(-(x / .085) ** 2 - ((y - .045) / .050) ** 2) * fr      # no muzzle: the mouth goes back, the chin a little forward
         Y = X + D; m = np.exp(-((np.abs(x) - .035) / .035) ** 2 - ((y - .250) / .022) ** 2) * (z > .26) * (lip < .3) * sk
         for _ in range(6): A = np.array([Y[j].mean(axis=0) for j in nb]); Y += (A - Y) * (m * .5)[:, None]      # softer nostrils
+        for k in range(2):      # short lashes: the same line from the front, but no thick wedge from the side
+            c = s.eye_c[k]; g = np.array([i for i in s.lash if (x[i] > 0) == (c[0] > 0)]); r = np.ptp(X[s.balls[k]][:, 0]) / 2; q = Y[g] - c; e = np.hypot(q[:, 0], q[:, 2]) / r; u = Y[g, 0]; root = np.array([Y[g[(np.abs(u - v) < .014)], 2].min() for v in u]); root = np.array([np.sort(root[np.argsort(np.abs(u - v))[:9]]).mean() for v in u]); Y[g, 2] = np.minimum(Y[g, 2], root + (Y[g, 2] - root) * .36)
         return Y - X
     def lid_up(s):
         """Lifts the edge of both upper lids by 1, with a soft end below the brow."""

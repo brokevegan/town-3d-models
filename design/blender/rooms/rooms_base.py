@@ -39,10 +39,10 @@ def sofa(k):
     for s, dent in ((-1, .55), (1, .9)):
         k.cushion(.396, .092, .345, B, s * .1995, .126, .030, dent=dent)
         k.cushion(.390, .088, .262, tone(B, 1.03), s * .1975, .308, -.066, rx=1.30, crown=.026, dent=.5, n=4)
-    k.pillow(.205, .200, "#C99A3F", -.300, .226, .055, t=.105, surf="tweed", ry=.50, rx=-.30)
-    k.pillow(.180, .178, "#B4623F", -.150, .228, .085, t=.090, surf="corduroy", ry=.20, rx=-.42, piping="#8E4A2E")
-    k.pillow(.245, .150, "#FFFFFF", .235, .228, .070, t=.080, pic="floral", back="#E7DCC4", ry=-.24, rx=-.36, chop=.15)
-    k.drape(.20, .50, .435, .43, .02, "#E6DCC6", "wool", ry=math.pi / 2, nx=13, frames=54, stiff=2.2, hem=.0045, fringe=.026, keep=.006)
+    k.pillow(.205, .200, "#C99A3F", -.300, .226, .055, t=.105, n=8, surf="tweed", ry=.50, rx=-.30)
+    k.pillow(.180, .178, "#B4623F", -.150, .228, .085, t=.090, n=8, surf="corduroy", ry=.20, rx=-.42, piping="#8E4A2E")
+    k.pillow(.245, .150, "#FFFFFF", .235, .228, .070, t=.080, n=8, pic="floral", back="#E7DCC4", ry=-.24, rx=-.36, chop=.15)
+    k.drape(.20, .50, .435, .43, -.015, "#E6DCC6", "wool", ry=math.pi / 2, nx=13, frames=54, stiff=2.2, hem=.0045, fringe=.026, keep=.006)
 
 @piece("buecherregal", "wohnzimmer", at=(-.55, 0, -.87, 0))
 def buecherregal(k):
