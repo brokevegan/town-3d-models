@@ -87,7 +87,7 @@ def tucked(m, B, q, lo=2.88, gap=.032, slope=.9):
         f = T[h[2]]; w = np.array([1 / (np.linalg.norm(S.v[v] - np.array(h[0])) + 1e-3) for v in f]); m.w[i] = wmix(m.w[i], sum(S.w[v] * x for v, x in zip(f, w / w.sum())), smooth(2.78, 2.93, y))
     return m
 
-def over_shirt(m, B, q): B.lift(m, (.018, .026, .030, .034)[q], only=lambda p: 3.03 < dn(p[1]) < 3.45); return m      # a shirt that is tucked in lies on the skin down to 3.08
+def over_shirt(m, B, q): B.lift(m, (.018, .036, .036, .040)[q], only=lambda p: 3.03 < dn(p[1]) < 3.45); return m      # a shirt that is tucked in lies on the skin down to 3.08
 BELOW = lambda p: dn(p[1]) < 2.78      # above this the skin is hidden: there the hem of the top decides, not the distance from the body
 # ---------- trousers ----------
 SEG = [(24, 3), (16, 1), (12, 1), (8, 1)]      # columns round the trunk, points between front and back under the crotch
@@ -226,6 +226,7 @@ def lining(m, B, q, to=2.20, slot="bottom2"):
     x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.84,), band=(), off=-.15, ease=lambda y: lerp(.020, -.080, smooth(2.24, 2.50, y)), crotch=2.74, slot=slot); x.paint(lambda c, a: (a[0], .45, a[2] or "")); m.add(x)
 def ring_at(B, U, y, N, off, drape, extra=0): return [U.MID(y) + V3(math.cos(a), 0, math.sin(a)) * (U.trunk(y, a, drape) + off + extra) for a in [TAU * i / N for i in range(N)]]
 def waistband(m, B, U, N, off=.014, ys=(3.335, 3.340, 3.405, 3.470), out=(-.002, .011, .008, -.024), slot="bottom", tone=1.04, reg="waist"):
+    if N < 20: off += .024      # level 1: the skirt below it stands off more, too
     R = []
     for y, o in zip(ys, out): P = [U.MID(y) + V3(math.cos(a), 0, math.sin(a)) * (U.trunk(y, a, .6) + off + o) for a in [TAU * i / N for i in range(N)]]; R.append(m.ring(P, [B.weights(p, SKIN) for p in P]))
     for a, b in zip(R[1:], R): m.bridge(a, b, slot=slot, tone=tone, reg=reg)
@@ -511,7 +512,7 @@ def overalls(B, q):
 def pinafore(B, q):
     """A corduroy pinafore dress over the top: a rounded bib, broad straps with big buttons, a seam at the waist and a skirt that swings out from there."""
     C = folds_free(11, q, 6, .22) if q < 2 else [(TAU * i / 12, 0) for i in range(12)] if q == 2 else [(TAU * i / 8, 0) for i in range(8)]; U, O = body_of(B), over(B, q); Y0 = 3.44
-    ys = [[Y0, 3.25, 3.05, 2.85, 2.60, 2.34, 2.08, 1.86], [Y0, 3.10, 2.80, 2.3, 1.86], [Y0, 2.9, 1.86], [Y0, 2.9, 1.86]][q]
+    ys = [[Y0, 3.25, 3.05, 2.85, 2.60, 2.34, 2.08, 1.86], [Y0, 3.10, 2.80, 2.3, 1.86], [Y0, 3.12, 2.84, 1.86], [Y0, 3.10, 2.80, 1.86]][q]
     m = skirt(B, q, ys, C, (.24, .18), .068 if q < 2 else 0, w=follow(U, .115, (2.40, 1.86, .45), (2.96, 2.50)), base=lambda y, a: max(O(max(y, 2.90), a), U.fall(min(y, 3.4), a) + lerp(.03, .055, smooth(2.6, 2.2, y))) if y < 3.4 else O(y, a), zone=lambda y: "", start=3.10)
     edge = table([(0, 4.20), (.35, 4.21), (.58, 4.17), (.78, 4.03), (1.02, 3.78), (1.30, 3.60), (1.6, 3.56), (1.90, 3.64), (2.25, 3.94), (2.55, 4.16), (3.1416, 4.18)]); spread = lambda d, v: lerp(d, (d * .60 / .785 if d < .785 else .60 + (d - .785) * (pi - .60) / (pi - .785)), v)
     R = [m.trunk[-1]] + bib(B, q, lambda d: float(edge(d)[0]), Y0, spread, [[.16, .34, .54, .77, 1.0], [.33, .66, 1.0], [.5, 1.0], [1.0]][q], [a for a, _ in C])(m, len(C))
