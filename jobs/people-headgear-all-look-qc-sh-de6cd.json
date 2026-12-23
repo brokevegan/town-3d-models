@@ -1,0 +1,13 @@
+{
+ "id": "1798011620",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "qC",
+  "shoes:flats,shoes:slippers,shoes:clogs,shoes:sandals",
+  "who=woman",
+  "near=feet",
+  "turn=30,200",
+  "q=3"
+ ]
+}
