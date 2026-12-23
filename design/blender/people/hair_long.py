@@ -169,7 +169,7 @@ class Long(Hair):
                     hg = all(ids[i] in s.hung for i in T[t])
                     for a in range(len(A)):
                         p = Q[t, a]; y = p[1] - CHIN
-                        for on_skin in (True, False):
+                        for on_skin in ((True, False) if s.loose or s.q == 0 else (True,)):      # tied hair ends above the collar: pushed by it, the large faces never come to rest
                             if on_skin and y > -.12: w = s.out(p); l = lack(sk, p, least * KN[t, a], w, .16 if s.q < 2 else .30) * min(1, KN[t, a] * 1.5)
                             elif not on_skin and y < (.20 if hg else .08): l, w = over(hu, p, cloth * .5 * smooth(.20, -.04, y), .14) if hg else over(sh, p, cloth * smooth(.08, -.08, y))
                             else: continue
