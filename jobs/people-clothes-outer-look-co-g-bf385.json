@@ -1,0 +1,12 @@
+{
+ "id": "1798052925",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-g1",
+  "jacket:cardigan,jacket:longcardigan,jacket:blazer,jacket:denim,jacket:leather,jacket:puffer,jacket:coat,jacket:labcoat,jacket:robe,jacket:bomber",
+  "views=woman/20/idle@0,heavy/340/walk@0.1,man/0/seat@0",
+  "near=torso",
+  "px=.6"
+ ]
+}

@@ -182,7 +182,15 @@ class Shell:
             R = [r] if shut else R + [r]; open_ = not shut
         if open_: seg.append((R, "top"))
         for R, sl in seg: (s.grid(R, sl) if len(R) > 1 else None)
-    def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and getattr(s, "late", None) else None)
+    def band(s, front):
+        """Level 0: a jacket hides the trousers above the hip (covers "waist"). Under an open one with a shirt worn inside the trousers their upper edge would be missing: the piece of it that is seen in the opening."""
+        R = []
+        for y, o in ((3.02, .044), (3.22, .038), (3.44, .026)):
+            g = front(y); g = g if isinstance(g, tuple) else (g, -g)
+            if abs(g[0] - g[1]) < .012: break
+            a, b = g[0] + .10, g[1] - .10; R.append([s.at(math.asin(max(-.9, min(.9, x / .45))), y, o) for x in (a, (a + b) / 2, b)])
+        if len(R) > 1: s.grid(R, "bottom")
+    def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); ((s.behind if s.q else s.band)(s.late) if s.q < 2 and getattr(s, "late", None) else None)
     # ---- sections
     def radii(s, y):
         if y not in s._r:
@@ -777,7 +785,7 @@ def bowtie(B, q):
 def tie(B, q):
     """A tie: knot between the collar points, blade getting wider and ending in a point at the belt."""
     if q == 3: return None
-    s = Neck(B, q); k = (9, 5, 3)[q]; off = lambda v: .062 + .022 * smooth(.2, .7, v); y0, y1 = B.neck(0, -.055)[1], up(3.62); P = [s.front(0, lerp(y0, y1, i / (k - 1)), off(i / (k - 1)) + (.012 if q == 2 else 0)) for i in range(k)]; w_ = lambda v: lerp(.085, .195, v ** .8); G = []; f = lambda r: s.ws(r)
+    s = Neck(B, q); k = (9, 5, 3)[q]; off = lambda v: .074 + .016 * smooth(.2, .7, v); y0, y1 = B.neck(0, -.055)[1], up(3.62); P = [s.front(0, lerp(y0, y1, i / (k - 1)), off(i / (k - 1)) + (.012 if q == 2 else 0)) for i in range(k)]; w_ = lambda v: lerp(.085, .195, v ** .8); G = []; f = lambda r: s.ws(r)
     for i, p in enumerate(P): v = i / (k - 1); a = w_(v) / 2; G.append([p + V3(-a, 0, 0), p + V3(-a * .92, 0, .016), p + V3(0, 0, .022), p + V3(a * .92, 0, .016), p + V3(a, 0, 0)])
     e = P[-1] + V3(0, -.105, .010); G.append([e + V3(x, 0, z) for x, z in ((-.006, 0), (-.005, .008), (0, .012), (.005, .008), (.006, 0))]); s.grid(G, "neck", w=f)
     c = B.neck(0, -.015, .060 + MORE[q] * .8); R = [[c + V3(x * a, y, z * b) for x, z in ((-1, 0), (-.72, .8), (0, 1), (.72, .8), (1, 0))] for a, b, y in ((.060, .036, .054), (.064, .046, .030), (.043, .040, -.048), (.036, .024, -.056))]; s.grid(R if q == 0 else R[1:3], "neck", .92, w=f)
