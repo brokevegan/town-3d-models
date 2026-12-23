@@ -1,0 +1,14 @@
+{
+ "id": "1798014895",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-c3",
+  "jacket:puffervest,jacket:fleece,jacket:uniform,jacket:labcoat,jacket:smock",
+  "near=torso",
+  "px=.72",
+  "who=woman,man",
+  "turn=15,180",
+  "pose=idle,sit"
+ ]
+}
