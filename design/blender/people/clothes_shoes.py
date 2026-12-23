@@ -181,7 +181,15 @@ def under(B, q, m, gap=None, free=False, least=.006):
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide = {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
         lg = leggings_at(B); mid_ = float(np.median([k[2] for k in K if .6 < m.v[k[0]][1] < .95])) - .002      # (mid_: where the leather itself is)
-        for i, d, *_ in K: p = m.v[i]; l = float(np.dot(p - V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])), d)); h = lg.ray_cast(Vector(p + d * (1 - l)), Vector(-d), 1.0); w = _[0] - l + 1 - h[3] if h[0] is not None else 1; wide[i] = w if w < .06 else .016
+        W_ = np.full((23, 16), -1.0); at_ = {}
+        for i, d, o, room, a, y in K:
+            p = m.v[i]; c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); h = lg.ray_cast(Vector(c + d), Vector(-d), 1.0); at_[i] = (int(y), int(a), y - int(y), a - int(a))
+            if h[0] is not None and (w := o + float(np.dot(c + d - p, d)) - h[3]) < .06:
+                for y_ in (int(y), int(y) + 1):
+                    for a_ in (int(a), int(a) + 1): W_[y_, a_ % 16] = max(W_[y_, a_ % 16], w)
+        for _ in range(3): W_ = np.max([np.roll(W_, r, 1) for r in (-1, 0, 1)], axis=0) if _ == 0 else np.where(W_ < 0, np.max([np.roll(W_, 1, 1), np.roll(W_, -1, 1), np.vstack([W_[1:], W_[-1:]]), np.vstack([W_[:1], W_[:-1]])], axis=0), W_)      # (the widest place nearby: the straight pieces between two points of the shaft have to clear it as well)
+        W_ = np.where(W_ < 0, .016, W_)
+        for i, (j, k, u, v) in at_.items(): wide[i] = lerp(lerp(W_[j, k % 16], W_[j, (k + 1) % 16], v), lerp(W_[j + 1, k % 16], W_[j + 1, (k + 1) % 16], v), u)
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
             for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
@@ -339,16 +347,16 @@ def boots(B, q, id):
     if not q:
         s.seam([(pi + a, s.arc(0, abs(a))) for a in np.linspace(-1, 1, 11) * s.caps[0][2]], .005, tone=.78)
         p, n = s.on(*at_(pi / 2 + .50), .011); s.buckle(p, n, s.on(*at_(pi / 2 + .75))[0] - p, .100)
-        for c in (pi / 2, -pi / 2): s.seam([(c, 1.08), (c, 1.4), (c, 1.9)], .0045, tone=.82, k=9); p, n = s.on(c, 1.80, .002); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.012, .115), (-.004, .130), (-.020, .10), (-.020, .04))]; o = V3(n[0], 0, n[2]); ribbon(s.m, L, [o, o, unit(o + V3(0, .6, 0)), V3(0, 1, 0), -o, -o], .050, "shoes2", reg="legL", h=.005)
+        for c in (pi / 2, -pi / 2): s.seam([(c, 1.24), (c, 1.5), (c, 1.9)], .0045, tone=.82, k=9); p, n = s.on(c, 1.80, .002); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.012, .115), (-.004, .130), (-.020, .10), (-.020, .04))]; o = V3(n[0], 0, n[2]); ribbon(s.m, L, [o, o, unit(o + V3(0, .6, 0)), V3(0, 1, 0), -o, -o], .050, "shoes2", reg="legL", h=.005)
     return s.done(), dict(hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
 @shoe("wellies")
 def wellies(B, q, id):
     """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and a band at the top."""
-    s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .272, -.200), (.05, .051, .276, -.189), (.13, .094, .290, -.152), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.05, .050)]; s.wr = crease(.008); back = s.cap(0, .84, .85, .12)
+    s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .272, -.200), (.05, .051, .276, -.189), (.13, .094, .290, -.152), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.07, .050)]; s.wr = crease(.008); back = s.cap(0, .84, .85, .12)
     s.plate([(0, -.014), (.004, .000), (.004, .000), (.040, .007), (.040, .007), (.046, .012), (.073, .012), (.073, .012), (.083, .001, "sole", 1.1), (.086, -.012)] if not q else [(0, -.010), (.006, .004), (.006, .004), (.074, .012), (.086, -.012)])
     rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.20, 1.52, 1.88, 1.88, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.014, deep=.05, slot="shoes2", inside="shoes", reg="legL")
     if not q:
-        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.965) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.008, closed=True); s.band([(pi / 2 - .5, 1.79), (pi / 2 - .22, 1.80), (pi / 2 + .06, 1.81), (pi / 2 + .34, 1.82), (pi / 2 + .62, 1.83)], .040, "shoes2", h=.009, lift=.004); p, n = s.on(pi / 2 + .12, 1.812, .013); s.buckle(p, n, s.on(pi / 2 + .5, 1.826)[0] - p, .056, reg="legL")      # (the smart trousers have a row of points at this height, the app pushes the strap well under them)
+        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.985) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.008, closed=True); s.band([(pi / 2 - .5, 1.735), (pi / 2 - .13, 1.745), (pi / 2 + .24, 1.755), (pi / 2 + .62, 1.765)], .040, "shoes2", h=.009, lift=.004); p, n = s.on(pi / 2 + .12, 1.752, .013); s.buckle(p, n, s.on(pi / 2 + .5, 1.762)[0] - p, .056, reg="legL")      # (the smart trousers have a row of points at this height, the app pushes the strap well under them)
     return s.done(), dict(hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
 
 # ---------- low and open shoes: the foot shows ----------
