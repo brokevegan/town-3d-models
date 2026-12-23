@@ -1,0 +1,15 @@
+{
+ "id": "1798040355",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "dd3",
+  "ruffle,peter,shirt_rolled,shirt_open,mandarin,jersey,raglan,chef,scrubs",
+  "who=man,bigwoman",
+  "turn=30",
+  "q=0",
+  "near=body",
+  "size=1",
+  "with=bottom:trousers",
+  "pose=walk:.3,sit"
+ ]
+}
