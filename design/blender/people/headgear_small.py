@@ -85,6 +85,12 @@ def rigid(B, m, C, r=9.0):
         d = np.linalg.norm(C - p, axis=1); i = int(np.argmin(d))
         if d[i] < r: B._tie[np.asarray(p, float).tobytes()] = C[i]
     return m
+class Dark:
+    """Baked shade by a formula: f(point) 0 light ... 1 dark."""
+    def __init__(s, f, dist): s.f, s.d, s.k, s.v = f, dist, None, 0
+    def ray_cast(s, o, d, dist):
+        if s.k != tuple(o): s.k = tuple(o); s.v = float(s.f(np.array(o)))
+        return (o, d, 0, dist * (1 - s.v)) if s.v > .01 else (None,) * 4
 both = lambda p: [np.array(p, float), np.array(p, float) * V3(-1, 1, 1)]
 def small(B, m, **k): return m, dict(uv=hat_uv(B), noao=k.pop("noao", True), meta=k)
 
@@ -253,10 +259,10 @@ def earmuffs(B, q, id):
     m = Mesh(); c, ax = cup_axes(B); hoop_band(B, q, m, 1.44, .04, lambda k: OFF + lerp(.026, .014, k), lambda k: .028, lambda k: .014, "acc", tone=.62, n=(21, 13, 9, 7), seg=(6, 4, 3, 3)); h = Mesh(); seg, rows = ((22, 11), (13, 7), (8, 4), (6, 3))[q]; A = V3(.158, .166, .096); R = []; M_ = 34; D = [V3(math.sqrt(1 - z * z) * math.cos(i * 2.399963), math.sqrt(1 - z * z) * math.sin(i * 2.399963), z) for i, z in [(i, 1 - (2 * i + 1) / M_) for i in range(M_)]]
     def puff(d): e = sorted(math.acos(max(-1, min(1, float(d @ x)))) for x in D)[:2]; return min(1, (e[1] - e[0]) * 3.2) ** .6 if q < 2 else .6      # 0 in the furrows, 1 on a swelling
     for j in range(1, rows):
-        a = pi * j / rows; W_ = [V3(math.sin(a) * math.cos(TAU * (i + .5 * (j % 2)) / seg), math.sin(a) * math.sin(TAU * (i + .5 * (j % 2)) / seg), -math.cos(a)) for i in range(seg)]; R.append((h.ring([d * A * (.93 + .12 * puff(d)) + V3(0, 0, .066) for d in W_], "head"), [puff(d) for d in W_]))
-    for (a, u), (b, w_) in zip(R, R[1:]):
-        for i in range(seg): j = (i + 1) % seg; h.face((a[i], a[j], b[j], b[i]), "acc", lerp(.80, 1.06, (u[i] + u[j] + w_[i] + w_[j]) / 4))
-    h.cap(R[0][0], slot="acc", tone=.7); h.cap(R[-1][0], lift=.010, slot="acc", tone=1.0); put(h, c, ax); m.add(h.both()); return worn(B, rigid(B, m, both(c), .30), None, noears=1, mats={"acc": ["fleece", .98, 0]})
+        a = pi * j / rows; R.append(h.ring([d * A * (.93 + .12 * puff(d)) + V3(0, 0, .066) for d in [V3(math.sin(a) * math.cos(TAU * (i + .5 * (j % 2)) / seg), math.sin(a) * math.sin(TAU * (i + .5 * (j % 2)) / seg), -math.cos(a)) for i in range(seg)]], "head"))
+    for a, b in zip(R, R[1:]): h.bridge(a, b, slot="acc", tone=1.06)
+    def shade(p): v = p * V3(1 if p[0] > 0 else -1, 1, 1) - (c + ax[2] * .066); d = V3(v @ ax[0], v @ ax[1], v @ ax[2]) / A; return .42 * (1 - puff(unit(d))) if np.linalg.norm(d) < 1.35 else 0
+    h.cap(R[0], slot="acc", tone=1.06); h.cap(R[-1], lift=.010, slot="acc", tone=1.06); put(h, c, ax); m.add(h.both()); o, kw = worn(B, rigid(B, m, both(c), .30), None, noears=1, mats={"acc": ["fleece", .98, 0]}); return o, dict(kw, ao=[Dark(shade, .10)])
 @acc("shades_up")
 def shades_up(B, q, id):
     """Sunglasses pushed up into the hair."""
@@ -270,20 +276,17 @@ def shades_up(B, q, id):
     return worn(B, m, (0, .93), mats={"acc": ["plain", .28, 0], "black": ["plain", .06, 0]})
 
 # ---------- round the neck ----------
-def neckline(B, drop, n, off=.060, neck_off=.014, h=.030, soft=9):
-    """A chain as it hangs: close to the neck behind, over the collar bones, lowest in front: n points all the way round, evenly spaced. soft: how round it hangs in front (0 = pointed). drop: how far below the foot of the neck."""
+def neckline(B, drop, n, off=.060, neck_off=.014, h=.030, soft=2.1):
+    """A chain as it hangs: close to the neck behind, over the collar bones, lowest in front: n points all the way round, evenly spaced. soft: how round it hangs in front (1 = pointed, 2 = a bow). drop: how far below the foot of the neck."""
     k = 60; P = []; f = B.neck(0, 0, 0); T = B.tree(("torso", "neck"))[0]
     for i in range(k):
         t = TAU * i / k; a = abs((t + pi) % TAU - pi); s = smooth(1.75, .0, a); hh = lerp(h, -drop, smooth(2.0, 0.0, a) ** 1.35)
         if a > 1.35: p = B.neck(t, lerp(h, hh, 1), neck_off + .012 * smooth(2.4, 1.4, a)); P.append(p); continue
         y = f[1] + hh; x = math.sin(t) * lerp(.24, .05 + .19 * smooth(0, 1.1, a), smooth(1.35, .6, a)) ; g = T.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)), 3); p = np.array(g[0]) if g[0] is not None else B.neck(t, hh, 0); nn = np.array(g[1]) if g[1] is not None else V3(0, 0, 1); P.append(p + unit(nn * V3(1, .3, 1)) * lerp(neck_off + .012, off, smooth(1.35, .75, a)))
-    P = np.array(P); A = np.array([abs((TAU * i / k + pi) % TAU - pi) for i in range(k)]); low = P[0, 1]
-    for _ in range(soft): S = (np.roll(P, 1, 0) + 2 * P + np.roll(P, -1, 0)) / 4; P[A < 1.2] = S[A < 1.2]
-    if soft:
-        P[:, 1] -= (P[0, 1] - low) * np.clip(1 - (A / 1.2) ** 2, 0, 1)
-        for i in np.nonzero(A < .95)[0]:      # back onto the chest
-            g = T.ray_cast(Vector((P[i, 0], P[i, 1], 2)), Vector((0, 0, -1)), 3)
-            if g[0] is not None: P[i] = np.array(g[0]) + unit(np.array(g[1]) * V3(1, .3, 1)) * lerp(neck_off + .012, off, smooth(1.35, .75, A[i]))
+    P = np.array(P); A = np.array([abs((TAU * i / k + pi) % TAU - pi) for i in range(k)]); e = P[int(np.argmin(np.abs(A - 1.2)))]
+    for i in np.nonzero(A < 1.2)[0]:      # in front it hangs in a bow over the chest
+        a = (TAU * i / k + pi) % TAU - pi; x = abs(e[0]) * math.sin(a / 1.2 * pi / 2); y = lerp(P[0, 1], e[1], abs(math.sin(a / 1.2 * pi / 2)) ** soft); g = T.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)), 3)
+        if g[0] is not None: P[i] = np.array(g[0]) + unit(np.array(g[1]) * V3(1, .3, 1)) * lerp(neck_off + .012, off, smooth(1.35, .75, A[i]))
     for _ in range(3): P = (np.roll(P, 1, 0) + 2 * P + np.roll(P, -1, 0)) / 4
     Q = np.vstack([P, P[:1]]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; g = np.linspace(0, L[-1], n, endpoint=False); return [np.array([np.interp(x, L, Q[:, c]) for c in range(3)]) for x in g], L[-1]
 def lace(*ids):
@@ -303,7 +306,7 @@ def links(B, q, m, drop, soft, slot="metal"):
     return P
 @lace("chain", "pendant", "locket")
 def chain(B, q, id):
-    m = Mesh(); drop = .30 if id == "chain" else .27; P = links(B, q, m, drop, 9 if id == "chain" else 2); low = min(P, key=lambda p: p[1]); n = unit(V3(0, .15, 1)); ax = (V3(1, 0, 0), np.cross(n, V3(1, 0, 0)), n); c = low + V3(0, -.012, .006); meta = {}
+    m = Mesh(); drop = .30 if id == "chain" else .27; P = links(B, q, m, drop, 2.1 if id == "chain" else 1.4); low = min(P, key=lambda p: p[1]); n = unit(V3(0, .15, 1)); ax = (V3(1, 0, 0), np.cross(n, V3(1, 0, 0)), n); c = low + V3(0, -.012, .006); meta = {}
     if id == "pendant":
         s = [(.0, .012), (.026, -.030), (.030, -.056), (.018, -.082), (0, -.090), (-.018, -.082), (-.030, -.056), (-.026, -.030)][::-1]; S = [V3(x, y, 0) for x, y in (s if q < 2 else s[::2])]; o = Mesh(); a = o.ring([p * V3(.86, 1, 1) + V3(0, 0, .010) for p in S], "chest"); k = o.vert(V3(0, -.050, .026), "chest"); [o.face((a[i], a[(i + 1) % len(a)], k), "acc", 1 - .14 * (i % 2)) for i in range(len(a))]; o = flat_faces(o)
         if q < 3: ring_([p + V3(0, 0, .008) for p in S], .0068, (5, 4, 3)[q], "metal", o, "chest"); o.cap(o.ring([p + V3(0, 0, .002) for p in S][::-1], "chest"), slot="metal")
