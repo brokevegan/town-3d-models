@@ -504,6 +504,9 @@ def flat(m, B, tree, P, w, z=1, slot="top2", tone=1.0, off=.006, reg="torso", n=
     P = [(p[0], p[1]) for p in even([V3(x, y, 0) for x, y in P], n, closed=False)] if n else P; k = len(P); L, R = [], []
     for i in range(k): d = unit(V3(*P[min(i + 1, k - 1)], 0) - V3(*P[max(i - 1, 0)], 0)); s = V3(-d[1], d[0], 0) * w / 2; L.append((P[i][0] + s[0], P[i][1] + s[1])); R.append((P[i][0] - s[0], P[i][1] - s[1]))
     a, b = (hits(tree, Q, z, off)[0] for Q in (L, R)); A, C = m.ring(a, wt(B, a)), m.ring(b, wt(B, b)); m.bridge(A, C, closed=False, slot=slot, reg=reg, tone=tone)
+def behind(m, n0):
+    """What was sewn on the back since face n0 (cables, a number, the back of a frill) is hidden by a jacket: it would stand out through it."""
+    m.a = [(*t[:2], "under") if i >= n0 and np.mean([m.v[j][2] for j in f]) < -.04 else t for i, (f, t) in enumerate(zip(m.f, m.a))]
 def number(m, B, tree, text, c, h, z, slot="button", q=0):
     """A shirt number, drawn with strokes."""
     D = {"1": [[(.10, .74), (.34, .98)], [(.34, 1.0), (.34, .5), (.34, 0)]], "5": [[(.62, .94), (.10, .94)], [(.13, 1.0), (.08, .52)], [(.05, .53), (.24, .62), (.46, .60), (.61, .46), (.63, .28), (.52, .11), (.32, .05), (.12, .09), (.02, .20)]]}; w = .17 * h; x = -.76 * len(text) / 2 * h
@@ -599,14 +602,15 @@ def raglan(B, q):
 @part("top:jersey")
 def jersey(B, q):
     """A football shirt: wide and long, a V-neck and sleeve ends in the second colour, a number on the chest and a big one on the back."""
-    m = shell(B, q, hem=2.95, sl=.88, body=((2.95, .098), (3.45, .086), (3.75, .078), (4.1, .056), (4.5, .030)), sleeve=((0, .016), (.4, .050), (.88, .088)), drape=.95); g = vee(B, .235, .20, .03, .95)
+    m = shell(B, q, hem=2.95, sl=.88, body=((2.95, .098 - .012 * (q == 0)), (3.45, .086 - .006 * (q == 0)), (3.75, .078), (4.1, .056), (4.5, .030)), sleeve=((0, .016), (.4, .050), (.88, .088)), drape=.95); g = vee(B, .235, .20, .03, .95)
     if q < 3: cut(m, g)
-    if q == 0: wave(m, 2.95, .016, 4); thin(m, 2.95, .88, back=False)
+    if q == 0: wave(m, 2.95, .012, 4); thin(m, 2.95, .88, back=False)
     if q < 3: side = lambda p: .075 - abs(p[2] - .02) if abs(p[0]) > .30 and p[1] < up(4.18) and arm_at(p)[2] > .20 else -1; cut(m, side, other=lambda a: a if a[2][:3] == "arm" else ("top2", *a[1:]))
     ends = lambda p: arm_at(p)[0] - .76 if abs(p[0]) > .75 else -1; cut(m, ends, other=lambda a: ("top2", *a[1:])) if q < 2 else None; lips(m, B, q); bound(m, B, q, (36, 18), slot="top2", k=1, fix=(0,), rows=[(-.050, -.002), (-.046, .015), (.004, .016), (.010, .004), (.002, -.012)] if q == 0 else None)
+    n0 = len(m.f)
     if q < 2: t = m.bvh(); number(m, B, t, "15", (0, up(4.05)), .27, 1, q=q); number(m, B, t, "15", (0, up(4.12)), .46, -1, q=q)
     if q == 2: t = m.bvh(); flat(m, B, t, [(.15, up(4.0)), (.15, up(4.25))], .07, -1, "button", off=.02); flat(m, B, t, [(-.06, up(4.0)), (-.06, up(4.25))], .19, -1, "button", off=.02)
-    bare(m, B, q, g)
+    behind(m, n0); bare(m, B, q, g)
     return done(m, TRUNK + ("uparmA",), mats={"top": ["knit", .58], "top2": ["knit", .58], "button": ["plain", .6]})
 @part("top:polo")
 def polo(B, q):
@@ -655,10 +659,11 @@ def cable_(B, q):
     """A heavy fisherman's jumper: thick plaited cables down the front, the back and the sleeves, a big rolled collar."""
     m = jumper(B, q, ((3.12, .064), (3.25, .096), (3.5, .090), (3.75, .080), (4.1, .060), (4.5, .040)), ((0, .024), (.4, .050), (1.1, .058), (1.6, .062), (1.78, .038)), .2, plain_back=False); y = pit(B)
     if q < 3:
-        t = m.bvh(); lo = up(3.27)
+        t = m.bvh(); lo = up(3.27); n0 = len(m.f)
         if q == 0: plait(m, B, t, 0, y - .20, lo, 5, per=4); plait(m, B, t, 0, up(4.70), lo, 5, z=-1, per=4); [ridge(m, B, t, lambda v, s=s_: s * lerp(.135, .150, smooth(lo, y, v)), y - (.10 if z > 0 else .26), lo, z, 5) for s_ in (1, -1) for z in (1, -1)]
         elif q == 1: [strip(m, B, t, [(s_ * w_, v) for v in np.linspace(a, lo, 5)], .055, z, .022, off=.014, tone=1.04) for a, z in ((y - .20, 1), (up(4.66), -1)) for s_, w_ in ((1, .042), (-1, .042), (1, .160), (-1, .160))]
         else: [strip(m, B, t, [(s_ * .075, v) for v in np.linspace(a, lo, 3)], .070, z, .024, off=.026, tone=1.05) for a, z in ((y - .24, 1), (up(4.60), -1)) for s_ in (1, -1)]
+        behind(m, n0)
     ends_at(m, B, q)
     if q < 3: neckring(m, B, [(-.05, .024), (.05, .026), (.150, .050), (.155, .100), (.070, .128), (-.015, .112), (-.034, .070)] if q == 0 else [(-.05, .026), (.140, .050), (.120, .115), (-.02, .110), (-.03, .050)] if q == 1 else [(.0, .030), (.150, .070), (-.03, .125)], (28, 14, 9)[q], rib=.0045 * (q == 0), reg="under", tone=.98)
     return done(m, TRUNK + LONG, mats={"top": ["knit", .95]}, sheet=("knit", "jsleeve"))
@@ -735,7 +740,7 @@ def shirt_rolled(B, q):
 @part("top:shirt_open")
 def shirt_open(B, q):
     """A wide shirt worn open like a light jacket over a white T-shirt, sleeves turned up, loose shirt tails."""
-    m = shell(B, q, hem=3.03, sl=1.16, body=((3.03, .118), (3.45, .102), (3.75, .090), (4.1, .068), (4.5, .042)), sleeve=((0, .018), (.5, .050), (1.16, .062)), drape=.9); w = tb([(2.7, .285), (3.4, .235), (4.0, .165), (4.55, .115), (4.85, .100), (5.2, .10)]); droop(m, 3.03, tails(.08, .12)); g = lambda p: w(dn(p[1])) - abs(p[0]) if p[2] > .0 else -1; cut(m, g)
+    m = shell(B, q, hem=3.03, sl=1.16, body=((3.03, .118 - .016 * (q == 0)), (3.45, .102 - .010 * (q == 0)), (3.75, .090), (4.1, .068), (4.5, .042)), sleeve=((0, .018), (.5, .050), (1.16, .062)), drape=.9); w = tb([(2.7, .285), (3.4, .235), (4.0, .165), (4.55, .115), (4.85, .100), (5.2, .10)]); droop(m, 3.03, tails(.08, .12)); g = lambda p: w(dn(p[1])) - abs(p[0]) if p[2] > .0 else -1; cut(m, g)
     if q == 0: crumple(m, [(.82, .22, .018, 5.0)], 1.7); wave(m, 3.0, .016, 5)
     if q < 2: rim(m, .016, keep=lambda p: abs(p[0]) > .72 or dn(p[1]) > 4.80)
     E = rims(m); [turnup(m, B, q, E[s], .15, .034) for s in "LR"] if q < 3 else None
@@ -777,8 +782,9 @@ def ruffle(B, q):
     m = shell(B, q, tuck=True, sl=1.14, body=((3.5, .072), (3.75, .060), (4.1, .042), (4.5, .022)), sleeve=((0, .020), (.25, .046), (.8, .056), (1.14, .046)), drape=.7); g = vee(B, .215, .30, .05, .95)
     if q < 3: cut(m, g)
     if q == 0: crumple(m, [(.80, .22, .013, 5)], 2.2, hem=3.55)
+    n0 = len(m.f)
     if q < 2: n = 68 if q == 0 else 24; P = soften(necklace(m, n), 1, fix=(0,)); P = soften(P, 2); frill(m, B, P, lambda t: lerp(lerp(.120, .200, smooth(.0, .10, min(t, 1 - t))), .11, smooth(.16, .42, min(t, 1 - t))) * (1 + (.13 * math.sin(TAU * 15 * t + 1.2) if q == 0 else 0)), 15 if q == 0 else 5, .040, away=True, up_=.022, q=q)
-    E = rims(m)
+    behind(m, n0); E = rims(m)
     for s in "LR":
         if s in E and q < 3: tail(m, B, E[s], [(-.012, -.012), (.0, .012), (.10, .050), (.23, .085)] if q == 0 else [(-.02, .0), (.18, .055)], n=(26, 12, 6)[q], shape=(lambda u, j: .030 * j / 3 * math.sin(TAU * 7 * u)) if q == 0 else None)
     bare(m, B, q, g); return done(m, TRUNK + ("uparmA", "uparmB"), covers=())
@@ -818,7 +824,7 @@ def chef(B, q):
 @part("top:scrubs")
 def scrubs(B, q):
     """What nurses and doctors wear: a boxy tunic with a V-neck band, wide short sleeves, pockets, slits at the sides."""
-    m = shell(B, q, hem=2.90, sl=.80, body=((2.90, .108), (3.45, .088), (3.75, .078), (4.1, .054), (4.5, .028)), sleeve=((0, .016), (.4, .052), (.80, .084)), drape=1.0); g = vee(B, .215, .27, .03, 1.0)
+    m = shell(B, q, hem=2.90, sl=.80, body=((2.90, .108 - .012 * (q == 0)), (3.45, .088 - .006 * (q == 0)), (3.75, .078), (4.1, .054), (4.5, .028)), sleeve=((0, .016), (.4, .052), (.80, .084)), drape=1.0); g = vee(B, .215, .27, .03, 1.0)
     if q == 0: thin(m, 2.90, .80)
     if q < 3: cut(m, g)
     if q < 2: cut(m, slit(3.11, 2.90, .045))
@@ -838,7 +844,7 @@ def bow(m, B, p, n, size=.13, slot="top", tails_=(.30, .36), q=0):
 @part("top:wrap")
 def wrap(B, q):
     """A wrap top: one half lies over the other, tied with a bow at the side; it is narrow at the waist and swings out below, the sleeves are wide."""
-    m = shell(B, q, hem=2.98, sl=1.48, body=((2.98, .110), (3.25, .076), (3.50, .030), (3.72, .032), (4.1, .032), (4.5, .020)), sleeve=((0, .014), (.5, .030), (1.1, .050), (1.48, .086)), drape=.45); y0, yc, r = pit(B) - .47, B.neck(pi / 2, 0)[1] + .05, dip(B, .205, .02, .03); g = lambda p: lerp(r(p), min(p[0] - lerp(-.205, .07, (yc - p[1]) / (yc - y0)), lerp(.205, .07, (yc - p[1]) / (yc - y0)) - p[0]) * 5, smooth(-.06, .08, p[2]))
+    m = shell(B, q, hem=2.98, sl=1.48, body=((2.98, .110 - .016 * (q == 0)), (3.25, .076), (3.50, .030), (3.72, .032), (4.1, .032), (4.5, .020)), sleeve=((0, .014), (.5, .030), (1.1, .050), (1.48, .086)), drape=.45); y0, yc, r = pit(B) - .47, B.neck(pi / 2, 0)[1] + .05, dip(B, .205, .02, .03); g = lambda p: lerp(r(p), min(p[0] - lerp(-.205, .07, (yc - p[1]) / (yc - y0)), lerp(.205, .07, (yc - p[1]) / (yc - y0)) - p[0]) * 5, smooth(-.06, .08, p[2]))
     if q < 3: cut(m, g)
     if q == 0: crumple(m, [(1.05, .20, .014, 5)], .9); wave(m, 2.98, .022, 6, top=3.45)
     lips(m, B, q)
@@ -888,7 +894,7 @@ def sundress(B, q):
 @part("top:tunic")
 def tunic(B, q):
     """A long loose tunic: a slit at the round neck, wide sleeves, side slits, borders and small stitched dots in the second colour."""
-    m = shell(B, q, hem=3.34, sl=1.68, body=((3.34, .080), (3.45, .074), (3.75, .066), (4.1, .046), (4.5, .024)), sleeve=((0, .016), (.5, .038), (1.1, .058), (1.68, .112)), drape=.9); E = rims(m); extend(m, B, q, E["hem"], [(3.16, .092, .000, .008), (2.96, .104, .003, .018), (2.76, .104, .010, .026), (2.57, .098, .018, .031), (2.40, .096, .024, .040)] if q == 0 else [(3.0, .112, .003, .024), (2.70, .102, .012, .024), (2.40, .096, .024, .040)] if q < 3 else [(2.90, .09, .004, .010), (2.40, .10, .024, .040)])
+    m = shell(B, q, hem=3.34, sl=1.68, body=((3.34, .080), (3.45, .074), (3.75, .066), (4.1, .046), (4.5, .024)), sleeve=((0, .016), (.5, .038), (1.1, .058), (1.68, .112)), drape=.9); E = rims(m); extend(m, B, q, E["hem"], [(3.16, .080, .000, .008), (2.96, .090, .003, .018), (2.76, .098, .010, .026), (2.57, .098, .018, .031), (2.40, .096, .024, .040)] if q == 0 else [(3.0, .112, .003, .024), (2.70, .102, .012, .024), (2.40, .096, .024, .040)] if q < 3 else [(2.90, .09, .004, .010), (2.40, .10, .024, .040)])
     y = pit(B); r = dip(B, .205, .035, .02); g = lambda p: max(r(p), (.050 * smooth(y - .30, y + .02, p[1]) + .004 - abs(p[0])) * 6 if p[2] > 0 and y - .30 < p[1] else -1)
     if q < 3: cut(m, g if q < 2 else r)
     if q < 2: cut(m, slit(3.02, 2.40, .085))
