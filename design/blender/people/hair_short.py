@@ -70,7 +70,6 @@ def keep_out(H, edge, K):
             for w in W:
                 if sum(a for a, l in zip(w, low) if l) > .55: continue      # the edge itself lies on the skin
                 c = sum(a * v for a, v in zip(w, p)); t, ph, off = B.where(c); d = max(gap, .016 * smooth(1.95, 2.5, abs(t)) * smooth(1.55, 1.95, ph)) * (1 - .8 * sum(a for a, l in zip(w, low) if l)) - off      # most at the nape, which is fuller on heavy people
-               
                 if d > 0:
                     for i, l in zip(fa, low):
                         if not l: push[i] = max(push.get(i, 0), d)
