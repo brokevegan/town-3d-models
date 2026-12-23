@@ -50,7 +50,7 @@ class Hair:
     front = None      # for hanging hair: the angle of its front edge beside the face at a height (body units above the chin)
     def curtain(s, end, lift=.040, front=None, top=.80, close=.6, curl=.030, tone=.84, kind="straight"):
         """A closed sheet of hanging hair, from inside the cap down to end(t), round the back from the front edge on one side to the other."""
-        s.front = front or (lambda y: 1.0); n, K = ((48, 13), (26, 7))[min(s.q, 1)]; a0 = s.front(.40); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .24), lerp(u0, u1, .76); C = []
+        fr = front or (lambda y: 1.0); s.front = lambda y: float(np.ravel(fr(y))[0]); n, K = ((48, 13), (26, 7))[min(s.q, 1)]; a0 = s.front(.40); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .24), lerp(u0, u1, .76); C = []
         for i in range(n + 1):
             t = wrap(lerp(a0, 2 * pi - a0, i / n)); P = [s.B.on_head(t, y, s.vol(t, s.B.ph_of(t, y)) + lerp(-.012, .004, smooth(top, .62, y))) for y in np.linspace(top, .50, 5)]; P = s.drop(P, end(t), lift, close, curl=curl); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; C.append(np.column_stack([np.interp(np.linspace(0, L[-1], K + 1), L, np.array(P)[:, c]) for c in range(3)]))
         C = np.array(C)
