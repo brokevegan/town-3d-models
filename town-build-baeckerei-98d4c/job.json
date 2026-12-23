@@ -1,8 +1,8 @@
 {
  "name": "town-build-baeckerei-98d4c",
- "id": "1797986490",
+ "id": "1797987128",
  "exit": 0,
- "seconds": 12,
+ "seconds": 20,
  "files": [
   "js/town/assets/town/baeckerei.bin",
   "js/town/assets/town/baeckerei.near.bin",
