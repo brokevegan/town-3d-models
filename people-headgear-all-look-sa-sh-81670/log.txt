@@ -1,0 +1,66 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py:586: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py:590: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if k not in mats: mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; nt.links.new(at.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt
+00:17.513  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:18.462  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:19.351  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:20.183  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:21.079  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:22.449  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:23.344  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:24.176  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:25.002  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:25.879  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  shoes:sneakers level 0: 3064 triangles, budget 3000
+shoes:sneakers 3064
+00:27.210  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:28.142  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:28.984  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:29.807  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:30.696  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:32.024  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:32.921  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:33.746  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:34.605  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:35.472  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  shoes:hightops level 0: 3072 triangles, budget 3000
+shoes:hightops 3072
+00:36.822  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:37.697  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:38.504  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:39.300  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:40.148  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:41.387  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:42.304  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:43.138  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:43.932  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:44.783  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+shoes:heels 2478
+00:46.132  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:47.033  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:47.859  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:48.677  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:49.555  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:50.820  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:51.705  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:52.532  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:53.345  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:54.221  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+shoes:sandals 2692
+00:55.569  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:56.450  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:57.282  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:58.101  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:59.008  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:00.273  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:01.142  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:02.009  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:02.823  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:03.681  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+shoes:flats 2978
+picture view-sA (1650, 4200, 4)
+time 61.0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
