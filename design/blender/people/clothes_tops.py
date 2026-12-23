@@ -52,7 +52,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     m.tucked = tuck
     if tuck and q < 2:
         for i, p in enumerate(m.v):
-            if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, lerp(-.020, .003, smooth(3.25, 3.40, dn(p[1]))) if q == 0 else lerp(-.040, .000, smooth(3.24, 3.40, dn(p[1]))))      # (large triangles: well inside the trousers)
+            if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, lerp(-.020, .003, smooth(3.25, 3.40, dn(p[1]))) if q == 0 else lerp(-.040, .000, smooth(3.24, 3.40, dn(p[1])))) + V3(0, 0, .04 * smooth(.30, .12, abs(p[0])) if p[2] < -.1 else 0)      # (large triangles: well inside the trousers)
     return fill(m) if q and slot != "white" else m
 def armpoints(m): return sorted({i for f, a in zip(m.f, m.a) if a[2][:3] == "arm" for i in f})
 def crumple(m, places, seed=0.0, sl=None, back=True, hem=3.0):
@@ -445,10 +445,13 @@ def rib_uv(p, a, c, mic):
     u, v = cloth_uv(p, a, c); arm = a[2][:3] == "arm"
     if mic == "rib": return round(u * (.995 if not arm else 1.035) * 1000) / 1000, round(v * 200) / 200
     at = min((2.72, 3.86) if arm else (3.15, 4.95), key=lambda x: abs(x - v)); k = {("knit", 2.72): .39, ("knit", 3.86): .52, ("knit", 3.15): .48, ("knit", 4.95): .27}.get((mic, at), .45); return round(u * k * 2000) / 2000, round((-.0106 + .01 * (v - at)) * 2000) / 2000
-def posed(B, P, Wt, mix, goal):
+def posed(B, P, Wt, mix, goal, spread=0.0):
     """Points of the shape `mix` in a pose, as figure.js moves them."""
     import rig
-    L, hp, e = rig.solve(goal); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
+    L, hp, e = rig.solve(goal); JJ = B.joints(mix)
+    for b, k in (("armL", 1), ("armR", -1)):
+        if spread: c, s = math.cos(math.radians(spread * k)), math.sin(math.radians(spread * k)); L[b] = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ L[b]
+    G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
     for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
     P, Wt = np.asarray(P), np.asarray(Wt); out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
 def settle(m, B, times=16):
@@ -774,10 +777,10 @@ def turnup(m, B, q, ring, wide=.13, thick=.030, slot="top"):
     return tail(m, B, ring, rows if q == 0 else [rows[0], rows[2], rows[4], rows[5]] if q == 1 else [rows[0], rows[2], rows[4]], n=18 if q == 0 else None, slot=slot)
 def yoke(m, B, y=4.53, wide=.55, drop=.02, point=0.0, w=.013):
     """The seam across the shoulder blades from armhole to armhole, a fine dark line. point: how far it runs to a point in the middle. -> the line as a function of x"""
-    at = lambda x, e=0: (x, up(y) + e - drop * math.cos(pi * x / (2 * wide)) - point * max(0, 1 - abs(x) / .34) + .045 * smooth(.34, wide, abs(x))); flat(m, B, m.bvh(), [at(x) for x in np.linspace(-wide, wide, 13)], w, -1, slot="top", tone=.66, off=.004); return at
-def seam(m, B, x, y1, y0, w=.012, z=-1, n=4, lean=0.0, tone=.70):
+    at = lambda x, e=0: (x, up(y) + e - drop * math.cos(pi * x / (2 * wide)) - point * max(0, 1 - abs(x) / .34) + .045 * smooth(.34, wide, abs(x))); flat(m, B, m.bvh(), [at(x) for x in np.linspace(-wide, wide, 27)], w, -1, slot="top", tone=.66, off=.007); return at
+def seam(m, B, x, y1, y0, w=.012, z=-1, n=7, lean=0.0, tone=.70):
     """The dark line of a pleat or a gather that starts at a seam and runs out in the cloth."""
-    flat(m, B, m.bvh(), [(x + lean * t, lerp(y1, y0, t)) for t in np.linspace(0, 1, n)], lambda t: w * (1 - .85 * t), z, slot="top", tone=tone, off=.004)
+    flat(m, B, m.bvh(), [(x + lean * t, lerp(y1, y0, t)) for t in np.linspace(0, 1, n)], lambda t: w * (1 - .85 * t), z, slot="top", tone=tone, off=.007)
 def pleat(m, B, x, y1, y0, w=.05, h=.014, z=-1, n=6, start=1.0):
     """A soft fold that starts at a seam and runs out in the cloth."""
     strip(m, B, m.bvh(), [(x, v) for v in np.linspace(y1, y0, n)], lambda t: w * (1 - .35 * t), z, lambda t: h * lerp(start, 1, smooth(0, .3, t)) * smooth(1.0, .45, t), off=.001)
@@ -809,7 +812,7 @@ def shirt_rolled(B, q):
     for s in "LR": turnup(m, B, q, E[s]) if q < 3 else None
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.10); return done(m, TRUNK + ("uparmA", "uparmB"))
     collar(m, B, q, gap=.20, stand=.105, tip=.150, at=.42, wide=.24, spread=.016); placket(m, B, q, pit(B) - .12, low(m) + .008, buttons=6 * (q < 2))
-    if q == 0: pocket(m, B); at = yoke(m, B, 4.50); [seam(m, B, k * .040, at(0)[1], up(3.62), .014, n=5) for k in (1, -1)]; strip(m, B, m.bvh(), [(0, at(0)[1] + e) for e in (.006, -.028, -.062)], .026, -1, .009)
+    if q == 0: pocket(m, B); at = yoke(m, B, 4.50); [seam(m, B, k * .040, at(0)[1], up(3.62), .014, n=10) for k in (1, -1)]; strip(m, B, m.bvh(), [(0, at(0)[1] + e) for e in (.006, -.028, -.062)], .026, -1, .009)
     return done(m, TRUNK + ("uparmA", "uparmB"))
 @part("top:shirt_open")
 def shirt_open(B, q):
@@ -892,7 +895,7 @@ def chef(B, q):
     if q < 2: ends_at(m, B, q); neckring(m, B, [(-.030, .028), (-.020, .042), (.10, .046), (.114, .038), (.100, .026), (.0, .022)] if q == 0 else [(-.030, .030), (.110, .042), (.03, .022)], 26 if q == 0 else 14, gap=.012)
     else: far_collar(m, B, q, [(-.02, .040), (.108, .044)] + [(.03, .020)] * (q == 2))
     if q < 3:
-        t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (12, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96) if q < 2 else None
+        t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (24, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96) if q < 2 else None
         if q == 0: strip(m, B, m.bvh(), [(x(v) - .020, up(v)) for v in Y], .016, h=.012, slot="top2", off=.004)
         [buttons(m, B, list(np.linspace(up(4.34), up(3.24), 5)), s * .150, .037, "gold", q) for s in (1, -1)] if q < 2 else [flat(m, B, t, [(s * .150, up(v) - .026), (s * .150, up(v) + .026)], .052, slot="gold", off=.026) for s in (1, -1) for v in (4.28, 3.94, 3.60, 3.26)]
     return done(m, TRUNK + LONG, mats={"top": ["twill", .82], "top2": ["twill", .82], "gold": ["plain", .32, .6]}, sheet=("jacket", "jsleeve"))
@@ -944,7 +947,7 @@ def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020, crease=0.0):
     """A flat band round the waist between two heights."""
     R = []; tr_ = m.bvh(); tone = EVEN; o += (0, .012, .014, .006)[q]; T = o + thick; e = (y1 - y0) / 4
     for y, d in ([(y0, o - .004), (y0 + .004, T * .97)] + ([(y0 + e, T), (y0 + 2 * e, T - crease)] + [(y1 - e, T)] if y1 - y0 > .08 else []) + [(y1 - .004, T * .97), (y1, o - .006)]) if q == 0 else ((y0, o - .004), (y0 + .004, T), (y1 - .004, T), (y1, o - .006)) if q == 1 else ((y0, o + .024), (y1, o + .020)):
-        bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (.004, .014, .016, .016)[q]) if d > o else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
+        bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .014, .016, .016)[q]) if q and d > o else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="torso", tone=tone)
     return R
 @part("top:dress")
@@ -954,7 +957,7 @@ def dress(B, q):
     if q == 0: thin(m, 3.48, .72)
     if q < 3: cut(m, g)
     lips(m, B, q, "L R"); bound(m, B, q, (30, 16)); bare(m, B, q, g)
-    skirt(m, B, q, [(3.50, .034, 0, 0), (3.34, .046, .0, .0), (3.12, .042, .000, .003), (2.84, .040, .002, .018), (2.52, .046, .026, .070), (2.16, .056, .080, .120), (1.78, .060, .125, .150)] if q < 2 else [(3.50, .034, 0, 0), (2.95, .046, .0, .03), (1.78, .060, .125, .150)], (32, 16, 12, 8)[q], folds=(7, 5, 4, 3)[q], deep=(.055, .050, .045, .03)[q])
+    skirt(m, B, q, [(3.50, .034, 0, 0), (3.34, .046, .0, .0), (3.12, .042, .000, .003), (2.84, .040, .002, .018), (2.52, .042, .012, .066), (2.16, .052, .052, .118), (1.78, .060, .110, .150)] if q < 2 else [(3.50, .034, 0, 0), (2.95, .046, .0, .03), (1.78, .060, .125, .150)], (32, 16, 12, 8)[q], folds=(7, 5, 4, 3)[q], deep=(.055, .050, .045, .03)[q])
     n = (30, 16, 14, 10)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.545, .036, "acc")
     if q == 0: (p,), (nn,) = hits(m.bvh(), [(0, up(3.50))]); w = B.weights(p, SKIN); x, y = V3(1, 0, 0), V3(0, 1, 0); L = [p + nn * .010 + x * .058 * math.cos(a) + y * .046 * math.sin(a) for a in [TAU * i / 8 for i in range(9)]]; tube(L, .0085, 4, m=m, slot="metal", reg="torso", w=w, caps=(False, False))
     return done(m, TRUNK + ("uparmA", "thighA"), covers=(), mats={"acc": ["leather", .55]})
@@ -1023,7 +1026,7 @@ def pictures_():
     return out
 def hands(B, ids, opt):
     """Do arms and hands go through a garment? Per shape and moment: how many points of forearm and hand lie inside its trunk or skirt, how deep, and where (pattern height; angle: 0 = its left, 90 = front). "skin": the same for the bare hips, which no garment can mend."""
-    import clips; from mathutils.bvhtree import BVHTree; hb = [BONES.index(b + s) for s in "LR" for b in ("fore", "hand", "thumb", "indx", "indt", "fing", "tip")]; I = np.where(B.W[:, hb].sum(axis=1) > .9)[0][::3]; q = int(opt.get("q", 0))
+    import clips; from mathutils.bvhtree import BVHTree; hb = [BONES.index(b + s) for s in "LR" for b in ("fore", "hand", "thumb", "indx", "indt", "fing", "tip")]; I = np.where(B.W[:, hb].sum(axis=1) > .9)[0][::3]; q = int(opt.get("q", 0)); sp = float(opt.get("spread", 0))      # spread: turns the arms outwards by so many degrees
     for n in ids:
         if n == "top:skin": P, Wt = B.V, B.W; fs = [f for f, z in zip(B.F, B.zone) if z in ("belly", "hips", "thighA")]
         else: m, kw = PARTS[n](B, q); P, Wt = np.array(m.v), np.array(m.w); fs = [f for f, a in zip(m.f, m.a) if a[2] in ("skirt", "torso", "under") and a[0] != "skin" and max(m.v[i][1] for i in f) < up(4.0)]
@@ -1031,7 +1034,7 @@ def hands(B, ids, opt):
             if w in ("girl", "oldman", "slim"): continue
             line = []
             for c, t in [("idle", 0), ("idle", .5)] + [("walk", x / 6) for x in range(6)]:
-                goal = clips.CLIPS[c]["fn"](t); X = posed(B, B.shaped(P, Wt, mix), Wt, mix, goal); hp = posed(B, B.shaped(B.V[I], B.W[I], mix), B.W[I], mix, goal); tr = BVHTree.FromPolygons([Vector(p) for p in X], fs); mid = X[sorted({i for f in fs for i in f})].mean(axis=0); worst, cnt, at = 0, 0, None
+                goal = clips.CLIPS[c]["fn"](t); X = posed(B, B.shaped(P, Wt, mix), Wt, mix, goal, sp); hp = posed(B, B.shaped(B.V[I], B.W[I], mix), B.W[I], mix, goal, sp); tr = BVHTree.FromPolygons([Vector(p) for p in X], fs); mid = X[sorted({i for f in fs for i in f})].mean(axis=0); worst, cnt, at = 0, 0, None
                 for p in hp:
                     d = unit((p - mid) * V3(1, 0, 1)); o = p.copy(); hit = []
                     for _ in range(6):
