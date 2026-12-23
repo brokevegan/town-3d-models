@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-outer-look-oute-0f8a0",
+ "id": "1798038528",
+ "exit": 0,
+ "seconds": 75,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-outer-n2.png"
+ ]
+}
