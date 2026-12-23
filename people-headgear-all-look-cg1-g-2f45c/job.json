@@ -1,0 +1,10 @@
+{
+ "name": "people-headgear-all-look-cg1-g-2f45c",
+ "id": "1798026912",
+ "exit": 0,
+ "seconds": 85,
+ "files": [
+  "design/blender/people/out/view-cg1.png",
+  "design/blender/people/out/base.cache"
+ ]
+}
