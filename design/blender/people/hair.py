@@ -155,7 +155,7 @@ class Hair:
         """Levels 2 and 3: one closed shape drawn over all cards of level 0. Columns run from the crown down to where the hair ends."""
         up_ = {i for f, a in zip(s.m.f, s.m.a) if a[2] == "updo" for i in f}; X = np.array([p for i, p in enumerate(s.m.v) if i not in up_]); SC, B = s.B.SC, s.B; nt, K, H = ((20, 5, 4), (12, 3, 2))[q - 2]; D = X - SC; R = np.linalg.norm(D, axis=1); U = D / R[:, None]; ph = np.arccos(np.clip(U[:, 1], -1, 1)); hz = np.hypot(X[:, 0], X[:, 2] - s.AX); ta = np.arctan2(X[:, 0], X[:, 2] - s.AX); th = np.arctan2(D[:, 0], D[:, 2]); win = pi / nt * 1.15; m = Mesh(); C = []
         def polar(t, p):
-            d = V3(math.sin(p) * math.sin(t), math.cos(p), math.sin(p) * math.cos(t)); c = U @ d; k = c > math.cos(.24 if q == 2 else .34); return max(np.percentile(R[k], 88) if k.sum() > 2 else 0, B.radius(t, min(p, 2.8)) + (.020 if q == 2 else .045)), d
+            d = V3(math.sin(p) * math.sin(t), math.cos(p), math.sin(p) * math.cos(t)); c = U @ d; k = c > math.cos(.24 if q == 2 else .34); return max(np.percentile(R[k], 88) if k.sum() > 2 else 0, B.radius(t, min(p, 2.8)) + (.026 if q == 2 else .062)), d
         for i in range(nt):
             t = -pi + 2 * pi * i / nt; kt = np.abs((ta - t + pi) % (2 * pi) - pi) < win; low = np.percentile(X[kt, 1], 4) if kt.sum() > 3 else SC[1]; kp = (np.abs((th - t + pi) % (2 * pi) - pi) < win) & (ph > .3); end = np.percentile(ph[kp], 97) if kp.sum() > 3 else .8; col = []
             if low > SC[1] - .28:      # short here: down to the hairline, where it meets the skin
@@ -193,7 +193,7 @@ def shoulder(H, q):
 @style("side")
 def side(H, q):
     """Example of short hair: sides and back in long soft rows, the top combed over from a parting."""
-    r = H.r; ln = hairline(burn=.48, back=.13); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.6, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .60, smooth(.6, 1, t)))
+    r = H.r; ln = hairline(burn=.48, back=.13); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.45, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .60, smooth(.6, 1, t)))
     H.cap(ln, lambda t, ph: lerp(.050, .020, smooth(.70, 1.45, ph)) + .022 * gauss(ph - .80, .30) * smooth(1.3, .3, abs(wrap(t) + .25)) - .014 * smooth(.05, .5, math.sin(t) * ph) * smooth(2.4, 1.4, abs(wrap(t))) * smooth(1.6, .9, ph), round_=.36, tone=.90)
     for y, c, l, w0 in ((.74, 18, .30, .115), (.62, 20, .30, .115), (.50, 20, .28, .115), (.39, 20, .26, .120), (.30, 19, .20, .120)):
         for i in range(int(c * m)):
