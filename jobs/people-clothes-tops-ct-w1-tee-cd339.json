@@ -1,0 +1,12 @@
+{
+ "id": "1798062370",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-w1",
+  "tee,longsleeve,polo,henley,scoop,boat,tank,turtle,hoodie,sweater,cable,blouse,ruffle,peter,shirt,shirt_rolled,shirt_open,mandarin,jersey,raglan,wrap,dress,sundress,tunic,chef,scrubs",
+  "views=old/25/idle@0.1,old/180/idle@0.1,child/25/idle@0.1,child/180/idle@0.1",
+  "per=2",
+  "size=.8",
+  "near=body"
+ ]
+}
