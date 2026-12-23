@@ -83,7 +83,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.76, .94, .92] - [0, 0, .038]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - [0, 0, .038]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         own = {k: w for k, w in tweak.items() if k in ("smile", "smirk")}
@@ -140,10 +140,14 @@ class Smile:
     OUT = staticmethod(table([(0, 0), (.30, .16), (.60, .46), (.85, .84), (1.0, 1.0), (1.15, .99), (1.45, .80), (1.9, .42), (2.4, .12), (2.8, 0), (9, 0)]))
     UP = staticmethod(table([(0, -.22), (.25, -.17), (.50, .05), (.75, .42), (.95, .74), (1.12, .88), (1.35, .84), (1.7, .58), (2.2, .22), (2.7, 0), (9, 0)]))
     def __init__(s):
-        s.w = float(np.abs(NET.lip_line[:, 0]).max() + np.abs(NET.lip_edge[:, 0]).max()) / 2 + .008; s.y = NET.mouth_y; s.lip = np.zeros(NET.n); s.lip[NET.lipv] = 1; s.lip[sorted(NET.inner)] = 1; s.fix = np.zeros(NET.n, bool)
+        s.w = float(np.abs(NET.lip_line[:, 0]).max() + np.abs(NET.lip_edge[:, 0]).max()) / 2 + .008; s.y = NET.mouth_y; s.lip = np.zeros(NET.n); s.lip[NET.lipv] = 1; s.lip[sorted(NET.inner)] = 1; s.nb = [np.array(sorted(NET.nb[i])) if i in NET.nb else np.array([i]) for i in range(NET.n)]; hard = s.lip.copy(); s.lip = np.maximum(s.even(s.lip, 7), hard * .85); s.hard = hard > 0; s.fix = np.zeros(NET.n, bool)
         for g in (*NET.tth, *NET.balls, NET.lash): s.fix[g] = True
-        k = [i for i in NET.nb if .02 < X0[i, 1] < .33 and abs(X0[i, 0]) < .27 and X0[i, 2] > .10 and not s.lip[i]]; f = s._f(X0[k]); s.q = np.linalg.lstsq(f, X0[k, 2], rcond=None)[0]; s.done = {}
+        k = [i for i in NET.nb if .02 < X0[i, 1] < .33 and abs(X0[i, 0]) < .27 and X0[i, 2] > .10 and not s.hard[i]]; f = s._f(X0[k]); s.q = np.linalg.lstsq(f, X0[k, 2], rcond=None)[0]; s.done = {}
     def _f(s, P): x, y = P[:, 0], P[:, 1]; return np.column_stack([np.ones(len(x)), x * x, x ** 4, y, y * y, y ** 3, x * x * y])
+    def even(s, D, n, only=None):
+        """Spreads a move evenly over the net, so that no crease is left."""
+        for _ in range(n): A = np.array([D[j].mean(axis=0) for j in s.nb]); E = D + (A - D) * .5; D = E if only is None else np.where(only[:, None] if D.ndim > 1 else only, E, D)
+        return D
     def slide(s, D):
         """How far in or out a move has to go to stay on the round of the face."""
         P = X0.copy(); P[:, 0] = np.clip(P[:, 0], -.27, .27); P[:, 1] = np.clip(P[:, 1], .0, .34); return (s._f(P + D * [1, 1, 0]) - s._f(P)) @ s.q
@@ -155,11 +159,11 @@ class Smile:
     def field(s, out, up, thin, flat, cheek, lid, mid=0.0, fold=.0032):
         x, y = X0[:, 0], X0[:, 1]; sg = np.sign(x); u = np.abs(x) / s.w; h = y - s.y; D = np.zeros_like(X0); g = np.linspace(0, 3, 121); O_, U_ = [np.interp(u, g, [t(v)[0] for v in g]) for t in (s.OUT, s.UP)]
         v = np.exp(-(h / np.where(h > 0, .115, .085)) ** 2); near = np.exp(-(h / .050) ** 2) * np.clip(1.25 - u, 0, 1) ** .5
-        D[:, 0] = sg * out * O_ * v; D[:, 1] = (up * U_ + mid * np.clip(1 - u ** 2, 0, 1) * (h > -.004)) * v - thin * h * near * s.lip * np.where(h > 0, 1.25, .8)
+        D[:, 0] = sg * out * O_ * v; D[:, 1] = (up * U_ + mid * np.clip(1 - u ** 2, 0, 1) * (h > -.004)) * v - thin * h * near * s.lip * np.where(h > 0, 1.15, 1.1)
         for sx in (1, -1):      # the cheeks lift, with a soft fold from the wing of the nose to the corner of the mouth
             e = ((x * sx - .165) / .075) ** 2 + ((y - .285) / .060) ** 2; b = np.exp(-e) * (x * sx > 0); D[:, 1] += cheek * b; D[:, 0] += sx * cheek * .25 * b; D[:, 2] += cheek * .55 * b
             t = np.clip((.262 - y) / .115, 0, 1); lx = .072 + .058 * t + .012 * np.sin(pi * t); e = np.abs(x * sx - lx) / .020; D[:, 2] -= fold * np.exp(-e * e) * (np.clip((.275 - y) / .03, 0, 1) * np.clip((y - .172) / .03, 0, 1))
-        D[:, 2] += s.slide(D) * np.clip((X0[:, 2] - .02) / .12, 0, 1) - flat * s.lip * np.clip(1.2 - u, 0, 1); D[s.fix] = 0; tg = sorted(NET.tongue); D[tg] *= .3
+        D[:, 2] += s.slide(D) * np.clip((X0[:, 2] - .02) / .12, 0, 1) - flat * s.lip * np.clip(1.2 - u, 0, 1); D[s.fix] = 0; tg = sorted(NET.tongue); D[tg] *= .3; D = s.even(D, 3, (X0[:, 1] < .34) & ~s.fix)
         for k in range(2):
             U, L_, m, hw = s.lids(k); q = (x - m) / hw; e = L_(x); d = e - y; w = np.sqrt(np.clip(1.10 - q * q, 0, 1)) * np.where(d < 0, np.exp(-(d / .008) ** 2), np.exp(-(d / .040) ** 2)) * (np.abs(x - m) < hw * 1.1) * (X0[:, 2] > .15) * ~s.fix; D[:, 1] += lid * w; D = s.off_ball(D, k)
         return D
@@ -171,7 +175,7 @@ class Smile:
             q = (x[i] - m) / hw; arc = cy + .005 - .015 * np.minimum(q * q, 1.5); eu, el = U(x[i]), L_(x[i]); side = np.clip((1.5 - np.abs(q)) / .45, 0, 1); side = side * side * (3 - 2 * side); v = X0[i] - c; d0 = np.linalg.norm(v, axis=1); front = (NET.N[i] * v).sum(axis=1) / d0 > .45; up = y[i] > (eu + el) / 2
             d = np.where(up, y[i] - eu, el - y[i]); f = np.where(d < 0, 1, np.exp(-(d / np.where(up, .040, .055)) ** 2)) * side; ny = y[i] + f * np.where(up, arc - .0012 - eu, arc + .0012 - el);
             w = v.copy(); w[:, 1] = ny - c[1]; rad_ = np.where(front, np.maximum(d0, R * np.where(up, 1.10, 1.06)), d0); z2 = rad_ ** 2 - w[:, 0] ** 2 - w[:, 1] ** 2; w[:, 2] = np.where((z2 > 0) & (np.abs(q) < 1.05), lerp(w[:, 2], np.sqrt(np.maximum(z2, 0)), f), w[:, 2])      # the lid keeps its distance from the ball
-            hid_ = (~front) & (d0 < R * 1.12) & (np.abs(q) < 1.02); t = np.column_stack([w[:, 0], arc - c[1], np.sqrt(np.maximum((R * .97) ** 2 - w[:, 0] ** 2 - (arc - c[1]) ** 2, 1e-6))]); w[hid_] = t[hid_]; D[i] = c + w - X0[i]      # the inner side of the lids lies out of sight
+            hid_ = (~front) & (d0 < R * 1.12) & (np.abs(q) < .90); t = np.column_stack([w[:, 0], arc - c[1], np.sqrt(np.maximum((R * .97) ** 2 - w[:, 0] ** 2 - (arc - c[1]) ** 2, 1e-6))]); w[hid_] = t[hid_]; D[i] = c + w - X0[i]      # the inner side of the lids lies out of sight
             g = [j for j in NET.lash if (X0[j, 0] > 0) == (m > 0)]; e = U(x[g]); ar = cy + .005 - .015 * np.minimum(((x[g] - m) / hw) ** 2, 1.5); D[g, 1] = ar - .8 * (y[g] - e) - y[g]; h = X0[g] + D[g] - c; h2 = (R * 1.16) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; D[g, 2] = np.where(h2 > 0, np.maximum(0, np.sqrt(np.maximum(h2, 0)) - h[:, 2]), 0)
         return D
     def make(s, name):
@@ -185,17 +189,27 @@ class Smile:
     def jaw(s, drop):
         """The lower jaw goes down by `drop` in the middle; towards the corners the opening closes in one round curve."""
         M = NET.moves({E_ + "mouth-open": 1.0}); lo = [i for i in NET.lipv if abs(X0[i, 0]) < .02 and X0[i, 1] < s.y - .01]; M = M * (drop / -M[lo, 1].min()); u = np.abs(X0[:, 0]) / s.w; ref = np.interp(u, *s._prof(M)); want = drop * np.clip(1 - np.minimum(u, 1) ** 2.4, 0, 1) ** .85
-        k = np.where(ref > drop * .08, want / np.maximum(ref, 1e-6), 1); k = np.clip(k, 0, 1.5); near = np.exp(-((X0[:, 1] - s.y + .02) / .05) ** 2) * s.lip * (u < 1.15); M[:, 1] *= 1 + (k - 1) * near; M[NET.tth[0]] = 0; return M
+        k = np.where(ref > drop * .08, want / np.maximum(ref, 1e-6), 1); k = np.clip(k, 0, 1.5); near = np.exp(-((X0[:, 1] - s.y + .02) / .06) ** 2) * s.lip * np.clip((1.5 - u) / .4, 0, 1); M[:, 1] *= 1 + (k - 1) * near; M[NET.tth[0]] = 0; return s.even(M, 3, (X0[:, 1] < .34) & ~s.fix)
     def _prof(s, M):
         """How far the edge of the lower lip goes down, from the middle to the corner."""
         i = np.array([i for i in NET.lipv if X0[i, 1] < s.y - .002]); u = np.abs(X0[i, 0]) / s.w; b = np.linspace(0, 1.05, 12); v = [np.median(-M[i[np.abs(u - c) < .09], 1]) if (np.abs(u - c) < .09).any() else 0 for c in b]; return b, np.array(v)
 FACE = Smile()
 MOVES = {}
+def _lid_near():
+    o = {}
+    for i in NET.lash:
+        k = 0 if X0[i, 0] > 0 else 1; c = NET.eye_c[k]; U = FACE.lids(k)[0]; j = [j for j in NET.nb if abs(X0[j, 0] - X0[i, 0]) < .05 and abs(X0[j, 1] - U(X0[j, 0])) < .008 and X0[j, 2] > c[2] + .01]; d = np.linalg.norm(X0[j] - X0[i], axis=1); a = np.argsort(d)[:4]; w = 1 / (d[a] + .002) ** 2; o[i] = (np.array(j)[a], w / w.sum())
+    return o
+LID_NEAR = _lid_near()
+def with_lid(D):
+    for i, (j, w) in LID_NEAR.items(): D[i] = (D[j] * w[:, None]).sum(axis=0)
+    return D
 def moves(name):
     """The moves of one set, by its name in the app: "nose:snub", "x:smile", "who:kid" …"""
     if name not in MOVES:
         g, k = name.split(":"); D_ = NET.person(k)[1] if g == "who" else NET.flat_ears() if name == "ears:flat" else NET.blink(0 if k == "blink_l" else 1) if k[:5] == "blink" else FACE.make(k) if g == "x" and "own" in FACES[k] else NET.moves(dict(GROUPS)[g][k])
         if name in ("x:aa", "x:ee"): D_[NET.tth[0]] += TEETH * (.5 if k == "aa" else .9)
+        if name != 'x:joy': D_ = with_lid(D_)
         MOVES[name] = D_
     return MOVES[name]
 ALL = [g + ":" + k for g, t in GROUPS for k, v in t.items() if v] + ["ears:flat"] + ["who:" + k for k in WHO]
@@ -213,7 +227,8 @@ def canon(p):
 def pic(p): a, y = canon(p); return (.5 + max(-1, min(1, a / 90)) * .5, min(.794, (1 - (y - PIC_Y[0]) / (PIC_Y[1] - PIC_Y[0])) * PIC_H))
 def net_uv():
     U = np.array([pic(p) for p in X0]); maw = {i for f, s in NET.faces if s == "maw" for i in f if i in NET.inner or i in NET.tongue or X0[i, 2] < .27}
-    for i in maw: U[i] = (.40, .90)
+    ym = (NET.lip_line[7, 1] + NET.lip_line[21, 1]) / 2
+    for i in maw: U[i] = pic(V3(np.clip(X0[i, 0], -.046, .046) * .8, ym, .34))
     U[sorted(NET.tongue)] = (.55, .90)
     U[NET.lash] = (.47, .90)
     for g in NET.tth: Y = X0[g]; lo, hi = Y.min(axis=0), Y.max(axis=0); U[g] = np.column_stack([.23 + .10 * (Y[:, 0] - lo[0]) / (hi[0] - lo[0]), .83 + .14 * (hi[1] - Y[:, 1]) / (hi[1] - lo[1])])
