@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_moves.py", line 268, in <module>
+    act("cheer", 2.2, (.24, dict(hips=(.02, .52, -.10), hipsR=(.26, 0, .01), spine=(.14, 0, 0), chest=(.16, 0, 0), neck=(-.05, 0, 0), head=(-.22, 0, 0), **both(hung(-.62, .24, .62, curl=FIST, index=(1.18, .66))))),
+                                                                                                                                                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_moves.py", line 37, in hung
+    def hung(sw=0.0, ab=.075, flex=.20, inw=.34, **k): return arm(**hang(sw, ab, flex, inw, **k))
+                                                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: hang() got an unexpected keyword argument 'index'
+
+Error: script failed, file: 'design/blender/people/clips_moves.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
