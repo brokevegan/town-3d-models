@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-k9-coil-72d5a",
+ "id": "1798040408",
+ "exit": 0,
+ "seconds": 64,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/coils-k9.jpg"
+ ]
+}
