@@ -1,0 +1,16 @@
+{
+ "id": "1798027567",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "cb",
+  "hat:beret,hat:bucket,hat:sunhat,hat:fedora",
+  "near=head",
+  "who=woman@0/90/180,heavy@40,child@-45,old@135",
+  "C:/Program Files/Git/",
+  "cd",
+  "hat:hardhat,hat:helmet,hat:toque,hat:baker",
+  "near=head",
+  "who=woman@0/90/180,heavy@40,child@-45,old@135"
+ ]
+}
