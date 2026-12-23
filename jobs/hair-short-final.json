@@ -1,8 +1,8 @@
 {
- "id": "1798025732",
+ "id": "1798026351",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "see=back,levels",
+  "see=all,back,levels,folk",
   "page=60",
   "cols=12",
   "hair=brown,red,blond,black,grey",
