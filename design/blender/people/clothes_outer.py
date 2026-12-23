@@ -88,7 +88,7 @@ class Shell:
                     t = math.atan2(p[0], p[2] + .02)
                     if disp: p = p + N[i] * disp(t, s.y[i])
                     m.v[i] = np.array(shape(p, t, s.y[i])) if shape else p
-        s.done(); s.behind(None if shoulder else front)
+        s.late = None if shoulder else front; s.done(); (s.behind(s.late) if q > 1 else None)      # level 1: after the hem
     def done(s):
         """After the cloth is made: off the skin, weights, and the tree that details are laid on."""
         L_ = (s.least or LEAST)[s.q] if not (s.vest and s.q > 1) else (.096, .106)[s.q - 2]; s.B.lift(s.m, L_, only=lambda p: dn(p[1]) > 2.5 and not on_arm(p)); s.B.lift(s.m, min(L_, .032 + MORE[s.q]), only=on_arm); [s.B.lift(s.m, k + MORE[s.q] * .9, ("torso",) if a < 4 else None, only=lambda p: a < dn(p[1]) <= b and not on_arm(p)) for a, b, k in ((3.05, 3.68, .082), (3.68, 3.85, .068), (3.85, 4.10, .054), (4.60, 9, .057))[:4 if s.q < 2 else 3]]; (s.B.lift(s.m, .064, only=lambda p: abs(p[0]) > (.42 if dn(p[1]) < 4.42 else .34) and 4.10 < dn(p[1]) < 4.66) if s.q < 2 else None); (s.B.lift(s.m, .070, only=lambda p: p[2] < 0 and abs(p[0]) < .52 and 4.25 < dn(p[1]) < 4.78) if s.q == 0 else s.B.lift(s.m, .096, only=lambda p: p[2] > 0 and .34 < abs(p[0]) < .64 and 4.12 < dn(p[1]) < 4.62 and not s.vest) if s.q == 1 else None); (s.B.lift(s.m, .116, only=lambda p: p[2] < 0 and 2.6 < dn(p[1]) < 3.56) if s.q == 1 else None); (s.B.lift(s.m, .074, only=lambda p: abs(p[0]) > .42 and dn(p[1]) > 4.2 and along(p) < .55) if s.q == 1 and not s.vest else None); s.roomy(); s.clear(); s.settle(); s.pit(); s.w = coat_w(s.B); s.m.weigh(s.w); (s.m.even_weights(1) if s.q == 0 else None); s.m.orient(); s.t = s.m.bvh(); s.tr = [f for f, _ in s.m.tris()]; s.N = s.m.normals(); s.X = np.array(s.m.v); s.n0 = len(s.m.v); s.edges = s.m.f[:]
@@ -154,7 +154,7 @@ class Shell:
             T = (a, lerp(a, b, .34), lerp(a, b, .66), b) if s.q == 1 else (a, (a + b) / 2, b); o = float(FLOOR(y)[0]) - (.045 if shut else .012)
             R.append([s.at(math.asin(max(-.9, min(.9, x / .45))), y, o) if y < 4.8 else s.B.neck(math.asin(max(-.9, min(.9, x / .30))), .03, .034) for x in T])
         if len(R) > 1: s.grid(R, "top")
-    def hem(s, thick=.018, depth=.06, collar=True): s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None
+    def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and s.late else None)
     # ---- sections
     def radii(s, y):
         if y not in s._r:
@@ -429,7 +429,7 @@ def puffer(B, q):
     A = [(.05, .056)] + [(d, .052) for d in sorted(AE + [(a + b) / 2 for a, b in zip(AE, AE[1:])])] + [(1.96, .040)] if q < 2 else [(.05, .070), (.65, .088), (1.21, .058), (1.40, .086), (1.94, .060)] if q == 2 else [(.05, .075), (1.1, .080), (1.92, .066)]
     s, SE = quilt(B, q, 2.86, 4, bend((2.86, .080), (4.1, .060), (4.5, .085), (4.95, .12)), [(-.03, .078), (.012, .070)], A, base, .062, adisp=(lambda d, a: .050 * (1 - (1 - x_(d)) ** 2) * (d < 1.92) * (1 + .15 * math.sin(3 * a + 5 * d))) if q < 2 else None)
     s.hem(.030, .05); R = [(-.03, .082), (.03, .106), (.095, .114), (.115, .100), (.165, .112), (.215, .098), (.215, .076), (.06, .066)] if q == 0 else [(-.03, .082), (.06, .108), (.18, .098), (.195, .060)] if q == 1 else [(-.03, .072), (.10, .098), (.18, .068)]
-    s.stand(.42, R, (16, 9, 8, 5)[q], front=.84)
+    s.stand(.42, R, (16, 8, 8, 5)[q], front=.84)
     if q < 2: zip_(s, 0, 5, w=.040, sec=s.THIN)
     if q == 0:
         for g in (1, -1): s.line([(g * .74, 3.52), (g * .84, 3.36), (g * .94, 3.20)], .036, .016, "jacket2", 1.0, 4, sec=s.FLAT)
