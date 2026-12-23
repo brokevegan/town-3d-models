@@ -1,0 +1,74 @@
+body 11.8
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+overalls 0 
+   hoodie idle (0.052, 'old idle', [-0.09, 4.61, -0.41], 'chest0.96 armR0.04', 'bottom:', [-0.09, 4.71, -0.36], 'chest0.90 clavR0.06 armR0.04') 
+   hoodie walk (0.052, 'old walk@.1', [-0.09, 4.61, -0.41], 'chest0.96 armR0.04', 'bottom:', [-0.09, 4.71, -0.36], 'chest0.90 clavR0.06 armR0.04') 
+   ruffle walk (0.039, 'heavy walk@.6', [0.33, 4.69, 0.31], 'chest0.47 clavL0.35 armL0.18', 'bottom:', [0.38, 4.67, 0.29], 'chest0.49 clavL0.35 armL0.16') 
+   ruffle idle (0.036, 'heavy idle', [0.33, 4.69, 0.31], 'chest0.47 clavL0.35 armL0.18', 'bottom:', [0.38, 4.67, 0.29], 'chest0.49 clavL0.35 armL0.16') 
+   cable walk (0.019, 'old walk@.6', [-0.06, 4.56, -0.38], 'chest0.98', 'bottom:', [-0.02, 4.47, -0.41], 'chest0.98') 
+   cable idle (0.018, 'old idle', [-0.06, 4.56, -0.38], 'chest0.98', 'bottom:', [-0.02, 4.47, -0.41], 'chest0.98') 
+   blouse walk (0.01, 'old walk@.6', [-0.09, 4.59, -0.36], 'chest0.98', 'bottom:', [-0.09, 4.71, -0.34], 'chest0.90 clavR0.06 armR0.04') 
+   blouse idle (0.009, 'old idle', [-0.09, 4.59, -0.36], 'chest0.98', 'bottom:', [-0.09, 4.71, -0.34], 'chest0.90 clavR0.06 armR0.04') 
+   sweater walk (0.006, 'big walk@.6', [-0.11, 2.97, 0.41], 'legR0.75 hips0.25', 'bottom:', [-0.11, 2.96, 0.45], 'legR0.49 hips0.43 legL0.04 spine0.04') 
+   shirt_rolled walk (0.005, 'man walk@.6', [-0.3, 2.98, -0.46], 'hips0.51 legR0.41 legL0.04 spine0.04', 'bottom:', [-0.29, 2.96, -0.46], 'legR0.51 hips0.45')
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+overalls 1 
+   cable idle (0.043, 'old idle', [0.06, 4.67, -0.38], 'chest0.98', 'bottom:', [0.06, 4.51, -0.41], 'chest0.98') 
+   cable walk (0.043, 'old walk@.6', [0.06, 4.67, -0.38], 'chest0.98', 'bottom:', [0.06, 4.51, -0.41], 'chest0.98') 
+   jersey walk (0.012, 'old walk@.6', [0.0, 4.35, -0.38], 'chest0.98', 'bottom:', [0.05, 4.46, -0.4], 'chest0.98')
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+pinafore 0 
+   ruffle walk (0.046, 'heavy walk@.6', [0.33, 4.69, 0.31], 'chest0.47 clavL0.35 armL0.18', 'bottom:', [0.37, 4.66, 0.3], 'chest0.61 clavL0.33 armL0.06') 
+   hoodie walk (0.03, 'old walk@.1', [0.18, 4.61, -0.39], 'chest0.96 armL0.04', 'bottom:', [0.18, 4.7, -0.36], 'chest0.86 clavL0.08 armL0.06') 
+   ruffle idle (0.026, 'heavy idle', [0.33, 4.69, 0.31], 'chest0.47 clavL0.35 armL0.18', 'bottom:', [0.37, 4.66, 0.3], 'chest0.61 clavL0.33 armL0.06') 
+   cable walk (0.025, 'woman walk@.6', [-0.11, 2.97, 0.42], 'legR0.75 hips0.25', 'bottom:', [-0.13, 3.05, 0.47], 'hips0.61 legR0.25 spine0.10 legL0.04') 
+   sweater walk (0.017, 'woman walk@.6', [-0.11, 2.97, 0.41], 'legR0.75 hips0.25', 'bottom:', [-0.13, 3.05, 0.47], 'hips0.61 legR0.25 spine0.10 legL0.04') 
+   blouse idle (0.017, 'old idle', [-0.34, 4.61, -0.38], 'chest0.88 clavR0.08 armR0.04', 'bottom:', [-0.33, 4.68, -0.36], 'chest0.86 clavR0.08 armR0.06') 
+   blouse walk (0.015, 'old walk@.6', [-0.34, 4.61, -0.38], 'chest0.88 clavR0.08 armR0.04', 'bottom:', [-0.33, 4.68, -0.36], 'chest0.86 clavR0.08 armR0.06') 
+   hoodie idle (0.013, 'man idle', [-0.18, 4.61, -0.39], 'chest0.96 armR0.04', 'bottom:', [-0.18, 4.7, -0.36], 'chest0.86 clavR0.08 armR0.06') 
+   raglan walk (0.007, 'old walk@.6', [-0.33, 4.63, -0.37], 'chest0.78 clavR0.12 armR0.10', 'bottom:', [-0.33, 4.68, -0.36], 'chest0.86 clavR0.08 armR0.06')
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+pinafore 1 
+   hoodie idle (0.02, 'big idle', [-0.32, 4.67, -0.36], 'chest0.80 clavR0.14 armR0.06', 'bottom:', [-0.3, 4.54, -0.39], 'chest0.96 armR0.04') 
+   cable walk (0.019, 'man walk@.1', [-0.18, 4.67, -0.39], 'chest0.92 clavR0.04 armR0.04', 'bottom:', [-0.15, 4.55, -0.41], 'chest0.96 armR0.04') 
+   cable idle (0.018, 'man idle', [-0.18, 4.67, -0.39], 'chest0.92 clavR0.04 armR0.04', 'bottom:', [-0.15, 4.55, -0.41], 'chest0.96 armR0.04') 
+   hoodie walk (0.016, 'woman walk@.6', [-0.32, 4.67, -0.36], 'chest0.80 clavR0.14 armR0.06', 'bottom:', [-0.3, 4.54, -0.39], 'chest0.96 armR0.04') 
+   peter walk (0.014, 'big walk@.1', [-0.33, 4.69, 0.29], 'chest0.45 clavR0.37 armR0.18', 'bottom:', [-0.35, 4.74, 0.22], 'chest0.39 clavR0.39 armR0.14 neck0.08') 
+   peter idle (0.01, 'big idle', [-0.33, 4.69, 0.29], 'chest0.45 clavR0.37 armR0.18', 'bottom:', [-0.35, 4.74, 0.22], 'chest0.39 clavR0.39 armR0.14 neck0.08') 
+   jersey walk (0.005, 'woman walk@.6', [-0.23, 4.34, -0.39], 'chest0.96', 'bottom:', [-0.26, 4.16, -0.4], 'chest0.90 spine0.10')
+time 181.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
