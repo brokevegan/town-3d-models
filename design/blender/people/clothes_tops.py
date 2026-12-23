@@ -532,10 +532,10 @@ def settle(m, B, times=16):
         for i, (p, w) in new.items(): m.v[i], m.w[i] = p, w
     if bad: print("   armpit: still", len(bad), "faces turn over", flush=True)
     return m
-def behind_(m, d):
+def behind_(m, B, d):
     """Levels 1 and 2: the few points at the seat stand off a little more, or the trousers come through between them when somebody sits down."""
     ids = {i for f, a in zip(m.f, m.a) if a[2] == "torso" and a[0] != "skin" for i in f}
-    for i in ids: p = m.v[i]; w = smooth(-.02, -.13, p[2]) * smooth(up(3.80), up(3.45), p[1]); m.v[i] = p + unit(V3(p[0], 0, p[2] - .03)) * d * w
+    for i in ids: p = m.v[i]; w = smooth(-.02, -.13, p[2]) * smooth(up(3.80), up(3.45), p[1]); m.v[i] = p + unit(V3(p[0], 0, p[2] - .03)) * d * w; k = smooth(up(3.22), up(3.0), p[1]) * smooth(-.02, -.13, p[2]); m.w[i] = wmix(m.w[i], skirt_w(B, m.v[i]), k) if k > .02 else m.w[i]
 def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **meta):
     """The finished garment with what the app has to know about it."""
     B, q = shell.now; sk = any(a[2] == "skirt" for a in m.a)
@@ -543,7 +543,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
     todo, arm_g = getattr(m, "todo", []), getattr(m, "arm_g", None); m.orient(); m = cap(m, ((9999, 600, 310, 192), (9999, 760, 350, 198))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); (weld(m, B, (0, .070, .060, .060)[q]) if q and not arm_g else None); m.orient()
-    if q in (1, 2) and not sk and not getattr(m, "tucked", False): behind_(m, getattr(m, "behind", (0, .010, .026))[q])
+    if q in (1, 2) and not sk and not getattr(m, "tucked", False): behind_(m, B, getattr(m, "behind", (0, .012, .036))[q])
     if q: room(m, .012, .022, 3); follow(m)
     if any(a[2][:3] == "arm" and a[0] != "skin" for a in m.a): settle(m, B)
     if q == 1 and arm_g: under_arm(m, B, arm_g)
