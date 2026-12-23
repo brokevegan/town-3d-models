@@ -1,5 +1,5 @@
-  teich            triangles near/middle/far [[9424, 2081, 470]]  near 96 KB, rest 38 KB, height 1.292, 1 s
-index: 71 models, 164 KB; middle and far 37 KB, near 95 KB
+  teich            triangles near/middle/far [[11594, 2593, 490]]  near 109 KB, rest 41 KB, height 2.173, 1 s
+index: 71 models, 167 KB; middle and far 41 KB, near 108 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
