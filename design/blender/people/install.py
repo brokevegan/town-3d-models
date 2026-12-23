@@ -1,6 +1,32 @@
-# Copies finished people files from design/blender/people/out to the app (js/town/assets) and lists their sizes.
-import os, shutil
-H = os.path.dirname(os.path.abspath(__file__)); A = os.path.normpath(os.path.join(H, "..", "..", "..", "js", "town", "assets")); n = 0
-for f in sorted(os.listdir(os.path.join(H, "out"))):
-    if f.startswith("people-") and f.endswith((".bin", ".webp")): shutil.copy(os.path.join(H, "out", f), os.path.join(A, f)); s = os.path.getsize(os.path.join(A, f)); n += s; print(f"{s / 1024:7.0f} kB  {f}")
-print(f"{n / 1024:7.0f} kB  together")
+# Brings the finished people files from design/blender/people/out to the app (js/town/assets) and lists their sizes.
+# Families that are spread over several files (hair, hair_long, hair_short …) are joined to one file the app loads.
+import json, os, shutil, struct, zlib
+H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "out"); A = os.path.normpath(os.path.join(H, "..", "..", "..", "js", "town", "assets")); total = 0
+OFFSETS = ("p", "nrm", "c", "i", "uv", "wi", "ww", "ci", "cw"); CLIP = ("q", "f", "h")
+def read(f): b = zlib.decompress(open(f, "rb").read()); n = struct.unpack("<I", b[4:8])[0]; return json.loads(b[8:8 + n]), b[8 + n:]
+def join(files):
+    """Headers and numbers of several files as one; a later file wins when two define the same part."""
+    head, data = None, bytearray()
+    for f in files:
+        h, d = read(f); data += b"\0" * (-len(data) % 4); o = len(data); data += d
+        for lv in h.get("parts", {}).values():
+            for e in lv.values(): e.update({k: e[k] + o for k in OFFSETS if k in e})
+        for c in h.get("clips", {}).values(): c.update({k: c[k] + o for k in CLIP if k in c})
+        if head is None: head = h; continue
+        for k in ("parts", "clips"):
+            twice = set(head.get(k, {})) & set(h.get(k, {}))
+            if twice: print("  defined twice:", ", ".join(sorted(twice)))
+            if k in h: head.setdefault(k, {}).update(h[k])
+    j = json.dumps(head, separators=(",", ":")).encode(); j += b" " * (-(len(j) + 8) % 4); return zlib.compress(b"BPPL" + struct.pack("<I", len(j)) + j + bytes(data), 9)
+done = {}
+for f in sorted(os.listdir(O)):
+    if f.startswith("people-") and f.endswith(".webp"): shutil.copy(os.path.join(O, f), os.path.join(A, f)); done[f] = 1
+    if f.startswith("people-") and f.endswith(".bin"):
+        m = f[7:-4]; hi = "-hi" if m.endswith("-hi") else ""; fam = m[:len(m) - len(hi)].split("_")[0]; done.setdefault(f"people-{fam}{hi}.bin", []).append(os.path.join(O, f))
+for f, L in sorted(done.items()):
+    p = os.path.join(A, f)
+    if L != 1:
+        z = open(L[0], "rb").read() if len(L) == 1 else join(sorted(L, key=len))
+        with open(p, "wb") as o: o.write(z)
+    s = os.path.getsize(p); total += s; print(f"{s / 1024:7.0f} kB  {f}" + (f"  ({len(L)} files)" if L != 1 and len(L) > 1 else ""))
+print(f"{total / 1024:7.0f} kB  together")

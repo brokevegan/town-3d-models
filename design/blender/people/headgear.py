@@ -11,7 +11,7 @@ from sdf import *
 PARTS = {}; HAT = .055; pi = math.pi
 def part(*names):
     def deco(fn):
-        for n in names: PARTS[n] = (lambda B, q, n=n: fn(B, q, n.split(":")[1])) if len(names) > 1 else fn
+        for n in names: PARTS[n] = (lambda B, q, n=n: fn(B, q, n.split(":")[1])) if len(names) > 1 else fn; OWNER[n] = fn.__module__
         return fn
     return deco
 def edge(front, side, back):

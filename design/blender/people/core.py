@@ -310,7 +310,7 @@ def bake_ao(m, N, extra=(), dist=0.7, strength=0.75):
     return out
 
 # ---------- the files the app loads ----------
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out")
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out"); OWNER = {}      # part name -> file that makes it (hair, hair_long …)
 def save(name, head, buf):
     """ "BPPL", the header's length, a JSON header, the numbers; everything squeezed with deflate."""
     h = json.dumps(head, separators=(",", ":")).encode(); h += b" " * (-(len(h) + 8) % 4); os.makedirs(OUT, exist_ok=True); z = zlib.compress(b"BPPL" + struct.pack("<I", len(h)) + h + bytes(buf), 9)

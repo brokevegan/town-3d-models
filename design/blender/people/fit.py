@@ -12,9 +12,9 @@ LIMITS = dict(sink=.012, rim=.115, poke=.010, share=.01, bridge=.035, temple=.04
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def read(module):
     P = {}
-    for f in (f"people-{module}.bin", f"people-{module}-hi.bin"):
+    for f in sorted(os.listdir(OUT)):
+        if not f.startswith("people-" + module) or not f.endswith(".bin") or f[7:-4].replace("-hi", "").split("_")[0] != module: continue
         p = os.path.join(OUT, f)
-        if not os.path.exists(p): continue
         b = zlib.decompress(open(p, "rb").read()); n = struct.unpack("<I", b[4:8])[0]; h = json.loads(b[8:8 + n]); o = 8 + n
         for name, lv in h["parts"].items():
             for q, d in lv.items():

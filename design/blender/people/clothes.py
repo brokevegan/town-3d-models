@@ -13,7 +13,7 @@ from sdf import *
 PARTS = {}
 def part(*names):
     def deco(fn):
-        for n in names: PARTS[n] = (lambda B, q, n=n: fn(B, q, n.split(":")[1])) if len(names) > 1 else fn
+        for n in names: PARTS[n] = (lambda B, q, n=n: fn(B, q, n.split(":")[1])) if len(names) > 1 else fn; OWNER[n] = fn.__module__
         return fn
     return deco
 def sheets(torso, sleeve): return lambda a: sleeve if a[2][:3] == "arm" else torso if a[2] in ("torso", "") else None

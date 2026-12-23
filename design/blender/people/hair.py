@@ -15,10 +15,14 @@
 # Goals: level 0 up to 5000 triangles, 1 up to 1500, 2 about 350, 3 about 90.
 from core import *
 import sheets, sdf
-STYLES = {}; pi = math.pi
+PARTS = {}; pi = math.pi
+def make(fn):
+    def go(B, q):
+        H = Hair(B, q if q < 2 else 0); fn(H, H.q); return H.done() if q < 2 else H.far(q)
+    return go
 def style(*names):
     def deco(fn):
-        for n in names: STYLES[n] = fn
+        for n in names: PARTS["style:" + n] = make(fn); OWNER["style:" + n] = fn.__module__
         return fn
     return deco
 def wrap(t): return (t + pi) % (2 * pi) - pi
@@ -150,9 +154,3 @@ def side(H, q):
             k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.255, -.300, k); fr = 1 - smooth(0, .55, k); lift_ = lift * lerp(.55, 1, smooth(0, .22, k)) * lerp(1, .75, smooth(.6, 1, k)); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift_, start=.010, rise=.32, bulge=.024 * fr * smooth(0, .15, k), sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .012, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .55, rise=.5), w(.130), "short", tn * r.uniform(.92, 1.02))
     if q == 0: H.fringe(ln, lambda t: (-.9, .30, .1) if abs(t) < .62 else (0, -.62, -.62), a=1.12, n=60, tone=.92)
-
-def make(fn):
-    def go(B, q):
-        H = Hair(B, q if q < 2 else 0); fn(H, H.q); return H.done() if q < 2 else H.far(q)
-    return go
-PARTS = {"style:" + n: make(fn) for n, fn in STYLES.items()}

@@ -2,7 +2,7 @@
 from rig import *
 CLIPS = {}
 def clip(name, dur, loop=True, fps=24, **meta):
-    def deco(fn): CLIPS[name] = dict(fn=fn, dur=dur, loop=loop, fps=fps, meta=meta); return fn
+    def deco(fn): OWNER["clip:" + name] = fn.__module__; CLIPS[name] = dict(fn=fn, dur=dur, loop=loop, fps=fps, meta=meta); return fn
     return deco
 S1 = lambda t, k=1, ph=0.0: sin(tau * (k * t + ph))
 

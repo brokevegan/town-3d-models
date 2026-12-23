@@ -375,7 +375,8 @@ class Kit:
             j = (i + 1) % n; k.poly([(*o[i], .0012), (*o[j], .0012), (*i_[j], .0066), (*i_[i], .0066)], [(o[i][0], o[i][1]), (o[j][0], o[j][1]), i_[j], i_[i]], edge, "plaster", [(math.cos(6.2832 * i / n) * .6, math.sin(6.2832 * i / n) * .6, .7), (math.cos(6.2832 * j / n) * .6, math.sin(6.2832 * j / n) * .6, .7), (0, 0, 1), (0, 0, 1)]); k.poly([(*i_[i], .0066), (*i_[j], .0066), (*i_[j], .0030), (*i_[i], .0030)], [i_[i], i_[j], i_[j], i_[i]], "#CFC3AE", "plaster", (-math.cos(6.2832 * i / n), -math.sin(6.2832 * i / n), .3), ao=.55)
     # ----- openings -----
     def pane(k, h, name, dp, surf="art", color="#FFFFFF", finish="glass"):
-        X0, X1, Y0, Y1 = h["x"] - h["w"] / 2, h["x"] + h["w"] / 2, h["y"], h["y"] + h["h"]; c = k.cell(name); ar = h.get("arch", 0)
+        X0, X1, Y0, Y1 = h["x"] - h["w"] / 2, h["x"] + h["w"] / 2, h["y"], h["y"] + h["h"]; ar = h.get("arch", 0); c = k.cell(name)
+        if name.startswith("shop") and name in layout.W and h["w"] / h["h"] < 1.3: part = max(.3, h["w"] / h["h"] / 1.5); u0 = (1 - part) * (.5 + (rnd(h["x"] * 5.1 + h["y"]) - .5) * .5); c = k.cell(name, u0, 0, u0 + part, 1)   # a narrow window shows a part of the room, not a squashed one
         def uv(x, y): s, t = (x - X0) / (X1 - X0), (y - Y0) / (Y1 - Y0); return (c[0][0] + (c[1][0] - c[0][0]) * s, c[0][1] + (c[3][1] - c[0][1]) * t)
         pts = [(X0, Y0), (X1, Y0), (X1, Y1 - ar)]
         if ar: N = (12 if h["w"] > .4 else 8, 6, 4)[k.lod]; pts += [(h["x"] + h["w"] / 2 * math.cos(math.pi * i / N), Y1 - ar + ar * math.sin(math.pi * i / N)) for i in range(1, N)]

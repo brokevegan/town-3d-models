@@ -1,8 +1,10 @@
 # Town people: builds the files the app loads, one module at a time, so that a change to one part file costs only that part.
-#   python design/blender/run.py design/blender/people/build.py body|hair|headgear|clothes|props [part names …]
-#   python design/blender/run.py design/blender/people/build.py clips        (no Blender features needed)
-# With part names (top:shirt …) only these are rebuilt and the rest comes from the cache out/<module>.cache.
-# Results: out/people-<module>.bin and out/people-<module>-hi.bin; `python design/blender/people/install.py` copies them to the app.
+#   python design/blender/any.py design/blender/people/build.py body|hair|headgear|clothes|props|clips [part names …]
+# A family may be spread over several files, so that several people can work at the same time: hair_long.py starts with
+# `from hair import *`, clothes_work.py with `from clothes import *`, clips_farm.py with `from clips import *`, and is built by its own name
+# (build.py hair_long). Only the parts that a file defines itself are built from it.
+# With part names (top:shirt …) only these are rebuilt and the rest comes from the cache out/<module>.cache (on this laptop only).
+# Results: out/people-<module>.bin and out/people-<module>-hi.bin; `python design/blender/people/install.py` joins them and copies them to the app.
 import sys, os, time, pickle, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from core import *
@@ -14,6 +16,7 @@ def build_parts(module):
     import base
     M = importlib.import_module(module); B = base.load(); cf = os.path.join(OUT, module + ".cache"); done = pickle.load(open(cf, "rb")) if os.path.exists(cf) and only else {}; made = {}
     for name, fn in M.PARTS.items():
+        if OWNER.get(name, module) != module: continue
         if only and name in done and name not in only: made[name] = done[name]; continue
         t = time.time(); made[name] = {}
         for q in range(4):
@@ -58,13 +61,14 @@ def build_body():
         r = sdf.reduce(h, n); pk.part("farhead", r, lv, uv=lambda p, a, c: head.pic((np.array(p) - head.O) / base.HEAD_K), noao=True); print("  far head", lv, len(r.f))
     print("written kB", [round(x / 1024) for x in pk.write()], "face sets", len(fx["sets"]), "triangles", fx["t"])
 
-def build_clips():
-    import clips, rig
+def build_clips(module="clips"):
+    import rig; clips = importlib.import_module(module)
     b = bytearray(); info = {}
     def put(a):
         while len(b) % 4: b.append(0)
         o = len(b); b.extend(np.ascontiguousarray(a).tobytes()); return o
     for name, c in clips.CLIPS.items():
+        if OWNER.get("clip:" + name, module) != module: continue
         n = max(2, round(c["dur"] * c["fps"])); fr = n if c["loop"] else n + 1; Q = np.zeros((fr, NB, 4)); H = np.zeros((fr, 3)); worst = 0
         for i in range(fr):
             L, hp, e = rig.solve(c["fn"](i / n)); worst = max(worst, e); H[i] = hp
@@ -74,6 +78,6 @@ def build_clips():
         live = [k for k in range(NB) if np.abs(Q[:, k] - Q[:1, k]).max() > .0015]; fixed = [k for k in range(NB) if k not in live and abs(Q[0, k, 3]) < .99999]
         info[name] = {"n": fr, "d": c["dur"], "loop": int(c["loop"]), "live": live, "fixed": fixed, "q": put(np.round(Q[:, live] * 32767).astype("<i2")), "f": put(np.round(Q[0, fixed] * 32767).astype("<i2")), "h": put(np.round(H * 8192).astype("<i2")), **c["meta"]}
         print(f"  {name}: {c['dur']} s, legs too short by {worst:.3f}, step at the seam {jump:.1f} degrees (largest inside {step:.1f})")
-    print("written kB", round(save("people-clips.bin", {"module": "clips", "clips": info}, b) / 1024))
+    print("written kB", round(save(f"people-{module}.bin", {"module": module, "clips": info}, b) / 1024))
 
-{"body": build_body, "clips": build_clips}.get(what, lambda: build_parts(what))(); print("time", round(time.time() - T0, 1))
+build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))

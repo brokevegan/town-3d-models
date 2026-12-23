@@ -109,7 +109,7 @@ def win_7():
 SW = 1.5
 def tray(x, y, z, w, d, c="#8A6844"): box(x, y, z, w, .018, d, c, .004); box(x, y, z + d / 2, w, .035, .012, c, .003)
 def shop_brot():
-    card(-.01, .085, -.20); card(.085, .20, -.46)
+    card(-.01, .105, -.20); card(.105, .25, -.46)
     room(SW, H, "#C2A06E", power=26, deep=1.3, low=-.2, sill=False); C = ("#9A5F2C", "#B27A3E", "#83502A", "#C08F52")
     shelf(2.1, [.33, .66, .95], -1.12, .26, "#7A5636", h=1.3); box(0, -.2, -.34, 2.1, .20, .46, "#7A5636")
     for y in (.33, .66): [bread(-.89 + i * .178, y, -1.08, .165, .056, C[(i * 7 + int(y * 9)) % 4], R.uniform(-.2, .2)) for i in range(11)]
@@ -130,7 +130,7 @@ def shop_cafe():
     for x in (-.45, .05, .50): pendant(x, .70, -.72, .10, "#A9743A")
     turn(-.45, -.35, -.35, [(.14, 0), (.02, .02), (.02, .50), (.21, .51), (.21, .53), (0, .531)], "#5A4030", rough=.4); turn(-.47, .18, -.33, [(.03, 0), (.04, .055)], "#EDE6D8", rough=.2); potted(-.36, .18, -.38, .6, bloom="#D8A33A")
 def shop_eis():
-    card(.08, .24, -.42)
+    card(.08, .29, -.42)
     room(SW, H, "#C9D6D2", power=26, deep=1.4, low=-.2, back="#D9A9A4", sill=False); box(0, -.2, -.42, 2.0, .32, .50, "#D8D2C4", .02); I = ("#E3C9A0", "#D98A92", "#6A4632", "#B9CF9A", "#EFE8D4", "#C2577A", "#E0B24A", "#9A7FB0", "#A9713E", "#8FBFC4")
     for i in range(12): x_, z_ = -.75 + (i % 6) * .30, -.30 - .23 * (i // 6); box(x_, .10, z_, .27, .035, .20, "#B9BCBE", .008, metal=1, rough=.3); ball(x_, .125, z_, .115, .070, .082, I[i % 10], 0, .10, rough=.45); ball(x_ + .03, .165, z_ + .01, .060, .050, .050, I[i % 10], 0, .16, rough=.45)
     shelf(1.3, [.62, .88], -1.28, .16, "#EDE6D6", h=1.1); [turn(-.55 + i * .12, .62, -1.26, [(.018, 0), (.045, .10), (.05, .14)], ("#D8E4E6", "#E6C9C4")[i % 2], rough=.12) for i in range(10)]
@@ -157,7 +157,7 @@ def shop_imbiss():
     box(-.05, .46, -1.27, 1.2, .42, .02, "#2F3A34"); box(-.05, .44, -1.265, 1.26, .02, .03, "#7A5636"); [words(t, -.58 + (i % 2) * .62, .76 - (i // 2) * .11, -1.255, .085, "#E6E2D6", "LEFT") for i, t in enumerate(("Käsebrot 3 €", "Suppe 4 €", "Salat 4 €", "Saft 2 €", "Tee 2 €", "Wasser 1 €"))]
     pendant(-.66, .84, -.7, .09, "#A8472E"); pendant(.66, .84, -.7, .09, "#A8472E")
 def shop_klasse():
-    card(-.01, .27, -.13)
+    card(-.01, .31, -.13)
     room(SW, H, "#D3C7A6", "#8A6844", 1.95, -.55, .35, power=34); box(-.05, .20, -1.92, 1.15, .56, .02, "#2F4A40"); [box(-.05, y, -1.91, 1.21, .03, .04, "#8A6844", .004) for y in (.17, .76)]
     words("Guten Morgen!", -.05, .56, -1.905, .13, "#EDEBE2"); words("A  B  C  D  E", -.05, .38, -1.905, .10, "#E6D9A6"); words("1 + 2 = 3", -.05, .25, -1.905, .08, "#E3C2C0"); box(.78, .22, -1.91, .32, .44, .01, "#B9C9B0"); ball(.76, .46, -1.90, .08, .10, .004, "#C9A86A", 0, .3); ball(.83, .36, -1.90, .06, .07, .004, "#8FA86A", 0, .3)
     for z in (-1.45, -1.0, -.55):
@@ -182,7 +182,8 @@ def render(name):
     cam = D.cameras.new("c"); cam.sensor_fit = "HORIZONTAL"; cam.sensor_width = 36; cam.lens = 36 * DIST / (w * OVER); co = D.objects.new("c", cam); co.location = V(0, H * .5, DIST); co.rotation_euler = (math.pi / 2, 0, 0); bpy.context.collection.objects.link(co); sc.camera = co
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; r.resolution_x, r.resolution_y, r.resolution_percentage = pw, ph, 100; k = (w / H) / (pw / ph); r.pixel_aspect_x, r.pixel_aspect_y = (k, 1) if k >= 1 else (1, 1 / k)
     sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.color_depth = "16"
-    vl.material_override = None; sc.view_settings.exposure = -1.6; sc.cycles.samples = 96; sc.cycles.use_denoising = True; r.filepath = f + ".png"; bpy.ops.render.render(write_still=True)
+    vl.material_override = None; sc.view_settings.exposure = -1.6; sc.cycles.samples = 96; sc.cycles.use_denoising = True; r.filepath = f + ".png"
+    if "depth" not in sys.argv: bpy.ops.render.render(write_still=True)
     for o in D.objects:
         if o.type in ("MESH", "FONT", "CURVE"): o.hide_render = not (o.get("shape") or o.get("card"))
     vl.material_override = depth_material(); sc.view_settings.exposure = 0; sc.cycles.samples = 8; sc.cycles.use_denoising = False; r.filepath = f + "-d.png"; bpy.ops.render.render(write_still=True); vl.material_override = None
@@ -198,7 +199,7 @@ def shell(d):
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in layout.W:
-        if n in a or not a: render(n)    # "pack": only puts the finished pictures together again
+        if n in a or not a or a == ["depth"]: render(n)    # "pack": only puts the finished pictures together again; "depth": only the depth of all rooms (quick)
     for f, pre in (("town-w", "win"), ("town-s", "shop")):
         img = np.zeros((1024, 1024, 3), np.float32) + .1; dep = np.zeros((1024, 1024, 3), np.float32) + .5
         for n, (x, y, w, h) in layout.W.items():
