@@ -138,7 +138,7 @@ def tube(pts, r, bone=0, col="#FFFFFF", gloss=.3, mat="plain", nv=8, soft=0, rep
     q = f[len(f) // 2]; o = p[q[0]] - pts[min(n - 1, q[0] // (nv + 1))]
     if nn[q[0]].dot(o) < 0: nn = -nn; f = [t[::-1] for t in f]
     add(p, nn, uv, f, bone, col, gloss, soft)
-VIO, VIO2, GOLD, SOLE = "#663C92", "#7C52B0", "#F0B53A", "#F3EDDF"
+VIO, VIO2, GOLD, SOLE = "#5E3690", "#6B45A4", "#F0B53A", "#F3EDDF"
 def cap():
     """Pivot (bone 1): the middle of the head at y = 80. Felt, a stiff board with worn corners, a golden button and a cord; the tassel is bone 2."""
     def skull(s, t): a = -2 * math.pi * t; q = s * 1.25; r = 13.4 - .9 * q if q < 1 else 12.5 * math.cos((q - 1) / .25 * math.pi / 2 * .98) ; y = 11.6 * q if q < 1 else 11.6 + 1.6 * math.sin((q - 1) / .25 * math.pi / 2); w = 1 + .012 * math.sin(3 * a + 1) * (1 - q); return np.array((math.sin(a) * r * w, y, math.cos(a) * r * .92 * w)), cell("felt", (t * 3) % 1.0001, min(1, s))
@@ -166,10 +166,9 @@ def face():
         tube([(-5.8, -.8, 0), (-3, .6, .5), (0, 1.1, .7), (3, .7, .5), (5.6, -.5, 0)], [.7, 1.25, 1.4, 1.2, .55], 8 + i, "#4E2C14", .2, "felt", nv=8, rep=2)
     # the mouth, laid on the belly. Bone 14: shut, a wide soft smile whose corners run out to the sides; bone 15: laughing, for the moments of joy
     def zs(x, y): u = .5 + x / LEN; c, T, S, Z = at(np.array([u])); r = float(radius(np.array([u]))[0]); return float(c[0][2]) + math.sqrt(max(.3, (r * 1.02) ** 2 - (y - float(c[0][1])) ** 2)) * .97
-    w, cy, n = 9.4, 11.6, 25; curve_ = lambda q: 3.1 * sm(0, 1, abs(q)) ** 1.05
+    w, cy, n = 10.2, 11.2, 29; curve_ = lambda q: 3.6 * (1 - math.cos(math.pi / 2 * abs(q)) ** 1.25)
     line = [(w * q, cy + curve_(q)) for q in np.linspace(-1, 1, n)]
-    tube([(x, y, zs(x, y) - .10) for x, y in line], [.24 + .58 * math.sin(math.pi * i / (n - 1)) ** .6 for i in range(n)], 14, "#4A1C0C", .55, "plain", nv=7)
-    for sg in (-1, 1): tube([(sg * (w + .5 + .45 * math.sin(math.pi * i / 6)), cy + 1.5 + 3.2 * i / 6, zs(sg * (w + .5), cy + 1.5 + 3.2 * i / 6) - .12) for i in range(7)], [.10 + .32 * math.sin(math.pi * i / 6) for i in range(7)], 14, "#7A3413", .4, "plain", nv=6)      # a small fold beside each corner
+    tube([(x, y, zs(x, y) - .10) for x, y in line], [.42 + .66 * math.sin(math.pi * i / (n - 1)) ** .55 for i in range(n)], 14, "#4A1C0C", .55, "plain", nv=7)
     def lips(s, t): x = (2 * s - 1); top = .9 * x * x + 1.5; bot = -5.0 * (1 - abs(x) ** 2.2) + 2.4 * x * x; y = top + (bot - top) * t; X = x * 7.0; return np.array((X, y, zs(X, cy + 1.4 + y) + .28)), cell("mouth", s, t)
     p, n, uv, f = grid(16, 6, lips, flip=True); q = n[len(n) // 2]; p = p + (0, cy + 1.4, 0)
     if q[2] < 0: n = -n; f = [t[::-1] for t in f]
@@ -212,7 +211,7 @@ def limbs():
         n, m = 12, 10; v = [(i / n, j / m, 0) for i in range(n + 1) for j in range(m + 1)]; f = []
         for i in range(n):
             for j in range(m): a0, b0, c0, d0 = i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1; f += [(a0, c0, b0), (a0, d0, c0)]
-        add([(x * 30, y * 30, 0) for x, y, _ in v], [(0, 0, 1)] * len(v), [cell("dough", y * .5, x * 1.0) for x, y, _ in v], f, b, "#B57A4C", .5, .1)
+        add([(x * 30, y * 30, 0) for x, y, _ in v], [(0, 0, 1)] * len(v), [cell("dough", y * .5, x * 1.0) for x, y, _ in v], f, b, "#A38F74", .5, .1)
 def salt(pp, nn, uv, ins):
     r = np.random.default_rng(12); g = 0; used = []
     for _ in range(6000):
