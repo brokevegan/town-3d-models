@@ -429,7 +429,7 @@ def himmelbett(k):
     with k.at(0, 0, Z + .020): my_valance(k, -.465, .465, 1.196, .098, L, GOLD, 6)
     with k.on("+x", X + .018): my_valance(k, -.600, .590, 1.196, .098, L, GOLD, 8)
     with k.on("+x", -X + .016): my_valance(k, -.600, .590, 1.196, .098, L, GOLD, 8)
-    for sx in (-1, 1): my_bundle(k, sx * X, Z - .004, .100, 1.185, .660, L, seed=1 + sx); my_bundle(k, sx * X, -.596, .100, 1.185, .660, L, R=.040, n=13, m=6, seed=4 + sx)
+    for sx in (-1, 1): my_bundle(k, sx * X, Z - .004, .100, 1.193, .660, L, seed=1 + sx); my_bundle(k, sx * X, -.596, .100, 1.193, .660, L, R=.040, n=13, m=6, seed=4 + sx)
 
 @piece("nachttisch", "schlafzimmer", at=(.86, 0, -.84, 0))
 def nachttisch(k):

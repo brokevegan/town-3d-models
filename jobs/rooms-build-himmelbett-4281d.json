@@ -1,0 +1,7 @@
+{
+ "id": "1798009391",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "himmelbett"
+ ]
+}
