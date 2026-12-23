@@ -1,0 +1,15 @@
+{
+ "id": "1798031226",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check+look",
+  "all",
+  "who=man",
+  "n=8",
+  "turn=35",
+  "per=2",
+  "px=110",
+  "out=b1",
+  "trace=1"
+ ]
+}
