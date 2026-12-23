@@ -411,6 +411,17 @@ def cap(m, most, keep=None, floor=0):
     for t, w in ((C, True), (S, False)): ks = [k for k, g in enumerate(give) if g == w]; u = sorted({i for k in ks for i in m.f[k]}); at = {j: i for i, j in enumerate(u)}; t.v = [m.v[i] for i in u]; t.w = [m.w[i] for i in u]; t.f = [tuple(at[i] for i in m.f[k]) for k in ks]; t.a = [m.a[k] for k in ks]; t.u = u
     e = {}; [e.__setitem__(frozenset((f[k - 1], f[k])), e.get(frozenset((f[k - 1], f[k])), 0) + 1) for f in C.f for k in range(len(f))]; edge = {tuple(np.round(C.v[i], 5)) for k, c in e.items() if c == 1 for i in k}; sl = {}; [sl.setdefault(i, set()).add(a[0]) for f, a in zip(C.f, C.a) for i in f]; edge |= {tuple(np.round(C.v[i], 5)) for i, k in sl.items() if len(k) > 1}; kp = (1.0 if floor else .7)
     nc = sum(len(f) - 2 for f in C.f); r = fewer(C, max(most - (n - nc), int(floor * nc)), keep=lambda p: kp if tuple(np.round(p, 5)) in edge else keep(p) if keep else 0); nn = getattr(m, "nn", {}); o = len(r.v); r.nn = {o + i: nn[j] for i, j in enumerate(S.u) if j in nn}; r.add(S) if S.f else None; r.own = getattr(m, "own", False); return r
+def crisp(m):
+    """Far levels fold an edge over in one step: there the outside and the inside get points of their own (same place), or the light on the edge is the average of both and makes a dark rim. No more triangles."""
+    N = []; at = {}; nn = getattr(m, "nn", {})
+    for k, f in enumerate(m.f):
+        P = [np.asarray(m.v[i]) for i in f]; n = sum(np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1)); N.append(n / (np.linalg.norm(n) or 1)); [at.setdefault(i, []).append(k) for i in f]
+    for i, ks in at.items():
+        a, b = min(((x, y) for x in ks for y in ks), key=lambda c: float(np.dot(N[c[0]], N[c[1]])))
+        if i in nn or np.dot(N[a], N[b]) > -.35: continue
+        j = len(m.v); m.v.append(np.array(m.v[i])); m.w.append(np.array(m.w[i]))
+        for k in ks:
+            if np.dot(N[k], N[b]) > np.dot(N[k], N[a]): m.f[k] = tuple(j if x == i else x for x in m.f[k])
 def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **meta):
     """The finished garment with what the app has to know about it."""
     B, q = shell.now; sk = any(a[2] == "skirt" for a in m.a)
@@ -421,6 +432,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if q: room(m, .012, .022, 3); follow(m)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()
+    if q in (1, 2): crisp(m)
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
     if q < 2: unseen(m, B)
     m.a = [(a, 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
