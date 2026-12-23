@@ -722,7 +722,7 @@ def check(B, want):
             for F in pieces(m):
                 g, b = votes(m, [m.f[k] for k in F], t)
                 if b > g * .55 and len(F) > 3: bad.append(f"L{q}:{m.a[F[0]][0]} {len(F)}f {b / max(g + b, 1e-9):.2f} at " + ",".join(f"{x:.2f}" for x in np.mean([m.v[i] for k in F for i in m.f[k]], axis=0)))
-        b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *bad[:6], sep="  ", flush=True)
+        b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *[x for x in bad if "jeans" in x], *[x for x in bad if "jeans" not in x][:6], sep="  ", flush=True)
 def tops(B, want, levels, kinds=("top", "jacket"), y1=4.70):
     """How the straps and belts lie on every top and jacket: share of the outer faces that is under the cloth, how deep, how far they stand off it (below the hood, y1)."""
     import importlib, traceback, clothes
