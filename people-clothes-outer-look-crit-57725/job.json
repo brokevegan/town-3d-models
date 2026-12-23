@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-outer-look-crit-57725",
+ "id": "1798043752",
+ "exit": 0,
+ "seconds": 63,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-critout-b.png"
+ ]
+}
