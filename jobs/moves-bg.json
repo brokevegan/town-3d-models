@@ -1,0 +1,7 @@
+{
+ "id": "1798038080",
+ "script": "design/blender/people/build.py",
+ "args": [
+  "clips_moves"
+ ]
+}

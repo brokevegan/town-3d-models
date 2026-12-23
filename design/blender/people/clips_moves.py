@@ -201,7 +201,7 @@ def idle_shy(t):
     """Toes turned in, shoulders drawn up, one hand holds the other arm, eyes on the ground; a short look up, and the tip of the foot turns."""
     br = S1(t, 3); lk = go(t, (0, 0), (.46, 0), (.54, 1), (.66, 1), (.76, 0)); tw = go(t, (.10, 0), (.20, 1), (.30, 0), (.40, 1), (.48, 0)); sh = S1(t, 1)
     o = stand_on(dict(tail=(0, 0, .02 * sh)), .085 + .008 * sh, -.02, (.0, -.05, .055), foot(-.07, -.01, -.03), foot(-.07, .10, -.24 + .34 * tw, pitch=.30 + .05 * tw), dip=.015); o["spine"] = (.075 - .006 * br, .03, -.05); o["chest"] = (.115 - .016 * br - .04 * lk, .05, -.02 + .015 * sh); o["neck"] = (.15 - .05 * lk, .03, .0); o["head"] = (.15 - .20 * lk, .16 - .12 * lk, .10 + .04 * lk)
-    o["armL"] = arm_goal(hung(.36, .03, .26, .30, curl=(.40, .45, .25), clav=(.13 + .02 * br, .16))); o["armR"] = arm_goal(arm((-.24, 3.98 + .008 * br, .70), (1, -.55, -.15), (-1, -.10, -.42), (-.25, .25, 1), curl=(.42, .40, .25), clav=(.10 + .02 * br, .20))); return o
+    o["armL"] = arm_goal(hung(.33, .15, .24, .08, curl=(.40, .45, .25), clav=(.13 + .02 * br, .16))); o["armR"] = arm_goal(arm((-.30, 3.98 + .008 * br, .70), (1, -.55, -.15), (-1, -.10, -.42), (-.25, .25, 1), curl=(.42, .40, .25), clav=(.10 + .02 * br, .20))); return o
 @clip("idle_proud", 6.0, fps=7.4)
 def idle_proud(t):
     """Hands on the hips, feet apart, chest out, chin up; one deep breath, then a look to both sides."""
@@ -230,7 +230,7 @@ def idle_dreamy(t):
     o["armL"] = arm_goal(held(o, "L", (.10, 3.52, -.66), (-.80, -.62, .0), (.15, -.20, 1), pole=(1, .1, -.7), curl=(.45, .5, .3), clav=(-.08 + .015 * br, -.16))); o["armR"] = arm_goal(held(o, "R", (.16, 3.58, -.74), (-.80, -.55, .06), (.10, -.15, 1), pole=(1, .1, -.7), curl=(.40, .45, .3), clav=(-.08 + .015 * br, -.16))); return o
 
 # ====================================================================== greeting ======================================================================
-FIST, FLAT, SOFTH, ONE = (1.28, .62, .30), (.02, .05, .02), (.14, .20, .12), (.03, .05)      # finger bends: closed, flat, loose; ONE: the index finger alone
+FIST, FLAT, SOFTH, ONE = (1.28, .62, .90), (.02, .05, .02), (.14, .20, .12), (.03, .05)      # finger bends: closed, flat, loose; ONE: the index finger alone
 UP_OUT, UP_IN = arm((1.46, 5.66, .30), (.6, -1, -.15), (.70, 1, .05), (.12, .05, -1), curl=(.06, .08, .05), clav=(0, 0)), arm((1.00, 5.98, .34), (.8, -1, -.15), (-.34, 1, .08), (-.06, .08, -1), curl=(.12, .14, .10), clav=(0, 0))
 act("wave", 2.3, (.14, dict(hips=(.085, .05, .0), chest=(.03, -.10, -.06), head=(.02, -.04, -.04), armR=hung(-.05, .20, .45))),
     (.44, dict(hips=(.10, .0, .02), hipsR=(-.03, .02, .07), spine=(.0, -.02, .03), chest=(-.06, .06, .08), head=(-.06, -.05, -.12), armR=UP_OUT, armL=hung(-.08, .13, .24))), (.67, dict(armR=UP_IN, head=(-.05, -.03, -.09))), (.90, dict(armR=UP_OUT, head=(-.07, -.06, -.13), chest=HOLD, spine=HOLD, hips=HOLD, hipsR=HOLD)),
