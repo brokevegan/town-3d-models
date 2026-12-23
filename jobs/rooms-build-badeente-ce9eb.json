@@ -1,0 +1,7 @@
+{
+ "id": "1798016622",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "badeente"
+ ]
+}

@@ -595,7 +595,7 @@ def badeente(k):
                 ball_(k, wing, tone(Y, .95), 14, 8)
                 with k.at(.030, .092, 0, ry=math.atan2(.70, q * .62), rx=-.32): k.ball(.0088, "#F7F4EC", 0, 0, .0325, sz=.38, seg=10); k.ball(.0056, "#2B2622", 0, .0003, .0345, sz=.50, seg=9); k.poly([(.0018 + math.cos(TAU * i / 6) * .0014, .0026 + math.sin(TAU * i / 6) * .0014, .0373) for i in range(6)], [(0, 0)] * 6, "#FFFFFF", "painted", (0, 0, 1))
             if scarf: loop(k, [(.022 + math.cos(TAU * i / 16) * .0295, .063 + .002 * math.sin(i), math.sin(TAU * i / 16) * .0285) for i in range(16)], .0064, scarf, 7, "linen")
-    duck(-.14, -.02, 1, -.75, RED); duck(.08, .06, .68, -2.0 + 1.6)
+    duck(-.14, -.02, 1, -.75, RED); duck(.015, .045, .68, -2.0 + 1.35)
 
 # ---------- the garden behind the house ----------
 BEAM, STONE, LEAF, BLUE, IVORY = "#5B4232", "#CFC6B4", "#4F7A45", "#416E7F", "#EFE8D8"
