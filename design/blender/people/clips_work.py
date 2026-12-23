@@ -78,15 +78,21 @@ def hw(s, p, fing, palm, at="palm"):
 OPEN, RELAX, SOFTF, CLOSED, PINCH = (.05, .08, .05, .04, .07), (.30, .36, .22, .24, .30), (.18, .22, .12, .14, .18), (.95, .95, .75, .85, .9), (.55, .5, .9, .55, .5)      # fingers, tips, thumb, index finger, its tip
 
 PHI = np.linspace(-pi, pi, 48, endpoint=False)
-def elbow(C, Xc, X, Rh, hint, clav, prev=None):
-    """The place of the elbow for a wrist X and a hand turned Rh (left-handed terms, world; C, Xc the chest): the least bent wrist and forearm, near `hint`, not inside the body. -> cost, place of the wrist in the chest's space, direction of the elbow, what bends how much"""
+def elbow(C, Xc, X, Rh, hint, clav):
+    """The place of the elbow for a wrist X and a hand turned Rh (left-handed terms, world; C, Xc the chest): the least bent wrist and forearm, near `hint`, not inside the body. -> for 48 places round the arm: cost and direction; the wrist and the hand in the chest's space; by how much the arm is too short"""
     at = J["chest"] + C.T @ (X - Xc); R = C.T @ Rh; r = at - SH; Rc = rz(.42 * smooth(-.1, 1.0, r[1]) + clav[0]) @ ry(-.22 * smooth(.2, 1.0, r[2]) - clav[1]); S = J["clavL"] + Rc @ (SH - J["clavL"]); d = at - S; L = np.linalg.norm(d); D = min(max(L, .05), (UPPER + FORE) * .9995); dr = d / L
     x = (UPPER ** 2 - FORE ** 2 + D * D) / (2 * D); h = math.sqrt(max(0, UPPER ** 2 - x * x)); hi = unit(np.array(hint, float)); u = hi - dr * np.dot(hi, dr); u = unit(u) if np.linalg.norm(u) > .05 else unit(np.cross(dr, V3(1, .2, 0))); v = np.cross(dr, u); P = np.cos(PHI)[:, None] * u + np.sin(PHI)[:, None] * v; E = S + dr * x + P * h; T = S + dr * D
     f = (T - E) / FORE; H = np.cross(P, dr); f /= np.linalg.norm(f, axis=1)[:, None]; H = H - f * np.sum(H * f, axis=1)[:, None]; H /= np.linalg.norm(H, axis=1)[:, None]; F = np.stack([f, H, np.cross(f, H)], axis=2) @ _FA; Q = np.transpose(F, (0, 2, 1)) @ R
     tr = np.trace(Q, axis1=1, axis2=2); w = np.stack([Q[:, 2, 1] - Q[:, 1, 2], Q[:, 0, 2] - Q[:, 2, 0], Q[:, 1, 0] - Q[:, 0, 1]], axis=1) @ AD; tw = 2 * np.arctan2(w, 1 + tr); hd = Q @ AD; flex = np.arctan2(hd @ PN, hd @ AD); dev = np.arcsin(np.clip(hd @ TH, -1, 1))
     c = (tw / 1.55) ** 4 + .12 * tw ** 2 + (flex / 1.05) ** 4 + .10 * flex ** 2 + (dev / .55) ** 4 + .2 * dev ** 2 + .9 * (1 - np.cos(PHI)) * min(1, h / .25) + 14 * np.maximum(0, .66 - E[:, 0]) * np.maximum(0, .42 - E[:, 2]) * (E[:, 1] < 5.0)
-    if prev is not None: c = c + 1.2 * (1 - P @ prev)
-    i = int(np.argmin(c)); return float(c[i]), at, P[i], R, (float(tw[i]), float(flex[i]), float(dev[i]), float(max(0, L - (UPPER + FORE) * .9995)))
+    return c, P, at, R, float(max(0, L - (UPPER + FORE) * .9995))
+def best_path(C, step, loop):
+    """The cheapest way through a table (moments x choices); step(i): cost of every change from moment i to i + 1. Nothing jumps and nothing is decided too early."""
+    n, m = C.shape; n -= 1 if loop else 0; order = list(range(n)) * (3 if loop else 1); D, back = C[0].copy(), []
+    for a, b in zip(order, order[1:]): t = D[:, None] + step(a, b); k = np.argmin(t, axis=0); back.append(k); D = t[k, np.arange(m)] + C[b]
+    j = int(np.argmin(D)); way = [j]
+    for k in reversed(back): j = int(k[j]); way.append(j)
+    way = way[::-1]; return way[n:2 * n] + [way[n]] if loop else way
 def bends(at, pole, Rc_, clav):
     Rf, _ = _fore(at, pole, clav); Q = Rf.T @ Rc_; q = quat(Q); tw = 2 * math.atan2(np.dot(q[:3], AD), q[3]); tw = (tw + pi) % tau - pi; hd = Q @ AD; return tw, math.atan2(hd @ PN, hd @ AD), math.asin(max(-1, min(1, hd @ TH)))
 def blur(X, sec, rate, loop):
@@ -122,12 +128,14 @@ def track(rows, loop, dur, N, quats=()):
         t = min(max(q * dur / N, T[0]), T[-1]); i = int(min(max(np.searchsorted(T, t, side="right") - 1, 0), n - 2)); H = T[i + 1] - T[i]; s = (t - T[i]) / H; s2, s3 = s * s, s ** 3; out.append((2 * s3 - 3 * s2 + 1) * Y[i] + (s3 - 2 * s2 + s) * H * mo[i] + (-2 * s3 + 3 * s2) * Y[i + 1] + (s3 - s2) * H * mi[i + 1])
     return np.array(out)
 
+VIEWS = {}      # from which side a clip is best seen (for the pictures)
 class flow:
     """@flow("carry", 1.2, …) on a function p (0..1) -> (pose, things in the world): the arms are worked out for the whole clip at once. The base of `act`."""
     RATE = 60
-    def __init__(s, name, dur, raw=None, loop=True, fps=24, tool=None, ref=None, grab=None, hint=None, roll=None, clav=None, aids=(), ref2=None, **meta):
+    def __init__(s, name, dur, raw=None, loop=True, fps=24, tool=None, ref=None, grab=None, hint=None, roll=None, clav=None, aids=(), ref2=None, view=35, **meta):
         s.name, s.dur, s.loop, s.tool, s.grab, s.roll, s.aids, s.T = name, dur, loop, tool, grab, roll, aids, None; s.ref_, s.ref2 = ref, ref2; s.tool2 = PR.THINGS[tool][4] if tool else None; s.hint = {"L": (.45, -.75, -.45), "R": (.45, -.75, -.45), **(hint or {})}; s.clav = {"L": (-.06, 0), "R": (-.06, 0), **(clav or {})}; s.raw = raw; s.__module__ = act.__module__ if "act" in globals() else __name__; s.meta = meta; clip(name, dur, loop=loop, fps=fps, **meta)(s)
         if tool: CLIPS[name]["tool"] = tool
+        VIEWS[name] = view
     @property
     def ref(s): g = grip(s.tool); return g["h"] if s.ref_ is None else np.array(s.ref_(g) if callable(s.ref_) else s.ref_, float)
     def make(s):
@@ -146,26 +154,18 @@ class flow:
                 if "h" + a in V: h = V["h" + a]; return h if len(h) == 2 else (h[:3], unq(h[3:]))
                 return None
             free = s.roll if mine else (1.0 if second and "tool" in P[0][1] and "h" + a not in P[0][1] else None); psis = None; idx = range(N + 1)
-            if free is not None:      # first round: how the hand (or the tool in it) is turned round the shaft
-                best, prev, pv = [], None, None
-                for i in list(idx) * 2 if s.loop else idx:
-                    opt = []
-                    for psi in np.linspace(-pi, pi, 24, endpoint=False):
-                        X, Rh = cand(i, psi); c, *_ , bd = elbow(*ch[i], X, Rh, s.hint[a], s.clav[a]); c += (free * math.sin(psi) ** 2 if mine else 0) + (2.5 * (1 - math.cos(psi - pv)) if pv is not None else 0); opt.append((c, psi))
-                    pv = min(opt)[1]; best.append(pv)
-                psis = np.unwrap(best[-(N + 1):]); psis[-1] = psis[0] + round((psis[-1] - psis[0]) / tau) * tau if s.loop else psis[-1]; psis = np.arctan2(blur(np.sin(psis), .07, s.RATE, s.loop), blur(np.cos(psis), .07, s.RATE, s.loop))
-            poles, at, Rs, prev = [], [], [], None
-            for i in (list(idx) * 2 if s.loop else idx):
-                w = cand(i, psis[i] if psis is not None else 0.0)
-                if w is None: poles.append(None); at.append(None); Rs.append(None); continue
-                c, x, p, R, bd = elbow(*ch[i], *w, P[i][1].get("hint" + a, s.hint[a]), s.clav[a], prev); prev = p; poles.append(p); at.append(x); Rs.append((R, bd))
-            poles, at, Rs = poles[-(N + 1):], at[-(N + 1):], Rs[-(N + 1):]; worst = [(0, 0)] * 4; tr = []
-            if poles[0] is not None: poles = blur(np.array(poles), .06, s.RATE, s.loop)
+            has = cand(0, 0) is not None; wt = [max(.03, V.get("on" + a, 1.0)) for _, V in P]; hint = lambda i: P[i][1].get("hint" + a, s.hint[a])
+            if free is not None:      # first: how the hand (or the tool in it) is turned round the shaft
+                PS = np.linspace(-pi, pi, 32, endpoint=False); C = np.array([[wt[i] * (elbow(*ch[i], *cand(i, q), hint(i), s.clav[a])[0].min() + (free * math.sin(q) ** 2 if mine else 0)) for q in PS] for i in idx]); d = np.abs(PS[:, None] - PS[None]); d = np.minimum(d, tau - d) ** 2 * 14
+                w = PS[best_path(C, lambda a, b: d, s.loop)]; psis = np.arctan2(blur(np.sin(w), .09, s.RATE, s.loop), blur(np.cos(w), .09, s.RATE, s.loop))
+            poles, at, Rs = None, [None] * (N + 1), [None] * (N + 1); worst = [(0, 0)] * 4; tr = []
+            if has:
+                El = [elbow(*ch[i], *cand(i, psis[i] if psis is not None else 0.0), hint(i), s.clav[a]) for i in idx]; way = best_path(np.array([w * e[0] for w, e in zip(wt, El)]), lambda a, b: 22 * (2 - 2 * El[a][1] @ El[b][1].T), s.loop); poles = blur(np.array([e[1][j] for e, j in zip(El, way)]), .05, s.RATE, s.loop); at = [e[2] for e in El]; Rs = [(e[3], e[4]) for e in El]
             for i, (o, V) in enumerate(P):
                 k = V.get("on" + a, 1.0 if at[i] is not None else 0.0); A = o.get("arm" + a)
                 if at[i] is not None and k > 0:
                     cl = V.get("clav" + a, s.clav[a]); fg = V["fg" + a] if not ((mine and key in V) or (second and "h" + a not in V)) else (*g["fg"][0], *g["fg"][1]) if mine else (*PR.GRIP[s.grab.get("grip", "fist")][0], *PR.GRIP[s.grab.get("grip", "fist")][1]); p = unit(poles[i]); W_ = arm(at[i], p, Rs[i][0] @ AD, Rs[i][0] @ HAND_N, curl=tuple(fg[:3]), index=tuple(fg[3:5]), clav=cl)
-                    tw, fl, dv = bends(at[i], p, Rs[i][0], cl); tr.append((i / N, k, tw, fl, dv, Rs[i][1][3], psis[i] if psis is not None else 0, p)); worst = [max(w, (abs(x), i / N)) if k > .8 else w for w, x in zip(worst, (tw, fl, dv, Rs[i][1][3]))]
+                    tw, fl, dv = bends(at[i], p, Rs[i][0], cl); tr.append((i / N, k, tw, fl, dv, Rs[i][1], psis[i] if psis is not None else 0, p)); worst = [max(w, (abs(x), i / N)) if k > .8 else w for w, x in zip(worst, (tw, fl, dv, Rs[i][1]))]
                     if k < 1:
                         A = np.array(A, float); W_[7:11] *= 1 if np.dot(W_[7:11], A[7:11]) >= 0 else -1; A = A * (1 - k) + W_ * k
                     else: A = W_
@@ -197,7 +197,7 @@ class act(flow):
             b = val(s.base[c] if c in s.base else first[c]); rows, last = [] if s.loop else [(0.0, b, None)], b; used = c in first
             for t, d in s.ks:
                 if d == "base":
-                    if used: last = b; rows.append((t, b, None))
+                    if used and c in s.base: last = b; rows.append((t, b, None))
                 elif c in d: v = d[c]; last = last if isinstance(v, str) else val(v); rows.append((t, last, v if isinstance(v, hit) else "thru" if isinstance(v, thru) else None))
             if not s.loop and c in s.base: rows = [r for r in rows if r[0] < s.dur - 1e-6] + [(s.dur, b, None)]
             elif not s.loop: rows = rows[1:] if len(rows) > 1 else rows      # (things in the world have no resting place: they wait at their first key)
@@ -263,33 +263,33 @@ act("bake", 2.4, (0, dict(tool=PIN(0, 0, .98), hips=(0, -.12, -.10), hipsR=(.12,
 BOWL = V3(.12, 3.52, 1.02)
 def stirring(o, V, t, p):
     """Three round strokes, then the spoon is knocked off at the rim. V["up"]: how high it is lifted."""
-    q = min(1, t / 2.15); a = tau * 3 * (q + .035 * sin(tau * q)) + .6; u = V["up"]; r = .15 * (1 - .4 * u); B = BOWL + V3(0, .02 * sin(a), 0); tip = B + V3(-r * cos(a) - .16 * u, .13 + .30 * u, r * sin(a) - .05 * u); V["tool"] = (tip, turned(V3(-.30 - .16 * cos(a), 1, -.22 + .16 * sin(a)), V3(.5, .1, 1)))
-    V["hL"] = (B - V3(0, 0, 0) - V["hL"][1] @ HANDPT["palm"], V["hL"][1]); k = (1 - u) * .05; o["chest"] = (o["chest"][0] + k * sin(a), o["chest"][1] - k * cos(a), o["chest"][2] + .5 * k * cos(a)); gaze(o, B + V3(0, .2 * u, 0), .85)
+    q = min(1, t / 2.15); a = tau * 3 * (q + .035 * sin(tau * q)) + .6; u = V["up"]; r = .19 * (1 - .5 * u); B = BOWL + V3(0, .02 * sin(a), 0); tip = B + V3(-r * cos(a) - .16 * u, .13 + .30 * u, r * sin(a) - .05 * u); V["tool"] = (tip, turned(V3(-.34 - .24 * cos(a), 1, -.24 + .24 * sin(a)), V3(.5, .1, 1)))
+    V["hL"] = (B - V3(0, 0, 0) - V["hL"][1] @ HANDPT["palm"], V["hL"][1]); k = (1 - u) * .075; o["chest"] = (o["chest"][0] + k * sin(a), o["chest"][1] - k * cos(a), o["chest"][2] + .5 * k * cos(a)); gaze(o, B + V3(0, .2 * u, 0), .85)
 act("stir", 2.8, (0, dict(up=(0,), hL=hw("L", BOWL, (-.72, .04, .70), (0, 1, 0)), hips=(-.06, -.05, .0), hipsR=(-.02, -.06, .04), spine=(.05, 0, -.03), chest=(.05, -.04, -.02))), (.70, dict(hips=(.05, -.05, .0), hipsR=(-.02, .04, -.04), spine=(.05, 0, .03))), (1.35, dict(up=(0,))),
     (2.02, dict(hips=(-.06, -.05, .0), hipsR=(-.02, -.06, .04), spine=(.05, 0, -.03), up=thru((.35,)))), (2.22, dict(up=(1,), head=(-.05, 0, .10), chest=(-.02, -.04, -.03))), (2.36, dict(up=hit((.62,)))), (2.46, dict(up=(.95,))), (2.58, dict(up=hit((.62,)), head=(.0, 0, .0))), 
     base=dict(footL=foot(.0, .04, .16), footR=foot(.02, .06, .26), fgL=FG("flat"), head=(0, 0, 0)), loop=True, fps=20, tool="spoon", ref=(0, 0, 0), roll=.25, hint=dict(R=(1, -.15, -.35), L=(.7, -.7, -.4)), fix=stirring, at=.35)
 
 # ====================================================================== broom and brush ======================================================================
 def sweeping(o, V, t, p):
-    """The bristles are on the ground at `tip`, the other end over (x, z) = `top`: the height follows from the length."""
-    L = grip("broom")["hi"][1]; a, (x, z) = np.array(V["tip"]), V["top"]; h = math.sqrt(L * L - (a[0] - x) ** 2 - (a[2] - z) ** 2); y = unit(V3(a[0] - x, -h, a[2] - z)); V["tool"] = (a, turned(y, (1, .3, .25))); gaze(o, (a[0] * .8, .2, a[2]), .85)
-act("sweep", 1.6, (0, dict(tip=(-1.55, .0, 1.70), top=(.34, .62), hips=(-.15, -.12, .0), hipsR=(.10, -.24, -.02), spine=(.10, -.10, .02), chest=(.12, -.20, .05))),
-    (.36, dict(tip=thru((.0, .0, 2.05)))), (.62, dict(tip=thru((1.0, .02, 2.10)), top=(-.02, .66), hips=(.17, -.16, .06), hipsR=(.14, .16, .02), spine=(.12, .10, -.02), chest=(.14, .18, -.05))), (.80, dict(tip=(1.30, .36, 2.05), hips=(.18, -.13, .06))),
-    (1.12, dict(tip=thru((-.10, .30, 1.95)))), (1.42, dict(tip=(-1.62, .16, 1.62), top=(.36, .62), hips=(-.13, -.09, .0), hipsR=(.08, -.26, -.02), chest=(.10, -.22, .06))),
-    base=dict(footL=foot(.16, .18, .30), footR=foot(.16, -.12, .42), head=(0, 0, 0)), loop=True, fps=24, tool="broom", ref=lambda g: (0, g["hi"][1], 0), roll=.6, grab=dict(at=(0, .30, 0), thumb=-1), hint=dict(R=(.8, -.5, -.4), L=(.8, -.45, -.4)), fix=sweeping, floor=1, at=.5)
+    """The bristles are on the ground at `tip`, the other end is over (x, z) = `top`: its height follows from the length."""
+    L = grip("broom")["hi"][1]; a, (x, z) = np.array(V["tip"]), V["top"]; h = math.sqrt(L * L - (a[0] - x) ** 2 - (a[2] - z) ** 2); y = unit(V3(a[0] - x, -h, a[2] - z)); V["tool"] = (a, turned(y, (1, .1, .1))); gaze(o, (a[0] * .7, .2, a[2]), .85)
+act("sweep", 1.7, (0, dict(tip=(-1.75, .0, 2.75), top=(.30, .86), hips=(-.16, -.13, .0), hipsR=(.10, -.26, -.02), spine=(.12, -.10, .02), chest=(.10, -.20, .05), footL=foot(.16, .30, .20, pitch=.12))),
+    (.38, dict(tip=thru((-.35, .0, 3.30)))), (.66, dict(tip=thru((.85, .02, 3.32)), top=(.02, .90), hips=(.17, -.17, .08), hipsR=(.15, .18, .02), spine=(.14, .10, -.02), chest=(.12, .18, -.05), footL=foot(.16, .30, .20))), (.84, dict(tip=(1.15, .42, 3.20), hips=(.18, -.14, .08))),
+    (1.18, dict(tip=thru((-.40, .34, 3.10)))), (1.50, dict(tip=(-1.85, .18, 2.62), top=(.30, .86), hips=(-.15, -.10, .0), hipsR=(.08, -.28, -.02), chest=(.08, -.22, .06), spine=(.10, -.10, .02)))),
+    base=dict(footL=foot(.16, .30, .20), footR=foot(.16, -.14, .48), head=(0, 0, 0)), loop=True, fps=24, tool="broom", ref=lambda g: (0, g["hi"][1], 0), roll=.8, grab=dict(at=(0, .34, 0), thumb=-1), hint=dict(R=(.8, -.35, -.5), L=(.8, -.55, -.3)), fix=sweeping, floor=1, at=.5)
 
-WALL = 1.98; UPW, DNW = (.04, -.42, .92), (.04, .55, .85); BR = lambda x, y, d, z=0.0: tl((x, y, WALL - z), d, (0, -1, .2)); POT = lambda x=.92, y=3.72, z=.72: hw("L", (x, y, z), (-.10, -.45, .88), (0, -.88, -.45), "fist")
+WALL = 1.98; UPW, DNW = (.10, -.12, .99), (.06, .62, .78); BR = lambda x, y, d, z=0.0: tl((x, y, WALL - z), d, (0, -.78, .62)); POT = lambda x=.92, y=3.72, z=.72: hw("L", (x, y, z), (-.10, -.45, .88), (0, -.88, -.45), "fist")
 act("paint", 3.4, (0, dict(tool=BR(-.62, 5.55, UPW), hL=POT(), hips=(-.06, -.02, .08), hipsR=(-.02, -.10, -.02), spine=(-.02, -.04, 0), chest=(-.05, -.08, .06), footL=foot(.04, .10, .16), footR=foot(.04, -.10, .30))),
     (.10, dict(tool=BR(-.62, 5.55, DNW))), (.62, dict(tool=BR(-.62, 3.75, DNW), hips=(-.02, -.22, .06), hipsR=(.08, -.06, 0), spine=(.10, -.02, 0), chest=(.10, -.02, .0))), (.74, dict(tool=BR(-.50, 3.75, UPW))), (1.24, dict(tool=BR(-.36, 5.60, UPW), hips=(-.04, .0, .10), hipsR=(-.02, -.08, -.02), spine=(-.02, -.02, 0), chest=(-.06, -.06, .06))),
     (1.34, dict(tool=BR(-.34, 5.60, DNW))), (1.80, dict(tool=BR(-.24, 3.95, DNW, .02), hips=(.02, -.16, .06), hipsR=(.06, -.02, 0), chest=(.08, .02, 0))), (2.08, dict(tool=tl((.55, 4.25, 1.10), (.45, -.70, .20), (-.2, -.3, .9)), hL=POT(.86, 3.72, .80), hips=(.08, -.10, .0), hipsR=(.04, .10, .02), chest=(.06, .16, -.04))),
     (2.32, dict(tool=tl((.86, 3.34, .84), (.22, -.95, .05), (-.2, -.1, .9)), chest=(.12, .22, -.06))), (2.52, dict(tool=tl((.80, 3.62, .82), (.18, -.95, .05), (-.2, -.1, .9)))), (2.68, dict(tool=tl((.72, 3.52, .90), (.25, -.93, .10), (-.2, -.1, .9)))), (3.02, dict(tool=tl((-.10, 4.70, 1.45), (.0, .10, 1), (0, -1, .2)), hL=POT(), chest=(-.02, .0, .02), hipsR=(-.02, -.06, 0))),
-    base=dict(head=(0, 0, 0)), loop=True, fps=18, tool="brush", ref=lambda g: (0, g["hi"][1], 0), hint=dict(R=(.8, -.6, -.2), L=(.7, -.6, -.5)), fgL=0, fix=lambda o, V, t, p: (V.update(fgL=FG("fist")), gaze(o, V["tool"][0], .85)), at=.4, aids=[((-.5, 3.3, 2.06), (1.9, 6.2, .10), "#E9DDC4")])
+    base=dict(head=(0, 0, 0)), loop=True, fps=18, tool="brush", ref=lambda g: (0, g["hi"][1], 0), hint=dict(R=(.8, -.6, -.2), L=(.7, -.6, -.5)), fgL=0, fix=lambda o, V, t, p: (V.update(fgL=FG("fist")), gaze(o, V["tool"][0], .85)), at=.4, view=125, aids=[((-.5, 3.3, 2.06), (1.9, 6.2, .10), "#E9DDC4")])
 
 # ====================================================================== the garden ======================================================================
 act("harvest", 2.6, (0, dict(hR=hw("R", (-.34, 1.55, 1.30), (.12, -.62, .75), (.7, -.5, -.3), "fist"), hL=hw("L", (.34, 1.55, 1.30), (-.12, -.62, .75), (-.7, -.5, -.3), "fist"), look=(0, .6, 1.6), fgL=OPEN, fgR=OPEN, hips=(0, -.72, -.55), hipsR=(.72, 0, 0), spine=(.26, 0, 0), chest=(.12, 0, 0))),
     (.26, dict(hR=hw("R", (-.17, .78, 1.42), (.20, -.75, .60), (.85, -.35, -.2), "fist"), hL=hw("L", (.17, .92, 1.40), (-.20, -.75, .60), (-.85, -.35, -.2), "fist"), fgL=OPEN, fgR=OPEN, hips=(0, -1.12, -.52), hipsR=(.80, 0, 0), spine=(.34, 0, 0), chest=(.16, 0, 0))),
     (.36, dict(fgL=CLOSED, fgR=CLOSED)), (.60, dict(hR=hw("R", (-.17, .90, 1.36), (.20, -.75, .60), (.85, -.35, -.2), "fist"), hL=hw("L", (.17, 1.04, 1.34), (-.20, -.75, .60), (-.85, -.35, -.2), "fist"), hips=(-.05, -1.02, -.72), hipsR=(.78, 0, .05), spine=(.24, 0, -.03), chest=(.04, 0, -.04), head=(-.10, 0, .08))),
-    (.70, dict(hips=(.03, -1.00, -.70), hipsR=(.78, 0, -.03), head=(-.10, 0, -.04))), (.92, dict(hR=thru(hw("R", (-.20, 2.45, 1.30), (.35, .10, .92), (.80, .45, -.3), "fist")), hL=thru(hw("L", (.20, 2.55, 1.30), (-.35, .10, .92), (-.80, .45, -.3), "fist")), look=(0, 2.4, 1.6), hips=(0, -.40, -.34), hipsR=(.30, 0, 0), spine=(.02, 0, 0), chest=(-.10, 0, 0))),
+    (.70, dict(hips=(.03, -1.00, -.70), hipsR=(.78, 0, -.03), head=(-.10, 0, -.04))), (.76, dict(hR=thru(hw("R", (-.18, 1.55, 1.34), (.25, -.55, .80), (.85, .0, -.25), "fist")), hL=thru(hw("L", (.18, 1.68, 1.32), (-.25, -.55, .80), (-.85, .0, -.25), "fist")))), (.92, dict(hR=thru(hw("R", (-.20, 2.75, 1.28), (.35, .0, .92), (.80, .40, -.3), "fist")), hL=thru(hw("L", (.20, 2.85, 1.28), (-.35, .0, .92), (-.80, .40, -.3), "fist")), look=(0, 2.6, 1.6), hips=(0, -.52, -.38), hipsR=(.36, 0, 0), spine=(.06, 0, 0), chest=(-.06, 0, 0))),
     (1.10, dict(hR=hw("R", (-.19, 3.55, 1.12), (.35, .30, .90), (.80, .45, -.3), "fist"), hL=hw("L", (.19, 3.62, 1.12), (-.35, .30, .90), (-.80, .45, -.3), "fist"), look=(0, 3.7, 1.3), hips=(0, -.14, -.12), hipsR=(.02, 0, 0), spine=(-.03, 0, 0), chest=(-.14, 0, 0), head=(0, 0, .12))),
     (1.36, dict(hR=HOLD, hL=HOLD, look=(.1, 3.7, 1.3), hips=(.03, -.12, -.06), head=(.04, 0, -.06))), (1.76, dict(hR=hw("R", (.62, 2.35, .92), (.45, -.70, .5), (.6, .3, -.5), "fist"), hL=hw("L", (1.12, 2.30, .72), (-.05, -.85, .5), (-.75, -.1, -.4), "fist"), look=(.95, 1.4, .9), hips=(.12, -.52, -.28), hipsR=(.40, .34, -.02), spine=(.18, .20, -.04), chest=(.12, .22, -.08))),
     (1.90, dict(fgL=OPEN, fgR=OPEN)), (2.10, dict(hR=thru(hw("R", (.30, 2.50, 1.15), (.35, -.50, .75), (.6, -.3, -.5), "fist")), hL=thru(hw("L", (.85, 2.60, 1.05), (-.15, -.5, .8), (-.5, -.8, -.2), "fist")), look=(.3, 1.0, 1.5))),
@@ -345,7 +345,7 @@ act("write", 3.6, (0, dict(hL=hw("L", (.12, 3.92, 1.02), (-.55, .10, .82), (-.25
 
 def phoning(o, V, t, p):
     """The phone stays at the ear, whatever the head does."""
-    G, X = trunk(o)[1]; V["tool"] = (on_head(o, EAR + V3(-.075, -.05, .02)), G @ turned(V3(.06, .80, -.58), V3(-1, .06, -.12)))
+    G, X = trunk(o)[1]; V["tool"] = (on_head(o, EAR + V3(-.045, -.17, .13)), G @ turned(V3(-.10, .80, -.58), V3(-1, -.06, .10)))
 act("phone", 4.4, (0, dict(hips=(-.07, .0, .01), hipsR=(-.02, .02, -.05), spine=(.02, 0, .03), chest=(-.02, .02, .03), neck=(.06, .04, .02), head=(.02, .06, .08), armL=PR and hung(-.02, .10, .25), onL=1, hL=hw("L", (.72, 3.72, -.02), (-.50, -.42, .76), (-.80, -.20, -.55), "palm"), fgL=RELAX)), (.7, dict(head=(.10, .0, .10), chest=(.0, .0, .03))), (1.0, dict(head=(.0, -.04, .08))),
     (1.30, dict(hL=HOLD, head=(.0, .02, .06), hips=(-.05, .0, .01))), (1.62, dict(hL=hw("L", (.95, 4.05, 1.10), (.30, .25, .92), (-.25, .95, .10), "palm"), fgL=OPEN, chest=(-.05, .10, -.02), hips=(.06, .0, .03), hipsR=(-.02, .08, .04), spine=(.02, 0, -.03), head=(-.06, .10, -.02))), (1.86, dict(hL=hw("L", (1.02, 3.92, 1.05), (.35, .10, .92), (-.25, .95, .10), "palm"), head=(.05, .10, .0))), (2.10, dict(hL=hw("L", (1.06, 4.16, 1.10), (.40, .28, .90), (-.25, .92, .15), "palm"), head=(-.05, .14, -.04), chest=(-.06, .12, -.03))),
     (2.40, dict(hL=hw("L", (1.02, 3.95, 1.02), (.35, .10, .92), (-.25, .95, .10), "palm"), head=(.06, .10, .02))), (2.85, dict(hL=HOLD, head=(.02, .06, .04))), (3.35, dict(hL=hw("L", (.72, 3.72, -.02), (-.50, -.42, .76), (-.80, -.20, -.55), "palm"), fgL=RELAX, hips=(-.07, .0, .01), hipsR=(-.02, .02, -.05), spine=(.02, 0, .03), chest=(-.02, .02, .03))), (3.7, dict(head=(.12, .06, .08))), (3.95, dict(head=(.02, .06, .08))),
@@ -391,7 +391,7 @@ act("pay", 2.3, (.14, dict(hips=(.09, -.02, .0), chest=(-.02, -.06, -.04), look=
     (1.66, dict(hR=hw("R", (-.22, 4.18, 2.12), (.08, .02, 1), (.55, -.80, .0), "tips"), onL=.2, onR=1, fgR=(.35, .4, .5, .3, .4), hips=(.03, -.08, .18), hipsR=(.12, .10, .0), spine=(.08, .06, 0), chest=(.06, .12, -.02), look=(0, 5.3, 6), lookk=1, head=(.05, .0, .08), footR=foot(-.02, .15, .30), footL=foot(-.075, -.02, .13, pitch=.25))), (1.84, dict(hR=HOLD, fgR=OPEN, onR=1, head=(.12, .0, .06), onL=0, hips=HOLD, footL=HOLD)), (2.16, "base"), at=1.72)
 KN = lambda y, z, x=-.30: hw("R", (x, y, z), (.10, .72, .68), (.75, -.30, .20), "fist")
 act("knock", 1.7, (.14, dict(look=(-.2, 5.2, 3), lookk=.5, hips=(.04, -.02, .0))), (.36, dict(onR=1, hR=KN(5.02, 1.02), fgR=CLOSED, hips=(.04, -.02, .06), hipsR=(.02, .06, .03), spine=(.03, .02, -.02), chest=(.0, .06, -.04), look=(-.3, 5.1, 2.2), lookk=1, footL=HOLD)), (.46, dict(hR=hit(KN(4.98, 1.30), 1.8), chest=(.03, .10, -.04))), (.56, dict(hR=KN(5.03, 1.04))), (.66, dict(hR=hit(KN(4.98, 1.30), 1.8))), (.76, dict(hR=KN(5.03, 1.02))), (.88, dict(hR=hit(KN(4.98, 1.32), 1.9), chest=(.04, .12, -.04))),
-    (1.04, dict(hR=KN(4.72, 1.02), hips=(.05, -.04, .10), look=(-.6, 5.3, 3), lookk=1)), (1.22, dict(onR=.5, hips=(.07, -.05, .12), hipsR=(.06, .22, .02), spine=(.05, .06, 0), chest=(.04, .10, -.08), head=(.0, .30, -.16), lookk=.4)), (1.34, dict(hips=HOLD, hipsR=HOLD, chest=HOLD, spine=HOLD, head=HOLD, lookk=HOLD, onR=.15)), (1.60, "base"), at=.46, aids=[((-.3, 2.95, 1.62), (1.7, 5.9, .10), "#8C5A34")])
+    (1.04, dict(hR=KN(4.72, 1.02), hips=(.05, -.04, .10), look=(-.6, 5.3, 3), lookk=1)), (1.22, dict(onR=.5, hips=(.07, -.05, .12), hipsR=(.06, .22, .02), spine=(.05, .06, 0), chest=(.04, .10, -.08), head=(.0, .30, -.16), lookk=.4)), (1.34, dict(hips=HOLD, hipsR=HOLD, chest=HOLD, spine=HOLD, head=HOLD, lookk=HOLD, onR=.15)), (1.60, "base"), at=.46, view=125, aids=[((-.3, 2.95, 1.62), (1.7, 5.9, .10), "#8C5A34")])
 
 # ====================================================================== animals, eating and drinking ======================================================================
 PET = lambda x, y, z=1.42, t=0.0: hw("R", (x, y, z), (.28 - t, -.16, .92), (0, -1, -.10))
@@ -460,10 +460,11 @@ def holds(id, G, X, meta, plain=False):
         if meta.get("floor") and not plain: y = G[g["bone"]] @ g["Rg"][:, 1]; V = V - y * (V[:, 1].min() / y[1])
         out.append((k, V)); id = PR.THINGS[id][4]
     return out
+def me_view(c): import clips_work; return clips_work.VIEWS.get(c, 35)
 def look(P, names, o):
     """Moments of clips in rows: n = how many moments, who = woman,man,kid,heavy,old,tall, turn = degrees (0 front, 90 its left side, 180 back), from / to = part of the clip, hold = another thing, plain = 1: without tilt and floor, aid = 0: without the board, table …"""
     import bpy; from mathutils import Matrix
-    n = int(o.get("n", 8)); who = o.get("who", "man").split(","); turns = [float(x) for x in o.get("turn", "35").split(",")]; px = int(o.get("px", 150)); cw, ch = float(o.get("cw", 4.0)), float(o.get("ch", 7.8)); t0, t1 = float(o.get("from", 0)), float(o.get("to", 1)); el = math.radians(float(o.get("up", 7))); per = int(o.get("per", 1)); cells = [(c, w, r) for c in names for w in who for r in turns]; lab = []
+    n = int(o.get("n", 8)); who = o.get("who", "man").split(","); turns = [float(x) for x in o.get("turn", "999").split(",")]; px = int(o.get("px", 150)); cw, ch = float(o.get("cw", 4.0)), float(o.get("ch", 7.8)); t0, t1 = float(o.get("from", 0)), float(o.get("to", 1)); el = math.radians(float(o.get("up", 7))); per = int(o.get("per", 1)); cells = [(c, w, me_view(c) if r == 999 else r) for c in names for w in who for r in turns]; lab = []
     lin = lambda h: [(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]; V, F, C = [], [], []; base_ = 0; nr = -(-len(cells) // per); gap = .5 if per > 1 else 0
     for ci, (c, w, r) in enumerate(cells):
         ri, co = divmod(ci, per); at = baked(c)[0]; loop = CLIPS[c]["loop"]; S = P.shape(w); skin, hc, top, bot, sho, sty = DRESS[w]; col = {"skin": skin, "eye": "#F4F0EA", "top": top, "top2": top, "bottom": bot, "bottom2": bot, "shoes": sho, "shoes2": sho, "sole": "#EFE8DA", "button": "#EFE9DC", "white": "#FBF8F1", "gold": "#E8B437", "hair": hc}; R = ry(math.radians(-r)); hh = [sty] + [x for x in P.hair if ":" in x]; id = tool_of(c, o); meta = CLIPS[c]["meta"]; aids = CLIPS[c]["fn"].aids if o.get("aid", "1") == "1" and isinstance(CLIPS[c]["fn"], flow) else (); x00 = co * (n * cw + gap)
