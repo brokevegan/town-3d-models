@@ -139,8 +139,9 @@ def under(B, q, m, gap=.011):
         if l < .02: continue
         d = d / l; h = t.ray_cast(Vector(c), Vector(d), 1.0); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
         if h[0] is None or k[0] is None: continue
-        s = 1 - k[3]; room = max(.005, h[3] - gap - s); o = l - s; f = smooth(-.3, .5, d[2]); w = lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
-        if o > .5 * room: m.v[i] = p + d * (.5 * room * (2 - math.exp(-(o - .5 * room) / (.5 * room))) - o) * w
+        s = 1 - k[3]; room = h[3] - gap - s if q == 3 and h[3] - gap - s < .005 else max(.005, h[3] - gap - s); o = l - s; f = smooth(-.3, .5, d[2]); w = lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
+        if room < .005: m.v[i] = p + d * min(0, room - o) * w
+        elif o > .5 * room: m.v[i] = p + d * (.5 * room * (2 - math.exp(-(o - .5 * room) / (.5 * room))) - o) * w
     return m
 def poke(B, q, m):
     """How far a shoe comes through the straight jeans of the same level (above the hem): (points, worst)."""
