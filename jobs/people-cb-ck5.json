@@ -1,10 +1,9 @@
 {
- "id": "1798049797",
+ "id": "1798055069",
  "script": "design/blender/people/clothes_bottoms.py",
  "args": [
   "check",
-  "skirt,pleated,pinafore,longskirt",
-  "q=0,1",
-  "who=woman,heavy,man,child"
+  "overalls,pinafore",
+  "q=0,1"
  ]
 }
