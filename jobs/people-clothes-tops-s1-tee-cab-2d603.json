@@ -1,0 +1,14 @@
+{
+ "id": "1798027852",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "s1",
+  "tee,cable,shirt,dress,tunic,wrap,hoodie,sundress",
+  "who=child,heavy",
+  "turn=30",
+  "pose=walk:.3,sit",
+  "near=body",
+  "size=1.4",
+  "hair=0"
+ ]
+}
