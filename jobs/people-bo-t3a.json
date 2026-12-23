@@ -1,0 +1,13 @@
+{
+ "id": "1798020870",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "tops",
+  "overalls+top:jersey,pinafore+top:cable,overalls+jacket:cardigan,pinafore+jacket:denim,overalls+jacket:raincoat,skirt+top:blouse,trousers+top:shirt,cargo+top:ruffle,wide+top:peter",
+  "who=woman,heavy",
+  "turn=25,110,190",
+  "near=torso",
+  "size=.8"
+ ]
+}
