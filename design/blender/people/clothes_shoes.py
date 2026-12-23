@@ -65,7 +65,9 @@ class Shoe:
         """The sole: rings (height, how far out[, slot, tone]) from below to above. shape(th, k): extra offset (tread). top: slot of a closed upper side."""
         if FAR[0] and not callable(rings[0][0]): a, r = rings[1], rings[2:]; rings = [(0, *a[1:])] + ([a] if len(a) > 2 else []) + (r[1:] if r[0][:2] == a[:2] else r)      # from afar without the bevel below
         R = [s.m.ring([s.at(x, r[0] if not callable(r[0]) else r[0](z), z) for th in s.T for u, x, z in [s.edge(th, r[1] + (shape(th, k) if shape else 0))]], None) for k, r in enumerate(rings)]
-        if cap: s.m.cap(R[0], slot=rings[0][2] if len(rings[0]) > 2 else slot, reg="shoe", tone=cap)
+        if cap:      # strips from side to side: they follow the raised heel and toe (a fan round the middle left a hole under the narrow waist)
+            r, n = R[0], len(R[0])
+            for i in range(n // 2): f = list(dict.fromkeys((r[i], r[i + 1], r[(n - i - 1) % n], r[(n - i) % n]))); s.m.face(f, slot=rings[0][2] if len(rings[0]) > 2 else slot, reg="shoe", tone=cap) if len(f) > 2 else None
         for k, (a, b) in enumerate(zip(R, R[1:])):
             if rings[k][:2] != rings[k + 1][:2]: r = rings[k + 1]; s.m.bridge(a, b, slot=r[2] if len(r) > 2 else slot, reg="shoe", tone=r[3] if len(r) > 3 else tone)
         if top: s.m.cap(R[-1], slot=top, reg="shoe")
@@ -103,7 +105,7 @@ class Shoe:
         if s.q:      # a few clean rings that are kept out of the reduction, or the hem would be torn
             if FAR[0] > 1 and y1 > .6: return
             n = [12, 8, 6][FAR[0]]; o = .011 + .17 * (1 - math.cos(pi / n)); low = lambda p, y: V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p
-            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(ys[0], 0)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
+            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(ys[0], -.012)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
         n = [16, 10][s.q]; R = [s.m.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o + [.004, .008][s.q], n)], None) for y, o in [(y, .014) for y in ys] + [(y1 - .035, .014), (y1 - .03, .019), (y1, .019), (y1 + .003, .002)]]
         for a, b in zip(R, R[1:]): s.m.bridge(b, a, slot=slot, reg="legL", tone=tone)
     def lining(s, T, vs, d, slot, tone=.8):
@@ -159,8 +161,8 @@ def under(B, q, m, gap=.014, free=False):
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o
         if top > room:      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
             r = room - .035 if free else max(room, .014)      # (trousers from very far have few corners and do not follow the calf)
-            x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .007), r, min(1, max(0, (o / top - .30) / .70)))
-            if not free: x = min(o, max(min(o, .007), x))
+            x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
+            if not free: x = min(o, max(min(o, .004), x))
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
