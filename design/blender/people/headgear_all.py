@@ -652,11 +652,14 @@ def lift_off(B, m, gap, it=6, only=None):
         for i, v in D.items(): m.v[i] = m.v[i] + v
     return m
 _TOP = {}
+def trunk(m):
+    """A top without its sleeves; the sleeve cloth beside the armhole stays, because straps run over it."""
+    k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm" or max(abs(m.v[j][0]) for j in m.f[i]) < SH[0] + .10]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; return m
 def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
     """What lies on a top (straps, belts, the hem of a scarf) stays outside the shirt of the same level: from afar a shirt has few corners and is wider.
     least: only faces whose corners all stand off the skin that far (the inner side of a strap may stay under the cloth)."""
     if q not in _TOP:
-        import clothes; S = clothes.shirt(B, q)[0]; k = [i for i, a in enumerate(S.a) if a[2][:3] != "arm"]; S.f, S.a = [S.f[i] for i in k], [S.a[i] for i in k]; _TOP[q] = S.bvh()
+        import clothes; _TOP[q] = trunk(clothes.shirt(B, q)[0]).bvh()
     t = _TOP[q]
     def need(p):
         if not 2.9 < p[1] < top: return None
@@ -717,7 +720,7 @@ def tops(B, want, levels, kinds=("top", "jacket"), y1=4.70):
         for g in gs:
             try: m = ALL[g](B, q)[0]
             except Exception as e: print("cannot make", g, repr(e)[:120]); continue
-            k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; t = m.bvh(); row = []
+            t = trunk(m).bvh(); row = []
             for w, L in S.items():
                 D = []
                 for a, n, d, ar in L:

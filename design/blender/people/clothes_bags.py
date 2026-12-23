@@ -24,7 +24,7 @@ def bag(*names):
                 if q < 2 and count(m) > b: print(f"  bag:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 if q: m = orient(slim(m, b))
-                if n in ("backpack", "shoulder", "postbag", "beltbag", "toolbelt"): m = over(B, q, m, ((.056, .054, .040, .044) if n[-4:] == "belt" or n[:4] == "belt" else (.030, .042, .038, .044))[q], least=.055 if q < 2 else -1.0)      # measured with: headgear_all.py tops (hoodie and knitwear are thicker than the shirt)
+                if n in ("backpack", "shoulder", "postbag", "beltbag", "toolbelt"): m = over(B, q, m, ((.056, .054, .040, .044) if n[-4:] == "belt" or n[:4] == "belt" else (.044, .054, .044, .044))[q], least=.055 if not q else .03 if q < 2 else -1.0)      # measured with: headgear_all.py tops (hoodie and knitwear are thicker than the shirt)
                 return m, dict(uv=lambda p, a, c: (p[0] * .8 + p[2] * .8, p[1]), noao=q > 1, meta=meta)
             PARTS["bag:" + n] = go; OWNER["bag:" + n] = fn.__module__; BAGS[n] = go
         return fn
