@@ -117,11 +117,7 @@ class Long(Hair):
     def out(s, p): return unit(V3(p[0], (p[1] - s.B.SC[1]) * smooth(-.15, .20, p[1] - s.B.SC[1]), p[2] - lerp(AX, s.B.SC[2], smooth(-.1, .2, p[1] - s.B.SC[1]))))
     def wt(s, p, sway=0.0):
         """What lies on the shoulders stays there when the head turns; `sway`: the part that swings after the head."""
-        y = p[1] - CHIN; k = .70 * smooth(.02, -.36, y) + .25 * smooth(-.28, -.80, y); n = k * .45 * smooth(-.75, -.30, y); t = sway * smooth(.02, -.50, y); w = np.round(np.array([k, n, t]) * 32) / 32; k, n, t = w; w = W(head=(1 - k) * (1 - t), neck=n * (1 - t), chest=(k - n) * (1 - t), tail=t)
-        if -.20 < y < .62:      # close to the nape the hair bends with the skin below it, else the skin comes through when the head tilts back
-            a = smooth(.15, .06, s.B.near(p, ("head", "neck"))[2]) * smooth(.62, .42, y) * smooth(-.20, -.05, y)
-            if a > .02: w = lerp(w, s.B.weights(p, ("head", "neck")), a); w = np.round(w * 32) / 32; w[np.argmax(w)] += 1 - w.sum()
-        return w
+        y = p[1] - CHIN; k = .70 * smooth(.02, -.36, y) + .25 * smooth(-.28, -.80, y); n = k * .45 * smooth(-.75, -.30, y); t = sway * smooth(.02, -.50, y); w = np.round(np.array([k, n, t]) * 32) / 32; k, n, t = w; return W(head=(1 - k) * (1 - t), neck=n * (1 - t), chest=(k - n) * (1 - t), tail=t)      # not the weights of the skin below: with them the neck pulls the hair in at the nape
     def pt(s, p, n, w=None, at=None):
         """at: the place on the hair or head this point goes with when body and face change shape (s.on: one place for everything that follows, such as a bun)."""
         s.N.append(unit(n)); i = s.m.vert(p, s.wt(p, .22) if w is None else w(p) if callable(w) else w); s.hold[i] = s.on if s.on is not None else p if at is None else at; return i
@@ -683,13 +679,13 @@ if __name__ == "__main__":
     if ids[:1] == ["prof"]:      # half width / depth behind of the shaped hair at each height, under different conditions: prof STYLE
         import base, collections; B = base.load()
         def show(tag):
-            for a_ in ("skins_", "hold_"): B.__dict__.pop(a_, None)
+            B.__dict__.pop("skins_", None)
             m, kw = PARTS["style:" + ids[1]](B, 0); print("==", tag, "regs", dict(collections.Counter(B.reg)).get("neck"), dict(collections.Counter(B.reg)).get("collar"), "raw", np.round(np.ptp(np.array(m.v), axis=0), 3))
             for who, mix, face in (("rest", {}, None), ("woman", dict(fem=1), None), ("heavy", dict(masc=1, heavy=.9), "jowl")):
                 V = B.shaped(np.array(m.v), np.array(m.w), mix, face if face in B.heads else None) if mix else np.array(m.v); y0 = B.joints(mix)["head"][1]; row = []
                 for y in (.5, .35, .2, .1, 0, -.1, -.2, -.3, -.4): Q = V[(abs(V[:, 1] - y0 - y) < .05) & (V[:, 2] < 0)]; row.append("%.2f/%.2f" % (Q[:, 0].max(), Q[:, 2].min()) if len(Q) else "-")
                 T_ = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(f) for f in m.f]); far = lambda x, y: (lambda h: h[0][2] if h[0] is not None else 9)(T_.ray_cast(Vector((x, y0 + y, -3)), Vector((0, 0, 1)))); print("  %-6s" % who, " ".join(row), "| behind", " ".join("%.2f" % far(0, y) for y in (.5, .35, .2, .1, 0, -.1, -.2, -.3, -.4, -.5)), "| at .2", " ".join("%.2f" % far(.2, y) for y in (.5, .35, .2, .1, 0, -.1, -.2, -.3, -.4, -.5)))
-        show("as built"); near = B.near; B.near = lambda p, regs=None: (lambda z: (z[0], z[1], 9.0, z[3]) if sys._getframe(1).f_code.co_name == "wt" else z)(near(p, regs)); show("without the weights of the nape"); B.near = near; import clothes_outer; show("after clothes_outer"); import clothes_tops; show("after clothes_tops"); clothes_tops.PARTS["top:shirt"](B, 0); show("after its shirt was made"); clothes_tops.PARTS["top:shirt"](B, 1); show("again"); sys.exit(0)
+        show("as built"); import clothes_outer; show("after clothes_outer"); import clothes_tops; show("after clothes_tops"); clothes_tops.PARTS["top:shirt"](B, 0); show("after its shirt was made"); clothes_tops.PARTS["top:shirt"](B, 1); show("again"); sys.exit(0)
     if ids[:1] == ["hit"]:      # what is seen from behind, ray by ray: hit STYLE q x0,x1 y0,y1
         import base; B = base.load(); q = int(ids[2]); m, kw = PARTS["style:" + ids[1]](B, q); A_ = bake_ao(m, np.asarray(kw["normals"]), dist=.24); A_ = [float(np.mean([A_[i] for i in f])) for f in m.f]; X, Y = ([float(z) for z in s_.split(",")] for s_ in ids[3:5]); from mathutils.bvhtree import BVHTree; top = max(p[1] for p in m.v)
         for name, mix, face in (("base", {}, None), ("heavy", dict(masc=1, heavy=.9), "jowl")):

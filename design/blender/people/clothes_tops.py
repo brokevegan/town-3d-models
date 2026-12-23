@@ -27,7 +27,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     if slot != "white": shell.now = (B, q)
     x = FAR[q]; o, ao = tb(body), tb(sleeve); low = dict(TUCK[q]) if tuck else {hem: o(hem) + x}; top_ = [y for y in ROW[q] if y > (3.60 if tuck else hem + .07)]; T = list(low) + top_
     A = None if not sl else [d for d in ARM[q] if d < sl - (.24 if q == 0 and .6 < sl < .95 else .10 if q == 0 else .16)]  + ([sl - .13] if q == 0 and .6 < sl < .95 else []) + [sl]
-    m = cage(B, torso=T, neck=NECK_[q], arms=A, off=lambda y: (low[y] if y in low else o(y) + x) + ((.016, .050, .038, .020)[q] * smooth(3.45, 3.15, y) if not tuck else 0), aoff=lambda d: ao(d) + x * .55, neckoff=lambda y: .024, slot=slot, drape=drape, arm_slot=arm_slot)
+    m = cage(B, torso=T, neck=NECK_[q], arms=A, off=lambda y: (low[y] if y in low else o(y) + x) + ((.016, .054, .040, .036)[q] * smooth(3.45, 3.15, y) if not tuck else 0), aoff=lambda d: ao(d) + x * .55, neckoff=lambda y: .024, slot=slot, drape=drape, arm_slot=arm_slot)
     if q == 0: m = m.subdiv(); m.even_weights(1)
     if q < 2: m.relax(soft if q == 0 else 1, .5, lambda p: abs(p[0]) < .95 and 4.15 < dn(p[1]) < ((5.1 if q == 0 else 4.8) if abs(p[0]) > .10 else 4.7))
     m.orient(); keep = up(3.50) if tuck else -9; short = .5 < sl < .95; ends = {i: m.v[i].copy() for i in (armpoints(m) if sl else ()) if arm_at(m.v[i])[0] > sl - .02}
@@ -111,6 +111,13 @@ def unfold(m, times=6):
         if not bad: break
         new = {i: lerp(m.v[i], np.mean([m.v[j] for j in E[i]], axis=0), .6) for i in bad}
         for i, p in new.items(): m.v[i] = p
+    return m
+def follow(m):
+    """Far levels: past the armpit every point of a sleeve goes with the arm. One point left behind on the ribs would tear the inner side open as soon as the arm hangs down."""
+    arm = {s: [BONES.index(b + s) for b in ("arm", "fore", "hand")] for s in "LR"}
+    for i in {i for f, a in zip(m.f, m.a) if a[2][:3] == "arm" and a[0] != "skin" for i in f}:
+        p = m.v[i]; s = "L" if p[0] > 0 else "R"; t = float(np.dot(V3(abs(p[0]), p[1], p[2]) - SH, ARM_DIR)); want = .95 * smooth(.19, .28, t); have = float(sum(m.w[i][k] for k in arm[s]))
+        if have < want: w = np.array(m.w[i], float) * (1 - want) / max(1 - have, 1e-6); w[arm[s]] = np.array([m.w[i][k] for k in arm[s]]) + 0.0; w[arm[s][0]] += want - have; m.w[i] = w / w.sum()
     return m
 def room(m, least=.012, arm=None, times=2):
     """No face of the cloth cuts through the skin between its points. arm: only the sleeves, and there with more room (the app has no skin under the rest)."""
@@ -400,8 +407,8 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
-    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 156), (9999, 540, 310, 170))[sk][q] - 56 * len(todo), None, (1, .60, .40, .30)[q]); m.orient()
-    if q: room(m, .012, .022, 3)
+    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 192), (9999, 540, 310, 196))[sk][q] - 56 * len(todo), None, (1, .60, .40, .30)[q]); m.orient()
+    if q: room(m, .012, .022, 3); follow(m)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
