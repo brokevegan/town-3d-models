@@ -278,7 +278,7 @@ def lining(m, B, q, w, to=2.20, slot="bottom"):
     x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.84,), band=(), off=-.15, ease=lambda y: lerp(.020, -.080, smooth(2.24, 2.50, y)), crotch=2.74, slot=slot); x.map(lambda p: V3(math.copysign(max(.012, abs(p[0]) - .030 * smooth(.36, .20, abs(p[0]))), p[0]), p[1], p[2] - .075 * smooth(.02, .16, p[2]))); x.paint(lambda c, a: (a[0], .70, a[2] or "")); x.w = [wmix(o, w(p, dn(p[1])), smooth(2.34, 2.56, dn(p[1]))) for p, o in zip(x.v, x.w)]; m.add(x)
 def ring_at(B, U, y, N, off, drape, extra=0): return [U.MID(y) + V3(math.cos(a), 0, math.sin(a)) * (U.trunk(y, a, drape) + off + extra) for a in [TAU * i / N for i in range(N)]]
 # ---------- the upper part of dungarees and pinafore ----------
-GAP = (.024, .032, .040, .050)      # straps above the shoulder of the shirt
+GAP = (.036, .040, .042, .050)      # straps above the shoulder of the shirt
 OVER = table([(2.80, .050), (2.90, .086), (3.0, .098), (3.45, .090), (3.75, .086), (4.1, .068), (4.5, .048)])
 FRONT = table([(3.0, 0), (3.2, .022), (3.6, .024), (3.8, .016), (4.2, .010), (4.5, 0)])      # more room in front: pouch pockets, buttons, cables
 BIB_TOPS = "tee longsleeve henley scoop boat raglan jersey polo turtle sweater cable hoodie shirt shirt_rolled blouse ruffle peter".split(); _TOPS = {}      # not mandarin: its long hem (2.80) follows the right leg even in the middle of the front, so it comes out from under every bib
@@ -312,7 +312,7 @@ def enclose(m, B, q, margin=(.018, .018, .024, .018)):
         for p in P:
             o = axis(p[1]); d = p - o; L = float(np.linalg.norm(d)); d = d / max(L, 1e-6); h = t.ray_cast(Vector(p + d * .40), Vector(-d), .62)      # from outside, but not as far as the other side of the bib
             if h[0] is None: continue
-            need = margin[q] * lerp(.35, 1, smooth(2.98, 3.12, dn(p[1]))) - .40 + h[3]      # close at the hem: there the hem of a cardigan has to go over it
+            need = margin[q] * (lerp(.35, 1, smooth(2.98, 3.12, dn(p[1]))) + .7 * smooth(3.5, 3.8, dn(p[1]))) - .40 + h[3]      # close at the hem: there the hem of a cardigan has to go over it
             if not 0 < need < .25: continue
             f = T[h[2]]; c = np.linalg.lstsq(np.vstack([np.column_stack([m.v[i] for i in f]), np.ones(3)]), np.r_[np.array(h[0]), 1], rcond=None)[0]; c = np.clip(c, 0, 1); k = need / max((c ** 2).sum(), .3); most = max(most, need)
             for i, x in zip(f, c): push[i] = max(push.get(i, 0), min(x * k, need * 1.3))
@@ -800,7 +800,7 @@ def under(B, want, opt):
                 for spec in poses:
                     V = posed(B, m.v, m.w, WHO[w][0], spec); t = BVHTree.FromPolygons([Vector(p) for p in V], F_)
                     for tn, x in X.items():
-                        ids = sorted({i for f, a in zip(x.f, x.a) if a[2][:3] != "arm" and a[2] != "collar" for i in f if dn(x.v[i][1]) < 3.4 or abs(x.v[i][0]) < .3 and dn(x.v[i][1]) < 3.8}); P, Wt = [x.v[i] for i in ids], [x.w[i] for i in ids]; Q, C = posed(B, P, Wt, WHO[w][0], spec), posed(B, [V3(p[0] * .4, p[1], .03) for p in P], Wt, WHO[w][0], spec)
+                        ids = sorted({i for f, a in zip(x.f, x.a) if a[2][:3] != "arm" and a[2] != "collar" for i in f if dn(x.v[i][1]) < 4.7}); P, Wt = [x.v[i] for i in ids], [x.w[i] for i in ids]; Q, C = posed(B, P, Wt, WHO[w][0], spec), posed(B, [V3(p[0] * .4, p[1], .03) for p in P], Wt, WHO[w][0], spec)
                         for p, wt_, a, c in zip(P, Wt, Q, C):
                             L = np.linalg.norm(a - c); d = (a - c) / max(L, 1e-6); h = t.ray_cast(Vector(c), Vector(d), L)
                             if h[0] is not None and L - h[3] > bad.get((tn, spec.split("@")[0]), (0,))[0]: k = int(np.argmin(np.linalg.norm(MV - p, axis=1))); say = lambda ww: " ".join(f"{BONES[b]}{ww[b]:.2f}" for b in np.argsort(-ww)[:4] if ww[b] > .02); bad[(tn, spec.split("@")[0])] = (round(float(L - h[3]), 3), w + " " + spec, [round(float(z), 2) for z in (p[0], dn(p[1]), p[2])], say(wt_), "bottom:", [round(float(z), 2) for z in (MV[k][0], dn(MV[k][1]), MV[k][2])], say(m.w[k]))

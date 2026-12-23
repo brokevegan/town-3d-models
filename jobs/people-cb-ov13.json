@@ -1,0 +1,15 @@
+{
+ "id": "1798053673",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "ck2",
+  "overalls,pinafore,overalls+top:shirt,pinafore+top:hoodie",
+  "who=old,big",
+  "turn=20,180,270",
+  "near=torso",
+  "q=0,1",
+  "with=top:tee+shoes:sneakers",
+  "spp=10"
+ ]
+}
