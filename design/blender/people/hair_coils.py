@@ -219,7 +219,7 @@ def plain(H, tone=lambda c: 1.0):
     H.m.a = [(a[0], round(a[1] * tone(k), 2), a[2]) for k, a in enumerate(H.m.a)]; H.uv = [[(.02, .3)] * len(c) for c in H.uv]
 
 
-CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp(.076, .050, smooth(.3, 1.5, ph)) + .018 * gauss(ph - .75, .35) * smooth(1.5, .4, abs(wrap(t))), ov=lambda t: .10 * smooth(1.1, .7, abs(wrap(t))) + .05)
+CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp(.072, .045, smooth(.3, 1.4, ph)) + .015 * gauss(ph - .75, .35) * smooth(1.5, .4, abs(wrap(t))), ov=lambda t: .10 * smooth(1.1, .7, abs(wrap(t))) + .05)
 @coils("curly", far=lambda H, q, id: lumps(H, q, CURLY["line"], lambda t, ph: CURLY["lift"](t, ph) + .045, CURLY["ov"], .032))
 def curly(H, q, id):
     """A mop of loose corkscrew curls that fall from the crown to all sides and into the forehead; ears free."""
