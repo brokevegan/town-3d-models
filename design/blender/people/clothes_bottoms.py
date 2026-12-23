@@ -501,7 +501,7 @@ def cargo(B, q):
         if q == 0:
             for sg in (1, -1): strip(m, [on.leg(sg, 2.10, pi / 2 + u) for u in np.linspace(-.79, .79, 5)], .022, "bottom", .86, LEG_(sg), .006)
             front_pockets(m, on, ((3.34, .70), (3.20, .80), (3.07, 1.02), (3.02, 1.32)), .030, 1.10); fly(m, on); loops(m, on, [rad(d) for d in (55, 125, 180, 235, 305, 0)], w=.05); waist_button(m, on, slot="metal")
-        if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.24, 3.12, 2.95), tip=0, flap=.070); split_waist(m)
+        if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.24, 3.15, 3.05, 2.93), tip=0, flap=.070); split_waist(m)
     m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["canvas", .9], "bottom2": ["canvas", .9]}, on=on)
 
 @part("bottom:leggings")
