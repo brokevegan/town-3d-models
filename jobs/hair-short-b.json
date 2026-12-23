@@ -1,5 +1,5 @@
 {
- "id": "1798013062",
+ "id": "1798013515",
  "script": "design/blender/people/hair_short.py",
  "args": [
   "curtain",
@@ -12,7 +12,7 @@
   "bob",
   "bluntbob",
   "perm",
-  "page=60",
+  "page=30",
   "hair=black,brown,brown,red,blond,black,grey,brown,red,grey",
   "who=woman,child,man,man,man,man,woman,woman,woman,woman",
   "out=b"
