@@ -678,6 +678,16 @@ def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
         if not D: break
         for i, v in D.items(): m.v[i] = m.v[i] + v
     return m
+def clear(B, q, P, gap, it=6):
+    """The middle line of a strap led round the shirt: every point and every half way stays `gap` outside it."""
+    if q not in _TOP: over(B, q, Mesh(), 0)
+    t = _TOP[q]; P = [np.array(p) for p in P]
+    def need(p):
+        a, n, d, _ = B.near(p, ("torso", "neck")); h = t.ray_cast(Vector(a + n * .30), Vector(-n), .33) if -.05 < d < .28 else (None,); return n * max(0, .30 - h[3] + gap - d) if h[0] is not None else V3(0, 0, 0)
+    for _ in range(it):
+        A = [need(p) for p in P]; M = [need((a + b) / 2) for a, b in zip(P, P[1:])]
+        for i in range(1, len(P) - 1): P[i] = P[i] + max((A[i], M[i - 1], M[i]), key=np.linalg.norm)
+    return P
 def seat(B):
     """fit.py measures the lowest points of a hat, which are the brim or the hem of a scarf. Here: the gap where the hat sits (its seat line) on every head."""
     import fit
