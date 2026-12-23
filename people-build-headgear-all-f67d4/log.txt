@@ -10,13 +10,13 @@
   hat:cowboy: 1158 / 520 / 180 / 90 triangles, 0.9 s
   hat:sunhat: 1132 / 546 / 179 / 90 triangles, 0.8 s
   hat:bucket: 1136 / 340 / 180 / 89 triangles, 0.7 s
-  hat:beret: 654 / 284 / 180 / 90 triangles, 0.6 s
+  hat:beret: 654 / 284 / 180 / 90 triangles, 0.5 s
   hat:kufi: 776 / 260 / 180 / 89 triangles, 0.6 s
   hat:toque: 781 / 260 / 180 / 90 triangles, 0.6 s
-  hat:baker: 703 / 220 / 180 / 89 triangles, 0.6 s
+  hat:baker: 703 / 220 / 180 / 89 triangles, 0.5 s
   hat:hardhat: 1048 / 300 / 180 / 90 triangles, 0.6 s
   hat:helmet: 1080 / 440 / 180 / 90 triangles, 0.9 s
-  hat:kerchief: 939 / 320 / 180 / 90 triangles, 0.8 s
+  hat:kerchief: 939 / 320 / 180 / 90 triangles, 0.7 s
   hat:headwrap: 1184 / 316 / 179 / 89 triangles, 0.8 s
   hat:turban: 1170 / 270 / 180 / 90 triangles, 0.8 s
   hat:hijab: 930 / 474 / 179 / 89 triangles, 1.2 s
