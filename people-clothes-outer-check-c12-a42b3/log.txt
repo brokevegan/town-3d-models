@@ -1,0 +1,29 @@
+jacket:cardigan  3196/920/304/152  
+jacket:longcardigan  3196/906/264/184  
+jacket:blazer  2898/824/248/188  
+jacket:denim  3601/985/240/176  OVER
+jacket:leather  3062/900/232/188  
+jacket:bomber  2946/750/284/176  
+jacket:puffer  3384/1012/304/188  OVER
+jacket:raincoat  2899/785/240/180  
+jacket:coat  3352/912/280/176  
+jacket:waistcoat  1657/549/96/48  
+jacket:puffervest  1724/580/128/88  
+jacket:fleece  2636/708/252/176  
+jacket:uniform  3440/984/260/200  
+jacket:labcoat  2922/840/264/188  
+jacket:smock  2488/694/271/168  
+jacket:hivis  1620/538/144/80  
+jacket:robe  3588/1000/364/196  OVER
+jacket:apron
+      1426/0/204/32
+      
+      L1 FAILED                                                                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 158, in hem |     def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and s.late else None) |                                                                                                                                                                                           ^^^^^^ | AttributeError: 'Shell' object has no attribute 'late'
+jacket:halfapron
+      1928/0/164/48
+      
+      L1 FAILED                                                                                                                                                                                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 158, in hem |     def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and s.late else None) |                                                                                                                                                          
+time 22.3
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
