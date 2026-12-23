@@ -51,7 +51,7 @@ def fern(k, x, z, s, r, y=0, n=8, color="#F2FFC4", tone=(1.0, 1.3)):
     if k.far: stand(k, "fern", x, z, .30 * s, .17 * s, r.uniform(0, 3), (0, 0), color, y); return
     if k.lod == 1: tuft3(k, "fern", x, y, z, .28 * s, .19 * s, r, 4, tone, color, .5, ao=.45, wind=.3); return
     a0 = r.uniform(0, 6)
-    for i in range(n): a = a0 + 6.2832 * i / n + r.uniform(-.25, .25); up = 1.5 if i % 3 == 0 else .85; ln = .235 * s * r.uniform(.8, 1.15); leaf3(k, (x + math.sin(a) * .008, y, z + math.cos(a) * .008), (math.sin(a), up, math.cos(a)), ln, ln * .27, "frond", .95, .12, tint(color, r.uniform(*tone)), (.42, 1), (0, .35), 3, (.55, 1, .85, .14))
+    for i in range(n): a = a0 + 6.2832 * i / n + r.uniform(-.25, .25); up = 2.4 if i % 3 == 0 else 1.35; ln = .235 * s * r.uniform(.8, 1.15); leaf3(k, (x + math.sin(a) * .008, y, z + math.cos(a) * .008), (math.sin(a), up, math.cos(a)), ln, ln * .27, "frond", .95, .12, tint(color, r.uniform(*tone)), (.42, 1), (0, .35), 3, (.55, 1, .85, .14))
 
 def bead(k, p, r, color, surf="painted"):
     """A berry: 15 triangles, round enough from one metre."""
@@ -148,7 +148,7 @@ def stump(k, cx, cz, r0, h, seed):
         for i in range(n): a, b = A[i], A[i] + 6.2832 / n; k.poly([P(a, f0), P(b, f0), P(b, f1), P(a, f1)], [(a * .22, f0 * .5), (b * .22, f0 * .5), (b * .22, f1 * .5), (a * .22, f1 * .5)], col, "timber", (0, 1, 0), wear=.3 if f0 == 1 else 0, ao=ao)
     k.poly([P(a, .10) for a in A[::2 if n > 6 else 1]], [(math.sin(a) * .03, math.cos(a) * .03) for a in A[::2 if n > 6 else 1]], "#8E6E48", "timber", (0, 1, 0), ao=.9)
     if k.near:
-        for a, w, l in ((.9, .10, .92), (3.3, .06, .55), (5.0, .05, .7)): k.poly([add(P(a, .05), (0, .0015, 0)), add(P(a - w, l), (0, .0015, 0)), add(P(a + w, l), (0, .0015, 0))], [(0, 0), (.02, 0), (.02, .02)], "#4A3524", "timber", (0, 1, 0), ao=.5)
+        for a, w, l in ((.9, .045, .86), (3.3, .035, .55), (5.0, .03, .7)): k.poly([add(P(a, .05), (0, .0015, 0)), add(P(a - w, l), (0, .0015, 0)), add(P(a + w, l), (0, .0015, 0))], [(0, 0), (.02, 0), (.02, .02)], "#4A3524", "timber", (0, 1, 0), ao=.5)
 
 # ---------- fields ----------
 FX, FZ0, FZ1 = .93, -.94, .74      # the soil; in front of it is a strip of grass for the label, tools and the harvest
@@ -356,7 +356,7 @@ def rosette(k, x, y, z, r0, rings, r, color="#FFFFFF", tone=(.9, 1.1), bend=.55,
 def seen_from_above(k, name, x, y, z, w, r, color, crop=(.02, .03, .98, .68)):
     """Far away: a cabbage is one lying and one standing picture."""
     c = k.cell(name, *crop); a = r.uniform(0, 6); C, S = math.cos(a) * w / 2, math.sin(a) * w / 2; k.poly([(x - C + S, y, z - S - C), (x + C + S, y, z + S - C), (x + C - S, y, z + S + C), (x - C - S, y, z - S + C)][::-1], c, color, "leaf", (0, 1, 0), ao=.9); stand(k, name, x, z, w * 1.1, w * .62, a, (0, 0), color, y - w * .28, 1, (.6, 1), crop, (0, 0))
-GREEN, RED, BRONZE, HEART, BLUE = "#E2F79C", "#F0466A", "#F2A66C", "#E9F8D0", "#D8F0E2"
+GREEN, RED, BRONZE, HEART, BLUE = "#E2F79C", "#D8685A", "#EC9468", "#E9F8D0", "#D8F0E2"
 def heads(k, kind, lv, R_, h, n, size, seed):
     r = random.Random(seed * 3 + lv)
     for x, z, i in plants(R_, n, seed, jx=.02, jz=.11, miss=.02):
@@ -772,19 +772,19 @@ def brunnen(k):
             for i in range(8):
                 with side(i):
                     z = .3685; [k.bar((-.118, y, z), (.118, y, z), .018, .014, "#EFE6D6", "ashlar", (0, 0, 1), .004, 0, 1, caps=False, hide="-z") for y in (.086, .170)]; [k.bar((s * .124, .078, z), (s * .124, .178, z), .020, .016, "#EFE6D6", "ashlar", (0, 0, 1), .004, 0, 1, caps=False, hide="-z") for s in (-1, 1)]
-                    if i % 2 == 0: pretzel(k, 0, .127, z + .004, .062, .016, "#E9DECB", 16, 4, surf="ashlar")
+                    if i % 2 == 0: pretzel(k, 0, .127, z + .004, .062, .016, "#E9DECB", 14, 3, surf="ashlar")
                     else: k.ball(.012, "#E9DECB", 0, .128, z + .004, sz=.7, seg=6, surf="ashlar"); [k.ball(.013, "#E9DECB", math.sin(a) * .022, .128 + math.cos(a) * .022, z + .002, sz=.5, seg=5, surf="ashlar") for a in (6.2832 * q / 6 for q in range(6))]
     m = (16, 8, 8)[k.lod]; RW = ((.362, .60), (.27, .95), (.17, .80), (.09, .42)) if k.near else ((.362, .60), (.20, .95), (.09, .5)); wn = lambda a, q: norm((.10 * math.sin(a * 5 + q * 30), 1, .10 * math.cos(a * 4 + q * 23)))
     with k.having(finish="glass", dirt=0, moss=0):      # still dark water: the rim shades it, the sky lies in it
         w8 = lambda a: math.cos(math.pi / 8) / math.cos((a + math.pi / 8) % (math.pi / 4) - math.pi / 8)
         for (r0, a0), (r1, a1) in zip(RW, RW[1:]):
-            for i in range(m): a, b = 6.2832 * i / m, 6.2832 * (i + 1) / m; q = [(a, r0, a0), (b, r0, a0), (b, r1, a1), (a, r1, a1)]; k.poly([(math.sin(t) * o * w8(t), .206, math.cos(t) * o * w8(t)) for t, o, _ in q], k.cell("white", .4, .4, .6, .6), "#5F7F7A", "art", [wn(t, o) for t, o, _ in q], ao=[c for _, _, c in q])
+            for i in range(m): a, b = 6.2832 * i / m, 6.2832 * (i + 1) / m; q = [(a, r0, a0), (b, r0, a0), (b, r1, a1), (a, r1, a1)]; k.poly([(math.sin(t) * o * w8(t), .206, math.cos(t) * o * w8(t)) for t, o, _ in q], k.cell("white", .4, .4, .6, .6), "#465B56", "art", [wn(t, o) for t, o, _ in q], ao=[c for _, _, c in q])
     with k.having(moss=.8, dirt=.8):
         prism(k, [(.112, .15), (.112, .258), (.098, .276), (.080, .286)], 8, ST, cap=False, wear=.3); COL = "#C7B798"
         k.lathe([(.074, .282), (.076, .300), (.062, .312), (.052, .335), (.050, .365), (.060, .400), (.071, .425), (.073, .470), (.064, .488), (.054, .498), (.066, .510), (.066, .524), (.046, .540), (.040, .570), (.050, .590)], COL, 14, surf="ashlar", cap=False, keep=True, rough=.015)
         k.lathe([(.050, .588), (.082, .602), (.128, .624), (.158, .652), (.166, .668), (.160, .678), (.148, .672), (.120, .655)], COL, 16, surf="ashlar", cap=False, keep=True, rough=.02)      # the bowl
         k.lathe([(.040, .650), (.034, .675), (.026, .700), (.034, .722), (.030, .738), (.012, .752), (.008, .762)], COL, 10, surf="ashlar", cap=False, keep=True)
-    with k.having(finish="glass", dirt=0, moss=0): k.disc(.150, "#6A8984", 0, .667, 0, 12, surf="painted")
+    with k.having(finish="glass", dirt=0, moss=0): k.disc(.150, "#52675F", 0, .667, 0, 12, surf="painted")
     for i in range(4):       # bronze rosette, spout, a thin arc of water
         with k.at(0, 0, 0, ry=i * math.pi / 2):
             if not k.far: k.ball(.024, GOLD, 0, .448, .066, sz=.45, seg=8); k.tube([(0, .448, .066), (0, .458, .096), (0, .456, .118), (0, .444, .128)], [.0085, .0070, .0065, .0080], IRON, 6)
@@ -793,7 +793,7 @@ def brunnen(k):
         with k.part("wellen", (0, 0, 0)), k.having(finish="glass", dirt=0, moss=0, solid=False):
             for i in range(4): a = i * math.pi / 2; k.lathe([(.006, .2100), (.016, .2062), (.027, .2082), (.040, .2052), (.053, .2070), (.066, .2050)], "#A9C2BE", 9, math.sin(a) * .216, 0, math.cos(a) * .216, cap=False, surf="painted")
         k.anim("wellen", "bob", "y", 4.2, .0016)
-    with k.part("brezel", (0, .905, 0)): k.tube([(0, .755, 0), (0, .800, 0)], .008, GOLD, 6, keep=True); k.ball(.016, GOLD, 0, .780, 0, seg=8, keep=not k.far); pretzel(k, 0, .905, 0, .200, .042, GOLD, 40 if k.near else 32, 8, keep=True)
+    with k.part("brezel", (0, .905, 0)): k.tube([(0, .755, 0), (0, .800, 0)], .008, GOLD, 6, keep=True); k.ball(.016, GOLD, 0, .780, 0, seg=8, keep=not k.far); pretzel(k, 0, .905, 0, .200, .042, GOLD, 32 if k.near else 24, 6, keep=True)
     k.anim("brezel", "spin", "y", .35)
     for i in range(4):       # troughs of geraniums on every second side of the rim
         with k.at(0, 0, 0, ry=math.pi * (i * 2 + 1) / 4):

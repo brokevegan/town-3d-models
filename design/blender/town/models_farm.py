@@ -86,7 +86,7 @@ def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size
         for i in range(m):
             a = i * 2.39996 + seed + r.uniform(-.25, .25); lv = (i + .5) / m; e = add(c, (math.sin(a) * R * r.uniform(.50, .66) * (1.05 - .30 * lv), R * flat * (-.42 + .66 * lv) + r.uniform(-.03, .03), math.cos(a) * R * r.uniform(.50, .66) * (1.05 - .30 * lv))); B.append((e, r.uniform(.40, .52)))
             t = min(.95, (hs + (e[1] - hs) * .30) / (top + R * .15)); p, _ = along(P, max(.3, t)); (k.tube([p, add(lerp(p, e, .45), (r.uniform(-.02, .02), -R * .05, r.uniform(-.02, .02))), add(e, (0, -R * .06, 0))], [r0 * .56, r0 * .38, r0 * .14], bark, 5, "bark") if not k.far else None)
-        each = max(2, round(n * 3.0 * (1, .33, .10)[k.lod] / len(B))); g = size * (.84, 1.5, 2.6)[k.lod]; low_ = c[1] - R * flat
+        each = max(2, round(n * 3.0 * (1, .33, .10)[k.lod] / len(B))); g = size * (.84, 1.5, 2.1)[k.lod]; low_ = c[1] - R * flat
         if k.far: k.ball(R * .52, "#5F7348", *c, sy=flat, seg=9, surf="grass", keep=True)
         for b, (e, q) in enumerate(B):
             for i in range(each):
@@ -701,7 +701,9 @@ def logs(k, x0, x1, y0, y1, holes=(), color="#8D6A4A", r=.037, over=.062, seed=1
         H["make"](k)
 def birdhouse(k, x, y, z, ry=0, s=1, wall="#9A7A58", roof="#7A4B3D", rx=0):
     """A nest box with a round hole and a perch."""
-    if k.far: return
+    if k.far:
+        if y > .7: k.box(.10 * s, .13 * s, .09 * s, wall, x, y, z, b=0, surf="timber", ry=ry, hide="-y", keep=True)      # only those on the pole
+        return
     with k.at(x, y, z, ry=ry, s=s, rx=rx):
         w, h, d = .085, .100, .080; pts = [(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + .036), (-w / 2, h)]; k.poly([(a, b, d / 2) for a, b in pts], [(b / .8, a / .8) for a, b in pts], wall, "timber", (0, 0, 1)); k.poly([(a, b, -d / 2) for a, b in pts], [(b / .8, a / .8) for a, b in pts], wall, "timber", (0, 0, -1)); [k.poly([(g * w / 2, 0, d / 2), (g * w / 2, 0, -d / 2), (g * w / 2, h, -d / 2), (g * w / 2, h, d / 2)], [(0, 0), (.1, 0), (.1, .1), (0, .1)], wall, "timber", (g, 0, 0)) for g in (-1, 1)]
         for g in (-1, 1): n = norm((.036 * g, w / 2, 0)); k.bar((g * (w / 2 + .018), h - .012, 0), (0, h + .040, 0), d + .035, .010, roof, "timber", n, 0, 0, 9, "", "flat", True)
