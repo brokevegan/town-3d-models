@@ -1,0 +1,10 @@
+{
+ "name": "people-bo-p2b",
+ "id": "1798016842",
+ "exit": 0,
+ "seconds": 120,
+ "files": [
+  "design/blender/people/out/view-bo-two.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
