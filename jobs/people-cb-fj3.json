@@ -1,0 +1,16 @@
+{
+ "id": "1798054497",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "fb3",
+  "jeans,trousers,chinos,shorts,cargo,leggings,joggers,wide,culottes,skirt,longskirt,pleated,overalls,pinafore",
+  "who=woman",
+  "turn=30,180",
+  "near=body",
+  "q=0,1,2,3",
+  "size=.8",
+  "with=top:tee+shoes:sneakers",
+  "spp=8"
+ ]
+}
