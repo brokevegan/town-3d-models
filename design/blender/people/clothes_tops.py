@@ -933,10 +933,10 @@ def peter(B, q):
     E = rims(m)
     for s in "LR": cuff(m, B, q, E[s], .10, .010, button=False, slot="top2") if q < 3 else None
     # the collar lies flat on chest and shoulders; its two halves are round in front
-    n = (30, 14, 18, 14)[q]; w = .185; A = [lerp(.045, TAU - .045, i / n) for i in range(n + 1)]; fr = lambda a: min(a, TAU - a); wide = lambda a: w * math.sqrt(max(0, 1 - (max(0, .52 - fr(a)) / .50) ** 2)) + .012; R = []
+    n = (30, 18, 18, 14)[q]; w = .185; A = [lerp(.045, TAU - .045, i / n) for i in range(n + 1)]; fr = lambda a: min(a, TAU - a); wide = lambda a: w * math.sqrt(max(0, 1 - (max(0, .52 - fr(a)) / .50) ** 2)) + .012; R = []
     if q < 2: cut(m, dip(B, .250, .075, .060))
     tr = m.bvh(); wide_ = lambda a: wide(a) * (1 - .22 * gauss(fr(a) - 1.55, .5))
-    for k, o, h in ((-.045, .008, 0), (.0, .042, .024), (.35, .040, .034), (.72, .036, .030), (.97, .030, .027), (1.0, .016, .002)) if q == 0 else ((-.05, .034, .024) if q > 1 else (-.03, .030, .010), (.4, .040 + FAR[q], .034 + FAR[q] + .014 * (q == 1)), (1.0, .034 + FAR[q], .018 + .012 * (q == 1) + FAR[q] * (1.2 if q == 2 else 1.5))): P = [down(B, a, k * wide_(a) if k > 0 else k, o) for a in A]; P = P if k < 0 else outside(tr, P, h + .012 * (q == 1)); R.append(m.ring(P, wt(B, P)))
+    for k, o, h in ((-.045, .008, 0), (.0, .042, .024), (.35, .040, .034), (.72, .036, .030), (.97, .030, .027), (1.0, .016, .002)) if q == 0 else ((-.05, .034, .024) if q > 1 else (-.03, .030, .010), (.4, .040 + FAR[q], .034 + FAR[q] + .014 * (q == 1)), (1.0, .034 + FAR[q], .018 + .012 * (q == 1) + FAR[q] * (1.2 if q == 2 else 1.5))): P = [down(B, a, k * wide_(a) if k > 0 else k, o) for a in A]; P = P if k < 0 else clearof(tr, P, h - .008) if q == 1 else outside(tr, P, h); R.append(m.ring(P, wt(B, P)))
     n0 = len(m.f); [m.bridge(a, b, closed=False, slot="top2", reg="collar") for a, b in zip(R, R[1:])]
     m.a = [(*t[:2], "under") if i >= n0 and abs(np.mean([m.v[j][0] for j in f])) > .25 else t for i, (f, t) in enumerate(zip(m.f, m.a))]      # a jacket hides it beside the neck
     if q < 2: placket(m, B, q, pit(B) - .03, up(3.50), .058, 0)
@@ -954,7 +954,7 @@ def chef(B, q):
     if q < 2: ends_at(m, B, q, .020 if q == 0 else -.004); neckring(m, B, [(-.030, .028), (-.020, .042), (.10, .046), (.114, .038), (.100, .026), (.0, .022)] if q == 0 else [(-.036, .038), (.110, .042), (.03, .022)], 26 if q == 0 else 14, gap=.012)
     else: far_collar(m, B, q, [(-.02, .040), (.108, .044)] + [(.03, .020)] * (q == 2))
     if q < 3:
-        t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (24, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96, off=.002 + .014 * q) if q < 2 else None
+        t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (24, 9, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96, off=.002 + .024 * q) if q < 2 else None
         if q == 0: strip(m, B, m.bvh(), [(x(v) - .020, up(v)) for v in Y], .016, h=.012, slot="top2", off=.004)
         [buttons(m, B, list(np.linspace(up(4.34), up(3.24), 5)), s * .150, .037, "gold", q) for s in (1, -1)] if q < 2 else [flat(m, B, t, [(s * .150, up(v) - .026), (s * .150, up(v) + .026)], .052, slot="gold", off=.026) for s in (1, -1) for v in (4.28, 3.94, 3.60, 3.26)]
     return done(m, TRUNK + LONG, mats={"top": ["twill", .82], "top2": ["twill", .82], "gold": ["plain", .32, .6]}, sheet=("jacket", "jsleeve"))
