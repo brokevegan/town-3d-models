@@ -1,12 +1,10 @@
 {
  "name": "people-fit-e9f8a",
- "id": "1797986699",
+ "id": "1797986842",
  "exit": 0,
- "seconds": 39,
+ "seconds": 46,
  "files": [
-  "design/blender/people/out/base.cache",
   "design/blender/people/out/fit.json",
-  "design/blender/people/out/people-headgear.bin",
-  "design/blender/people/out/people-hair.bin"
+  "design/blender/people/out/base.cache"
  ]
 }

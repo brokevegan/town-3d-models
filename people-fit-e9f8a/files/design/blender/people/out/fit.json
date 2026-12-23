@@ -2,10 +2,10 @@
  {
   "pair": "hat:beanie on the skull",
   "what": "sinks in",
-  "worst": 0.1278,
-  "failed": true,
-  "where": "old woman, long",
-  "failures": 108,
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -20,9 +20,9 @@
  {
   "pair": "hat:beanie on the skull",
   "what": "gap at the rim (median)",
-  "worst": 0.061,
+  "worst": 0.06,
   "failed": false,
-  "where": "man, square",
+  "where": "boy, thin",
   "failures": 0,
   "heads": 108
  },
@@ -56,10 +56,10 @@
  {
   "pair": "style:side on the skull",
   "what": "under layer in the skin (share)",
-  "worst": 0.1869,
+  "worst": 0.1465,
   "failed": true,
-  "where": "old man, oval",
-  "failures": 108,
+  "where": "old man, wide",
+  "failures": 57,
   "heads": 108
  },
  {
@@ -83,10 +83,10 @@
  {
   "pair": "glasses:round on the face",
   "what": "frame sinks in",
-  "worst": 0.0638,
+  "worst": 0.0668,
   "failed": true,
-  "where": "old woman, thin, nose straight",
-  "failures": 297,
+  "where": "old woman, long, nose straight",
+  "failures": 317,
   "heads": 1296
  },
  {
@@ -101,18 +101,18 @@
  {
   "pair": "glasses:round on the face",
   "what": "arm sinks into the head",
-  "worst": 0.085,
+  "worst": 0.0133,
   "failed": true,
-  "where": "old man, heart",
-  "failures": 108,
+  "where": "old woman, diamond",
+  "failures": 3,
   "heads": 108
  },
  {
   "pair": "glasses:round on the face",
   "what": "arm stands off (middle)",
-  "worst": 0.017,
+  "worst": 0.0256,
   "failed": false,
-  "where": "man, long",
+  "where": "boy, round",
   "failures": 0,
   "heads": 108
  },
