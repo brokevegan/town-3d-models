@@ -1,0 +1,12 @@
+{
+ "id": "1798063142",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-l6",
+  "tunic,shirt_rolled,cable,hoodie",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1,man/335/walk@0.2,child/180/idle@0.1",
+  "per=1",
+  "size=1.1",
+  "with=bottom:jeans+shoes:sneakers+jacket:cardigan"
+ ]
+}
