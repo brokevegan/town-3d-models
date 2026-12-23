@@ -9,7 +9,6 @@
 import sys, os, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from hair import *
-from mathutils.bvhtree import BVHTree
 ME = "hair_short"; LEAST = (.007, .008, .026, .052)
 
 def finish(H):
