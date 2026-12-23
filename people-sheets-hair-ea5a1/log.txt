@@ -1,0 +1,5 @@
+people-strands.webp 3072 x 1024 293 kB
+view-hair.png 1024 x 1024 526 kB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
