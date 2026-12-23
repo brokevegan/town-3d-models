@@ -1,0 +1,15 @@
+{
+ "id": "1798016577",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "f1",
+  "polo,dress,ruffle,peter,wrap,henley,tunic,sundress",
+  "who=slim,old",
+  "turn=20,160",
+  "near=dress",
+  "zoom=.72",
+  "lift=.10",
+  "size=1.2",
+  "hair=0"
+ ]
+}
