@@ -1,0 +1,14 @@
+{
+ "id": "1798058294",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k5",
+  "longsleeve,turtle",
+  "views=slim/20/idle@0.1,woman/335/idle@0.1,heavy/90/idle@0.1,child/200/idle@0.1",
+  "near=neck",
+  "lift=-.02",
+  "zoom=.9",
+  "size=1.5",
+  "hair=0"
+ ]
+}
