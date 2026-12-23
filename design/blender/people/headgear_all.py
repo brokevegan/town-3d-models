@@ -114,10 +114,10 @@ def skin_points(B, F, ok, way):
     """Corners and middles of the faces F of the skin as ([corners], shares, direction outwards). ok(p), way(p): functions of the place on the plain body."""
     L = [([i], np.ones(1)) for i in sorted({i for f in F for i in f})] + [(list(f), np.full(len(f), 1 / len(f))) for f in F]; P = [(B.V[f] * w[:, None]).sum(axis=0) for f, w in L]
     return [(f, w, way(p)) for (f, w), p in zip(L, P) if ok(p)]
-def cover(B, m, ref, L, gap, it=6, high=.10, deep=.07, who=(0, 1, 2, 5)):
-    """The other way round from lift_off: every point of the skin that the full shape `ref` covers must be covered by the reduced shape m as well, on every kind of body. L: from skin_points."""
+def cover(B, m, ref, L, gap, it=6, high=.10, deep=.07, who=(0, 1, 2, 5), into=-.003):
+    """The other way round from lift_off: every point of the skin that the full shape `ref` covers must be covered by the reduced shape m as well, on every kind of body. L: from skin_points. into: a place also counts as covered if the full shape itself lies up to this far under the skin."""
     if not _SKIN: _SKIN.extend(B.shaped(B.V, B.W, mix, "oval") for mix in BODIES)
-    t = ref.bvh(); K = [x for x in L if t.ray_cast(Vector((B.V[x[0]] * x[1][:, None]).sum(axis=0) + x[2] * .003), Vector(x[2]), high)[0] is not None]
+    t = ref.bvh(); K = [x for x in L if t.ray_cast(Vector((B.V[x[0]] * x[1][:, None]).sum(axis=0) - x[2] * into), Vector(x[2]), high + into)[0] is not None]
     if not K: return m
     PS = [[((_SKIN[b][f] * w[:, None]).sum(axis=0), d) for f, w, d in K] for b in who]
     for _ in range(it):
