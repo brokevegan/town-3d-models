@@ -1,0 +1,33 @@
+body 24.2
+0 jacket:blazer        lowest side/front/back 2.68 2.68 2.68 | radius at 2.90 2.96 3.02 (side front back) 0.683   -   0.518 0.677   -   0.513 0.672   -   0.507
+0 jacket:bomber        lowest side/front/back 2.94 2.94 2.94 | radius at 2.90 2.96 3.02 (side front back)   -     -     -   0.648 0.384 0.484 0.666 0.402 0.502
+0 jacket:cardigan      lowest side/front/back 2.80 2.80 2.80 | radius at 2.90 2.96 3.02 (side front back) 0.672   -   0.508 0.679   -   0.515 0.679   -   0.515
+0 jacket:coat          lowest side/front/back 1.70 1.70 1.69 | radius at 2.90 2.96 3.02 (side front back) 0.698   -   0.593 0.693   -   0.580 0.685   -   0.567
+0 jacket:denim         lowest side/front/back 2.96 2.96 2.96 | radius at 2.90 2.96 3.02 (side front back)   -     -     -   0.651   -   0.507 0.649   -   0.490
+0 jacket:fleece        lowest side/front/back 2.90 2.90 2.90 | radius at 2.90 2.96 3.02 (side front back) 0.673 0.408 0.509 0.678 0.421 0.515 0.672 0.436 0.512
+0 jacket:labcoat       lowest side/front/back 1.84 1.84 1.84 | radius at 2.90 2.96 3.02 (side front back) 0.676   -   0.530 0.671   -   0.530 0.666   -   0.530
+0 jacket:leather       lowest side/front/back 2.95 2.95 2.95 | radius at 2.90 2.96 3.02 (side front back)   -     -     -   0.648   -   0.484 0.668   -   0.504
+0 jacket:longcardigan  lowest side/front/back 1.92 1.69 1.92 | radius at 2.90 2.96 3.02 (side front back) 0.673   -   0.502 0.670   -   0.501 0.664   -   0.497
+0 jacket:puffer        lowest side/front/back 2.86 2.86 2.86 | radius at 2.90 2.96 3.02 (side front back) 0.683   -   0.521 0.752   -   0.588 0.756   -   0.595
+0 jacket:raincoat      lowest side/front/back 2.10 2.10 2.10 | radius at 2.90 2.96 3.02 (side front back) 0.698 0.456 0.579 0.690 0.456 0.573 0.682 0.456 0.566
+0 jacket:robe          lowest side/front/back 1.08 1.08 1.08 | radius at 2.90 2.96 3.02 (side front back) 0.708 0.453 0.552 0.704 0.447 0.547 0.698 0.447 0.541
+0 jacket:smock         lowest side/front/back 2.28 2.28 2.28 | radius at 2.90 2.96 3.02 (side front back) 0.730 0.481 0.589 0.722 0.481 0.585 0.713 0.481 0.581
+0 jacket:uniform       lowest side/front/back 2.52 2.52 2.52 | radius at 2.90 2.96 3.02 (side front back) 0.729 0.468 0.589 0.720 0.467 0.583 0.711 0.465 0.578
+1 jacket:blazer        lowest side/front/back 2.68 2.69 2.67 | radius at 2.90 2.96 3.02 (side front back) 0.735   -   0.535 0.727   -   0.529 0.720 0.393 0.523
+1 jacket:bomber        lowest side/front/back 2.94 2.94 2.94 | radius at 2.90 2.96 3.02 (side front back)   -     -     -   0.693 0.397 0.493 0.712 0.422 0.521
+1 jacket:cardigan      lowest side/front/back 2.80 2.80 2.80 | radius at 2.90 2.96 3.02 (side front back) 0.732   -   0.511 0.735   -   0.521 0.745 0.394 0.560
+1 jacket:coat          lowest side/front/back 1.70 1.70 1.69 | radius at 2.90 2.96 3.02 (side front back) 0.739   -   0.608 0.730   -   0.596 0.720 0.405 0.583
+1 jacket:denim         lowest side/front/back 2.96 2.95 2.96 | radius at 2.90 2.96 3.02 (side front back)   -     -     -   0.696   -   0.511 0.694 0.393 0.503
+1 jacket:fleece        lowest side/front/back 2.90 2.90 2.90 | radius at 2.90 2.96 3.02 (side front back) 0.718   -   0.513 0.704 0.433 0.512 0.740 0.440 0.561
+1 jacket:labcoat       lowest side/front/back 1.84 1.84 1.84 | radius at 2.90 2.96 3.02 (side front back) 0.750   -   0.591 0.740   -   0.582 0.730 0.396 0.573
+1 jacket:leather       lowest side/front/back 2.95 2.95 2.95 | radius at 2.90 2.96 3.02 (side front back)   -     -     -   0.694   -   0.492 0.717 0.393 0.537
+1 jacket:longcardigan  lowest side/front/back 1.92 1.62 1.92 | radius at 2.90 2.96 3.02 (side front back) 0.734   -   0.514 0.731   -   0.522 0.726 0.392 0.530
+1 jacket:puffer        lowest side/front/back 2.86 2.86 2.86 | radius at 2.90 2.96 3.02 (side front back) 0.721   -   0.521 0.777   -   0.576 0.799 0.393 0.594
+1 jacket:raincoat      lowest side/front/back 2.10 2.10 2.10 | radius at 2.90 2.96 3.02 (side front back) 0.762 0.471 0.609 0.750 0.473 0.597 0.739 0.474 0.584
+1 jacket:robe          lowest side/front/back 1.08 1.08 1.08 | radius at 2.90 2.96 3.02 (side front back) 0.748 0.481 0.555 0.739 0.485 0.548 0.731 0.488 0.541
+1 jacket:smock         lowest side/front/back 2.28 2.28 2.28 | radius at 2.90 2.96 3.02 (side front back) 0.780 0.497 0.607 0.768 0.499 0.595 0.757 0.502 0.583
+1 jacket:uniform       lowest side/front/back 2.52 2.52 2.52 | radius at 2.90 2.96 3.02 (side front back) 0.777 0.475 0.610 0.769 0.468 0.601 0.761 0.460 0.591
+time 44.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
