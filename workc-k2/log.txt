@@ -1,0 +1,53 @@
+people ready 17.9
+sow: 2.4 s, legs too short 0.000, seam 3.4 (inside 44.9) degrees, quickest thumbL 808 degrees a second at 0.86
+   arm L: forearm turned 69 at 0.42, wrist bent 32 at 0.23, sideways 23 at 0.42
+   arm R: forearm turned 94 at 0.98, wrist bent 53 at 0.79, sideways 27 at 0.66
+   woman: lowest -0.011, arm 0.07 in the body (0.90 L y3.5 z0.4), thing lowest 2.15
+   man: lowest -0.030, arm 0.05 in the body (0.95 L y3.9 z0.5), thing lowest 2.42
+   kid: lowest -0.013, arm 0.05 in the body (0.90 L y2.9 z0.3), thing lowest 1.44
+   heavy: lowest -0.042, arm 0.08 in the body (0.85 L y3.9 z0.4), thing lowest 2.42
+   old: lowest -0.031, arm 0.09 in the body (0.90 L y3.3 z0.3), thing lowest 2.00
+water: 3.2 s, legs too short 0.000, seam 3.3 (inside 7.7) degrees, quickest handR 115 degrees a second at 0.67
+   arm L: free
+   arm R: forearm turned 113 at 0.54, wrist bent 78 at 0.22, sideways 25 at 0.81
+   woman: lowest -0.011, thing lowest 2.22
+   man: lowest -0.015, thing lowest 2.50
+   kid: lowest -0.014, thing 0.09 in the body (0.60 y2.1 z0.2), thing lowest 1.54
+   heavy: lowest -0.026, thing lowest 2.50
+   old: lowest -0.030, thing 0.05 in the body (0.40 y2.7 z0.3), thing lowest 2.07
+feed: 2.6 s, legs too short 0.000, seam 7.8 (inside 50.3) degrees, quickest thumbL 856 degrees a second at 0.79
+   arm L: forearm turned 109 at 1.00, wrist bent 50 at 0.23, sideways 29 at 0.74
+   arm R: forearm turned 90 at 0.74, wrist bent 37 at 0.78, sideways 33 at 0.77
+   woman: lowest -0.018, arm 0.04 in the body (0.05 L y3.1 z0.2), thing lowest 1.70
+   man: lowest -0.013, thing lowest 1.87
+   kid: lowest -0.025, thing 0.04 in the body (0.35 y1.7 z0.4), thing lowest 1.06
+   heavy: lowest -0.025, thing lowest 1.87
+   old: lowest -0.050, arm 0.06 in the body (0.05 L y3.1 z0.2), thing lowest 1.54
+hammer: 2.0 s, legs too short 0.000, seam 3.3 (inside 46.8) degrees, quickest armR 1217 degrees a second at 0.25
+   arm L: forearm turned 47 at 0.34, wrist bent 43 at 0.18, sideways 25 at 0.18
+   arm R: forearm turned 69 at 0.24, wrist bent 25 at 1.00, sideways 33 at 0.32
+   woman: lowest -0.013, arm 0.07 in the body (0.45 R y3.4 z0.2), thing lowest 2.79
+   man: lowest -0.016, thing lowest 3.03
+   kid: lowest -0.019, arm 0.06 in the body (0.45 R y2.8 z0.1), thing 0.04 in the body (0.55 y3.9 z0.6), thing lowest 2.15
+   heavy: lowest -0.028, arm 0.05 in the body (0.45 R y3.7 z0.2), thing lowest 3.02
+   old: lowest -0.039, arm 0.13 in the body (0.90 R y3.3 z0.1), thing lowest 2.71
+fish: 4.8 s, legs too short 0.000, seam 3.3 (inside 39.3) degrees, quickest indtL 452 degrees a second at 0.04
+   arm L: forearm turned 70 at 0.24, wrist bent 50 at 0.24, sideways 19 at 0.73, TOO SHORT by 0.01 at 0.55
+   arm R: forearm turned 94 at 0.18, wrist bent 54 at 0.18, sideways 27 at 0.18
+   woman: lowest -0.011, thing lowest 2.84, second hand 0.10 beside the shaft
+   man: lowest -0.027, thing lowest 3.14, second hand 0.09 beside the shaft
+   kid: lowest -0.014, thing 0.06 in the body (0.15 y4.4 z0.3), thing lowest 2.19, second hand 0.18 beside the shaft
+   heavy: lowest -0.027, thing lowest 3.14, second hand 0.09 beside the shaft
+   old: lowest -0.034, arm 0.03 in the body (0.40 R y3.4 z0.1), thing 0.06 in the body (0.55 y2.9 z0.3), thing lowest 2.79, second hand 0.09 beside the shaft
+drink: 3.8 s, legs too short 0.000, seam 3.4 (inside 17.7) degrees, quickest armR 265 degrees a second at 0.42
+   arm L: forearm turned 25 at 0.16, wrist bent 22 at 0.54, sideways 21 at 0.86
+   arm R: forearm turned 138 at 0.40, wrist bent 43 at 0.40, sideways 51 at 0.40
+   woman: lowest -0.010, arm 0.08 in the body (0.45 L y3.3 z0.1), thing lowest 3.71
+   man: lowest -0.014, thing lowest 4.06
+   kid: lowest -0.013, arm 0.04 in the body (0.50 L y2.6 z0.1), thing 0.10 in the body (0.40 y4.2 z0.3), thing lowest 3.04
+   heavy: lowest -0.026, arm 0.04 in the body (0.55 L y3.6 z0.2), thing 0.03 in the body (0.40 y5.5 z0.4), thing lowest 4.06
+   old: lowest -0.031, arm 0.14 in the body (0.55 L y3.3 z-0.0), thing lowest 3.56
+check done 38.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
