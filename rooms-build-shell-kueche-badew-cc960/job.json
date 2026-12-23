@@ -1,0 +1,12 @@
+{
+ "name": "rooms-build-shell-kueche-badew-cc960",
+ "id": "1798009703",
+ "exit": 0,
+ "seconds": 11,
+ "files": [
+  "js/town/assets/rooms/badewanne.bin",
+  "js/town/assets/rooms/handtuch.bin",
+  "js/town/assets/rooms/traktor.bin",
+  "js/town/assets/rooms/shell-kueche.bin"
+ ]
+}
