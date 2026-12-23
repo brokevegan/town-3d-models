@@ -1,0 +1,12 @@
+{
+ "id": "1798030778",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "check",
+  "skirt,pleated,longskirt,pinafore",
+  "q=0,1",
+  "reach=1,.5,.35,.25,.15",
+  "who=man,woman,child",
+  "pose=run@0,run@.1,run@.2,run@.3,run@.4,walk@.1,walk@.35,sit"
+ ]
+}
