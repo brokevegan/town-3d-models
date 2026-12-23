@@ -1,0 +1,11 @@
+{
+ "id": "1798056543",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-j2",
+  "sweater,cable,blouse,ruffle,peter,shirt,shirt_rolled,shirt_open,mandarin",
+  "views=woman/180/idle@0.1,slim/20/idle@0.3,bigwoman/90/idle@0.1,heavy/205/idle@0.1",
+  "per=1",
+  "size=1.15"
+ ]
+}
