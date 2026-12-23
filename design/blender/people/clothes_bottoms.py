@@ -296,12 +296,14 @@ def real_tops(B, q):
         if not fn: continue
         try: m = fn(B, q)[0]; k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm" and a[2] != "collar"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; T.append(m.bvh()); K.append(outer_points(m)); V_ = [i for i in {i for f in m.f for i in f} if 2.6 < dn(m.v[i][1]) < 3.6]; Z.append(([m.v[i] for i in V_], [m.w[i] for i in V_]))
         except Exception as e: print("bibs: top", n, "left out:", repr(e)[:120], flush=True)
-    _TOPS[("moves", id(B), q)] = (np.array([v for z in Z for v in z[0]]), np.array([w for z in Z for w in z[1]])); _TOPS[(id(B), q)] = T; _TOPS[("points", id(B), q)] = np.vstack(K) if K else np.zeros((0, 3)); return T
+    _TOPS[("moves", id(B), q)] = (np.array([v for z in Z for v in z[0]]), np.array([w for z in Z for w in z[1]])); _TOPS[(id(B), q)] = T; _TOPS[("points", id(B), q)] = np.vstack([k[0] for k in K]) if K else np.zeros((0, 3)); _TOPS[("bones", id(B), q)] = np.vstack([k[1] for k in K]) if K else np.zeros((0, len(BONES))); return T
 def outer_points(m):
-    """Corners, middles of edges and faces of a top between hem and armhole."""
-    P = []
-    for f in m.f: q = [m.v[i] for i in f]; P += q + [(q[i] + q[i - 1]) / 2 for i in range(len(q))] + [np.mean(q, axis=0)]
-    P = np.unique(np.round(np.array(P), 4), axis=0) if P else np.zeros((0, 3)); y = np.array([dn(v) for v in P[:, 1]]); return P[(y > 2.60) & (y < 4.25)]
+    """Corners, middles of edges and faces of a top between hem and armhole, and their bone weights."""
+    P, w_ = [], []
+    for f in m.f:
+        for L, src in ((P, m.v), (w_, m.w)): q = [np.asarray(src[i], float) for i in f]; L += q + [(q[i] + q[i - 1]) / 2 for i in range(len(q))] + [np.mean(q, axis=0)]
+    if not P: return np.zeros((0, 3)), np.zeros((0, len(BONES)))
+    P, k = np.unique(np.round(np.array(P), 4), axis=0, return_index=True); y = np.array([dn(v) for v in P[:, 1]]); ok = (y > 2.60) & (y < 4.25); return P[ok], np.array(w_)[k][ok]
 def enclose(m, B, q, margin=(.018, .018, .024, .018)):
     """Bib and hips are pushed out exactly where one of the real tops would come through, corners, edges and faces of them, and nowhere else. (Room for all everywhere made hips like a pear.)"""
     real_tops(B, q); U = body_of(B); P = _TOPS[("points", id(B), q)]; nb = [set() for _ in m.v]; axis = lambda y: V3(0, y, U.MID(dn(y))[2])
@@ -323,6 +325,28 @@ def enclose(m, B, q, margin=(.018, .018, .024, .018)):
                 y = dn(X[i][1])
                 if 2.70 < y < 3.9 and nb[i]: g = rad_[list(nb[i])].mean() - rad_[i] - .010; m.v[i] = X[i] + (unit((X[i] - axis(X[i][1])) * V3(1, 0, 1)) * g * .35 if 0 < g < .1 else 0)
         if most < .0015: break
+    return m
+SHAPES_ = [dict(fem=1, elder=1, heavy=.3), dict(fem=1, heavy=1), dict(masc=1, heavy=1), dict(masc=1), dict(fem=1), dict(kid=1, masc=.1)]
+def room(m, B, q, margin=(.014, .024, .024, .020)):
+    """The same on real people: a body shape moves the bib and the top below it not quite alike (on an old woman the hoodie came through the corner of the bib), so there is room for each of them."""
+    P, Wp = _TOPS[("points", id(B), q)], _TOPS[("bones", id(B), q)]
+    if not len(P): return m
+    U = body_of(B); T = [f for f, _ in m.tris()]; axis = lambda p: V3(0, p[1], U.MID(dn(p[1]))[2]); D = np.array([unit((p - axis(p)) * V3(1, 0, 1)) for p in P]); lim = np.array([margin[q] * lerp(.35, 1, smooth(2.98, 3.14, dn(p[1]))) for p in P])
+    for mix in SHAPES_:
+        Q = B.shaped(P, Wp, mix); near = range(len(P))
+        for round_ in range(4):
+            t = BVHTree.FromPolygons([Vector(p) for p in B.shaped(np.array(m.v), np.array(m.w), mix)], [list(f) for f in T]); V = B.shaped(np.array(m.v), np.array(m.w), mix); push, most, nx = {}, 0, []
+            for j in near:
+                h = t.ray_cast(Vector(Q[j] + D[j] * .40), Vector(-D[j]), .60)
+                if h[0] is None: continue
+                need = lim[j] - .40 + h[3]
+                if need > -.03: nx.append(j)
+                if not 0 < need < .16: continue
+                f = T[h[2]]; c = np.linalg.lstsq(np.vstack([np.column_stack([V[i] for i in f]), np.ones(3)]), np.r_[np.array(h[0]), 1], rcond=None)[0]; c = np.clip(c, 0, 1); k = need / max((c ** 2).sum(), .3); most = max(most, need)
+                for i, x in zip(f, c): push[i] = max(push.get(i, 0), min(x * k, need * 1.3))
+            for i, x in push.items(): m.v[i] = m.v[i] + unit((m.v[i] - axis(m.v[i])) * V3(1, 0, 1)) * x
+            near = nx
+            if most < .002: break
     return m
 def along(m, B, q, lo=2.45, hi=2.76, top=3.5):
     """Hips and lower bib take the bone weights of the tops below them (they reach down to 2.93), so a leg that steps forward does not push cloth of the top out."""
@@ -614,7 +638,7 @@ def overalls(B, q):
             [(2.42,), (2.12,), (1.84, .006), (1.58,), (1.0,), (.475, .010), (.31, .026)], [(2.40,), (2.05,), (1.62,), (.9,), (.30, .02)], [(1.95,), (.30, .02)]][q]
     edge = table([(0, 4.27), (.45, 4.275), (.72, 4.24), (.92, 4.00), (1.20, 3.68), (1.55, 3.52), (1.90, 3.60), (2.25, 3.88), (2.55, 4.05), (3.1416, 4.07)]); spread = lambda d, v: lerp(d, (d * .72 / .785 if d < .785 else .72 + (d - .785) * (pi - .72) / (pi - .785)), v)
     ov = bib(B, q, lambda d: float(edge(d)[0]), 3.15, spread, [[.14, .30, .48, .66, .84, 1.0], [.33, .66, 1.0], [.45, 1.0], [1.0]][q])
-    m = legs(B, q, prof, rows, trunk=[(2.78, 2.96, 3.15), (2.76, 2.96, 3.15), (2.76, 3.02), (2.76, 3.06)][q], band=(), wide=over(B, q), off=lambda y: 0, ease=lambda y: lerp(.052, .04, smooth(2.6, 2.0, y)), drape=.5, crotch=(2.56, 2.52, 2.52, 2.52)[q], upper=ov); enclose(m, B, q); soften(m, 2.05, 3.25, 2); enclose(m, B, q); along(m, B, q)
+    m = legs(B, q, prof, rows, trunk=[(2.78, 2.96, 3.15), (2.76, 2.96, 3.15), (2.76, 3.02), (2.76, 3.06)][q], band=(), wide=over(B, q), off=lambda y: 0, ease=lambda y: lerp(.052, .04, smooth(2.6, 2.0, y)), drape=.5, crotch=(2.56, 2.52, 2.52, 2.52)[q], upper=ov); enclose(m, B, q); soften(m, 2.05, 3.25, 2); enclose(m, B, q); along(m, B, q); room(m, B, q)
     on_shoe(m, .085, y0=.32, y1=.80); B.lift(m, .012 if q < 2 else .022); on = None
     m.paint(lambda c, a: (a[0], 1.20, a[2]) if c[1] < .50 and a[2][:3] == "leg" and q < 2 else a)
     if q == 0: m.hem(.018, .05)
@@ -639,7 +663,7 @@ def pinafore(B, q):
     edge = table([(0, 4.20), (.35, 4.21), (.58, 4.17), (.78, 4.03), (1.02, 3.78), (1.30, 3.60), (1.6, 3.56), (1.90, 3.64), (2.25, 3.94), (2.55, 4.16), (3.1416, 4.18)]); spread = lambda d, v: lerp(d, (d * .60 / .785 if d < .785 else .60 + (d - .785) * (pi - .60) / (pi - .785)), v)
     R = [m.trunk[-1]] + bib(B, q, lambda d: float(edge(d)[0]), Y0, spread, [[.10, .30, .54, .77, 1.0], [.12, .56, 1.0], [.5, 1.0], [1.0]][q], [a for a, _ in C])(m, len(C))
     for a, b in zip(R, R[1:]): m.bridge(b, a, slot="bottom")
-    enclose(m, B, q); along(m, B, q)
+    enclose(m, B, q); along(m, B, q); room(m, B, q)
     B.lift(m, .018 if q < 2 else .026); on = None
     if q < 2:      # the waistband between two seams: a bright band, and the skirt is gathered below it
         nr = m.normals()
