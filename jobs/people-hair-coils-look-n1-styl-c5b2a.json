@@ -1,0 +1,13 @@
+{
+ "id": "1798014785",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "n1",
+  "style:side+necklace:chain,style:side+necklace:pendant,style:side+necklace:pearls,style:side+necklace:beads,style:side+necklace:choker,style:side+necklace:locket",
+  "who=woman",
+  "turn=0,40,180",
+  "near=neck",
+  "w=260"
+ ]
+}
