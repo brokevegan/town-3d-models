@@ -1,0 +1,10 @@
+{
+ "id": "1798013404",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "c1",
+  "tee,longsleeve,henley,scoop,boat,tank,raglan,jersey,polo",
+  "who=woman,man",
+  "turn=25,180"
+ ]
+}
