@@ -180,7 +180,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide = {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
-        lg = leggings_at(B)
+        lg = leggings_at(B); mid_ = float(np.median([k[2] for k in K if .6 < m.v[k[0]][1] < .95])) - .002      # (mid_: where the leather itself is)
         for i, d, *_ in K: p = m.v[i]; l = float(np.dot(p - V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])), d)); h = lg.ray_cast(Vector(p + d * (1 - l)), Vector(-d), 1.0); w = _[0] - l + 1 - h[3] if h[0] is not None else 1; wide[i] = w if w < .06 else .016
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
@@ -194,7 +194,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-            if tall and q == 0: x = float(np.interp(o, [-.014, .024, .042, max(top, .060)], [-.014, .004, max(.020, wide[i] + .006), max(room, .028, wide[i] + .014)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
+            if tall and q == 0: x = float(np.interp(o, [-.014, .024, mid_, max(top, mid_ + .014)], [-.014, .004, max(.020, wide[i] + .007), max(room, .028, wide[i] + .015)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def belt(m, y):
