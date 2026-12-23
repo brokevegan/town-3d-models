@@ -1,0 +1,15 @@
+{
+ "id": "1798058657",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-l3",
+  "tee,shirt,dress,sweater,tunic,longsleeve,blouse,sundress",
+  "views=woman/20/idle@0.1,man/200/idle@0.1",
+  "near=torso",
+  "size=.8",
+  "per=4",
+  "hair=0",
+  "pattern=stripes+wide_stripes+pinstripes+checks+dots+flowers+stars+hearts",
+  "pc=ffd23f"
+ ]
+}
