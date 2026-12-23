@@ -1,73 +1,172 @@
-  fachwerk       [(2573, 4467), (487, 951)] of 659, 45 KB, 1.1 s
-  wohnhaus       [(1792, 3154), (472, 915)] of 610, 36 KB, 0.7 s
-  wohnhaus2      [(1826, 3304), (468, 878)] of 659, 34 KB, 0.7 s
-  altbau         [(2706, 4705), (507, 918)] of 689, 43 KB, 1.2 s
-  stadtvilla     [(2448, 4065), (536, 1012)] of 703, 41 KB, 0.9 s
-  baeckerei      [(2515, 4282), (552, 958)] of 811, 42 KB, 1.7 s
-  cafe           [(2282, 3608), (536, 978)] of 707, 38 KB, 1.6 s
-  gasthaus       [(2743, 4755), (516, 924)] of 654, 44 KB, 1.5 s
-  friseur        [(2582, 4304), (524, 967)] of 647, 42 KB, 1.2 s
-  sandwichladen  [(2392, 3643), (568, 859)] of 701, 37 KB, 1.2 s
-  buecherei      [(2044, 3437), (497, 906)] of 695, 36 KB, 0.7 s
-  eisdiele       [(2480, 3818), (523, 821)] of 627, 36 KB, 1.5 s
-  rathaus        [(2788, 4852), (511, 963)] of 699, 45 KB, 1.1 s
-  schule         [(3084, 5284), (634, 1068)] of 838, 49 KB, 1.7 s
-  markt          [(2720, 4111), (442, 805)] of 601, 38 KB, 0.9 s
-  laterne        [(386, 442)] of 386, 3 KB, 0.0 s
+  detail 1: 77 of 1806 faces left out
+  detail 2: 15 of 339 faces left out
+  fachwerk       [(2565, 4451), (485, 947)] of 629, 45 KB, 1.4 s
+  detail 1: 49 of 1246 faces left out
+  detail 2: 13 of 322 faces left out
+  wohnhaus       [(1790, 3150), (472, 915)] of 584, 36 KB, 0.9 s
+  detail 1: 26 of 1255 faces left out
+  detail 2: 16 of 337 faces left out
+  wohnhaus2      [(1824, 3300), (468, 878)] of 627, 34 KB, 0.8 s
+  detail 1: 32 of 2002 faces left out
+  detail 2: 10 of 352 faces left out
+  altbau         [(2702, 4699), (507, 918)] of 667, 43 KB, 1.4 s
+  detail 1: 40 of 1760 faces left out
+  detail 2: 9 of 364 faces left out
+  stadtvilla     [(2446, 4061), (536, 1012)] of 685, 41 KB, 1.2 s
+  small pieces left out for the limit of 4000: 665 faces, up to 0.18 long
+  detail 1: 840 of 2806 faces left out
+  small pieces left out for the limit of 700: 358 faces, up to 0.26 long
+  detail 2: 445 of 798 faces left out
+  baeckerei      [(1820, 3054), (305, 617)] of 413, 30 KB, 2.1 s
+  small pieces left out for the limit of 4000: 597 faces, up to 0.14 long
+  detail 1: 701 of 3070 faces left out
+  small pieces left out for the limit of 700: 249 faces, up to 0.50 long
+  detail 2: 277 of 757 faces left out
+  cafe           [(1791, 2968), (345, 657)] of 458, 30 KB, 2.2 s
+  small pieces left out for the limit of 4000: 456 faces, up to 0.19 long
+  detail 1: 539 of 2540 faces left out
+  small pieces left out for the limit of 700: 123 faces, up to 0.47 long
+  detail 2: 134 of 492 faces left out
+  gasthaus       [(2184, 3671), (358, 640)] of 440, 35 KB, 2.0 s
+  detail 1: 67 of 1951 faces left out
+  detail 2: 4 of 326 faces left out
+  friseur        [(2576, 4292), (524, 967)] of 639, 42 KB, 1.7 s
+  small pieces left out for the limit of 4000: 509 faces, up to 0.12 long
+  detail 1: 569 of 2594 faces left out
+  small pieces left out for the limit of 700: 97 faces, up to 0.27 long
+  detail 2: 102 of 471 faces left out
+  sandwichladen  [(2011, 3089), (451, 672)] of 542, 31 KB, 1.5 s
+  detail 1: 36 of 1390 faces left out
+  detail 2: 18 of 354 faces left out
+  buecherei      [(2040, 3429), (497, 906)] of 658, 36 KB, 1.0 s
+  small pieces left out for the limit of 4000: 772 faces, up to 0.21 long
+  detail 1: 837 of 3383 faces left out
+  small pieces left out for the limit of 700: 99 faces, up to 0.29 long
+  detail 2: 103 of 605 faces left out
+  eisdiele       [(2073, 3187), (432, 706)] of 517, 31 KB, 1.6 s
+  detail 1: 51 of 1986 faces left out
+  detail 2: 6 of 333 faces left out
+  rathaus        [(2774, 4823), (511, 963)] of 685, 45 KB, 1.6 s
+  detail 1: 2 of 193 faces left out
+  laterne        [(378, 430)] of 378, 3 KB, 0.0 s
+  detail 1: 0 of 96 faces left out
   bank           [(192, 288)] of 192, 2 KB, 0.0 s
-  zaun           [(260, 496)] of 260, 3 KB, 0.0 s
-  blumenbeet     [(224, 440)] of 224, 4 KB, 0.0 s
-  blumenbeet2    [(160, 320)] of 160, 2 KB, 0.0 s
+  detail 1: 19 of 118 faces left out
+  zaun           [(222, 420)] of 222, 3 KB, 0.0 s
+  detail 1: 4 of 116 faces left out
+  blumenbeet     [(216, 424)] of 216, 4 KB, 0.0 s
+  detail 1: 0 of 119 faces left out
   blumenbeet4    [(239, 393)] of 239, 3 KB, 0.0 s
-  stein          [(264, 352)] of 264, 4 KB, 0.0 s
-  stein2         [(288, 387)] of 288, 5 KB, 0.0 s
+  detail 1: 2 of 132 faces left out
+  stein          [(260, 346)] of 260, 4 KB, 0.0 s
+  detail 1: 8 of 166 faces left out
+  stein2         [(292, 411)] of 292, 5 KB, 0.1 s
+  detail 1: 0 of 130 faces left out
   stein3         [(260, 302)] of 260, 4 KB, 0.0 s
-  schilf         [(14, 28)] of 14, 0 KB, 0.0 s
+  detail 1: 0 of 99 faces left out
   busch          [(198, 364)] of 198, 3 KB, 0.0 s
+  detail 1: 0 of 100 faces left out
   busch2         [(200, 364)] of 200, 3 KB, 0.0 s
+  detail 1: 0 of 163 faces left out
   busch3         [(326, 620)] of 326, 6 KB, 0.0 s
+  detail 1: 0 of 477 faces left out
   obstbaum       [(844, 1228)] of 844, 10 KB, 0.1 s
+  detail 1: 0 of 536 faces left out
+  detail 2: 0 of 88 faces left out
   baum           [(1072, 1258), (176, 252)] of 176, 14 KB, 0.1 s
-  baum2          [(1090, 1276), (212, 300)] of 212, 14 KB, 0.1 s
+  detail 1: 1 of 545 faces left out
+  detail 2: 0 of 106 faces left out
+  baum2          [(1088, 1275), (212, 300)] of 212, 14 KB, 0.1 s
+  detail 1: 0 of 571 faces left out
+  detail 2: 0 of 54 faces left out
   baum3          [(1142, 1281), (108, 172)] of 108, 13 KB, 0.1 s
+  detail 1: 0 of 586 faces left out
+  detail 2: 0 of 103 faces left out
   baum4          [(1172, 1374), (206, 296)] of 206, 15 KB, 0.1 s
+  detail 1: 0 of 214 faces left out
+  detail 2: 0 of 53 faces left out
   tanne          [(428, 816), (106, 188)] of 106, 8 KB, 0.0 s
+  detail 1: 0 of 197 faces left out
+  detail 2: 0 of 62 faces left out
   tanne2         [(394, 748), (124, 224)] of 124, 8 KB, 0.0 s
+  detail 1: 0 of 510 faces left out
+  detail 2: 0 of 78 faces left out
   tanne3         [(1020, 1232), (156, 232)] of 156, 13 KB, 0.1 s
-  kiste          [(1520, 2298)] of 1520, 13 KB, 0.3 s
-  kiste2         [(2188, 2413)] of 2188, 13 KB, 0.3 s
-  schranke       [(764, 1048)] of 764, 6 KB, 0.1 s
-  pfosten        [(772, 888)] of 772, 6 KB, 0.1 s
-  tor            [(368, 456)] of 368, 3 KB, 0.0 s
-  stadttor       [(961, 1829), (408, 796)] of 609, 20 KB, 0.5 s
+  detail 0: 101 of 716 faces left out
+  kiste          [(1187, 1895)] of 1187, 12 KB, 0.6 s
+  detail 0: 139 of 1282 faces left out
+  kiste2         [(1843, 1992)] of 1843, 12 KB, 0.7 s
+  detail 0: 19 of 326 faces left out
+  schranke       [(670, 916)] of 670, 6 KB, 0.1 s
+  detail 0: 43 of 351 faces left out
+  pfosten        [(680, 762)] of 680, 5 KB, 0.1 s
+  detail 1: 8 of 181 faces left out
+  tor            [(352, 432)] of 352, 3 KB, 0.1 s
+  detail 1: 4 of 993 faces left out
+  detail 2: 0 of 312 faces left out
+  stadttor       [(961, 1829), (408, 796)] of 609, 20 KB, 0.7 s
+  detail 1: 0 of 56 faces left out
   wimpel         [(74, 162)] of 74, 1 KB, 0.0 s
-  sbahn          [(376, 747), (313, 614)] of 630, 6 KB, 0.3 s
-  brunnen        [(1216, 1228)] of 1216, 10 KB, 0.1 s
+  detail 1: 39 of 399 faces left out
+  detail 2: 20 of 315 faces left out
+  sbahn          [(376, 747), (313, 614)] of 590, 6 KB, 0.5 s
+  detail 1: 3 of 592 faces left out
+  brunnen        [(1205, 1218)] of 1205, 10 KB, 0.2 s
+  detail 1: 0 of 99 faces left out
   litfass        [(189, 218)] of 189, 2 KB, 0.0 s
+  detail 1: 0 of 198 faces left out
   fahrrad        [(398, 434)] of 398, 4 KB, 0.0 s
+  detail 1: 0 of 42 faces left out
   poller         [(78, 70)] of 78, 0 KB, 0.0 s
-  kasten         [(56, 112)] of 56, 0 KB, 0.0 s
-  steinbruestung [(92, 141)] of 92, 1 KB, 0.0 s
-  bude           [(367, 586), (155, 305)] of 225, 6 KB, 0.1 s
-  block1         [(2215, 4199), (256, 516)] of 308, 28 KB, 1.0 s
-  block2         [(2573, 4663), (476, 884)] of 584, 33 KB, 1.1 s
-  block3         [(448, 902), (326, 658)] of 512, 7 KB, 0.3 s
+  detail 1: 3 of 28 faces left out
+  kasten         [(50, 100)] of 50, 0 KB, 0.0 s
+  detail 1: 5 of 53 faces left out
+  steinbruestung [(82, 121)] of 82, 1 KB, 0.0 s
+  detail 1: 19 of 221 faces left out
+  detail 2: 1 of 114 faces left out
+  bude           [(339, 572), (155, 305)] of 223, 6 KB, 0.1 s
+  detail 1: 4 of 1638 faces left out
+  detail 2: 2 of 156 faces left out
+  block1         [(2215, 4199), (256, 516)] of 304, 28 KB, 1.2 s
+  detail 1: 1 of 1860 faces left out
+  detail 2: 0 of 295 faces left out
+  block2         [(2573, 4663), (476, 884)] of 584, 33 KB, 1.3 s
+  detail 1: 44 of 322 faces left out
+  detail 2: 45 of 258 faces left out
+  block3         [(448, 902), (326, 658)] of 422, 7 KB, 0.4 s
+  detail 1: 0 of 36 faces left out
   ubahn          [(74, 111)] of 74, 1 KB, 0.0 s
+  detail 1: 0 of 58 faces left out
   ampel          [(100, 122)] of 100, 1 KB, 0.0 s
-  wartehaus      [(100, 170)] of 143, 1 KB, 0.0 s
-  holzstapel     [(336, 456)] of 336, 3 KB, 0.0 s
-  stamm          [(612, 671)] of 612, 4 KB, 0.1 s
+  detail 1: 12 of 66 faces left out
+  wartehaus      [(100, 170)] of 119, 1 KB, 0.0 s
+  detail 1: 9 of 132 faces left out
+  holzstapel     [(318, 434)] of 318, 3 KB, 0.0 s
+  detail 1: 54 of 394 faces left out
+  stamm          [(540, 626)] of 540, 5 KB, 0.1 s
+  detail 1: 0 of 68 faces left out
   farn           [(136, 181)] of 136, 2 KB, 0.0 s
-  felsen         [(536, 643), (416, 506)] of 416, 12 KB, 0.1 s
-  steg           [(108, 216)] of 108, 1 KB, 0.0 s
-  huette         [(1436, 2247), (124, 252)] of 154, 23 KB, 0.7 s
-  heu            [(220, 254)] of 220, 2 KB, 0.0 s
-  wegweiser      [(36, 66)] of 36, 0 KB, 0.0 s
-  bergkreuz      [(540, 625)] of 540, 8 KB, 0.1 s
-  kirche         [(68, 139)] of 173, 1 KB, 0.0 s
+  detail 1: 26 of 268 faces left out
+  detail 2: 24 of 208 faces left out
+  felsen         [(484, 586), (368, 453)] of 368, 11 KB, 0.2 s
+  detail 1: 8 of 54 faces left out
+  steg           [(92, 184)] of 92, 1 KB, 0.0 s
+  detail 1: 9 of 1114 faces left out
+  detail 2: 2 of 78 faces left out
+  huette         [(1434, 2247), (124, 252)] of 150, 23 KB, 0.8 s
+  detail 1: 1 of 120 faces left out
+  heu            [(218, 254)] of 218, 2 KB, 0.0 s
+  detail 1: 1 of 15 faces left out
+  wegweiser      [(34, 62)] of 34, 0 KB, 0.0 s
+  detail 1: 33 of 270 faces left out
+  bergkreuz      [(474, 591)] of 474, 8 KB, 0.1 s
+  detail 2: 2 of 97 faces left out
+  kirche         [(67, 136)] of 169, 1 KB, 0.1 s
+  detail 2: 0 of 164 faces left out
   fernsehturm    [(188, 277)] of 328, 2 KB, 0.0 s
-  burg           [(256, 408)] of 502, 4 KB, 0.1 s
-all: 1001 KB, 69 pieces
+  detail 2: 18 of 258 faces left out
+  burg           [(246, 398)] of 466, 4 KB, 0.2 s
+all: 864 KB, 65 pieces
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
