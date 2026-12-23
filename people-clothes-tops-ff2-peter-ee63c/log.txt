@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 964, in <module>
+    else: me.look(B_, a[0], want, opt)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 943, in look
+    ci = 0; tint = TINT[(ri + int(opt.get("tint", 0))) % len(TINT)] if "top" not in opt else "#" + opt["top"]; ps = [n] + [x for x in extra if not (x.startswith("bottom") and n in ("top:dress", "top:sundress"))]; hide = set(); [hide.update(get(x)[1].get("meta", {}).get("hide", ())) for x in ps]
+                                                                                                                                                                                                                                                ~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 915, in get
+    if (n, lv) not in made: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv)
+                                            ~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 'bottom:trousers,jacket:denim'
+
+Error: script failed, file: 'design/blender/people/clothes_tops.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
