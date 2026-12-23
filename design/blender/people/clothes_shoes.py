@@ -127,6 +127,31 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
             g.append(at[i])
         m.face(g, slot="skin", reg="shoe")
     return slim(m, n[q]) if count(m) > n[q] else m
+_LEGS = {}
+def under(B, q, m, gap=.011):
+    """Boots and socks fit under long trousers: what stands off the leg further than the cloth of the straight jeans of the same level is pressed
+    together softly (laces and straps keep their order). m: the left shoe."""
+    if q not in _LEGS: _LEGS[q] = PARTS["bottom:jeans"](B, q)[0].bvh()
+    t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y])
+    for i, p in enumerate(m.v):
+        if not .27 < p[1] < 1.5: continue
+        c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
+        if l < .02: continue
+        d = d / l; h = t.ray_cast(Vector(c), Vector(d), 1.0); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
+        if h[0] is None or k[0] is None: continue
+        s = 1 - k[3]; room = max(.005, h[3] - gap - s); o = l - s; f = smooth(-.3, .5, d[2]); w = lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
+        if o > .5 * room: m.v[i] = p + d * (.5 * room * (2 - math.exp(-(o - .5 * room) / (.5 * room))) - o) * w
+    return m
+def poke(B, q, m):
+    """How far a shoe comes through the straight jeans of the same level (above the hem): (points, worst)."""
+    under(B, q, Mesh()); t = _LEGS[q]; n, x = 0, 0
+    for p in m.v:
+        if p[0] < 0 or not .50 < p[1] < 1.5: continue
+        c = np.mean(np.array(B.leg(p[1], 0, 16)), axis=0); d = V3(p[0] - c[0], 0, p[2] - c[2]); l = np.linalg.norm(d)
+        if l < .02: continue
+        h = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d / l), 1.0)
+        if h[0] is not None and l > h[3]: n += 1; x = max(x, l - h[3])
+    return n, round(x, 3)
 SHOES = {}
 def shoe(*names):
     """fn(B, q, id) -> (left shoe, meta) for q 0 and 1; the levels 2 and 3 are the same shape with fewer triangles."""
@@ -136,7 +161,11 @@ def shoe(*names):
                 m, meta = fn(B, min(q, 1), n); b = BUDGET["shoes"][q] // 2
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
                 m = orient(m)
+                if q > 1:      # from afar the skin stays well inside the shoe
+                    leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
+                    if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q: m = orient(slim(m, b))
+                under(B, q, m)
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
@@ -200,7 +229,7 @@ def ankleboots(B, q, id):
 @shoe("boots")
 def boots(B, q, id):
     """A leather boot up to the calf: welted sole, heel, strap with a buckle round the ankle, soft folds, loops to pull it on."""
-    s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.066, base=.040, n=[25, 16][q]); s.boxy = .104; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.78, .046), (1.00, .044)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
+    s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.066, base=.040, n=[24, 16][q]); s.boxy = .104; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.78, .046), (1.00, .044)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
     s.plate([(y, o + .004, *x) for y, o, *x in WELT] if not q else [(0, -.010), (.006, .004), (.006, .004), (.032, .008), (.040, -.012)]); s.heel(-.030, .93)
     rows = [0, .10, .24, .38, .38, .52, .68, .84, 1.0, 1.14, 1.32, 1.52, 1.72, 1.90, 1.90, 2.0] if not q else [0, .28, .55, .8, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.90 else "shoes", tone=lambda t, v: .90 if v < .38 and near_(t, pi) < 1.15 else 1.0, reg=leg_reg); s.rim(R[-1], reg="legL")
     if not q:

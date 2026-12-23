@@ -62,10 +62,13 @@ def orient(m):
         if b > g * 1.15:
             for k in F: m.f[k] = tuple(m.f[k][::-1])
     return m
-def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, most=2.3, flat=.13, cap=.050):
+def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, most=2.3, flat=.13, cap=.050, final=None, far=0):
     """How far from the middle of the skull hair may reach (figure.js `press`): inside the hat up to its cloth, at the rim close to
     the skin, and under the rim it comes out thin (for `flat` radians) and opens gently, so no hard ring of hair stands under the hat.
-    cap: hair under a hat is never thicker than this."""
+    cap: hair under a hat is never thicker than this. final: the finished mesh of this level (few triangles cut corners: the hair stays under them too)."""
+    tf = final.bvh() if final else None; w = [(0, 0)] + ([(x, y) for x in (-.09, .09) for y in (-.05, .05)] if far else [])
+    def roof(a, ph):
+        H = [tf.ray_cast(Vector(B.SC + e * .15), Vector(e)) for e in (V3(math.sin(p) * math.sin(b), math.cos(p), math.sin(p) * math.cos(b)) for b, p in ((a + x, abs(ph + y)) for x, y in w))]; return min([h[3] + .15 for h in H if h[0] is not None] or [9])
     tr = inner.bvh(); et = B.tree(("ear",))[0]; R = np.zeros((np_, nt))
     for i in range(nt):
         a = TAU * i / nt; edge_ = B.ph_of(a, line(a))
@@ -74,6 +77,7 @@ def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, mos
             if ph > edge_ - .04:
                 e = et.ray_cast(Vector(B.SC + d * 1.2), Vector(-d), 1.2); out = max(skin + below, 1.2 - e[3] + .008 if e[0] is not None else 0) + grow * max(0, ph - edge_ - flat); R[j, i] = out
             else: out = skin + min(cap, below + .20 * max(0, edge_ - ph - .06)) if cap < 1 else 9; R[j, i] = min(out, h[3] + .15 - gap) if h[0] is not None else out
+            if tf and ph <= edge_ - .04: R[j, i] = min(R[j, i], max(skin + .007, roof(a, ph) - (.014 if far else .010)))
     return dict(t=nt, p=np_, max=most, r=[round(float(x), 3) for x in R.ravel()])
 def hat(*names):
     def deco(fn):
@@ -86,8 +90,9 @@ def hat(*names):
                 if q > 1 and far: k = [i for i, a in enumerate(m.a) if a[0] not in far]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]
                 if q: m = orient(slim(m, b))
                 if q > 1 and "lift" in o: m = lift_off(B, m, o["lift"])
+                elif q > 1: m = lift_off(B, m, .028, it=8, only=lambda p: (lambda d, a: math.acos(max(-1, min(1, d[1] / np.linalg.norm(d)))) < B.ph_of(a, line(a)) - .02)(p - B.SC, math.atan2(p[0] - B.SC[0], p[2] - B.SC[2])))
                 o.pop("lift", 0)
-                return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, **soft), **meta), **o)
+                return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, final=m, far=q > 1, **soft), **meta), **o)
             PARTS["hat:" + n] = go; OWNER["hat:" + n] = fn.__module__
         return fn
     return deco
@@ -340,8 +345,8 @@ def hardhat(B, q, id):
         ph = B.ph_of(t, ln(t)) * s; x = abs(math.sin(ph) * math.sin(t)); z = math.sin(ph) * math.cos(t); return so(t, s) + (.016 * smooth(.125, .060, x) + .010 * gauss(x - .33, .070)) * smooth(.92, .70, s) * (1 if not q else .8)
     cloth(m, B, T, ln, off, [.12, .25, .38, .50, .62, .74, .87, 1.0] if not q else [.22, .45, .70, 1.0]); inner = m.copy(); S = Seat(B, ln, lambda t: so(t, 1)); lip = lambda t: .030 + .100 * smooth(1.05, .15, abs(tw(t))); dr = lambda t: -.006 - .030 * smooth(1.0, .1, abs(tw(t)))
     turn(m, S, T, [(1, 0, 0), lambda t: (1, dr(t) * .4, lip(t) * .5), lambda t: (1, dr(t), lip(t)), lambda t: (1, dr(t) - .010, lip(t) - .002), lambda t: (1, dr(t) * .4 - .012, lip(t) * .4), (1, -.004, -.012)] if not q else [(1, 0, 0), lambda t: (1, dr(t), lip(t)), lambda t: (1, dr(t) - .010, lip(t) - .002), (1, -.004, -.012)], reg="flat", tone=[1, 1, .9, .8, .75] if not q else [1, .9, .78])
-    hb = edge(.735, .628, .50); R = [m.ring([B.on_head(t, hb(t) + y, d) for t in round_(20)], "head") for y, d in ((.055, .020), (0, .022), (-.004, .012), (.03, .010))]; [m.bridge(a, b, slot="dark", reg="cuff") for a, b in zip(R, R[1:] if not q else R[1:2])]
-    if not q: p = B.on_head(pi, hb(pi) + .020, .024); disc(m, p, unit((p - B.SC) * V3(1, 0, 1)), V3(0, 1, 0), .036, "dark", 10, .022)
+    hb = edge(.735, .628, .50); R = [m.ring([B.on_head(t, hb(t) + y, d) for t in round_(20)], "head") for y, d in ((.055, .036), (0, .038), (-.004, .028), (.03, .012))]; [m.bridge(a, b, slot="dark", reg="cuff") for a, b in zip(R, R[1:] if not q else R[1:2])]
+    if not q: p = B.on_head(pi, hb(pi) + .020, .040); disc(m, p, unit((p - B.SC) * V3(1, 0, 1)), V3(0, 1, 0), .036, "dark", 10, .022)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["plain", .30], "dark": ["plain", .55]}))
 @hat("helmet")
 def helmet(B, q, id):
@@ -423,7 +428,7 @@ def turban(B, q, id):
 class Drape:
     """Cloth that falls from the head over the neck and lies on the shoulders (hijab, hood). Columns stand round the head; in front they leave
     the face free: an oval from the height `top` to `low`, `te` wide to each side."""
-    AX = -.01
+    AX, back = -.01, 4.86      # back: the hem does not hang lower than this behind the shoulders
     def __init__(s, B, te, top, low, mid=.36, n=(5, 11)):
         a, b = n; s.B, s.te, s.top, s.low, s.mid = B, te, top, low, mid; f = [te * math.sin(pi / 2 * i / a) for i in range(a + 1)]; r = [lerp(te, pi, (i + 1) / b) for i in range(b)]; s.T = f + r + [TAU - x for x in r[:-1][::-1]] + [TAU - x for x in f[1:][::-1]]
     def oval(s, t): return math.sqrt(max(0, 1 - (abs(tw(t)) / s.te) ** 2))
@@ -461,8 +466,8 @@ class Drape:
         """Rows of points from `start` (a list, one per column) down to the shoulders: end(t) = how far out it ends, off = how far over the skin."""
         out = []
         E = []
-        for t in s.T: r = end(t); E.append((r, s.ground(t, r) + off))
-        for _ in range(3): E = [((E[i - 1][0] + 2 * E[i][0] + E[(i + 1) % len(E)][0]) / 4, max(E[i][1], (E[i - 1][1] + 2 * E[i][1] + E[(i + 1) % len(E)][1]) / 4)) for i in range(len(E))]
+        for t in s.T: r = end(t); E.append((r, max(s.ground(t, r) + off, s.back - .04 * smooth(.6, 1, -math.cos(t))) if math.cos(t) < .2 else s.ground(t, r) + off))
+        for _ in range(4): E = [((E[i - 1][0] + 2 * E[i][0] + E[(i + 1) % len(E)][0]) / 4, max(E[i][1], (E[i - 1][1] + 2 * E[i][1] + E[(i + 1) % len(E)][1]) / 4)) for i in range(len(E))]
         for k in rows:
             R = []
             for t, p, (r1, y1) in zip(s.T, start, E):
@@ -500,6 +505,7 @@ def hijab(B, q, id):
     pts = spline(pts, [12, 7][q]); N = [unit((p - V3(0, p[1] - .1, D.AX)) * V3(1, 1, 1)) for p in pts]; w_ = lambda k: .040 + .120 * math.sin(pi * min(1, .06 + .94 * k)) ; R = []
     for i, p in enumerate(pts): k = i / (len(pts) - 1); t = unit(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]); s = unit(np.cross(t, N[i])); w = w_(k); prof = ((-.5, -.014), (-.40, .018), (-.12, .010), (.10, .026), (.34, .012), (.5, -.014)) if not q else ((-.5, -.012), (-.2, .018), (.25, .018), (.5, -.014)); R.append(m.ring([p + s * w * a + N[i] * b for a, b in prof], D.wt(p)))
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="hat", reg="cuff")
+    lift_off(B, m, .036, only=lambda p: 5.0 < p[1] < 5.36 and -.45 < p[0] < .10 and p[2] > .04)      # a round jaw reaches lower than the plain one
     return m, dict(lift=.010, inner=m.copy(), line=lambda t: -.1, meta=dict(noears=1, mats={"hat": ["cotton", .82]}))
 @hat("hood")
 def hood(B, q, id):
@@ -660,6 +666,7 @@ def check(B, want):
         T_, bad = [], []
         for q in range(4):
             m, kw = ALL[id](B, q); T_.append(count(m)); t = m.bvh()
+            if id[:6] == "shoes:": import clothes_shoes; x = clothes_shoes.poke(B, q, m); bad += [f"L{q}: {x[0]} points {x[1]} through the jeans"] if x[0] else []
             for F in pieces(m):
                 g, b = votes(m, [m.f[k] for k in F], t)
                 if b > g * .55 and len(F) > 3: bad.append(f"L{q}:{m.a[F[0]][0]} {len(F)}f {b / max(g + b, 1e-9):.2f} at " + ",".join(f"{x:.2f}" for x in np.mean([m.v[i] for k in F for i in m.f[k]], axis=0)))

@@ -1,0 +1,12 @@
+{
+ "id": "1798009485",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "qA",
+  "hat:beanie,hat:bobble,hat:cap,hat:capback,hat:beret,hat:bucket,hat:sunhat,hat:fedora",
+  "who=woman,man",
+  "turn=30,200",
+  "q=3"
+ ]
+}
