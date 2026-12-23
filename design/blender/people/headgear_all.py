@@ -82,6 +82,8 @@ def hat(*names):
                 _BODY[0] = B; m, o = fn(B, min(q, 1), n); o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); SEATS["hat:" + n] = line; b = BUDGET["hat"][q]
                 if q < 2 and count(m) > b: print(f"  hat:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
+                far = o.pop("far", ())      # small things that are left out from afar
+                if q > 1 and far: k = [i for i, a in enumerate(m.a) if a[0] not in far]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]
                 if q: m = orient(slim(m, b))
                 if q > 1 and "lift" in o: m = lift_off(B, m, o["lift"])
                 o.pop("lift", 0)
@@ -517,7 +519,7 @@ def hood(B, q, id):
         i = min(range(k), key=lambda i: abs(P[i][0] - s * .10) + 9 * (P[i][1] > 5.3)); a = P[i] + V3(0, -.03, .045); Q = [a]
         for y in (.10, .22, .34 + .03 * s): z = on_mesh_z(m, a[0] + s * .02, a[1] - y); Q.append(V3(a[0] + s * .02, a[1] - y, max(z + .012, .1)))
         P_ = spline(Q, [7, 4][q]); tube(P_, .0095, [5, 3][q], m=m, w=lambda p: D.wt(p), slot="white", reg="flat"); d = unit(P_[-1] - P_[-2]); tube([P_[-1], P_[-1] + d * .045], .013, [6, 3][q], m=m, w=lambda p: D.wt(p), slot="metal", reg="flat")
-    return m, dict(lift=.030, inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.052), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
+    return m, dict(lift=.030, far=("white", "metal"), inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.052), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
 def near_mesh(t, p, c):
     """Nearest point of a mesh, the normal there away from c, distance."""
     a, n, i, d = t.find_nearest(Vector(p)); a, n = np.array(a), np.array(n); return a, (n if np.dot(n, a - c) > 0 else -n), d, i
