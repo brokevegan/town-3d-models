@@ -843,7 +843,7 @@ def headphones(B, q):
 def shawl(B, q):
     """A large shawl round the shoulders: point down the back, ends laid over each other in front and held by a brooch, fringes all round."""
     if q == 3: return None
-    s = Neck(B, q); n, r = [(24, 8), (14, 4), (12, 3)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2); A_ = B.arm(.60, e)
+    s = Neck(B, q); n, r = [(24, 8), (18, 5), (12, 3)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2); A_ = B.arm(.60, e)
     def over_arm(t): c = math.cos(t) / .5; f = max(-1.2, min(1.2, c)) * 48 / 45 % 8; i = int(f); return lerp(A_[i % 8], A_[(i + 1) % 8], f - i) * V3(1 if math.sin(t) > 0 else -1, 1, 1)
     for j in range(r + 1):
         v = j / r; v += .055 * math.sin(TAU * v) * (q == 0); row = []
@@ -851,9 +851,9 @@ def shawl(B, q):
             t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(2.0, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, max(-1, min(1, 1.42 * math.cos(t))) * R_[2] - .03), over_arm(t), smooth(.52, .99, wx)) + V3(0, .26 * gauss(wx - .80, .115), 0); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
     sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax((5, 3, 3)[q], .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.80))({key3(sm.v[i]) for i in R[-1]} if q < 2 else set())); B.lift(sm, e - .02, REG); (sm.relax(5, .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.76) and abs(p[0]) > .36)({key3(sm.v[i]) for i in R[-1]})), B.lift(sm, e - (.036, .016, 0)[q], REG)) if q < 2 else None
-    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.080, .124, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0) + (.056, .076, .05)[q] * gauss(abs(p[0]) - .28, .17) * gauss(dn(p[1]) - 4.10, .15) * (p[2] > 0) - .058 * gauss(p[0], .42) * max(gauss(dn(p[1]) - 4.12, .34), 1.75 * gauss(dn(p[1]) - 4.46, .16)) * (p[2] < 0) + .080 * (q == 1) * gauss(abs(p[0]) - .28, .16) * gauss(dn(p[1]) - 4.20, .15) * (p[2] > 0) + (.060, .05, 0)[q] * gauss(abs(p[0]) - .45, .18) * gauss(dn(p[1]) - 4.60, .18) * (p[2] > 0))
+    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.080, .124, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0) + (.056, .076, .05)[q] * gauss(abs(p[0]) - .28, .17) * gauss(dn(p[1]) - 4.10, .15) * (p[2] > 0) - .058 * gauss(p[0], .42) * max(gauss(dn(p[1]) - 4.12, .34), 1.75 * gauss(dn(p[1]) - 4.46, .16)) * (p[2] < 0) + .080 * (q == 1) * gauss(abs(p[0]) - .34, .20) * gauss(dn(p[1]) - 4.18, .18) * (p[2] > 0) + (.060, .05, 0)[q] * gauss(abs(p[0]) - .45, .18) * gauss(dn(p[1]) - 4.60, .18) * (p[2] > 0))
     for i, p in enumerate(sm.v): # an arm that swings forward or back pushes the jacket's shoulder out
-        f = (.060, .066, .02)[q] * max(gauss(abs(p[0]) - .52, .15) * gauss(dn(p[1]) - 4.66, .15) * (p[2] > 0), .7 * gauss(abs(p[0]) - .60, .14) * gauss(dn(p[1]) - 4.34, .15) * (p[2] < 0))
+        f = (.078, .066, .02)[q] * max(gauss(abs(p[0]) - .52, .15) * gauss(dn(p[1]) - 4.66, .15) * (p[2] > 0), .7 * gauss(abs(p[0]) - .60, .14) * gauss(dn(p[1]) - 4.34, .15) * (p[2] < 0))
         if f > .004: sm.v[i] = p + B.near(p, REG)[1] * f
     for _ in range(4 if q else 3): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
