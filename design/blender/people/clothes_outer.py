@@ -830,8 +830,8 @@ def tape(B, q):
     return s.m, nopts({"neck": ["plain", .55]})
 
 # ---------- tools: pictures and checks ----------
-WHO = {"child": dict(kid=1, fem=.25), "woman": dict(fem=1), "heavy": dict(masc=1, heavy=.9), "man": dict(masc=1), "old": dict(fem=1, elder=1), "mean": {}, "teen": dict(kid=.42, fem=.68)}
-FACE = {"child": ("#F0C4A0", "#C08A48", "side", "round"), "woman": ("#E9B48C", "#5A3520", "shoulder", "heart"), "heavy": ("#E6B090", "#8A8078", "side", "jowl"), "man": ("#7A4A30", "#1C1412", "side", "square"), "old": ("#EFCDB2", "#D8D4CC", "shoulder", "soft"), "mean": ("#E2B68E", "#15110F", "side", "oval"), "teen": ("#C98A62", "#3A1E16", "shoulder", "round")}
+WHO = {"child": dict(kid=1, fem=.25), "woman": dict(fem=1), "heavy": dict(masc=1, heavy=.9), "man": dict(masc=1), "old": dict(fem=1, elder=1), "oldman": dict(masc=1, elder=1), "slim": dict(masc=1, slim=.8), "mean": {}, "teen": dict(kid=.42, fem=.68)}
+FACE = {"child": ("#F0C4A0", "#C08A48", "side", "round"), "woman": ("#E9B48C", "#5A3520", "shoulder", "heart"), "heavy": ("#E6B090", "#8A8078", "side", "jowl"), "man": ("#7A4A30", "#1C1412", "side", "square"), "old": ("#EFCDB2", "#D8D4CC", "shoulder", "soft"), "oldman": ("#E9BE9C", "#C9C4BC", "side", "soft"), "slim": ("#E2B68E", "#15110F", "side", "oval"), "mean": ("#E2B68E", "#15110F", "side", "oval"), "teen": ("#C98A62", "#3A1E16", "shoulder", "round")}
 PAL = dict(sole="#EFE8DA", metal="#C9CDD6", white="#FBF8F1", dark="#3A3340", leather="#8C5A34", wood="#B9854F", red="#C93A3A", green="#3B8F55", blue="#2F6BD0", steel="#AEB6C2", straw="#DDBB66", glass="#DDEBF2", cream="#F6EBD2", gold="#E8B437", black="#26232B", apron="#FAF6EC", yellow="#F2C230", button="#EFE9DC", top="#F0EBE0", bottom="#46597A", bottom2="#36455F", shoes="#6A4A34", shoes2="#8a6a54", teeth="#F4EEE2", eye="#F4F0EA", lash="#241814", maw="#702828", acc="#F2B33D")
 OWN = dict(cardigan="#E59A0C", longcardigan="#8E5BD0", blazer="#34406B", denim="#5B84B5", leather="#3A2E2E", bomber="#5D7A4A", puffer="#F0642E", raincoat="#F2C230", coat="#A8703C", waistcoat="#4A4458", puffervest="#2F5D62", fleece="#0FA08F", uniform="#27407A", apron="#3BA55D", halfapron="#2A2A30", labcoat="#FAFAF7", smock="#C9D6E8", hivis="#E8E23A", robe="#9B6BD0", scarf="#D94848", knitscarf="#E59A0C", neckerchief="#E0457F", bowtie="#D94848", tie="#34406B", lanyard="#2F7BEA", stethoscope="#4A4458", headphones_neck="#4A4458", shawl="#8E5BD0", whistle="#C9CDD6", tape="#F2D24B")
 def family():
@@ -851,9 +851,9 @@ def posed(B, P, Wt, mix, spec, face=None):
     P = B.shaped(P, Wt, mix, face); Wt = np.asarray(Wt); L, hp, e = clip_pose(spec); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
     for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
     out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
-def slim(m):
+def slim(m, q=0):
     """figure.js draws what lies under a jacket a little nearer to the body (`under`)."""
-    m.orient(); return np.array(m.v) - m.normals() * np.array([.028, 0, .028]) if m.f else np.array(m.v)
+    m.orient(); return np.array(m.v) - m.normals() * (np.array([1, 0, 1]) * (.028 if q < 2 else .055)) if m.f else np.array(m.v)
 def without(m, skip):
     """The mesh without the groups that a layer over it hides (as figure.js does it)."""
     o = Mesh(); keep = [i for i, a in enumerate(m.a) if not any((a[2][:3] == "arm" if k == "arm" else a[2] == k) for k in skip)]; o.v, o.w = m.v, m.w; o.f = [m.f[i] for i in keep]; o.a = [m.a[i] for i in keep]; return o
@@ -893,7 +893,7 @@ def look(B, name, want, opt):
                     sty = n[:6] == "style:"; m, kw = part_(n, 2 if sty else q) or (Mesh(), {}); sl, id = n.split(":"); own = OWN.get(id, "#8A6A5A"); c2 = dict(cols); m = without(m, {k for o in order.get(sl, ()) for k in cov.get(o, ())}); o = hx(own); two = to(o * .78 if lum(o) > .6 else o + (1 - o) * .22)
                     if sl in ("jacket", "neck"): c2[sl] = own; c2[sl + "2"] = two
                     if sl == "neck": c2["neck"] = own
-                    if len(m.f): obs.append(draw(posed(B, slim(m) if sl == "top" and "jacket" in cov else np.array(m.v), m.w, mix, spec, face), m, c2, kw.get("meta", {}).get("mats", {})))
+                    if len(m.f): obs.append(draw(posed(B, slim(m, q) if sl == "top" and "jacket" in cov else np.array(m.v), m.w, mix, spec, face), m, c2, kw.get("meta", {}).get("mats", {})))
                 hd = posed(B, np.array([B.SC]), [W(head=1)], mix, spec)[0]; tgt, dist, wide = {"legs": (V3(0, 1.45, 0), 10.0, 3.4), "body": (V3(hd[0] * .5, hd[1] * .52, hd[2] * .5), 16.0, hd[1] * 1.16), "torso": (V3(hd[0], hd[1] * .72, hd[2] * .7), 10.0, 2.9), "bust": (hd - V3(0, .62, 0), 8.0, 2.0)}[near]; wide *= float(opt.get("zoom", 1)); cam.angle = 2 * math.atan(max(1, W_ / H_) * wide / 2 / dist)
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(float(opt.get("up", 6))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); so.rotation_euler = (math.radians(50), 0, math.radians(38) + r)

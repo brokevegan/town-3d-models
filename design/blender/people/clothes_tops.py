@@ -43,9 +43,10 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
         for sd in (1, -1):
             I = [i for i in armpoints(m) if m.v[i][0] * sd > 0 and arm_at(m.v[i])[0] > sl - .24]; c = np.mean([m.w[i] for i in I], axis=0)
             for i in I: m.w[i] = wmix(m.w[i], c, 1 if i in ends else .6)
+    m.tucked = tuck
     if tuck and q < 2:
         for i, p in enumerate(m.v):
-            if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, .004)
+            if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, .003)
     return m
 def armpoints(m): return sorted({i for f, a in zip(m.f, m.a) if a[2][:3] == "arm" for i in f})
 def crumple(m, places, seed=0.0, sl=None, back=True, hem=3.0):
@@ -79,13 +80,14 @@ def fill(m, times=3):
     return m
 def room(m, least=.012, arm=None, times=2):
     """No face of the cloth cuts through the skin between its points. arm: only the sleeves, and there with more room (the app has no skin under the rest)."""
-    B = shell.now[0]; at = lambda p, a: B.near(p, (a[2], "hand" + a[2][3:]) if a[2] in ("armL", "armR") else SKIN)
+    B = shell.now[0]; tucked = getattr(m, "tucked", False); at = lambda p, a: B.near(p, (a[2], "hand" + a[2][3:]) if a[2] in ("armL", "armR") else SKIN)
     for _ in range(times):
         push = {}
         for f, a in zip(m.f, m.a):
             sl = a[2][:3] == "arm"
             if a[0] == "skin" or a[2] in ("skirt", "under_") or arm and not sl: continue
             h = arm if arm else least; X = [m.v[i] for i in f]
+            if tucked and not sl and min(p[1] for p in X) < up(3.43): continue      # inside the trousers it lies on the skin
             for c, ix in [(np.mean(X, axis=0), f)] + ([((X[k] + X[k - 1]) / 2, (f[k], f[k - 1])) for k in range(len(f))] if arm else []):
                 d = at(c, a)[2]
                 if d < h:
@@ -741,7 +743,8 @@ def peter(B, q):
     if q < 2: cut(m, dip(B, .250, .075, .060))
     tr = m.bvh(); wide_ = lambda a: wide(a) * (1 - .22 * gauss(fr(a) - 1.55, .5))
     for k, o, h in ((-.045, .008, 0), (.0, .042, .024), (.35, .040, .034), (.72, .036, .030), (.97, .030, .027), (1.0, .016, .002)) if q == 0 else ((-.03, .030, .010), (.4, .040, .022), (1.0, .030 + FAR[q], .016 + FAR[q] * .8)): P = [down(B, a, k * wide_(a) if k > 0 else k, o) for a in A]; P = P if k < 0 else outside(tr, P, h); R.append(m.ring(P, wt(B, P)))
-    for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="top2", reg="collar")
+    n0 = len(m.f); [m.bridge(a, b, closed=False, slot="top2", reg="collar") for a, b in zip(R, R[1:])]
+    m.a = [(*t[:2], "under") if i >= n0 and abs(np.mean([m.v[j][0] for j in f])) > .25 else t for i, (f, t) in enumerate(zip(m.f, m.a))]      # a jacket hides it beside the neck
     if q < 2: placket(m, B, q, pit(B) - .03, up(3.50), .058, 0)
     if q < 2: buttons(m, B, np.linspace(pit(B) - .06, up(3.62), 6), 0, .021, q=q)
     return done(m, TRUNK + ("uparmA",), covers=())
