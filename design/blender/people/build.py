@@ -64,7 +64,7 @@ def build_body():
 
 def far_head(tree, hv, hf, nk, rim, lv):
     """The head for people further away: a clean grid laid over the real one, its rows on brow, eyes, nose, mouth and chin. (Leaving points out of the fine net folds the lids and lips.)"""
-    C = base.head_at((0, .50, .02)); pi = math.pi
+    import base; C = base.head_at((0, .50, .02)); pi = math.pi
     T = [0, .10, .24, .40, .60, .85, 1.15, 1.45, 1.80, 2.25, 2.70] if lv == 2 else [0, .22, .52, .95, 1.50, 2.25]; T = T + [pi] + [2 * pi - t for t in T[:0:-1]]
     F = [(.45, .45), (.80, .85), (None, .600, 1.15), (None, .520, 1.36), (None, .440, 1.55), (None, .345, 1.72), (None, .300, 1.84), (None, .255, 1.94), (None, .205, 2.04), (None, .135, 2.16), (None, .030, 2.30)] if lv == 2 else [(.60, .60), (None, .600, 1.10), (None, .470, 1.45), (None, .310, 1.75), (None, .205, 2.00), (None, .040, 2.25)]
     ang = np.arctan2(rim[:, 0], rim[:, 2] - C[2]); o = np.argsort(ang); m = Mesh(); I = []
