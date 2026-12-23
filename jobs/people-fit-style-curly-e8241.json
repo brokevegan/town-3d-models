@@ -1,0 +1,7 @@
+{
+ "id": "1798019226",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "style:curly"
+ ]
+}
