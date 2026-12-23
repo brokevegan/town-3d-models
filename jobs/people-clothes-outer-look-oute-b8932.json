@@ -1,0 +1,13 @@
+{
+ "id": "1798013382",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-b5",
+  "jacket:robe,jacket:apron,jacket:halfapron",
+  "near=body",
+  "px=1.15",
+  "who=woman,man",
+  "turn=25,160"
+ ]
+}
