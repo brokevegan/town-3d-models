@@ -1,0 +1,36 @@
+people ready 26.0
+jog: legs too short 0.000, seam 9.0 (inside 18.8) degrees, quickest toeL 564 degrees a second at 0.20, v 10.9
+   woman: lowest -0.016, standing soles slide 0.09, at worst 3.52 a second (1 and 34 %)
+   man: lowest -0.064, standing soles slide 0.23, at worst 16.94 a second (2 and 147 %)
+   kid: lowest -0.013, standing soles slide 0.20, at worst 12.53 a second (2 and 146 %)
+   heavy: lowest -0.073, standing soles slide 0.20, at worst 16.94 a second (2 and 147 %)
+   old: lowest -0.028, standing soles slide 0.19, at worst 11.13 a second (2 and 111 %), arm 0.09 in the body (0.12 L x0.60 y2.8 z0.1)
+   tall: lowest -0.068, standing soles slide 0.22, at worst 16.94 a second (2 and 147 %)
+run: legs too short 0.000, seam 10.7 (inside 27.8) degrees, quickest toeL 835 degrees a second at 0.14, v 17.3
+   woman: lowest -0.027, standing soles slide 0.46, at worst 24.83 a second (3 and 153 %), arm 0.06 in the body (0.67 R x-0.56 y3.0 z0.1)
+   man: lowest -0.068, standing soles slide 0.37, at worst 27.93 a second (2 and 152 %)
+   kid: lowest -0.024, standing soles slide 0.38, at worst 20.74 a second (3 and 152 %)
+   heavy: lowest -0.078, standing soles slide 0.42, at worst 27.92 a second (2 and 152 %)
+   old: lowest -0.043, standing soles slide 0.36, at worst 24.66 a second (2 and 155 %), arm 0.13 in the body (0.17 L x0.56 y3.0 z0.0)
+   tall: lowest -0.072, standing soles slide 0.38, at worst 27.92 a second (2 and 152 %)
+walk_hurry: legs too short 0.000, seam 10.1 (inside 16.7) degrees, quickest toeR 502 degrees a second at 0.12, v 6.4
+   woman: lowest -0.025, standing soles slide 0.17, at worst 2.20 a second (3 and 37 %), arm 0.03 in the body (0.92 L x0.58 y2.9 z0.2)
+   man: lowest -0.083, standing soles slide 0.25, at worst 4.16 a second (4 and 61 %)
+   kid: lowest -0.026, standing soles slide 0.23, at worst 1.70 a second (5 and 34 %)
+   heavy: lowest -0.095, standing soles slide 0.24, at worst 4.67 a second (4 and 69 %), arm 0.04 in the body (0.38 R x-0.64 y3.1 z0.5)
+   old: lowest -0.050, standing soles slide 0.22, at worst 2.55 a second (4 and 43 %), arm 0.07 in the body (0.92 L x0.58 y2.9 z0.1)
+   tall: lowest -0.088, standing soles slide 0.24, at worst 4.27 a second (4 and 63 %)
+cheer: legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreL 713 degrees a second at 0.26
+   woman: lowest -0.041, standing soles slide 0.07, at worst 0.20 a second
+   man: lowest -0.059, standing soles slide 0.08, at worst 0.23 a second
+   kid: lowest -0.035, standing soles slide 0.06, at worst 0.17 a second
+   heavy: lowest -0.069, standing soles slide 0.08, at worst 0.43 a second
+   old: lowest -0.064, standing soles slide 0.14, at worst 0.49 a second, arm 0.08 in the body (0.96 L x0.63 y3.3 z0.0)
+   tall: lowest -0.063, standing soles slide 0.08, at worst 0.31 a second
+time 45.9
+01:36.744  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-h1.jpg'
+picture moves-h1.jpg 1360 2410
+time 92.3
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
