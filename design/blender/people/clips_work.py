@@ -38,14 +38,28 @@ def smin(a, b, s=.03): return (a + b - math.sqrt((a - b) ** 2 + s * s)) / 2
 def _fore(at, pole, clav):
     """How the forearm lies, exactly as rig.solve finds it for an upright chest."""
     r = at - SH; Rc = rz(.42 * smooth(-.1, 1.0, r[1]) + clav[0]) @ ry(-.22 * smooth(.2, 1.0, r[2]) - clav[1]); S = J["clavL"] + Rc @ (SH - J["clavL"]); E, T, h, e = two_bone(S, at, UPPER, FORE, pole); return frame(T - E, h) @ _FA, E
+class Thumb(float):
+    """The thumb with three turns of its own (the same helper as in clips_moves.py): rig.solve asks for -c * .5, -c * .6 and c * .55 and gets exactly these three."""
+    def __new__(cls, a, b, g): s = super().__new__(cls, g / .55); s.t = (float(a), float(b), float(g)); return s
+    def __mul__(s, k): return s.t[2]
+    def __neg__(s): return _Neg(s.t)
+class _Neg:
+    def __init__(s, t): s.t = t
+    def __mul__(s, k): return s.t[0] if k == .5 else s.t[1]
+raw = lambda c: c if isinstance(c, Thumb) else Thumb(-.5 * c, -.6 * c, .55 * c)      # as the kit does it: across the palm, round a shaft or against the index finger
+LIES = [(0, -.45, .30, .15), (.34, -.45, .30, .15), (.45, .15, .45, .0), (.72, .21, .25, .03), (1.20, 1.14, -.60, .36), (2, 1.14, -.60, .36)]      # how far the fingers are bent -> where the thumb lies: beside them, on a fist in front of them (values of clips_moves.py)
+def bare(c, bend):
+    """The thumb of a hand that holds nothing: it lies with the fingers. Above .8 it is meant to pinch."""
+    if isinstance(c, Thumb): return c
+    k = smooth(.13, .32, bend) * (1 - smooth(.62, .8, c)); return Thumb(*(lerp(x, float(np.interp(bend, [r[0] for r in LIES], [r[i + 1] for r in LIES])), k) for i, x in enumerate(raw(c).t)))
 def arm(at, pole=(.3, -.4, -1), fing=None, back=None, wrist=(0, 0, 0), curl=.35, index=None, clav=(-.13, 0)):
-    """An arm as 18 numbers that can be mixed: the way from the shoulder to the wrist (direction, length), where the elbow points, the hand against the forearm, fingers, shoulder blade."""
+    """An arm as 20 numbers that can be mixed: the way from the shoulder to the wrist (direction, length), where the elbow points, the hand against the forearm, fingers, shoulder blade."""
     at, pole = np.array(at, float), unit(np.array(pole, float)); c = tuple(curl) if isinstance(curl, tuple) else (curl, curl, curl * .6); ix = index or (c[0] * .82, c[1] * .85); Rf, _ = _fore(at, pole, clav)
     R = Rf.T @ (frame(np.array(fing, float), np.array(back, float)) @ _FH) if fing is not None else axis(ARM_DIR, wrist[2]) @ axis(ARM_H, wrist[0]) @ axis((0, 0, 1), wrist[1]); q = quat(R); d = at - SH
-    return np.r_[unit(d), np.linalg.norm(d), pole, q * (1 if q[3] >= 0 else -1), c, ix, clav]
+    th = bare(c[2], c[0]).t; return np.r_[unit(d), np.linalg.norm(d), pole, q * (1 if q[3] >= 0 else -1), c[:2], th[0], ix, clav, th[1:]]
 def arm_goal(a, b=None):
-    """18 numbers -> what rig.solve wants. b: the same a little earlier: the hand comes after the arm."""
-    b = a if b is None else b; at = SH + unit(a[:3]) * a[3]; pole = unit(a[4:7]); cl = tuple(a[16:18]); Rf, _ = _fore(at, pole, cl); R = Rf @ unq(b[7:11] / np.linalg.norm(b[7:11])); return dict(at=at, pole=pole, fing=R @ ARM_DIR, back=R @ HAND_N, curl=tuple(b[11:14]), index=tuple(b[14:16]), clav=cl)
+    """20 numbers -> what rig.solve wants. b: the same a little earlier: the hand comes after the arm."""
+    b = a if b is None else b; at = SH + unit(a[:3]) * a[3]; pole = unit(a[4:7]); cl = tuple(a[16:18]); Rf, _ = _fore(at, pole, cl); R = Rf @ unq(b[7:11] / np.linalg.norm(b[7:11])); return dict(at=at, pole=pole, fing=R @ ARM_DIR, back=R @ HAND_N, curl=(float(b[11]), float(b[12]), Thumb(b[13], b[18], b[19])), index=tuple(b[14:16]), clav=cl)
 def hung(sw=0.0, ab=.075, flex=.20, inw=.34, **k): return arm(**hang(sw, ab, flex, inw, **k))
 def foot(x=0.0, z=0.0, yaw=.13, y=0.0, pitch=0.0, toe=None, roll=0.0):
     """Where the sole stands (x outwards). pitch > 0 lifts the heel (the ball stays where it is and the toes stay flat), < 0 lifts the toes. toe: bend of the toes in the air."""
@@ -82,7 +96,7 @@ def tl(p, y, z):
 def hw(s, p, fing, palm, at="palm"):
     """A bare hand in the world: its middle ("palm"), its fingertips ("tips") or its fist at p, the fingers pointing to fing, the palm facing palm. -> wrist and turn (written for the left side)."""
     M = V3(1 if s == "L" else -1, 1, 1); R = frame(np.array(fing, float) * M, -np.array(palm, float) * M) @ _FH; return np.r_[np.array(p, float) * M - R @ HANDPT[at], quat(R)]
-OPEN, RELAX, SOFTF, CLOSED, PINCH = (.05, .08, .05, .04, .07), (.30, .36, .22, .24, .30), (.18, .22, .12, .14, .18), (.95, .95, 1.25, .92, .95), (.55, .5, .9, .55, .5)      # fingers, tips, thumb, index finger, its tip
+OPEN, RELAX, SOFTF, CLOSED, PINCH = (.05, .08, .05, .04, .07), (.30, .36, .22, .24, .30), (.18, .22, .12, .14, .18), (1.18, .72, .50, 1.12, .70), (.55, .5, .9, .55, .5)      # fingers, tips, thumb, index finger, its tip
 
 PHI = np.linspace(-pi, pi, 48, endpoint=False)
 def elbow(C, Xc, X, Rh, hint, clav):
@@ -171,7 +185,7 @@ class flow:
             for i, (o, V) in enumerate(P):
                 k = V.get("on" + a, 1.0 if at[i] is not None else 0.0); A = o.get("arm" + a)
                 if at[i] is not None and k > 0:
-                    cl = V.get("clav" + a, s.clav[a]); fg = V["fg" + a] if not ((mine and key in V) or (second and "h" + a not in V)) else (*g["fg"][0], *g["fg"][1]) if mine else (*PR.GRIP[s.grab.get("grip", "fist")][0], *PR.GRIP[s.grab.get("grip", "fist")][1]); p = unit(poles[i]); W_ = arm(at[i], p, Rs[i][0] @ AD, Rs[i][0] @ HAND_N, curl=tuple(fg[:3]), index=tuple(fg[3:5]), clav=cl)
+                    cl = V.get("clav" + a, s.clav[a]); own = (mine and key in V) or (second and "h" + a not in V); fg = V["fg" + a] if not own else (*g["fg"][0], *g["fg"][1]) if mine else (*PR.GRIP[s.grab.get("grip", "fist")][0], *PR.GRIP[s.grab.get("grip", "fist")][1]); p = unit(poles[i]); W_ = arm(at[i], p, Rs[i][0] @ AD, Rs[i][0] @ HAND_N, curl=(fg[0], fg[1], raw(fg[2]) if own else fg[2]), index=tuple(fg[3:5]), clav=cl)
                     tw, fl, dv = bends(at[i], p, Rs[i][0], cl); tr.append((i / N, k, tw, fl, dv, Rs[i][1], psis[i] if psis is not None else 0, p)); worst = [max(w, (abs(x), i / N)) if k > .8 else w for w, x in zip(worst, (tw, fl, dv, Rs[i][1]))]
                     if k < 1:
                         A = np.array(A, float); W_[7:11] *= 1 if np.dot(W_[7:11], A[7:11]) >= 0 else -1; A = A * (1 - k) + W_ * k
@@ -225,7 +239,7 @@ class act(flow):
     def moment(s, p):
         if s.C is None: s.curves()
         i = min(round(p * s.N), s.N); C = s.C; at = lambda c, back=0: C[c][(i - back) % s.N if s.loop else max(i - back, 0)]; o = {c: tuple(at(c)) for c in ("hipsR", "spine", "chest", "neck", "head", "tail")}; h = round(HAND * s.RATE)
-        for a in "LR": o["foot" + a] = foot_goal(at("foot" + a)); A = at("arm" + a).copy(); B = at("arm" + a, h); q = B[7:11] * (1 if np.dot(A[7:11], B[7:11]) >= 0 else -1); A[7:11] = q; A[11:16] = B[11:16]; o["arm" + a] = A
+        for a in "LR": o["foot" + a] = foot_goal(at("foot" + a)); A = at("arm" + a).copy(); B = at("arm" + a, h); q = B[7:11] * (1 if np.dot(A[7:11], B[7:11]) >= 0 else -1); A[7:11] = q; A[11:16] = B[11:16]; A[18:] = B[18:]; o["arm" + a] = A
         n = max(1, round(s.dur / 2.4)) * s.breath; br = sin(tau * n * p); o["chest"] = (o["chest"][0] - .012 * br, *o["chest"][1:]); o["spine"] = (o["spine"][0] - .006 * br, *o["spine"][1:]); x, y, z = at("hips"); o["hips"] = (x, smin(fit(x, z, o["hipsR"], o["footL"], o["footR"]), y + .012), z); V = {}
         for c in C:
             if c in o or c in ("hips", "footL", "footR"): continue
@@ -380,7 +394,7 @@ CARRY_T, CARRY_V = 1.18, 3.35
 def carrying(p):
     """A load in front of the body: short soft steps, the back leans against the weight, the trunk stays quiet."""
     o = gait(p, CARRY_V, CARRY_T, stance=.65, lift=.24, width=-.10, y=-.185, bob=.045, ahead=.46, yaw=.07, roll=.045, sway=.085, lean=-.06, twist=.02, strike=-.22, push=.62, headb=.4); b = cos(tau * 2 * (p - .40))
-    for s in "LR": d = PR._front(p); o["arm" + s] = arm(**{**d, "at": d["at"] + V3(0, .025 * b, 0), "clav": (.02 - .02 * b, 0)})
+    for s in "LR": d = PR._front(p); o["arm" + s] = arm(**{**d, "at": d["at"] + V3(0, .025 * b, 0), "clav": (.02 - .02 * b, 0), "curl": (*d["curl"][:2], raw(d["curl"][2]))})
     return o, {}
 flow("carry", CARRY_T, carrying, fps=24, v=CARRY_V)
 PUSH_T, PUSH_V = 1.24, 3.5
@@ -486,7 +500,7 @@ def look(P, names, o):
     for ci, (c, w, r) in enumerate(cells):
         ri, co = divmod(ci, per); at = baked(c)[0]; loop = CLIPS[c]["loop"]; S = P.shape(w); skin, hc, top, bot, sho, sty = DRESS[w]; col = {"skin": skin, "eye": "#F4F0EA", "top": top, "top2": top, "bottom": bot, "bottom2": bot, "shoes": sho, "shoes2": sho, "sole": "#EFE8DA", "button": "#EFE9DC", "white": "#FBF8F1", "gold": "#E8B437", "hair": hc}; R = ry(math.radians(-r)); hh = [sty] + [x for x in o.get("beard", "").split(",") if x]; id = tool_of(c, o); meta = CLIPS[c]["meta"]; aids = CLIPS[c]["fn"].aids if o.get("aid", "1") == "1" and isinstance(CLIPS[c]["fn"], flow) else (); x00 = co * (n * cw + gap)
         for k in range(n):
-            ph = float(o["at"].split(",")[ci // (len(who) * len(turns))]) if "at" in o else t0 + (t1 - t0) * (k / n if loop and t1 - t0 >= 1 else k / max(1, n - 1)); L_, hp_ = at(ph); c2 = float(o.get("thumb", 9)); L_.update({} if c2 == 9 else {"thumbR": MX @ axis(ARM_DIR, -c2 * .5) @ axis((0, 0, 1), -c2 * .6) @ axis(HAND_N, c2 * .55) @ MX}); G, X = P.bones(w, L_, hp_); D = [(P.skin(w, G, X, S["P"], P.body.w), P.body.f, [col.get(a[0], hc) for a in P.body.a])] + [(P.skin(w, G, X, S["H"][h], P.hair[h].w), P.hair[h].f, [col.get(a[0], hc) for a in P.hair[h].a]) for h in hh]
+            ph = float(o["at"].split(",")[ci // (len(who) * len(turns))]) if "at" in o else t0 + (t1 - t0) * (k / n if loop and t1 - t0 >= 1 else k / max(1, n - 1)); G, X = P.bones(w, *at(ph)); D = [(P.skin(w, G, X, S["P"], P.body.w), P.body.f, [col.get(a[0], hc) for a in P.body.a])] + [(P.skin(w, G, X, S["H"][h], P.hair[h].w), P.hair[h].f, [col.get(a[0], hc) for a in P.hair[h].a]) for h in hh]
             D += [(q, kt.f, [PR.PAL[a[0]][0] for a in kt.a]) for kt, q in holds(id, G, X, meta, o.get("plain") == "1")]
             for b in aids: m = PR.box((0, 0, 0), b[1], .04); D.append((np.array(m.v) * 1.0 + np.array(b[0]), m.f, [b[2]] * len(m.f)))
             for pts, f, cl in D:
