@@ -1,9 +1,10 @@
 {
  "name": "people-props-all-check-poses-5ca96",
- "id": "1797997999",
- "exit": 1,
- "seconds": 44,
+ "id": "1797998299",
+ "exit": 0,
+ "seconds": 43,
  "files": [
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-clips_props.bin"
  ]
 }
