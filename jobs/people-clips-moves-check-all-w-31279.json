@@ -1,0 +1,9 @@
+{
+ "id": "1798045803",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "check",
+  "all",
+  "who=woman,man,kid,heavy,old,tall"
+ ]
+}
