@@ -402,7 +402,7 @@ def fernsehturm(k):
     C = "#CFC9BE"; k.lathe([(.50, 0), (.30, 1.2), (.22, 4), (.17, 9)], C, 22, surf="plaster", cap=False, keep=True); k.lathe([(.17, 8.6), (.62, 9.0), (.80, 9.3), (.80, 9.5), (.62, 9.7), (.62, 9.95), (.46, 10.1), (.46, 10.35), (.14, 10.5)], C, 30, surf="plaster", cap=False, keep=True)
     with k.having(finish="glass"): k.lathe([(.815, 9.32), (.815, 9.48)], "#4A5A66", 30, cap=False, keep=True); k.lathe([(.635, 9.74), (.635, 9.90)], "#4A5A66", 30, cap=False, keep=True)
     for i in range(6): k.lathe([(.09 - i * .011, 10.5 + i * .5), (.085 - i * .011, 11.0 + i * .5)], RED if i % 2 else WHITE, 14, cap=False, keep=True)
-@prop("burg", 5, 3, lods=(2,), view="front", ground=False)
+@prop("burg", 5, 3, lods=(1,), view="hill", ground=False)
 def burg(k):
     """A castle on its rock: a curtain wall with a gatehouse and two round towers, behind it the great hall, the keep and a stair turret."""
     st, pl, RT, SL = "#FFF3DA", "#F4E6C8", "#A2583F", "#5F7288"
@@ -415,14 +415,16 @@ def burg(k):
     # the curtain wall
     k.box(4.4, 1.35, .22, st, 0, .30, 1.0, surf="stonewall", keep=True, b=0); teeth(-2.2, 2.2, 1.65, 1.06); tower(-2.2, .95, .40, .1, 2.15, .95); tower(2.2, .95, .44, .1, 2.45, 1.10)
     # the gatehouse
-    k.box(.92, 1.95, .50, st, .30, .30, 1.12, surf="stonewall", keep=True, b=0); teeth(-.20, .80, 2.25, 1.35, h=.18, w=.16, step=.28)
+    for i in range(3): k.box(.92, .65, .50, st, .30, .30 + .65 * i, 1.12, surf="stonewall", keep=True, b=0)      # (in courses: a block that is higher than wide would get upright stones)
+    teeth(-.20, .80, 2.25, 1.35, h=.18, w=.16, step=.28)
     with k.on("+z", 1.375):
         k.plaque(.30, .72, .40, .72, .02, "#2A1F18", b=0, keep=True); k.arc(.30, 1.08, .20, .20, .05, .04, "#EFE2C6", n=8, surf="ashlar"); [k.pic(x, 1.55, .13, .30, "win:%d" % i, .004) for i, x in ((1, .08), (4, .52))]
     # the great hall, plastered, with a steep red roof and two rows of windows
     k.box(2.0, 1.75, .95, pl, .95, .95, -.25, surf="plaster", keep=True, b=0); k.hip(2.0, .95, 2.70, 1.15, RT, ridge=1.35, x=.95, z=-.25); tower(1.98, -.05, .22, 1.0, 3.55, .95, seg=12)
     with k.on("+z", .228): [k.pic(x, y, .17, .32, "win:%d" % (i % 8), .004) for i, (x, y) in enumerate((x, y) for y in (2.35, 1.86) for x in (.18, .52, .86, 1.20, 1.54))]
     # the keep
-    k.box(.98, 3.35, .98, st, -.80, .90, -.35, surf="stonewall", keep=True, b=0); k.box(1.16, .16, 1.16, st, -.80, 4.18, -.35, surf="stonewall", keep=True, b=0); teeth(-1.38, -.22, 4.34, .18, h=.20, w=.18, step=.32); k.hip(.80, .80, 4.36, 1.05, SL, x=-.80, z=-.40)
+    for i in range(4): k.box(.98, .84, .98, st, -.80, .84 + .84 * i, -.35, surf="stonewall", keep=True, b=0)
+    k.box(1.16, .16, 1.16, st, -.80, 4.18, -.35, surf="stonewall", keep=True, b=0); teeth(-1.38, -.22, 4.34, .18, h=.20, w=.18, step=.32); k.hip(.80, .80, 4.36, 1.05, SL, x=-.80, z=-.40)
     with k.on("+z", .144): [k.pic(x, y, .12, .30, "win:%d" % i, .004) for i, (x, y) in enumerate(((-1.02, 3.70), (-.58, 3.70), (-.80, 2.95), (-.80, 2.20)))]
     # the chapel
     k.box(.62, 1.05, .60, pl, -1.72, .95, .10, surf="plaster", keep=True, b=0); k.hip(.62, .60, 2.0, .80, RT, x=-1.72, z=.10)

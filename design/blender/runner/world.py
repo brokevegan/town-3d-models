@@ -30,6 +30,7 @@ for n, o in props.LIST.items(): piece(n, **o)
 
 def eyes(view):
     """Where the camera can be, seen from the piece (metres in the piece's own frame)."""
+    if view == "hill": return [(-12 + a, -10 + b, 88) for a in (-4, 0, 4) for b in (0, 6, 13)]      # the castle: far below and to the left of it
     E = []
     for d in (.4, 1.5, 3, 5, 8, 12, 18, 28, 45, 80, 130):
         for c in (-1.1, 1.1):
