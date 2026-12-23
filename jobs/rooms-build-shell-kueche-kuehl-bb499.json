@@ -1,0 +1,14 @@
+{
+ "id": "1798006877",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "shell-kueche",
+  "kuehlschrank",
+  "herd",
+  "spuele",
+  "kaffeemaschine",
+  "esstisch",
+  "obstschale",
+  "uhr"
+ ]
+}
