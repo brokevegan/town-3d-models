@@ -1,0 +1,15 @@
+{
+ "name": "town-build-baeckerei-gasthaus-92d6f",
+ "id": "1797997810",
+ "exit": 0,
+ "seconds": 24,
+ "files": [
+  "design/blender/town/heads/baeckerei.json",
+  "design/blender/town/heads/gasthaus.json",
+  "js/town/assets/town/baeckerei.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/gasthaus.near.bin",
+  "js/town/assets/town/gasthaus.bin",
+  "js/town/assets/town/baeckerei.near.bin"
+ ]
+}
