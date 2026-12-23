@@ -1,0 +1,7 @@
+{
+ "id": "1798006932",
+ "script": "design/blender/people/build.py",
+ "args": [
+  "clothes_bags"
+ ]
+}
