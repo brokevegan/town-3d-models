@@ -1,10 +1,10 @@
 {
- "id": "1798048342",
+ "id": "1798048564",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "check",
-  "pick_up,carry,give,take,serve,pay,knock",
-  "who=woman,man,kid,heavy,old,tall",
-  "n=16"
+  "pick_up,serve,pay",
+  "who=woman,man,kid,heavy,old",
+  "n=20"
  ]
 }
