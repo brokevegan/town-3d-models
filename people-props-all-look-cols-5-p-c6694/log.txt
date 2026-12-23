@@ -1,0 +1,25 @@
+hoe triangles 402  uncut 406 points 336 colours 4 size cm [ 17.  146.1  14. ]
+brief triangles 593  uncut 606 points 532 colours 7 size cm [25.  17.   2.4]
+tomate triangles 1663 TOO MANY uncut 1962 points 1650 colours 6 size cm [29.1 33.1 29.1]
+apfel triangles 1275  uncut 1682 points 1189 colours 7 size cm [29.1 32.6 29.1]
+pflaume triangles 1300  uncut 1496 points 1097 colours 6 size cm [24.9 25.5 31.8]
+kirsche triangles 1828 TOO MANY uncut 1930 points 1739 colours 6 size cm [24.7 25.5 31.8]
+kartoffel triangles 804  uncut 1100 points 658 colours 2 size cm [29.8 26.7 26.2]
+karotte triangles 1744 TOO MANY uncut 1946 points 1521 colours 6 size cm [29.1 34.6 29.1]
+salat triangles 1428  uncut 1476 points 1463 colours 4 size cm [38.2 16.6 28.2]
+kohl triangles 1021  uncut 1296 points 1071 colours 4 size cm [37.2 19.7 27.1]
+mais triangles 1759 TOO MANY uncut 1830 points 2050 colours 5 size cm [40.5 23.  27.1]
+kuerbis triangles 507  uncut 592 points 347 colours 4 size cm [29.4 23.3 29.3]
+pilz triangles 1756 TOO MANY uncut 2033 points 1470 colours 7 size cm [34.  32.1 33.9]
+beere triangles 1287  uncut 1492 points 1558 colours 9 size cm [21.  30.4 21. ]
+erdbeere triangles 1776 TOO MANY uncut 1976 points 2051 colours 6 size cm [24.7 25.5 31.8]
+ei triangles 1367  uncut 1582 points 1199 colours 6 size cm [28.1 31.6 28.1]
+weizen triangles 1142  uncut 1151 points 1833 colours 3 size cm [30.1 60.8 26.2]
+hafer triangles 1184  uncut 1193 points 2083 colours 3 size cm [31.3 58.3 30.5]
+sonnenblume triangles 1256  uncut 1261 points 1197 colours 6 size cm [29.1 58.4 22.6]
+tray triangles 1503 TOO MANY uncut 1590 points 1277 colours 6 size cm [47.6  7.2 29.6]
+00:28.975  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-look.jpg'
+picture design/blender/people/out/props-look.jpg
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
