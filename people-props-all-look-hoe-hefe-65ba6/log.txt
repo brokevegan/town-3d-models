@@ -1,0 +1,29 @@
+hoe triangles 475  uncut 477 points 383 colours 4 size cm [ 19.2 147.9  26.3]
+hefezopf triangles 1065  uncut 1708 points 1045 colours 3 size cm [36.   7.7 17. ]
+kartoffel triangles 1088  uncut 1368 points 781 colours 3 size cm [31.  26.7 28.1]
+kuerbisauflauf triangles 1922 TOO MANY uncut 2258 points 1797 colours 10 size cm [37.8  8.8 21.4]
+ruehrei triangles 1330  uncut 1450 points 1075 colours 9 size cm [27.   6.5 26.9]
+waffel triangles 1426  uncut 1878 points 1607 colours 7 size cm [27.   6.3 26.9]
+kohlroulade triangles 1520 TOO MANY uncut 1666 points 1251 colours 11 size cm [27.   7.9 26.9]
+wolle triangles 1427  uncut 2394 points 1237 colours 4 size cm [28.6 33.6 28. ]
+mehl triangles 597  uncut 608 points 484 colours 4 size cm [16.  23.6 10.4]
+vollkornmehl triangles 689  uncut 700 points 624 colours 3 size cm [16.  23.6 10.5]
+haferflocken triangles 766  uncut 786 points 832 colours 9 size cm [16.2 21.8 16.4]
+saw triangles 419  uncut 420 points 284 colours 3 size cm [ 3.  13.9 52. ]
+broom triangles 711  uncut 730 points 959 colours 4 size cm [ 35.9 148.1   9.9]
+holz triangles 1091  uncut 1104 points 716 colours 5 size cm [35.2 18.3 22.7]
+brennholz triangles 1819 TOO MANY uncut 1874 points 1376 colours 6 size cm [16.8 27.6 33.1]
+bild triangles 105  uncut 107 points 141 colours 12 size cm [34.  26.   3.4]
+parcel triangles 421  uncut 451 points 544 colours 6 size cm [28.1 18.3 20.2]
+schild triangles 332  uncut 342 points 341 colours 6 size cm [21.8 27.3  1.7]
+grillmais triangles 1112  uncut 1138 points 1097 colours 8 size cm [27.   7.3 26.9]
+maisbrot triangles 987  uncut 1165 points 1039 colours 7 size cm [36.2 12.  23. ]
+kaesespaetzle triangles 1664 TOO MANY uncut 1940 points 2263 colours 8 size cm [26.1  8.4 18.9]
+krautsalat triangles 1678 TOO MANY uncut 1914 points 2163 colours 9 size cm [18.4 10.5 18.4]
+spaghettieis triangles 1320  uncut 1736 points 1590 colours 6 size cm [16.  13.1 16. ]
+phone triangles 431  uncut 484 points 441 colours 16 size cm [ 9.6 19.6  1.8]
+00:27.740  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/critic-2.jpg'
+picture design/blender/people/out/critic-2.jpg
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
