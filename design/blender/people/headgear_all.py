@@ -71,12 +71,12 @@ def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, mos
         H = [tf.ray_cast(Vector(B.SC + e * .15), Vector(e)) for e in (V3(math.sin(p) * math.sin(b), math.cos(p), math.sin(p) * math.cos(b)) for b, p in ((a + x, abs(ph + y)) for x, y in w))]; return min([h[3] + .15 for h in H if h[0] is not None] or [9])
     tr = inner.bvh(); et = B.tree(("ear",))[0]; R = np.zeros((np_, nt))
     for i in range(nt):
-        a = TAU * i / nt; edge_ = B.ph_of(a, line(a))
+        a = TAU * i / nt; edge_ = B.ph_of(a, line(a)); low = below(a) if callable(below) else below      # below may differ round the head (flat at the temples)
         for j in range(np_):
             ph = most * j / (np_ - 1); d = V3(math.sin(ph) * math.sin(a), math.cos(ph), math.sin(ph) * math.cos(a)); h = tr.ray_cast(Vector(B.SC + d * .15), Vector(d)); skin = B.radius(a, ph)
             if ph > edge_ - .04:
-                e = et.ray_cast(Vector(B.SC + d * 1.2), Vector(-d), 1.2); out = max(skin + below, 1.2 - e[3] + .008 if e[0] is not None else 0) + grow * max(0, ph - edge_ - flat); R[j, i] = out
-            else: out = skin + min(cap, below + .20 * max(0, edge_ - ph - .06)) if cap < 1 else 9; R[j, i] = min(out, h[3] + .15 - gap) if h[0] is not None else out
+                e = et.ray_cast(Vector(B.SC + d * 1.2), Vector(-d), 1.2); out = max(skin + low, 1.2 - e[3] + .008 if e[0] is not None else 0) + grow * max(0, ph - edge_ - flat); R[j, i] = out
+            else: out = skin + min(cap, low + .20 * max(0, edge_ - ph - .06)) if cap < 1 else 9; R[j, i] = min(out, h[3] + .15 - gap) if h[0] is not None else out
             if tf and ph <= edge_ - .04: R[j, i] = min(R[j, i], max(skin + .007, roof(a, ph) - (.014 if far else .010)))
     return dict(t=nt, p=np_, max=most, r=[round(float(x), 3) for x in R.ravel()])
 FAR = [False]      # True while a part is made for the levels 2 and 3: small things are left out, ribbons lie further out
@@ -384,7 +384,7 @@ def helmet(B, q, id):
         P = [hug(p * M_) for p in spline([J_, V3(.17, 5.205, .20), V3(.09, 5.150, .262), V3(0, 5.130, .275)], [8, 5][q])]; N = [unit(B.near(p, ("head", "neck"))[1]) for p in P]; strip(m, P, N, .024, "dark", .005)
         if not q: p = hug(J_ * M_, .010); n_ = B.near(p, ("head", "neck"))[1]; disc(m, p, n_, V3(0, 1, 0), .022, "dark", 8, .008)
         if not q and s > 0: p = hug(V3(.145, 5.185, .222), .012); n_ = B.near(p, ("head", "neck"))[1]; x = unit(np.cross(V3(0, 1, 0), n_)); y = np.cross(n_, x); r = [m.ring([p + x * a * .030 + y * b * .020 + n_ * h for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "head") for h in (-.004, .010)]; m.bridge(r[1], r[0], slot="black", reg="flat"); m.face(r[1], slot="black", reg="flat")
-    return m, dict(inner=inner, line=ln, press=dict(below=.005), meta=dict(mats={"hat": ["plain", .32], "dark": ["plain", .8]}))
+    return m, dict(inner=inner, line=ln, press=dict(below=lambda a: .005 + .011 * smooth(.12, .30, abs(abs((a + pi) % TAU - pi) - .94))), meta=dict(mats={"hat": ["plain", .32], "dark": ["plain", .8]}))
 def strip(m, P, N, w, slot, h=.006, tone=1.0, wts="head", reg="cuff"):
     """A flat band lying on a surface with normals N."""
     n = len(P); R = []
