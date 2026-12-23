@@ -135,8 +135,11 @@ def across(B, q, id):
     for g, h in zip(G, G[1:]): m.bridge(h, g, closed=False, slot="bag", reg="torso", tone=1.06)
     e = [m.v[i] for i in ([g[0] for g in G[:-1]] + G[-1] + [g[-1] for g in G[:-1]][::-1])]; cord(m, [p + ax[2] * -.004 for p in e], .010, w, "bag2", 4 if not q else 3)
     # strap: the loop, opened where the bag hangs
-    tb = [c.P(0, .93), c.P(pi, .93)]; i0 = 0; n = len(P); k = [3, 2][q]; S_ = [P[i % n] for i in range(k, n - k + 1)]; Sn = [N[i % n] for i in range(k, n - k + 1)]
-    f, g = (tb[0], tb[1]) if np.linalg.norm(S_[0] - tb[0]) < np.linalg.norm(S_[0] - tb[1]) else (tb[1], tb[0]); f1, g1 = f + V3(0, .05, 0), g + V3(0, .05, 0); o2 = unit(out + V3(0, .25, 0)); Sn = [o2, o2, unit(Sn[0] + 2 * o2), unit(Sn[0] + o2)] + Sn[1:-1] + [unit(Sn[-1] + o2), unit(Sn[-1] + 2 * o2), o2, o2]; S_ = [f - V3(0, .05, 0)] + clear(B, q, [f1, (f1 + S_[0]) / 2] + S_ + [(g1 + S_[-1]) / 2, g1], .046) + [g - V3(0, .05, 0)]; wS = lambda p: wmix(torso_w(p[1], p[0]), w, smooth(up(3.62), up(3.36), p[1]) * smooth(.1, -.3, p[0])); strap(m, S_, Sn, .105 if post else .080, .050, "bag2", wS, edge=.008, all_=True)
+    tb = [c.P(0, .93), c.P(pi, .93)]; i0 = 0; n = len(P); k = [4, 2][q]; S_ = [P[i % n] for i in range(k, n - k + 1)]; Sn = [N[i % n] for i in range(k, n - k + 1)]
+    f, g = (tb[0], tb[1]) if np.linalg.norm(S_[0] - tb[0]) < np.linalg.norm(S_[0] - tb[1]) else (tb[1], tb[0]); f1, g1 = f + V3(0, .05, 0), g + V3(0, .05, 0); o2 = unit(out + V3(0, .25, 0)); Sn = [o2, o2, unit(Sn[0] + 2 * o2), unit(Sn[0] + o2)] + Sn[1:-1] + [unit(Sn[-1] + o2), unit(Sn[-1] + 2 * o2), o2, o2]; S_ = [f - V3(0, .05, 0)] + clear(B, q, [f1, (f1 + S_[0]) / 2] + S_ + [(g1 + S_[-1]) / 2, g1], .046) + [g - V3(0, .05, 0)]
+    for _ in range([10, 4][q]):      # it leaves the hip in a soft bow, without a kink above the bag
+        S_ = S_[:2] + [(S_[i - 1] + 2 * S_[i] + S_[i + 1]) / 4 for i in range(2, len(S_) - 2)] + S_[-2:]; Sn = Sn[:2] + [unit(Sn[i - 1] + 2 * Sn[i] + Sn[i + 1]) for i in range(2, len(Sn) - 2)] + Sn[-2:]
+    S_ = S_[:1] + clear(B, q, S_[1:-1], .046) + S_[-1:]; wS = lambda p: wmix(torso_w(p[1], p[0]), w, smooth(up(3.62), up(3.36), p[1]) * smooth(.1, -.3, p[0])); strap(m, S_, Sn, .105 if post else .080, .050, "bag2", wS, edge=.008, all_=True)
     if not q:
         j = len(S_) // 2 + 7; frame_buckle(m, S_[j], Sn[j], S_[j + 1] - S_[j], .095 if post else .074, tw_(S_[j]))
         for p in tb: clasp(m, p + V3(0, -.03, 0) + unit((p - c.c) * V3(1, 0, 1)) * .008, unit((p - c.c) * V3(1, 0, 1)), V3(0, 1, 0), (.07, .09), w, "metal", .012)
