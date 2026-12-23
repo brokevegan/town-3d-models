@@ -92,7 +92,7 @@ def over(tree, p, need):
     n = np.array(n); c = float(np.dot(np.array(p) - np.array(q), n)) / d; return (need - d * (1 if c > 0 else -1), n) if abs(c) > .8 and d * (1 if c > 0 else -1) < need else (0, None)
 
 class Long(Hair):
-    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin = {}, None, []; s.vol = lambda t, ph: .05
+    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin, s.inner = {}, None, [], []; s.vol = lambda t, ph: .05
     def out(s, p): return unit(V3(p[0], (p[1] - s.B.SC[1]) * smooth(-.15, .20, p[1] - s.B.SC[1]), p[2] - lerp(AX, s.B.SC[2], smooth(-.1, .2, p[1] - s.B.SC[1]))))
     def wt(s, p, sway=0.0):
         """What lies on the shoulders stays there when the head turns; `sway`: the part that swings after the head."""
@@ -143,6 +143,10 @@ class Long(Hair):
             if best.max() < .001: break
             P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, (.04, .05, .08, .11)[s.q] / np.maximum(l_, 1e-9))
         for i, j in enumerate(ids): s.m.v[j] = P[i]
+    def clear(s, least=.007):
+        """As in the kit, but the dark inside stays where it is: pushed out of the skull it would lie on top of the hair."""
+        V = {i: s.m.v[i] for i in s.inner}; super().clear(least)
+        for i, p in V.items(): s.m.v[i] = p
     # ---------- laying hair on a flow
     def sheet(s, F, A, rows, d=-.010, end=1.0, v0=0.0, tone=.92, reg="under", kind="straight", wt=None, edge=0.0, uv=(.41, .70), slot="hair", inside=False, cover=True, rim=.25):
         """The closed surface. A: which guides; rows: how many; d: height over the flow (number or f(v)); edge: its open sides are rolled in by this much."""
@@ -155,7 +159,7 @@ class Long(Hair):
                 if e: p2, _ = F.at(x + e * .6, v); sd = unit(p2 - p) if np.linalg.norm(p2 - p) > 1e-4 else V3(0, 0, 0); k = smooth(0, .12, v); p = p + sd * edge * .30 * k; d_ = lerp(d_, d_ - edge, k); n = unit(n * .2 - sd)
                 if v < .001 and F.root[min(int(round(x)), F.n - 1)] > .9: p = p - V3(math.copysign(.014 if s.q > 1 else .008, F.at(x, .5)[0][0]), 0, 0)
                 col.append(s.pt(p + n * d_ if not e else p + F.at(x, v)[1] * d_, -n if inside else n, wt, o))
-            I.append(col)
+            I.append(col); s.inner += col if inside else []
         n = len(cols)
         for i in range(n if F.closed else n - 1):
             k = (i + 1) % n; u = (a, b) if i % 2 else (b, a)
@@ -222,7 +226,7 @@ class Long(Hair):
             x = 0 if sd > 0 else 1; a00 = None
             for k_, probe in [(0, True)] + [(k_, False) for k_ in ks]:      # first measured only: the front edge of this side
                 U = sl(U0, U1, k_ ** .9); V = unit(B.on_head(sd * lerp(t0[x], pi - .0005, k_ ** .85), lerp(*y1, smooth(0, .22, k_))) - B.SC); w = angle(U, V) * .42; P = []
-                for i in range(15): r = i / 14; q = sl(U, V, r); q = unit(q - V3(0, sag[x] * math.sin(pi * r) * (1 - smooth(0, .30, k_)), 0)); t, ph = tp_of(q); P.append(B.at_ph(t, ph, lerp(lerp(lerp(.006, .020, smooth(0, .10, k_)), vol(t, ph) * .85, smooth(.28, .80, k_ ** .9)), vol(t, ph), smooth(0, .11 / max(w, .11), r)) + bump[x] * smooth(0, .12, r * w) * smooth(.34, .10, r * w) * (1 - smooth(.25, .75, k_))))
+                for i in range(15): r = i / 14; q = sl(U, V, r); q = unit(q - V3(0, sag[x] * math.sin(pi * r) * (1 - smooth(0, .30, k_)), 0)); t, ph = tp_of(q); P.append(B.at_ph(t, ph, lerp(lerp(lerp(.015, .020, smooth(0, .10, k_)), vol(t, ph) * .85, smooth(.28, .80, k_ ** .9)), vol(t, ph), smooth(0, .11 / max(w, .11), r)) + bump[x] * smooth(0, .12, r * w) * smooth(.34, .10, r * w) * (1 - smooth(.25, .75, k_))))
                 p = P[-1]; a0 = abs(math.atan2(p[0], p[2] - AX)); a0 = pi if k_ == 1 else a0; a00 = a0 if probe else a00
                 if probe: continue
                 g = max(0, min(1, (a0 - a00) / (pi - a00))); y0 = p[1] - CHIN
