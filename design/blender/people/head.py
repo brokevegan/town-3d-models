@@ -217,11 +217,11 @@ class Smile:
         for k in range(2):
             U, L_, m, hw = s.lids(k); c = NET.eye_c[k]; R = np.ptp(X0[NET.balls[k]][:, 0]) / 2; cy = (U(m - hw) + U(m + hw)) / 2; arc = lambda q: cy + .012 - .022 * np.minimum(q * q, 1.6)
             i = sk[(np.abs(x[sk] - m) < hw * 1.75) & (np.abs(y[sk] - cy) < .15) & (X0[sk, 2] > c[2] - .01)]; q = (x[i] - m) / hw; a = arc(q); eu, el = U(x[i]), L_(x[i]); v = X0[i] - c; d0 = np.linalg.norm(v, axis=1)
-            inner = ((NET.N[i] * v).sum(axis=1) / d0 < .45) & (d0 < R * 1.14) & (np.abs(q) < 1.15); up = y[i] > (eu + el) / 2; side = ss((1.65 - np.abs(q)) / .60); d = np.maximum(np.where(up, y[i] - eu, el - y[i]), 0)
+            inner = ((NET.N[i] * v).sum(axis=1) / d0 < -.05) & (d0 < R * 1.14) & (np.abs(q) < 1.15); up = y[i] > (eu + el) / 2; side = ss((1.65 - np.abs(q)) / .60); d = np.maximum(np.where(up, y[i] - eu, el - y[i]), 0)
             f = np.exp(-(d / np.where(up, .052, .058)) ** 2) * side; w = v.copy(); w[:, 1] = y[i] + f * np.where(up, a - .005 - eu, a + .008 - el) - c[1]
             r = np.where(up, lerp(R * 1.115, np.maximum(d0, R * 1.115), ss(d / .060)), lerp(R * 1.045, np.maximum(d0, R * 1.045), ss(d / .050))); z2 = r ** 2 - w[:, 0] ** 2 - w[:, 1] ** 2; g = f * ss((1.12 - np.abs(q)) / .40); w[:, 2] = np.where(z2 > 0, lerp(w[:, 2], np.sqrt(np.maximum(z2, 0)), g), w[:, 2])
             rh = R * 1.005; w[inner] = np.column_stack([w[inner, 0], (a + .004 - c[1])[inner], np.sqrt(np.maximum(rh ** 2 - w[inner, 0] ** 2 - (a - c[1])[inner] ** 2, 1e-6))]); Y = X0.copy(); Y[i] = c + w
-            soft = np.zeros(NET.n); soft[i] = side * np.where(inner, 0, ss((d - .003) / .012)); live = [n for n, t in zip(i, inner) if not t and soft[n] > 0]; hid = set(i[inner]); nb = {n: np.array([b for b in NET.nb[n] if b not in hid]) for n in live}      # iron out the old fold of the lid
+            soft = np.zeros(NET.n); soft[i] = side * np.where(inner, 0, ss((d - .004) / .012)); live = [n for n, t in zip(i, inner) if not t and soft[n] > 0]; hid = set(i[inner]); nb = {n: np.array([b for b in NET.nb[n] if b not in hid]) for n in live}      # iron out the old fold of the lid
             for _ in range(10):
                 A = {n: Y[nb[n]].mean(axis=0) for n in live if len(nb[n])}
                 for n, b in A.items(): Y[n] += (b - Y[n]) * .5 * soft[n]
