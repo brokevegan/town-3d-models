@@ -312,7 +312,7 @@ def enclose(m, B, q, margin=(.018, .018, .024, .018)):
         for p in P:
             o = axis(p[1]); d = p - o; L = float(np.linalg.norm(d)); d = d / max(L, 1e-6); h = t.ray_cast(Vector(p + d * .40), Vector(-d), .62)      # from outside, but not as far as the other side of the bib
             if h[0] is None: continue
-            need = margin[q] * (lerp(.35, 1, smooth(2.98, 3.12, dn(p[1]))) + .7 * smooth(3.5, 3.8, dn(p[1]))) - .40 + h[3]      # close at the hem: there the hem of a cardigan has to go over it
+            need = margin[q] * (lerp(.35, 1, smooth(2.98, 3.12, dn(p[1]))) + .8 * smooth(3.14, 3.36, dn(p[1]))) - .40 + h[3]      # close at the hem: there the hem of a cardigan has to go over it
             if not 0 < need < .25: continue
             f = T[h[2]]; c = np.linalg.lstsq(np.vstack([np.column_stack([m.v[i] for i in f]), np.ones(3)]), np.r_[np.array(h[0]), 1], rcond=None)[0]; c = np.clip(c, 0, 1); k = need / max((c ** 2).sum(), .3); most = max(most, need)
             for i, x in zip(f, c): push[i] = max(push.get(i, 0), min(x * k, need * 1.3))
