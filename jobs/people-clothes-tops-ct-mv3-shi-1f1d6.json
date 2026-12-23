@@ -1,0 +1,12 @@
+{
+ "id": "1798061824",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-mv3",
+  "shirt,shirt_rolled,shirt_open,mandarin,jersey,raglan",
+  "views=woman/25/walk@0.0,heavy/200/walk@0.33,child/90/walk@0.66,old/180/walk@0.5,woman/25/sit,heavy/200/sit,man/90/sit,teen/160/sit",
+  "near=body",
+  "size=1",
+  "per=1"
+ ]
+}
