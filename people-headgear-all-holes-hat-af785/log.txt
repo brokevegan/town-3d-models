@@ -1,0 +1,40 @@
+holes hat:hijab level 0 over shirt: 1 rays of 254520
+holes hat:hijab level 0 over tee: 1 rays of 254520
+holes hat:hijab level 0 over sweater: 1 rays of 254520
+holes hat:hijab level 0 over cable: 1 rays of 254520
+holes hat:hijab level 0 over blouse: 1 rays of 254520
+holes hat:hijab level 0 over turtle: 1 rays of 254520
+holes hat:hijab level 0 over chef: 1 rays of 254520
+holes hat:hijab level 0 over dress: 1 rays of 254520
+holes hat:hijab level 1 over shirt: 6 rays of 254520
+holes hat:hijab level 1 over tee: 5 rays of 254520
+holes hat:hijab level 1 over sweater: 1 rays of 254520
+holes hat:hijab level 1 over cable: 1 rays of 254520
+holes hat:hijab level 1 over blouse: 6 rays of 254520
+holes hat:hijab level 1 over turtle: 6 rays of 254520
+holes hat:hijab level 1 over chef: 10 rays of 254520
+holes hat:hijab level 1 over dress: 5 rays of 254520
+holes hat:hood level 0 over shirt: 13 rays of 254520
+holes hat:hood level 0 over tee: 0 rays of 254520
+holes hat:hood level 0 over sweater body 0:    4 rays, 0.098 deep, at [-0.13  4.77  0.33], seen from 260, shirt faces (np.float32(-0.44), np.float32(-0.75), np.float32(0.5)), scarf (np.float32(-0.87), np.float32(0.13), np.float32(-0.48)) at (np.float64(-0.07), np.float64(4.77), np.float64(0.35))
+holes hat:hood level 0 over sweater body 1:    5 rays, 0.015 deep, at [-0.07  4.6   0.33], seen from 0, shirt faces (np.float32(-0.18), np.float32(0.57), np.float32(0.8)), scarf (np.float32(-0.86), np.float32(-0.07), np.float32(0.5)) at (np.float64(-0.07), np.float64(4.78), np.float64(0.36))
+holes hat:hood level 0 over sweater: 18 rays of 254520
+holes hat:hood level 0 over cable body 1:    4 rays, 0.096 deep, at [-0.16  4.6   0.3 ], seen from 260, shirt faces (np.float32(-1.0), np.float32(-0.02), np.float32(-0.07)), scarf (np.float32(-0.86), np.float32(0.07), np.float32(-0.5)) at (np.float64(-0.07), np.float64(4.77), np.float64(0.35))
+holes hat:hood level 0 over cable: 11 rays of 254520
+holes hat:hood level 0 over blouse body 3:    5 rays, 0.100 deep, at [-0.16  4.53  0.28], seen from 260, shirt faces (np.float32(-0.32), np.float32(0.44), np.float32(0.84)), scarf (np.float32(-0.87), np.float32(0.11), np.float32(-0.48)) at (np.float64(-0.07), np.float64(4.79), np.float64(0.35))
+holes hat:hood level 0 over blouse: 12 rays of 254520
+holes hat:hood level 0 over turtle: 0 rays of 254520
+holes hat:hood level 0 over chef: 0 rays of 254520
+holes hat:hood level 0 over dress: 2 rays of 254520
+holes hat:hood level 1 over shirt: 0 rays of 254520
+holes hat:hood level 1 over tee: 0 rays of 254520
+holes hat:hood level 1 over sweater: 0 rays of 254520
+holes hat:hood level 1 over cable: 1 rays of 254520
+holes hat:hood level 1 over blouse: 5 rays of 254520
+holes hat:hood level 1 over turtle: 0 rays of 254520
+holes hat:hood level 1 over chef: 0 rays of 254520
+holes hat:hood level 1 over dress: 0 rays of 254520
+time 133.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
