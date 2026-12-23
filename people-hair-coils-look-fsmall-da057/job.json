@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-fsmall-da057",
+ "id": "1798049001",
+ "exit": 0,
+ "seconds": 111,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/coils-fsmall.jpg"
+ ]
+}
