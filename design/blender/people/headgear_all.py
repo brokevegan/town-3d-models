@@ -762,7 +762,7 @@ def look(B, name, want, opt):
     def part_(n, q=q):
         if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
         return made[(n, q)]
-    near = opt.get("near", "head"); W_, H_ = {"head": (330, 360), "face": (420, 340), "feet": (420, 330), "body": (250, 560), "torso": (380, 460), "legs": (330, 520)}[near]; who = opt.get("who", "woman,man").split(","); turns = [float(x) for x in opt.get("turn", "30").split(",")]; rows = [w.split("+") for w in want]; extra = [x for x in opt.get("with", "").split("+") if x]; st = opt.get("hair", ""); up_deg = float(opt.get("up", 6)); poses = opt.get("pose", "").split(",")
+    near = opt.get("near", "head"); W_, H_ = {"head": (330, 360), "face": (420, 340), "feet": (420, 330), "body": (250, 560), "torso": (380, 460), "legs": (330, 520)}[near]; px = float(opt.get("px", 1)); W_, H_ = int(W_ * px), int(H_ * px); turns = [float(x) for x in opt.get("turn", "30").split(",")]; who = [(lambda n, _, t: (n, [float(x) for x in t.split("/")] if t else turns))(*w.partition("@")) for w in opt.get("who", "woman,man").split(",")]; rows = [w.split("+") for w in want]; extra = [x for x in opt.get("with", "").split("+") if x]; st = opt.get("hair", ""); up_deg = float(opt.get("up", 6)); poses = opt.get("pose", "").split(",")
     sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
     sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.0; sun.angle = .08; sun.color = (1, .94, .86); so = bpy.data.objects.new("s", sun); so.rotation_euler = (math.radians(48), 0, math.radians(40)); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; mats = {}
     def mat(ro, me):
@@ -782,10 +782,10 @@ def look(B, name, want, opt):
         import rig, clips; n, t = (spec.split("@") + ["0"])[:2]; L, hp, e = rig.solve(clips.CLIPS[n]["fn"](float(t))); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
         for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
         out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
-    sheet = np.ones((H_ * len(rows), W_ * len(who) * len(turns) * len(poses), 4), "f4"); tmp = os.path.join(OUT, "_v.png"); os.makedirs(OUT, exist_ok=True)
+    sheet = np.ones((H_ * len(rows), W_ * sum(len(t) for _, t in who) * len(poses), 4), "f4"); tmp = os.path.join(OUT, "_v.png"); os.makedirs(OUT, exist_ok=True)
     for ri, row in enumerate(rows):
         ci = 0
-        for w in who:
+        for w, turns in who:
             skin, hc, style_, face = LOOKS[w]; mix = WHO[w]; style_ = st or style_; ps = row + extra; hide, noears = set(), False
             for n in ps: mt = part_(n)[1].get("meta", {}); hide |= set(mt.get("hide", ())); noears |= bool(mt.get("noears"))
             for spec in poses:
