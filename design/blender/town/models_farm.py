@@ -1292,6 +1292,15 @@ def schafweide(k):
     k.tufts([(-.80, .80), (.80, .82), (-.84, .10), (.34, .82), (-.30, .84), (.84, .36), (-.25, -.84), (.86, -.84), (-.97, .97), (.95, .97), (-.86, -.12), (.52, .72)]); salvia(k, [(-.70, .45), (-.45, .72), (.40, .60), (-.80, .62), (.10, -.80), (.80, -.60)], ("daisy", "lavender", "daisy"), .12)
 
 # ---------- the orchard ----------
+def heap(k, x, y, z, w, d, ry, tones, r=.021, seed=1):
+    """A crate full of apples: two layers of them, the upper one heaped up."""
+    q = random.Random(seed); nx, nz = max(2, round(w / r / 2.05)), max(2, round(d / r / 2.05))
+    with k.at(x, y, z, ry=ry):
+        if not k.near: k.box(w, .030, d, tones[0], 0, 0, 0, b=0, surf="painted", hide="-y", keep=True); return
+        k.box(w, .010, d, "#4A2A1C", 0, 0, 0, b=0, surf="painted", hide="-y")
+        for l, (a, b) in enumerate(((nx, nz), (nx - 1, nz - 1))):
+            for i in range(a):
+                for j in range(b): k.ball(r * q.uniform(.92, 1.06), tones[int(q.random() * len(tones))], (i - (a - 1) / 2) * w / nx + q.uniform(-.002, .002), .012 + l * r * 1.25 + q.uniform(-.003, .003), (j - (b - 1) / 2) * d / nz + q.uniform(-.002, .002), sy=.92, seg=6, surf="painted")
 def press(k, x, z, ry=0):
     """A fruit press: a basket of staves, the iron screw with its cross bar, a tray with a spout, the jug."""
     with k.at(x, 0, z, ry=ry):
@@ -1305,12 +1314,21 @@ def press(k, x, z, ry=0):
 def obstgarten(k):
     """A meadow with five old fruit trees (whitewashed trunks), a ladder, bee hives, baskets. The apples ripen at once, the cherries from
     level 2, the plums from level 3, when the fruit press stands by the gate."""
-    calm(k); T = {}
-    for n, x, z, H, R, s, pics, tn in (("a", -.56, -.55, 1.52, .43, 4, ("beech0", "linden"), (.82, 1.10)), ("b", .06, -.63, 1.62, .45, 8, ("linden", "beech1"), (.86, 1.16)), ("c", .63, -.52, 1.55, .42, 12, ("beech1", "birch"), (.74, 1.0)), ("d", -.64, .13, 1.42, .39, 17, ("birch", "beech0"), (.76, 1.02)), ("e", .62, .13, 1.46, .41, 22, ("linden", "beech0"), (.90, 1.20))): T[n] = treelet(k, x, z, H, R, s, pics, 92, .225, None, .036, .42, tn, lime=True)
-    fruits(k, T["a"], "#B5402F", .026, 17, 1); fruits(k, T["b"], "#C0503A", .026, 19, 2); fruits(k, T["e"], "#A9B04A", .026, 15, 3)
-    with k.level(2): fruits(k, T["c"], "#A8202E", .0195, 30, 4, pairs=True)
-    with k.level(3): fruits(k, T["d"], "#5E4668", .022, 20, 5, 1.22)
-    windfall(k, [(-.42, -.30), (-.33, -.44), (-.70, -.28), (.22, -.36), (-.05, -.40), (.14, -.44)], "#B5402F", .023, 3); windfall(k, [(.46, .34), (.72, .37), (.50, -.06)], "#A9B04A", .023, 4)
+    calm(k); K = (1, .34, .085)
+    a = oldtree(k, -.55, -.50, 6, 1.42, .068, .46, .56, 8, ("beech1", "linden", "beech0"), .225, (.84, 1.16), 27, lean=.34, lime=.30, keep=K)      # low, wide, crooked
+    b = oldtree(k, .10, -.62, 9, 1.86, .078, .60, .58, 9, ("linden", "beech1", "beech0"), .235, (.80, 1.10), 27, lean=.18, inc=(1.15, .35), lime=.34, keep=K)      # the oldest
+    c = oldtree(k, .66, -.45, 15, 1.74, .054, .62, .44, 7, ("birch", "beech0", "birch"), .205, (.90, 1.20), 25, bark="#D9B9A6", lean=.14, inc=(.85, .28), keep=K)      # the cherry tree: slim, its limbs climb steeply
+    d = oldtree(k, -.68, .16, 23, 1.22, .043, .42, .40, 6, ("beech0", "birch"), .185, (.76, 1.02), 24, lean=.42, inc=(1.0, .45), lime=.24, keep=K)      # the plum tree
+    e = oldtree(k, .64, .16, 31, 1.08, .024, .50, .27, 5, ("beech0", "beech1"), .165, (.98, 1.26), 20, lean=.10, inc=(.95, .4), keep=K, wood=.8)      # a young one, tied to its stake
+    k.tube([(.715, -.02, .175), (.708, .66, .165)], .015, "#9A8262", 7, "timber", keep=not k.far)
+    if k.near: [k.tube([(.655, .50, .150), (.690, .515, .188), (.728, .50, .172), (.690, .490, .148)], .0060, "#A98F5E", 4, "straw", closed=True)]
+    hang(k, a, apple, 20, 1); hang(k, b, lambda *q: apple(*q, ("#A2392A", "#8E2620", "#B0652F")), 20, 2); hang(k, e, lambda *q: apple(*q, ("#A3A544", "#B4A34A", "#8FA045")), 8, 3)
+    def cherry(k, x, y, z, i, r):
+        if not k.near: k.ball(.026, "#8A1C28", x, y, z, seg=5, surf="painted", keep=True); return
+        for o in (-1, 1): k.ball(.0150, ("#8A1C28", "#A3222C", "#6E1622")[i % 3], x + o * .0145, y - .042 + .006 * o, z, seg=5, surf="painted", keep=True); k.tube([(x, y, z), (x + o * .0145, y - .034, z)], .0020, "#6D7F45", 3, keep=True)
+    with k.level(2): hang(k, c, cherry, 26, 4)
+    with k.level(3): hang(k, d, lambda k, x, y, z, i, r: k.ball(.0205 * (1 if k.near else 1.5), ("#4B3A5E", "#5A3F62", "#3F3654")[i % 3], x, y, z, sy=1.25, seg=6, surf="painted", keep=True), 18, 5)
+    windfall(k, [(-.40, -.28), (-.30, -.42), (-.66, -.24), (.24, -.36), (-.05, -.42), (.14, -.44), (.00, -.30)], "#9A3524", .021, 3); windfall(k, [(.50, .30), (.76, .33)], "#A3A544", .021, 4)
     # ---- the gate with the name over it, the fence
     for i, (x, z, w, d, ry) in enumerate(((0, .80, .17, .12, .2), (.02, .60, .15, .12, 1.1), (-.03, .41, .16, .11, .4), (.01, .22, .14, .12, 2.0), (-.02, .04, .15, .11, .9), (.03, -.14, .13, .11, .1))):
         with k.at(x, .0, z, ry=ry): stone(k, w, .018, d, random.Random(i + 3)) if not k.far else None
@@ -1318,11 +1336,12 @@ def obstgarten(k):
     k.bar((-.36, .985, .90), (.36, .985, .90), .060, .056, OAK2, "timber", (0, 1, 0), .006 if k.near else 0, .003 if k.near else 0, .2, "", "flat", True); k.slope((-.37, 1.03, .985), (.37, 1.03, .985), (.37, 1.10, .90), (-.37, 1.10, .90), "roof", .012, "shingle"); k.slope((.37, 1.03, .815), (-.37, 1.03, .815), (-.37, 1.10, .90), (.37, 1.10, .90), "roof", .012, "shingle"); k.ridgetiles((-.375, 1.112, .90), (.375, 1.112, .90), "roof", .020, "shingle")
     if have("sign:obstgarten"): k.sign("obstgarten", 0, .885, .42, .915); k._flat(0, .885, .43, .11, 0, OAK2, "timber", .912, 0, False) if False else None; k.poly([(.215, .83, .914), (-.215, .83, .914), (-.215, .94, .914), (.215, .94, .914)], [(0, 0), (.5, 0), (.5, .12), (0, .12)], OAK2, "timber", (0, 0, -1)); [k.tube([(s * .17, .94, .915), (s * .17, .97, .905)], .004, IRON, 4) for s in (-1, 1)]
     pickets(k, (-.94, .92), (-.30, .92), .31, "wall", seed=2, posts=(1, 0)); pickets(k, (.30, .92), (.94, .92), .31, "wall", seed=3, posts=(0, 1)); pickets(k, (-.94, .90), (-.94, .36), .31, "wall", seed=4, posts=(0, 1)); pickets(k, (.94, .36), (.94, .90), .31, "wall", seed=5, posts=(1, 0))
+    rails(k, [(-.94, .36), (-.95, -.93), (.95, -.93), (.94, .36)], .27, GREY2, 2, .64, 7, .013, .021, split=False)
     with k.at(-.235, 0, .885, ry=1.25): pickets(k, (0, 0), (.42, 0), .29, "wall", posts=(0, 0), seed=8)
     # ---- things people left there
     ladder(k, (.235, .0, -.26), (.105, 1.08, -.54), .15, "#B0946C", 9); k.block(.15, .32, -.32, -.20)
     beehive(k, -.76, .60, .5, "#86A19E"); beehive(k, -.52, .67, .25, "#C9A45A", 1)
-    k.crate(.345, 0, .30, "apfel", .20, .14, .10, .4); k.crate(.36, .102, .30, "apfel", .20, .14, .10, .1) if not k.far else None; basket(k, .26, .12, .072, .070, .6); windfall(k, [(.24, .11), (.28, .13), (.26, .145)], "#B5402F", .024, 6) if False else None
+    k.crate(.345, 0, .30, None, .20, .14, .10, .4); k.crate(.36, .102, .30, None, .20, .14, .10, .1) if not k.far else None; heap(k, .36, .165, .30, .17, .11, .1, ("#8E2620", "#9A3524", "#A9622E", "#A2392A"), .021) if not k.far else None; basket(k, .26, .12, .072, .070, .6); windfall(k, [(.24, .11), (.28, .13), (.26, .145)], "#B5402F", .024, 6) if False else None
     if k.near: [k.ball(.024, ("#B5402F", "#C0503A", "#B8883A")[i % 3], .26 + math.sin(i * 2.4) * .038 * (i > 0), .062 + .006 * (i == 0), .12 + math.cos(i * 2.4) * .036 * (i > 0), seg=8, surf="plaster") for i in range(7)]
     barrow(k, -.22, .16, 2.35, load=lambda k: [k.ball(.027, ("#B5402F", "#C0503A", "#A9B04A", "#B8883A")[i % 4], -.02 + math.sin(i * 2.4) * .021 * math.sqrt(i), .028 + .022 * (i < 4), math.cos(i * 2.4) * .015 * math.sqrt(i), seg=7, surf="plaster", keep=False) for i in range(16 if k.near else 6)])
     with k.level(2): k.crate(.80, 0, -.18, None, .20, .14, .09, 1.2); basket(k, .80, -.18, .06, .055, .2, True, y=.02); [k.ball(.0165, "#9C1F2C", .80 + math.sin(i * 2.4) * .011 * math.sqrt(i), .072, -.18 + math.cos(i * 2.4) * .011 * math.sqrt(i), seg=5) for i in range(14 if k.near else 0)]

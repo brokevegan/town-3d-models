@@ -233,7 +233,7 @@ class Smile:
         x, y = X0[:, 0], X0[:, 1]; ss = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1)); w = np.zeros(NET.n); hid = set()
         for k in range(2):
             U, L_, m, hw = s.lids(k); c = NET.eye_c[k]; R = np.ptp(X0[NET.balls[k]][:, 0]) / 2; v = X0 - c; d0 = np.linalg.norm(v, axis=1); q = np.abs(x - m) / hw; cy = (U(m - hw) + U(m + hw)) / 2
-            sk = np.zeros(NET.n, bool); sk[list(NET.nb)] = True; near = sk & (q < 1.9) & (np.abs(y - cy) < .125) & (X0[:, 2] > c[2] - .01); fr = np.zeros(NET.n); fr[near] = (NET.N[near] * v[near]).sum(axis=1) / d0[near]; hid |= set(np.where(near & (fr < -.05) & (d0 < R * 1.14))[0]); w[near] = np.maximum(w[near], (ss((1.85 - q) / .6) * ss((.120 - np.abs(y - cy)) / .045))[near])
+            sk = np.zeros(NET.n, bool); sk[[i for i in NET.nb if i < len(NET.N)]] = True; near = sk & (q < 1.9) & (np.abs(y - cy) < .125) & (X0[:, 2] > c[2] - .01); fr = np.zeros(NET.n); I = np.where(near)[0]; fr[I] = (NET.N[I] * v[I]).sum(axis=1) / d0[I]; hid |= set(np.where(near & (fr < -.05) & (d0 < R * 1.14))[0]); w[near] = np.maximum(w[near], (ss((1.85 - q) / .6) * ss((.120 - np.abs(y - cy)) / .045))[near])
         live = [i for i in np.where(w > 0)[0] if i not in hid]; nb = {i: np.array([j for j in NET.nb[i] if j not in hid]) for i in live}; K = W.copy()
         for _ in range(40):
             A = {i: K[nb[i]].mean(axis=0) for i in live if len(nb[i])}
