@@ -1,0 +1,12 @@
+{
+ "id": "1798045814",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-d2",
+  "jacket:hivis,jacket:waistcoat,jacket:blazer,neck:shawl,jacket:robe,jacket:uniform",
+  "views=woman/20/idle@0,man/325/idle@0,child/200/idle@0",
+  "near=torso",
+  "px=1.2"
+ ]
+}
