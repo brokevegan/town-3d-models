@@ -757,8 +757,8 @@ def check(B, want):
                 g, b = votes(m, [m.f[k] for k in F], t)
                 if b > g * .55 and len(F) > 3: bad.append(f"L{q}:{m.a[F[0]][0]} {len(F)}f {b / max(g + b, 1e-9):.2f} at " + ",".join(f"{x:.2f}" for x in np.mean([m.v[i] for k in F for i in m.f[k]], axis=0)))
         b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *[x for x in bad if "jeans" in x], *[x for x in bad if "jeans" not in x][:6], sep="  ", flush=True)
-def tops(B, want, levels, kinds=("top", "jacket"), y1=4.70):
-    """How the straps and belts lie on every top and jacket: share of the outer faces that is under the cloth, how deep, how far they stand off it (below the hood, y1)."""
+def tops(B, want, levels, kinds=("top", "jacket"), y1=4.70, out=0.0):
+    """How the straps and belts lie on every top and jacket: share of the outer faces that is under the cloth, how deep, how far they stand off it (below the hood, y1). out: as if the app moved every point of the bag outwards along its normal."""
     import importlib, traceback, clothes
     for f in sorted(os.listdir(HERE)):
         if f.endswith(".py") and f.startswith("clothes_"):
@@ -768,7 +768,7 @@ def tops(B, want, levels, kinds=("top", "jacket"), y1=4.70):
     for q in levels:
         S = {}
         for w in want:
-            m = ALL[w](B, q)[0]; L = []
+            m = ALL[w](B, q)[0]; L = []; m.v = [p + n * out for p, n in zip(m.v, m.normals())] if out else m.v
             for k, f in enumerate(m.f):
                 c = np.mean([m.v[i] for i in f], axis=0)
                 if not up(3.1) < c[1] < up(y1): continue
@@ -848,5 +848,5 @@ if __name__ == "__main__":
     if a[0] == "seat": import headgear_all as me; [me.PARTS[n](B, 1) for n in me.PARTS if n.startswith("hat:")]; me.seat(B)
     if a[0] == "through": through(B, rest)
     if a[0] == "check": check(B, rest[0].split(","))
-    if a[0] == "tops": tops(B, rest[0].split(","), [int(x) for x in rest[1].split(",")], *[r.split(",") for r in rest[2:]])
+    if a[0] == "tops": tops(B, rest[0].split(","), [int(x) for x in rest[1].split(",")], *[r.split(",") for r in rest[2:]], out=float(opt.get("out", 0)))
     print("time", round(time.time() - t0, 1))
