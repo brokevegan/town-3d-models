@@ -1,0 +1,11 @@
+{
+ "id": "1798044784",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-n2",
+  "neck:stethoscope,neck:headphones_neck,neck:shawl,neck:whistle,neck:tape,neck:lanyard",
+  "views=woman/25/idle@0,man/180/idle@0,heavy/215/walk@0.1",
+  "px=1.25"
+ ]
+}
