@@ -160,6 +160,7 @@ class Shell:
     def over(s, G, free, N, gap, closed=False):
         """Between two sections a band is straight and the cloth is not: lifts the upper points until the cloth stays below everywhere."""
         n = len(G)
+        if getattr(s, "t", None) is None: return
         for _ in range(2):
             up_ = np.zeros((n, len(free)))
             for i in range(n if closed else n - 1):
@@ -827,14 +828,13 @@ def look(B, name, want, opt):
         print("+".join(row), " ".join(f"{count((part_(n) or (Mesh(),))[0])}" for n in row), flush=True)
     os.remove(tmp); sheet[..., 3] = 1; im = bpy.data.images.new("o", sheet.shape[1], sheet.shape[0]); im.pixels.foreach_set(sheet.ravel()); im.filepath_raw = os.path.join(OUT, f"view-{name}.png"); im.file_format = "PNG"; im.save(); print("picture view-" + name, sheet.shape)
 def poke(B, over, under, skip, mix, spec, top=4.74):
-    """How far points of the layer below stand outside the layer over them (only where that one covers them)."""
-    u = without(under, skip); used = sorted({i for f in u.f for i in f}); P = np.array(u.v)[used]; Q = posed(B, P, np.array(u.w)[used], mix, spec); o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); o.orient(); t = o.bvh(); out = []
-    for p0, p in zip(P, Q):
+    """How far points of the layer below stand outside the layer over them: the upper layer lies under them (towards the body) and nowhere above them."""
+    u = without(under, skip); u.orient(); used = sorted({i for f in u.f for i in f}); P = np.array(u.v)[used]; Q = posed(B, np.array(u.v), np.array(u.w), mix, spec); u.v = list(Q); N = np.array(u.normals())[used]; Q = Q[used]; o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); t = o.bvh(); out = []
+    for p0, p, n in zip(P, Q, N):
         if dn(p0[1]) > top: continue
-        h = t.find_nearest(Vector(p), .16)
-        if h[0] is None: continue
-        v = p - np.array(h[0]); d = float(np.dot(v, np.array(h[1])))
-        if d > .003 and d > .8 * np.linalg.norm(v): out.append((d, p0))
+        h = t.ray_cast(Vector(p - n * .002), Vector(-n), .11)
+        if h[0] is None or t.ray_cast(Vector(p + n * .001), Vector(n), .30)[0] is not None: continue
+        if h[3] > .003: out.append((h[3], p0))
     return out
 def check(B, want, opt):
     """Triangles against the budget; for jackets: what comes through them from tops and trousers, for four people and four moments."""
