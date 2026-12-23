@@ -24,8 +24,8 @@ def lathe(prof, seg, slot, m=None, w="head", tone=1.0, at=None, ax=None):
     for a, b in zip(R, R[1:]):
         for i in range(seg):
             j = (i + 1) % seg
-            if len(a) == 1: o.face((a[0], b[i], b[j]), slot, tone)
-            elif len(b) == 1: o.face((a[j], a[i], b[0]), slot, tone)
+            if len(a) == 1: o.face((a[0], b[j], b[i]), slot, tone)
+            elif len(b) == 1: o.face((a[i], a[j], b[0]), slot, tone)
             else: o.face((a[i], a[j], b[j], b[i]), slot, tone)
     if at is not None: put(o, at, ax)
     return (m or Mesh()).add(o)
@@ -61,7 +61,7 @@ def ear(B):
             s, n = hit(y0 + dy, z + dz)
             if s is not None: break
         if s is None: s, n = low[np.argmax(low[:, 0])], V3(1, 0, 0)
-        c = P.mean(axis=0); h, hn = hit(lerp(y0, y1, .44), lerp(P[:, 2].min(), P[:, 2].max(), .66)); top = P[np.argmax(P[:, 1])]; B._h["earfit"] = dict(P=P, lobe=s, out=unit(n * V3(1, .3, 1)), low=low[np.argmin(low[:, 1])], top=top, back=P[:, 2].min(), front=P[:, 2].max(), y0=y0, y1=y1, c=c, hole=h if h is not None else c, hit=hit)
+        E_ = P[[B.near(p, ("head",))[2] > .045 for p in P]]; E_ = E_ if len(E_) > 6 else P; c = P.mean(axis=0); h, hn = hit(lerp(y0, y1, .44), lerp(P[:, 2].min(), P[:, 2].max(), .66)); top = P[np.argmax(P[:, 1])]; B._h["earfit"] = dict(P=P, lobe=s, out=unit(n * V3(1, .3, 1)), low=low[np.argmin(low[:, 1])], top=top, free=E_, back=E_[:, 2].min(), front=P[:, 2].max(), y0=y0, y1=y1, c=c, hole=h if h is not None else c, hit=hit)
     return B._h["earfit"]
 def small(B, m, **k): return m, dict(uv=hat_uv(B), noao=k.pop("noao", True), meta=k)
 
@@ -105,7 +105,7 @@ def flat_faces(m):
 @ear_part("cuff")
 def cuff(B, q, id):
     """A band round the outer edge of the ear, and a small ball at the lobe."""
-    E = ear(B); P = E["P"]; m = Mesh(); y = lerp(E["y0"], E["y1"], .60); near = P[np.abs(P[:, 1] - y) < .035]; e = near[np.argmin(near[:, 2] - near[:, 0] * .5)]; o = unit(e - np.array(E["c"]) * V3(1, 0, 1) - V3(0, e[1], 0)); k = (9, 6, 4, 3)[q]; R = []
+    E = ear(B); P = E["free"]; m = Mesh(); y = lerp(E["y0"], E["y1"], .62); near = P[np.abs(P[:, 1] - y) < .035]; e = near[np.argmax(near[:, 0] - near[:, 2] * .45)]; o = unit(e - np.array(E["c"]) * V3(1, 0, 1) - V3(0, e[1], 0)); k = (9, 6, 4, 3)[q]; R = []
     s_ = np.cross(Y, o); c = e - o * .012
     for i in range(k): a = lerp(-2.05, 2.05, i / (k - 1)); d = o * math.cos(a) + s_ * math.sin(a); R.append(m.ring([c + d * r + V3(0, h, 0) for r, h in (((.024, -.020), (.031, -.014), (.033, 0), (.031, .014), (.024, .020), (.021, 0)) if q < 2 else ((.030, -.020), (.034, 0), (.030, .020)))], "head"))
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=q < 2, slot="metal")
@@ -115,7 +115,7 @@ def cuff(B, q, id):
 def pencil(B, q, id):
     """A yellow pencil behind the (figure's) right ear: six edges, sharpened, with a rubber."""
     E = ear(B); m = Mesh(); r = .017; t = E["top"]; a = np.array([lerp(t[0], B.on_head(1.45, .60, 0)[0], .5) + .012, t[1] + .008, t[2]]); d = unit(V3(-.10, .16, 1)); s = lambda z: a + d * z
-    def out(p): q_, n, k, _ = B.near(p, ("head", "ear")); return p + n * max(0, r + .006 - k)
+    def out(p): q_, n, k, _ = B.near(p, ("head", "ear")); return p + n * max(0, r + OFF - .012 - k)
     P0, P1 = out(s(-.24)), out(s(.30)); d = unit(P1 - P0); f = lambda k: lerp(P0, P1, k); seg = 6 if q < 2 else 4; u = unit(np.cross(d, Y)); v = np.cross(u, d)
     ring = lambda k, rr: m.ring([f(k) + (u * math.cos(TAU * i / seg) + v * math.sin(TAU * i / seg)) * rr for i in range(seg)], "head")
     S = [(-.10, .013, "red"), (-.08, r * .95, "red"), (0, r * .95, "steel"), (.0, r * 1.06, "steel"), (.07, r * 1.06, "yellow"), (.07, r, "yellow"), (.86, r, "cream"), (.965, .006, "dark"), (1.0, .0015, "")] if q < 2 else [(-.08, r, "red"), (.03, r, "yellow"), (.86, r, "cream"), (1.0, .003, "")]; R = [ring(k, rr) for k, rr, _ in S]
@@ -126,10 +126,10 @@ def aid(B, q, id):
     """A hearing aid: the small case behind the ear, a clear tube over its top and the mould in the ear."""
     E = ear(B); m = Mesh(); P = E["P"]; zb, y0, y1 = E["back"], E["y0"], E["y1"]
     def behind(y, dz, dx=0.0): sk = B.near(V3(E["c"][0], y, zb), ("head",)); return V3(sk[0][0] + .030 + dx, y, zb + dz)
-    t = E["top"]; L = [behind(lerp(y0, y1, .22), .012), behind(lerp(y0, y1, .50), -.006), behind(lerp(y0, y1, .80), .012), V3(t[0] - .012, t[1] + .010, t[2] - .035), V3(t[0] - .004, t[1] + .014, t[2] + .012)]
-    n, seg = ((11, 8), (7, 6), (4, 4), (3, 3))[q]; tube(spline(L, n), lambda x: (lerp(.026, .012, smooth(.30, .95, x)) * lerp(.7, 1, smooth(0, .15, x)), lerp(.032, .013, smooth(.30, .95, x)) * lerp(.7, 1, smooth(0, .15, x))), seg, m=m, w="head", slot="steel", up=V3(1, 0, 0))
+    t = E["top"]; L = [behind(lerp(y0, y1, .30), .022), behind(lerp(y0, y1, .54), .008), behind(lerp(y0, y1, .82), .020), V3(t[0] - .012, t[1] + .010, t[2] - .035), V3(t[0] - .004, t[1] + .014, t[2] + .012)]
+    n, seg = ((11, 8), (7, 6), (4, 4), (3, 3))[q]; tube(spline(L, n), lambda x: (lerp(.024, .011, smooth(.30, .95, x)) * lerp(.7, 1, smooth(0, .15, x)), lerp(.026, .012, smooth(.30, .95, x)) * lerp(.7, 1, smooth(0, .15, x))), seg, m=m, w="head", slot="steel", up=V3(1, 0, 0))
     h = E["hole"]
-    if q < 2: f_ = V3(t[0] + .016, lerp(t[1], h[1], .35), E["front"] - .004); tube(spline([L[-1], V3(t[0] + .010, t[1] - .006, lerp(t[2], E["front"], .75)), f_, h + V3(.014, .004, 0)], (12, 7)[q]), .0055, (6, 4)[q], m=m, w="head", slot="glass", up=V3(1, 0, 0)); ball(h + V3(.004, 0, 0), (.020, .026, .022), (9, 6)[q], (6, 4)[q], w="head", m=m, slot="cream"); ball(L[1] + V3(.020, .01, -.010), .006, 6, 4, w="head", m=m, slot="green")
+    if q < 2: f_ = V3(t[0] + .012, lerp(t[1], h[1], .45), lerp(h[2], E["front"], .62)); tube(spline([L[-1], V3(t[0] + .010, t[1] - .006, lerp(t[2], E["front"], .50)), f_, h + V3(.014, .004, 0)], (12, 7)[q]), .0055, (6, 4)[q], m=m, w="head", slot="glass", up=V3(1, 0, 0)); ball(h + V3(.004, 0, 0), (.020, .026, .022), (9, 6)[q], (6, 4)[q], w="head", m=m, slot="cream"); ball(L[1] + V3(.020, .01, -.010), .006, 6, 4, w="head", m=m, slot="green")
     return small(B, m.mirror(), mats={"steel": ["plain", .34, 0], "glass": ["plain", .15, 0], "cream": ["plain", .4, 0]})
 @ear_part("bud")
 def bud(B, q, id):
@@ -262,13 +262,13 @@ def lace(*ids):
         return fn
     return deco
 def on_body(B, m): return m.weigh(lambda p: B.weights(p, ("neck", "torso")))
-def links(B, q, m, drop, r=.0095, slot="metal"):
+def links(B, q, m, drop, r=.0135, slot="metal"):
     if q == 0:
-        P, L = neckline(B, drop, 44)      # flat links, every second one stands on its edge
+        P, L = neckline(B, drop, 40)      # flat links, every second one stands on its edge
         for i, p in enumerate(P):
-            d = unit(P[(i + 1) % len(P)] - P[i - 1]); o = unit(p - V3(0, p[1], -.06)); s = np.cross(d, o); a, b = (s, o) if i % 2 else (o, s); l = L / len(P) * .66; I = m.ring([p - d * l, p + a * r, p + d * l, p - a * r], "chest"); u, v = m.vert(p + b * r * .45, "chest"), m.vert(p - b * r * .45, "chest")
+            d = unit(P[(i + 1) % len(P)] - P[i - 1]); o = unit(p - V3(0, p[1], -.06)); s = np.cross(d, o); a, b = (s, o) if i % 2 else (o, s); l = L / len(P) * .70; I = m.ring([p - d * l, p + a * r, p + d * l, p - a * r], "chest"); u, v = m.vert(p + b * r * .45, "chest"), m.vert(p - b * r * .45, "chest")
             for k in range(4): m.face((I[k], I[(k + 1) % 4], u), slot); m.face((I[(k + 1) % 4], I[k], v), slot)
-    else: P, L = neckline(B, drop, (0, 26, 16, 10)[q], off=.064 + .012 * (q > 1)); ring_(P, .0085 if q == 1 else .011, 3, slot, m, "chest")
+    else: P, L = neckline(B, drop, (0, 26, 16, 10)[q], off=.064 + .012 * (q > 1)); ring_(P, .0105 if q == 1 else .013, 3, slot, m, "chest")
     return P
 @lace("chain", "pendant", "locket")
 def chain(B, q, id):
