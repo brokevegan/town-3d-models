@@ -1,0 +1,13 @@
+{
+ "id": "1798051124",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-d4",
+  "mandarin,chef,turtle,shirt,polo,blouse",
+  "views=heavy/-65/idle@0.1,heavy/-110/idle@0.1,man/-65/idle@0.1",
+  "near=neck",
+  "zoom=.7",
+  "per=2",
+  "hair=0"
+ ]
+}
