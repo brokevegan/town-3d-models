@@ -1,0 +1,15 @@
+{
+ "id": "1798045260",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "kk1",
+  "cable,jersey,ruffle,shirt_open,wrap,scrubs,tunic",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=0",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers+jacket:denim"
+ ]
+}
