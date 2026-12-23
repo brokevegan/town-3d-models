@@ -1,0 +1,14 @@
+{
+ "id": "1798020466",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "fB30",
+  "longcurly,halfup,pony,highpony",
+  "who=child,woman,heavy,tall,old",
+  "w=300",
+  "near=bust",
+  "zoom=.92",
+  "turn=30"
+ ]
+}
