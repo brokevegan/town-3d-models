@@ -1,0 +1,4 @@
+  badeente           3920 triangles, 2861 points, 1 parts, 8 colours, 18 KB, box [[0.445, 0.297, -0.814], [0.704, 0.426, -0.655]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
