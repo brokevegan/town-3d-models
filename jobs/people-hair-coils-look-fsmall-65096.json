@@ -1,0 +1,15 @@
+{
+ "id": "1798046659",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "fsmall",
+  "style:side+hairAcc:bow,style:side+hairAcc:clips,style:side+hairAcc:flower,style:side+hairAcc:flowercrown,style:side+hairAcc:headband,style:side+hairAcc:sweatband,style:side+hairAcc:headphones,style:side+hairAcc:shades_up,style:side+hairAcc:earmuffs",
+  "from=hair_short",
+  "who=woman,tall",
+  "turn=-45,-100,180",
+  "q=0",
+  "w=250",
+  "zoom=.85"
+ ]
+}
