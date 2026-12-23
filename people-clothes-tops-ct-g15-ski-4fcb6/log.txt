@@ -1,0 +1,26 @@
+top:skin woman idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:skin man idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:skin child idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:skin heavy idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:skin old idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:skin bigwoman idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:skin teen idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+   armpit: still 3 faces turn over
+top:tee woman idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:tee man idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:tee child idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:tee heavy idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:tee old idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:tee bigwoman idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:tee teen idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress woman idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress man idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress child idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress heavy idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress old idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress bigwoman idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+top:dress teen idle0.0:- idle0.5:- walk0.0:- walk0.2:- walk0.3:- walk0.5:- walk0.7:- walk0.8:-
+time 54.0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
