@@ -1,10 +1,9 @@
 {
  "name": "town-build-group-homes-6776d",
- "id": "1797991535",
+ "id": "1797992282",
  "exit": 0,
- "seconds": 56,
+ "seconds": 36,
  "files": [
-  "design/blender/town/heads/stadtvilla.json",
   "js/town/assets/town/buecherei.bin",
   "js/town/assets/town/wohnhaus.bin",
   "js/town/assets/town/wohnhaus.near.bin",
