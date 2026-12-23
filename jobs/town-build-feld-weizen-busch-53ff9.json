@@ -1,0 +1,8 @@
+{
+ "id": "1797990485",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "feld-weizen",
+  "busch"
+ ]
+}
