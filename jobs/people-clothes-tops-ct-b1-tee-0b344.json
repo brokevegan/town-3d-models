@@ -1,0 +1,13 @@
+{
+ "id": "1798050701",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-b1",
+  "tee,boat,longsleeve",
+  "views=heavy/200/idle@0.1,heavy/230/idle@0.1",
+  "q=1",
+  "near=chest",
+  "zoom=.6",
+  "app=0"
+ ]
+}
