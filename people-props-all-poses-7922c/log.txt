@@ -2,7 +2,7 @@
   hold_front: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
   hold_one: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
   hold_glass: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
-  hold_narrow: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
+  hold_narrow: 2.0 s, legs too short by 0.001, step at the seam 0.5 degrees (largest inside 0.5)
   hold_neck: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
   hold_flat: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
   hold_sheet: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
@@ -13,7 +13,7 @@
   hold_umbrella: 2.0 s, legs too short by 0.001, step at the seam 0.4 degrees (largest inside 0.4)
   hold_high: 2.0 s, legs too short by 0.001, step at the seam 0.5 degrees (largest inside 0.5)
 written kB 4
-time 0.4
+time 0.2
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
