@@ -27,7 +27,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     if slot != "white": shell.now = (B, q)
     x = FAR[q]; o, ao = tb(body), tb(sleeve); low = dict(TUCK[q]) if tuck else {hem: o(hem) + x}; top_ = [y for y in ROW[q] if y > (3.60 if tuck else hem + .07)]; T = list(low) + top_
     A = None if not sl else [d for d in ARM[q] if d < sl - (.24 if q == 0 and .6 < sl < .95 else .10 if q == 0 else .16)]  + ([sl - .13] if q == 0 and .6 < sl < .95 else []) + [sl]
-    m = cage(B, torso=T, neck=NECK_[q], arms=A, off=lambda y: (low[y] if y in low else o(y) + x) + ((.016, .026, .034, .034)[q] * smooth(3.45, 3.15, y) if not tuck else 0), aoff=lambda d: ao(d) + x * .55, neckoff=lambda y: .024, slot=slot, drape=drape, arm_slot=arm_slot)
+    m = cage(B, torso=T, neck=NECK_[q], arms=A, off=lambda y: (low[y] if y in low else o(y) + x) + ((.016, .036, .038, .038)[q] * smooth(3.45, 3.15, y) if not tuck else 0), aoff=lambda d: ao(d) + x * .55, neckoff=lambda y: .024, slot=slot, drape=drape, arm_slot=arm_slot)
     if q == 0: m = m.subdiv(); m.even_weights(1)
     if q < 2: m.relax(soft if q == 0 else 1, .5, lambda p: abs(p[0]) < .95 and 4.15 < dn(p[1]) < ((5.1 if q == 0 else 4.8) if abs(p[0]) > .10 else 4.7))
     m.orient(); keep = up(3.50) if tuck else -9; short = .5 < sl < .95; ends = {i: m.v[i].copy() for i in (armpoints(m) if sl else ()) if arm_at(m.v[i])[0] > sl - .02}
@@ -47,7 +47,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     if tuck and q < 2:
         for i, p in enumerate(m.v):
             if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, .003 if q == 0 else lerp(-.030, .000, smooth(3.10, 3.35, dn(p[1]))))      # (large triangles: well inside the trousers)
-    return m
+    return fill(m) if q and slot != "white" else m
 def armpoints(m): return sorted({i for f, a in zip(m.f, m.a) if a[2][:3] == "arm" for i in f})
 def crumple(m, places, seed=0.0, sl=None, back=True, hem=3.0):
     """Cross folds of a sleeve in the shape itself: places = [(where along the arm, how far, how high, folds per unit)]; strongest inside the elbow."""
@@ -66,17 +66,37 @@ def thin(m, hem, sl, back=True):
         return .2 if back and rear(p) else .3 if belly(p) else 1.0 if p[1] < y0 or abs(p[0]) < .30 and p[1] > 4.55 else .75
     for fn, k in ((rear, .62 * back), (belly, .50)): cut_ += k * sum(len(f) - 2 for f in m.f if all(fn(m.v[i]) for i in f))
     rest = [f for f, a in zip(m.f, m.a) if a[2][:3] != "arm" and not all(rear(m.v[i]) for i in f) and not all(belly(m.v[i]) for i in f)]; cut_ += .20 * sum(len(f) - 2 for f in rest)
-    r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return fill(room(m))
-def fill(m, times=3):
-    """Cloth spans over the hollows of the back and under the chest: points that lie in a dent come out as far as their neighbours."""
-    B = shell.now[0]; E = {}; C = {}; low_, high_ = up(3.66), up(4.86)
+    r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return unfold(fill(room(m)))
+def fill(m, times=5):
+    """Cloth spans over the hollows of the back, of the seat and under the chest: points that lie in a dent come out as far as their neighbours."""
+    B = shell.now[0]; E, C = {}, {}
     for f in m.f:
         for k in range(len(f)): a, b = f[k - 1], f[k]; E.setdefault(a, set()).add(b); E.setdefault(b, set()).add(a); C[frozenset((a, b))] = C.get(frozenset((a, b)), 0) + 1
-    edge = {i for e, c in C.items() if c == 1 for i in e}; go = [i for i in E if i not in edge and low_ < m.v[i][1] < high_ and abs(m.v[i][0]) < .56]; N = {i: B.near(m.v[i], SKIN)[1] for i in go}
+    edge = {i for e, c in C.items() if c == 1 for i in e}; seat = lambda p: p[2] < -.05 and not getattr(m, "tucked", False) and p[1] < up(3.75); go = []
+    for i in E:
+        p = m.v[i]
+        if p[1] < up(4.86) and (seat(p) and abs(p[0]) < (.40 if i in edge else .50) or i not in edge and p[1] > up(3.66) and abs(p[0]) < .56): go.append(i)
+    N = {i: B.near(m.v[i], ("torso",))[1] for i in go}; N = {i: unit(n * V3(1, 0, 1)) if seat(m.v[i]) else n for i, n in N.items()}
     for _ in range(times):
-        L = {i: float(np.dot(np.mean([m.v[j] for j in E[i]], axis=0) - m.v[i], N[i])) for i in go}
+        L = {i: float(np.dot(np.mean([m.v[j] for j in E[i] if i not in edge or j in edge], axis=0) - m.v[i], N[i])) for i in go}
         for i, k in L.items():
             if k > .001: m.v[i] = m.v[i] + N[i] * min(k, .03)
+    return m
+def unfold(m, times=6):
+    """After the thinning: faces that stand across the cloth or lie the wrong way round are drawn smooth again."""
+    B = shell.now[0]; m.orient(); E, C = {}, {}
+    for f in m.f:
+        for k in range(len(f)): a, b = f[k - 1], f[k]; E.setdefault(a, set()).add(b); E.setdefault(b, set()).add(a); C[frozenset((a, b))] = C.get(frozenset((a, b)), 0) + 1
+    edge = {i for e, c in C.items() if c == 1 for i in e}
+    for _ in range(times):
+        bad = set()
+        for f, a in zip(m.f, m.a):
+            P = [m.v[i] for i in f]; n = np.cross(P[1] - P[0], P[2] - P[0]); c = np.mean(P, axis=0)
+            if np.linalg.norm(n) > 1e-9 and c[1] < up(4.84) and np.dot(unit(n), B.near(c, (a[2],) if a[2] in ("armL", "armR") else SKIN)[1]) < .30: bad |= set(f)
+        bad -= edge
+        if not bad: break
+        new = {i: lerp(m.v[i], np.mean([m.v[j] for j in E[i]], axis=0), .6) for i in bad}
+        for i, p in new.items(): m.v[i] = p
     return m
 def room(m, least=.012, arm=None, times=2):
     """No face of the cloth cuts through the skin between its points. arm: only the sleeves, and there with more room (the app has no skin under the rest)."""
