@@ -1,26 +1,35 @@
 from rkit import *
-import math
-@piece("probe1", "wohnzimmer", at=(0, 0, 0, 0))
-def p1(k):
-    for i, kd in enumerate(("taper", "square", "turned", "sabre", "bun")): k.leg(-1.0 + i * .12, .8, .22 if kd != "bun" else .05, OAK, .018, kd, lean=(.02, .02) if kd in ("sabre", "square") else (0, 0))
-    with k.at(-.3, 0, -.5):
-        k.board(.5, .02, .3, WALNUT, 0, .30, 0)
-        for i, kd in enumerate(("frame", "slab", "raised", "glass", "slats")): k.panel(-.8 + i * .26, .15, .24, .28, ("#8FA58C", OAK, "#E9E2D2", OAK, "#DAD2C0")[i], kind=kd, surf=("painted", "timber", "painted", "timber", "painted")[i], z=.152, knob=(BRASS, ("bar", STEEL), ("cup", BRASS), BRASS, IRON)[i])
-    k.board(.9, .02, .4, OAK, .5, .30, .3); y = .32
-    for i in range(3): k.vase(.15 + i * .12, y, .2, .12, ("#5C7F95", "#C9A46A", "#8A4E3A")[i], i)
-    k.mug(.5, y, .25); k.glassware([(.014, 0), (.017, .002), (.019, .055)], .6, y, .25); k.glassware([(.014, 0), (.017, .002), (.019, .055)], .66, y, .28, "#8FC0A8")
-    k.pillow(.18, .18, "#FFFFFF", .8, y, .2, pic="karo", repeat=3, rx=-.3, tassel="#C99A3F"); k.pillow(.16, .16, "#FFFFFF", .95, y, .3, pic="stripes", rx=-1.2, repeat=2)
-    k.leg(.8, -.4, .06, BRASS, .07, "bun"); k.tube([(.8, .05, -.4), (.8, .55, -.4)], .006, BRASS); k.shade(.8, .5, -.4, .10, .075, .13); k.ball(.02, "#FFE9C8", .8, .56, -.4); k.light(.8, .56, -.4, .8)
-    s = k.pottery(-.9, 0, .3, .07, .12); k.rubberplant(-.9, s, .3, .42); s = k.pottery(-.5, 0, .5, .06, .10, "#D9CDB6", "painted", finish="china"); k.fernplant(-.5, s, .5, .16, name="leafy")
-    k.upholster([(-.4, 0), (.4, 0), *[(.4 * math.cos(t), .32 + .12 * math.sin(t)) for t in (math.pi * i / 10 for i in range(11))]], .06, "#8C7A9A", .4, .0, -.8, surf="corduroy", piping=True)
-    for i in range(7): t = .25 + i * .09; p = (-.1 + math.sin(t) * .01, 0, .7)
-    for i in range(8): k.leafblade((-.1, .0, .75), (math.sin(i * .8) * .25, 1, math.cos(i * .8) * .25), .28 + .03 * (i % 3), .03, "#5E7F52", bend=.1, fold=.35, shape=2)
-    k.book(.45, y, .45, .02, .12, .09, 3, lie=True, cover=1); k.book(.62, y, .45, .02, .14, .1, 5, cover=2)
-    k.ring(.3, .322, .45, .03, .004, COPPER)
-@piece("probe2", "bad", at=(0, 0, 0, 0))
-def p2(k):
-    with k.on("+z", -1): k.tiles(-1.2, 1.2, 0, .6, border="#7FB9CE"); k.frame(.5, .9, .3, .36, "painting", BRASS, mat=.02, surf="metal"); k.pic(-.5, .8, .3, .3, "patchwork", .002); k.disc_(.10, "#FFFFFF", 0, .95, .01, 28, pic="clock"); k.frame(-.9, .95, .2, .3, "white", OAK, finish=None)
-    with k.having(finish="mirror"):
-        with k.on("+z", -1): k.pic(-.9, .82, .15, .25, "white", .009)
-    k.board(.5, .02, .4, OAK, -.5, .3, 0); k.drape(.7, .62, -.5, .36, 0, "#EDE4D0", "jersey", nx=24, stiff=.5, pic="karo", repeat=4); k.softbox(.4, .2, .3, "#E9E2D6", .5, 0, .2, r=.05, puff=.02, surf="jersey"); k.drape(.5, .45, .5, .26, .2, "#7F94A6", "tweed", nx=18, fringe=.03)
-    k.turned([(.10, 0), (.12, .01), (.17, .09), (.18, .10), (.17, .10), (.15, .05), (0, .02)], "#F4F1EA", .1, 0, .7, 30); k.softbox(.1, .1, .1, "#C98A5A", -1, 0, .7, r=.02, surf="leather"); k.box(.2, .02, .2, "#CFC7B8", -.7, 0, .7, surf="stone"); k.box(.2, .1, .2, "#C9A878", -.3, 0, .8, surf="wicker"); k.softbox(.2, .05, .2, "#D7E3E8", .5, 0, .8, r=.02, surf="pile"); k.trailing(.8, .5, .8); k.box(.04, .5, .04, CHROME, .8, 0, .75)
+import math, traceback
+def tryit(name, f):
+    try: f(); print("   ok      ", name)
+    except Exception as e: print("   FAILS   ", name, type(e).__name__, str(e)[:120])
+@piece("probe3", "garten", at=(0, 0, 0, 0))
+def p3(k):
+    def back(f):
+        with k.on("+z", -1): f()
+    T_ = tryit
+    T_("wall", lambda: back(lambda: k.wall(-1.2, 1.2, 0, 1.2, "#EFE3C8", [(-.6, .76, .30, .34), (.12, .42, .36, .84), (.85, .76, .30, .34)], ground=False)))
+    T_("wallface", lambda: back(lambda: k.wallface(-1.2, -1.0, y1=.2, color="#EFE3C8")))
+    T_("window", lambda: back(lambda: k.window(-.6, .76, .30, .34, view="white")))
+    T_("win", lambda: back(lambda: k.win(.85, .76, .30, .34, shutters="#6F8F7A", trim="#E9E0CC")))
+    T_("door", lambda: back(lambda: k.door(.12, 0, .36, .84, "#556B5F", glass=True, lamp=False, number=None)))
+    T_("timber", lambda: back(lambda: [k.timber((x, 0), (x, 1.2)) for x in (-1.1, -.25, .48, 1.17)]))
+    T_("flowerbox", lambda: back(lambda: k.flowerbox(.85, .56, .32)))
+    T_("slope", lambda: k.slope((-1.3, 1.18, -.72), (1.3, 1.18, -.72), (1.3, 1.36, -1.05), (-1.3, 1.36, -1.05), "#A9573B"))
+    T_("gutter", lambda: k.gutter(-1.3, 1.3, 1.16, -.70))
+    T_("patch paving", lambda: k.patch([(-.16, -.3), (1.18, -.3), (1.18, -1), (-.16, -1)], "paving"))
+    T_("grass box", lambda: k.box(2.4, .06, 2.0, "#FFFFFF", 0, -.06, 0, surf="grass", b=.01))
+    T_("tufts", lambda: k.tufts([(-.9 + i * .3, .9) for i in range(5)]))
+    T_("bench", lambda: k.bench(-.42, -.80, w=.54))
+    T_("plant", lambda: [k.plant(n, -1 + i * .16, 0, .5, .16, .18) for i, n in enumerate(("tulip", "lavender", "leafy", "grass0"))])
+    T_("pot", lambda: k.pot(-.3, .5))
+    T_("spray", lambda: k.spray((.3, 0, .5), (0, 1, .2), .2, "lavender"))
+    T_("planks box", lambda: k.box(.5, .14, .56, "#A87B4E", .85, 0, .58, surf="planks", b=.006))
+    T_("soil", lambda: k.box(.44, .02, .5, "#FFFFFF", .85, .13, .58, surf="soil", b=0))
+    T_("bark trunk", lambda: k.tube(curve([(-.92, 0, .22), (-.90, .35, .20), (-.93, .7, .24)]), [.07, .05, .045] + [.045] * 10, "#FFFFFF", 10, "bark"))
+    T_("lantern", lambda: back(lambda: k.walllamp(.40, .72)))
+    T_("cloth", lambda: k.softbox(.3, .05, .3, "#C99A3F", .3, .3, .1, surf="linen", r=.02))
+    T_("wicker", lambda: k.box(.12, .1, .12, "#B98E5C", .0, .0, .2, surf="wicker"))
+    T_("rock", lambda: k.rock(-.2, 0, .8, .14, .08, .1))
+    T_("iron ball", lambda: k.ball(.12, IRON, .3, .3, -.2))
+    T_("trailing", lambda: k.trailing(.6, .5, .3))

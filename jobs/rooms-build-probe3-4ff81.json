@@ -1,0 +1,7 @@
+{
+ "id": "1797997280",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "probe3"
+ ]
+}
