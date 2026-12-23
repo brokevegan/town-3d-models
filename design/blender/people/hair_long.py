@@ -124,7 +124,7 @@ class SoftMesh(Mesh):
     def bvh(s): return SoftTree(super().bvh(), [k for f, k in zip(s.f, s.soft) for _ in range(len(f) - 2)], [s.v[i] for i in sorted({i for f, k in zip(s.f, s.soft) if k for i in f})])
 
 class Long(Hair):
-    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin, s.inner = {}, None, [], []; s.locks, s.is_lock, s.hung = set(), False, set(); s.vol = lambda t, ph: .05
+    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin, s.inner = {}, None, [], []; s.locks, s.is_lock, s.hung, s.loose = set(), False, set(), False; s.vol = lambda t, ph: .05
     def out(s, p): return unit(V3(p[0], (p[1] - s.B.SC[1]) * smooth(-.15, .20, p[1] - s.B.SC[1]), p[2] - lerp(AX, s.B.SC[2], smooth(-.1, .2, p[1] - s.B.SC[1]))))
     def wt(s, p, sway=0.0):
         """What lies on the shoulders stays there when the head turns; `sway`: the part that swings after the head."""
@@ -132,7 +132,7 @@ class Long(Hair):
     def pt(s, p, n, w=None, at=None):
         """at: the place on the hair or head this point goes with when body and face change shape (s.on: one place for everything that follows, such as a bun)."""
         s.N.append(unit(n)); i = s.m.vert(p, s.wt(p, .22) if w is None else w(p) if callable(w) else w); s.hold[i] = s.on if s.on is not None else p if at is None else at; return i
-    def hangs(s, F_): return F_.G[:, -1, 1] < CHIN - .10      # strands that end below the chin lie on collars and jackets, tied ones stay close to the neck
+    def hangs(s, F_): return (F_.G[:, -1, 1] < CHIN - .10) & s.loose      # strands that end below the chin lie on collars and jackets, tied ones stay close to the neck
     def lie(s, F_, skin=.016, cloth=.060, root=0.0, most=.075):
         """Lifts a flow off the head, the neck and the clothes, on every kind of body. root: how much of the distance counts at the very beginning."""
         G = s_ = F_.G.copy(); n, m = G.shape[:2]; W_ = np.array([s.wt(p, .22) for p in G.reshape(-1, 3)]); rt = np.broadcast_to(np.array(root, float), (n,)).copy(); F_.root = rt; k = np.array([lerp(rt, 1, smooth(0, .14, j / (m - 1))) for j in range(m)]).T.ravel()
@@ -181,6 +181,12 @@ class Long(Hair):
             if best.max() < .001: break
             P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, (.04, .05, .08, .11)[s.q] / np.maximum(l_, 1e-9))
         for i, j in enumerate(ids): s.m.v[j] = P[i]
+    def settle(s):
+        """The outermost tips bend down on to the shoulder; lifted like the rest they would stand off as stiff corners."""
+        if not s.loose: return
+        for i, p in enumerate(s.m.v):
+            y = p[1] - CHIN; k = (.045, .050, .078, .085)[s.q] * smooth(.34, .56, abs(p[0])) * smooth(-.02, -.14, y) * smooth(-.95, -.70, y)
+            if k > .001: s.m.v[i] = p - V3(0, k, 0)
     def clear(s, least=.007):
         """As in the kit, but the dark inside stays where it is: pushed out of the skull it would lie on top of the hair."""
         V = {i: s.m.v[i] for i in s.inner}; super().clear(least)
@@ -197,7 +203,7 @@ class Long(Hair):
                 if e: p2, _ = F.at(x + e * .6, v); sd = unit(p2 - p) if np.linalg.norm(p2 - p) > 1e-4 else V3(0, 0, 0); k = smooth(0, .12, v); p = p + sd * edge * .30 * k; d_ = lerp(d_, d_ - edge, k); n = unit(n * .2 - sd)
                 if v < .001 and F.root[min(int(round(x)), F.n - 1)] > .3: p = p - unit(F.at(x, .06)[0] - p) * (.008, .010, .012, .014)[s.q]
                 col.append(s.pt(p + n * d_ if not e else p + F.at(x, v)[1] * d_, -n if inside else n, wt, o))
-            I.append(col); s.inner += col if inside else []; s.hung |= set(col) if F.G[min(int(round(x)), F.n - 1), -1, 1] < CHIN - .10 else set()
+            I.append(col); s.inner += col if inside else []; s.hung |= set(col) if s.loose and F.G[min(int(round(x)), F.n - 1), -1, 1] < CHIN - .10 else set()
         n = len(cols)
         for i in range(n if F.closed else n - 1):
             k = (i + 1) % n; u = (a, b) if i % 2 else (b, a)
@@ -259,6 +265,7 @@ class Long(Hair):
         for _ in range(4): R = [R[0]] + [max(low[i - 1] - .012, (R[i - 1] + 2 * R[i] + R[min(i + 1, len(R) - 1)]) / 4) for i in range(1, len(R))]
         n = len(Y); R = [r - curl * smooth(.55, 1, (i + 1) / n) ** 1.5 for i, r in enumerate(R[1:])]; return list(P) + [V3(math.sin(a) * r, CHIN + y, AX + math.cos(a) * r) for a, y, r in zip(A, Y, R)]
     def down(s, end, vol, front, part=0.0, behind=0.0, t0=(.92, .92), y1=(.66, .50), sag=(0, 0), bump=(0, 0), split=None, crown=.40, M=30, soft=2, turn=None, **k):
+        s.loose = True
         """Hair that falls from a parting to both sides. part: angle of the parting at the hairline; t0: how far in front the hair passes the temple (its left, right); sag: how low it swings over the forehead;
         bump: height next to the parting; end(side, g): length, front(side, y): front edge beside the face as an angle; g = 0 at that edge, 1 at the back. split: long hair parts at the shoulders. behind: the parting starts this far behind the hairline."""
         B = s.B; s.vol = vol; U0 = dr(part, B.ph_of(part, s.ln(part) - .006) - behind); U1 = dr(pi, crown); s.K = K = COMB[0]; G = []
@@ -407,7 +414,7 @@ class Long(Hair):
 
 def look(*names):
     def deco(fn):
-        def go(B, q): H = Long(B, min(q, 1)); H.q = q; fn(H, q); H.cover(); H.clear(.006); return H.done()
+        def go(B, q): H = Long(B, min(q, 1)); H.q = q; fn(H, q); H.cover(); H.settle(); H.clear(.006); return H.done()
         for n in names: PARTS["style:" + n] = go; OWNER["style:" + n] = fn.__module__
         return fn
     return deco
