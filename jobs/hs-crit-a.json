@@ -1,22 +1,22 @@
 {
- "id": "1798043942",
+ "id": "1798044139",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "out=cc",
+  "out=cd",
   "page=60",
   "see=all",
   "cols=12",
-  "hair=black,brown,red,blond",
-  "who=woman,man,child,heavy,dark",
+  "hair=black,brown,red,blond,grey",
+  "who=dark,man,heavy,child,old",
   "buzz",
-  "quiff",
-  "fade",
-  "side",
-  "crop",
-  "messy",
   "perm",
-  "bluntbob",
+  "fade",
   "undercut",
-  "mullet"
+  "quiff",
+  "bluntbob",
+  "pixie",
+  "receding",
+  "slick",
+  "bob"
  ]
 }
