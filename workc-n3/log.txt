@@ -1,0 +1,10 @@
+people ready 19.0
+01:12.097  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-s-near.jpg'
+picture work-s-near.jpg 1358 2119
+look done 67.8
+01:42.090  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-s-sides.jpg'
+picture work-s-sides.jpg 1010 2027
+look done 97.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
