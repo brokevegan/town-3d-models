@@ -180,7 +180,7 @@ def eye(s, c, r, gaze, up=(0, 1, 0), slit=(1.25, 0.72), tilt=0.0, lid=0.17, k=0.
         qu, qv, qg, l = parts(P); A = (np.abs(qv) - a * (1 - np.clip(np.abs(qu) / b, 0, 1.2) ** 2.2)) * 0.8
         return np.maximum(np.maximum(A, r * 0.93 - l), np.maximum(-qg + 0.1 * r, l - r * 1.75))
     open_.bb = (c, r * 1.8); s.sub_eye = getattr(s, "sub_eye", []) + [(open_, r * 0.10)]
-    s.eyes = getattr(s, "eyes", []) + [dict(c=c, r=r, g=g, u=u, v=v, lid=lid)]
+    s.eyes = getattr(s, "eyes", []) + [dict(c=c, r=r, g=g, u=u, v=v, lid=lid, gap=(slit[1], slit[0], tilt, low))]
     return ball, k * r
 def finish_eyes(s):
     for fn, k in getattr(s, "sub_eye", []): s.sub(fn, k)

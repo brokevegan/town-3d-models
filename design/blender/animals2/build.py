@@ -123,7 +123,7 @@ def main():
     for i, l in enumerate(lods):
         d[f"l{i}_cards"] = l["cards"]
         for k in ("P", "N", "U", "C", "T", "J", "W", "fe"): d[f"l{i}_{k}"] = l[k].astype(F) if l[k].dtype == np.float64 else l[k]
-    d["layers"] = np.array(kind.LAYERS); un = getattr(kind, "UNIT", 1.0); e = next(e for so in solids for e in getattr(so, "eyes", [])); d["eye"] = np.concatenate([(e["c"] - V(0, G, 0)) * un, e["u"], e["v"], e["g"], [e["r"] * un, e["lid"]]]).astype(F)
+    d["layers"] = np.array(kind.LAYERS); un = getattr(kind, "UNIT", 1.0); e = next(e for so in solids for e in getattr(so, "eyes", [])); d["eye"] = np.concatenate([(e["c"] - V(0, G, 0)) * un, e["u"], e["v"], e["g"], [e["r"] * un, e["lid"], *e["gap"]]]).astype(F)
     np.savez(os.path.join(WORK, name + ".npz"), **d); say("saved"); sheet(kind, lods, tex, look, name, S); say("done")
 
 def paint_strip(kind, n, s, m, W):
