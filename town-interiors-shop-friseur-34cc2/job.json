@@ -1,0 +1,12 @@
+{
+ "name": "town-interiors-shop-friseur-34cc2",
+ "id": "1797990558",
+ "exit": 0,
+ "seconds": 15,
+ "files": [
+  "js/town/assets/town-s.webp",
+  "js/town/assets/town-s-d.webp",
+  "js/town/assets/town-w-d.webp",
+  "js/town/assets/town-w.webp"
+ ]
+}
