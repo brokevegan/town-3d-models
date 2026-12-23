@@ -1,0 +1,18 @@
+{
+ "name": "town-build-baeckerei-cafe-gast-e3e84",
+ "id": "1797998434",
+ "exit": 0,
+ "seconds": 48,
+ "files": [
+  "design/blender/town/heads/gasthaus.json",
+  "design/blender/town/heads/cafe.json",
+  "design/blender/town/heads/baeckerei.json",
+  "js/town/assets/town/cafe.bin",
+  "js/town/assets/town/baeckerei.bin",
+  "js/town/assets/town/baeckerei.near.bin",
+  "js/town/assets/town/gasthaus.near.bin",
+  "js/town/assets/town/gasthaus.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/cafe.near.bin"
+ ]
+}
