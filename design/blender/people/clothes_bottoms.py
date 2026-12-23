@@ -196,8 +196,10 @@ def folds_free(n, q, seed=4, spread=.32):
     r = np.random.default_rng(seed); w = 1 + r.uniform(-spread, spread, n); w = w / w.sum() * TAU; at = np.cumsum(w) - w / 2 + pi / 2 - w[0] / 2; h = r.uniform(.62, 1.0, n); lo = r.uniform(-1, -.55, n); C = []
     for i in range(n): C += [(at[i] - .27 * w[i], .66 * h[i]), (at[i], h[i]), (at[i] + .25 * w[i], .70 * h[i]), (at[i] + w[i] / 2, lo[i])] if q == 0 else [(at[i], h[i]), (at[i] + w[i] / 2, lo[i])]
     return C
+REACH = 1.0      # only for tries: check … reach=.3,.6
 def follow(U, X=.42, knee=None, hip=(3.02, 2.56)):
     """Bone weights of a skirt: the hips above, the legs below; X = how far from the middle a point follows its own leg completely. knee: (from, to, share): the hem goes over to the shins, so it falls over the knees of a person who sits."""
+    X = X * REACH
     def w(p, y):
         k = .5 + .5 * math.copysign(smooth(0, X, abs(p[0])), p[0]); s = smooth(knee[0], knee[1], y) * (knee[2] + (0 if knee[2] == 1 else .16 * smooth(-.1, .3, p[2]))) if knee else 0; low = W(legL=k * (1 - s), shinL=k * s, legR=(1 - k) * (1 - s), shinR=(1 - k) * s); t = smooth(hip[0], hip[1], y); return low if t >= 1 else wmix(U.B.weights(p, ("torso", "legL", "legR")), low, t)
     return w
@@ -589,6 +591,10 @@ def look(B, name, want, opt):
 def check(B, want, opt):
     """Counts points that come through: skin that should stay inside the bottom; tops through dungarees and pinafore; bottoms through the hem of the shirt.
     A ray from the middle of the leg (or of the trunk) to the point must not cross the cloth."""
+    if "," in opt.get("reach", ""):
+        for x in opt["reach"].split(","): print("reach", x); check(B, want, {**opt, "reach": x})
+        return
+    globals()["REACH"] = float(opt.get("reach", 1))
     who = opt.get("who", "woman,man,child,heavy,old,big").split(","); poses = opt.get("pose", ",".join(["idle", "sit"] + [f"walk@{i / 10}" for i in range(10)] + [f"run@{i / 10}" for i in range(10)])).split(","); qs = [int(x) for x in opt.get("q", "0").split(",")]; U = body_of(B)
     for n in want:
         for q in qs:
