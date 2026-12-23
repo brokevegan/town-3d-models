@@ -103,24 +103,26 @@ def skins(B):
             if z in ("head", "neck") and r_ != "ear":
                 f = [int(i) for i in f]; W_[tuple(sorted(f))] = 1
                 for i in range(len(f)): W_[(f[i],)] = 1; W_[tuple(sorted((f[i], f[(i + 1) % len(f)])))] = 1
-        for mix, face, _ in FOLK.values(): V = B.shaped(B.V, B.W, mix, face); B.short_skins_.append((mix, face, B.shaped([B.SC], [W(head=1)], mix)[0], np.array([V[list(k)].mean(axis=0) for k in W_])))
+        for mix, face, _ in FOLK.values(): V = B.shaped(B.V, B.W, mix, face); B.short_skins_.append((mix, face, B.shaped([B.SC], [W(head=1)], mix)[0], np.array([V[list(k)].mean(axis=0) for k in W_]), [B.where(B.V[list(k)].mean(axis=0))[:2] for k in W_]))
     return B.short_skins_
 def cover(H, edge):
-    """The other way round than keep_out: wherever a point of the skin (a fold of the neck, a round temple) would show through the volume, on any body, the corners of the face above it move out."""
-    B, m = H.B, H.m; F_ = [tuple(f) for f in m.f]
-    for k in range(8):
+    """The other way round than keep_out: wherever a point of the skin (a fold of the neck, a round temple) would show through the volume, on any body, the corners of the face above it move out.
+    Only well inside the hairline, and no corner further than a few millimetres: otherwise the skin beside the hairline drives single corners out like the peak of a cap."""
+    B, m = H.B, H.m; F_ = [tuple(f) for f in m.f]; first = [np.array(p) for p in m.v]; most = (.008, .012, .016, .016)[H.q]; inner = [ph < H.edge_at(t) - .12 for t, ph in skins(B)[0][4]]
+    for k in range(6):
         push = {}
-        for mix, face, mid, P in skins(B):
+        for mix, face, mid, P, _ in skins(B):
             V2 = B.shaped(m.v, m.w, mix, face); tree = BVHTree.FromPolygons([tuple(p) for p in V2], F_); O = P - mid; O = O / np.linalg.norm(O, axis=1)[:, None]
-            for p, o in zip(P, O):
+            for p, o, ok in zip(P, O, inner):
+                if not ok: continue
                 h = tree.ray_cast(tuple(p + o * .4), tuple(-o), .8)
                 if h[0] is None or not .397 < h[3] < .46: continue
                 fa = F_[h[2]]; near = [1 / (1e-6 + float(np.sum((V2[i] - np.array(h[0])) ** 2))) for i in fa]; e = sum(a for a, i in zip(near, fa) if i in edge) / sum(near); d = h[3] - .4 + .003 * (1 - e)
-                if d <= .0004 or e > .75: continue
+                if d <= .0004 or e > .6: continue
                 for i in fa:
                     if i not in edge: push[i] = max(push.get(i, 0), min(d * 1.1, .02))
         if not push: break
-        for i, d in push.items(): m.v[i] = m.v[i] + unit(m.v[i] - B.SC) * d
+        for i, d in push.items(): o = unit(first[i] - B.SC); m.v[i] = first[i] + o * min(most, float(np.dot(m.v[i] - first[i], o)) + d)
 
 # ---------- lines ----------
 def on(H, u, d, skin=False):
