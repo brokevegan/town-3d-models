@@ -1,0 +1,30 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:943: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:949: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt; col = at.outputs[0]
+00:42.868  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:48.122  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:52.384  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:56.684  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:01.424  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:05.603  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:shawl 519
+01:11.316  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:16.216  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:20.842  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:25.398  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:30.293  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:34.821  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+jacket:coat+neck:shawl 3352 519
+01:40.714  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:45.617  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:50.212  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:54.781  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:59.651  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:04.173  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+jacket:puffer+neck:shawl 3590 519
+picture view-co-h1 (1404, 2376, 4)
+time 121.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
