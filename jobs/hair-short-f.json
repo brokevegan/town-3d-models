@@ -1,0 +1,13 @@
+{
+ "id": "1798016304",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "spiky",
+  "quiff",
+  "slick",
+  "page=18",
+  "hair=blond,brown,black",
+  "who=child,man,man",
+  "out=f"
+ ]
+}
