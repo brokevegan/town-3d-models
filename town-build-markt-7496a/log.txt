@@ -1,0 +1,5 @@
+  markt            triangles near/middle/far [[14866, 3707, 585]]  near 102 KB, rest 43 KB, height 1.477, 2 s
+index: 31 models, 74 KB; middle and far 43 KB, near 101 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
