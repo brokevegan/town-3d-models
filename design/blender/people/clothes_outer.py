@@ -144,20 +144,6 @@ class Shell:
     def rim(s, y0=-9, every=1):
         """The whole edge of an open front: up at the left, round the neck, down at the right."""
         L, R = s.chain("L", y0), s.chain("R", y0); k = [i for i in range(s.n0) if s.nk[i] and not s.L[i] and not s.R[i]]; k.sort(key=lambda i: math.atan2(s.X[i][0], s.X[i][2] + .04) % TAU); P = L[0] + [s.X[i] for i in k] + R[0][::-1]; N = L[1] + [s.N[i] for i in k] + R[1][::-1]; I = sorted(set(range(0, len(P), every)) | {len(P) - 1}); return [P[i] for i in I], [N[i] for i in I]
-    def hole_rim(s, g):
-        """The points of the left (g = 1) or right armhole of a vest, in order."""
-        c = {}
-        for f in s.edges:
-            for i in range(len(f)): k = frozenset((f[i], f[(i + 1) % len(f)])); c[k] = c.get(k, 0) + 1
-        nb = {}
-        for k, v in c.items():
-            a, b = k; ok = lambda i: s.X[i][0] * g > .28 and up(4.05) < s.X[i][1] < up(4.85)
-            if v == 1 and ok(a) and ok(b): nb.setdefault(a, []).append(b); nb.setdefault(b, []).append(a)
-        a = next(iter(nb)); out, prev = [a], None
-        while True:
-            n = [b for b in nb[out[-1]] if b != prev]; prev = out[-1]
-            if not n or n[0] == out[0] or len(out) > 200: return out
-            out.append(n[0])
     def ws(s, P): return [s.w(p) for p in P]
     def grid(s, G, slot="jacket", tone=1.0, reg="torso", w=None, tones=None, closed=False):
         R = [s.m.ring(r, w(r) if w else s.ws(r)) for r in G]
@@ -555,7 +541,6 @@ def hivis(B, q):
         L = [V3(g * .30, up(y), .6) for y in np.linspace(3.72, 4.66, n4(q, 7, 4, 2))] + [V3(g * .34, up(4.86), .10), V3(g * .35, up(4.94), -.08), V3(g * .33, up(4.82), -.28)][:n4(q, 3, 3, 1, 1)]  + [V3(g * .30, up(y), -.7) for y in np.linspace(4.55, 3.72, n4(q, 6, 4, 2))]; P, N = [], []
         for p in L: a, nn = s.on_x(p[0], p[1], 0, 1 if p[2] > 0 else -1) if abs(p[2]) > .5 else s.near(p + V3(0, .1, 0)); P.append(a); N.append(nn)
         if q < 3: s.strip(P, N, .115, n4(q, .018, .018, .022), "steel", 1.0)
-        if q < 2: k = s.hole_rim(g); P = [s.X[i] for i in k]; N = [s.N[i] for i in k]; c = np.mean(P, axis=0); o = sum(float(np.dot(np.cross(P[i] - P[i - 1], N[i]), P[i] - c)) for i in range(len(P))); s.strip(P[::n4(q, 2, 1)], N[::n4(q, 2, 1)], .040, .012, "jacket2", .85, closed=True, shift=math.copysign(.4, o))
     return s.m, opts(q=q, sheet=jsheet(skirt="jacket"), mats={"jacket": ["twill", .60], "jacket2": ["twill", .7], "steel": ["plain", .38, .45]}, cover=VEST)
 
 @part("jacket:robe")

@@ -183,7 +183,7 @@ def clips(B, q, id):
 @acc("flower")
 def flower(B, q, id):
     """One large blossom over the temple, with two leaves."""
-    t, y = -1.00, .73; c = B.on_head(t, y, OFF - .010); ax = frame_at(B, c); m = Mesh(); x, v, n = ax
+    t, y = -1.00, .73; c = B.on_head(t, y, OFF + .006); ax = frame_at(B, c); m = Mesh(); x, v, n = ax
     for a, l in ((-.55, .135), (-1.75, .125)): u = x * math.cos(a) + v * math.sin(a); petal(l, .062, .10, m, "green", c + u * .045, (u, np.cross(n, u), n), .06, q, tip=1)
     blossom(m, c + n * .008, ax, .105, "acc", q, 5, .30, layers=2 if q < 2 else 1); return worn(B, m, (t, y), mats={"acc": ["suede", .75, 0], "green": ["leather", .6, 0]})
 CROWN_LINE = lambda t: lerp(.80, .60, .5 - .5 * math.cos(t))
@@ -193,7 +193,7 @@ def flowercrown(B, q, id):
     m = Mesh(); k = (30, 18, 12, 8)[q]; at = lambda t, h=0.0, d=0.0: B.on_head(t, CROWN_LINE(t) + h, OFF + d); ring_([at(TAU * i / k, .006 * math.sin(i * 2.1)) for i in range(k)], .014, (5, 4, 3, 3)[q], "wood", m, tone=.85); n = (13, 11, 9, 7)[q]
     for i in range(n):
         t = TAU * (i + .5) / n - pi; big = i % 2 == 0; c = at(t, .010 if i % 2 else -.006, .012); ax = frame_at(B, c)
-        if q < 3:
+        if q < 2:
             for s in (1, -1): u = unit(ax[0] * s + ax[1] * (.55 if (i + (s > 0)) % 2 else -.55)); petal(.092, .042, .10, m, "green", c + u * .028 - ax[2] * .006, (u, np.cross(ax[2], u), ax[2]), .12, 1, tip=1, tone=.9 + .14 * (i % 3) / 2)
         blossom(m, c, ax, .072 if big else .054, ("acc", "white", "red")[i % 3], 1 if q < 2 else 3, 5 if q < 3 else 4, i * .7, eye="yellow" if i % 3 else "leather")
     return worn(B, m, None, mats={"acc": ["suede", .75, 0], "white": ["suede", .75, 0], "red": ["suede", .75, 0], "green": ["leather", .6, 0]})
@@ -208,11 +208,11 @@ def hoop_band(B, q, m, end, tilt, off, wide, thick, slot, n=(25, 15, 10, 7), ton
 @acc("headband")
 def headband(B, q, id):
     """A padded hairband that ends behind the ears."""
-    m = Mesh(); hoop_band(B, q, m, 1.86, .10, lambda k: lerp(OFF + .010, .020, smooth(.55, 1, k)), lambda k: lerp(.050, .018, smooth(.45, 1, k)), lambda k: lerp(.026, .010, smooth(.45, 1, k)), "acc"); return worn(B, m, (0, .98), mats={"acc": ["suede", .62, 0]})
+    m = Mesh(); hoop_band(B, q, m, 1.86, .10, lambda k: lerp(OFF + .018, .020, smooth(.55, 1, k)), lambda k: lerp(.050, .018, smooth(.45, 1, k)), lambda k: lerp(.026, .010, smooth(.45, 1, k)), "acc"); return worn(B, m, (0, .98), mats={"acc": ["suede", .62, 0]})
 @acc("sweatband")
 def sweatband(B, q, id):
     """A terry band round forehead and back of the head."""
-    m = Mesh(); n = (40, 24, 16, 10)[q]; line = lambda t: lerp(.735, .50, .5 - .5 * math.cos(t)); H_ = .125; P = [(0, .006), (.02, .030), (.28, .043), (.5, .046), (.72, .049), (.98, .042), (1.0, .016)] if q == 0 else [(0, .012), (.15, .044), (.85, .052), (1, .020)] if q == 1 else [(0, .020), (.5, .058), (1, .030)]; R = [m.ring([B.on_head(t, line(t) + H_ * k, d) for t in [TAU * i / n for i in range(n)]], "head") for k, d in P]
+    m = Mesh(); n = (40, 24, 16, 10)[q]; line = lambda t: lerp(.735, .50, .5 - .5 * math.cos(t)); H_ = .125; P = [(0, .006), (.02, .034), (.28, .052), (.5, .057), (.72, .060), (.98, .050), (1.0, .016)] if q == 0 else [(0, .010), (.15, .050), (.85, .060), (1, .016)] if q == 1 else [(0, .020), (.5, .066), (1, .030)]; R = [m.ring([B.on_head(t, line(t) + H_ * k, d) for t in [TAU * i / n for i in range(n)]], "head") for k, d in P]
     for i, (a, b) in enumerate(zip(R, R[1:])): m.bridge(a, b, slot="acc", tone=.86 if q == 0 and i in (2, 3) else 1)
     return worn(B, m, None, mats={"acc": ["fleece", .95, 0]})
 def cup_axes(B):
@@ -220,7 +220,7 @@ def cup_axes(B):
 @acc("headphones")
 def headphones(B, q, id):
     """Headphones: padded band, sliding steel arms, soft cushions, shells with a ring in the second tone."""
-    m = Mesh(); c, ax = cup_axes(B); seg = (18, 11, 7, 5)[q]; hoop_band(B, q, m, 1.20, .04, lambda k: OFF + lerp(.030, .024, k), lambda k: lerp(.046, .030, k), lambda k: lerp(.024, .014, k), "acc"); h = Mesh(); egg = lambda o: o.map(lambda p: V3(p[0] * .92, p[1] * 1.10, p[2]))
+    m = Mesh(); c, ax = cup_axes(B); seg = (18, 11, 7, 5)[q]; hoop_band(B, q, m, 1.20, .04, lambda k: OFF + lerp(.038, .028, k), lambda k: lerp(.046, .030, k), lambda k: lerp(.024, .014, k), "acc"); h = Mesh(); egg = lambda o: o.map(lambda p: V3(p[0] * .92, p[1] * 1.10, p[2]))
     if q < 2: h.add(egg(lathe([(.085, .012), (.135, .006), (.158, .022), (.160, .046), (.140, .062), (.10, .060)] if q == 0 else [(.09, .012), (.155, .014), (.158, .055), (.10, .062)], seg, "dark"))); h.add(egg(lathe([(.146, .056), (.152, .070), (.146, .096), (.112, .114), (.106, .108), (.060, .112), (0, .114)] if q == 0 else [(.146, .056), (.148, .092), (.108, .112), (0, .112)], seg, "acc"))); h.add(egg(lathe([(.106, .109), (.100, .118), (.092, .112)], seg, "steel"))) if q == 0 else 0
     else: h.add(egg(lathe([(.13, .006), (.158, .05), (.11, .112), (0, .114)], seg, "acc")))
     put(h, c, ax); m.add(h.both()); a, b = over_top(B, 1.18, .04, OFF + .026), c + ax[1] * .15 + ax[2] * .072
@@ -229,7 +229,7 @@ def headphones(B, q, id):
 @acc("earmuffs")
 def earmuffs(B, q, id):
     """Two fluffy pads on a thin band."""
-    m = Mesh(); c, ax = cup_axes(B); hoop_band(B, q, m, 1.44, .04, lambda k: OFF + lerp(.018, .010, k), lambda k: .026, lambda k: .012, "acc", tone=.62); r = np.random.default_rng(4); h = Mesh(); seg, rows = ((20, 9), (12, 6), (8, 4), (6, 3))[q]; R = []
+    m = Mesh(); c, ax = cup_axes(B); hoop_band(B, q, m, 1.44, .04, lambda k: OFF + lerp(.028, .016, k), lambda k: .026, lambda k: .012, "acc", tone=.62); r = np.random.default_rng(4); h = Mesh(); seg, rows = ((20, 9), (12, 6), (8, 4), (6, 3))[q]; R = []
     for j in range(1, rows):
         a = pi * j / rows
         R.append(h.ring([(lambda k: V3(math.sin(a) * math.cos(TAU * i / seg) * .165 * k, math.sin(a) * math.sin(TAU * i / seg) * .172 * k, .070 - math.cos(a) * .092 * k))(1 + (r.uniform(-.03, .11) if q < 2 else .03) * (1 if (i + j) % 2 else -.6)) for i in range(seg)], "head"))
@@ -239,7 +239,7 @@ def earmuffs(B, q, id):
 def shades_up(B, q, id):
     """Sunglasses pushed up into the hair."""
     m = Mesh(); n = (20, 12, 7, 5)[q]; ph0 = .74
-    def at(x, y, d): t = x / .40; ph = ph0 - y * 2.25; k = math.sin(ph0) / math.sin(max(.2, ph)); return B.at_ph(t * .95 * lerp(1, k, .5), ph, OFF + d)
+    def at(x, y, d): t = x / .40; ph = ph0 - y * 2.25; k = math.sin(ph0) / math.sin(max(.2, ph)); return B.at_ph(t * .95 * lerp(1, k, .5), ph, OFF + .022 + d)
     L = [at(.155 + math.cos(a) * .122, math.copysign(abs(math.sin(a)) ** .85, math.sin(a)) * (.082 if math.sin(a) > 0 else .104) - .010 * math.cos(a), .030) for a in [TAU * i / n for i in range(n)]]; o = Mesh()
     ring_(L, .0150, (6, 4, 3, 3)[q], "acc", o); c = o.vert(np.mean(L, axis=0) + unit(np.mean(L, axis=0) - B.SC) * .014, "head"); r = o.ring(L, "head"); [o.face((r[i], r[(i + 1) % n], c), slot="black") for i in range(n)]
     e = B.mark["earL"]; A_ = [at(.272, .035, .030), at(.302, .020, .024), B.on_head(1.02, .74, OFF - .004), B.on_head(1.30, .655, .030), V3(e[0] + .012, e[1] + .02, e[2] - .02)]; tube(spline(A_, (9, 6, 4, 3)[q]), (.009, .017), (6, 4, 3, 3)[q], m=o, w="head", slot="acc", up=V3(1, 0, 0)); m.add(o.both()); tube([at(-.040, .030, .030), at(0, .038, .036), at(.040, .030, .030)], .0110, (6, 4, 3, 3)[q], m=m, w="head", slot="acc", up=V3(0, 0, 1))
