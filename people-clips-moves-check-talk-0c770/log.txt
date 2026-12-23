@@ -1,0 +1,33 @@
+people ready 19.1
+talk: legs too short 0.000, seam 2.8 (inside 29.2) degrees, quickest foreL 243 degrees a second at 0.35
+   woman: lowest -0.010, standing soles slide 0.00, at worst 0.00 a second
+   man: lowest -0.014, standing soles slide 0.00, at worst 0.00 a second
+   kid: lowest -0.013, standing soles slide 0.00, at worst 0.00 a second
+   heavy: lowest -0.025, standing soles slide 0.00, at worst 0.00 a second
+   old: lowest -0.031, standing soles slide 0.00, at worst 0.01 a second, arm 0.04 in the body (0.83 L x0.52 y3.6 z0.1)
+   tall: lowest -0.019, standing soles slide 0.00, at worst 0.00 a second
+talk2: legs too short 0.000, seam 8.9 (inside 31.6) degrees, quickest fingR 246 degrees a second at 0.62
+   woman: lowest -0.010, standing soles slide 0.00, at worst 0.00 a second, arm 0.05 in the body (0.21 L x0.62 y3.3 z0.1)
+   man: lowest -0.014, standing soles slide 0.00, at worst 0.00 a second
+   kid: lowest -0.013, standing soles slide 0.00, at worst 0.00 a second
+   heavy: lowest -0.025, standing soles slide 0.00, at worst 0.00 a second
+   old: lowest -0.031, standing soles slide 0.01, at worst 0.01 a second, arm 0.11 in the body (0.21 L x0.62 y3.2 z0.0)
+   tall: lowest -0.019, standing soles slide 0.00, at worst 0.00 a second
+laugh: legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreR 397 degrees a second at 0.05
+   woman: lowest -0.012, standing soles slide 0.00, at worst 0.02 a second
+   man: lowest -0.014, standing soles slide 0.01, at worst 0.02 a second
+   kid: lowest -0.019, standing soles slide 0.00, at worst 0.01 a second
+   heavy: lowest -0.025, standing soles slide 0.01, at worst 0.02 a second
+   old: lowest -0.033, standing soles slide 0.03, at worst 0.09 a second, arm 0.10 in the body (0.61 L x0.43 y2.4 z0.3)
+   tall: lowest -0.019, standing soles slide 0.01, at worst 0.02 a second
+point: legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreR 818 degrees a second at 0.05
+   woman: lowest -0.013, standing soles slide 0.00, at worst 0.01 a second, arm 0.08 in the body (0.13 L x0.56 y2.6 z0.3)
+   man: lowest -0.021, standing soles slide 0.00, at worst 0.02 a second
+   kid: lowest -0.014, standing soles slide 0.00, at worst 0.03 a second, arm 0.06 in the body (0.13 L x0.46 y2.0 z0.3)
+   heavy: lowest -0.036, standing soles slide 0.00, at worst 0.02 a second
+   old: lowest -0.034, standing soles slide 0.00, at worst 0.08 a second, arm 0.13 in the body (0.09 L x0.53 y2.6 z0.2)
+   tall: lowest -0.027, standing soles slide 0.00, at worst 0.02 a second
+time 35.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
