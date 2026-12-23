@@ -1,0 +1,18 @@
+{
+ "name": "town-build-kuhweide-huehnersta-ffafd",
+ "id": "1797996158",
+ "exit": 0,
+ "seconds": 27,
+ "files": [
+  "design/blender/town/heads/kuhweide.json",
+  "design/blender/town/heads/foersterhaus.json",
+  "design/blender/town/heads/huehnerstall.json",
+  "js/town/assets/town/kuhweide.near.bin",
+  "js/town/assets/town/huehnerstall.near.bin",
+  "js/town/assets/town/foersterhaus.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/foersterhaus.near.bin",
+  "js/town/assets/town/kuhweide.bin",
+  "js/town/assets/town/huehnerstall.bin"
+ ]
+}

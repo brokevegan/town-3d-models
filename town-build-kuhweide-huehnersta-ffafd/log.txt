@@ -1,0 +1,7 @@
+  kuhweide         triangles near/middle/far [[15769, 3334, 838], [16980, 3576, 910], [18211, 4242, 988]]  near 182 KB, rest 67 KB, height 2.27, 5 s
+  huehnerstall     triangles near/middle/far [[8017, 2071, 630], [9375, 2369, 702], [10635, 2579, 810]]  near 115 KB, rest 46 KB, height 1.475, 3 s
+  foersterhaus     triangles near/middle/far [[13599, 3157, 543], [16075, 3291, 681], [16630, 3629, 757]]  near 149 KB, rest 59 KB, height 1.83, 4 s
+index: 71 models, 165 KB; middle and far 172 KB, near 445 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
