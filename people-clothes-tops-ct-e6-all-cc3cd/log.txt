@@ -1,0 +1,35 @@
+top:shirt 2020 / 520 / 310 / 192
+   armpit: still 3 faces turn over
+top:tee 1706 / 492 / 224 / 168
+   armpit: still 1 faces turn over
+top:longsleeve 1524 / 528 / 256 / 192
+top:henley 1817 / 528 / 286 / 192
+   armpit: still 3 faces turn over
+top:scoop 1649 / 449 / 220 / 192
+top:boat 1547 / 520 / 292 / 191
+top:tank 1713 / 480 / 168 / 115
+top:raglan 1512 / 528 / 268 / 192
+   armpit: still 2 faces turn over
+top:jersey 2022 / 528 / 268 / 192
+   armpit: still 2 faces turn over
+top:polo 1776 / 519 / 232 / 192
+top:turtle 1654 / 520 / 310 / 192
+top:sweater 1802 / 528 / 310 / 192
+top:cable 2564 / 716 / 310 / 192
+top:hoodie 2186 / 596 / 310 / 192
+top:shirt_rolled 1918 / 520 / 310 / 192
+top:shirt_open 2113 / 520 / 310 / 192
+top:mandarin 1769 / 519 / 296 / 192
+top:blouse 2203 / 531 / 310 / 192
+top:ruffle 2360 / 519 / 288 / 192
+top:peter 2168 / 520 / 310 / 192
+top:chef 1905 / 576 / 310 / 192
+top:scrubs 1908 / 492 / 264 / 192
+top:wrap 2257 / 666 / 310 / 192
+top:dress 2441 / 637 / 284 / 196
+top:sundress 2137 / 758 / 308 / 196
+top:tunic 1864 / 527 / 310 / 192
+time 108.9
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
