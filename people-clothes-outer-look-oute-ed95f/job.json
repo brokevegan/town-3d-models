@@ -1,10 +1,10 @@
 {
  "name": "people-clothes-outer-look-oute-ed95f",
- "id": "1798014146",
- "exit": 1,
- "seconds": 64,
+ "id": "1798014427",
+ "exit": 0,
+ "seconds": 59,
  "files": [
-  "design/blender/people/out/_v.png",
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-outer-n3.png"
  ]
 }
