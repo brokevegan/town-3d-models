@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-outer-look-co-c-cf119",
+ "id": "1798045438",
+ "exit": 0,
+ "seconds": 150,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-co-c2.png"
+ ]
+}
