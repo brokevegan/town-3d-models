@@ -1,0 +1,35 @@
+00:24.090  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:24.512  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:26.896  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:27.292  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:peter triangles 480
+00:29.859  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:30.273  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:32.625  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:33.018  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:polo triangles 479
+00:35.608  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:36.034  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:38.386  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:38.786  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:dress triangles 637
+00:41.329  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:41.742  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:44.112  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:44.500  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:scoop triangles 449
+00:47.064  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:47.477  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:49.846  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:50.235  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:longsleeve triangles 496
+00:52.868  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:53.283  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:55.648  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:56.043  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:wrap triangles 662
+picture (2280, 1200, 4)
+time 53.0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
