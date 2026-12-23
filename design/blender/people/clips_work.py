@@ -143,7 +143,7 @@ class flow:
                     p, R = V[key]; R = R @ ry(psi); G = R @ g["Rg"].T; X = p + R @ (g["h"] - ref) - G @ g["c"]; return M @ X, M @ G @ M
                 if second and "tool" in V and "h" + a not in V:
                     p, R = V["tool"]; q = s.grab.get("at"); q = q(g) if callable(q) else q; th = unit(M @ (R[:, 1] * s.grab.get("thumb", 1))); x = unit(np.cross(th, V3(0, .3, 1))); f = math.cos(psi) * x + math.sin(psi) * np.cross(th, x); Rh = frame(f, np.cross(th, f)) @ _FH; c = V.get("slide", 0); return M @ (p + R @ (np.array(q, float) + V3(0, c, 0) - s.ref)) - Rh @ HANDPT["fist"], Rh
-                if "h" + a in V: X, Rh = V["h" + a]; return X, Rh
+                if "h" + a in V: h = V["h" + a]; return h if len(h) == 2 else (h[:3], unq(h[3:]))
                 return None
             free = s.roll if mine else (1.0 if second and "tool" in P[0][1] and "h" + a not in P[0][1] else None); psis = None; idx = range(N + 1)
             if free is not None:      # first round: how the hand (or the tool in it) is turned round the shaft
@@ -262,13 +262,12 @@ act("bake", 2.4, (0, dict(tool=PIN(0, 0, .98), hips=(0, -.12, -.10), hipsR=(.12,
 
 BOWL = V3(.12, 3.52, 1.02)
 def stirring(o, V, t, p):
-    """Three round strokes, then the spoon is knocked off at the rim. V["turns"]: how far round, V["up"]: how high it is lifted."""
-    a = tau * V["turns"] + .6; u = V["up"]; r = .15 * (1 - .4 * u); B = BOWL + V3(0, .02 * sin(a), 0); tip = B + V3(-r * cos(a) - .16 * u, .13 + .30 * u, r * sin(a) - .05 * u); V["tool"] = (tip, turned(V3(-.30 - .16 * cos(a), 1, -.22 + .16 * sin(a)), V3(.5, .1, 1)))
+    """Three round strokes, then the spoon is knocked off at the rim. V["up"]: how high it is lifted."""
+    q = min(1, t / 2.15); a = tau * 3 * (q + .035 * sin(tau * q)) + .6; u = V["up"]; r = .15 * (1 - .4 * u); B = BOWL + V3(0, .02 * sin(a), 0); tip = B + V3(-r * cos(a) - .16 * u, .13 + .30 * u, r * sin(a) - .05 * u); V["tool"] = (tip, turned(V3(-.30 - .16 * cos(a), 1, -.22 + .16 * sin(a)), V3(.5, .1, 1)))
     V["hL"] = (B - V3(0, 0, 0) - V["hL"][1] @ HANDPT["palm"], V["hL"][1]); k = (1 - u) * .05; o["chest"] = (o["chest"][0] + k * sin(a), o["chest"][1] - k * cos(a), o["chest"][2] + .5 * k * cos(a)); gaze(o, B + V3(0, .2 * u, 0), .85)
-act("stir", 2.8, (0, dict(turns=(0,), up=(0,), hL=hw("L", BOWL, (-.72, .04, .70), (0, 1, 0)), hips=(-.06, -.05, .0), hipsR=(-.02, -.06, .04), spine=(.05, 0, -.03), chest=(.05, -.04, -.02))), (.70, dict(turns=thru((1,)), hips=(.05, -.05, .0), hipsR=(-.02, .04, -.04), spine=(.05, 0, .03))), (1.35, dict(turns=thru((2,)), up=(0,))),
-    (2.02, dict(turns=(3,), hips=(-.06, -.05, .0), hipsR=(-.02, -.06, .04), spine=(.05, 0, -.03), up=thru((.35,)))), (2.22, dict(up=(1,), head=(-.05, 0, .10), chest=(-.02, -.04, -.03))), (2.36, dict(up=hit((.62,)))), (2.46, dict(up=(.95,))), (2.58, dict(up=hit((.62,)), head=(.0, 0, .0))), (2.8, dict(turns=(3,), up=(0,), chest=(.05, -.04, -.02))),
-    base=dict(footL=foot(.0, .04, .16), footR=foot(.02, .06, .26), fgL=FG("flat"), head=(0, 0, 0)), loop=False, fps=20, tool="spoon", ref=(0, 0, 0), roll=.25, hint=dict(R=(1, -.15, -.35), L=(.7, -.7, -.4)), fix=stirring, at=.35)
-CLIPS["stir"]["loop"] = True; CLIPS["stir"]["fn"].loop = True      # (three whole turns: the end is the beginning, but `turns` itself runs on)
+act("stir", 2.8, (0, dict(up=(0,), hL=hw("L", BOWL, (-.72, .04, .70), (0, 1, 0)), hips=(-.06, -.05, .0), hipsR=(-.02, -.06, .04), spine=(.05, 0, -.03), chest=(.05, -.04, -.02))), (.70, dict(hips=(.05, -.05, .0), hipsR=(-.02, .04, -.04), spine=(.05, 0, .03))), (1.35, dict(up=(0,))),
+    (2.02, dict(hips=(-.06, -.05, .0), hipsR=(-.02, -.06, .04), spine=(.05, 0, -.03), up=thru((.35,)))), (2.22, dict(up=(1,), head=(-.05, 0, .10), chest=(-.02, -.04, -.03))), (2.36, dict(up=hit((.62,)))), (2.46, dict(up=(.95,))), (2.58, dict(up=hit((.62,)), head=(.0, 0, .0))), 
+    base=dict(footL=foot(.0, .04, .16), footR=foot(.02, .06, .26), fgL=FG("flat"), head=(0, 0, 0)), loop=True, fps=20, tool="spoon", ref=(0, 0, 0), roll=.25, hint=dict(R=(1, -.15, -.35), L=(.7, -.7, -.4)), fix=stirring, at=.35)
 
 # ====================================================================== broom and brush ======================================================================
 def sweeping(o, V, t, p):
@@ -410,7 +409,7 @@ act("drink", 3.8, (0, dict(near=0, tip=0, yaw=.0, hips=(.07, .0, .01), hipsR=(-.
 
 def biting(o, V, t, p):
     """The hand with the food goes to the lips; the other hand waits underneath for the crumbs."""
-    k = V["near"]; M = on_head(o, MOUTH); F = V3(-.20, 4.40, .98) * (1 - k) + (M + V3(-.04, -.40, .20)) * k + V3(*V["tug"]); f, q = V3(.45, .15, .85), V3(.85, .05, -.45); V["hR"] = (lambda h: (h[:3], unq(h[3:])))(hw("R", F, f, q, "fist")); V["hL"] = (lambda h: (h[:3], unq(h[3:])))(hw("L", F + V3(.12, -.42 - .10 * k, .02), (-.70, .05, .70), (-.05, 1, .05))); V["fgR"] = FG("fist"); V["fgL"] = (.12, .2, .1, .08, .16)
+    k = V["near"]; M = on_head(o, MOUTH); F = V3(-.20, 4.40, .98) * (1 - k) + (M + V3(-.04, -.40, .20)) * k + V3(*V["tug"]); f, q = V3(.45, .15, .85), V3(.85, .05, -.45); V["hR"] = hw("R", F, f, q, "fist"); V["hL"] = hw("L", F + V3(.12, -.42 - .10 * k, .02), (-.70, .05, .70), (-.05, 1, .05)); V["fgR"] = FG("fist"); V["fgL"] = (.12, .2, .1, .08, .16)
 act("eat", 3.2, (0, dict(near=.35, tug=(0, 0, 0), look=(0, 4.8, 2.0), hips=(.07, .0, .01), hipsR=(-.02, .03, .05), spine=(.03, 0, -.03), chest=(.04, .0, -.02))), (.26, dict(near=1, head=(.12, .0, .0), chest=(.10, 0, -.02))), (.42, dict(near=1, head=(.20, .0, .05), chest=(.10, 0, -.02))), (.58, dict(near=1, tug=(-.03, -.07, .16), head=(.02, 0, -.08))), (.90, dict(near=0, tug=(0, 0, 0), chest=(-.02, .0, -.02), look=(0, 5.0, 4), head=(.02, 0, .06))),
     (1.08, dict(head=(.08, .02, .08))), (1.26, dict(head=(.01, .02, .10), hips=(.05, -.02, .01))), (1.44, dict(head=(.08, .0, .06))), (1.62, dict(head=(.01, -.02, .02), hips=(-.04, .0, .01), hipsR=(-.02, -.02, -.04), spine=(.02, 0, .03), chest=(-.03, .0, .03))), (1.80, dict(head=(.08, -.02, -.04))), (1.98, dict(head=(.0, .0, -.08), near=0, look=(0, 5.0, 4))), (2.4, dict(head=(-.05, .02, .10), look=(0, 5.6, 5))), (2.8, dict(near=0, head=(0, 0, 0), look=(0, 4.6, 1.8), hips=(.05, .0, .01), hipsR=(-.02, .03, .04), spine=(.03, 0, -.03))),
     base=dict(head=(0, 0, 0)), loop=True, fps=16, hint=dict(R=(.85, -.6, .0), L=(.6, -.8, -.2)), fix=biting, at=.42)
