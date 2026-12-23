@@ -1,0 +1,37 @@
+  side 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  side 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.001 t 3.1 ph 2.13 | dark 0.000 
+  side 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  side 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 3 woman 0.000  | man 0.006 t 0.4 ph 1.12 | child 0.000  | old 0.000  | heavy 0.004 t 0.4 ph 1.12 | dark 0.000 
+  fade 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.002 t 2.4 ph 2.27 | dark 0.000 
+  fade 1 woman 0.000  | man 0.000  | child 0.001 t 2.4 ph 1.51 | old 0.000  | heavy 0.000  | dark 0.000 
+  fade 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.008 t 2.0 ph 2.00
+  fade 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 3 woman 0.028 t -1.1 ph 1.45 | man 0.012 t -1.1 ph 1.45 | child 0.030 t -1.1 ph 1.45 | old 0.027 t -1.1 ph 1.45 | heavy 0.013 t -1.1 ph 1.45 | dark 0.030 t -1.1 ph 1.45
+  quiff 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  quiff 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  quiff 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  quiff 3 woman 0.000  | man 0.000  | child 0.008 t -1.0 ph 1.39 | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 1 woman 0.000  | man 0.000  | child 0.005 t 2.3 ph 1.92 | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
