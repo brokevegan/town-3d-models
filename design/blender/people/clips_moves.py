@@ -369,7 +369,7 @@ class People:
         b = B.as_mesh([z for z in ZONES if z not in hide]); s.zone = [B.zone[i] for i, z in enumerate(B.zone) if z not in hide]; b.a = [("eye" if B.slot[f[0]] == "eye" else "skin", 1, "") for f in b.f]; s.body = Mesh().add(b)
         for m, n in zip(G, ("top", "bottom", "shoes")): s.zone += [n] * len(m.f); s.body.add(m.orient())
         used = sorted({i for f in s.body.f for i in f}); at = {j: i for i, j in enumerate(used)}; s.body.v = [s.body.v[i] for i in used]; s.body.w = [s.body.w[i] for i in used]; s.body.f = [tuple(at[i] for i in f) for f in s.body.f]; s.hair = {n: hair.PARTS["style:" + n](B, 2)[0] for n in ("side", "shoulder")}
-        if extra: import beards; s.hair.update({x: beards.PARTS[x](B, 2)[0] for x in extra})
+        if extra: import beards, clothes_outer; s.hair.update({x: (clothes_outer if x[:5] == "neck:" else beards).PARTS[x](B, 1 if x[:5] == "neck:" else 2)[0] for x in extra})
     def shape(s, who):
         if who not in s.first: m = WHO[who]; J2 = s.B.joints(m); s.first[who] = dict(J=J2, leg=(J2["legL"][1] - J2["footL"][1]) / (J["legL"][1] - J["footL"][1]), P=s.B.shaped(s.body.v, s.body.w, m), H={k: s.B.shaped(h.v, h.w, m) for k, h in s.hair.items()})
         return s.first[who]
