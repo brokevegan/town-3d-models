@@ -189,7 +189,7 @@ def springs(H, places, rad, long, wide, seg=4, turns=1.4, sink=.010, tone=(.96, 
     r = H.r
     for i, (t, ph) in enumerate(places):
         k = R_(r, .8, 1.2); p = H._on(H.dir(t, ph), -sink); d = unit(unit(p - H.B.SC) + H.flow(t, ph) * .35 + r.normal(0, wild, 3)); H.ringlet([p, p + d * long * k * .5, p + d * long * k + V3(0, -fall, 0)], rad * k, wide, turns, r.uniform(0, TAU), 1 if i % 2 else -1, seg=seg, tone=R_(r, *tone), out=.6)
-CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp(.095, .060, smooth(.3, 1.5, ph)) + .025 * gauss(ph - .75, .35) * smooth(1.5, .4, abs(wrap(t))), ov=lambda t: .10 * smooth(1.1, .7, abs(wrap(t))) + .05)
+CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp(.076, .050, smooth(.3, 1.5, ph)) + .018 * gauss(ph - .75, .35) * smooth(1.5, .4, abs(wrap(t))), ov=lambda t: .10 * smooth(1.1, .7, abs(wrap(t))) + .05)
 @coils("curly", far=lambda H, q, id: lumps(H, q, CURLY["line"], lambda t, ph: CURLY["lift"](t, ph) + .045, CURLY["ov"], .032))
 def curly(H, q, id):
     """A mop of loose corkscrew curls that fall from the crown to all sides and into the forehead; ears free."""
