@@ -320,7 +320,7 @@ def schaukelstuhl(k):
     for i in range(6): x = -.108 + i * .0432; turned((x * .86, .262, -.146), (x, .648, zt(x)), .0066, [(0, .8), (.15, .75), (.38, 1.25), (.55, .8), (1, .7)], 7)
     cr = lambda t: (1 - abs(2 * t - 1) ** 16) ** .5; my_sweep(k, [(x, .668 + .016 * cos(x / .212 * pi / 2) ** 2, zt(x * .97)) for x in (-.212 + .424 * i / 22 for i in range(23))], [(.0095 * cos(q) * (1 - .25 * abs(sin(q))), .034 * sin(q)) for q in (2 * pi * i / 12 for i in range(12))], C, up=(0, 1, 0), scale=lambda t: (.45 + .55 * cr(t), .30 + cr(t) * (.48 + .30 * math.exp(-((t - .5) / .16) ** 2) + .12 * math.exp(-((min(t, 1 - t) - .07) / .05) ** 2))), wear=.45)   # the carved top rail
     k.cushion(.292, .034, .268, "#8B5145", 0, .264, .012, surf="tweed", dent=.8, crown=.020, n=5, r=.045, cord="#673A31")
-    my_hang(k, .170, .440, -.095, .715, -.196, "#7F937F", .0145, .40, (.16, 0), seed=3)
+    my_hang(k, .170, .440, -.095, .715, -.196, "#7F937F", .0140, .40, (.16, -.09), seed=3, amp=.0055)
     k.ball(.029, "#C9A04E", .070, .330, .020, seg=12, surf="wool"); k.tube([(.040, .325, .050), (.120, .372, -.030)], .0021, "#D9C39A", 5); k.tube([(.050, .372, -.020), (.112, .324, .055)], .0021, "#D9C39A", 5)
     my_wood(k, c0, .8, 1.7)
 
@@ -529,7 +529,7 @@ def himmelbett(k):
     with k.at(0, 0, Z + .020): my_valance(k, -.465, .465, 1.196, .098, L, GOLD, 6)
     with k.on("+x", X + .018): my_valance(k, -.600, .590, 1.196, .098, L, GOLD, 8)
     with k.on("+x", -X + .016): my_valance(k, -.600, .590, 1.196, .098, L, GOLD, 8, s=6)
-    for sx in (-1, 1): my_bundle(k, sx * X, Z - .008, .100, 1.193, .660, L, seed=1 + sx); my_bundle(k, sx * X, -.596, .100, 1.193, .660, L, R=.046, n=18, m=6, seed=4 + sx)
+    for sx in (-1, 1): my_bundle(k, sx * X, Z - .008, .100, 1.193, .660, L, seed=1 + sx); my_bundle(k, sx * X, -.588, .100, 1.193, .660, L, R=.040, n=18, m=6, seed=4 + sx)
     my_wood(k, c0, .8, 1.7)
 
 @piece("nachttisch", "schlafzimmer", at=(.86, 0, -.84, 0))
