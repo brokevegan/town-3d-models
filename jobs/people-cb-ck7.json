@@ -1,10 +1,9 @@
 {
- "id": "1798050360",
+ "id": "1798057609",
  "script": "design/blender/people/clothes_bottoms.py",
  "args": [
   "check",
-  "trousers,chinos,shorts,cargo,leggings,joggers,wide,culottes",
-  "q=0,1",
-  "who=woman,heavy,man,child"
+  "overalls,pinafore",
+  "q=0,1"
  ]
 }
