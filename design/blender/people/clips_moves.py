@@ -20,14 +20,24 @@ def unq(q): x, y, z, w = np.array(q, float) / np.linalg.norm(q); return np.array
 def _fore(at, pole, clav):
     """How the forearm lies, exactly as rig.solve finds it for an upright chest."""
     r = at - SH; Rc = rz(.42 * smooth(-.1, 1.0, r[1]) + clav[0]) @ ry(-.22 * smooth(.2, 1.0, r[2]) - clav[1]); S = J["clavL"] + Rc @ (SH - J["clavL"]); E, T, h, e = two_bone(S, at, UPPER, FORE, pole); return frame(T - E, h) @ _FA, E
+class Thumb(float):
+    """The thumb with three turns of its own instead of the one number of the kit: round the length of the hand, down or up beside it, towards the palm (radians).
+    rig.solve asks for -c * .5, -c * .6 and c * .55 and gets exactly these three. So a fist can close and a loose hand need not look like a claw."""
+    def __new__(cls, a, b, g): s = super().__new__(cls, g / .55); s.t = (float(a), float(b), float(g)); return s
+    def __mul__(s, k): return s.t[2]
+    def __neg__(s): return _Neg(s.t)
+class _Neg:
+    def __init__(s, t): s.t = t
+    def __mul__(s, k): return s.t[0] if k == .5 else s.t[1]
+def thumb_of(c): return c.t if isinstance(c, Thumb) else (-.5 * c, -.6 * c, .55 * c)
 def arm(at, pole=(.3, -.4, -1), fing=None, back=None, wrist=(0, 0, 0), curl=.35, index=None, clav=(-.13, 0)):
-    """An arm as 18 numbers that can be mixed: the way from the shoulder to the wrist (direction, length), where the elbow points, the hand against the forearm, fingers, shoulder blade."""
+    """An arm as 20 numbers that can be mixed: the way from the shoulder to the wrist (direction, length), where the elbow points, the hand against the forearm, fingers, shoulder blade."""
     at, pole = np.array(at, float), unit(np.array(pole, float)); c = tuple(curl) if isinstance(curl, tuple) else (curl, curl, curl * .6); ix = index or (c[0] * .82, c[1] * .85); Rf, _ = _fore(at, pole, clav)
     R = Rf.T @ (frame(np.array(fing, float), np.array(back, float)) @ _FH) if fing is not None else axis(ARM_DIR, wrist[2]) @ axis(ARM_H, wrist[0]) @ axis((0, 0, 1), wrist[1]); q = quat(R); d = at - SH
-    return np.r_[unit(d), np.linalg.norm(d), pole, q * (1 if q[3] >= 0 else -1), c, ix, clav]
+    th = thumb_of(c[2]); return np.r_[unit(d), np.linalg.norm(d), pole, q * (1 if q[3] >= 0 else -1), c[:2], th[0], ix, clav, th[1:]]
 def arm_goal(a, b=None):
-    """18 numbers -> what rig.solve wants. b: the same a little earlier: the hand comes after the arm."""
-    b = a if b is None else b; at = SH + unit(a[:3]) * a[3]; pole = unit(a[4:7]); cl = tuple(a[16:18]); Rf, _ = _fore(at, pole, cl); R = Rf @ unq(b[7:11]); return dict(at=at, pole=pole, fing=R @ ARM_DIR, back=R @ HAND_N, curl=tuple(b[11:14]), index=tuple(b[14:16]), clav=cl)
+    """20 numbers -> what rig.solve wants. b: the same a little earlier: the hand comes after the arm."""
+    b = a if b is None else b; at = SH + unit(a[:3]) * a[3]; pole = unit(a[4:7]); cl = tuple(a[16:18]); Rf, _ = _fore(at, pole, cl); R = Rf @ unq(b[7:11]); return dict(at=at, pole=pole, fing=R @ ARM_DIR, back=R @ HAND_N, curl=(float(b[11]), float(b[12]), Thumb(b[13], b[18], b[19])), index=tuple(b[14:16]), clav=cl)
 def turn_to(a, b, k):
     """From one direction to another at an even speed."""
     a, b = unit(np.array(a, float)), unit(np.array(b, float)); w = math.acos(max(-1, min(1, float(a @ b)))); return b if w < 1e-4 else (a * math.sin((1 - k) * w) + b * math.sin(k * w)) / max(math.sin(w), 1e-3)
@@ -432,6 +442,33 @@ def scan(P, o):
                 for ab in (.08, .12, .16, .20, .24, .28): L, hp, _ = solve({**idle_calm(0), "armL": arm_goal(hung(0, ab, flex, inw)), "armR": arm_goal(hung(0, ab, flex, inw))}); G, X = P.bones(w, L, hp); row.append(f"{ab}: {deepest(P, P.skin(w, G, X, P.shape(w)['P'], P.body.w))[0]:.2f}")
                 row.append("|")
             print(w, "inwards", inw, " ".join(row), flush=True)
+def thumbs(P, o):
+    """Looks for the turns of the thumb that lay it on the closed fingers (fist, one) or loosely beside them (loose); prints them and shows the hands."""
+    B = P.body; W_ = np.array(B.w); own = W_[:, [BI[b + "L"] for b in ("hand", "thumb", "fing", "tip", "indx", "indt")]].sum(axis=1); th = W_[:, BI["thumbL"]]; V = np.array(B.v); HN = [f for f in B.f if all(own[i] > .5 and th[i] < .30 for i in f)]; T = V[(th > .80)]; Jt = J["thumbL"]; far = np.linalg.norm(T - Jt, axis=1); tip0 = T[far > np.percentile(far, 85)].mean(axis=0); ax = unit(tip0 - Jt); along = (T - Jt) @ ax; T, along = T[along > .02], along[along > .02]; out = []; print("thumb at rest points", np.round([ax @ ARM_DIR, ax @ HAND_N, ax[2]], 2), "length", round(float(along.max()), 3), len(T), "points")
+    TURN = lambda a, b, g: axis(ARM_DIR, a) @ axis((0, 0, 1), b) @ axis(HAND_N, g)
+    for name, c, ix, want in (("loose", (.34, .40), (.28, .34), (.88, -.34, .30)), ("fist", (1.28, .62), (1.18, .66), None), ("one", (1.22, .60), (.03, .05), None), ("half", (.72, .78), (.60, .66), (.70, -.62, .28)), ("easy", (.40, .46), (.33, .39), (.86, -.40, .28))):
+        L = {"fingL": axis((0, 0, 1), -c[0] * 1.45), "tipL": axis((0, 0, 1), -c[1] * 1.5), "indxL": axis((0, 0, 1), -ix[0] * 1.45), "indtL": axis((0, 0, 1), -ix[1] * 1.5)}; G, X = fk(L, V3(0, 0, 0)); Q = np.zeros_like(V); [np.add(Q, W_[:, i:i + 1] * ((V - J[b]) @ G[b].T + X[b]), out=Q) for i, b in enumerate(BONES)]
+        tree = BVHTree.FromPolygons([Vector(p) for p in Q], HN); mid = X["tipL"] + G["tipL"] @ (unit(V3(1, -1, 0)) * .02) if name != "loose" else None; goal = (X["tipL"] * .6 + X["indtL"] * .4) if name == "fist" else X["tipL"]
+        def cost(t):
+            R = TURN(*t); S_ = (T - Jt) @ R.T + Jt; d = []
+            for p in S_: h = tree.find_nearest(Vector(p)); d.append((h[3] if (Vector(p) - h[0]).dot(h[1]) >= 0 else -h[3]) if h[0] is not None else .3)
+            d = np.array(d); far_ = along > along.max() * .45; low = d[along > along.max() * .25].min()
+            if want is not None: return math.acos(max(-1, min(1, float((R @ ax) @ (unit(ARM_DIR * want[0] + HAND_N * want[1] + V3(0, 0, want[2]))))))) + 25 * max(0, .004 - low) + .05 * float(np.linalg.norm(t))
+            tp = (tip0 - Jt) @ R.T + Jt; return 1.2 * float(np.linalg.norm(tp - goal)) + 30 * max(0, -.010 - low) + 1.5 * float(np.maximum(d[far_], 0).mean()) + .02 * float(np.linalg.norm(t))
+        best = min(((cost((a, b, g)), (a, b, g)) for a in np.arange(-1.8, 1.81, .3) for b in np.arange(-1.5, .91, .3) for g in np.arange(-1.2, 1.81, .3)), key=lambda x: x[0]); st = .15
+        while st > .02: best = min([best] + [(cost(tuple(np.array(best[1]) + np.array(d) * st)), tuple(np.array(best[1]) + np.array(d) * st)) for d in __import__("itertools").product((-1, 0, 1), repeat=3)], key=lambda x: x[0]); st *= .6
+        print(name, "Thumb(%.2f, %.2f, %.2f)" % best[1], "cost", round(best[0], 3), flush=True); out.append(((*c, Thumb(*best[1])), ix))
+    return out
+def reach(P, o):
+    """Hanging arms: how far the hand sinks in on every body, and how wide the arms then look."""
+    who = ("woman", "kid", "heavy", "man", "old"); print("swing flex inw ab: hand x | depth", *who)
+    for sw in (0, .10, .20):
+        for fl in (.20, .34):
+            for inw in (.15, .45, .80):
+                for ab in (.10, .15, .20):
+                    a = arm_goal(arm(**hang(sw, ab, fl, inw))); L, hp, _ = solve({**idle_calm(0), "armL": a, "armR": a}); r = []
+                    for w in who: G, X = P.bones(w, L, hp); r.append(f"{deepest(P, P.skin(w, G, X, P.shape(w)['P'], P.body.w))[0]:.2f}")
+                    print(sw, fl, inw, ab, "x", round(float(a["at"][0]), 2), "|", *r, flush=True)
 def check(P, names, o):
     """Per clip and body: how far standing feet slide and sink in, how deep hands and lower arms are in the body, how quickly joints turn, the seam."""
     zone = P.zone; arms_ = {"hand", "forearmA", "forearmB", "uparmA", "uparmB"}; W_ = np.array(P.body.w); near = W_[:, [BI[b + s] for b in ("arm", "fore", "hand", "thumb", "indx", "indt", "fing", "tip") for s in "LR"]].sum(axis=1); isarm = W_[:, [BI[b + s] for b in ("fore", "hand", "thumb", "indx", "indt", "fing", "tip") for s in "LR"]].sum(axis=1) > .9; Fb = [f for f, z in zip(P.body.f, zone) if not any(near[i] > .3 for i in f)]; side = np.sign(np.array(P.body.v)[:, 0]); shoe = sorted({i for f, z in zip(P.body.f, zone) if z == "shoes" for i in f})
@@ -459,10 +496,13 @@ if __name__ == "__main__":      # check NAMES | look NAMES options | hands x; se
     ob_ = lambda j: dict(x.split("=", 1) for x in j if "=" in x); P_ = me.People(int(ob_(a).get("q", 1)), sorted({x for j in jobs for x in ob_(j).get("beard", "").split(",") if x})); print("people ready", round(time.time() - t_, 1), flush=True); bad = 0
     for j in jobs:
         try:
-            opt, names = ob_(j), j[1].split(","); names = [n for n in me.CLIPS if OWNER["clip:" + n] == "clips_moves"] if names == ["all"] else names
+            opt, names = ob_(j), j[1].split(","); names = [n for n in me.CLIPS if OWNER.get("clip:" + n) == "clips_moves"] if names == ["all"] else names
             if j[0] == "hands":      # finger bends close up
                 HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in ([((1.28, .62, float(x)), (1.18, .66)) for x in opt["thumb"].split(",")] if "thumb" in opt else ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None)))]
                 CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90", px=190, text=.12, out="hands"), **opt})
+            elif j[0] == "thumbs":
+                HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in me.thumbs(P_, opt)]; CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90,180", px=230, text=.12, out="thumbs"), **opt})
+            elif j[0] == "reach": me.reach(P_, opt)
             elif j[0] == "check": me.check(P_, names, opt)
             elif j[0] == "scan": me.scan(P_, opt)
             else: me.look(P_, names, opt)
