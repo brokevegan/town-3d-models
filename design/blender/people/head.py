@@ -75,7 +75,7 @@ class Net:
             for r in range(2, len(BA)):
                 for i in range(BS): s.faces.append(((g(r, i), g(r, i + 1), g(r - 1, i + 1), g(r - 1, i)), "eye"))
             base += len(ids)
-        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.own = 0; s.X0 = s.with_balls(P); s._features(); s.own = s._lips()[:len(s.src)]; s.X0 = s.with_balls(P); s._features()
+        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.own = 0; s.X0 = s.with_balls(P); s._features(); s.own = s._lips()[:len(s.src)]; keep = s.lip_line, s.lip_edge, s.mouth_y; s.X0 = s.with_balls(P); s._features(); s.lip_line, s.lip_edge, s.mouth_y = keep
     def _lips(s):
         """What we change on everybody's mouth: closed lips that touch, and soft corners without a bulge."""
         X = s.X0; D = np.zeros_like(X); y, w = s.mouth_y, np.abs(s.lip_edge[:, 0]).max(); on = np.zeros(s.n); on[s.lipv] = 1; on[sorted(s.inner)] = 1; h = X[:, 1] - y; u = np.abs(X[:, 0]) / w; g = max(0, float(s.lip_line[7, 1] - s.lip_line[21, 1])) / 2 + .0008
