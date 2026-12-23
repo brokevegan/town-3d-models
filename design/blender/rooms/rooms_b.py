@@ -588,6 +588,7 @@ def badeente(k):
             def body(a, b, c): t = max(0, -a - .25); return (a * .066, .030 + b * (.034 if b < 0 else .032) + .052 * t ** 1.4 - (.010 * max(0, a) if b > 0 else 0), c * .049 * (1 - .55 * t))
             ball_(k, body, Y, 20, 11); ball_(k, lambda a, b, c: (.030 + a * .036, .092 + b * .035, c * .034), Y, 20, 11)
             ball_(k, lambda a, b, c: (.069 + a * .019, .0835 + b * (.0072 if b > 0 else .0035) + .0055 * max(0, a) ** 2 - .0016 * c * c, c * .0170 * (1 - .22 * a * a)), O, 14, 7); ball_(k, lambda a, b, c: (.066 + a * .0165, .0805 + b * .0042 + .0030 * max(0, a) ** 2, c * .0138), tone(O, .80), 10, 5)   # a broad bill, a little open
+            k.lathe([(.0290, .044), (.0255, .058), (.0285, .074)], Y, 14, .027, 0, 0, cap=False)   # neck
             def skin(x, y): a = x / .066; f = max(0, -a - .25); b = y - .030 - .052 * f ** 1.4 + .010 * max(0, a); b /= .034 if b < 0 else .032; return .049 * (1 - .55 * f) * math.sqrt(max(.03, 1 - a * a - b * b))   # how far the body reaches to the side there
             for q in (-1, 1):   # the wings lie on the body
                 def wing(a, b, c): x, y = -.013 + a * .034, .037 + b * .0165 * (1 - .30 * max(0, -a)) + .010 * max(0, -a) ** 1.5; return (x, y, q * (skin(x, y) + (.0085 * abs(c) if c * q > 0 else -.006) - .0015 + .004 * max(0, -a) ** 3))
@@ -721,7 +722,7 @@ def gartenbank(k):
         for i, z in enumerate((-.058, -.020, .018, .056, .094)): k.box(w, .018, .033, tone(W, (1, 1.07, .95, 1.04, .98)[i]), 0, .159 - .004 * (i == 4), z, surf="timber", b=.006, keep=True, wob=0, rx=.10 * (i == 4))
         for i, (y, z) in enumerate(((.214, -.0785), (.258, -.0925), (.302, -.1065), (.346, -.1200))): k.box(w, .036, .016, tone(W, (1.03, .96, 1.06, 1)[i]), 0, y, z, surf="timber", b=.006, rx=-.31, keep=True, wob=0)
         k.block(-w / 2, w / 2, -.12, .10); k.anchor("seat", -w * .24, .177, .02); k.anchor("seat", w * .24, .177, .02)
-    k.pillow(.165, .160, "#C69B48", -.150, .224, -.044, t=.075, n=7, surf="linen", ry=.18, rx=-.42)
+    k.pillow(.165, .160, "#C69B48", -.150, .224, -.018, t=.066, n=7, surf="linen", ry=.10, rx=-.34)
     with k.at(.130, .218, .010, ry=-.25):   # a straw hat and gardening gloves
         with k.having(solid=False): k.lathe([(.094, .006), (.080, .002), (.052, .006), (.048, .010), (.046, .036), (.036, .052), (.016, .058), (0, .058)], "#D9BE82", 22, surf="wicker", cap=False, sz=.92)
         k.lathe([(.0500, .010), (.0485, .022)], "#7F322B", 22, surf="linen", cap=False, sz=.92)
@@ -779,9 +780,9 @@ def grill(k):
     k.tube([(-.034, y0 + .008, -.156), (.034, y0 + .008, -.156)], .0085, S, 8, "metal"); k.box(.050, .046, .010, S, 0, y0 - .038, -.146, b=.003, surf="metal", rx=.35)   # the hinge of the lid and a stay that holds it open
     k.tube([(.146, y0 - .006, -.036), (.150, y0 + .060, -.108), (.147, y0 + .112, -.172)], .0036, S, 5, "metal"); [k.ball(.0075, S, *p, seg=7, surf="metal") for p in ((.146, y0 - .006, -.036), (.147, y0 + .112, -.172))]
     with k.at(0, y0 + .012, -.146, rx=-1.62): k.bar((0, .002, -.012), (0, .048, .000), .044, .006, S, "metal", (0, 0, 1), .002)
-    with k.having(finish="satin"):   # bowl with a rolled rim
-        k.lathe([(.030, y0 - .098), (.085, y0 - .080), (.128, y0 - .040), (.146, y0), (.150, y0 + .006), (.147, y0 + .012), (.141, y0 + .008), (.132, y0 - .028)], "#3B332C", 30, cap=False)
-        with k.at(0, y0 + .012, -.146, rx=-1.62): k.lathe([(.149, .0), (.151, .006), (.142, .046), (.112, .082), (.062, .104), (.018, .110), (0, .110)], "#7A2C26", 30, z=.146, cap=False); k.lathe([(.143, .004), (.108, .070), (.060, .092), (0, .098)][::-1], "#3A3532", 24, z=.146, cap=False); k.lathe([(.149, 0), (.143, .004)][::-1], "#6B332D", 30, z=.146, cap=False); k.tube(curve([(-.040, .100, .146), (-.036, .134, .146), (.036, .134, .146), (.040, .100, .146)], 3), .0075, WALNUT, 7, "timber")
+    with k.having(finish="dull"):   # bowl with a rolled rim, warm black: a shiny one mirrors the sky and turns blue
+        k.lathe([(.030, y0 - .098), (.085, y0 - .080), (.128, y0 - .040), (.146, y0), (.150, y0 + .006), (.147, y0 + .012), (.141, y0 + .008), (.132, y0 - .028)], "#4A3D31", 30, cap=False)
+        with k.at(0, y0 + .012, -.146, rx=-1.62): k.lathe([(.149, .0), (.151, .006), (.142, .046), (.112, .082), (.062, .104), (.018, .110), (0, .110)], "#7A2C26", 30, z=.146, cap=False); k.lathe([(.143, .004), (.108, .070), (.060, .092), (0, .098)][::-1], "#3A3532", 24, z=.146, cap=False); k.lathe([(.149, 0), (.143, .004)][::-1], "#6B332D", 30, z=.146, cap=False); k.tube(curve([(-.040, .100, .146), (-.036, .134, .146), (.036, .134, .146), (.040, .100, .146)], 3), .0075, WALNUT, 7, "painted")
     k.disc(.134, "#2A2623", 0, y0 - .024, 0, 24, surf="soil")
     for i in range(26): a = i * 2.4; q = .122 * math.sqrt((i + .5) / 26); hot = i % 3 != 2; k.rock(math.cos(a) * q, y0 - .028, math.sin(a) * q, .030, .022, .028, "#E07A33" if hot else "#4A4542", seed=i, surf="painted", sub_=2) if not hot else hotcoal(k, math.cos(a) * q, y0 - .022, math.sin(a) * q, i)
     for i in range(11): x = -.125 + i * .025; h = math.sqrt(.140 ** 2 - x * x); k.tube([(x, y0 + .010, -h), (x, y0 + .010, h)], .0024, S, 4, "metal")

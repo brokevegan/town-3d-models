@@ -1,0 +1,18 @@
+{
+ "id": "1798015850",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "side",
+  "slick",
+  "quiff",
+  "spiky",
+  "undercut",
+  "mullet",
+  "bangs",
+  "buzz",
+  "page=48",
+  "hair=brown,black,brown,blond,brown,red,brown,blond",
+  "who=man,man,man,child,man,man,child,man",
+  "out=e"
+ ]
+}

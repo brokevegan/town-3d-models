@@ -189,12 +189,12 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, a clean hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, .007, round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
+    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .008 + .010 * smooth(1.75, 2.15, ph), round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
 
 @cut("fade", seed=7)
 def fade(H):
     """Small curls on top, the sides clipped shorter and shorter until the skin shows."""
-    r = H.r; ln = hairline(burn=.50, ear=.67, back=.24) if H.q < 2 else hairline(burn=.60, ear=.72, back=.40); bd = BD(1.40, .92, .5, .95); shell(H, ln, capped(egg(H, .305, .420, .385, .462, .012), .007, bd, .09), round_=.14, tone=.86, kind="short", n=(8, 10, 9, 6, 14) if H.q == 0 else (4, 6, 4, 3, 7) if H.q == 1 else None, rows=(10, 6, 4, 3)[H.q], edge=.93, us=.52, slot_v=(.25, .80), thin=4 if H.q == 0 else 2)
+    r = H.r; ln = hairline(burn=.50, ear=.67, back=.24) if H.q < 2 else hairline(burn=.60, ear=.72, back=.40); bd = BD(1.40, .92, .5, .95); shell(H, ln, capped(egg(H, .305, .420, .385, .462, .012), lambda t, ph: .007 + .010 * smooth(1.75, 2.15, ph), bd, .09), round_=.14, tone=.86, kind="short", n=(8, 10, 9, 6, 14) if H.q == 0 else (4, 6, 4, 3, 7) if H.q == 1 else None, rows=(10, 6, 4, 3)[H.q], edge=.93, us=.52, slot_v=(.25, .80), thin=4 if H.q == 0 else 2)
     k = fat(H, (1, 1.45, 2.0, 2.6))
     for t, y, ph in scatter(H, (62, 27, 12, 7)[H.q], lambda t, y, ph: ph < bd(abs(t)) - .03 and y > ln(t) + .004, 11): lock(H, curl(H, (t, y), .052 * k * r.uniform(.85, 1.1), 1.0, r.uniform(0, 6.3), (-.010, .014, .024), 7, 1 if r.random() < .5 else -1), .060 * k, .028, curve(.7, 1, 1, .8, .35), "short", r.uniform(.94, 1.06), n=6, stand=.4, v=(.1, .6))
 
@@ -297,7 +297,8 @@ def bangs(H):
     for i in range(c):      # round the back and over the ears
         t = pi + lerp(-2.22, 2.22, (i + .5) / c); a = abs(wrap(t)); ye = lerp(.590, .37, smooth(1.7, 2.7, a)); P = arc(H, (t, .975), (t, ye + r.uniform(-.02, .012)), curve(-.012, .012, .016, .022, .030), n=12); lock(H, P, .165 * f, .026, w, tone=(.96, 1.03, .99, 1.05)[i % 4], n=8, stand=.5, point=False, v=(.05, .74))
     if H.q < 2:
-        for sd in (1, -1): sweep(H, [(sd * .60, .985, .06), (sd * .86, .90, .07), (sd * .97, .76, .055), (sd * 1.03, .62, .036), (sd * 1.06, .55, .028)], .15 * f, tone=1.0, shape=w, n=7, point=False, v=(.05, .74))      # joins fringe and sides
+        for sd in (1, -1):      # joins fringe and sides
+            for a, e, d in ((.0, .0, .0), (-.12, .045, .008), (.12, -.01, .004))[:3 if H.q == 0 else 2]: sweep(H, [(sd * (.60 + a), .985, .055), (sd * (.86 + a), .90, .064 + d), (sd * (.97 + a), .76, .050 + d), (sd * (1.03 + a), .64 + e, .034 + d), (sd * (1.06 + a), .565 + e, .026 + d)], .16 * f, tone=1.0 + d, shape=w, n=7, point=False, v=(.05, .74))
     c = cnt(H, 13, (1, .65, .45, .24))
     for i in range(c):      # the fringe
         s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * .98, .975), lambda u, k: V3(s * .30, -.4 - .6 * k, 1.0 - .8 * k), .50, curve(.055, .080, .074, .050, .034, .028), 12, skin=True), .640 - .030 * s * s + r.uniform(-.012, .012)), .125 * f, .024, curve(.40, .75, .98, 1.0, .92, .50), tone=(1.04, .97, 1.0)[i % 3], n=8, stand=.5, point=False, v=(.05, .80))
