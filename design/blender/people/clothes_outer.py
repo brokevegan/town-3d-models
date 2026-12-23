@@ -31,6 +31,8 @@ def coat_w(B):
     return f
 
 FLOOR = table([(2.95, .098), (3.40, .096), (3.62, .092), (3.76, .082), (4.10, .060), (4.40, .050), (5.0, .044)])      # a tucked shirt falls over the waistband: a jacket has to clear it
+BACK = table([(2.8, .096), (3.1, .100), (3.3, .104), (3.55, .112), (3.75, .098), (4.1, .088), (4.4, .076), (4.65, .070), (4.8, .050)])         # room for a hoodie or a thick sweater under the jacket (`dist` measures it)
+FRONT = table([(2.8, .096), (3.3, .100), (3.55, .100), (3.75, .084), (3.95, .072), (4.4, .064), (4.65, .058), (4.8, .050)])
 def along(p): return da(float(np.dot(V3(abs(p[0]), p[1], p[2]) - SH, ARM_DIR)))
 def on_arm(p): return abs(p[0]) > SH[0] and along(p) > .16
 class Shell:
@@ -39,8 +41,8 @@ class Shell:
     arms: [(distance along the arm, distance off it or fn(angle))], None = no sleeves. flare(t): how much wider the skirt gets per unit below the hips; wave: (how deep, how many) folds at the hem.
     shoulder(k): for vests, moves the eight points of the armhole. disp(t, y) / adisp(d, a): relief added to the finished cloth. shape(p, t, y): last change of the outline (points, cutaways).
     With rows None nothing is built yet: aprons make their own cloth with sew() and finish with done()."""
-    def __init__(s, B, q, rows=None, front=None, neck=(), arms=None, drape=.85, flare=None, wave=None, disp=None, adisp=None, relax=4, least=None, shoulder=None, slot="jacket", shape=None, fold=1.0):
-        s.vest = bool(shoulder); s.B, s.q, s.drape, s.flare, s.wave, s._r, s.least = B, q, drape, flare, wave, {}, least; add = MORE[q]; F_ = lambda v: v if callable(v) else (lambda t: v); m = s.m = Mesh()
+    def __init__(s, B, q, rows=None, front=None, neck=(), arms=None, drape=.85, flare=None, wave=None, disp=None, adisp=None, relax=4, least=None, shoulder=None, slot="jacket", shape=None, fold=1.0, room=0.0):
+        s.vest = bool(shoulder); s.room = room; s.B, s.q, s.drape, s.flare, s.wave, s._r, s.least = B, q, drape, flare, wave, {}, least; add = MORE[q]; F_ = lambda v: v if callable(v) else (lambda t: v); m = s.m = Mesh()
         if rows is None: return
         if q == 3: neck = neck[-1:]
         TL = [90, 60, None, "L", "R", None, -60, -90, -120, -150, 180, 150, 120] if q < 2 else [90, 45, "L", "R", -45, -90, -135, 180, 135]; n = len(TL); iL = TL.index("L"); iR = iL + 1; i1 = TL.index(-90); R, Y = [], []
@@ -63,6 +65,8 @@ class Shell:
         lo, mi, hi = R[hk[0]], R[hk[0] + 1], R[hk[1] + 1]; L_ = [hi[0], hi[1], mi[1], lo[1], lo[0], lo[-1], mi[-1], hi[-1]]; a, b, c = i1, i1 - 1, i1 + 1; R_ = [hi[a], hi[b], mi[b], lo[b], lo[a], lo[c], mi[c], hi[c]]
         if shoulder: # vests: where the armhole runs. shoulder(k) -> (outwards, up, forwards) for its eight points: top, top front, front, low front, bottom, low back, back, top back
             for sg, loop in ((1, L_), (-1, R_)):
+                if q > 1: # few points: the hole must not get square corners below
+                    for k_ in (3, 5): m.v[loop[k_]] = lerp(m.v[loop[k_]], m.v[loop[4]], .45) + V3(0, .08, 0)
                 for k_, i in enumerate(loop): dx, dy, dz = shoulder(k_); dx = min(dx - .055, -.205) if q and k_ in (0, 1, 7) else dx; p = m.v[i] + V3(sg * dx, dy, dz); a_, nn, d, _ = B.near(p, ("torso", "neck", "armL", "armR")); m.v[i] = a_ + nn * (max(d, .055) if q == 0 else (.070, .096, .106)[q - 1])
         if arms:
             for sd, prev in (("L", L_), ("R", R_)):
@@ -87,7 +91,7 @@ class Shell:
         s.done(); s.behind(None if shoulder else front)
     def done(s):
         """After the cloth is made: off the skin, weights, and the tree that details are laid on."""
-        L_ = (s.least or LEAST)[s.q] if not (s.vest and s.q > 1) else (.096, .106)[s.q - 2]; s.B.lift(s.m, L_, only=lambda p: dn(p[1]) > 2.5 and not on_arm(p)); s.B.lift(s.m, min(L_, .032 + MORE[s.q]), only=on_arm); [s.B.lift(s.m, k + MORE[s.q] * .9, ("torso",) if a < 4 else None, only=lambda p: a < dn(p[1]) <= b and not on_arm(p)) for a, b, k in ((3.05, 3.68, .082), (3.68, 3.85, .068), (3.85, 4.10, .054), (4.60, 9, .057))[:4 if s.q < 2 else 3]]; (s.B.lift(s.m, .064, only=lambda p: abs(p[0]) > (.42 if dn(p[1]) < 4.42 else .34) and 4.10 < dn(p[1]) < 4.66) if s.q < 2 else None); (s.B.lift(s.m, .070, only=lambda p: p[2] < 0 and abs(p[0]) < .52 and 4.25 < dn(p[1]) < 4.78) if s.q == 0 else s.B.lift(s.m, .096, only=lambda p: p[2] > 0 and .34 < abs(p[0]) < .64 and 4.12 < dn(p[1]) < 4.62 and not s.vest) if s.q == 1 else None); (s.B.lift(s.m, .116, only=lambda p: p[2] < 0 and 2.6 < dn(p[1]) < 3.56) if s.q == 1 else None); s.clear(); s.settle(); s.pit(); s.w = coat_w(s.B); s.m.weigh(s.w); (s.m.even_weights(1) if s.q == 0 else None); s.m.orient(); s.t = s.m.bvh(); s.tr = [f for f, _ in s.m.tris()]; s.N = s.m.normals(); s.X = np.array(s.m.v); s.n0 = len(s.m.v); s.edges = s.m.f[:]
+        L_ = (s.least or LEAST)[s.q] if not (s.vest and s.q > 1) else (.096, .106)[s.q - 2]; s.B.lift(s.m, L_, only=lambda p: dn(p[1]) > 2.5 and not on_arm(p)); s.B.lift(s.m, min(L_, .032 + MORE[s.q]), only=on_arm); [s.B.lift(s.m, k + MORE[s.q] * .9, ("torso",) if a < 4 else None, only=lambda p: a < dn(p[1]) <= b and not on_arm(p)) for a, b, k in ((3.05, 3.68, .082), (3.68, 3.85, .068), (3.85, 4.10, .054), (4.60, 9, .057))[:4 if s.q < 2 else 3]]; (s.B.lift(s.m, .064, only=lambda p: abs(p[0]) > (.42 if dn(p[1]) < 4.42 else .34) and 4.10 < dn(p[1]) < 4.66) if s.q < 2 else None); (s.B.lift(s.m, .070, only=lambda p: p[2] < 0 and abs(p[0]) < .52 and 4.25 < dn(p[1]) < 4.78) if s.q == 0 else s.B.lift(s.m, .096, only=lambda p: p[2] > 0 and .34 < abs(p[0]) < .64 and 4.12 < dn(p[1]) < 4.62 and not s.vest) if s.q == 1 else None); (s.B.lift(s.m, .116, only=lambda p: p[2] < 0 and 2.6 < dn(p[1]) < 3.56) if s.q == 1 else None); s.roomy(); s.clear(); s.settle(); s.pit(); s.w = coat_w(s.B); s.m.weigh(s.w); (s.m.even_weights(1) if s.q == 0 else None); s.m.orient(); s.t = s.m.bvh(); s.tr = [f for f, _ in s.m.tris()]; s.N = s.m.normals(); s.X = np.array(s.m.v); s.n0 = len(s.m.v); s.edges = s.m.f[:]
     def paint(s, fn):
         """fn(arm?, t or angle, pattern height or distance along the arm) -> slot, (slot, tone) or None. Before hem()."""
         for k, f in enumerate(s.m.f):
@@ -108,6 +112,13 @@ class Shell:
                         for i in K: up_[i] = max(up_.get(i, (0,))[0], e), nn
             for i, (e, nn) in up_.items(): m.v[i] = m.v[i] + nn * min(e, .05)
             if not up_: break
+    def roomy(s):
+        """Behind and in front (not under the arms) the cloth keeps the distance a thick top needs."""
+        for i, p in enumerate(s.m.v):
+            y = dn(p[1])
+            if 2.8 < y < 4.8 and not on_arm(p):
+                a, n, d, _ = s.B.near(p); b, f = smooth(-.10, -.24, p[2]), smooth(.10, .24, p[2]); g = b * float(BACK(y)[0]) + f * float(FRONT(y)[0]) + (s.room + (0, .020, .026, .030)[s.q]) * (b + f)
+                if d < g: s.m.v[i] = a + n * g
     def pit(s):
         """Level 1: in front of the armpit two layers bridge the same crease; the jacket has to lie in front there. Levels 2, 3: a shirt bulges beside the chest, a vest goes round it."""
         for i, p in enumerate(s.m.v):
@@ -469,7 +480,7 @@ def armhole(x, up_=0.0, front=.0, low=0.0):
 def waistcoat(B, q):
     """A suit waistcoat: deep V, five buttons, two points in front, four small pockets, smooth back with a strap and buckle."""
     d = bend((3.0, .108), (3.30, .098), (3.62, .092), (4.08, .066), (4.52, .054), (4.72, .052))
-    s = Shell(B, q, rows_(q, 3.0, d, (), (3.50, 3.90)), lambda y: 0 if y < 4.02 else bend((4.02, .006), (4.30, .090), (4.72, .19), (4.95, .21))(y), [(-.055, .066), (-.035, .050)], None, drape=.6, shoulder=armhole(-.15, .0, .07, .03), shape=lambda p, t, y: p - V3(0, (.20 * gauss(abs(t) - .22, .20) - .05 * gauss(abs(t), .09)) * smooth(3.36, 3.0, y), 0), least=(.036, .042, .072, .086))
+    s = Shell(B, q, rows_(q, 3.0, d, (), (3.50, 3.90)), lambda y: 0 if y < 4.02 else bend((4.02, .006), (4.30, .090), (4.72, .19), (4.95, .21))(y), [(-.055, .066), (-.035, .050)], None, drape=.6, shoulder=armhole(-.15, .0, .07, .03), shape=lambda p, t, y: p - V3(0, (.20 * gauss(abs(t) - .22, .20) - .05 * gauss(abs(t), .09)) * smooth(3.36, 3.0, y), 0), least=(.036, .042, .072, .086), room=-.010)
     s.paint(lambda ar, t, y: ("jacket2", 1.0) if abs(t) > 1.62 or (y > 4.7 and abs(t) > 1.35) else None); s.hem(.016, .05, collar=False)
     if q < 2:
         s.line([(.03, y) for y in (4.0, 3.6, 3.14)], .020, .008, tone=.70, n=n4(q, 8, 3)); buttons(s, (3.94, 3.76, 3.58, 3.40, 3.22) if q == 0 else (3.85, 3.5, 3.2), .0, .024, "jacket2", .012)
@@ -564,7 +575,7 @@ def smock(B, q):
 def hivis(B, q):
     """A safety vest: a light square shell that stands out over the shoulders, V neck, zip, broad reflecting bands round the body and over the shoulders, dark binding."""
     d = bend((2.80, .126), (3.10, .126), (3.62, .118), (4.08, .092), (4.52, .072), (4.72, .066))
-    s = Shell(B, q, rows_(q, 2.84, d, (3.14, 3.27, 3.60, 3.73), (3.14, 3.27, 3.60, 3.73, 4.0), (3.58, 3.76)), lambda y: 0 if y < 4.24 else bend((4.24, .008), (4.72, .14), (4.95, .17))(y), [(-.05, .078), (-.03, .062)], None, drape=1.0, shoulder=armhole(.0, -.015, .0, .15)); [s.bind("jacket2", 1.0, 4.20, *k) for k in ((False, True), (True, False)) if q == 0]; s.paint(lambda ar, t, y: ("steel", 1.0) if 3.14 < y < 3.27 and q < 3 or 3.58 < y < 3.76 else None); s.hem(.010, .04, collar=False)
+    s = Shell(B, q, rows_(q, 2.84, d, (3.14, 3.27, 3.60, 3.73), (3.14, 3.27, 3.60, 3.73, 4.0), (3.58, 3.76)), lambda y: 0 if y < 4.24 else bend((4.24, .008), (4.72, .14), (4.95, .17))(y), [(-.05, .078), (-.03, .062)], None, drape=1.0, shoulder=armhole(.0, -.015, .0, .15), room=.026); [s.bind("jacket2", 1.0, 4.20, *k) for k in ((False, True), (True, False)) if q == 0]; s.paint(lambda ar, t, y: ("steel", 1.0) if 3.14 < y < 3.27 and q < 3 or 3.58 < y < 3.76 else None); s.hem(.010, .04, collar=False)
     if q < 2: P, N = zip(*[s.on(0, y) for y in np.linspace(2.88, 4.24, n4(q, 9, 4))]); s.strip(list(P), list(N), .034, .014, "dark")
 
     for g in (1, -1): # over the shoulders, from the upper band in front to the upper band behind

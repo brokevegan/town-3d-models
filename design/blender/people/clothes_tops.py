@@ -65,7 +65,19 @@ def thin(m, hem, sl, back=True):
         return .2 if back and rear(p) else .3 if belly(p) else 1.0 if p[1] < y0 or abs(p[0]) < .30 and p[1] > 4.55 else .75
     for fn, k in ((rear, .62 * back), (belly, .50)): cut_ += k * sum(len(f) - 2 for f in m.f if all(fn(m.v[i]) for i in f))
     rest = [f for f, a in zip(m.f, m.a) if a[2][:3] != "arm" and not all(rear(m.v[i]) for i in f) and not all(belly(m.v[i]) for i in f)]; cut_ += .20 * sum(len(f) - 2 for f in rest)
-    r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return m
+    r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return room(m)
+def room(m, least=.012):
+    """No face of the cloth cuts through the skin between its points."""
+    B = shell.now[0]
+    for _ in range(2):
+        push = {}
+        for f, a in zip(m.f, m.a):
+            if a[0] == "skin": continue
+            c = np.mean([m.v[i] for i in f], axis=0); k, n, d, _ = B.near(c, SKIN)
+            if d < least:
+                for i in f: push[i] = max(push.get(i, 0), least - d + .002)
+        for i, h in push.items(): k, n, d, _ = B.near(m.v[i], SKIN); m.v[i] = m.v[i] + n * h
+    return m
 def wave(m, hem, amp, k=5, ph=.4, top=3.7):
     """The lower edge of loose cloth is never a clean ellipse."""
     arms = set(armpoints(m))
@@ -297,8 +309,7 @@ def unseen(m, B, far=.32):
         keep.append(seen)
     E = {}
     for i, f in enumerate(m.f): [E.setdefault(frozenset((f[k - 1], f[k])), []).append(i) for k in range(len(f))]
-    for i, f in enumerate(m.f):      # no single holes in the middle of cloth that stays
-        if not keep[i] and sum(any(keep[j] for j in E[frozenset((f[k - 1], f[k]))] if j != i) for k in range(len(f))) > len(f) - 2: keep[i] = True
+    keep = [k or any(keep[j] for x in range(len(f)) for j in E[frozenset((f[x - 1], f[x]))]) for k, f in zip(keep, m.f)]      # and the row next to it, so that no hole opens when a collar moves
     m.f, m.a = [f for f, k in zip(m.f, keep) if k], [a for a, k in zip(m.a, keep) if k]; return m
 def cap(m, most, keep=None, floor=0):
     """Not more than `most` triangles. The skin stays as it is; floor > 0: only the cloth itself (the largest connected piece) gives way, down to that share of its faces, collars, strips and buttons stay whole."""
@@ -314,7 +325,7 @@ def cap(m, most, keep=None, floor=0):
         c = {}; own = [find(f[0]) for f in m.f]; [c.__setitem__(o, c.get(o, 0) + g) for o, g in zip(own, give)]; big = max(c, key=c.get); give = [g and o == big for o, g in zip(own, give)]
     C, S = Mesh(), Mesh()
     for t, w in ((C, True), (S, False)): ks = [k for k, g in enumerate(give) if g == w]; u = sorted({i for k in ks for i in m.f[k]}); at = {j: i for i, j in enumerate(u)}; t.v = [m.v[i] for i in u]; t.w = [m.w[i] for i in u]; t.f = [tuple(at[i] for i in m.f[k]) for k in ks]; t.a = [m.a[k] for k in ks]; t.u = u
-    e = {}; [e.__setitem__(frozenset((f[k - 1], f[k])), e.get(frozenset((f[k - 1], f[k])), 0) + 1) for f in C.f for k in range(len(f))]; edge = {tuple(np.round(C.v[i], 5)) for k, c in e.items() if c == 1 for i in k}; kp = (1.0 if floor else .7)
+    e = {}; [e.__setitem__(frozenset((f[k - 1], f[k])), e.get(frozenset((f[k - 1], f[k])), 0) + 1) for f in C.f for k in range(len(f))]; edge = {tuple(np.round(C.v[i], 5)) for k, c in e.items() if c == 1 for i in k}; sl = {}; [sl.setdefault(i, set()).add(a[0]) for f, a in zip(C.f, C.a) for i in f]; edge |= {tuple(np.round(C.v[i], 5)) for i, k in sl.items() if len(k) > 1}; kp = (1.0 if floor else .7)
     nc = sum(len(f) - 2 for f in C.f); r = fewer(C, max(most - (n - nc), int(floor * nc)), keep=lambda p: kp if tuple(np.round(p, 5)) in edge else keep(p) if keep else 0); nn = getattr(m, "nn", {}); o = len(r.v); r.nn = {o + i: nn[j] for i, j in enumerate(S.u) if j in nn}; r.add(S) if S.f else None; r.own = getattr(m, "own", False); return r
 def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **meta):
     """The finished garment with what the app has to know about it."""
@@ -748,7 +759,7 @@ def wrap(B, q):
     bare(m, B, q, g); return done(m, TRUNK + ("uparmA", "uparmB"))
 def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020):
     """A flat band round the waist between two heights."""
-    R = []; tr_ = m.bvh() if q else None; o += (0, .016, .030, .030)[q]
+    R = []; tr_ = m.bvh() if q else None; o += (0, .026, .036, .036)[q]
     for y, d in ((y0, o - .004), (y0 + .004, o + thick + .012 * q), (y1 - .004, o + thick * .8 + .012 * q), (y1, o - .006)) if q < 2 else ((y0, o + .050), (y1, o + .046)):
         bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = outside(tr_, P, .012 + .02 * (q > 1)) if q else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="torso", tone=tone)
@@ -777,7 +788,7 @@ def sundress(B, q):
 @part("top:tunic")
 def tunic(B, q):
     """A long loose tunic: a slit at the round neck, wide sleeves, side slits, borders and small stitched dots in the second colour."""
-    m = shell(B, q, hem=3.34, sl=1.68, body=((3.34, .080), (3.45, .074), (3.75, .066), (4.1, .046), (4.5, .024)), sleeve=((0, .016), (.5, .038), (1.1, .058), (1.68, .112)), drape=.9); E = rims(m); extend(m, B, q, E["hem"], [(3.16, .084, .000, .004), (2.96, .088, .003, .010), (2.76, .092, .010, .020), (2.57, .094, .018, .031), (2.40, .096, .024, .040)] if q == 0 else [(3.0, .086, .003, .008), (2.70, .092, .012, .024), (2.40, .096, .024, .040)] if q < 3 else [(2.90, .09, .004, .010), (2.40, .10, .024, .040)])
+    m = shell(B, q, hem=3.34, sl=1.68, body=((3.34, .080), (3.45, .074), (3.75, .066), (4.1, .046), (4.5, .024)), sleeve=((0, .016), (.5, .038), (1.1, .058), (1.68, .112)), drape=.9); E = rims(m); extend(m, B, q, E["hem"], [(3.16, .092, .000, .008), (2.96, .104, .003, .018), (2.76, .104, .010, .026), (2.57, .098, .018, .031), (2.40, .096, .024, .040)] if q == 0 else [(3.0, .112, .003, .024), (2.70, .102, .012, .024), (2.40, .096, .024, .040)] if q < 3 else [(2.90, .09, .004, .010), (2.40, .10, .024, .040)])
     y = pit(B); r = dip(B, .205, .035, .02); g = lambda p: max(r(p), (.050 * smooth(y - .30, y + .02, p[1]) + .004 - abs(p[0])) * 6 if p[2] > 0 and y - .30 < p[1] else -1)
     if q < 3: cut(m, g if q < 2 else r)
     if q < 2: cut(m, slit(3.02, 2.40, .085))
