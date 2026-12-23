@@ -1,0 +1,14 @@
+{
+ "id": "1798013253",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "view",
+  "halfup",
+  "pony",
+  "highpony",
+  "bun",
+  "messybun",
+  "bunlow",
+  "out=view-hl-2"
+ ]
+}
