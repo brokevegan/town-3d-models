@@ -1,0 +1,26 @@
+{
+ "name": "rooms-build-room-garten-waschb-39ef8",
+ "id": "1798008996",
+ "exit": 0,
+ "seconds": 19,
+ "files": [
+  "js/town/assets/rooms/gartentisch.bin",
+  "js/town/assets/rooms/gartenbank.bin",
+  "js/town/assets/rooms/giesskanne.bin",
+  "js/town/assets/rooms/haengematte.bin",
+  "js/town/assets/rooms/vogelscheuche.bin",
+  "js/town/assets/rooms/planschbecken.bin",
+  "js/town/assets/rooms/waschbecken.bin",
+  "js/town/assets/rooms/schaukel.bin",
+  "js/town/assets/rooms/vogelhaus.bin",
+  "js/town/assets/rooms/trampolin.bin",
+  "js/town/assets/rooms/lieferwagen.bin",
+  "js/town/assets/rooms/shell-garten.bin",
+  "js/town/assets/rooms/gemuesebeet.bin",
+  "js/town/assets/rooms/lieferrad.bin",
+  "js/town/assets/rooms/grill.bin",
+  "js/town/assets/rooms/blumenbeet.bin",
+  "js/town/assets/rooms/traktor.bin",
+  "js/town/assets/rooms/handwagen.bin"
+ ]
+}
