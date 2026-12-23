@@ -1,0 +1,12 @@
+{
+ "id": "1798046762",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-g3",
+  "jacket:waistcoat,jacket:puffervest,jacket:hivis,neck:shawl,neck:scarf,neck:knitscarf,neck:tie,neck:bowtie,neck:neckerchief,neck:headphones_neck,neck:lanyard,neck:stethoscope",
+  "q=2",
+  "views=woman/25/idle@0,man/180/idle@0,heavy/215/walk@0.1",
+  "px=.9"
+ ]
+}
