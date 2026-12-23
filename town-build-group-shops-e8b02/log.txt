@@ -1,12 +1,11 @@
-  cafe             triangles near/middle/far [[16337, 3427, 729], [20133, 3963, 889], [24435, 5023, 1221]]  near 230 KB, rest 82 KB, height 3.061, 6 s
-  gasthaus         triangles near/middle/far [[21483, 3866, 751], [23805, 4410, 894], [27509, 4998, 1068]]  near 225 KB, rest 71 KB, height 3.125, 6 s
-  sandwichladen    triangles near/middle/far [[14535, 2903, 713], [16123, 3621, 799], [18882, 4526, 911]]  near 156 KB, rest 61 KB, height 2.192, 4 s
-!! eisdiele: something solid blocks the door at 0.14, 0.93: {'x': [-0.19, 0.11], 'z': [0.89, 1.0], 'lv': [3, 9]}
-  eisdiele         triangles near/middle/far [[13073, 3398, 708], [16791, 3856, 858], [20881, 4992, 974]]  near 181 KB, rest 73 KB, height 2.944, 5 s
-  friseur          triangles near/middle/far [[19459, 3425, 651]]  near 153 KB, rest 46 KB, height 3.128, 4 s
-  markt            triangles near/middle/far [[15016, 3683, 585]]  near 102 KB, rest 43 KB, height 1.478, 3 s
-  spielplatz       triangles near/middle/far [[11665, 2111, 697]]  near 91 KB, rest 34 KB, height 2.344, 2 s
-index: 31 models, 74 KB; middle and far 409 KB, near 1137 KB
+  cafe             triangles near/middle/far [[15989, 3427, 729], [19017, 3963, 889], [23255, 5023, 1221]]  near 225 KB, rest 82 KB, height 3.061, 6 s
+  gasthaus         triangles near/middle/far [[20627, 3866, 751], [22725, 4410, 894], [26141, 4998, 1068]]  near 218 KB, rest 71 KB, height 3.125, 6 s
+  sandwichladen    triangles near/middle/far [[14129, 2903, 713], [15781, 3621, 799], [18264, 4526, 911]]  near 154 KB, rest 61 KB, height 2.192, 4 s
+  eisdiele         triangles near/middle/far [[12481, 3398, 708], [15687, 3856, 858], [19361, 4992, 974]]  near 173 KB, rest 73 KB, height 2.944, 4 s
+  friseur          triangles near/middle/far [[18395, 3425, 651]]  near 148 KB, rest 46 KB, height 3.128, 4 s
+  markt            triangles near/middle/far [[14866, 3707, 585]]  near 101 KB, rest 43 KB, height 1.477, 3 s
+  spielplatz       triangles near/middle/far [[11743, 2243, 745]]  near 93 KB, rest 36 KB, height 2.344, 2 s
+index: 31 models, 74 KB; middle and far 412 KB, near 1112 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
