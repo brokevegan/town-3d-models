@@ -1,10 +1,10 @@
 {
  "name": "people-headgear-all-look-hc-ha-778f3",
- "id": "1797995153",
- "exit": 1,
- "seconds": 72,
+ "id": "1797995797",
+ "exit": 0,
+ "seconds": 176,
  "files": [
-  "design/blender/people/out/_v.png",
+  "design/blender/people/out/view-hC.png",
   "design/blender/people/out/base.cache"
  ]
 }
