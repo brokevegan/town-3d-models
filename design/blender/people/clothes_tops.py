@@ -330,8 +330,8 @@ def unseen(m, B, far=.32):
         keep.append(seen)
     E = {}
     for i, f in enumerate(m.f): [E.setdefault(frozenset((f[k - 1], f[k])), []).append(i) for k in range(len(f))]
-    q = shell.now[1]; keep = [k or (abs(m.v[f[0]][0]) > .22 and m.v[f[0]][1] > up((4.40, 3.95)[q]) and a[2] == "torso") or q == 1 and g and a[2][:3] == "arm" for k, f, a, g in zip(keep, m.f, m.a, largest(m))]
-    keep = [k or any(keep[j] for x in range(len(f)) for j in E[frozenset((f[x - 1], f[x]))]) for k, f in zip(keep, m.f)]      # and the row next to it, so that no hole opens when a collar moves
+    q = shell.now[1]; keep = [k or (abs(m.v[f[0]][0]) > .17 and m.v[f[0]][1] > up((4.40, 3.95)[q]) and a[2] == "torso") or q == 1 and g and a[2][:3] == "arm" for k, f, a, g in zip(keep, m.f, m.a, largest(m))]
+    for _ in range(2 - q): keep = [k or any(keep[j] for x in range(len(f)) for j in E[frozenset((f[x - 1], f[x]))]) for k, f in zip(keep, m.f)]      # and the row next to it, so that no hole opens when a collar moves
     m.f, m.a = [f for f, k in zip(m.f, keep) if k], [a for a, k in zip(m.a, keep) if k]; return m
 def largest(m):
     """For every face: does it belong to the largest connected piece of cloth?"""
