@@ -1,0 +1,11 @@
+{
+ "name": "hair-short-folk",
+ "id": "1798019194",
+ "exit": 0,
+ "seconds": 225,
+ "files": [
+  "design/blender/people/out/hair_short_folk_1.jpg",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/hair_short_folk_0.jpg"
+ ]
+}
