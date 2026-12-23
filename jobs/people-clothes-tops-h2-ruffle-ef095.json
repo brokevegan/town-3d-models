@@ -1,0 +1,13 @@
+{
+ "id": "1798017428",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "h2",
+  "ruffle,peter,sweater,shirt_open,longsleeve,chef",
+  "who=old,man",
+  "turn=20,160",
+  "near=torso",
+  "size=1.2",
+  "hair=0"
+ ]
+}
