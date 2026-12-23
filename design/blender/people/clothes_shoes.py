@@ -8,7 +8,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
-from headgear_all import slim, count, BUDGET, leaf
+from headgear_all import slim, count, BUDGET, leaf, orient
 from math import pi
 TAU = 2 * pi
 TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .128), (.60, .156), (.73, .164), (.84, .150), (.92, .117), (.975, .064), (1, 0)],
@@ -105,14 +105,15 @@ class Shoe:
         q = s.q; s.m.weigh(shaft_w)
         if skin: s.m.add(skin)
         return s.m
-    def tuck(s, foot_, gap=.012):
-        """Bare skin that would come through the upper goes back inside it."""
-        t = s.m.bvh(); D = np.zeros(len(foot_.v)); near = [set() for _ in foot_.v]; [near[f[i]].update((f[i - 1], f[(i + 1) % len(f)])) for f in foot_.f for i in range(len(f))]; A = [None] * len(D)
+    def tuck(s, foot_, up_, gap=.012):
+        """Bare skin that would come through the upper goes back inside it, its neighbours follow a little so that the skin stays smooth. up_(z): height of the footbed."""
+        t = s.m.bvh(); near = [set() for _ in foot_.v]; [near[f[i]].update((f[i - 1], f[(i + 1) % len(f)])) for f in foot_.f for i in range(len(f))]; D, A = np.zeros(len(foot_.v)), []
         for i, p in enumerate(foot_.v):
-            c = shoe_at(0, .050 + s.lift(p[2]), max(s.z0 + .06, min(s.z1 - .08, p[2]))); d = p - c; l = np.linalg.norm(d); x = t.ray_cast(Vector(c), Vector(unit(d)), l + gap)
-            A[i] = d / l; D[i] = l - max(.01, x[3] - gap) if x[0] is not None and p[1] < .40 else 0
-        for _ in range(5): D = np.array([max(D[i], .92 * np.mean([D[j] for j in near[i]])) if near[i] and foot_.v[i][1] < .42 else D[i] for i in range(len(D))])
-        for i in range(len(D)): foot_.v[i] = foot_.v[i] - A[i] * D[i]
+            c = shoe_at(0, .055 + up_(p[2]), max(s.z0 + .06, min(s.z1 - .08, p[2]))); d = p - c; l = np.linalg.norm(d); A.append(d / l); x = t.ray_cast(Vector(c), Vector(d / l), l + gap)
+            if x[0] is not None and p[1] < .40: D[i] = l - max(.01, x[3] - gap)
+        E = np.array([d if p[1] > up_(p[2]) + .04 else 0 for d, p in zip(D, foot_.v)]); top = np.array([.040 * smooth(.35, .22, p[1]) for p in foot_.v])
+        for _ in range(4): E = np.array([max(E[i], min(top[i], .85 * np.mean([E[j] for j in near[i]]))) if near[i] else E[i] for i in range(len(E))])
+        for i, d in enumerate(np.maximum(D, E)): foot_.v[i] = foot_.v[i] - A[i] * d
         return foot_
 def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
     """The piece of the left foot that an open shoe shows: standing up_(z) higher, the ankle stays where it is. It reaches a little under the skin of the leg, so no gap can open."""
@@ -134,6 +135,7 @@ def shoe(*names):
             def go(B, q, n=n):
                 m, meta = fn(B, min(q, 1), n); b = BUDGET["shoes"][q] // 2
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
+                m = orient(m)
                 if q: m = slim(m, b)
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
@@ -227,7 +229,8 @@ def loafers(B, q, id):
     R = s.shell(rows, tone=lambda t, v: 1.08 if ap(t, v) else 1.0); s.rim(R[-1], lip=.010, deep=.05, inside="leather", dark=.8)
     if not q:
         s.seam([(pi - 1.28, .98), (pi - 1.12, .72), (pi - .80, .54), (pi - .40, .47), (pi, .45), (pi + .40, .47), (pi + .80, .54), (pi + 1.12, .72), (pi + 1.28, .98)], .0085, tone=.92, h=.002, seg=4, k=19); s.band([(pi + a, .84 - .12 * (abs(a) / 1.15) ** 2) for a in np.linspace(-1.15, 1.15, 11)], .074, "shoes", h=.010, lift=.004, tone=.94); p, n = s.on(pi, .84, .0155); x, y = V3(1, 0, 0), unit(np.cross(n, V3(1, 0, 0))); s.m.face(s.m.ring([p + x * a + y * b for a, b in ((-.034, 0), (-.012, -.010), (.012, -.010), (.034, 0), (.012, .008), (-.012, .008))], None), slot="dark", reg="shoe", tone=.6)
-    return s.done(s.tuck(bare(B, lambda z: s.lift(z) * .8 + .012, .90, (300, 100), q, keep=lambda c: c[1] > .09 and c[2] < .34))), dict(mats={"shoes": ["leather", .36], "leather": ["leather", .7], "sole": ["wood", .7]})
+    f_ = lambda z: s.lift(z) * .8 + .012
+    return s.done(s.tuck(bare(B, f_, .90, (300, 100), q, keep=lambda c: c[1] > .09 and c[2] < .34), f_)), dict(mats={"shoes": ["leather", .36], "leather": ["leather", .7], "sole": ["wood", .7]})
 @shoe("flats")
 def flats(B, q, id):
     """A ballerina: thin sole, low cut with a bound edge and a small bow."""
@@ -235,14 +238,16 @@ def flats(B, q, id):
     s.plate([(0, -.014), (.004, -.005), (.004, -.005), (.018, -.002), (.021, -.012)] if not q else [(0, -.012), (.018, -.002), (.021, -.012)]); s.heel(-.05, .95) if not q else None; rows = [0, .14, .32, .52, .72, .88, 1.0] if not q else [0, .35, .7, 1.0]
     R = s.shell(rows); s.rim(R[-1], lip=.006, deep=.04, inside="cream", dark=.8); tube([s.on(t, 1.0, .000)[0] for t in s.T[::1]] + [s.on(0, 1.0)[0]], .0065, [4, 3][q], m=s.m, slot="shoes2", reg="shoe", caps=(False, False))
     if not q: bow(s, pi, .97, .85, q)
-    return s.done(s.tuck(bare(B, lambda z: s.lift(z) + .012, .86, (390, 160), q, keep=lambda c: c[1] > .05 and c[2] < .50))), dict(mats={"shoes": ["suede", .85], "shoes2": ["twill", .6], "cream": ["leather", .7]})
+    f_ = lambda z: s.lift(z) + .012
+    return s.done(s.tuck(bare(B, f_, .86, (390, 160), q, keep=lambda c: c[1] > .05 and c[2] < .50), f_)), dict(mats={"shoes": ["suede", .85], "shoes2": ["twill", .6], "cream": ["leather", .7]})
 @shoe("heels")
 def heels(B, q, id):
     """A court shoe: slender toe, high waist, a curved heel."""
     s = Shoe(B, q, "slim", (-.206, .700), 1.0, heel=.168, base=.022, toe=.016); s.boxy = .078; s.top = top_((0, 0, .186, -.196), (.05, .038, .178, -.186), (.13, .070, .152, -.146), (.28, .088, .112, -.040), (.45, .100, .090, .110), (.62, .112, .100, .285), (.76, .094, .118, .390), (.88, .056, .136, .440), (1, 0, .142, .456))
     s.plate([(0, -.014), (.004, -.006), (.004, -.006), (.018, -.002), (.022, -.010)] if not q else [(0, -.012), (.018, -.002), (.022, -.010)]); s.heel(-.055, .40, mid=[(.055, .42), (.105, .60)], slot="shoes", back=-.012); rows = [0, .14, .32, .52, .72, .88, 1.0] if not q else [0, .35, .7, 1.0]
     R = s.shell(rows); s.rim(R[-1], lip=.005, deep=.022, inside="cream", dark=.8)
-    return s.done(s.tuck(bare(B, lambda z: s.lift(z) + .014, .72, (460, 160), q, keep=lambda c: c[1] > .05 and c[2] < .50))), dict(mats={"shoes": ["leather", .28], "cream": ["leather", .7]})
+    f_ = lambda z: s.lift(z) + .014
+    return s.done(s.tuck(bare(B, f_, .72, (460, 160), q, keep=lambda c: c[1] > .05 and c[2] < .50), f_)), dict(mats={"shoes": ["leather", .28], "cream": ["leather", .7]})
 def strap(s, foot_, z0, z1, w, slot, n=11, y=.045, gap=.012, h=.011):
     """A strap over the bare foot from the outer edge (z0) to the inner edge (z1) of the footbed, lying flat on the skin. -> points, normals"""
     tr = foot_.bvh(); P, N = [], []
@@ -276,12 +281,14 @@ def clogs(B, q, id):
     s.band([(t, .045) for t in np.linspace(T[0], T[-1], [19, 9][q])], .024, "shoes2", h=.007)
     if not q:
         for t in np.linspace(T[0] + .06, T[-1] - .06, 13): p, n = s.on(t, .050, .008); ball(p, (.0090, .0090, .0090), 4, 3, m=s.m, slot="gold", reg="shoe")
-    return s.done(s.tuck(bare(B, lambda z: s.lift(z) + .092, .88, (300, 110), q, keep=lambda c: c[2] < .30))), dict(mats={"shoes": ["leather", .5], "shoes2": ["leather", .55], "wood": ["wood", .7], "gold": ["plain", .3, .8]})
+    f_ = lambda z: s.lift(z) + .092
+    return s.done(s.tuck(bare(B, f_, .88, (230, 100), q, keep=lambda c: c[2] < .30), f_)), dict(mats={"shoes": ["leather", .5], "shoes2": ["leather", .55], "wood": ["wood", .7], "gold": ["plain", .3, .8]})
 @shoe("slippers")
 def slippers(B, q, id):
     """A house shoe of felt with a fleecy edge and a soft footbed, open behind."""
     s = Shoe(B, q, "round", (-.232, .682), 1.05, base=.050, toe=.022); s.boxy = .118; s.top = top_((0, .10, .06, -.1), (.30, .122, .052, .020), (.38, .128, .085, .075), (.48, .126, .165, .115), (.60, .110, .255, .145), (.76, .074, .325, .166), (.90, .036, .348, .174), (1, 0, .352, .176))
     s.plate([(0, -.016), (.008, .000), (.008, .000), (.026, .002), (.026, .002), (.030, .006, "shoes"), (.046, .008, "shoes"), (.056, -.004, "cream"), (.056, -.022, "cream")] if not q else [(0, -.012), (.026, .002), (.026, .002), (.046, .008, "shoes"), (.056, -.010, "cream")], top="cream"); rows = [0, .08, .20, .36, .52, .68, .84, 1.0] if not q else [0, .25, .55, 1.0]; mule(s, .30, rows, q=q, trim=((lambda t: .015 + .010 * math.sin(pi * t)), "cream"))
     if not q: s.seam([(pi - .85, .10), (pi - .62, .46), (pi, .60), (pi + .62, .46), (pi + .85, .10)], .005, "shoes2", 1.0)
-    return s.done(s.tuck(bare(B, lambda z: s.lift(z) + .050, .88, (340, 110), q, keep=lambda c: c[2] < .30))), dict(mats={"shoes": ["wool", .95], "shoes2": ["wool", .95], "cream": ["fleece", .97], "sole": ["plain", .8]})
+    f_ = lambda z: s.lift(z) + .050
+    return s.done(s.tuck(bare(B, f_, .88, (340, 110), q, keep=lambda c: c[2] < .30), f_)), dict(mats={"shoes": ["wool", .95], "shoes2": ["wool", .95], "cream": ["fleece", .97], "sole": ["plain", .8]})
 if __name__ == "__main__": print("use headgear_all.py look")

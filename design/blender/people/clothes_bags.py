@@ -10,7 +10,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
 from body import torso_w
-from headgear_all import slim, count, BUDGET, leaf
+from headgear_all import slim, count, BUDGET, leaf, orient
 from math import pi
 TAU = 2 * pi
 OFF = .098      # outside of straps and belts: over a jacket; their inner side reaches down to a shirt
@@ -22,6 +22,7 @@ def bag(*names):
             def go(B, q, n=n):
                 m, meta = fn(B, min(q, 1), n); b = BUDGET["bag"][q]
                 if q < 2 and count(m) > b: print(f"  bag:{n} level {q}: {count(m)} triangles, budget {b}")
+                m = orient(m)
                 if q: m = slim(m, b)
                 return m, dict(uv=lambda p, a, c: (p[0] * .8 + p[2] * .8, p[1]), noao=q > 1, meta=meta)
             PARTS["bag:" + n] = go; OWNER["bag:" + n] = fn.__module__; BAGS[n] = go
@@ -98,17 +99,17 @@ def backpack(B, q, id):
     # straps: from the top of the pack over the shoulder, down the chest, under the arm and back to the bottom
     for s in (1, -1):
         L = [V3(.20, up(4.72), back_z(B, .20, up(4.72)) - .05), V3(.27, up(4.88), -.20), V3(.315, up(4.93), .0), V3(.35, up(4.70), .26), V3(.40, up(4.38), .32), V3(.46, up(4.08), .28), V3(.56, up(3.86), .08), V3(.50, up(3.66), -.14), V3(.36, up(3.52), -.30)]; P = []; N = []
-        for p in spline(L, [20, 11][q]): a, nn, *_ = B.near(p, ("torso", "neck")); P.append(a + nn * OFF); N.append(nn)
+        for p in spline(L, [18, 11][q]): a, nn, *_ = B.near(p, ("torso", "neck")); P.append(a + nn * OFF); N.append(nn)
         for _ in range(3): P = [P[0]] + [(P[i - 1] + 2 * P[i] + P[i + 1]) / 4 for i in range(1, len(P) - 1)] + [P[-1]]; N = [N[0]] + [unit(N[i - 1] + 2 * N[i] + N[i + 1]) for i in range(1, len(N) - 1)] + [N[-1]]
         M_ = V3(s, 1, 1); wd = lambda t: lerp(.155, .062, smooth(.52, .66, t)); P, N = [p * M_ for p in P], [k * M_ for k in N]; strap(m, P, N, wd, .062, "bag2", tw_, tone=1.0)
         if not q:
-            i = 12; frame_buckle(m, P[i], N[i], P[i + 1] - P[i], .080, tw_(P[i]), "black"); strap(m, [p + k * .006 for p, k in zip(P[2:12], N[2:12])], N[2:12], .080, .010, "bag", tw_, tone=.92, edge=.003)
-            X_ = P[12]; d = V3(0, -1, 0); cord(m, [X_ + N[12] * .01, X_ + d * .10 + N[12] * .015, X_ + d * .20 + N[12] * .012], .010, tw_(X_), "bag2")
+            i = 11; frame_buckle(m, P[i], N[i], P[i + 1] - P[i], .080, tw_(P[i]), "black"); strap(m, [p + k * .006 for p, k in zip(P[2:11], N[2:11])], N[2:11], .080, .010, "bag", tw_, tone=.92, edge=.003)
+            X_ = P[11]; d = V3(0, -1, 0); cord(m, [X_ + N[11] * .01, X_ + d * .10 + N[11] * .015, X_ + d * .20 + N[11] * .012], .010, tw_(X_), "bag2")
     if not q:
         Pz, Nz = path_on(c, [(-.90, -.05), (-.90, .45), (-.70, .82), (0, .93), (.70, .82), (.90, .45), (.90, -.05)], 19, .003); cord(m, Pz, .011, w, "dark"); Pz, _ = path_on(pk, [(-.97, .60), (-.60, .66), (0, .68), (.60, .66), (.97, .60)], 13, .003); cord(m, Pz, .010, w, "dark"); p, k = pk.front(.62, .655, .008); tube([p, p - Y * .07 + k * .012], .010, 4, m=m, slot="metal", reg="torso", w=w)
         p, k = pk.front(-.46, -.34, 0); clasp(m, p, k, Y, (.17, .12), w, "leather", .010); p2 = [c.P(pi / 2 + pi, .90), c.P(pi / 2 + pi, .985) + Y * .10, c.P(pi / 2 + pi, .985) + Y * .115 + Z * .07, c.c + Y * hy * .97 + Z * .06]; tube([mid + Y * hy * .93 - Z * .10 + X * -.09, mid + Y * (hy + .09) - Z * .10 + X * -.06, mid + Y * (hy + .09) - Z * .10 + X * .06, mid + Y * hy * .93 - Z * .10 + X * .09], (.020, .011), 6, m=m, slot="bag2", reg="torso", w=w)
-        Ps, Ns = path_on(c, [(x, .36) for x in (-.66, -.33, 0, .33, .66)], 9, .012); strap(m, Ps, Ns, .058, .014, "bag2", w, edge=.004)
-        for i in (0, 2, 4, 6, 8): clasp(m, Ps[i] + Ns[i] * .001, Ns[i], Y, (.016, .070), w, "bag", .008)
+        Ps, Ns = path_on(c, [(x, .36) for x in (-.66, -.33, 0, .33, .66)], 5, .012); strap(m, Ps, Ns, .058, .014, "bag2", w, edge=.004)
+        for i in (0, 1, 2, 3, 4): strap(m, [Ps[i] + Y * .036 - Ns[i] * .008, Ps[i] + Y * .030 + Ns[i] * .008, Ps[i] - Y * .030 + Ns[i] * .008, Ps[i] - Y * .036 - Ns[i] * .008], [Ns[i]] * 4, .022, .006, "bag", w, edge=.002)
     return m, dict(mats={"bag": ["canvas", .80], "bag2": ["canvas", .86], "dark": ["plain", .7], "black": ["plain", .45]})
 
 # ---------- across the body ----------

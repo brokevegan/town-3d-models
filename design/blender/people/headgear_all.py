@@ -34,6 +34,34 @@ def slim(m, n):
     m = weld(m); k = n
     while count(m) > n: r = reduce(m, k); k *= .93; m = r if count(r) <= n else m
     return m
+def votes(m, faces, t):
+    """Area of the faces that look outwards and inwards: behind a face there is soon more of the part (its other side, what it lies on), in front there is air."""
+    good = bad = 0
+    for f in faces:
+        P = [m.v[i] for i in f]; n = sum((np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1)), V3(0, 0, 0)); a = np.linalg.norm(n)
+        if a < 1e-9: continue
+        n = n / a; c = np.mean(P, axis=0); d = [(lambda h: h[3] if h[0] is not None else 9)(t.ray_cast(Vector(c + n * k * .0008), Vector(n * k), .6)) for k in (1, -1)]
+        if d[1] < d[0]: good += a
+        elif d[0] < d[1]: bad += a
+    return good, bad
+def pieces(m):
+    up_ = list(range(len(m.v)))
+    def root(i):
+        while up_[i] != i: up_[i] = up_[up_[i]]; i = up_[i]
+        return i
+    for f in m.f:
+        for i in f[1:]: up_[root(i)] = root(f[0])
+    out = {}
+    for k, f in enumerate(m.f): out.setdefault(root(f[0]), []).append(k)
+    return list(out.values())
+def orient(m):
+    """Turns every piece whose faces look inwards (light and the baked shadows need the right side)."""
+    t = m.bvh()
+    for F in pieces(m):
+        g, b = votes(m, [m.f[k] for k in F], t)
+        if b > g * 1.15:
+            for k in F: m.f[k] = tuple(m.f[k][::-1])
+    return m
 def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, most=2.3, flat=.13, cap=.050):
     """How far from the middle of the skull hair may reach (figure.js `press`): inside the hat up to its cloth, at the rim close to
     the skin, and under the rim it comes out thin (for `flat` radians) and opens gently, so no hard ring of hair stands under the hat.
@@ -53,6 +81,7 @@ def hat(*names):
             def go(B, q, n=n):
                 _BODY[0] = B; m, o = fn(B, min(q, 1), n); o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); b = BUDGET["hat"][q]
                 if q < 2 and count(m) > b: print(f"  hat:{n} level {q}: {count(m)} triangles, budget {b}")
+                m = orient(m)
                 if q: m = slim(m, b)
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, **soft), **meta), **o)
             PARTS["hat:" + n] = go; OWNER["hat:" + n] = fn.__module__
@@ -466,10 +495,10 @@ def hood(B, q, id):
     up_ = D.upper(m, off, [.16, .34, .52, .70, .86, 1.0] if not q else [.3, .65, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), lerp(.030, .092, 1 - D.oval(t))) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: .020 * math.sin(13 * k + 1.5 * math.cos(2 * t)) * smooth(0, .3, k) * smooth(1.0, .75, k) + .045 * math.sin(pi * k)
     lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.35, .7, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); inner = m.copy()
-    ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []
+    ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh()
     for h, g in ((-.012, .070), (.014, .062), (.022, .025), (.016, -.004), (-.006, -.010), (-.022, .020)) if not q else ((-.006, .06), (.018, .04), (.004, -.010), (-.020, .02)):
         r = []
-        for i, p in enumerate(P): t = unit(P[(i + 1) % k] - P[i - 1]); n_ = unit(p - B.SC); o = unit(np.cross(t, n_)); o = o if np.dot(o, p - mid) > 0 else -o; r.append(p + n_ * h + o * g)
+        for i, p in enumerate(P): t = unit(P[(i + 1) % k] - P[i - 1]); n_ = unit(p - B.SC); o = unit(np.cross(t, n_)); o = o if np.dot(o, p - mid) > 0 else -o; p2 = p + n_ * h + o * g; a_, b_, d_, _ = near_mesh(tr_, p2, B.SC); r.append(a_ + b_ * (h if h > 0 else -.010) if g > .03 else p2)
         R.append(m.ring(r, Wt))
     for i, (a, b) in enumerate(zip(R, R[1:])): m.bridge(a, b, slot="hat", reg="cuff", tone=[.8, 1, 1, .9, .7][i])
     for s in (1, -1):      # the cords
@@ -477,6 +506,9 @@ def hood(B, q, id):
         for y in (.10, .22, .34 + .03 * s): z = on_mesh_z(m, a[0] + s * .02, a[1] - y); Q.append(V3(a[0] + s * .02, a[1] - y, max(z + .012, .1)))
         P_ = spline(Q, [7, 4][q]); tube(P_, .0095, [5, 3][q], m=m, w=lambda p: D.wt(p), slot="white", reg="flat"); d = unit(P_[-1] - P_[-2]); tube([P_[-1], P_[-1] + d * .045], .013, [6, 3][q], m=m, w=lambda p: D.wt(p), slot="metal", reg="flat")
     return m, dict(inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.07), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
+def near_mesh(t, p, c):
+    """Nearest point of a mesh, the normal there away from c, distance."""
+    a, n, i, d = t.find_nearest(Vector(p)); a, n = np.array(a), np.array(n); return a, (n if np.dot(n, a - c) > 0 else -n), d, i
 def on_mesh_z(m, x, y):
     h = m.bvh().ray_cast(Vector((x, y, 2)), Vector((0, 0, -1))); return h[0][2] if h[0] is not None else (lambda g: g[0][2] if g[0] is not None else .3)(_BODY[0].tree(("torso", "neck"))[0].ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)))) + .07
 _BODY = [None]
@@ -519,37 +551,38 @@ def sel(A, Bv, p, cut=0.0, sweep=0.0, drop=0.0):
     """A lens outline (superellipse A x Bv, p = how square): cut: the lower corner beside the nose is cut away, sweep: the outer upper corner rises, drop: the lower half leans outwards."""
     def f(a): c, s = math.cos(a), math.sin(a); x = A * math.copysign(abs(c) ** (2 / p), c); y = Bv * math.copysign(abs(s) ** (2 / p), s); return x + cut * smooth(.1, -1, y / Bv) * smooth(.2, -1, x / A) + drop * smooth(.3, -1, y / Bv), y + sweep * smooth(-.2, 1, x / A) ** 1.6 * smooth(-1, .3, y / Bv)
     return f
-def frame_(m, P, sec, slot="frame"):
+def frame_(m, P, sec, slot="frame", thin=False):
     """A closed frame along points P. sec(i) -> (inwards, outwards, half depth); wire when it is a number."""
     n = len(P); c = np.mean(P, axis=0); R = []
     for i in range(n):
         t = unit(P[(i + 1) % n] - P[i - 1]); o = P[i] - c; o = unit(o - t * np.dot(o, t)); b = np.cross(t, o); b = b if b[2] > 0 else -b; s = sec(i)
         L = [(math.cos(a) * s, math.sin(a) * s) for a in round_(5)] if not isinstance(s, tuple) else [(s[1] * .62, s[2]), (-s[0] * .62, s[2]), (-s[0], 0), (-s[0] * .62, -s[2]), (s[1] * .62, -s[2]), (s[1], 0)]
+        if thin: L = [(math.cos(a) * s, math.sin(a) * s) for a in round_(3)] if not isinstance(s, tuple) else [(s[1] * .85, s[2] * .9), (-s[0] * .85, s[2] * .9), (-s[0] * .85, -s[2] * .9), (s[1] * .85, -s[2] * .9)]
         R.append(m.ring([P[i] + o * x + b * y for x, y in L], "head"))
     for i in range(n): m.bridge(R[i], R[(i + 1) % n], slot=slot, reg="glasses")
-def glasses(id, shape, sec, at=(.134, -.010), arm=(.0055, .012), tip=(.0065, .012), bridge="bar", pads=True, lens=None, mats=None, rim_slot="frame", n=(24, 14, 8, 6), low=0.0):
+def glasses(id, shape, sec, at=(.134, -.010), arm=(.0055, .012), tip=(.0065, .012), bridge="bar", pads=True, lens=None, mats=None, rim_slot="frame", n=(24, 13, 8, 6), low=0.0):
     """sec: (inwards, outwards, half depth) or a number (wire) or a function of the angle. arm, tip: half thickness and half height of the temples. low: reading glasses that sit further down and out on the nose."""
     def go(B, q):
         m = Mesh(); k = n[q]; e, br, ear = B.mark["eyeL"], B.mark["bridge"], B.mark["earL"]; z0 = br[2] + .021 + low; cx, cy = at[0], e[1] + at[1]; zz = lambda x: z0 - .32 * x * x; A = [TAU * (i + .5) / k for i in range(k)]; sc = sec if callable(sec) else (lambda a: sec); f1 = "frame"
         L = [(lambda x, y: V3(cx + x, cy + y, zz(cx + x)))(*shape(a)) for a in A]
-        if q < 2: frame_(m, L, lambda i: sc(A[i]), rim_slot)
+        if q < 2: frame_(m, L, lambda i: sc(A[i]), rim_slot, q == 1)
         else:      # from afar a flat band
             s = [sc(a) for a in A]; s = [(x, x, x) if not isinstance(x, tuple) else x for x in s]; c = np.mean(L, axis=0); o = [unit(p - c) for p in L]; g = .005 if q == 2 else .007; R = [m.ring([p + u * (w[1] + g) for p, u, w in zip(L, o, s)], "head"), m.ring([p + V3(0, 0, .010) for p in L], "head"), m.ring([p - u * (w[0] + g) for p, u, w in zip(L, o, s)], "head")]; R = R[::2] if q == 3 else R; [m.bridge(a, b, slot=rim_slot, reg="glasses") for a, b in zip(R, R[1:])]
         if lens: c = m.vert(np.mean(L, axis=0) + V3(0, 0, .010), "head"); r = m.ring(L, "head"); [m.face((r[i], r[(i + 1) % k], c), slot=lens, reg="glass") for i in range(k)]
         s0 = sc(.6); w0 = s0[1] if isinstance(s0, tuple) else s0; out = max(L, key=lambda p: p[0] + .75 * p[1]); hx = max(ear[0] + .010, out[0] + w0 + .010); hinge = V3(hx, out[1] + .002, zz(hx) - .016)
-        over = V3(ear[0] + .012, ear[1] - .020, ear[2] + .010); path = [hinge, lerp(hinge, over, .5) + V3(.005, .003, 0), over, over + V3(-.008, -.022, -.066), over + V3(-.022, -.092, -.106)]; P = spline(path, [11, 7, 4, 3][q])
+        over = V3(ear[0] + .012, ear[1] - .020, ear[2] + .010); path = [hinge, lerp(hinge, over, .5) + V3(.005, .003, 0), over, over + V3(-.008, -.022, -.066), over + V3(-.022, -.092, -.106)]; P = spline(path, [11, 6, 4, 3][q])
         P = [p if p[2] > over[2] + .02 else (lambda a, b, d, f: a + b * max(d, arm[0] + .004))(*B.near(p, ("head",))) for p in P]; tube(P, lambda t: tuple(lerp(np.array(arm), np.array(tip), smooth(.62, .74, t)) + (.002 if q > 1 else 0)), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         E = spline([out + V3(-.004, 0, .002), lerp(out, hinge, .55) + V3(.006, .001, .004), hinge + V3(0, 0, .004), hinge + V3(0, 0, -.012)], 4 if q < 2 else 2); d0 = s0[2] if isinstance(s0, tuple) else max(s0, .005); tube(E, lambda t: (lerp(d0, arm[0], t) * 1.05, lerp(max(arm[1], w0 * .9), arm[1], t) * 1.05), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         m = m.both(); inn = min(L, key=lambda p: p[0] + abs(p[1] - cy - (.022 if not low else .010)) * .6); y1 = max(inn[1] + .006, br[1] + .002) if not low else inn[1] + .004; sm_ = [6, 4, 3, 3][q]
         Bk = spline([inn + V3(.004, 0, 0), V3(inn[0] * .45, y1 + .006, z0 + .003), V3(0, y1 + .009, z0 + .005), V3(-inn[0] * .45, y1 + .006, z0 + .003), inn * V3(-1, 1, 1) - V3(.004, 0, 0)], [9, 5, 3, 3][q]); th = sc(pi); r_ = (th[2] * .95, max(th[0], .008)) if isinstance(th, tuple) else (max(th, .005),) * 2; tube(Bk, lambda t: r_, sm_, m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
-        if bridge == "double" and q < 3: top = min(L, key=lambda p: abs(p[0] - .070) - 3 * (p[1] - cy)); tube(spline([top, V3(0, top[1] + .006, z0 + .004), top * V3(-1, 1, 1)], [7, 5, 3, 3][q]), lambda t: r_, sm_, m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
+        if bridge == "double" and q < 2: top = min(L, key=lambda p: abs(p[0] - .070) - 3 * (p[1] - cy)); tube(spline([top, V3(0, top[1] + .006, z0 + .004), top * V3(-1, 1, 1)], [7, 5, 3, 3][q]), lambda t: r_, sm_, m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         if q == 0:
             for s in (1, -1):
                 if pads: p = V3(s * (inn[0] - .004), inn[1] - .034, z0 - .026); ball(p, (.006, .014, .009), 6, 4, w="head", m=m, slot="skin", reg="glasses", tone=.90); tube([p + V3(s * .004, .004, .008), inn * V3(s, 1, 1) + V3(s * .004, -.012, 0)], .003, 4, m=m, w="head", slot="metal", reg="glasses")
                 h = hinge * V3(s, 1, 1); box(h + V3(-s * .004, 0, -.012), (.010, arm[1] * 1.5, .014), 0, m=m, w="head", slot="metal", reg="glasses")
         return m, dict(noao=True, uv=lambda p, a, c: (p[0], p[1]), meta=dict(nose=1, **({"mats": mats} if mats else {})))
     def fits(B, q):
-        m, o = go(B, q); b = BUDGET["glasses"][q]
+        m, o = go(B, q); m = orient(m); b = BUDGET["glasses"][q]
         if count(m) > b: print(f"  glasses:{id} level {q}: {count(m)} triangles, budget {b}")
         return m, o
     PARTS["glasses:" + id] = fits; OWNER["glasses:" + id] = __name__
@@ -566,7 +599,7 @@ glasses("big", sel(.116, .102, 2.9, cut=.022), (.008, .011, .010), at=(.138, -.0
 glasses("square", sel(.104, .072, 3.9, cut=.030, sweep=.006), top_heavy(.011, .011, .021, .012), pads=False, arm=(.0070, .0165), tip=(.0070, .0125))
 glasses("rimless", sel(.100, .062, 3.0, cut=.012), .0034, rim_slot="glass", mats={"frame": ["plain", .28, .8], "glass": ["plain", .05]}, arm=(.0040, .0055), tip=(.0060, .0095))
 glasses("sun", sel(.110, .078, 3.1, cut=.022, sweep=.012), top_heavy(.010, .012, .019, .012), pads=False, lens="black", mats={"black": ["plain", .06]}, arm=(.0070, .0160), tip=(.0070, .0125))
-glasses("aviator", pilot, .0060, at=(.136, -.004), bridge="double", lens="dark", n=(22, 13, 8, 6), mats={"frame": ["plain", .24, .9], "dark": ["plain", .06]}, arm=(.0045, .0065), tip=(.0065, .010))
+glasses("aviator", pilot, .0060, at=(.136, -.004), bridge="double", lens="dark", n=(22, 12, 7, 6), mats={"frame": ["plain", .24, .9], "dark": ["plain", .06]}, arm=(.0045, .0065), tip=(.0065, .010))
 
 # ---------- pictures without the app ----------
 WHO = {"woman": dict(fem=1), "man": dict(masc=1), "child": dict(kid=1, masc=.1), "heavy": dict(masc=1, heavy=.9), "old": dict(fem=1, elder=1), "slim": dict(fem=1, slim=.8), "mean": {}}
@@ -581,16 +614,10 @@ def check(B, want):
     for id in [n for n in ALL if any(n.startswith(w) for w in want)]:
         T_, bad = [], []
         for q in range(4):
-            m, kw = ALL[id](B, q); T_.append(count(m)); w = weld(m); up_ = list(range(len(w.v)))
-            def root(i):
-                while up_[i] != i: up_[i] = up_[up_[i]]; i = up_[i]
-                return i
-            for f in w.f: [up_.__setitem__(root(i), root(f[0])) for i in f[1:]]
-            part = {}
-            for f, a in zip(w.f, w.a): part.setdefault(root(f[0]), []).append((f, a))
-            for k, F in part.items():
-                V = np.array([w.v[i] for f, _ in F for i in f]); c = V.mean(axis=0); vol = sum(np.dot(np.cross(w.v[f[0]] - c, w.v[f[i]] - c), w.v[f[i + 1]] - c) for f, _ in F for i in range(1, len(f) - 1)) / 6; size = float(np.prod(np.maximum(np.ptp(V, axis=0), .01)))
-                if vol < -.02 * size: bad.append(f"L{q}:{F[0][1][0]} {len(F)} faces at " + ",".join(f"{x:.2f}" for x in c))
+            m, kw = ALL[id](B, q); T_.append(count(m)); t = m.bvh()
+            for F in pieces(m):
+                g, b = votes(m, [m.f[k] for k in F], t)
+                if b > g * .55 and len(F) > 3: bad.append(f"L{q}:{m.a[F[0]][0]} {len(F)}f {b / max(g + b, 1e-9):.2f} at " + ",".join(f"{x:.2f}" for x in np.mean([m.v[i] for k in F for i in m.f[k]], axis=0)))
         b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *bad[:6], sep="  ", flush=True)
 def look(B, name, want, opt):
     """A sheet of pictures: one row per part, one column per person and direction. Hair is drawn as one closed shape, pressed into the hat as the app does it."""
