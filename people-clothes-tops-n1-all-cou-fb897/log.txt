@@ -1,0 +1,30 @@
+top:shirt 3476 / 582 / 340 / 224
+top:tee 2312 / 472 / 224 / 168
+top:longsleeve 2976 / 568 / 256 / 200
+top:henley 3124 / 630 / 280 / 200
+top:scoop 1998 / 474 / 206 / 168
+top:boat 2456 / 470 / 246 / 200
+top:tank 1968 / 504 / 156 / 106
+top:raglan 2766 / 580 / 268 / 212
+top:jersey 2408 / 588 / 222 / 168
+top:polo 2436 / 518 / 232 / 192
+top:turtle 3176 / 676 / 340 / 212
+top:sweater 3212 / 632 / 300 / 200
+top:cable 4064 / 720 / 360 / 200
+top:hoodie 3572 / 832 / 354 / 200
+top:shirt_rolled 3032 / 570 / 332 / 192
+top:shirt_open 3550 / 732 / 346 / 206
+top:mandarin 3312 / 590 / 296 / 212
+top:blouse 3386 / 636 / 340 / 224
+top:ruffle 2694 / 544 / 271 / 168
+top:peter 2684 / 470 / 288 / 200
+top:chef 3412 / 658 / 324 / 212
+top:scrubs 2334 / 468 / 248 / 168
+top:wrap 3073 / 804 / 299 / 212
+top:dress 2416 / 738 / 264 / 216
+top:sundress 2274 / 834 / 254 / 160
+top:tunic 3254 / 628 / 300 / 224
+time 44.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
