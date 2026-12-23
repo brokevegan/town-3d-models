@@ -1,0 +1,24 @@
+{
+ "id": "1798033169",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "f1",
+  "hat:beanie,hat:bobble,hat:cap,hat:capback,hat:beret,hat:bucket",
+  "near=head",
+  "sun=cam",
+  "lift=-.03",
+  "zoom=1.18",
+  "with=top:shirt",
+  "who=woman@0/90,heavy@180,man@145,child@-40,old@35",
+  "then",
+  "f2",
+  "hat:sunhat,hat:fedora,hat:flatcap,hat:cowboy,hat:postcap,hat:captain",
+  "near=head",
+  "sun=cam",
+  "lift=-.03",
+  "zoom=1.18",
+  "with=top:shirt",
+  "who=woman@0/90,heavy@180,man@145,child@-40,old@35"
+ ]
+}
