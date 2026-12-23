@@ -31,7 +31,7 @@ def f_holz():
     n = 12; r = np.random.default_rng(11); row = np.floor(yy * n).astype(np.int32); f = yy * n - row; H = np.zeros((N, N), f32); C = np.zeros((N, N, 3), f32); ed = np.minimum(f, 1 - f) / n; ident = np.zeros((N, N), np.int32); X = np.zeros((N, N), f32); Y = np.zeros((N, N), f32); T = np.zeros((N, N), f32); hue = np.zeros((N, N), f32)
     for k in range(n):
         m = row == k; cuts = np.sort((r.random() + np.array([0, .5 + (r.random() - .5) * .22])) % 1); x = xx[m]; j = np.where((x >= cuts[0]) & (x < cuts[1]), 0, 1); d = np.minimum(np.abs((x - cuts[0] + .5) % 1 - .5), np.abs((x - cuts[1] + .5) % 1 - .5)); ed[m] = np.minimum(ed[m], d); a = r.random((2, 5)).astype(f32)
-        X[m] = x * .9 * np.where(a[j, 4] > .5, 1, -1) + a[j, 0]; Y[m] = f[m] / n * 1.15 + a[j, 1]; T[m] = a[j, 2]; hue[m] = a[j, 3]
+        X[m] = ((x - cuts[j]) % 1) * .9 * np.where(a[j, 4] > .5, 1, -1) + a[j, 0]; Y[m] = f[m] / n * 1.15 + a[j, 1]; T[m] = a[j, 2]; hue[m] = a[j, 3]
     C, h, t = boardwood(X, Y, T, "#C79A63", "#7A5230"); C *= np.stack([1 + (hue - .5) * .04, np.ones_like(hue), 1 - (hue - .5) * .10], -1)
     for _ in range(9):   # a few knots
         ky, kx = r.random(), r.random(); dx, dy = (xx - kx + .5) % 1 - .5, (yy - ky + .5) % 1 - .5; d = np.hypot(dx / 1.7, dy); C = over(C, "#5E3B20", np.exp(-(d / .0050) ** 2) * .8 + .30 * np.exp(-((d - .0085) / .0022) ** 2))

@@ -9,7 +9,7 @@ INSIDE = {n: dict(i=i, size=s, **o) for i, (n, s, o) in enumerate([
     ("painted", .50, dict(tint=1, bump=0.5, rough=.52)),    # lacquer, enamel, china, plastic: almost even
     ("timber", .40, dict(tint=1, bump=.8, rough=.55)),     # planed furniture wood; the grain runs along u (k.bar and k.board do that by themselves)
     ("metal", .30, dict(tint=1, bump=0.5, rough=.42)),      # brushed metal
-    ("plaster", .60, dict(tint=1, bump=.45, rough=.92)),    # wall paint laid on with a roller
+    ("plaster", .60, dict(tint=1, bump=.28, rough=.92)),    # wall paint laid on with a roller
     ("linen", .34, dict(tint=1, bump=1.6, rough=.92)),      # coarse linen: sofas, cushions, curtains
     ("wool", .16, dict(tint=1, bump=1.7, rough=.96)),       # thick hand knitting: throws, jumpers
     ("corduroy", .22, dict(tint=1, bump=1.7, rough=.90)),   # ribs run along v
