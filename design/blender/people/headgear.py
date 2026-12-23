@@ -53,7 +53,7 @@ def rim(P, r, m, slot="frame", seg=6):
     for i in range(n): m.bridge(R[i], R[(i + 1) % n], slot=slot, reg="glasses")
 def spectacles(B, q, shape, wire=.0085, lens=None):
     """Glasses from the shape of one lens (function of an angle -> x, y in body units, x away from the nose). lens: the slot of tinted lenses; clear ones are not drawn."""
-    m = Mesh(); seg = [6, 4, 3, 3][q]; n = [26, 14, 8, 6][q]; e, br, ear = B.mark["eyeL"], B.mark["bridge"], B.mark["earL"]; z0 = br[2] + .012; cx, cy = e[0], e[1] - .012; bow = lambda x: -.30 * x * x  # the front follows the curve of the face
+    m = Mesh(); seg = [6, 4, 3, 3][q]; n = [26, 14, 8, 6][q]; e, br, ear = B.mark["eyeL"], B.mark["bridge"], B.mark["earL"]; z0 = br[2] + .019; cx, cy = e[0], e[1] - .012; bow = lambda x: -.30 * x * x  # the front follows the curve of the face
     L = [(lambda x, y: V3(cx + x, cy + y, z0 + bow(cx + x)))(*shape(2 * pi * i / n)) for i in range(n)]; rim(L, wire, m, seg=seg)
     if lens: c = m.vert(np.mean(L, axis=0) + V3(0, 0, .008), "head"); r = m.ring(L, "head"); [m.face((r[i], r[(i + 1) % n], c), slot=lens, reg="glass") for i in range(n)]
     out = max(L, key=lambda p: p[0] - .8 * abs(p[1] - cy - .058)); hinge = V3(out[0] + .010, out[1] + .012, out[2] - .010); side = V3(max(ear[0] + .010, hinge[0]), ear[1], ear[2]); P = spline([out, hinge, lerp(hinge, side, .5) + V3(.012, .006, 0), side, side + V3(-.012, -.070, -.085)], [12, 7, 4, 3][q]); P = [p if p[2] > z0 - .05 else (lambda q_, n_, d, f: q_ + n_ * max(d, wire + .003))(*B.near(p, ("head",))) for p in P]; tube(P, lambda t: (wire * .75, wire * 1.25), seg, m=m, w="head", slot="frame", reg="glasses", up=V3(0, 1, 0))

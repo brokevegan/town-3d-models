@@ -161,7 +161,7 @@ def side(H, q):
             if y + .05 < ln(t): continue
             H.card(H.lay((t, y + .06 + r.uniform(-.015, .015)), (math.sin(t) * .2, -1, -.55 * smooth(2.4, 1.6, a)), r.uniform(.15, .20), (.006, lerp(.014, .034, y)), 5, stop=ln), w(.120), "short", lerp(.80, .98, y / .75) * r.uniform(.95, 1.04))
     for sg in (1, -1):      # sideburns in front of the ears
-        for i in range(int(9 * m)): t = sg * lerp(.93, 1.19, (i + r.uniform(.2, .8)) / int(9 * m)); H.card(H.lay((t, r.uniform(.60, .66)), (-sg * .06, -1, 0), (.62 - .42) * .81 + r.uniform(-.02, .02), (.010, .012), 4, stop=lambda a: .425), w(.085), "short", r.uniform(.82, .95))
+        for i in range(int(9 * m)): k = (i + r.uniform(.2, .8)) / int(9 * m); t = sg * lerp(1.00, 1.19, k); y0 = r.uniform(.62, .68); H.card(H.lay((t, y0), (sg * .10, -1, 0), (y0 - lerp(.50, .43, k)) * .81 + r.uniform(-.02, .02), (.010, .012), 4, stop=lambda a: .41), w(.075), "short", r.uniform(.82, .95))
     c = int([15, 9, 7, 5][q])
     for lift, tn, sh in ((.030, .90, 0), (.044, 1.0, .5), (.056, 1.07, .25)):
         for i in range(c):

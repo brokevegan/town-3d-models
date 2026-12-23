@@ -67,7 +67,7 @@ class Net:
         seed = min((i for i in hid if abs(X0[i, 0]) < .02 and .1 < X0[i, 1] < .22), key=lambda i: abs(X0[i, 2] - .312)); todo, s.inner = [seed], {seed}
         while todo:
             for j in nb[todo.pop()] - s.inner: s.inner.add(j); todo.append(j)
-        s.faces = [(f, "maw" if sum(i in s.inner for i in f) >= 2 else "skin") for f, _ in s.faces] + [(f, "teeth") for f in m([f for f in teeth if f[0] not in low_ or abs(np.mean([P[i, 0] for i in f])) < .060])] + [(f, "maw") for f in m(tongue)] + [(f, "lash") for f in m(lash)] + [(f, "ghost") for f in m(ghost)]; s.tongue = {at[i] for f in tongue for i in f}; s.tth = [sorted({at[i] for f in G[k] for i in f}) for k in ("helper-upper-teeth", "helper-lower-teeth")]; s.lash = sorted({at[i] for f in lash for i in f})
+        s.faces = [(f, "maw" if sum(i in s.inner for i in f) >= 2 else "skin") for f, _ in s.faces] + [(f, "teeth") for f in m([f for f in teeth if f[0] not in low_])] + [(f, "maw") for f in m(tongue)] + [(f, "lash") for f in m(lash)] + [(f, "ghost") for f in m(ghost)]; s.tongue = {at[i] for f in tongue for i in f}; s.tth = [sorted({at[i] for f in G[k] for i in f}) for k in ("helper-upper-teeth", "helper-lower-teeth")]; s.lash = sorted({at[i] for f in lash for i in f})
         s.eye_src = [np.array(sorted({i for f in G[f"helper-{c}-eye"] for i in f})) for c in "lr"]; s.balls = []; base = len(use)
         for k in range(2):
             ids = [base] + [base + 1 + (r - 1) * BS + i for r in range(1, len(BA)) for i in range(BS)]; s.balls.append(ids); g = lambda r, i: ids[0] if r == 0 else ids[1 + (r - 1) * BS + i % BS]
