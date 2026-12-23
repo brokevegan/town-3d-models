@@ -1,0 +1,11 @@
+{
+ "id": "1798026368",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "ce",
+  "hat:headwrap,hat:hijab,hat:turban,hat:kufi",
+  "near=head",
+  "who=woman@0/90/180,heavy@40,child@-45,old@135"
+ ]
+}
