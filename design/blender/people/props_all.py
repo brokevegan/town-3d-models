@@ -186,7 +186,7 @@ def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at
 SHAFT = unit(V3(-.10, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
 def _over(t): # a long shaft over the shoulder: the hand in front, thumb along the shaft
     return reach((.03, -.46 + s_(t), .56), np.cross((1, 0, .12), SHAFT), SHAFT, "fist", (.5, -1, -.2))
-_side = lambda t: reach((.60 + s_(t), -1.60, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -.90 + s_(t), .74), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
+_side = lambda t: reach((.67 + s_(t), -1.56, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -.90 + s_(t), .74), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
 HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written for the left side, the right one is mirrored), the grip, how the thing is turned
     "side": ("R", lambda t: (_side(t), None), "fist", None),
     "front": ("LR", lambda t: (_front(t), _front(t)), "flat", None),
@@ -265,6 +265,7 @@ def edges(k, deg=50):
                 if find(j) == g: f2[j][f2[j].index(v)] = i
     k.f = [tuple(f) for f in f2]; return k
 def finish(k, q):
+    k.hand = V3(0, 0, 0) if k.hand is None else k.hand
     tidy(k); turned_out(k); cut(k); k.raw = len(k.f); seen(k); tidy(k); n = len(k.f)
     if q > 1:
         k.u = [None] * len(k.f)
@@ -580,7 +581,7 @@ def napkin_basket(k, r=13, h=6.5):
     """A low bread basket with a checked cloth hanging over its rim. Contents lie at about y = h."""
     basket(k, r, h, 1); n = len(k.f); k.f, k.a, k.u = [[x[j] for j in range(n) if k.v[k.f[j][0]][1] <= h + 1.7 and k.a[j][1] != .72] for x in (k.f, k.a, k.u)]      # (no handle)
     m = k.n(16, 12, 8); c = lambda u, v: "napkin" if (int(u * m) + int(v * k.n(5, 2, 2))) % 2 else "napkin2"
-    k.surf(lambda u, v: V3(cos(tau * u) * (R := r * (.55 + .56 * v + (.16 * max(0, v - .7) * abs(cos(tau * u * 2)) ** 3 * 4))), h * .5 + (h * .68) * sin(min(1, v / .72) * pi / 2) - max(0, v - .72) * (9 + 11 * abs(cos(tau * u * 2)) ** 4) + (.5 * sin(tau * u * 7) * v if q_(k) else 0), sin(tau * u) * R), m, k.n(5, 2, 2), c, wrap=True).tex("cyl", 1); k.lathe([(r * .78, h * .86), (0, h * .75)], k.n(10, 6, 5), "napkin2", .95); k.hand, k.hand2 = V3(-7.2, 0, -2), V3(7.2, 0, -2); return k
+    k.surf(lambda u, v: V3(cos(tau * u) * (R := r * (.55 + .56 * v + (.16 * max(0, v - .7) * abs(cos(tau * u * 2)) ** 3 * 4))), h * .5 + (h * .68) * sin(min(1, v / .72) * pi / 2) - max(0, v - .72) * (9 + 11 * abs(cos(tau * u * 2)) ** 4) + (.5 * sin(tau * u * 7) * v if q_(k) else 0), sin(tau * u) * R), m, k.n(5, 2, 2), c, wrap=True).tex("cyl", 1); k.lathe([(r * .78, h * .86), (0, h * .75)], k.n(10, 6, 5), "napkin2", .95); k.hand, k.hand2 = V3(-7.2, 0, -7), V3(7.2, 0, -7); return k
 q_ = lambda k: k.q == 1
 @thing("broetchen", "narrow", up=1)
 def broetchen(q): k = napkin_basket(Kit(q)); return many(k, roll, dome(k.n(7, 6, 5), 8.2, 6.2, 4.6, 2, .06), 14, (.98, 1.1))
