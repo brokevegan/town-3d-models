@@ -1,0 +1,18 @@
+{
+ "name": "town-build-foersterhaus-teich-8562d",
+ "id": "1797998865",
+ "exit": 0,
+ "seconds": 18,
+ "files": [
+  "design/blender/town/heads/muehle.json",
+  "design/blender/town/heads/foersterhaus.json",
+  "design/blender/town/heads/teich.json",
+  "js/town/assets/town/teich.near.bin",
+  "js/town/assets/town/muehle.bin",
+  "js/town/assets/town/foersterhaus.bin",
+  "js/town/assets/town/muehle.near.bin",
+  "js/town/assets/town/teich.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/foersterhaus.near.bin"
+ ]
+}
