@@ -253,7 +253,7 @@ class Long(Hair):
         """The closed surface of hair that hangs: comb columns, front edges rolled in, the slit of the parting closed. lining: from which height on the inside is dark."""
         q = s.q; A = s.comb(q); h = s.wide; I = s.sheet(F_, A, rows[q], d=(lambda v: lerp(-.002, -.016, smooth(.22, .42, v)), lambda v: lerp(-.002, -.016, smooth(.22, .42, v)), lambda v: lerp(.012, .036, smooth(h - .1, h + .1, v)), lambda v: lerp(.016, .066, smooth(h - .1, h + .1, v)))[q], tone=tone, edge=edge, kind=kind, **k)
         for j in range((len(I) - 1) // 2 if q < 3 else 0):      # a strip under the parting: no skin and no hole between the halves
-            f = [I[j][0], I[j + 1][0], I[-2 - j][0], I[-1 - j][0]]; f = f[:3] if f[1] == f[2] else f; f = [f[0], f[1], f[3]] if len(f) == 4 and f[1] == f[2] else f; s._face(f, [(.5, .42), (.5, .44), (.5, .44), (.5, .42)][:len(f)], "hair", tone * .9, "body")
+            a_, b_, c_, d_ = I[j][0], I[j + 1][0], I[-2 - j][0], I[-1 - j][0]; f = [a_, b_, d_] if b_ == c_ else [a_, b_, c_, d_]; s._face(f, [(.5, .42), (.5, .44), (.5, .44), (.5, .42)][:len(f)], "hair", tone * .9, "body")
         if lining is not None and q < 2: s.sheet(F_, A[1:-1:2] if q == 0 else A[1:-1], 8 if q == 0 else 6, d=-.120, v0=lining + .10, end=.95, tone=.55, inside=True, reg="body")
         return I
     def ring(s, q): R = RING[q] if q else NEAR; return [RING[0].index(x) for x in R] + [2 * len(RING[0]) - 2 - RING[0].index(x) for x in R[-2:0:-1]]
