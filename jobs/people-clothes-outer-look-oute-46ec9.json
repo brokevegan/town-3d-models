@@ -1,0 +1,15 @@
+{
+ "id": "1798033307",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-w4",
+  "neck:shawl,neck:shawl+jacket:coat,neck:scarf+jacket:puffer,neck:knitscarf+jacket:denim,neck:stethoscope+jacket:labcoat,neck:tie+jacket:blazer",
+  "near=torso",
+  "px=.5",
+  "q=1",
+  "who=heavy,child",
+  "turn=25,185",
+  "spp=8"
+ ]
+}
