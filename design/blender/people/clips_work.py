@@ -274,9 +274,9 @@ act("stir", 2.8, (0, dict(up=(0,), hL=hw("L", BOWL, (-.72, .04, .70), (0, 1, 0))
 def sweeping(o, V, t, p):
     """The bristles are on the ground at `tip`, the other end is over (x, z) = `top`: its height follows from the length."""
     L = grip("broom")["hi"][1]; a, (x, z) = np.array(V["tip"]), V["top"]; h = math.sqrt(L * L - (a[0] - x) ** 2 - (a[2] - z) ** 2); y = unit(V3(a[0] - x, -h, a[2] - z)); V["tool"] = (a, turned(y, (1, .1, .1))); gaze(o, (a[0] * .7, .2, a[2]), .85)
-act("sweep", 1.7, (0, dict(tip=(-1.60, .0, 2.85), top=(.30, .94), hips=(-.16, -.13, .0), hipsR=(.10, -.26, -.02), spine=(.12, -.10, .02), chest=(.10, -.20, .05), footL=foot(.16, .30, .20, pitch=.12))),
+act("sweep", 1.7, (0, dict(tip=(-1.48, .0, 2.88), top=(.24, .94), hips=(-.16, -.13, .0), hipsR=(.10, -.26, -.02), spine=(.12, -.10, .02), chest=(.10, -.20, .05), footL=foot(.16, .30, .20, pitch=.12))),
     (.38, dict(tip=thru((-.40, .0, 3.40)))), (.66, dict(tip=thru((.70, .02, 3.42)), top=(.04, 1.0), hips=(.17, -.17, .08), hipsR=(.15, .18, .02), spine=(.14, .10, -.02), chest=(.12, .18, -.05), footL=foot(.16, .30, .20))), (.84, dict(tip=(1.0, .42, 3.30), hips=(.18, -.14, .08))),
-    (1.18, dict(tip=thru((-.40, .34, 3.22)))), (1.50, dict(tip=(-1.70, .18, 2.72), top=(.30, .94), hips=(-.15, -.10, .0), hipsR=(.08, -.28, -.02), chest=(.08, -.22, .06), spine=(.10, -.10, .02))),
+    (1.18, dict(tip=thru((-.40, .34, 3.22)))), (1.50, dict(tip=(-1.56, .18, 2.76), top=(.24, .94), hips=(-.15, -.10, .0), hipsR=(.08, -.28, -.02), chest=(.08, -.22, .06), spine=(.10, -.10, .02))),
     base=dict(footL=foot(.16, .30, .20), footR=foot(.16, -.14, .48), head=(0, 0, 0)), loop=True, fps=24, tool="broom", ref=lambda g: (0, g["hi"][1], 0), roll=.8, grab=dict(at=(0, .56, 0), thumb=-1), hint=dict(R=(.8, -.35, -.5), L=(.8, -.55, -.3)), fix=sweeping, floor=1, at=.5)
 
 def pen(p, d, f):
@@ -406,9 +406,9 @@ act("pet", 3.0, (0, dict(hR=PET(.42, 1.92), look=(.35, 1.7, 1.7), hips=(.0, -1.6
 
 def sipping(o, V, t, p):
     """The cup goes from in front of the chest to the lips and back: V["near"] = 1 at the mouth."""
-    k = V["near"]; a = V["tip"]; r = grip("kaffee")["hi"]; G, X = trunk(o)[1]; M = on_head(o, MOUTH + V3(0, -.01, .03)); y = V["yaw"]; ax = V3(sin(y), 0, cos(y)); up_ = V3(0, cos(a), 0) - V3(0, 0, 1) * sin(a); rim = M + V3(0, 0, .14); C = V3(-.44, 4.18, 1.02); b = sin(pi * min(1, max(0, k))); V["tool"] = (C * (1 - k) + rim * k + V3(-.12, .0, .16) * b, turned(up_, ax))
-act("drink", 3.8, (0, dict(near=0, tip=0, yaw=.0, hips=(.07, .0, .01), hipsR=(-.03, .03, .05), spine=(.02, 0, -.03), chest=(-.02, .0, -.02), look=(-.3, 4.4, 1.5))), (.62, dict(near=1, yaw=.55, tip=.0, head=(.10, .02, .0), look=(0, 5.0, 3))), (.86, dict(near=1, tip=.30, head=(-.04, .02, .0), chest=(-.05, 0, -.02))), (1.30, dict(near=1, tip=.46, head=(-.12, .02, .0), chest=(-.08, 0, -.02))), (1.52, dict(near=1, tip=.05, yaw=.55, head=(.02, .02, 0))),
-    (2.06, dict(near=0, yaw=.05, tip=0, chest=(.02, .0, -.02), hips=(.08, -.02, .01), look=(0, 5.2, 5), head=(-.06, .0, .10))), (2.40, dict(head=(-.08, .02, .14), chest=(.0, .0, -.02))), (3.0, dict(look=(.8, 5.2, 5), head=(.0, .0, .04), hips=(.07, .0, .01))), (3.5, dict(look=(-.2, 4.7, 2))),
+    k = V["near"]; a = V["tip"]; r = grip("kaffee")["hi"]; G, X = trunk(o)[1]; M = on_head(o, MOUTH + V3(0, -.01, .03)); y = V["yaw"]; ax = V3(sin(y), 0, cos(y)); up_ = V3(0, cos(a), 0) - V3(0, 0, 1) * sin(a); rim = M + V3(-.02, 0, .15); C = V3(-.44, 4.18, 1.02); b = sin(pi * min(1, max(0, k))); V["tool"] = (C * (1 - k) + rim * k + V3(-.12, .0, .16) * b, turned(up_, ax))
+act("drink", 3.8, (0, dict(near=0, tip=0, yaw=.15, hips=(.07, .0, .01), hipsR=(-.03, .03, .05), spine=(.02, 0, -.03), chest=(-.02, .0, -.02), look=(-.3, 4.4, 1.5))), (.62, dict(near=1, yaw=1.15, tip=.0, head=(.10, .02, .0), look=(0, 5.0, 3))), (.86, dict(near=1, tip=.30, head=(-.04, .02, .0), chest=(-.05, 0, -.02))), (1.30, dict(near=1, tip=.46, head=(-.12, .02, .0), chest=(-.08, 0, -.02))), (1.52, dict(near=1, tip=.05, yaw=1.15, head=(.02, .02, 0))),
+    (2.06, dict(near=0, yaw=.15, tip=0, chest=(.02, .0, -.02), hips=(.08, -.02, .01), look=(0, 5.2, 5), head=(-.06, .0, .10))), (2.40, dict(head=(-.08, .02, .14), chest=(.0, .0, -.02))), (3.0, dict(look=(.8, 5.2, 5), head=(.0, .0, .04), hips=(.07, .0, .01))), (3.5, dict(look=(-.2, 4.7, 2))),
     base=dict(head=(0, 0, 0), hL=hw("L", (.70, 3.50, .02), (-.42, -.52, .74), (-.85, -.10, -.50), "palm"), fgL=RELAX), loop=True, fps=15, tool="kaffee", ref=lambda g: (0, g["hi"][1] * .96, 0), hint=dict(R=(.8, -.6, .05), L=(1, -.25, -.6)), fix=sipping, tilt=1, at=1.0)
 
 def biting(o, V, t, p):

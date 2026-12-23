@@ -1,0 +1,27 @@
+{
+ "id": "1798035569",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check",
+  "all",
+  "who=woman,kid,heavy,old,tall",
+  "n=12",
+  "trace=1",
+  "C:/Program Files/Git/",
+  "look",
+  "pick_up,carry,give,take,serve,pay,knock,push,harvest,sow,water,feed,pet",
+  "who=kid,heavy,woman",
+  "per=3",
+  "n=4",
+  "px=125",
+  "out=f1a",
+  "C:/Program Files/Git/",
+  "look",
+  "hammer,saw,paint,sweep,bake,stir,fish,read,write,phone,drink,eat",
+  "who=kid,heavy,woman",
+  "per=3",
+  "n=4",
+  "px=125",
+  "out=f1b"
+ ]
+}
