@@ -8,7 +8,7 @@ import sys, os, json, zlib, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from core import *
 import base, head
-LIMITS = dict(sink=.012, rim=.115, poke=.010, share=.01, bridge=.035, temple=.045, lens=.0, beard_gap=.030)
+LIMITS = dict(sink=.012, rim=.115, poke=.010, share=.01, bridge=.035, temple=.045, lens=.0, beard_gap=.030, ear=.015)
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def read(module):
     P = {}
@@ -24,21 +24,18 @@ def read(module):
                 for s, c in d["seg"].items(): r[t:t + c] = s == "updo"; t += c
                 e["updo"] = r.astype(bool); P.setdefault(name, {})[int(q)] = e
     return P
-B = base.load(); H_ = read("headgear"); H_.update(read("hair")); EARS = {k: v for k, v in read("body").items() if k.startswith("ears:")}
+B = base.load(); H_ = read("headgear"); H_.update(read("hair")); N = head.NET
 lv = lambda d: d.get(1) or d.get(0) or d.get(2)
 AGES = {"woman": dict(fem=1), "man": dict(masc=1), "girl": dict(kid=1, fem=.25), "boy": dict(kid=1, masc=.1), "teen": dict(kid=.42, fem=.685), "old woman": dict(fem=1, elder=1), "old man": dict(masc=1, elder=1), "heavy man": dict(masc=1, heavy=1), "slim woman": dict(fem=1, slim=.8)}
-WHO = dict(fem="who:f", masc="who:m", kid="who:kid", elder="who:elder", heavy="who:heavy")
-X0 = head.places({}); N0 = {k: float(head.places(P)[head.NET.id[("g", head.RW[.488], head.C0)]][2] - X0[head.NET.id[("g", head.RW[.488], head.C0)]][2]) * base.HEAD_K for k, P in head.NOSES.items()}
-tri_h = [t for f, s, r in head.NET.faces if s in ("skin", "eye", "lip") for t in [(f[0], f[i], f[i + 1]) for i in range(1, len(f) - 1)]]
+X0 = head.X0; N0 = {k: round(float(head.moves("nose:" + k)[B.bridge][2]) * base.HEAD_K, 4) if "nose:" + k in head.ALL else 0. for k in head.NOSES}
+T_ = [(f, s) for f, s in head.triangles(0)[0] if s in ("skin", "eye")]; inner = N.inner | N.tongue; tri_h = [f for f, s in T_ if not all(i in inner for i in f)]; FL = np.abs(head.moves("ears:flat")).max(axis=1); lobe = {i for i in N.ears if FL[i] > .012}; tri_ear = [f for f in tri_h if all(i in lobe for i in f)]; tri_h = [f for f in tri_h if not any(i in lobe for i in f)]; EAR_I = np.array(sorted(lobe))
 def warp(mix):
     H = np.vstack([np.eye(3), np.zeros(3)])
     for k, v in mix.items(): H = H + v * (B.shapes[k]["H"] - np.vstack([np.eye(3), np.zeros(3)]))
     return lambda p: p @ H[:3] + H[3]
 def face_pts(mix, face, more=()):
-    X = X0.copy()
-    for P, k in [(head.FACE_SHAPES[face], 1)] + [(head.WHO[WHO[m][4:]], v * (.8 if m == "heavy" else 1)) for m, v in mix.items() if m in WHO and WHO[m][4:] in head.WHO] + list(more): X = X + k * (head.places(P) - X0) if P else X
-    return warp(mix)(np.array([base.head_at(x) for x in X]))
-SHIFT = {}
+    """The head as figure.js `Face` draws it."""
+    return warp(mix)(np.array([base.head_at(x) for x in head.points([("face:" + face, 1)] + [("who:" + k, v) for k, v in mix.items()] + list(more))]))
 def shift(e, mix, face, P=None):
     """A worn part on this head, the way figure.js `weave` moves it (everything here hangs on the head bone or the neck)."""
     P = e["P"] if P is None else P; X = np.hstack([P, np.ones((len(P), 1))]); out = P.copy(); hb = BI["head"]
@@ -76,9 +73,10 @@ def note(pair, what, value, bad, where):
 count = 0
 for who, mix in AGES.items():
     for face in head.FACE_SHAPES:
-        at = f"{who}, {face}"; count += 1; c = warp(mix)(B.SC[None])[0]; F0 = face_pts(mix, face); skull = tree(F0, tri_h); e = lv(EARS["ears:normal"]); E = shift(e, mix, face); ear = tree(E, e["I"]); shells = {}
+        at = f"{who}, {face}"; count += 1; c = warp(mix)(B.SC[None])[0]; F0 = face_pts(mix, face); skull = tree(F0, tri_h); ear = tree(F0, tri_ear); shells = {}
         for n in hats:
             e = lv(H_[n]); P = shift(e, mix, face); d = sd(skull, P); note(n + " on the skull", "sinks in", max(0, -d.min()), -d.min() > LIMITS["sink"], at); shells[n] = shell(tree(P, e["I"]), c)
+            FE = face_pts(mix, face, [("ears:flat", 1)]) if e.get("noears") else F0; o = over(shells[n], FE[EAR_I], c); note(n + " on the skull", "ear through the hat", float(np.sort(o)[-3]), np.sort(o)[-3] > LIMITS["ear"], at)
             t, ph, r = polar(P, c); g = [d[(np.floor(t * 12) == k)][np.argsort(-ph[np.floor(t * 12) == k])[:3]].min() for k in range(12) if (np.floor(t * 12) == k).sum() > 2]; note(n + " on the skull", "gap at the rim (median)", float(np.median(g)), np.median(g) > LIMITS["rim"], at)
         for s in styles:
             e = lv(H_[s]); keep = np.zeros(e["n"], bool); keep[e["I"][~e["updo"]].ravel()] = True
@@ -87,7 +85,7 @@ for who, mix in AGES.items():
         for g in glasses:
             e = lv(H_[g]); z0, z1 = B.mark["earL"][2] + .05, B.mark["bridge"][2] - .06; w = np.clip((e["P"][:, 2] - z0) / (z1 - z0), 0, 1); w = w * w * (3 - 2 * w); lens = e["S"] == SI["glass"]; front = e["P"][:, 2] > z1
             for nose, dz in N0.items():
-                P = shift(e, mix, face, e["P"] + np.outer(w * dz, [0, 0, 1])); f = tree(face_pts(mix, face, [(head.NOSES[nose], 1)]), tri_h); d = sd(f, P[front]); a2 = f"{at}, nose {nose}"; mid = np.abs(P[front][:, 0]) < .13
+                P = shift(e, mix, face, e["P"] + np.outer(w * dz, [0, 0, 1])); f = tree(face_pts(mix, face, [("nose:" + nose, 1)]), tri_h); d = sd(f, P[front]); a2 = f"{at}, nose {nose}"; mid = np.abs(P[front][:, 0]) < .13
                 note(g + " on the face", "frame sinks in", max(0, -d.min()), -d.min() > LIMITS["sink"], a2); note(g + " on the face", "gap at the bridge", float(d[mid].min()), d[mid].min() > LIMITS["bridge"], a2)
                 if lens.any(): dl = sd(f, P[lens]); note(g + " on the face", "lens touches the eye", max(0, -dl.min()), -dl.min() > LIMITS["lens"], a2)
             back = np.argsort(P[:, 2])[:max(3, len(P) // 20)]; note(g + " on the face", "gap at the ear", float(min(ear.find_nearest(Vector(p))[3] for p in P[back])), min(ear.find_nearest(Vector(p))[3] for p in P[back]) > LIMITS["temple"], at)
