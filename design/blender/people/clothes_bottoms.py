@@ -281,7 +281,7 @@ def ring_at(B, U, y, N, off, drape, extra=0): return [U.MID(y) + V3(math.cos(a),
 GAP = (.024, .032, .040, .050)      # straps above the shoulder of the shirt
 OVER = table([(2.80, .050), (2.90, .086), (3.0, .098), (3.45, .090), (3.75, .086), (4.1, .068), (4.5, .048)])
 FRONT = table([(3.0, 0), (3.2, .022), (3.6, .024), (3.8, .016), (4.2, .010), (4.5, 0)])      # more room in front: pouch pockets, buttons, cables
-BIB_TOPS = "tee longsleeve henley scoop boat raglan jersey polo turtle sweater cable hoodie shirt shirt_rolled mandarin blouse ruffle peter".split(); _TOPS = {}
+BIB_TOPS = "tee longsleeve henley scoop boat raglan jersey polo turtle sweater cable hoodie shirt shirt_rolled blouse ruffle peter".split(); _TOPS = {}      # not mandarin: its long hem (2.80) follows the right leg even in the middle of the front, so it comes out from under every bib
 def real_tops(B, q):
     """Search trees of all tops that are worn below a bib, from clothes_tops.py (without arms and collars). A private copy of that file is loaded, so its parts are not entered twice. [] if it cannot be used: then the example shirt and OVER have to do."""
     if (id(B), q) in _TOPS: return _TOPS[(id(B), q)]
@@ -324,8 +324,8 @@ def enclose(m, B, q, margin=(.018, .018, .024, .018)):
                 if 2.70 < y < 3.9 and nb[i]: g = rad_[list(nb[i])].mean() - rad_[i] - .010; m.v[i] = X[i] + (unit((X[i] - axis(X[i][1])) * V3(1, 0, 1)) * g * .35 if 0 < g < .1 else 0)
         if most < .0015: break
     return m
-def along(m, B, q, lo=2.55, hi=2.80, top=3.5):
-    """Hips and lower bib take the bone weights of the tops below them (the longest reaches down to 2.80), so a leg that steps forward does not push cloth of the top out."""
+def along(m, B, q, lo=2.62, hi=2.92, top=3.5):
+    """Hips and lower bib take the bone weights of the tops below them (they reach down to 2.93), so a leg that steps forward does not push cloth of the top out."""
     for i, p in enumerate(m.v):
         y = dn(p[1])
         if lo < y < top: w = tops_w(B, q, p); m.w[i] = m.w[i] if w is None else wmix(m.w[i], w, smooth(lo, hi, y) * smooth(top, top - .2, y))
