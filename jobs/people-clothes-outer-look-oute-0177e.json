@@ -1,0 +1,15 @@
+{
+ "id": "1798032127",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-f3",
+  "neck:scarf+jacket:puffer,neck:scarf+jacket:coat,neck:knitscarf+jacket:coat,neck:shawl+jacket:coat,neck:shawl+jacket:cardigan,neck:stethoscope+jacket:labcoat,neck:lanyard+jacket:uniform,neck:headphones_neck+jacket:bomber,neck:tie+jacket:blazer,neck:bowtie+jacket:waistcoat,neck:neckerchief+jacket:leather",
+  "near=torso",
+  "px=.5",
+  "q=0",
+  "who=woman,oldman",
+  "turn=25,185",
+  "spp=10"
+ ]
+}
