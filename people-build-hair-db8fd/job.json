@@ -1,12 +1,7 @@
 {
  "name": "people-build-hair-db8fd",
- "id": "1797994061",
- "exit": 0,
- "seconds": 30,
- "files": [
-  "design/blender/people/out/people-hair.bin",
-  "design/blender/people/out/hair.cache",
-  "design/blender/people/out/base.cache",
-  "design/blender/people/out/people-hair-hi.bin"
- ]
+ "id": "1797996369",
+ "exit": 1,
+ "seconds": 8,
+ "files": []
 }
