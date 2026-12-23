@@ -1,0 +1,27 @@
+00:24.691  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:24.859  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:25.033  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:26.292  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:26.466  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:26.636  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:long level 0: 1991 triangles, 1483 points, 26.4 kB
+hat:beanie level 0: 1160 triangles, 657 points, 15.9 kB
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py", line 655, in <module>
+    if ids[:1] == ["folk"]: folk(ids[1], ids[2].split(","), opt); sys.exit(0)
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py", line 652, in folk
+    hair_coils.look(B, "x", [("" if ":" in x.split("+")[0] else "style:") + x for x in rows], opt); os.replace(os.path.join(OUT, "coils-x.jpg"), os.path.join(OUT, "long-" + name + ".jpg"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 382, in look
+    skin, hc, face = LOOKS[w]; hc = "#" + opt["hair"] if "hair" in opt else hc; mix = WHO[w]; cols = {**PAL, "skin": skin, "hair": hc}; ps = row.split("+") + ["top:shirt"]; noears = any(part_(n, q)[1].get("meta", {}).get("noears") for n in ps); hide = {z for n in ps for z in part_(n, q)[1].get("meta", {}).get("hide", ())}; b = B.as_mesh([z for z in ZONES if z not in hide]); zn = [z for z in B.zone if z not in hide]; rg = [r for r, z in zip(B.reg, B.zone) if z not in hide]
+                                                                                                                                                                                                                                                                                    ~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 351, in part_
+    if (n, q) not in made: made[n, q] = ALL[n](B, q)
+                                        ~~~^^^
+KeyError: 'hat:cap'
+
+Error: script failed, file: 'design/blender/people/hair_long.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
