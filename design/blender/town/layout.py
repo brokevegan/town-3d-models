@@ -4,9 +4,13 @@ SIGNS = [("baeckerei", "Bäckerei"), ("cafe", "Café"), ("eisdiele", "Eisdiele")
          ("gasthaus", "Gasthaus"), ("sandwich", "Imbiss"), ("rathaus", "Rathaus"), ("schule", "Schule"),
          ("buecherei", "Bücherei"), ("bahnhof", "Bahnhof"), ("kiosk", "Kiosk"), ("markt", "Wochenmarkt"),
          ("foerster", "Försterhaus"), ("muehle", "Mühle"), ("bauernhof", "Bauernhof"), ("spielplatz", "Spielplatz"),
-         ("sandwichladen", "Sandwichladen"), ("biergarten", "Biergarten"), ("blumen", "Blumen"), ("obst", "Obst & Gemüse"), ("kaese", "Käse & Wurst"), ("baustelle", "Baustelle")]
+         ("sandwichladen", "Sandwichladen"), ("biergarten", "Biergarten"), ("blumen", "Blumen"), ("obst", "Obst & Gemüse"), ("kaese", "Käse & Wurst"), ("baustelle", "Baustelle"),
+         ("wald", "Zum Wald"), ("verkauf", "Zu verkaufen")]
+CROPS = [("weizen", "Weizen"), ("karotte", "Karotten"), ("salat", "Salat"), ("kartoffel", "Kartoffeln"), ("tomate", "Tomaten"), ("erdbeere", "Erdbeeren"), ("mais", "Mais"), ("kohl", "Kohl"), ("hafer", "Hafer"),
+         ("sonnenblume", "Sonnenblumen"), ("kuerbis", "Kürbisse")]   # little labels for the beds and fields, without a frame
 B = {f"sign:{k}": ((i % 3) * 304, (i // 3) * 76, 304, 76) for i, (k, _) in enumerate(SIGNS)}
 for i, (n, h) in enumerate((("menu:eis", 128), ("menu:friseur", 128), ("offen", 64), ("menu:kiosk", 128))): B[n] = (920, (0, 130, 260, 326)[i], 96, h)
+for i, (k, _) in enumerate(CROPS): B[f"crop:{k}"] = (i * 88, 608, 88, 32)
 # Rooms behind the windows (interiors.py): the layers "windows" and "shops", 1024 x 1024 each. The opening is the middle 80 % of its
 # picture; the rest shows when you look in from the side (the loader shifts the picture by its depth).
 W = {f"win:{i}": ((i % 4) * 256, (i // 4) * 512, 256, 512) for i in range(8)}

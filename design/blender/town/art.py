@@ -39,7 +39,8 @@ SIGN = {  # board, rim, letters, font, size, little emblem
     "foerster": ("#8A5E35", "#4B3019", "#FBE9C4", "Georgia", 27, None), "muehle": ("#EFE0BC", "#70502D", "#543615", "Georgia", 38, None),
     "bauernhof": ("#A8402F", "#F3E3C4", "#FFF2D6", "Georgia", 29, None), "spielplatz": ("#F6C94F", "#3B7FB5", "#2B5E8A", "Segoe Print", 27, None),
     "sandwichladen": ("#E9D9AE", "#2F5B45", "#24513C", "Candara", 27, "brot"), "biergarten": ("#2C5240", "#C9A24A", "#F3E6C6", "Georgia", 31, "krug"), "blumen": ("#E6E3D2", "#56705C", "#3E5A45", "Gabriola", 47, "blume"),
-    "obst": ("#3F5A3E", "#D9C38A", "#F4EBCF", "Georgia", 25, None), "kaese": ("#EBD9A6", "#7A4A2E", "#5A3018", "Georgia", 25, None), "baustelle": ("#EDB32E", "#2B2926", "#1F1D1B", "Candara", 34, None)}
+    "obst": ("#3F5A3E", "#D9C38A", "#F4EBCF", "Georgia", 25, None), "kaese": ("#EBD9A6", "#7A4A2E", "#5A3018", "Georgia", 25, None), "baustelle": ("#EDB32E", "#2B2926", "#1F1D1B", "Candara", 34, None),
+    "wald": ("#5E6B45", "#4B3019", "#F6ECCB", "Georgia", 33, None), "verkauf": ("#EFE2C4", "#7A451F", "#8A2F25", "Candara", 35, None)}
 def emblem(k, x, y, c, c2):
     if k == "brezel": return f'<g transform="translate({x-21} {y-19}) scale(.35)">' + line("M89 69C80 64.6 68 53 60 47C52.8 41.6 47.5 26 38.5 26C28.5 26 21 42 21 60C21 82 37 101 60 101C83 101 99 82 99 60C99 42 91.5 26 81.5 26C72.5 26 67.2 41.6 60 47C52 53 40 64.6 31 69", c, 12) + "</g>"
     if k == "tasse": return path(f"M{x-13} {y-5}h22v8q0 9-11 9t-11-9z", c) + line(f"M{x+9} {y-2}q8 0 7 5t-8 4", c, 3) + line(f"M{x-15} {y+15}h27", c, 3) + line(f"M{x-6} {y-11}q-3-4 0-7M{x+2} {y-11}q-3-4 0-7", c, 2.4)
@@ -224,15 +225,22 @@ def bits(n, w, h):
         d, g = grad("#7FD0E2", "#3F9CC4", .3, 1); o = d + rect(0, 0, w, h, g)
         for _ in range(16): x, y = u(-10, w), u(0, h); o += line(f"M{x:.0f} {y:.0f}q{u(8,14):.0f}-5 {u(18,34):.0f} 0", "#E9FBFF", 2.2, .6)
         return o
+def croplabel(label):
+    """Dark brown letters on cream wood, 88 x 32."""
+    d, g = grad("#EBDDBB", "#D8C59C"); o = d + rect(0, 0, 88, 32, g)
+    for i in range(5): y = 3 + i * 6.4 + u(-1, 1); o += line(f"M0 {y:.1f}q22 {u(-1.6, 1.6):.1f} 44 0t44 0", "#8C6F45", .7, .28)
+    return o + text(44, 21, label, round(min(18, 82 / (len(label) * .56)), 1), "#46290F", "Candara", 'font-weight="bold"')
 def atlas_b():
-    o = ""; lay = layout.B
-    for k, label in layout.SIGNS: o += cell(lay[f"sign:{k}"], f'<g transform="scale({lay[f"sign:{k}"][2] / 256})">{sign(k, label.replace("&", "&amp;"))}</g>')
+    o = ""; lay = layout.B; late = ("wald", "verkauf")   # added later: drawn last, so that the random strokes of the others stay as they are
+    for k, label in [q for q in layout.SIGNS if q[0] not in late]: o += cell(lay[f"sign:{k}"], f'<g transform="scale({lay[f"sign:{k}"][2] / 256})">{sign(k, label.replace("&", "&amp;"))}</g>')
     for n, b in lay.items():
         if n.startswith("fill:"): o += cell(b, produce(n[5:]))
         elif n in ("white",): o += rect(b[0], b[1], b[2], b[3], "#FFFFFF")
         elif n == "metal": d, g = grad("#FFFFFF", "#A9AFB8"); o += cell(b, d + rect(0, 0, 32, 64, g))
         elif n == "lamp": o += cell(b, rect(0, 0, 32, 32, "#FFE7AC") + circ(16, 16, 11, "#FFF8E0"))
-        elif not n.startswith("sign:"): o += cell(b, bits(n, b[2], b[3]))
+        elif not n.startswith(("sign:", "crop:")): o += cell(b, bits(n, b[2], b[3]))
+    for k, label in [q for q in layout.SIGNS if q[0] in late]: b = lay[f"sign:{k}"]; o += cell(b, f'<g transform="scale({b[2] / 256})">{sign(k, label)}</g>')
+    for k, label in layout.CROPS: o += cell(lay[f"crop:{k}"], croplabel(label))
     return o
 
 # ---------- atlas L: leaves ----------
