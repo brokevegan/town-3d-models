@@ -1,15 +1,15 @@
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/town/build.py", line 149, in <module>
-    try: main()
-         ~~~~^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/town/build.py", line 146, in main
-    for i in want: build(A[i])
-                   ~~~~~^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/town/build.py", line 123, in build
-    k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod); far = max(abs(c) for p in parts.values() for v in p["V"] for c in v[0])
-                                                          ~~~~^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/town/build.py", line 80, in bake
-    else: m0, m1 = math.floor(min(u for u, _ in uv)), math.floor(min(v for _, v in uv)); T = [((u - m0) * 1024, -(v - m1) * 1024) for u, v in uv]
-                              ~~~^^^^^^^^^^^^^^^^^^
-ValueError: min() iterable argument is empty
+  fachwerk         triangles near/middle/far [[17888, 3492, 632]]  near 157 KB, rest 55 KB, height 3.171, 3 s
+  rathaus          triangles near/middle/far [[20988, 4725, 727]]  near 182 KB, rest 67 KB, height 4.619, 7 s
+  wohnhaus         triangles near/middle/far [[13870, 2472, 610]]  near 132 KB, rest 43 KB, height 2.14, 2 s
+  wohnhaus2        triangles near/middle/far [[15942, 2492, 675]]  near 141 KB, rest 43 KB, height 2.881, 2 s
+  altbau           triangles near/middle/far [[17440, 4226, 699]]  near 153 KB, rest 58 KB, height 4.104, 3 s
+  bungalow         triangles near/middle/far [[9328, 2442, 638]]  near 92 KB, rest 40 KB, height 1.833, 2 s
+  stadtvilla       triangles near/middle/far [[16489, 3497, 658]]  near 145 KB, rest 51 KB, height 3.049, 3 s
+  site             triangles near/middle/far [[12928, 3124, 707]]  near 113 KB, rest 43 KB, height 3.216, 2 s
+  site-3x2         triangles near/middle/far [[13552, 3380, 745]]  near 116 KB, rest 46 KB, height 3.215, 2 s
+  bahnhof          triangles near/middle/far [[15822, 3809, 627]]  near 137 KB, rest 53 KB, height 2.715, 3 s
+  buecherei        triangles near/middle/far [[14635, 2998, 661]]  near 131 KB, rest 46 KB, height 2.309, 3 s
+index: 31 models, 84 KB; middle and far 544 KB, near 1498 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
