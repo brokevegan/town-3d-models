@@ -1,7 +1,7 @@
-people ready 27.7
-01:11.962  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-w1.jpg'
+people ready 26.2
+01:10.059  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-w1.jpg'
 picture moves-w1.jpg 1650 1560
-time 66.6
+time 64.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
