@@ -1,0 +1,14 @@
+{
+ "id": "1798015371",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "d3",
+  "scoop,ruffle,peter,wrap,dress,sundress,tunic",
+  "who=slim,man",
+  "turn=20,150",
+  "near=dress",
+  "zoom=.75",
+  "lift=.09",
+  "size=1.05"
+ ]
+}
