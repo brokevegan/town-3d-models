@@ -1,0 +1,18 @@
+{
+ "id": "1798015707",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "worn",
+  "kaffee",
+  "pfannkuchen",
+  "milch",
+  "weizen",
+  "erdbeereis",
+  "hammer",
+  "noten",
+  "brush",
+  "who=kid,woman,heavy",
+  "turns=-30,30,180",
+  "out=critic-worn"
+ ]
+}
