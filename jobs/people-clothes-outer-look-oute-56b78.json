@@ -1,0 +1,16 @@
+{
+ "id": "1798024940",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-p2",
+  "top:shirt,top:tee,top:hoodie",
+  "near=bust",
+  "px=.8",
+  "zoom=.6",
+  "q=0",
+  "who=man,child",
+  "turn=0",
+  "spp=10"
+ ]
+}
