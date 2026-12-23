@@ -1,0 +1,71 @@
+shoes:sneakers  2974/816/260/168    L3: 1 points 0.026 through the jeans  L0:white 8f 0.37 at 0.41,0.31,0.41  L0:white 8f 0.50 at 0.41,0.32,0.36  L0:shoes 12f 0.38 at 0.41,0.39,0.16  L0:white 8f 0.37 at -0.41,0.31,0.41  L0:white 8f 0.50 at -0.41,0.32,0.36  L0:shoes 12f 0.38 at -0.41,0.39,0.16
+bag:backpack  1992/528/260/120    L0:bag 40f 0.53 at 0.40,4.81,0.23  L0:bag 40f 0.53 at -0.40,4.81,0.23  L0:dark 56f 0.36 at 0.00,4.25,-0.80  L1:bag2 50f 0.42 at 0.42,4.50,0.06  L1:bag2 50f 0.44 at -0.42,4.50,0.06  L2:bag2 18f 0.39 at -0.42,4.00,-0.49
+bag:shoulder  1312/490/260/119    L0:metal 16f 0.41 at -0.75,3.46,-0.09  L0:metal 16f 0.41 at -0.59,3.46,-0.54  L1:bag2 38f 0.36 at -0.67,3.28,-0.31  L2:bag2 47f 0.74 at -0.14,4.37,-0.02  L3:bag2 13f 0.40 at -0.67,3.26,-0.31  L3:bag2 28f 0.42 at -0.71,3.40,-0.33
+bag:postbag  1254/490/259/120    L0:bag2 228f 0.37 at -0.06,4.45,-0.03  L0:metal 16f 0.49 at -0.81,3.47,-0.06  L0:metal 16f 0.44 at -0.54,3.47,-0.66  L1:bag2 144f 0.37 at -0.13,4.36,-0.04  L2:bag2 48f 0.49 at -0.13,4.37,-0.04  L3:bag 10f 0.53 at -0.74,3.44,-0.39
+bag:beltbag  1142/348/228/120    L0:dark 40f 0.47 at -0.09,3.64,0.72  L0:black 16f 0.36 at -0.02,3.69,-0.41  L2:bag2 40f 0.50 at 0.00,3.72,0.04  L2:bag 22f 0.37 at 0.03,3.58,0.67  L3:bag 26f 0.50 at 0.03,3.61,0.59  L3:bag 13f 0.41 at 0.02,3.59,0.67
+bag:toolbelt  1464/680/255/119    L1:bag 100f 0.41 at 0.00,3.66,0.05  L1:blue 12f 0.50 at 0.56,3.66,0.38  L1:wood 12f 0.50 at -0.43,3.66,0.49  L2:bag 40f 0.52 at 0.00,3.69,0.04  L2:gold 15f 0.51 at 0.01,3.66,0.55  L2:bag 29f 0.36 at 0.57,3.51,0.42
+bag:tote  884/252/252/120  
+bag:handbag  1266/308/259/119    L0:bag2 16f 0.45 at 2.38,3.10,-0.08  L0:bag2 16f 0.45 at 2.20,3.14,-0.38  L1:bag 52f 0.42 at 2.31,3.09,-0.25  L2:bag 50f 0.43 at 2.38,2.95,-0.31  L2:gold 10f 0.45 at 2.49,3.09,-0.35  L3:bag 33f 0.49 at 2.35,3.08,-0.25
+bag:briefcase  1012/350/259/120    L3:gold 5f 0.49 at 2.27,3.15,-0.52
+bag:basket  1972/402/260/118    L0:red 60f 0.51 at 2.47,3.12,-0.14  L0:red 60f 0.42 at 2.33,3.06,-0.24  L0:yellow 60f 0.44 at 2.42,3.20,-0.28  L1:red 24f 0.38 at 2.33,3.06,-0.24  L2:bag 26f 0.44 at 2.52,2.98,-0.38  L2:bag2 32f 0.43 at 2.21,3.20,-0.17
+  shoes:hightops level 1: 800 triangles, budget 744
+shoes:hightops  2990/838/260/170    L0:white 80f 0.53 at 0.38,0.75,-0.03  L0:white 8f 0.37 at 0.41,0.31,0.35  L0:white 80f 0.53 at -0.38,0.75,-0.03  L0:white 8f 0.37 at -0.41,0.31,0.35  L2:sole 25f 0.43 at 0.38,0.06,0.29  L2:sole 25f 0.43 at -0.38,0.06,0.29
+  shoes:hiking level 1: 800 triangles, budget 744
+shoes:hiking  2984/838/258/168    L0:red 8f 0.36 at 0.40,0.31,0.44  L0:red 8f 0.50 at 0.41,0.30,0.44  L0:red 8f 0.36 at 0.40,0.32,0.36  L0:red 8f 0.50 at 0.41,0.32,0.36  L0:red 8f 0.40 at 0.41,0.36,0.23  L0:red 8f 0.38 at 0.36,0.43,0.13
+  shoes:ankleboots level 1: 910 triangles, budget 840
+shoes:ankleboots  2986/838/260/170    L2:sole 27f 0.44 at 0.39,0.04,0.30  L2:sole 27f 0.44 at -0.39,0.04,0.30
+  shoes:boots level 1: 994 triangles, budget 840
+shoes:boots  2990/840/258/168    L2: 2 points 0.002 through the jeans  L0:sole 24f 0.45 at 0.38,0.05,0.26  L0:shoes 24f 0.37 at 0.24,0.64,-0.00  L0:sole 24f 0.45 at -0.38,0.05,0.26  L0:shoes 24f 0.37 at -0.24,0.64,-0.00  L2:sole 31f 0.46 at 0.39,0.06,0.26  L2:sole 31f 0.46 at -0.39,0.06,0.26
+  shoes:wellies level 1: 864 triangles, budget 840
+shoes:wellies  2924/838/260/168    L2: 3 points 0.007 through the jeans  L2:sole 32f 0.40 at 0.38,0.06,0.26  L2:sole 32f 0.40 at -0.38,0.06,0.26
+  shoes:loafers level 1: 854 triangles, budget 840
+shoes:loafers  2950/822/260/168    L0:skin 157f 0.36 at 0.39,0.24,0.06  L0:skin 157f 0.36 at -0.39,0.24,0.06  L2:sole 6f 1.00 at 0.37,0.02,-0.12  L2:shoes 30f 0.38 at 0.40,0.14,0.25  L2:shoes 30f 0.38 at -0.40,0.14,0.25
+  shoes:flats level 1: 1056 triangles, budget 840
+shoes:flats  2978/840/260/170  
+  shoes:heels level 1: 948 triangles, budget 840
+shoes:heels  2476/838/260/168    L0:skin 325f 0.37 at 0.42,0.17,0.26  L0:skin 325f 0.37 at -0.42,0.17,0.26  L1:skin 90f 0.41 at 0.40,0.22,0.13  L1:skin 90f 0.41 at -0.40,0.22,0.13
+  shoes:sandals level 1: 928 triangles, budget 840
+shoes:sandals  2692/840/260/168    L0:leather 112f 0.42 at 0.38,0.06,0.29  L0:shoes 36f 0.51 at 0.40,0.15,0.42  L0:shoes 36f 0.44 at 0.41,0.18,0.21  L0:skin 464f 0.47 at 0.41,0.15,0.36  L0:leather 112f 0.42 at -0.38,0.06,0.29  L0:shoes 36f 0.51 at -0.40,0.15,0.42
+  shoes:clogs level 1: 936 triangles, budget 840
+shoes:clogs  3000/838/258/168    L0:wood 196f 0.47 at 0.38,0.07,0.28  L0:gold 12f 0.36 at 0.52,0.11,0.08  L0:gold 12f 0.36 at 0.55,0.10,0.21  L0:gold 12f 0.36 at 0.26,0.13,0.65  L0:gold 12f 0.44 at 0.28,0.11,0.08  L0:skin 154f 0.46 at 0.39,0.25,0.06
+  shoes:slippers level 1: 922 triangles, budget 840
+shoes:slippers  2914/808/260/170    L0:shoes 140f 0.38 at 0.38,0.05,0.28  L0:skin 211f 0.38 at 0.40,0.19,0.05  L0:shoes 140f 0.38 at -0.38,0.05,0.28  L0:skin 211f 0.38 at -0.40,0.19,0.05  L1:skin 92f 0.41 at 0.40,0.21,0.04  L1:skin 92f 0.41 at -0.40,0.21,0.04
+hat:beanie  864/374/132/90    L1:hat 88f 0.43 at 0.00,5.71,0.02  L2:hat 48f 0.37 at 0.00,5.96,-0.00  L2:hat 24f 0.47 at 0.00,5.70,0.03  L3:hat 23f 0.50 at -0.01,5.69,0.03
+glasses:round  1076/340/154/102  
+hat:bobble  1152/498/168/89    L0:cream 32f 0.40 at -0.00,5.91,-0.01  L1:hat 88f 0.41 at 0.00,5.71,0.02  L2:hat 48f 0.42 at 0.00,5.96,-0.00  L2:hat 24f 0.51 at 0.00,5.70,0.03  L3:cream 16f 0.37 at 0.00,6.25,-0.03
+hat:cap  876/320/180/90    L2:hat 19f 0.50 at 0.03,5.79,0.48  L3:hat 16f 0.49 at -0.00,5.70,-0.01  L3:hat 16f 0.40 at 0.01,5.79,0.47
+hat:capback  934/344/180/90    L1:hat 32f 0.52 at 0.00,5.52,-0.43  L2:hat 20f 0.45 at -0.00,5.72,0.03  L2:hat 16f 0.53 at -0.00,5.55,-0.38  L2:hat 14f 0.72 at 0.00,5.80,0.40  L3:hat 13f 0.58 at -0.02,5.71,0.02
+hat:flatcap  712/320/179/89    L1:hat 100f 0.38 at -0.00,5.89,0.01  L1:hat 32f 0.43 at 0.00,5.78,0.50
+hat:postcap  947/368/180/88    L0:gold 11f 0.47 at -0.30,5.78,0.19  L0:gold 11f 0.47 at 0.30,5.78,0.19  L1:black 24f 0.40 at 0.00,5.80,0.31  L1:gold 7f 0.49 at -0.30,5.78,0.19  L1:gold 7f 0.49 at 0.30,5.78,0.19  L2:black 18f 0.44 at -0.00,5.81,0.35
+hat:captain  966/380/180/90    L0:gold 11f 0.47 at -0.30,5.78,0.19  L0:gold 11f 0.47 at 0.30,5.78,0.19  L1:gold 24f 0.40 at 0.00,5.80,0.31  L1:gold 7f 0.49 at -0.30,5.78,0.19  L1:gold 7f 0.49 at 0.30,5.78,0.19  L2:gold 18f 0.36 at -0.01,5.81,0.36
+hat:fedora  1034/462/170/88    L0:hat 240f 0.44 at -0.00,5.99,-0.02  L0:hat2 11f 0.43 at 0.31,5.76,0.02  L1:hat 110f 0.39 at -0.00,5.95,-0.01  L2:hat2 50f 0.37 at 0.00,5.96,-0.01  L3:hat2 32f 0.65 at 0.00,5.94,-0.00
+hat:cowboy  1158/520/170/88    L1:hat 110f 0.40 at 0.00,5.97,-0.02  L2:leather 50f 0.48 at -0.00,5.99,-0.02  L2:hat 40f 0.38 at 0.00,5.76,0.02  L3:leather 32f 0.61 at 0.00,5.96,-0.01
+hat:sunhat  1132/546/174/88    L2:hat 40f 0.48 at 0.00,5.70,0.03  L3:hat 16f 0.45 at -0.00,5.70,0.04
+hat:bucket  1136/340/156/81    L2:hat 24f 0.47 at 0.00,5.66,0.03  L3:hat 18f 0.44 at -0.00,5.66,0.03
+hat:beret  654/284/180/90    L0:hat 306f 0.45 at -0.00,5.86,-0.02  L1:hat 120f 0.41 at -0.00,5.87,-0.02  L2:dark 18f 0.48 at -0.00,5.74,0.03  L3:hat 51f 0.43 at -0.03,5.84,-0.02
+hat:kufi  776/260/180/89    L2:hat 88f 0.72 at 0.00,5.95,-0.03  L2:hat 20f 0.77 at -0.00,5.77,0.02  L3:hat 42f 0.46 at -0.00,5.97,-0.02  L3:hat 16f 0.57 at 0.00,5.77,0.00
+hat:toque  859/391/180/89    L2:hat 18f 0.43 at -0.00,5.73,0.03  L3:hat 62f 0.43 at -0.04,6.08,-0.05  L3:hat 13f 0.65 at 0.01,5.75,0.08
+hat:baker  703/391/179/90    L2:hat 108f 0.52 at 0.00,5.88,-0.01  L3:hat 64f 0.42 at 0.00,5.88,0.00
+hat:hardhat  1066/396/180/89    L0:dark 60f 0.38 at 0.00,5.72,0.03  L2:hat 21f 0.40 at -0.00,6.01,-0.06  L3:dark 10f 0.45 at 0.01,5.74,0.04
+hat:helmet  1080/440/180/90    L0:dark 4f 0.52 at -0.27,5.85,0.22  L0:dark 4f 0.49 at -0.26,5.85,-0.17  L0:dark 4f 0.52 at 0.27,5.85,0.22  L0:dark 4f 0.49 at 0.26,5.85,-0.17  L0:dark 9f 0.46 at 0.23,5.30,0.12  L0:black 5f 0.46 at 0.14,5.18,0.22
+hat:kerchief  939/320/180/90    L2:hat 20f 0.48 at -0.00,5.69,0.04
+hat:headwrap  1170/483/179/89    L0:hat 90f 0.36 at -0.00,5.97,0.00  L0:hat 120f 0.46 at -0.01,5.88,0.00  L1:hat 42f 0.37 at -0.01,5.88,0.00  L1:hat 42f 0.42 at 0.00,5.80,0.01  L1:hat 24f 0.37 at 0.00,5.98,0.40  L2:hat 19f 0.45 at -0.00,5.98,0.40
+hat:turban  1170/270/180/90    L0:hat 78f 0.43 at -0.00,6.11,-0.00  L0:hat 104f 0.38 at -0.00,5.86,0.00  L1:hat 36f 0.41 at -0.00,6.12,-0.00  L2:hat 22f 0.43 at -0.01,6.08,-0.01  L3:hat 10f 0.46 at -0.01,6.07,-0.01  L3:hat 22f 0.38 at 0.01,5.84,0.04
+hat:hijab  1038/542/179/90    L0:hat 55f 0.46 at 0.05,5.06,0.20  L1:hat 18f 0.38 at 0.04,5.05,0.21  L2:hat 119f 0.36 at -0.00,5.27,0.02  L2:hat 12f 0.38 at 0.10,5.07,0.23  L3:hat 69f 0.55 at -0.01,5.32,0.03  L3:hat 7f 0.37 at 0.09,5.09,0.21
+hat:hood  1144/542/179/89    L2:hat 113f 0.43 at 0.00,5.40,-0.03
+hat:party  694/236/179/90    L3:hat 14f 0.45 at 0.07,6.25,0.08
+  hat:wizard level 1: 602 triangles, budget 550
+hat:wizard  1166/550/158/89    L0:hat 286f 0.43 at 0.04,6.27,-0.18  L1:hat 104f 0.42 at 0.03,6.21,-0.14  L1:hat 108f 0.40 at 0.01,5.70,0.02  L3:hat 33f 0.44 at 0.04,6.16,-0.14
+glasses:rect  1068/392/154/102    L1:frame 24f 0.41 at 0.00,5.59,0.46
+glasses:cat  1068/392/154/102    L1:frame 24f 0.47 at -0.00,5.59,0.46
+glasses:half  1076/340/154/102  
+glasses:oval  1076/340/154/102  
+glasses:big  1068/392/154/102    L0:frame 60f 0.44 at 0.00,5.61,0.46  L1:frame 24f 0.46 at -0.00,5.59,0.46
+glasses:square  1068/392/154/102    L0:frame 60f 0.40 at 0.00,5.61,0.46  L1:frame 24f 0.47 at -0.00,5.59,0.46
+glasses:rimless  1076/340/154/102  
+glasses:sun  1116/400/170/114    L0:frame 60f 0.42 at -0.00,5.61,0.46  L1:frame 24f 0.49 at -0.00,5.62,0.46
+glasses:aviator  1164/392/160/114  
+time 66.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
