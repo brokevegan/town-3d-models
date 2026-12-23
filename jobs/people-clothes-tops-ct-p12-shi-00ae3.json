@@ -1,0 +1,12 @@
+{
+ "id": "1798060847",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-p12",
+  "shirt,shirt_rolled,shirt_open,mandarin,jersey,raglan,wrap,dress,sundress,tunic,chef,scrubs",
+  "views=heavy/25/idle@0.1,heavy/200/idle@0.1,child/25/idle@0.1,child/200/idle@0.1",
+  "per=2",
+  "size=.9",
+  "q=1"
+ ]
+}
