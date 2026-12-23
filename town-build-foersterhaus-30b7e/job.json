@@ -1,11 +1,12 @@
 {
  "name": "town-build-foersterhaus-30b7e",
- "id": "1797993773",
+ "id": "1797994134",
  "exit": 0,
- "seconds": 12,
+ "seconds": 10,
  "files": [
+  "design/blender/town/heads/foersterhaus.json",
   "js/town/assets/town/foersterhaus.bin",
-  "js/town/assets/town/foersterhaus.near.bin",
-  "js/town/assets/town/index.json"
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/foersterhaus.near.bin"
  ]
 }
