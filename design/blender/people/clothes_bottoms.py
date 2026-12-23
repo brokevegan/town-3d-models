@@ -68,17 +68,21 @@ def tucked(m, B, q, lo=2.88, gap=.032, slope=.9):
     slope < .9 (skirts): below the hem the cloth opens evenly, and it does not follow the dent of the seat."""
     U, (S, t) = body_of(B), shirt_of(B, q); T = [f for f, _ in S.tris()]
     def hit(o, a): return t.ray_cast(Vector(o), Vector((math.cos(a), 0, math.sin(a))), 1.2)
+    E = {}
+    def even(y):      # the shirt without its folds and without the dent of the seat
+        y = round(y, 2)
+        if y not in E:
+            r = np.array([hit(U.MID(y), TAU * i / 36)[3] or .5 for i in range(36)])
+            for e in (2, 4): x, z = np.roll(r, e), np.roll(r, -e); r = np.maximum(r, 2 * x * z * math.cos(e * TAU / 36) / (x + z))
+            E[y] = wave(r, 5)
+        return E[y]
     for i, p in enumerate(m.v):
         y = dn(p[1])
         if y < min(lo, 2.78) or y > 3.12: continue      # higher up a top that hangs over it hides the cloth
         o = U.MID(max(y, 3.04)); d = (p - o) * V3(1, 0, 1); r = np.linalg.norm(d); d = d / r; a = math.atan2(d[2], d[0]); h = hit(o, a)
         if h[0] is None: continue
-        R = h[3]
-        if slope < .6 and q < 2:
-            for e in (.2, .4):
-                x, z = hit(o, a - e)[3], hit(o, a + e)[3]
-                if x and z: R = max(R, 2 * x * z * math.cos(e) / (x + z))
-        k = R - gap + max(0, 2.93 - y) * slope
+        k = h[3] - gap + max(0, 2.93 - y) * slope
+        if slope < .6 and q < 2: k = min(even(max(y, 3.04))(a) - gap + max(0, 2.97 - y) * slope, h[3] - gap * .5 + max(0, 2.97 - y))
         if y >= lo and r > k: m.v[i] = p - d * (r - k)
         f = T[h[2]]; w = np.array([1 / (np.linalg.norm(S.v[v] - np.array(h[0])) + 1e-3) for v in f]); m.w[i] = wmix(m.w[i], sum(S.w[v] * x for v, x in zip(f, w / w.sum())), smooth(2.78, 2.93, y))
     return m
