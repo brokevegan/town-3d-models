@@ -78,18 +78,19 @@ def fill(m, times=3):
             if k > .001: m.v[i] = m.v[i] + N[i] * min(k, .03)
     return m
 def room(m, least=.012, arm=None, times=2):
-    """No face of the cloth cuts through the skin between its points."""
-    B = shell.now[0]
+    """No face of the cloth cuts through the skin between its points. arm: only the sleeves, and there with more room (the app has no skin under the rest)."""
+    B = shell.now[0]; at = lambda p, a: B.near(p, (a[2], "hand" + a[2][3:]) if a[2] in ("armL", "armR") else SKIN)
     for _ in range(times):
         push = {}
         for f, a in zip(m.f, m.a):
-            if a[0] == "skin" or a[2] in ("skirt", "under_"): continue
-            h = arm if arm and a[2][:3] == "arm" else least; X = [m.v[i] for i in f]
+            sl = a[2][:3] == "arm"
+            if a[0] == "skin" or a[2] in ("skirt", "under_") or arm and not sl: continue
+            h = arm if arm else least; X = [m.v[i] for i in f]
             for c, ix in [(np.mean(X, axis=0), f)] + ([((X[k] + X[k - 1]) / 2, (f[k], f[k - 1])) for k in range(len(f))] if arm else []):
-                d = B.near(c, SKIN)[2]
+                d = at(c, a)[2]
                 if d < h:
-                    for i in ix: push[i] = max(push.get(i, 0), h - d + .002)
-        for i, h in push.items(): k, n, d, _ = B.near(m.v[i], SKIN); m.v[i] = m.v[i] + n * h
+                    for i in ix: push[i] = max(push.get(i, (0, a))[0], h - d + .002), a
+        for i, (h, a) in push.items(): m.v[i] = m.v[i] + at(m.v[i], a)[1] * h
     return m
 def wave(m, hem, amp, k=5, ph=.4, top=3.7):
     """The lower edge of loose cloth is never a clean ellipse."""
@@ -186,9 +187,9 @@ def tail(m, B, ring, rows, n=None, slot="top", rib=0.0, tone=1.0, reg=None, leas
         R.append(m.ring(Q, w))
     for j, (a, b) in enumerate(zip(R, R[1:])): m.bridge(a, b, slot=slot, reg=reg, tone=tones[j] if tones else tone)
     return R
-def bind(m, B, P, rows, slot="top", reg="torso", closed=True, tone=1.0, into=None, least=.010, rib=0.0, base=None):
+def bind(m, B, P, rows, slot="top", reg="torso", closed=True, tone=1.0, into=None, least=.010, rib=0.0, base=None, on=SKIN):
     """A binding along the edge P: rows = [(how far beyond the edge, how high above it)]."""
-    n = len(P); N = [B.near(p, SKIN)[1] for p in P]; N = [unit(N[i - 1] * (closed or i > 0) + 2 * N[i] + N[(i + 1) % n] * (closed or i < n - 1)) for i in range(n)]; T = [unit(P[(i + 1) % n if closed else min(i + 1, n - 1)] - P[i - 1 if closed else max(i - 1, 0)]) for i in range(n)]
+    n = len(P); N = [B.near(p, on)[1] for p in P]; N = [unit(N[i - 1] * (closed or i > 0) + 2 * N[i] + N[(i + 1) % n] * (closed or i < n - 1)) for i in range(n)]; T = [unit(P[(i + 1) % n if closed else min(i + 1, n - 1)] - P[i - 1 if closed else max(i - 1, 0)]) for i in range(n)]
     D = [unit(np.cross(N[i], T[i])) for i in range(n)]; c = np.mean(P, axis=0) if into is None else np.array(into, float); D = [-d for d in D] if sum(np.dot(d, c - p) for d, p in zip(D, P)) < 0 else D; R = []
     for j, (d, h) in enumerate(rows):
         Q = clear(B, [p + e * d + k * (h + (rib * (1 if i % 2 else -1) if 0 < j < len(rows) - 1 else 0)) for i, (p, e, k) in enumerate(zip(P, D, N))], least)
@@ -336,14 +337,14 @@ def largest(m):
         return i
     for f in m.f: [up_.__setitem__(find(i), find(f[0])) for i in f[1:]]
     c = {}; own = [find(f[0]) for f in m.f]; [c.__setitem__(o, c.get(o, 0) + (a[0] != "skin" and a[2] != "skirt")) for o, a in zip(own, m.a)]; big = max(c, key=c.get); return [o == big for o in own]
-def sewn(m, B, ring, rows, slot, tone, into):
+def sewn(m, B, ring, rows, slot, tone, into, on=SKIN):
     """Level 1: the binding is sewn on last, along the edge the simplified cloth really has, so that no gap opens between them."""
     t = Mesh(); t.v, t.w = m.v, m.w; ks = [k for k, b in enumerate(largest(m)) if b]; t.f, t.a = [m.f[k] for k in ks], [m.a[k] for k in ks]; R = rims(t)
     if ring not in R: return
     P = []
     for i in R[ring]:
         if not P or np.linalg.norm(m.v[i] - P[-1]) > .035: P.append(np.array(m.v[i]))
-    bind(m, B, P, rows, slot, tone=tone, into=into, base=t.bvh())
+    bind(m, B, P, rows, slot, tone=tone, into=into, base=t.bvh(), on=on)
 def cap(m, most, keep=None, floor=0):
     """Not more than `most` triangles. The skin stays as it is; floor > 0: only the cloth itself (the largest connected piece) gives way, down to that share of its faces, collars, strips and buttons stay whole."""
     n = sum(len(f) - 2 for f in m.f)
@@ -361,7 +362,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
-    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 156), (9999, 540, 310, 170))[sk][q] - 56 * len(todo), None, (1, .50, .40, .30)[q]); m.orient()
+    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 156), (9999, 540, 310, 170))[sk][q] - 56 * len(todo), None, (1, .60, .40, .30)[q]); m.orient()
     if q: room(m, .012, .022, 3)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()
@@ -371,7 +372,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees: a quarter less to download
     return m, dict(uv=lambda p, a, c: tuple(round(float(x) * 200) / 200 for x in cloth_uv(p, a, c)), sheet=lambda a: sheet[1] if a[2][:3] == "arm" else "skirt" if a[2] == "skirt" else None if a[0] == "skin" or a[2] not in ("torso", "under") else sheet[0],
         normals=np.round(N * 28) / 28, asis=True, meta=dict(hide=list(hide), **({"covers": list(covers)} if covers else {}), **({"mats": mats} if mats else {}), **meta))
-TRUNK = ("chest", "belly", "hips"); LONG = ("uparmA", "uparmB", "forearmA")
+TRUNK_ = ("torso", "neck"); TRUNK = ("chest", "belly", "hips"); LONG = ("uparmA", "uparmB", "forearmA")
 
 # ---------- skirts ----------
 def girth(B, y, a, drape=1.0):
@@ -821,8 +822,8 @@ def dress(B, q):
 @part("top:sundress")
 def sundress(B, q):
     """A summer dress: narrow straps, a straight gathered bodice, a wide skirt in two tiers, each with its own frill of folds."""
-    m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up((4.22, 4.15, 4.22, 4.22)[q]); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); B.lift(m, (.024, .030, .048, .056)[q], only=lambda p: p[1] > up(4.05))
-    if q < 2: P = clear(B, soften(necklace(m, 44 if q == 0 else 20), 1), .024); bind(m, B, P, [(-.040, .002), (-.035, .015), (.006, .017), (.012, .004), (.004, -.010)], tone=1.03, into=V3(0, 5.3, 0)) if q == 0 else later(m, "neck", [(-.040, .003), (.006, .016), (.008, -.008)], "top", 1.0, V3(0, 5.3, 0))
+    m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up(4.22); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); B.lift(m, (.024, .030, .048, .056)[q], only=lambda p: p[1] > up(4.05))
+    if q < 2: P = clear(B, soften(necklace(m, 44 if q == 0 else 20), 1), .024); bind(m, B, P, [(-.040, .002), (-.035, .015), (.006, .017), (.012, .004), (.004, -.010)], tone=1.03, into=V3(0, 5.3, 0), on=TRUNK_) if q == 0 else later(m, "neck", [(-.040, .003), (.006, .016), (.008, -.008)], "top", 1.0, V3(0, 5.3, 0), TRUNK_)
     bare(m, B, q, lambda p: g(p) * 3, arms=True, most=(420, 190, 84, 40))
     for k in (1, -1): A, N = over(B, k * .262, -7, 206, (15, 8, 5, 4)[q], .006 + .02 * (q > 0)); ribbon(m, A, N, .062, "top", h=.012, ws=wt(B, A)) if q < 3 else m.bridge(*(m.ring([a + V3(e, 0, 0) for a in A], wt(B, A)) for e in (-.035, .035)), closed=False, slot="top", reg="torso")
     n = (36, 16, 12, 8)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.525, .030, "top", .95, .014)
