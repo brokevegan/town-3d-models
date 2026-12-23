@@ -1,0 +1,15 @@
+{
+ "id": "1798013409",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "shell-garten",
+  "schaukel",
+  "haengematte",
+  "vogelhaus",
+  "lieferrad",
+  "grill",
+  "planschbecken",
+  "dusche",
+  "lieferwagen"
+ ]
+}

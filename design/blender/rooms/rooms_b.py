@@ -460,6 +460,10 @@ def dusche(k):
     G = "#F3FAF8"; k.pane_(0, .595, s - .038, h - .080, Z + .002, G)
     with k.at(-X - .002, 0, 0, ry=-math.pi / 2): k.pane_(0, .595, s - .038, h - .080, 0, G)
     with k.at(X + .002, 0, 0, ry=math.pi / 2): k.pane_(0, .595, s - .038, h - .080, 0, G)
+    glint = lambda a, w: [k.poly([(u, .30 + v * .56, .0015) for u, v in ((a, 0), (a + w, 0), (a + w + .150, 1), (a + .150, 1))], [(0, 0), (1, 0), (1, 1), (0, 1)], "#FFFFFF", "glass", (0, 0, 1), ao=1) for _ in (0,)]
+    with k.having(solid=False, finish="glass"):   # light that runs slantwise over the panes
+        with k.at(0, 0, Z + .003): glint(-.240, .060); glint(.040, .022)
+        with k.at(X + .003, 0, 0, ry=math.pi / 2): glint(-.200, .070); glint(-.095, .020)
     k.box(.010, h - .10, .012, C, -.060, .070, Z, b=.002, surf="metal"); k.handle(-.085, .570, Z + .006, .150, C, True, .0062)
     for y in (.200, .950): k.box(.040, .034, .016, C, X - .016, y, Z, b=.003, surf="metal")
     overrail(k, .130, h + .008, Z, .200, .300, .200, .013, rep=(1, 1), n=10, seed=3)
@@ -600,7 +604,7 @@ def lay(k, q, n, s, pic, mid, ao=1.0, color="#FFFFFF", soft=.55, wind=.12, crop=
     k.poly(P, k.cell(pic, *crop), color, "leaf", [norm(add(norm(sub(p, mid)), mul(n, soft))) for p in P], ao=[min(1, ao * (.84 + .22 * (p[1] - q[1] > 0))) for p in P], wind=[wind] * 4)
 def crown(k, x, y, z, rx, ry, rz, n, names, ln, color="#FFFFFF"):
     """A cushion of leaves round (x, y, z): a dark coat inside, over it small twigs that lie on it like shingles, and a few tips that stand out."""
-    mid = (x, y - ry * .35, z); j = lambda f: (k.R.random() - .5) * f
+    mid = (x, y - ry * .65, z); j = lambda f: (k.R.random() - .5) * f
     for i in range(n):
         t = 1 - 2 * (i + .5) / n; a = i * 2.39996 + x * 9; q = math.sqrt(1 - t * t); u = (math.cos(a) * q, t, math.sin(a) * q); lo = .5 + .5 * t; at = lambda s: (x + u[0] * rx * s, y + u[1] * ry * s, z + u[2] * rz * s); name = names[i % len(names)]; c = mixc("#D6D2AC", color, .3 + .7 * k.R.random())
         if i % 4 == 0: lay(k, at(.66), add(u, (j(.5), j(.5), j(.5))), ln * 1.18, name, mid, .50 + .14 * lo, mixc("#A9AE88", color, .3))
@@ -773,8 +777,8 @@ def grill(k):
     k.tube([(-.034, y0 + .008, -.156), (.034, y0 + .008, -.156)], .0085, S, 8, "metal"); k.box(.050, .046, .010, S, 0, y0 - .038, -.146, b=.003, surf="metal", rx=.35)   # the hinge of the lid and a stay that holds it open
     k.tube([(.146, y0 - .006, -.036), (.150, y0 + .060, -.108), (.147, y0 + .112, -.172)], .0036, S, 5, "metal"); [k.ball(.0075, S, *p, seg=7, surf="metal") for p in ((.146, y0 - .006, -.036), (.147, y0 + .112, -.172))]
     with k.at(0, y0 + .012, -.146, rx=-1.62): k.bar((0, .002, -.012), (0, .048, .000), .044, .006, S, "metal", (0, 0, 1), .002)
-    with k.having(finish="varnish"):   # bowl with a rolled rim
-        k.lathe([(.030, y0 - .098), (.085, y0 - .080), (.128, y0 - .040), (.146, y0), (.150, y0 + .006), (.147, y0 + .012), (.141, y0 + .008), (.132, y0 - .028)], B, 30, cap=False)
+    with k.having(finish="satin"):   # bowl with a rolled rim
+        k.lathe([(.030, y0 - .098), (.085, y0 - .080), (.128, y0 - .040), (.146, y0), (.150, y0 + .006), (.147, y0 + .012), (.141, y0 + .008), (.132, y0 - .028)], "#3B332C", 30, cap=False)
         with k.at(0, y0 + .012, -.146, rx=-1.62): k.lathe([(.149, .0), (.151, .006), (.142, .046), (.112, .082), (.062, .104), (.018, .110), (0, .110)], "#7A2C26", 30, z=.146, cap=False); k.lathe([(.143, .004), (.108, .070), (.060, .092), (0, .098)][::-1], "#3A3532", 24, z=.146, cap=False); k.lathe([(.149, 0), (.143, .004)][::-1], "#6B332D", 30, z=.146, cap=False); k.tube(curve([(-.040, .100, .146), (-.036, .134, .146), (.036, .134, .146), (.040, .100, .146)], 3), .0075, WALNUT, 7, "timber")
     k.disc(.134, "#2A2623", 0, y0 - .024, 0, 24, surf="soil")
     for i in range(26): a = i * 2.4; q = .122 * math.sqrt((i + .5) / 26); hot = i % 3 != 2; k.rock(math.cos(a) * q, y0 - .028, math.sin(a) * q, .030, .022, .028, "#E07A33" if hot else "#4A4542", seed=i, surf="painted", sub_=2) if not hot else hotcoal(k, math.cos(a) * q, y0 - .022, math.sin(a) * q, i)
@@ -823,7 +827,7 @@ def airring(k, R, y, r, color, seed=0, n=50, m=10, pinch=5):
     def P(j, i): a, b = TAU * (j % n) / n, TAU * (i % m) / m + 3.5; q = r * (1 - .060 * (j % pinch == 0) - .014 * (j % pinch in (1, pinch - 1))); h = R * (1 + .005 * math.sin(2 * a + seed) + .003 * math.sin(5 * a + seed * 2)) + math.cos(b) * q; return (math.cos(a) * h, y + math.sin(b) * q, -math.sin(a) * h)
     def N(j, i): v = norm(cross(sub(P(j + 1, i), P(j - 1, i)), sub(P(j, i + 1), P(j, i - 1)))); a, b = TAU * j / n, TAU * i / m + 3.5; o = (math.cos(a) * math.cos(b), math.sin(b), -math.sin(a) * math.cos(b)); return v if dot(v, o) > 0 else mul(v, -1)
     for j in range(n):
-        for i in range(m): q = [(j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1)]; k.poly([P(*t) for t in q], [(t[0] / n, t[1] / m * .25) for t in q], color, "painted", [N(*t) for t in q])
+        for i in range(m): q = [(j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1)]; k.poly([P(*t) for t in q], [(.06 * math.cos(TAU * t[0] / n), .06 * math.sin(TAU * t[0] / n) + .01 * math.cos(TAU * t[1] / m)) for t in q], color, "painted", [N(*t) for t in q])
 def fish(k, a0, y0, R, r, s, color, way=1):
     """A little fish printed on an air ring (R, r: size of the ring, y0: its height), swimming round it."""
     def at(u, v, o=.0014): a = a0 + way * u * s / (R + r); v *= s; h = R + math.sqrt(max(0, r * r - v * v)) + o; return (math.cos(a) * h, y0 + v, -math.sin(a) * h)
@@ -859,7 +863,7 @@ def haengematte(k):
         y = yy(0) + .010; k.tube([(-.175, y, z), (.175, y, z)], .0105, "#A97C4E", 8, "timber"); [k.ball(.0140, "#A97C4E", q * .178, y, z, seg=8, surf="timber") for q in (-1, 1)]; s = 1 if zt > 0 else -1
         for q in range(7): u = (q - 3) / 3; k.tube([(u * .160, y, z), (u * .076, y + (.735 - y) * .5 - .006, z + (zt - z) * .52), (0, .735, zt)], .0026, "#D9CBA8", 4, "wool")
         k.ring(0, .735, zt, .010, .0032, STEEL, axis="x", seg=12, tube=5, surf="metal"); ct = (-.45 if s < 0 else .45); k.tube([(math.sin(TAU * i / 14) * .054, .742 + .004 * math.sin(i), ct + math.cos(TAU * i / 14) * .054) for i in range(15)], .0062, "#D3C5A2", 6, "wool", closed=True); k.tube([(0, .735, zt), (0, .742, ct - s * .054)], .0052, "#D3C5A2", 6, "wool")
-    for z, sd in ((-.45, 0), (.45, 1)): trunk_(k, 0, z, sd, .004); crown(k, 0, 1.080, z, .150, .125, .150, 30, ("beech1", "birch", "beech0") if sd else ("beech0", "beech1", "linden"), .145)   # it brings its two trees along: a sleeve over the trunks of the garden
+    for z, sd in ((-.45, 0), (.45, 1)): trunk_(k, 0, z, sd, .004); [crown(k, x, y, z + dz, r, r * .8, r, n, ("beech1", "birch", "beech0") if sd else ("beech0", "beech1", "linden"), .140) for x, y, dz, r, n in ((0, 1.090, 0, .180, 46), ((.110, -.110)[sd], 1.030, (-.090, .090)[sd], .120, 24))]   # it brings its two trees along: a sleeve over the trunks of the garden
     k.pillow(.215, .150, "#EDE6D6", 0, .495, z0 + .100, t=.075, n=7, surf="linen", rx=-1.05, piping="#8F3A2E")
     with k.at(.030, .425, .075, ry=.5, rx=.05, rz=.05): k.box(.110, .007, .078, "#3F6650", 0, 0, 0, b=.002); [k.softbox(.052, .009, .074, "#EFE7D4", s * .027, .006, 0, r=.004, puff=.001, surf="painted", n=1, cs=1, hide="-y", rz=-s * .12) for s in (-1, 1)]
 
@@ -888,7 +892,7 @@ def vogelhaus(k):
         for i in range(4):
             t = i / 4; z, h = s * (.082 - .078 * t), y + .098 + .078 * t
             for j in range(4): k.box(.0400, .0055, .030, mixc(R, "#5E4A3E", rnd(i * 7 + j * 3 + s) * .5), -.066 + j * .0415 + (.004 if i % 2 else -.004), h + .003 * (i % 2), z - s * .010, b=.001, rx=s * .78, surf="painted")
-    for s in (-1, 1): k.box(.178, .0060, .026, "#6B4636", 0, y + .1665, s * .0085, b=.0015, rx=s * .78, surf="timber"); [lay(k, (x, y + .1625 - .018 * q, s * (.020 + .018 * q)), (0, .72, s * .70), .050, "moss", (0, y, 0), .9, "#D9E0A8", crop=(.05, .05, .95, .95), wind=0) for x, q in ((-.052 * s, 0), (.030 * s, .6))]
+    for s in (-1, 1): k.box(.178, .0060, .026, "#6B4636", 0, y + .1665, s * .0085, b=.0015, rx=s * .78, surf="timber")
     bluetit(k, .025, y + .183, .004, .5)
 def bluetit(k, x, y, z, ry=0, s=1):
     """A blue tit, about as big as a real one is loved: yellow breast, blue cap, white cheeks. It looks along +x."""
@@ -1252,7 +1256,7 @@ def lieferwagen(k):
     # back: two doors with windows
     for s in (-1, 1):
         w2 = [(s * .030, .560), (s * .235, .560), (s * .235, .730), (s * .215, .752), (s * .030, .752)]
-        with k.having(finish="china", solid=False): k.poly([(x, y, -.929) for x, y in w2], [(x, y) for x, y in w2], GL, "painted", (0, 0, -1))
+        with k.having(finish="china", solid=False): bands(k, w2, lambda x, y: (x, y, -.929), "#3A484C", "#8FA3A8", 10, normal=(0, 0, -1))
         k.tube([(x, y, -.930) for x, y in w2 + w2[:1]], .0060, CHROME, 5, "metal", closed=True); k.tube([(s * .022, .440, -.930), (s * .050, .440, -.944), (s * .085, .440, -.930)], .0055, CHROME, 5)
     k.tube([(0, .175, -.928), (0, .800, -.928)], .0030, tone(P, .45), 4)
     # roof rack: awning, baskets of bread, a crate of flowers
@@ -1272,7 +1276,7 @@ def outdoors(fn):
     @functools.wraps(fn)
     def made(k):
         n = len(k.polys)
-        with scaled(**({} if fn.__name__ == "garten" else dict(timber=.52, painted=14 if fn.__name__ in ("traktor", "lieferwagen", "lieferrad", "giesskanne", "planschbecken", "grill") else 4))): fn(k)
+        with scaled(**({} if fn.__name__ == "garten" else dict(timber=dict(lieferrad=.32, vogelhaus=.32).get(fn.__name__, .52), painted=14 if fn.__name__ in ("traktor", "lieferwagen", "lieferrad", "giesskanne", "planschbecken", "grill") else 4))): fn(k)
         for i in range(n, len(k.polys)):
             p = k.polys[i]
             if p[1] == "metal" and p[10] in (4, 5) and str(p[5]).startswith("#"): c = [int(p[5][j:j + 2], 16) for j in (1, 3, 5)]; k.polys[i] = (*p[:5], "#%02X%02X%02X" % tuple(min(255, round(v * f)) for v, f in zip(c, (1.10, 1.00, .82))), *p[6:])
