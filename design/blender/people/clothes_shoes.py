@@ -9,7 +9,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
-from headgear_all import slim, count, BUDGET, leaf, orient, FAR, cover
+from headgear_all import slim, count, BUDGET, leaf, orient, FAR, cover, skin_points
 from math import pi
 TAU = 2 * pi
 TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .130), (.60, .160), (.73, .170), (.84, .159), (.92, .132), (.96, .098), (.985, .059), (.996, .029), (1, 0)],
@@ -101,7 +101,9 @@ class Shoe:
     def sock(s, y1=.50, slot="white", ys=(.31, .40), tone=1.0):
         """The end of a sock between the shoe and the leg (hidden by long trousers)."""
         if s.q:      # a few clean rings that are kept out of the reduction, or the hem would be torn
-            n = [12, 8, 6][FAR[0]]; o = .011 + .17 * (1 - math.cos(pi / n)); R = [s.x.ring(s.B.leg(y, o + d, n), None) for y, d in [(max(.30, ys[0]), 0)] + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
+            if FAR[0] > 1 and y1 > .6: return
+            n = [12, 8, 6][FAR[0]]; o = .011 + .17 * (1 - math.cos(pi / n)); low = lambda p, y: V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p
+            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(ys[0], 0)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
         n = [16, 10][s.q]; R = [s.m.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o + [.004, .008][s.q], n)], None) for y, o in [(y, .014) for y in ys] + [(y1 - .035, .014), (y1 - .03, .019), (y1, .019), (y1 + .003, .002)]]
         for a, b in zip(R, R[1:]): s.m.bridge(b, a, slot=slot, reg="legL", tone=tone)
     def lining(s, T, vs, d, slot, tone=.8):
@@ -181,9 +183,8 @@ _LEG = []
 def leg_points(B):
     """The skin of the left leg above the foot, with the way straight outwards."""
     if not _LEG:
-        Y = np.linspace(.28, 1.6, 15); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); F = [f for f, r in zip(B.F, B.reg) if r in ("legL", "footL")]
-        for p in [B.V[i] for i in sorted({i for f in F for i in f})] + [B.V[list(f)].mean(axis=0) for f in F]:
-            if .32 < p[1] < 1.55: _LEG.append((np.array(p), unit(V3(p[0] - np.interp(p[1], Y, C[:, 0]), 0, p[2] - np.interp(p[1], Y, C[:, 2])))))
+        Y = np.linspace(.28, 1.6, 15); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y])
+        _LEG.extend(skin_points(B, [f for f, r in zip(B.F, B.reg) if r in ("legL", "footL")], lambda p: .32 < p[1] < 1.55, lambda p: unit(V3(p[0] - np.interp(p[1], Y, C[:, 0]), 0, p[2] - np.interp(p[1], Y, C[:, 2])))))
     return _LEG
 SHOES = {}
 def shoe(*names):
@@ -202,7 +203,7 @@ def shoe(*names):
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
                 free = "shinB" in meta.get("hide", ()); under(B, q, m, free=free)
-                if q and not (free and q == 3): cover(m, ref, [(p, d) for p, d in leg_points(B) if not free or dn(p[1]) > .95], [0, .005, .009, .012][q])
+                if q and not (free and q == 3): cover(B, m, ref, [x for x in leg_points(B) if not free or dn(B.V[x[0]][:, 1].mean()) > .95], [0, .005, .009, .012][q])
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
@@ -242,7 +243,7 @@ def hightops(B, q, id):
 def hiking(B, q, id):
     """A sturdy walking boot: deep tread, rubber rand, suede, padded collar, hooks for the red laces, a woollen sock."""
     s = Shoe(B, q, "round", (-.258, .670), 1.05, heel=.022, base=.104, toe=.034, n=[24, 16][q]); s.boxy, s.full = .158, .44; s.top = THROAT; s.shaft = [(.42, .036), (.52, .040), (.60, .052)]; s.wr = crease(.007); lug = lambda th, k: (.007 if s.ix[th] % 2 else -.007) * (k < 5 and not q)
-    s.plate([(0, -.016, "dark"), (.004, -.006, "dark"), (.004, -.006, "dark"), (.048, .010, "dark"), (.048, .010, "dark"), (.054, .012, "sole"), (.054, .012, "sole"), (.088, .010, "sole"), (.088, .010, "sole"), (.108, .002, "dark"), (.112, -.012, "dark")] if not q else [(0, -.012, "dark"), (.05, .010, "dark"), (.05, .010, "dark"), (.088, .010, "sole"), (.112, -.012, "dark")], shape=lug)
+    s.plate([(0, -.016, "dark"), (.004, -.006, "dark"), (.004, -.006, "dark"), (.048, .010, "dark"), (.048, .010, "dark"), (.054, .012, "sole"), (.054, .012, "sole"), (.088, .010, "sole"), (.088, .010, "sole"), (.108, .002, "dark"), (.112, -.012, "dark")] if not q else [(0, -.012, "dark"), (.05, .010, "dark"), (.05, .010, "dark"), (.088, .010, "sole"), (.112, -.012, "dark")] if not FAR[0] else [(0, -.012, "dark"), (.112, .008, "dark"), (.114, -.012, "dark")], shape=lug)
     sl = lambda t, v: "dark" if v < (.24 if near_(t, pi) < .9 else .13) else "shoes2" if near_(t, pi) < .23 and v > .56 or v > 1.60 or near_(t, 0) < .60 and v < .80 else "shoes"; rows = [0, .13, .13, .24, .24, .40, .56, .80, .80, 1.0, 1.26, 1.60, 1.60, 1.80, 2.0] if not q else [0, .18, .56, .8, 1.0, 1.6, 2.0]
     R = s.shell(rows, slot=sl, tone=lambda t, v: .80 if near_(t, pi) < .23 and v > .56 else 1.0, reg=leg_reg); s.rim(R[-1], lip=.026, up_=.014, slot="shoes2", inside="shoes2", reg="legL"); s.sock(.74, "cream", ys=(.58, .66), tone=.86)
     if not q:

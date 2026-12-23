@@ -91,9 +91,9 @@ def hat(*names):
                 if q > 1 and far: k = [i for i, a in enumerate(m.a) if a[0] not in far]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]
                 ref = m
                 if q: m = orient(slim(m, b))
-                if q > 1 and "lift" in o: m = above(B, q, over(B, q, cover(lift_off(B, m, o["lift"]), ref, head_points(B), .008), .020), .014)
+                if q > 1 and "lift" in o: m = above(B, q, over(B, q, cover(B, lift_off(B, m, o["lift"]), ref, head_points(B), .008), .020), .014)
                 elif q > 1: m = lift_off(B, m, .028, it=8, only=lambda p: (lambda d, a: math.acos(max(-1, min(1, d[1] / np.linalg.norm(d)))) < B.ph_of(a, line(a)) - .02)(p - B.SC, math.atan2(p[0] - B.SC[0], p[2] - B.SC[2])))
-                if q and "lift" not in o: m = cover(m, ref, head_points(B), .006)
+                if q and "lift" not in o: m = cover(B, m, ref, head_points(B), .006)
                 o.pop("lift", 0)
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, final=m, far=q > 1, **soft), **meta), **o)
             PARTS["hat:" + n] = go; OWNER["hat:" + n] = fn.__module__
@@ -109,26 +109,33 @@ def hat_uv2(B, k=.33):
         if r == "brim": return (t * .5, math.hypot(q[0], q[2]))
         return (t * k, math.atan2(math.hypot(q[0], q[2]), q[1]) * .40)
     return f
-def cover(m, ref, L, gap, it=6, high=.10, deep=.07):
-    """The other way round from lift_off: every point of the skin that the full shape `ref` covers must be covered by the reduced shape m as well. L: (point, direction outwards)."""
-    t = ref.bvh(); K = [(p, d) for p, d in L if t.ray_cast(Vector(p + d * .003), Vector(d), high)[0] is not None]
+_SKIN = []
+def skin_points(B, F, ok, way):
+    """Corners and middles of the faces F of the skin as ([corners], shares, direction outwards). ok(p), way(p): functions of the place on the plain body."""
+    L = [([i], np.ones(1)) for i in sorted({i for f in F for i in f})] + [(list(f), np.full(len(f), 1 / len(f))) for f in F]; P = [(B.V[f] * w[:, None]).sum(axis=0) for f, w in L]
+    return [(f, w, way(p)) for (f, w), p in zip(L, P) if ok(p)]
+def cover(B, m, ref, L, gap, it=6, high=.10, deep=.07, who=(0, 1, 2, 5)):
+    """The other way round from lift_off: every point of the skin that the full shape `ref` covers must be covered by the reduced shape m as well, on every kind of body. L: from skin_points."""
+    if not _SKIN: _SKIN.extend(B.shaped(B.V, B.W, mix, "oval") for mix in BODIES)
+    t = ref.bvh(); K = [x for x in L if t.ray_cast(Vector((B.V[x[0]] * x[1][:, None]).sum(axis=0) + x[2] * .003), Vector(x[2]), high)[0] is not None]
+    if not K: return m
+    PS = [[((_SKIN[b][f] * w[:, None]).sum(axis=0), d) for f, w, d in K] for b in who]
     for _ in range(it):
-        t = m.bvh(); TR = [f for f, _ in m.tris()]; D = {}
-        for p, d in K:
-            if t.ray_cast(Vector(p + d * gap), Vector(d), high)[0] is not None: continue
-            h = t.ray_cast(Vector(p + d * gap), Vector(-d), gap + deep)
-            if h[0] is None: continue
-            for i in TR[h[2]]:
-                if h[3] + .001 > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = d * (h[3] + .001)
+        TR = [f for f, _ in m.tris()]; D = {}
+        for b, PP in zip(who, PS):
+            c = Mesh(); c.v = list(B.shaped(np.array(m.v), np.array(m.w), BODIES[b], "oval")); c.w, c.f, c.a = m.w, m.f, m.a; t = c.bvh()
+            for p, d in PP:
+                if t.ray_cast(Vector(p + d * gap), Vector(d), high)[0] is not None: continue
+                h = t.ray_cast(Vector(p + d * gap), Vector(-d), gap + deep)
+                if h[0] is None: continue
+                for i in TR[h[2]]:
+                    if h[3] + .001 > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = d * (h[3] + .001)
         if not D: break
         for i, v in D.items(): m.v[i] = m.v[i] + v
     return m
 _HEAD = []
 def head_points(B):
-    if not _HEAD:
-        F = [f for f, r in zip(B.F, B.reg) if r == "head"]
-        for p in [B.V[i] for i in sorted({i for f in F for i in f})] + [B.V[list(f)].mean(axis=0) for f in F]:
-            if p[1] > CHIN + .02: _HEAD.append((np.array(p), unit(np.array(p) - B.SC)))
+    if not _HEAD: _HEAD.extend(skin_points(B, [f for f, r in zip(B.F, B.reg) if r == "head"], lambda p: p[1] > CHIN + .02, lambda p: unit(p - B.SC)))
     return _HEAD
 class Seat:
     def __init__(s, B, line, off):
