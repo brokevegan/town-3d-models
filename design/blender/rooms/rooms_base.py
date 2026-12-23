@@ -42,7 +42,7 @@ def sofa(k):
     k.pillow(.205, .200, "#C99A3F", -.300, .226, .055, t=.105, n=8, surf="tweed", ry=.50, rx=-.30)
     k.pillow(.180, .178, "#B4623F", -.150, .228, .085, t=.090, n=8, surf="corduroy", ry=.20, rx=-.42, piping="#8E4A2E")
     k.pillow(.245, .150, "#FFFFFF", .235, .228, .070, t=.080, n=8, pic="floral", back="#E7DCC4", ry=-.24, rx=-.36, chop=.15)
-    k.drape(.20, .50, .435, .43, -.015, "#E6DCC6", "wool", ry=math.pi / 2, nx=13, frames=54, stiff=2.2, hem=.0045, fringe=.026, keep=.006)
+    k.throw(.20, .46, .452, .313, .035, "#E6DCC6", half=.050, ry=math.pi / 2, over=.56, surf="wool", nx=13, frames=50, stiff=2.0, hem=.0045, fringe=.026, keep=.006)
 
 @piece("buecherregal", "wohnzimmer", at=(-.55, 0, -.87, 0))
 def buecherregal(k):

@@ -189,7 +189,8 @@ class Room(kit.Kit):
                 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1)): p = P(u, v, 0); k.ball(.007, tassel, *p, seg=6, surf="linen"); k.tube([p, add(p, (u * .008, -.020, .004)), add(p, (u * .009, -.036, .004))], [.004, .007, .008], tassel, 6, "wool")
     def drape(k, w, d, x, y, z, color, surf="wool", ry=0, nx=26, frames=46, stiff=1.0, hem=.0035, fringe=None, pin=(), pic=None, turn=False, floor=0.0, keep=.0045, start=None, shrink=0.0, repeat=1):
         """Real falling cloth: a cloth w x d is dropped flat from height y over everything built so far (Blender's cloth simulation) and stays as it
-        falls: throws, blankets, table cloths, towels. Build what it lies on first. pin: corners that are held, for example ("-x-z", "+x-z").
+        falls: throws, blankets, table cloths, towels. Build what it lies on first. pin: corners that are held, for example ("-x-z", "+x-z"), an
+        edge ("-z",) or a line across ("row=0.5",): the cloth cannot slide off.
         start(u, v) -> point: another shape to start from (u, v 0..1). stiff: 0.3 silk, 1 cotton, 4 thick wool. Costs 2 * nx * nx * d / w triangles.
         pic: a cloth picture; repeat: how often across the width (nx must be a multiple of it)."""
         import bpy
@@ -204,7 +205,7 @@ class Room(kit.Kit):
         s.quality = 9; s.mass = .35; s.tension_stiffness = s.compression_stiffness = 18; s.shear_stiffness = 6; s.bending_stiffness = .35 * stiff; s.tension_damping = s.compression_damping = 6; s.bending_damping = .8; s.air_damping = 1.6; s.shrink_min = shrink; c.collision_quality = 5; c.distance_min = keep * S; c.friction = 14; c.use_self_collision = True; c.self_distance_min = keep * S * .8
         if pin:
             vg = co.vertex_groups.new(name="pin"); ids = []
-            for q in pin: ids += [id_(0 if "+z" in q else nz, 0 if "-x" in q else nx)] if len(q) == 4 else [id_({"+z": 0, "-z": nz}[q], j) for j in range(nx + 1)] if q[1] == "z" else [id_(i, {"-x": 0, "+x": nx}[q]) for i in range(nz + 1)]
+            for q in pin: ids += [id_(round(float(q[4:]) * nz), j) for j in range(nx + 1)] if q[:4] == "row=" else [id_(0 if "+z" in q else nz, 0 if "-x" in q else nx)] if len(q) == 4 else [id_({"+z": 0, "-z": nz}[q], j) for j in range(nx + 1)] if q[1] == "z" else [id_(i, {"-x": 0, "+x": nx}[q]) for i in range(nz + 1)]
             vg.add(ids, 1.0, "REPLACE"); s.vertex_group_mass = "pin"
         mod.point_cache.frame_start = 1; mod.point_cache.frame_end = frames; scene.frame_start, scene.frame_end = 1, frames
         for f in range(1, frames + 1): scene.frame_set(f)
@@ -224,6 +225,12 @@ class Room(kit.Kit):
         if fringe:
             for e, o in ((0, 1), (nz, nz - 1)): k.fringe([Q[e][j] for j in range(nx + 1)], [norm(sub(Q[e][j], Q[o][j])) for j in range(nx + 1)], fringe if isinstance(fringe, (int, float)) else .03)
         return Q
+    def throw(k, w, d, x, y, z, color, half=.055, ry=0, over=.5, **o):
+        """A blanket hung over an arm rest, a back or a rail that runs along local x and is 2 * half thick: y = its top edge. d: length of the
+        blanket across it, over: which part hangs in front (+z). It is held along the top and falls by itself, so it never slides off."""
+        def start(u, v):
+            t = (over - v) * d; a = abs(t); s = 1 if t > 0 else -1; return ((u - .5) * w * (1 + .03 * noise3(u * 3, v * 3, 5)), .006 - max(0, a - half) * .97 - (a / half) ** 2 * .004 * (a < half), s * (min(a, half) + max(0, a - half) * .24 + .012 * (a > half)))
+        return k.drape(w, d, x, y, z, color, ry=ry, start=start, pin=(f"row={over}",), **o)
     def fringe(k, pts, out, ln=.03, color="#FFFFFF"):
         """Loose threads along an edge: pts along it, out: the way they lie."""
         X, Y, cw, ch = layout.B["fringe"]; L = [0]
