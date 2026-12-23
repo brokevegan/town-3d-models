@@ -268,7 +268,7 @@ class Long(Hair):
         s.half = 0; s.wide = 9; out = lambda p: unit(p - B.SC)
         if whole:
             R = {sd: s.lie(Flow(spaced(soften(np.array(g), 3 * soft, False), 15), out), root=1) for sd, g in G.items()}
-            for f in R.values(): f.pick = ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [0, 2, 4, 6, 8, 10, 12, 14], [0, 2, 5, 8, 11, 14], [0, 3, 6, 10, 14])
+            s.pick = ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [0, 2, 4, 6, 8, 10, 12, 14], [0, 2, 5, 8, 11, 14], [0, 3, 6, 10, 14])
             return R
         g = soften(np.array(G[1] + G[-1][-2::-1]), 3 * soft, False); g = np.concatenate([spaced(g[:41], 14), spaced(g[40:], 14)[1:]]); s.comb = lambda q: [list(range(27)), [0, 2, 4, 6, 8, 10, 13, 16, 18, 20, 22, 24, 26], [0, 2, 4, 6, 8, 10, 13, 16, 18, 20, 22, 24, 26], [0, 4, 8, 13, 18, 22, 26]][q]; return s.lie(Flow(g, out), root=.4)
     def crown(s, F_, rows=(9, 5, 5, 4), tone=.92, **k):
@@ -558,7 +558,7 @@ def braids(H, q):
     H.ln = hairline(burn=.46); B = H.B; G_ = (2.08, .16)
     for sd, F_ in H.parted(0, {s_: [(s_ * .82, .67), (s_ * 1.42, .69), (s_ * 1.92, .52), (s_ * G_[0], G_[1])] for s_ in (1, -1)}, low_front(H, pulled(.052, .042, .014)), sag=(.018, .018), bump=(.012, .012), whole=True).items():
         F_ = H.lie(F_.sunk(.030, .16, both=(1, 0)), root=1); stray(H, F_, 6, sides=(1,), out=.020 * sd)
-        H.sheet(F_, F_.pick[q], (9, 6, 5, 4)[q], d=(-.002, -.002, .008, .012)[q], edge=.035 if q < 3 else 0); layers(H, F_, [(9, (.0, .05), (.94, 1.0), .150, (-.002, .012, .012, .006), .96, dict(rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (8, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))]); drape(H, sd, G_, -.82, .125)
+        H.sheet(F_, H.pick[q], (9, 6, 5, 4)[q], d=(-.002, -.002, .008, .012)[q], edge=.035 if q < 3 else 0); layers(H, F_, [(9, (.0, .05), (.94, 1.0), .150, (-.002, .012, .012, .006), .96, dict(rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (8, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))]); drape(H, sd, G_, -.82, .125)
         wisps(H, [[(sd * .84, .70, .022), (sd * 1.02, .54, .046), (sd * 1.05, .36, .040), (sd * .98, .20, .032)]], .055, rows=7)
 
 @look("crownbraid")
