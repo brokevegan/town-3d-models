@@ -1,0 +1,16 @@
+{
+ "id": "1798044257",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "check",
+  "idle_calm,idle_playful,idle_cool,idle_dreamy,jog,run,walk_hurry,walk_calm,walk_bouncy",
+  "/",
+  "look",
+  "jog,run",
+  "n=8",
+  "who=woman,man",
+  "turn=180,90",
+  "px=170",
+  "out=d1"
+ ]
+}
