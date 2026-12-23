@@ -1,20 +1,14 @@
 {
- "id": "1798013515",
+ "id": "1798014623",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "curtain",
-  "bangs",
-  "undercut",
-  "mullet",
-  "receding",
-  "ring",
-  "pixie",
   "bob",
   "bluntbob",
   "perm",
-  "page=30",
-  "hair=black,brown,brown,red,blond,black,grey,brown,red,grey",
-  "who=woman,child,man,man,man,man,woman,woman,woman,woman",
+  "curtain",
+  "see=folk",
+  "page=18",
+  "hair=brown,red,grey,black",
   "out=b"
  ]
 }

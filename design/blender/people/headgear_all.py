@@ -656,7 +656,7 @@ def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
     """What lies on a top (straps, belts, the hem of a scarf) stays outside the shirt of the same level: from afar a shirt has few corners and is wider.
     least: only faces whose corners all stand off the skin that far (the inner side of a strap may stay under the cloth)."""
     if q not in _TOP:
-        import clothes; S = clothes.PARTS["top:shirt"](B, q)[0]; k = [i for i, a in enumerate(S.a) if a[2][:3] != "arm"]; S.f, S.a = [S.f[i] for i in k], [S.a[i] for i in k]; _TOP[q] = S.bvh()
+        import clothes; S = clothes.shirt(B, q)[0]; k = [i for i, a in enumerate(S.a) if a[2][:3] != "arm"]; S.f, S.a = [S.f[i] for i in k], [S.a[i] for i in k]; _TOP[q] = S.bvh()
     t = _TOP[q]
     def need(p):
         if not 2.9 < p[1] < top: return None

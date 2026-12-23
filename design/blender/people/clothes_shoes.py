@@ -131,7 +131,7 @@ _LEGS = {}
 def under(B, q, m, gap=.014):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     straight jeans of the same level, all layers move in together, so that they never cross each other. m: the left shoe."""
-    if q not in _LEGS: _LEGS[q] = PARTS["bottom:jeans"](B, q)[0].bvh()
+    if q not in _LEGS: _LEGS[q] = jeans(B, q)[0].bvh()
     t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
     for i, p in enumerate(m.v):
         if not .27 < p[1] < 1.5: continue

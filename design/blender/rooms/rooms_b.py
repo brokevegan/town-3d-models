@@ -945,13 +945,13 @@ def gemuesebeet(k):
 
 # ---------- vehicles and tools of farm and street (they look along +z; true size: 1 unit = 2.1 m) ----------
 RUBBER, FARMGREEN, WHEEL, STRAW = "#3B3733", "#48675B", "#D8C9A6", "#CBA65C"
-def wheel_(k, x, y, z, R, w, side=1, rr=.55, rim=WHEEL, cap=CHROME, lugs=0, seg=22, dish=.12):
-    """A rubber wheel, its axle along x. side: which way its outer face looks. rr: size of the rim. lugs: how many pairs of tractor treads."""
+def wheel_(k, x, y, z, R, w, side=1, rr=.55, rim=WHEEL, cap=CHROME, lugs=0, seg=22, dish=.12, back=True):
+    """A rubber wheel, its axle along x. side: which way its outer face looks. rr: size of the rim. lugs: how many pairs of tractor treads. back=False: no inner side, for wheels under a body."""
     r = R * rr; big = R > .25
     with k.at(x, y, z, rz=-side * math.pi / 2):
         T = [(r, -w * .30), (R * .84, -w * .50), (R * .96, -w * .40), (R, -w * .20), (R, w * .20), (R * .96, w * .40), (R * .84, w * .50), (r * 1.10, w * .46), (r * 1.02, w * .34)] if big else [(r, -w * .30), (R * .86, -w * .50), (R * .985, -w * .28), (R * .985, w * .28), (R * .88, w * .50), (r * 1.10, w * .46), (r * 1.02, w * .34)]
-        k.lathe(T, RUBBER, seg, cap=False, surf="linen")
-        with k.having(finish="satin"): k.lathe([(r * 1.02, w * .34), (r * .95, w * .33), (r * .86, w * dish), (r * .52, w * (dish + .02)), (r * .46, w * max(.24, dish + .04))], rim, seg, cap=False); k.lathe([(r * .46, w * max(.24, dish + .04)), (r * .36, w * max(.33, dish + .10)), (0, w * max(.42, dish + .15))], cap, 12, cap=False); k.lathe([(0, -w * .20), (r * .55, -w * .18), (r * 1.01, -w * .30)], tone(rim, .62), seg, cap=False)
+        k.lathe(T if back else T[1:], RUBBER, seg, cap=False, surf="linen")
+        with k.having(finish="satin"): k.lathe([(r * 1.02, w * .34), (r * .95, w * .33), (r * .86, w * dish), (r * .52, w * (dish + .02)), (r * .46, w * max(.24, dish + .04))], rim, seg, cap=False); k.lathe([(r * .46, w * max(.24, dish + .04)), (r * .36, w * max(.33, dish + .10)), (0, w * max(.42, dish + .15))], cap, 12, cap=False); back and k.lathe([(0, -w * .20), (r * .55, -w * .18), (r * 1.01, -w * .30)], tone(rim, .62), seg, cap=False)
         P = lambda t, h, q: (math.sin(t) * q, h, math.cos(t) * q)
         for i in range(lugs):   # treads: from the middle outwards and back, round the shoulder
             for s in (-1, 1):
@@ -974,7 +974,7 @@ def balehay(k, x, y, z, w=.38, h=.17, d=.19, ry=0):
     with k.at(x, y, z, ry=ry):
         k.softbox(w, h, d, STRAW, r=.022, puff=.007, n=3, cs=1, surf="wool", wrinkle=.006, hide="-y")
         for s in (-1, 1): k.tube([(s * w * .24, .004, d / 2 + .006), (s * w * .24, h * .5, d / 2 + .010), (s * w * .24, h + .003, d / 2 - .010), (s * w * .24, h + .010, 0), (s * w * .24, h + .003, -d / 2 + .010), (s * w * .24, h * .5, -d / 2 - .010)], .0028, "#A5563F", 4, "wool")
-        for i in range(22): s = (-1, 1)[i % 2]; k.leafblade((s * w / 2 * (i % 3 == 0) or (k.R.random() - .5) * w * .8, h * (.3 + .7 * k.R.random()) if i % 3 == 0 else h, (k.R.random() - .5) * d * .8), (s * (1 if i % 3 == 0 else .4), .5, k.R.random() - .5), .045, .005, "#E0C27A", bend=.8, n=2, shape=2)
+        for i in range(14): s = (-1, 1)[i % 2]; k.leafblade((s * w / 2 * (i % 3 == 0) or (k.R.random() - .5) * w * .8, h * (.3 + .7 * k.R.random()) if i % 3 == 0 else h, (k.R.random() - .5) * d * .8), (s * (1 if i % 3 == 0 else .4), .5, k.R.random() - .5), .045, .005, "#E0C27A", bend=.8, n=2, shape=2)
 def pumpkin(k, x, y, z, r, color="#C87A36", ry=0, seg=27):
     def f(a, b, c): t = math.atan2(c, a); q = 1 - .10 * abs(math.sin(t * 4.5)) ** .7 * (1 - b * b) ** .5; return (x + a * r * q, y + r * .74 + b * r * .74 * (1 - .22 * math.exp(-(a * a + c * c) * 8) * (1 if b > 0 else .5)), z + c * r * q)
     ball_(k, f, color, seg, 7 if seg > 20 else 6); k.tube([(x, y + r * 1.20, z), (x + r * .08, y + r * 1.52, z), (x + r * .26, y + r * 1.70, z + r * .05)], [r * .17, r * .10, r * .12], "#7E8450", 6, "timber")
@@ -1010,11 +1010,11 @@ def traktor(k):
         k.tube(curve([(-.070, .520, .130), (-.128, .530, .130), (-.140, .570, .130), (-.140, .660, .130)], 3), .0125, D, 9); k.lathe([(.0125, 0), (.022, .010), (.022, .100), (.013, .112), (.013, .170)], D, 12, -.140, .640, .130, cap=False); k.disc(.0150, D, -.140, .826, .134, 10); k.box(.030, .004, .030, D, -.140, .824, .122, b=0, rx=-.5)
         # front axle and wheels
         k.tube([(-.225, .180, .400), (-.120, .215, .400), (.120, .215, .400), (.225, .180, .400)], [.016, .022, .022, .016], C, 8); k.tube([(-.210, .190, .330), (.210, .190, .330)], .0068, D, 6)
-        for s in (-1, 1): wheel_(k, s * .265, Rf, .400, Rf, .095, s, .56, WHEEL, C, 0, 22); k.tube([(s * .215, .19, .400), (s * .215, .19, .330)], .0085, D, 6); k.ring(s * .262, Rf, .400, Rf * 1.0, .0034, "#2A2B2E", axis="x", seg=22, tube=4, surf="linen")
+        for s in (-1, 1): wheel_(k, s * .265, Rf, .400, Rf, .095, s, .56, WHEEL, C, 0, 20); k.tube([(s * .215, .19, .400), (s * .215, .19, .330)], .0085, D, 6); k.ring(s * .262, Rf, .400, Rf * 1.0, .0034, "#2A2B2E", axis="x", seg=20, tube=3, surf="linen")
         # rear axle, big wheels, mudguards with lamps
         k.tube([(-.250, Rb, -.400), (.250, Rb, -.400)], .042, tone(C, .8), 12)
         for s in (-1, 1):
-            wheel_(k, s * .315, Rb, -.400, Rb, .155, s, .58, WHEEL, C, 13, 26); rows = []
+            wheel_(k, s * .315, Rb, -.400, Rb, .155, s, .58, WHEEL, C, 12, 24); rows = []
             for x, dr in ((.205, -.004), (.215, .020), (.250, .026), (.360, .026), (.388, .018), (.396, -.012)): rows.append([(s * x, Rb + math.sin(a) * (Rb + .024 + dr), -.400 + math.cos(a) * (Rb + .024 + dr)) for a in (math.radians(12 + 146 * j / 16) for j in range(17))])
             with k.having(finish="china"): k.sheet_(rows if s < 0 else rows[::-1], C, "painted", angle=60, two=True)
             k.sheet_([[(s * .206, Rb + math.sin(a) * (Rb + .036) * f, -.400 + math.cos(a) * (Rb + .036) * f) for a in (math.radians(12 + 146 * j / 12) for j in range(13))] for f in (.62, 1)], tone(C, .82), "painted", two=True)
@@ -1028,7 +1028,7 @@ def traktor(k):
         k.box(.050, .030, .110, D, 0, .255, -.560, b=.004, surf="metal"); k.poly([(x, Rb + math.sin(math.radians(a)) * .384, -.400 + math.cos(math.radians(a)) * .384) for x, a in ((-.350, 157), (-.245, 157), (-.245, 146), (-.350, 146))], [(0, 0), (.1, 0), (.1, .07), (0, .07)], "#EFE8D8", "painted", (0, .45, -.9))
     def trailer():
         W, L = "#9A744C", 1.00; w = .62; y = .300
-        for s in (-1, 1): k.bar((s * .180, y - .030, -L / 2), (s * .180, y - .030, L / 2), .040, .050, tone(W, .7), "timber", (0, 1, 0), .005); wheel_(k, s * .355, .175, -.060, .175, .090, s, .56, WHEEL, "#7F322B", 0, 22)
+        for s in (-1, 1): k.bar((s * .180, y - .030, -L / 2), (s * .180, y - .030, L / 2), .040, .050, tone(W, .7), "timber", (0, 1, 0), .005); wheel_(k, s * .355, .175, -.060, .175, .090, s, .56, WHEEL, "#7F322B", 0, 20, back=False)
         k.tube([(-.340, .175, -.060), (.340, .175, -.060)], .018, D, 8); [k.box(.040, .080, .050, D, s * .190, .190, -.060, b=.004, surf="metal") for s in (-1, 1)]
         for i in range(6): k.board(w / 6 - .003, .020, L, tone(W, (1, 1.08, .95, 1.05, .98, 1.1)[i]), -w / 2 + w / 6 * (i + .5), y, 0, b=.003, surf="planks")
         for s in (-1, 1):
@@ -1039,8 +1039,8 @@ def traktor(k):
         for s in (-1, 1): k.tube([(s * .170, y - .030, L / 2), (0, y - .035, L / 2 + .220)], .014, D, 7)
         k.tube([(0, y - .035, L / 2 + .200), (0, y - .035, L / 2 + .310)], .016, D, 7); k.ring(0, y - .035, L / 2 + .318, .018, .008, D, seg=12, tube=6, surf="metal"); [k.ball(.016, "#8A332A", s * .270, y - .014, -L / 2 - .004, sz=.5, seg=8) for s in (-1, 1)]
         t = y + .020; balehay(k, -.100, t, -.330, ry=.05); balehay(k, -.110, t, -.110, ry=-.04); balehay(k, -.090, t + .172, -.230, .37, ry=.35)
-        milkcan(k, .200, t, -.350, .92); milkcan(k, .210, t, -.190, .92); pumpkin(k, -.200, t, .150, .088, seg=24); pumpkin(k, -.030, t, .240, .070, "#B8682F", 1, 16); pumpkin(k, -.190, t, .340, .062, "#CF8A40", 2, 16)
-        with k.at(.160, t, .260, ry=.10): k.crate(0, 0, 0, None, .230, .300, .120); k.box(.200, .010, .270, "#7A3A30", 0, .070, 0, b=0); [apple(k, (i % 3 - 1) * .064 + .012 * (i // 3 % 2), .076 + .010 * ((i * 7) % 3), (i // 3 - 2) * .056, .034, ("#8C2C24", "#9E3D2C", "#A09A46")[i % 3], .4, i * 1.3, seg=7) for i in range(15)]
+        milkcan(k, .200, t, -.350, .92); milkcan(k, .210, t, -.190, .92); pumpkin(k, -.200, t, .150, .088, seg=20); pumpkin(k, -.030, t, .240, .070, "#B8682F", 1, 16); pumpkin(k, -.190, t, .340, .062, "#CF8A40", 2, 16)
+        with k.at(.160, t, .260, ry=.10): k.crate(0, 0, 0, None, .230, .300, .120); k.box(.200, .010, .270, "#7A3A30", 0, .070, 0, b=0); [apple(k, (i % 3 - 1) * .064 + .012 * (i // 3 % 2), .076 + .010 * ((i * 7) % 3), (i // 3 - 2) * .056, .034, ("#8C2C24", "#9E3D2C", "#A09A46")[i % 3], .4, i * 1.3, seg=7) for i in range(12)]
         k.tube([(.060, t + .010, .02), (.262, t + .250, .06)], .0085, "#B58C5C", 6, "timber")
     with k.at(0, 0, zc): body()
     with k.at(0, 0, -.840): trailer()
@@ -1223,16 +1223,16 @@ def lieferwagen(k):
             with k.having(finish=fin, solid=False): k.poly([(s * (side(y) + o), y, z) for z, y in pts], [(z, y) for z, y in pts], col, "painted", (s, .06, 0))
         def frame(pts, r=.0065, col=CHROME, o=.003): k.tube([(s * (side(y) + o), y, z) for z, y in pts + pts[:1]], r, col, 5, "metal", closed=True)
         w1 = [(.520, .512), (.180, .512), (.180, .775), (.200, .795), (.390, .795), (.412, .775)]; pl = lambda o: lambda z, y: (s * (side(y) + o), y, z)
-        with k.having(finish="china", solid=False): bands(k, w1, pl(.0025), "#2C383B", "#7C9094", 12, normal=(s, .06, 0)); [bands(k, [(a, .512), (a - b, .512), (a - b - .072, .795), (a - .072, .795)], pl(.0032), "#3C4A4D", "#93A5A7", 10, normal=(s, .06, 0)) for a, b in ((.440, .052), (.355, .018))]   # glass: sky above, the dark cab below
+        with k.having(finish="china", solid=False): bands(k, w1, pl(.0025), "#323F43", "#728589", 24, normal=(s, .06, 0)); [bands(k, [(a, .512), (a - b, .512), (a - b - .072, .795), (a - .072, .795)], pl(.0032), "#445357", "#8A9C9F", 20, normal=(s, .06, 0)) for a, b in ((.440, .052), (.355, .018))]   # glass: sky above, the dark cab below
         frame(w1); k.tube([add(q[7 if s > 0 else -8], (s * .003, .004, 0)) for q in S[1:8]], .0060, tone(C, .90), 5); k.tube([(s * (X + .0062), .392, z) for z in (-.800, -.300, .200, .440)], .0034, C, 5)   # rain gutter, a thin line in cream
         with k.at(s * (X + .004), .425, -.770, ry=s * math.pi / 2): k.disc_(.020, CHROME, 0, 0, 0, 16, t=.007)   # fuel cap
         ln = lambda pts, r=.0028: k.tube([(s * (side(y) + .0015 + (.010 * math.sin(math.pi * min(1, max(0, (y - .17) / .30))) if y < yb else 0)), y, z) for z, y in pts], r, tone(P, .45), 4, keep=True)
         ln([(.150, .150), (.150, .30), (.150, .470), (.150, .820)]); ln([(.545, .300), (.545, .470)]); k.tube([(s * (X + .014), .432, .205), (s * (X + .022), .432, .225), (s * (X + .022), .432, .275), (s * (X + .014), .432, .290)], .0058, CHROME, 6)
         with k.at(s * (side(.660) + .003), .665, -.330, ry=s * math.pi / 2, rx=-.06): emblem(k, .150, "#EFE5CD", "#7F322B")
         for z in (-.560, .610):   # wheel arches and wheels
-            R = .150; n = 14
+            R = .150; n = 12
             with k.having(solid=False): k.poly([(s * (X + .0125), .102, z + .185)] + [(s * (X + .0125), .150 + math.sin(math.pi * i / n) * .185, z + math.cos(math.pi * i / n) * .185) for i in range(n + 1)] + [(s * (X + .0125), .102, z - .185)], [(0, 0)] * (n + 3), "#232427", "linen", (s, 0, 0), ao=.4)
-            k.tube([(s * (X + .012), .104, z + .188)] + [(s * (X + .012), .150 + math.sin(math.pi * i / n) * .188, z + math.cos(math.pi * i / n) * .188) for i in range(n + 1)] + [(s * (X + .012), .104, z - .188)], .0190, P, 7); wheel_(k, s * (X - .012), R, z, R, .090, s, .60, C, CHROME, 0, 22, .33); k.ring(s * (X + .0290), R, z, R * .755, .0085, "#E9E2D2", axis="x", seg=22, tube=3)
+            k.tube([(s * (X + .012), .104, z + .188)] + [(s * (X + .012), .150 + math.sin(math.pi * i / n) * .188, z + math.cos(math.pi * i / n) * .188) for i in range(n + 1)] + [(s * (X + .012), .104, z - .188)], .0190, P, 5); wheel_(k, s * (X - .012), R, z, R, .090, s, .60, C, CHROME, 0, 20, .33, back=False); k.ring(s * (X + .0290), R, z, R * .755, .0085, "#E9E2D2", axis="x", seg=20, tube=3)
         k.bar((s * (X + .010), .112, -.350), (s * (X + .010), .112, .400), .050, .020, D, "metal", (0, 1, 0), .005)   # running board
         k.tube(curve([(s * .395, .560, .520), (s * .455, .600, .545), (s * .470, .650, .545)], 3), .0055, CHROME, 5)
         with k.at(s * .470, .672, .545, rx=math.pi / 2): k.lathe([(0, -.012), (.026, -.010), (.032, 0), (.030, .004), (0, .006)][::-1], CHROME, 12, cap=False)
@@ -1245,18 +1245,18 @@ def lieferwagen(k):
         def strip(E, col, o):
             for (x0, a0, b0), (x1, a1, b1) in zip(E, E[1:]): k.poly([q(s * x0, a0, o), q(s * x1, a1, o), q(s * x1, b1, o), q(s * x0, b0, o)], [(x0, a0 * .4), (x1, a1 * .4), (x1, b1 * .4), (x0, b0 * .4)], col, "painted", N)
         with k.having(finish="china", solid=False):
-            for (x0, a0, b0), (x1, a1, b1) in zip(E, E[1:]): bands(k, [(s * x0, a0), (s * x1, a1), (s * x1, b1), (s * x0, b0)], lambda x, t: q(x, t, .004), "#2A3639", "#8399A0", 12, .08, .90, N)
-            for g0, g1 in (((.100, .24), (.196, .10)), ((.216, .38), (.240, .30))): h = lambda x0, x1: (max(.10, .86 - (x0 - .02) * 2.6), max(.10, .86 - (x1 - .02) * 2.6)); bands(k, [(s * g0[0], .12), (s * g1[0], .12), (s * (g1[0] - .055), .84), (s * (g0[0] - .055), .84)], lambda x, t: q(x, t, .0075), "#394648", "#9BADB1", 12, .08, .90, N)
+            for (x0, a0, b0), (x1, a1, b1) in zip(E, E[1:]): bands(k, [(s * x0, a0), (s * x1, a1), (s * x1, b1), (s * x0, b0)], lambda x, t: q(x, t, .004), "#313E42", "#768B91", 22, .08, .90, N)
+            for g0, g1 in (((.100, .24), (.196, .10)), ((.216, .38), (.240, .30))): h = lambda x0, x1: (max(.10, .86 - (x0 - .02) * 2.6), max(.10, .86 - (x1 - .02) * 2.6)); bands(k, [(s * g0[0], .12), (s * g1[0], .12), (s * (g1[0] - .055), .84), (s * (g0[0] - .055), .84)], lambda x, t: q(x, t, .0075), "#435154", "#8EA1A5", 20, .08, .90, N)
         k.tube([q(x, t, .005) for x, t in W + W[:1]], .0070, CHROME, 5, "metal", closed=True); k.tube([q(s * .080, .02, .012), q(s * .150, .30, .012)], .0032, D, 4); k.tube([q(s * .150 - .035, .16, .010), q(s * .150 + .040, .50, .010)], .0036, D, 4)
     k.tube([(0, .600, .688), (0, .560, .790), (0, .515, .895)], .0055, CHROME, 5, "metal"); k.ball(.017, CHROME, 0, .520, .900, sx=.6, sz=1.6, seg=9)
     with k.having(finish="satin"): k.poly([(math.copysign(abs(math.cos(a)) ** .7, math.cos(a)) * .165, .300 + math.copysign(abs(math.sin(a)) ** .8, math.sin(a)) * .062, .927) for a in (TAU * i / 24 for i in range(24))], [(0, 0)] * 24, "#26282B", "linen", (0, 0, 1))
-    k.tube([(math.copysign(abs(math.cos(a)) ** .7, math.cos(a)) * .168, .300 + math.copysign(abs(math.sin(a)) ** .8, math.sin(a)) * .065, .928) for a in (TAU * i / 24 for i in range(25))], .0080, CHROME, 6, "metal", closed=True); [k.bar((-x, h, .932), (x, h, .932), .010, .008, CHROME, "metal", (0, 1, 0), 0, 0, caps="flat") for h, x in ((.262, .140), (.288, .158), (.314, .158), (.340, .140))]
-    k.tube(curve([(-.400, .150, .800), (-.372, .150, .905), (-.200, .150, .955), (.200, .150, .955), (.372, .150, .905), (.400, .150, .800)], 4), .0200, CHROME, 8, "metal"); k.tube(curve([(-.400, .160, -.830), (-.372, .160, -.920), (-.200, .160, -.952), (.200, .160, -.952), (.372, .160, -.920), (.400, .160, -.830)], 3), .0180, CHROME, 7, "metal")
+    k.tube([(math.copysign(abs(math.cos(a)) ** .7, math.cos(a)) * .168, .300 + math.copysign(abs(math.sin(a)) ** .8, math.sin(a)) * .065, .928) for a in (TAU * i / 24 for i in range(25))], .0080, CHROME, 4, "metal", closed=True); [k.bar((-x, h, .932), (x, h, .932), .010, .008, CHROME, "metal", (0, 1, 0), 0, 0, caps="flat") for h, x in ((.262, .140), (.288, .158), (.314, .158), (.340, .140))]
+    k.tube(curve([(-.400, .150, .800), (-.372, .150, .905), (-.200, .150, .955), (.200, .150, .955), (.372, .150, .905), (.400, .150, .800)], 3), .0200, CHROME, 6, "metal"); k.tube(curve([(-.400, .160, -.830), (-.372, .160, -.920), (-.200, .160, -.952), (.200, .160, -.952), (.372, .160, -.920), (.400, .160, -.830)], 3), .0180, CHROME, 5, "metal")
     k.box(.150, .045, .006, "#EFE8D8", 0, .180, .972, b=.002); k.box(.150, .045, .006, "#EFE8D8", 0, .240, -.930, b=.002)
     # back: two doors with windows
     for s in (-1, 1):
         w2 = [(s * .030, .560), (s * .235, .560), (s * .235, .730), (s * .215, .752), (s * .030, .752)]
-        with k.having(finish="china", solid=False): bands(k, w2, lambda x, y: (x, y, -.929), "#3A484C", "#8FA3A8", 10, normal=(0, 0, -1))
+        with k.having(finish="china", solid=False): bands(k, w2, lambda x, y: (x, y, -.929), "#3F4D51", "#82959A", 16, normal=(0, 0, -1))
         k.tube([(x, y, -.930) for x, y in w2 + w2[:1]], .0060, CHROME, 5, "metal", closed=True); k.tube([(s * .022, .440, -.930), (s * .050, .440, -.944), (s * .085, .440, -.930)], .0055, CHROME, 5)
     k.tube([(0, .175, -.928), (0, .800, -.928)], .0030, tone(P, .45), 4)
     # roof rack: awning, baskets of bread, a crate of flowers
@@ -1264,7 +1264,7 @@ def lieferwagen(k):
     for s in (-1, 1): k.tube([(s * .270, y + .030, -.720), (s * .270, y + .030, .180)], .0075, CHROME, 6, "metal"); [k.tube([(s * .290, y - .062, z), (s * .270, y + .030, z)], .0065, CHROME, 5, "metal") for z in (-.700, -.270, .160)]
     [k.tube([(-.270, y + .030, z), (.270, y + .030, z)], .0065, CHROME, 5, "metal") for z in (-.720, .180)]; [k.board(.540, .012, .055, "#A97C4E", 0, y, -.660 + i * .130, b=.003) for i in range(7)]
     y += .012; R = .040
-    for i in range(9): z = -.690 + i * .095; k.tube([(.205, y + R, z), (.205, y + R, z + .095)], R, ("#96432F", "#EFE4CF")[i % 2], 12, "linen", keep=True)   # the rolled awning of the market stall
+    for i in range(9): z = -.690 + i * .095; k.tube([(.205, y + R, z), (.205, y + R, z + .095)], R, ("#96432F", "#EFE4CF")[i % 2], 10, "linen", keep=True)   # the rolled awning of the market stall
     for z in (-.689, .164): k.ball(.036, "#EFE4CF", .205, y + R, z, sz=.15, seg=10); 
     for z in (-.520, .000): k.ring(.205, y + R, z, .0425, .0042, "#7A4B30", axis="z", seg=12, tube=4)
     basket(k, .240, .300, .120, -.080, y, .000, "#A9804E", 1.15, False, n=20); [baguette(k, (-.140 + i * .034, y + .060, -.090 + .012 * (i % 2)), (.02 * (i - 2), .55, .75), .250, .0200) for i in range(4)]; bread(k, -.100, y + .080, .080, .062, 1.2, .3, seg=11); bread(k, -.020, y + .084, .075, .052, 1.1, -.5, "#A9703A", seg=11); k.box(.200, .070, .250, "#7A5A3A", -.080, y + .010, 0, b=0, surf="wicker")
