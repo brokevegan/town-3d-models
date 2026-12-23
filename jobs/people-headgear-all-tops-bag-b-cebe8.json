@@ -1,0 +1,9 @@
+{
+ "id": "1798016527",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "tops",
+  "bag:backpack,bag:postbag,bag:beltbag,bag:toolbelt",
+  "1,3"
+ ]
+}
