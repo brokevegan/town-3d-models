@@ -320,7 +320,7 @@ def pflanze(k):
     stems = 18
     for i in range(stems):
         t = i / (stems - 1); a = i * 2.39996 + .5; out = .022 + .112 * (1 - t) ** .7 + .016 * r.random(); top = s + .115 + .235 * t ** .9 + .020 * r.random(); wall = .50 if cos(a) < -.3 else 1; e = (cos(a) * out * wall, top, sin(a) * out); b = (cos(a) * .018, s, sin(a) * .018); c = curve([b, (cos(a) * (.018 + out * .25), s + (top - s) * .55, sin(a) * (.018 + out * .25)), e], 5)
-        k.tube(c, [.0052, .0042, .0032], "#6F8A4C", 6, "painted", keep=True); L = .158 - .030 * t + .015 * r.random(); L *= .72 if cos(a) < -.3 else 1; my_leaf(k, e, (cos(a), .50 + .65 * t, sin(a)), L, L * .68, mixc("#33593A", "#6F944C", .10 + .55 * t * r.random()), 1.25, .20, 6, i)
+        k.tube(c, [.0052, .0042, .0032], "#6F8A4C", 6, "painted", keep=True); L = .158 - .030 * t + .015 * r.random(); L *= .62 if cos(a) < -.3 else 1; my_leaf(k, e, (cos(a), .50 + .65 * t, sin(a)), L, L * .68, mixc("#33593A", "#6F944C", .10 + .55 * t * r.random()), 1.25, .20, 6, i)
     with k.at(.165, 0, .075, ry=-2.3, s=1.25):   # the watering can
         E = "#7D97A0"; k.turned([(.036, 0), (.038, .003), (.036, .052), (.030, .064), (.031, .067), (.026, .067), (.026, .058)], E, seg=20, finish="satin"); k.tube(curve([(.030, .016, 0), (.056, .040, 0), (.076, .074, 0)], 4), [.0070, .0052, .0044], E, 8, keep=True)
         with k.at(.076, .074, 0, rz=-.75): k.lathe([(.0045, 0), (.0125, .010), (.0125, .013), (0, .0145)], E, 12, cap=False)
