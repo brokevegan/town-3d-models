@@ -1,9 +1,16 @@
 {
  "name": "town-build-group-shops-e8b02",
- "id": "1797992290",
+ "id": "1797998123",
  "exit": 0,
- "seconds": 30,
+ "seconds": 66,
  "files": [
+  "design/blender/town/heads/friseur.json",
+  "design/blender/town/heads/markt.json",
+  "design/blender/town/heads/sandwichladen.json",
+  "design/blender/town/heads/gasthaus.json",
+  "design/blender/town/heads/eisdiele.json",
+  "design/blender/town/heads/cafe.json",
+  "design/blender/town/heads/spielplatz.json",
   "js/town/assets/town/friseur.bin",
   "js/town/assets/town/cafe.bin",
   "js/town/assets/town/spielplatz.near.bin",

@@ -1,11 +1,42 @@
-  cafe             triangles near/middle/far [[17057, 3419, 707], [20085, 3955, 867], [24595, 5079, 1199]]  near 232 KB, rest 82 KB, height 3.061, 4 s
-  gasthaus         triangles near/middle/far [[20162, 3853, 654], [22260, 4397, 797], [25716, 5009, 971]]  near 217 KB, rest 71 KB, height 3.123, 4 s
-  sandwichladen    triangles near/middle/far [[15886, 3294, 701], [17072, 4006, 779], [19647, 4951, 891]]  near 166 KB, rest 65 KB, height 2.195, 3 s
-  eisdiele         triangles near/middle/far [[13594, 3735, 627], [16800, 4193, 777], [20650, 5393, 893]]  near 171 KB, rest 73 KB, height 2.939, 3 s
-  friseur          triangles near/middle/far [[19330, 3854, 647]]  near 152 KB, rest 50 KB, height 3.128, 3 s
-  markt            triangles near/middle/far [[19756, 3734, 601]]  near 129 KB, rest 43 KB, height 1.477, 3 s
-  spielplatz       triangles near/middle/far [[17282, 3021, 603]]  near 119 KB, rest 40 KB, height 2.344, 2 s
-index: 64 models, 124 KB; middle and far 423 KB, near 1186 KB
+  small pieces left out for the limit of 20000: 1841 faces, up to 0.10 long
+  detail 0: 2605 of 14229 faces left out
+  small pieces left out for the limit of 4000: 597 faces, up to 0.14 long
+  detail 1: 701 of 3070 faces left out
+  small pieces left out for the limit of 700: 249 faces, up to 0.50 long
+  detail 2: 277 of 757 faces left out
+  cafe             triangles near/middle/far [[14336, 2747, 458], [16646, 3161, 454], [19923, 3913, 690]]  near 204 KB, rest 67 KB, height 3.037, 10 s
+  small pieces left out for the limit of 20000: 2230 faces, up to 0.18 long
+  detail 0: 2813 of 12325 faces left out
+  small pieces left out for the limit of 4000: 456 faces, up to 0.19 long
+  detail 1: 539 of 2540 faces left out
+  small pieces left out for the limit of 700: 123 faces, up to 0.47 long
+  detail 2: 134 of 492 faces left out
+  gasthaus         triangles near/middle/far [[15470, 2995, 440], [17104, 3453, 558], [19992, 3995, 698]]  near 179 KB, rest 59 KB, height 3.037, 10 s
+  detail 0: 486 of 10384 faces left out
+  small pieces left out for the limit of 4000: 509 faces, up to 0.12 long
+  detail 1: 569 of 2594 faces left out
+  small pieces left out for the limit of 700: 97 faces, up to 0.27 long
+  detail 2: 102 of 471 faces left out
+  sandwichladen    triangles near/middle/far [[15265, 2672, 542], [16353, 3182, 618], [18629, 3962, 694]]  near 163 KB, rest 54 KB, height 2.195, 6 s
+  detail 0: 300 of 12754 faces left out
+  small pieces left out for the limit of 4000: 772 faces, up to 0.21 long
+  detail 1: 837 of 3383 faces left out
+  small pieces left out for the limit of 700: 99 faces, up to 0.29 long
+  detail 2: 103 of 605 faces left out
+  eisdiele         triangles near/middle/far [[13454, 3076, 517], [16421, 3334, 601], [19944, 3998, 695]]  near 168 KB, rest 61 KB, height 2.939, 6 s
+  detail 0: 472 of 9195 faces left out
+  detail 1: 67 of 1951 faces left out
+  detail 2: 4 of 326 faces left out
+  friseur          triangles near/middle/far [[18302, 3720, 639]]  near 150 KB, rest 49 KB, height 3.128, 8 s
+  detail 0: 422 of 10754 faces left out
+  detail 1: 98 of 1999 faces left out
+  detail 2: 10 of 306 faces left out
+  markt            triangles near/middle/far [[18848, 3547, 581]]  near 128 KB, rest 41 KB, height 1.477, 6 s
+  detail 0: 654 of 8521 faces left out
+  detail 1: 68 of 1595 faces left out
+  detail 2: 3 of 310 faces left out
+  spielplatz       triangles near/middle/far [[15682, 2879, 595]]  near 113 KB, rest 39 KB, height 2.344, 5 s
+index: 71 models, 166 KB; middle and far 370 KB, near 1104 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
