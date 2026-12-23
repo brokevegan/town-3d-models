@@ -1,20 +1,23 @@
 {
- "id": "1798047313",
+ "id": "1798047518",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "check",
-  "fish,serve",
+  "fish",
   "who=woman,man,kid,heavy,old",
-  "n=20",
+  "n=24",
+  "trace=1",
   "then",
   "look",
-  "fish,sow,water,push",
-  "who=heavy,kid",
-  "turn=0,180",
-  "n=6",
-  "per=2",
-  "px=130",
-  "aid=0",
+  "fish",
+  "who=woman",
+  "turn=40",
+  "from=.03",
+  "to=.33",
+  "n=12",
+  "per=1",
+  "px=165",
+  "cw=3.6",
   "out=c-n3"
  ]
 }
