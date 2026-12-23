@@ -184,7 +184,7 @@ def label(k, crop, x=.78, z=.86, ry=-.12):
     """The gardener's label: a split stake with a board that can be read from the path: the plant and its German name."""
     if k.far: return
     with k.at(x, 0, z, ry=ry, rz=.03):
-        k.bar((0, -.02, -.016), (0, .335, -.016), .032, .018, "#8D7B63", "timber", (0, 0, 1), .004, keep=True); w, hb = .272, .212
+        k.bar((0, -.02, -.014), (0, .333, -.050), .032, .018, "#8D7B63", "timber", (0, 0, 1), .004, keep=True); w, hb = .272, .212
         with k.at(0, .135, 0, rx=-.12):
             k.box(w, hb, .016, "#A58D6C", 0, 0, 0, b=.005, surf="timber", keep=True, wob=0); named = "crop:" + crop in layout.B; pw = w - .026; sh = pw * 32 / 88; y0 = .010 + (sh + .003 if named else 0); ph = hb - .010 - y0; g0 = .0088
             k.poly([(-pw / 2, y0, g0), (pw / 2, y0, g0), (pw / 2, y0 + ph, g0), (-pw / 2, y0 + ph, g0)], k.cell("white", .3, .3, .7, .7), "#E9DFC4" if crop not in ("weizen", "hafer") else "#71805C", "art", (0, 0, 1)); q = PICT.get(crop); m = g0 + .002
@@ -218,9 +218,9 @@ def cereal(k, name, H, ripe, seed, tone=(.86, 1.10), green="#A6D68A", gold="#FFF
     def low(x, z): return max(0, 1 - math.hypot(x - lying[0], (z - lying[1]) * 1.3) / .42)
     zc, hx, hz, rc = (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, .22      # the corners are walked round, never square
     def edge(x, z): dx, dz = abs(x - (x0 + x1) / 2) - hx + rc, abs(z - zc) - hz + rc; return rc - math.hypot(max(dx, 0), max(dz, 0)) - min(max(dx, dz), 0)
-    top = lambda x, z: (hc * wave(x, z) * (1 - .16 * low(x, z)) + n8(x, z) * .5) * smooth((edge(x, z) - .03 + n8(x, z)) / .07 + .15)
+    top = lambda x, z: -.05 + (.05 + hc * wave(x, z) * (1 - .16 * low(x, z)) + n8(x, z) * .5) * smooth((edge(x, z) - .050 + n8(x, z) * .5) / .055)
     q = .06; nn = (9, 4, 2)[k.lod]; fx = lambda a, b, n: [a + q * .5, a + q * 1.6] + [a + q * 1.6 + (b - a - q * 3.2) * i / (n - 1) for i in range(1, n - 1)] + [b - q * 1.6, b - q * .5] if not k.far else [a + q * .3, a + q * 1.8, b - q * 1.8, b - q * .3]; us, uc = under or ("straw", tint(straw if ripe else "#8FB25E", (1.10, 1.10, 1.15)[k.lod]))
-    with k.having(moss=0, dirt=.6 if not k.far else 0): field(k, top, 0, 0, 0, 0, fx(x0, x1, nn), fx(z0, z1, nn), us, uc, ao=(lambda x, z: .34 + .54 * min(1, top(x, z) / hc) ** 2) if not k.far else (lambda x, z: .45 + .5 * min(1, top(x, z) / hc)))
+    with k.having(moss=0, dirt=.6 if not k.far else 0): field(k, top, 0, 0, 0, 0, fx(x0, x1, nn), fx(z0, z1, nn), us, uc, ao=(lambda x, z: .34 + .54 * max(0, min(1, top(x, z) / hc)) ** 2) if not k.far else (lambda x, z: .45 + .5 * max(0, min(1, top(x, z) / hc))))
     def one(x, z, ry, w, h, cut, segs, a, lean): lo = low(x, z); d = (lean[0] + lo * .6, lean[1] + lo * .25); hh = h * wave(x, z) * (1 - .16 * lo); stand(k, name, x, z, w, hh * (1 - cut), ry, d, tint(C, r.uniform(*tone) * (1 + .10 * noise3(x * 1.4, 3, z * 1.4, seed))), hh * cut * .92, segs, (a, 1), (0, cut * .93, 1, .985), (.25 * cut, .75), 1.25)
     g = (.088, .16, .42)[k.lod]; w0 = (.19, .30, .60)[k.lod]
     for row in range(2 if k.near else 1):       # whole stalks round the edge
@@ -566,7 +566,7 @@ def feld_hafer(k):
     with k.level(2, 2): seedrows(k, R_, .105, "grass2", y=h, seed=9, w=.15, color="#A8DDA0", tone=(.95, 1.2))
     with k.level(3, 3): cereal(k, "oats", .34, False, 23, (.82, 1.10), "#A6D49A", thick=1.08, under=("grass", "#CFE8C0*1.30"), lie=.62)
     with k.level(4, 4):
-        cereal(k, "oats", .44, True, 23, (.90, 1.18), gold="#FFF2CE", thick=1.08, under=("straw", "#FFFFFF*1.70"), lie=.62); r = random.Random(9)
+        cereal(k, "oats", .44, True, 23, (.90, 1.18), gold="#FFF2CE", thick=1.08, under=("straw", "#FFF6E0*1.45"), lie=.62); r = random.Random(9)
         for i, (x, z) in enumerate(((-.30, .70), (.40, .71), (.88, -.1), (-.90, .05), (-.89, -.60), (.10, .70))[:6 if k.near else 3 if k.lod == 1 else 0]): [stand(k, "daisy", x + r.uniform(-.07, .07), z + r.uniform(-.02, .02), .11, r.uniform(.13, .19), r.uniform(0, 3) + q * 1.4, (r.uniform(-.15, .15), r.uniform(-.1, .2)), "#EFE8D6*.92", 0, 1, (.5, 1)) for q in range(2 if k.near else 1)]
         for i in range(3): a = i * 2.094 + .5; sheaf(k, "oats", -.68 + math.sin(a) * .068, .86 + math.cos(a) * .060, .37, a + math.pi, .20, "#FFF6DC", seed=i)      # three sheaves lean together to dry
 
