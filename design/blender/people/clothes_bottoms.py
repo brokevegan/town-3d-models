@@ -209,14 +209,15 @@ def waistband(m, B, U, N, off, drape=.4, ys=(3.36, 3.37, 3.47, 3.475), out=(.006
 
 # ---------- the upper part of dungarees and pinafore ----------
 GAP = (.024, .028, .044, .050)      # straps above the shoulder of the shirt
-OVER = table([(2.90, .088), (3.0, .094), (3.45, .083), (3.75, .080), (4.1, .062), (4.5, .044)])
+OVER = table([(2.80, .045), (2.90, .070), (3.0, .092), (3.45, .090), (3.75, .086), (4.1, .068), (4.5, .048)])
+FRONT = table([(3.0, 0), (3.2, .022), (3.6, .024), (3.8, .016), (4.2, .010), (4.5, 0)])      # more room in front: pouch pockets, buttons, cables
 def over(B, q):
     """Smooth surface that lies over the usual tops: over(y, a) = distance from the middle (as in Under.trunk). The straps use it as well."""
     U = body_of(B)
     def go():
         t = shirt_of(B, q)[1]; Y = np.arange(2.80, 4.86, .07); A = np.arange(48) * TAU / 48; R = np.zeros((len(Y), 48))
         for j, y in enumerate(Y):
-            for i, a in enumerate(A): d = V3(math.cos(a), 0, math.sin(a)); h = t.ray_cast(Vector(U.MID(y)), Vector(d), 1.1); R[j, i] = max(U.trunk(y, a, .9) + float(OVER(y)[0]), (h[3] + .018) if h[0] is not None else 0)
+            for i, a in enumerate(A): d = V3(math.cos(a), 0, math.sin(a)); h = t.ray_cast(Vector(U.MID(y)), Vector(d), 1.1); R[j, i] = max(U.trunk(y, a, .9) + float(OVER(y)[0]) + float(FRONT(y)[0]) * smooth(.95, .55, abs((a - pi / 2 + pi) % TAU - pi)), (h[3] + .018) if h[0] is not None else 0)
         S = R.copy(); mean = lambda S: (S + np.roll(S, 1, 1) + np.roll(S, -1, 1) + np.vstack([S[:1], S[:-1]]) + np.vstack([S[1:], S[-1:]])) / 5
         for _ in range(7): S = np.maximum(mean(S), R - .004)
         for _ in range(2): S = mean(S)
@@ -236,11 +237,11 @@ def bib(B, q, edge, y0, spread, rows, cols=None):
             R.append(m.ring(P, [B.weights(p, SKIN) for p in P]))
         return R
     return up_
-def behind(m, B, d=.62, y1=4.72):
+def behind(m, B, d=.44, y0=2.99, y1=4.72):
     """Bib and straps at the sides and at the back get the region "arm": every jacket with sleeves hides it, so they need no room below it. In an open jacket the front stays."""
     for i, (f, a) in enumerate(zip(m.f, m.a)):
         c = np.mean([m.v[j] for j in f], axis=0)
-        if dn(c[1]) > 3.15 and a[2] == "" and (abs(math.atan2(c[0], c[2] + .03)) > d or dn(c[1]) > y1): m.a[i] = (a[0], a[1], "armL")
+        if dn(c[1]) > y0 and a[2] == "" and (abs(math.atan2(c[0], c[2] + .03)) > d or dn(c[1]) > y1): m.a[i] = (a[0], a[1], "armL")
 def plain_uv(p, a, c): return cloth_uv(p, (a[0], a[1], "") if a[2][:3] == "arm" else a, c)
 def straps(m, B, q, front, back, w=.115, x=.315, slot="bottom", h=None, tone=1.0, cross=True, n=None):
     """Two straps from the bib over the shoulders to the back; front and back: (angle from the middle, height) of their ends."""
@@ -252,12 +253,13 @@ def straps(m, B, q, front, back, w=.115, x=.315, slot="bottom", h=None, tone=1.0
             u = i / (n - 1); s = lerp(0, pi, u); yy = lerp(up(front[1]), up(back[1]), smooth(.5, 1, u)) if u > .5 else lerp(up(front[1]), C[1], smooth(.02, .30, u)); xx = lerp(xf, sg * x, smooth(0, .42, u)) if u < .5 else lerp(sg * x, xb, smooth(.52, 1.0, u)); p, nn = on(xx, yy, C[2], s); P.append(p); Ns.append(nn)
         for _ in range(3): Ns = [unit(Ns[max(i - 1, 0)] + 2 * Ns[i] + Ns[min(i + 1, n - 1)]) for i in range(n)]; P = [P[i] if i in (0, n - 1) else P[i] * .5 + (P[i - 1] + P[i + 1]) * .25 for i in range(n)]
         lift = [g + (.012 if sg > 0 and cross and u > .72 else 0) + (.010 if q < 2 else .02) * math.sin(pi * u) for u in np.linspace(0, 1, n)]; Q = [p + nn * l for p, nn, l in zip(P, Ns, lift)]
-        for _ in range(4):      # over the shoulder: also the middle between two points stays outside
+        for k_ in range(7):      # over the shoulder: also the middle between two points stays outside; smoothed in between, so there is no peak
+            if k_ in (2, 4): Q = [p if i in (0, n - 1) or dn(p[1]) < 4.30 else p * .5 + (Q[i - 1] + Q[i + 1]) * .25 for i, p in enumerate(Q)]
             for i in range(2 * n - 1):
                 a_, b_ = i // 2, (i + 1) // 2; p = (Q[a_] + Q[b_]) / 2
                 if dn(p[1]) < 4.30: continue
                 o = V3(p[0], C[1], C[2]); d = unit(p - o); r = max((h[3] for h in (t.ray_cast(Vector(o + V3(e, 0, 0)), Vector(d), 1.4) for e in (-w * .45, 0, w * .45)) if h[0] is not None), default=0); short = r + g * (.75 if q < 2 else .9) - np.linalg.norm(p - o)
-                if short > 0: Q[a_] = Q[a_] + d * short; Q[b_] = Q[b_] + d * short * (a_ != b_)
+                if short > 0: k2 = .55 if a_ != b_ else 1; Q[a_] = Q[a_] + d * short * k2; Q[b_] = Q[b_] + d * short * k2 * (a_ != b_)
         for i, p in enumerate(Q): y = dn(p[1]); c = U.MID(y); a = math.atan2(p[2] - c[2], p[0]); r = math.hypot(p[2] - c[2], p[0]); k = smooth(4.62, 4.40, y); Q[i] = p + V3(math.cos(a), 0, math.sin(a)) * k * max(0, O(y, a) + (.004 if i / (n - 1) < .5 else .008) - r)
         if q > 1: strip(m, [(p, nn, B.weights(p, SKIN)) for p, nn in zip(Q, Ns)], w * 1.1, slot, tone, h=.006); ends.append(((Q[0], Ns[0]), (Q[-1], Ns[-1]), unit(Q[1] - Q[0]), unit(Q[-2] - Q[-1]))); continue
         k0 = len(m.f); ribbon(m, Q, Ns, w, slot, reg="", h=h, tone=tone, ws=[B.weights(p, SKIN) for p in Q])
@@ -499,7 +501,7 @@ def pinafore(B, q):
 # ---------- looking and checking (not part of the app) ----------
 WHO = {"woman": (dict(fem=1), "#E9B48C", "heart"), "man": (dict(masc=1), "#7A4A30", "square"), "child": (dict(kid=1, masc=.1), "#F0C4A0", "round"), "heavy": (dict(masc=1, heavy=1), "#E6B090", "jowl"), "old": (dict(fem=1, elder=1, heavy=.3), "#EFCDB2", "soft"), "slim": (dict(fem=1, slim=.8), "#C98A62", "diamond"), "big": (dict(fem=1, heavy=1), "#C98A62", "round")}
 COLS = dict(jeans="#3F5F8F", trousers="#4A4458", chinos="#B89468", shorts="#5D7A4A", cargo="#6B6A4A", leggings="#34343E", joggers="#7E8CA0", wide="#2F5D62", skirt="#E0457F", longskirt="#5B3A52", pleated="#34406B", culottes="#A8703C", overalls="#4A6FA5", pinafore="#B4472A")
-PAL = dict(sole="#EFE8DA", metal="#C9CDD6", white="#FBF8F1", dark="#3A3340", leather="#8C5A34", steel="#AEB6C2", gold="#E8B437", black="#26232B", button="#EFE9DC", top="#E8E2D4", top2="#C9C2B0", hair="#5A3520", shoes="#F1EDE4", shoes2="#D9D3C6", eye="#F4F0EA")
+PAL = dict(jacket="#A9552F", jacket2="#7C3D22", acc="#E8B437", sole="#EFE8DA", metal="#C9CDD6", white="#FBF8F1", dark="#3A3340", leather="#8C5A34", steel="#AEB6C2", gold="#E8B437", black="#26232B", button="#EFE9DC", top="#E8E2D4", top2="#C9C2B0", hair="#5A3520", shoes="#F1EDE4", shoes2="#D9D3C6", eye="#F4F0EA")
 def moment(spec):
     """walk@.25, run@.5, sit, idle -> pose. Run and sit are stand-ins until the clips of these names exist."""
     import rig, clips

@@ -1,0 +1,15 @@
+{
+ "id": "1798020294",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-o1",
+  "bottom:overalls+jacket:cardigan,bottom:overalls+jacket:raincoat,bottom:overalls+jacket:coat,bottom:overalls+jacket:hivis,bottom:longskirt+jacket:coat,bottom:longskirt+jacket:robe,bottom:skirt+jacket:labcoat,bottom:pleated+jacket:blazer,bottom:wide+jacket:raincoat",
+  "near=body",
+  "px=.55",
+  "q=0",
+  "who=woman,heavy",
+  "turn=30,160",
+  "spp=8"
+ ]
+}

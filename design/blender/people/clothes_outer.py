@@ -70,7 +70,7 @@ class Shell:
                 for k, (d, o) in enumerate(arms): P = B.arm(d, 0); O = SH + ARM_DIR * ua(d); r = m.ring([(p + unit(p - O) * (F_(o)(pi / 4 * i) + add * .6)) * mm for i, p in enumerate(P)], np.concatenate([[d + 1, 0, 0, 0, 0, 1], np.zeros(NB - 6)])); m.bridge(*((r, prev) if sd == "L" else (prev, r)), slot=slot, reg="arm" + sd if k else "torso"); prev = r
         if q == 0: m = m.subdiv()
         s.m = m; T = np.array(m.w)
-        if q < 2 and relax: m.relax(relax if q == 0 else 2, .5, lambda p: abs(p[0]) < .95 and 4.12 < dn(p[1]) < (5.1 if abs(p[0]) > (.10 if q == 0 else .36) else 4.7))
+        if q < 2 and relax: m.relax(relax if q == 0 else 2 if arms else 1, .5, lambda p: abs(p[0]) < .95 and 4.12 < dn(p[1]) < ((5.1 if arms or q == 0 else 4.8) if abs(p[0]) > (.10 if q == 0 or not arms else .36) else 4.7))
         if q > 1: m.relax(1, .45, lambda p: abs(p[0]) > .40 and dn(p[1]) > 4.55)
         s.y, s.L, s.R, s.hemv, s.nk, s.arm = T[:, 0] - 1, T[:, 1] > .7, T[:, 2] > .7, T[:, 3] > .7, T[:, 4] > .7, T[:, 5] > .5
         for i in np.nonzero(s.arm)[0]: s.y[i] = along(m.v[i])
@@ -103,7 +103,7 @@ class Shell:
                 if a[2][:3] == "arm" or a[0] == "top" or dn(min(m.v[i][1] for i in f)) < 2.6: continue
                 n = len(f)
                 for K in [f] + [(f[i], f[(i + 1) % n]) for i in range(n)] + ([(f[0], f[2]), (f[1], f[3])] if n == 4 else []):
-                    p = np.mean([m.v[i] for i in K], axis=0); q, nn, d, _ = s.B.near(p); e = gap(dn(p[1])) - d
+                    p = np.mean([m.v[i] for i in K], axis=0); q, nn, d, _ = s.B.near(p); e = gap(dn(p[1])) + .040 * (s.vest and s.q > 1 and abs(p[0]) > .26 and dn(p[1]) < 4.4) - d
                     if e > .002:
                         for i in K: up_[i] = max(up_.get(i, (0,))[0], e), nn
             for i, (e, nn) in up_.items(): m.v[i] = m.v[i] + nn * min(e, .05)
@@ -876,7 +876,9 @@ def look(B, name, want, opt):
     os.remove(tmp); sheet[..., 3] = 1; im = bpy.data.images.new("o", sheet.shape[1], sheet.shape[0]); im.pixels.foreach_set(sheet.ravel()); im.filepath_raw = os.path.join(OUT, f"view-{name}.png"); im.file_format = "PNG"; im.save(); print("picture view-" + name, sheet.shape)
 def poke(B, over, under, skip, mix, spec, top=4.74):
     """How far points of the layer below stand outside the layer over them: the upper layer lies under them (towards the body) and nowhere above them."""
-    u = without(under, skip); u.orient(); used = sorted({i for f in u.f for i in f}); P = np.array(u.v)[used]; Uw = np.array(u.w)[used]; Q = posed(B, P, Uw, mix, spec); N = posed(B, P + .02 * np.array([B.near(p)[1] for p in P]), Uw, mix, spec) - Q; N /= np.linalg.norm(N, axis=1)[:, None]; o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); t = o.bvh(); out = []
+    u = without(under, skip); (u.orient() if u.f else None); used = sorted({i for f in u.f for i in f})
+    if not used: return []
+    P = np.array(u.v)[used]; Uw = np.array(u.w)[used]; Q = posed(B, P, Uw, mix, spec); N = posed(B, P + .02 * np.array([B.near(p)[1] for p in P]), Uw, mix, spec) - Q; N /= np.linalg.norm(N, axis=1)[:, None]; o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); t = o.bvh(); out = []
     for p0, p, n in zip(P, Q, N):
         if dn(p0[1]) > (top if abs(p0[0]) < .36 else 5.2): continue
         h = t.ray_cast(Vector(p - n * .002), Vector(-n), .075)
