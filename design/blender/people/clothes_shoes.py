@@ -165,7 +165,7 @@ def trouser_legs(B, q):
 def leggings_at(B):
     if "leggings" not in _LEGS: _LEGS["leggings"] = PARTS["bottom:leggings"](B, 0)[0].bvh()
     return _LEGS["leggings"]
-def under(B, q, m, gap=None, free=False, least=.006):
+def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     slim jeans or the smart trousers of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
     Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well.
@@ -212,7 +212,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-            if tall and q == 0: x = float(np.interp(o + more[i], [-.014, .024, mid_, max(top + more[i], mid_ + .014)], [-.014, .000, max(.016, wide[i] + .004), max(room, .024, wide[i] + .011)])); x = min(x, -.004) if i in deep else x      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
+            if tall and q == 0: x = float(np.interp(o + more[i], [-.014, .024, mid_, max(top + more[i], mid_ + .014)], [-.014, .000, max(.016, wide[i] + .004) + ease, max(room, .024, wide[i] + .011) + ease])); x = min(x, -.004) if i in deep else x      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def belt(m, y):
@@ -282,10 +282,10 @@ def shoe(*names):
                 if q > 1:
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
-                free = "shinB" in meta.get("hide", ())
+                free = "shinB" in meta.get("hide", ()); ease = meta.pop("ease", 0.0)
                 if q > 1 and not free:      # (nearer than that figure.js itself puts the skin under the shoes)
                     k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .006, .012][q], into=.035) if k else None
-                under(B, q, m, free=free)
+                under(B, q, m, free=free, ease=ease)
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
@@ -358,16 +358,16 @@ def boots(B, q, id):
         s.seam([(pi + a, s.arc(0, abs(a))) for a in np.linspace(-1, 1, 11) * s.caps[0][2]], .005, tone=.78)
         p, n = s.on(*at_(pi / 2 + .50), .011); s.buckle(p, n, s.on(*at_(pi / 2 + .75))[0] - p, .100)
         for c in (pi / 2, -pi / 2): s.seam([(c, 1.24), (c, 1.5), (c, 1.9)], .0045, tone=.82, k=9); p, n = s.on(c, 1.80, .007); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.012, .115), (-.004, .130), (-.020, .10), (-.020, .04))]; o = V3(n[0], 0, n[2]); ribbon(s.m, L, [o, o, unit(o + V3(0, .6, 0)), V3(0, 1, 0), -o, -o], .050, "shoes2", reg="legL", h=.005)
-    return s.done(), dict(hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
+    return s.done(), dict(ease=.002, hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
 @shoe("wellies")
 def wellies(B, q, id):
-    """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and a band at the top."""
+    """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and toe, and a rolled edge."""
     s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .272, -.200), (.05, .051, .276, -.189), (.13, .094, .290, -.152), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.07, .050)]; s.even = q == 0; w0 = crease(.008); s.wr = (lambda t, v: w0(t, v) + .006 * smooth(1.942, 1.956, v)) if q == 0 else w0; back = s.cap(0, .84, .85, .12)
     s.plate([(0, -.014), (.004, .000), (.004, .000), (.040, .007), (.040, .007), (.046, .012), (.073, .012), (.073, .012), (.083, .001, "sole", 1.1), (.086, -.012)] if not q else [(0, -.010), (.006, .004), (.006, .004), (.074, .012), (.086, -.012)])
-    rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.20, 1.52, 1.88, 1.88, 1.94, 1.957, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.014, deep=.05, slot="shoes2", inside="shoes", reg="legL")
+    rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.20, 1.46, 1.70, 1.88, 1.88, 1.94, 1.957, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.014, deep=.05, slot="shoes2", inside="shoes", reg="legL")
     if not q:
-        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.752 + .024 * (t - pi / 2)) for t in s.T if -.62 < t - pi / 2 < .75], .040, "shoes2", h=.009, lift=.004); p, n = s.on(pi / 2 + .12, 1.752, .013); s.buckle(p, n, s.on(pi / 2 + .5, 1.762)[0] - p, .056, reg="legL")      # (the smart trousers have a row of points at this height, the app pushes the strap well under them)
-    return s.done(), dict(hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
+        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17)
+    return s.done(), dict(ease=.001, hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
 
 # ---------- low and open shoes: the foot shows ----------
 def bow(s, th, v, big, q, slot="shoes2"):
