@@ -1,0 +1,10 @@
+{
+ "name": "people-bo-r-skirts",
+ "id": "1798029546",
+ "exit": 0,
+ "seconds": 90,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-bo-skirts7.jpg"
+ ]
+}
