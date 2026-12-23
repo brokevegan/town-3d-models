@@ -497,12 +497,13 @@ def look(cells, path, w=330, h=360, cols=6, B=None):
             me.normals_split_custom_set_from_vertices([X(n) for n in kw["normals"]]); me.materials.append(mat("h", TINT[tint], q < 2)); ob = bpy.data.objects.new("hair", me); bpy.context.collection.objects.link(ob); made[k] = ob
         return made[k]
     wd = bpy.data.worlds.new("w"); wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (.55, .68, .82, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75; sc.world = wd; su = bpy.data.lights.new("sun", "SUN"); su.energy = 3.2; su.angle = .06; so = bpy.data.objects.new("sun", su); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; cam.lens_unit = "FOV"; from mathutils import Matrix
-    S = np.ones((h * math.ceil(len(cells) / cols), w * cols, 4), "f4")
+    S = np.ones((h * math.ceil(len(cells) / cols), w * cols, 4), "f4"); tx = bpy.data.curves.new("t", "FONT"); tx.size = .055; tx.align_x = "CENTER"; to = bpy.data.objects.new("t", tx); bpy.context.collection.objects.link(to); em = mat("ink", (0, 0, 0), None); em.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0; tx.materials.append(em); to.visible_shadow = False
     for n, (st, q, who, tint, a, el, *far) in enumerate(cells):
         b = body(who)
         try: hr = hair_(st, q, who, tint)
         except Exception: import traceback; traceback.print_exc(); continue
         [setattr(o, "hide_render", o not in (b, hr)) for o in bpy.data.objects if o.type == "MESH"]; mix = FOLK[who][0]; c = B.shaped([B.SC], [W(head=1)], mix)[0] - V3(0, .06, 0); a, el = math.radians(a), math.radians(el); d = V3(math.sin(a) * math.cos(el), math.sin(el), math.cos(a) * math.cos(el)); dist = far[0] if far else 4.4; cam.angle = math.radians(20); e = c + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); co.matrix_world = Matrix([[*(X(x)[i], X(y)[i], X(d)[i], X(e)[i])] for i in range(3)] + [[0, 0, 0, 1]])
+        tx.body = st + ("" if q == 0 else f"  {q}"); lp = e - d * 2 - y * .335; to.matrix_world = Matrix([[*(X(x)[i], X(y)[i], X(d)[i], X(lp)[i])] for i in range(3)] + [[0, 0, 0, 1]])      # the name of the style, written under every picture
         l = unit(V3(math.sin(a + .75) * .8, .8, math.cos(a + .75) * .8)); lx = unit(np.cross(V3(0, 1, 0), l)); ly = np.cross(l, lx); so.matrix_world = Matrix([[*(X(lx)[i], X(ly)[i], X(l)[i], 0)] for i in range(3)] + [[0, 0, 0, 1]])
         sc.render.filepath = os.path.join(OUT, "_v.png"); bpy.ops.render.render(write_still=True); pi_ = bpy.data.images.load(sc.render.filepath); buf = np.empty(w * h * 4, "f4"); pi_.pixels.foreach_get(buf); bpy.data.images.remove(pi_); r_, c_ = n // cols, n % cols; r_ = math.ceil(len(cells) / cols) - 1 - r_; S[r_ * h:(r_ + 1) * h, c_ * w:(c_ + 1) * w] = buf.reshape(h, w, 4)
     os.remove(os.path.join(OUT, "_v.png")); S[..., 3] = 1; o = bpy.data.images.new("o", S.shape[1], S.shape[0]); o.pixels.foreach_set(S.ravel()); o.filepath_raw = path; o.file_format = "JPEG"; o.save(); print("picture", os.path.basename(path), S.shape, flush=True)
@@ -510,11 +511,13 @@ if __name__ == "__main__":
     import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all")
     if kind == "head":
         import base; B = base.load(); H = Hair(B, 0); ln = hairline(); print("radius per t (rows) and ph .2 .4 ..."); [print(f"  t {t:.2f}", " ".join(f"{B.radius(t, ph):.3f}" for ph in np.arange(0, 2.5, .2)), "  hairline at ph %.2f" % B.ph_of(t, ln(t)), "ear top ph %.2f" % B.ph_of(t, .66)) for t in (0, .3, .6, .9, 1.2, 1.57, 1.9, 2.3, 2.7, pi)]; print({k: np.round(v, 3).tolist() for k, v in B.mark.items()}, B.SC, "around neck", [round(H.around(t, 0), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .2), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .4), 3) for t in (1, 1.5, 2, 2.6, 3.1)]); sys.exit(0)
-    ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(","); C = []
-    for i, s in enumerate(ids):
-        w, t = wh[i % len(wh)], ti[i % len(ti)]
-        if kind == "all": C += [(s, 0, w, t, 0, 4), (s, 0, w, t, 38, 8), (s, 0, w, t, 90, 4), (s, 0, w, t, 145, 12), (s, 0, w, t, 180, 8), (s, 0, w, t, 20, 40)]
-        if kind == "levels": C += [(s, 1, w, t, 35, 6), (s, 1, w, t, 160, 8), (s, 2, w, t, 35, 6, 9), (s, 2, w, t, 160, 8, 9), (s, 3, w, t, 35, 6, 9), (s, 3, w, t, 160, 8, 9)]
-        if kind == "folk": C += [(s, 0, k, t, a_, 8) for k, a_ in (("woman", 30), ("man", 300), ("child", 40), ("old", 330), ("heavy", 20), ("dark", 215))]
-        if kind == "back": C += [(s, 0, w, t, 165, 14)]
-    N = int(opt.get("page", 24)); [look(C[k:k + N], os.path.join(OUT, f"hair_short_{opt.get('out', kind)}_{k // N}.jpg"), cols=int(opt.get("cols", 6))) for k in range(0, len(C), N)]
+    ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(",")
+    for kind in kind.split(","):
+        C = []
+        for i, s in enumerate(ids):
+            w, t = wh[i % len(wh)], ti[i % len(ti)]
+            if kind == "all": C += [(s, 0, w, t, 0, 4), (s, 0, w, t, 38, 8), (s, 0, w, t, 90, 4), (s, 0, w, t, 145, 12), (s, 0, w, t, 180, 8), (s, 0, w, t, 20, 40)]
+            if kind == "levels": C += [(s, 1, w, t, 35, 6), (s, 1, w, t, 160, 8), (s, 2, w, t, 35, 6, 9), (s, 2, w, t, 160, 8, 9), (s, 3, w, t, 35, 6, 9), (s, 3, w, t, 160, 8, 9)]
+            if kind == "folk": C += [(s, 0, k, t, a_, 8) for k, a_ in (("woman", 30), ("man", 300), ("child", 40), ("old", 330), ("heavy", 20), ("dark", 215))]
+            if kind == "back": C += [(s, 1, w, t, 165, 14, 20)]      # six metres away
+        N = int(opt.get("page", 24)); [look(C[k:k + N], os.path.join(OUT, f"hair_short_{opt.get('out', kind)}_{k // N}.jpg"), cols=int(opt.get("cols", 6))) for k in range(0, len(C), N)]
