@@ -1,0 +1,64 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:872: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:876: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if k not in mats: mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; nt.links.new(at.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt
+00:38.215  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:38.926  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:41.445  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:42.165  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:scarf 176
+00:43.654  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:44.354  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:45.903  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:46.641  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:knitscarf 194
+00:48.113  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:48.800  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:50.364  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:51.097  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:neckerchief 200
+00:52.614  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:53.317  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:54.921  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:55.699  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:bowtie 156
+00:57.170  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:57.873  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:59.419  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:00.193  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:tie 64
+01:01.826  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:02.633  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:04.206  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:04.925  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:lanyard 144
+01:06.442  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:07.169  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:08.761  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:09.490  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:stethoscope 199
+01:10.976  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:11.688  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:13.295  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:14.033  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:headphones_neck 244
+01:15.585  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:16.300  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:17.862  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:18.587  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:shawl 152
+01:20.052  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:20.725  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:22.241  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:22.949  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:whistle 150
+01:24.409  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:25.085  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:26.608  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:27.320  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:tape 90
+picture view-outer-n1 (2398, 736, 4)
+time 82.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
