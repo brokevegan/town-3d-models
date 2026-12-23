@@ -1,0 +1,13 @@
+{
+ "id": "1798048349",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "cb2",
+  "wide,culottes,skirt,longskirt,pleated,overalls,pinafore",
+  "who=woman,heavy",
+  "turn=30,180,270",
+  "near=legs",
+  "q=0"
+ ]
+}
