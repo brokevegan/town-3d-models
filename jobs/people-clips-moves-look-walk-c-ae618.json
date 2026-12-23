@@ -1,0 +1,21 @@
+{
+ "id": "1798044906",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "walk_calm,walk_bouncy,walk_hurry,jog,run",
+  "n=8",
+  "who=woman",
+  "turn=180",
+  "px=170",
+  "out=g3",
+  "/",
+  "look",
+  "walk_calm,walk_bouncy,walk_hurry,jog,run",
+  "n=8",
+  "who=kid",
+  "turn=0",
+  "px=170",
+  "out=g4"
+ ]
+}
