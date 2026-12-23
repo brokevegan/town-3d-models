@@ -1,25 +1,15 @@
 {
- "id": "1798046896",
+ "id": "1798047141",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "look",
-  "sweep,eat,feed,harvest",
-  "who=woman,kid",
-  "turn=35",
-  "n=8",
-  "per=1",
-  "px=150",
-  "aid=1",
-  "out=c-n1",
-  "then",
-  "look",
-  "sweep,eat,feed,harvest,stir,read,write,give",
-  "who=old",
-  "turn=180",
+  "read,write,give,fish",
+  "who=woman,man",
+  "turn=0,180",
   "n=6",
   "per=2",
-  "px=120",
+  "px=130",
   "aid=0",
-  "out=c-n2"
+  "out=c-n1"
  ]
 }
