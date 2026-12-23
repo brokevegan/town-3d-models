@@ -10,7 +10,7 @@
 #        H.parting(x, z)           a point on top of the head (x to the side, z forward from the middle of the skull)
 #      Several layers with a growing lift; the lower ones darker (tone), the top one lighter. Roots start at the parting or the hairline.
 #   4. Hair that covers the ears sets H.meta["noears"] = 1 (the app presses the ears flat under it).
-#   Levels 2 and 3 are made by themselves (one soft shape round all cards). Cards that a hat must remove (buns, tails on
+#   Levels 2 and 3 are made by themselves (one closed shape round all cards; fn is only called with q 0 and 1). Cards that a hat must remove (buns, tails on
 #   top of the head) get reg="updo"; everything else is pressed flat under a hat by the app.
 # Goals: level 0 up to 5000 triangles, 1 up to 1500, 2 about 350, 3 about 90.
 from core import *
@@ -91,18 +91,28 @@ class Hair:
         for i, p in enumerate(Q): k = i / (n - 1); h = w(k); o, sd = fr[i]; R.append([s._v(p + sd * h * x / 2 + o * h * .16 * c, B, n=unit(o * 1.0 + sd * x * .55)) for x, c in cols]); [s.m.w.__setitem__(j, bone(p) if callable(bone) else W(**{bone: 1})) for j in R[-1] if bone]
         for i in range(n - 1):
             for j in range(len(cols) - 1): f = lambda jj: lerp(a, b, jj / (len(cols) - 1)); g = lambda ii: ii / (n - 1) * tip; s.m.face((R[i][j], R[i][j + 1], R[i + 1][j + 1], R[i + 1][j]), slot="hair", tone=tone * lerp(.74, 1.0, smooth(0, .35, (i + .5) / n)), reg=reg); s.uv.append([(f(j), g(i)), (f(j + 1), g(i)), (f(j + 1), g(i + 1)), (f(j), g(i + 1))])
-    def done(s):
-        if s.q < 2: return s.m, dict(corner=s.uv, normals=s.N, asis=True, noao=True, meta=s.meta)
-        # further away: one soft shape round everything
-        from mathutils.kdtree import KDTree
-        P = [p for a in (s.pts[i:i + 2] for i in range(len(s.pts) - 1)) for p in a] + [p for p in s.m.v[::2]]; X = np.array(P); lo, hi = X.min(axis=0) - .12, X.max(axis=0) + .12; f = lambda q: sdf.smin(np.sqrt(((q[:, None, :] - X[None, ::max(1, len(X) // 260), :]) ** 2).sum(axis=2)).min(axis=1) - .075, sdf.ell(q, s.B.SC + V3(0, .02, -.01), (.30, .33, .33)), .06)
-        g = lambda q: np.concatenate([f(q[i:i + 20000]) for i in range(0, len(q), 20000)]); m = sdf.organic(g, lo, hi, .055 if s.q == 2 else .07, [0, 0, 420, 110][s.q], slot="hair"); m.bone("head"); keep = [i for i, t in enumerate(m.f) if s._seen(np.mean([m.v[j] for j in t], axis=0))]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]; m.map(lambda p: s._clear(p)); u0, u1 = sheets.STRIPS["straight0"]
-        uv = []
-        for t in m.f: a = [math.atan2(m.v[i][0], m.v[i][2] + .04) for i in t]; a = [x + round((a[0] - x) / (2 * pi)) * 2 * pi for x in a]; uv.append([(lerp(u0, u1, .28 + .44 * abs((x * 3) % 2 - 1)), min(.55, max(.05, (CHIN + 1 - m.v[i][1]) * .3))) for x, i in zip(a, t)])
-        return m, dict(corner=uv, asis=False, noao=True, meta=s.meta)
-    def _clear(s, p): q, n, d, _ = s.B.near(p, ("head", "neck", "torso")); return q + n * .02 if d < .02 else p
-    def _seen(s, p): # the face stays free
-        t, ph, d = s.B.where(p); return d > .045 or not (abs(t) < 1.15 and p[1] < CHIN + .80 * .867 and p[1] > CHIN - .1)
+    def done(s): return s.m, dict(corner=s.uv, normals=s.N, asis=True, noao=True, meta=s.meta)
+    def far(s, q):
+        """Levels 2 and 3: one closed shape drawn over all cards of level 0. Columns run from the crown down to where the hair ends."""
+        up_ = {i for f, a in zip(s.m.f, s.m.a) if a[2] == "updo" for i in f}; X = np.array([p for i, p in enumerate(s.m.v) if i not in up_]); SC, B = s.B.SC, s.B; nt, K, H = ((20, 5, 4), (12, 3, 2))[q - 2]; D = X - SC; R = np.linalg.norm(D, axis=1); U = D / R[:, None]; ph = np.arccos(np.clip(U[:, 1], -1, 1)); hz = np.hypot(X[:, 0], X[:, 2] - s.AX); ta = np.arctan2(X[:, 0], X[:, 2] - s.AX); th = np.arctan2(D[:, 0], D[:, 2]); win = pi / nt * 1.15; m = Mesh(); C = []
+        def polar(t, p):
+            d = V3(math.sin(p) * math.sin(t), math.cos(p), math.sin(p) * math.cos(t)); c = U @ d; k = c > math.cos(.24 if q == 2 else .34); return max(np.percentile(R[k], 88) if k.sum() > 2 else 0, B.radius(t, min(p, 2.8)) + .014), d
+        for i in range(nt):
+            t = -pi + 2 * pi * i / nt; kt = np.abs((ta - t + pi) % (2 * pi) - pi) < win; low = np.percentile(X[kt, 1], 4) if kt.sum() > 3 else SC[1]; kp = (np.abs((th - t + pi) % (2 * pi) - pi) < win) & (ph > .3); end = np.percentile(ph[kp], 97) if kp.sum() > 3 else .8; col = []
+            if low > SC[1] - .28:      # short here: down to the hairline, where it meets the skin
+                for k in range(1, K + H + 1): p = end * (k / (K + H)) ** .9; r, d = polar(t, p); r = B.radius(t, min(p, 2.8)) + .012 if k == K + H else r; col.append(SC + d * r)
+            else:
+                for k in range(1, K + 1): r, d = polar(t, 1.50 * k / K); col.append(SC + d * r)
+                y0 = col[-1][1]
+                for k in range(1, H + 1): y = lerp(y0, low, k / H); kk = kt & (np.abs(X[:, 1] - y) < (y0 - low) / H * .6); r = np.percentile(hz[kk], 85) if kk.sum() > 2 else math.hypot(col[-1][0], col[-1][2] - s.AX) * .96; col.append(V3(math.sin(t) * r, y, s.AX + math.cos(t) * r))
+            C.append(col)
+        C = np.array(C); S = C.copy(); S[:, :-1] = (np.roll(C, 1, 0)[:, :-1] + 2 * C[:, :-1] + np.roll(C, -1, 0)[:, :-1]) / 4; S = (S + C) / 2; r = np.random.default_rng(3); w = lambda p: (lambda k: W(head=1 - k, neck=k * .45, chest=k * .55))(.72 * smooth(.02, -.38, p[1] - CHIN)); top = m.vert(SC + V3(0, polar(0, 0)[0], 0), "head"); I = [[m.vert(p, w(p)) for p in col] for col in S]; tn = [r.uniform(.78, 1.06) for _ in range(nt)]
+        for i in range(nt):
+            a, b = I[i], I[(i + 1) % nt]; m.face((top, a[0], b[0]), slot="hair", tone=tn[i])
+            for k in range(len(a) - 1): m.face((a[k], a[k + 1], b[k + 1], b[k]), slot="hair", tone=tn[i] * lerp(1, .86, k / len(a)))
+        if up_:      # buns and tails: a soft shape of their own
+            P = np.array([s.m.v[i] for i in sorted(up_)]); P = P[::max(1, len(P) // 160)]; f = lambda x: np.sqrt(((x[:, None] - P[None]) ** 2).sum(axis=2)).min(axis=1) - .05; o = sdf.organic(f, P.min(axis=0) - .12, P.max(axis=0) + .12, .05, (120, 40)[q - 2], slot="hair", reg="updo"); o.weigh(w); m.add(o)
+        m.orient(); u0, u1 = sheets.STRIPS["straight0"]; return m, dict(corner=[[(lerp(u0, u1, .3 + .4 * (j % 2)), .3) for j in range(len(f))] for f in m.f], asis=False, noao=True, meta=s.meta)
 def F(v): return v if callable(v) else (lambda t: v)
 
 
@@ -141,4 +151,8 @@ def side(H, q):
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .012, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .55, rise=.5), w(.130), "short", tn * r.uniform(.92, 1.02))
     if q == 0: H.fringe(ln, lambda t: (-.9, .30, .1) if abs(t) < .62 else (0, -.62, -.62), a=1.12, n=60, tone=.92)
 
-PARTS = {"style:" + n: (lambda B, q, fn=fn: (lambda H: (fn(H, q), H.done())[1])(Hair(B, q))) for n, fn in STYLES.items()}
+def make(fn):
+    def go(B, q):
+        H = Hair(B, q if q < 2 else 0); fn(H, H.q); return H.done() if q < 2 else H.far(q)
+    return go
+PARTS = {"style:" + n: make(fn) for n, fn in STYLES.items()}

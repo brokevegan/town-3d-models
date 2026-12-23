@@ -186,7 +186,7 @@ def render(name):
     for o in D.objects:
         if o.type in ("MESH", "FONT", "CURVE"): o.hide_render = not (o.get("shape") or o.get("card"))
     vl.material_override = depth_material(); sc.view_settings.exposure = 0; sc.cycles.samples = 8; sc.cycles.use_denoising = False; r.filepath = f + "-d.png"; bpy.ops.render.render(write_still=True); vl.material_override = None
-    p, d = load(f + ".png")[..., :3], load(f + "-d.png")[..., 0] ** 2.2 * DEEP; print(f"  {name}: mean brightness {p.mean():.2f}, depth {d.min():.2f} to {d.max():.2f}, {time.time() - t:.0f} s", flush=True)
+    p, d = load(f + ".png")[..., :3], load(f + "-d.png")[..., 0] * DEEP; print(f"  {name}: mean brightness {p.mean():.2f}, depth {d.min():.2f} to {d.max():.2f}, {time.time() - t:.0f} s", flush=True)
 def slide(a, n, f):
     """Largest or smallest value within n points, both ways."""
     for ax in (0, 1): q = np.pad(a, [(n, n) if i == ax else (0, 0) for i in (0, 1)], mode="edge"); a = f(np.lib.stride_tricks.sliding_window_view(q, 2 * n + 1, ax), -1)
@@ -204,7 +204,8 @@ def main():
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
             if not n.startswith(pre) or not os.path.exists(q + "-d.png"): continue
-            p = load(q + ".png")[..., :3]; p = p * .40 / max(.02, p.mean()); img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0] ** 2.2; dep[y:y + h, x:x + w] = shell(d)[..., None]   # all rooms equally bright
+            p = np.clip(load(q + ".png")[..., :3], 0, None) ** (1 / 2.2); p = p * .42 / max(.02, p.mean());   # 16-bit pictures load as linear light
+            img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0]; dep[y:y + h, x:x + w] = shell(d)[..., None]   # all rooms equally bright
         save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=93)
 if __name__ == "__main__":
     try: main()
