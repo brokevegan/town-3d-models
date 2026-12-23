@@ -1,0 +1,12 @@
+{
+ "id": "1798012328",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "r1",
+  "curly,afro,boxbraids",
+  "who=woman",
+  "turn=25,90,180",
+  "near=head"
+ ]
+}
