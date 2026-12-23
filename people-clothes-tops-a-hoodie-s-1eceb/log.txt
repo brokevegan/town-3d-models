@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 9, in <module>
+    from clothes import *
+ModuleNotFoundError: No module named 'clothes'
+
+Error: script failed, file: 'design/blender/people/clothes_tops.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
