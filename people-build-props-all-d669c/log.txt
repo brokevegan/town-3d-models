@@ -1,11 +1,61 @@
   prop:hoe: 402 / 129 / 54 triangles, 0.2 s
-  prop:brief: 504 / 82 / 22 triangles, 0.3 s
-   TOO MANY triangles: tomate 1 1596
-  prop:tomate: 1596 / 295 / 125 triangles, 1.6 s
-   TOO MANY triangles: tray 1 1503
-  prop:tray: 1503 / 296 / 126 triangles, 0.8 s
-written kB [59, 0]
-time 19.9
+  prop:brief: 593 / 82 / 17 triangles, 0.3 s
+  prop:tomate: 1395 / 296 / 124 triangles, 1.0 s
+  prop:apfel: 1234 / 296 / 125 triangles, 1.2 s
+  prop:pflaume: 1300 / 296 / 125 triangles, 0.9 s
+  prop:kirsche: 1478 / 295 / 125 triangles, 0.9 s
+  prop:kartoffel: 804 / 294 / 129 triangles, 0.9 s
+  prop:karotte: 1389 / 296 / 125 triangles, 0.8 s
+  prop:salat: 1412 / 296 / 126 triangles, 1.1 s
+  prop:kohl: 1046 / 295 / 96 triangles, 1.1 s
+  prop:mais: 1382 / 296 / 126 triangles, 0.9 s
+  prop:kuerbis: 507 / 134 / 49 triangles, 0.3 s
+  prop:pilz: 1427 / 295 / 125 triangles, 1.0 s
+  prop:beere: 1287 / 296 / 125 triangles, 1.0 s
+  prop:erdbeere: 1436 / 296 / 126 triangles, 1.0 s
+  prop:ei: 1318 / 296 / 126 triangles, 1.0 s
+  prop:weizen: 1142 / 132 / 74 triangles, 0.6 s
+  prop:hafer: 1184 / 96 / 74 triangles, 0.6 s
+  prop:sonnenblume: 1256 / 176 / 126 triangles, 0.6 s
+  prop:brot: 458 / 129 / 66 triangles, 0.3 s
+  prop:broetchen: 1148 / 296 / 125 triangles, 1.1 s
+  prop:brezel: 1483 / 295 / 125 triangles, 1.0 s
+  prop:hefezopf: 647 / 296 / 125 triangles, 2.0 s
+  prop:kuerbisbrot: 590 / 173 / 122 triangles, 0.4 s
+  prop:sonnenblumenbrot: 592 / 174 / 124 triangles, 0.4 s
+  prop:maisbrot: 488 / 151 / 96 triangles, 0.4 s
+  prop:vollkornbrot: 623 / 193 / 96 triangles, 0.4 s
+  prop:holzofenbrot: 550 / 213 / 109 triangles, 0.3 s
+  prop:haferkekse: 971 / 295 / 65 triangles, 0.7 s
+  prop:fladenbrot: 616 / 98 / 67 triangles, 0.3 s
+  prop:karottenkuchen: 996 / 199 / 123 triangles, 0.5 s
+  prop:erdbeerkuchen: 1429 / 151 / 107 triangles, 0.7 s
+  prop:kaesekuchen: 532 / 101 / 67 triangles, 0.2 s
+  prop:apfelkuchen: 1141 / 296 / 126 triangles, 1.2 s
+  prop:beerenkuchen: 1134 / 278 / 124 triangles, 1.0 s
+  prop:kirschtorte: 1152 / 271 / 125 triangles, 0.6 s
+  prop:eistorte: 911 / 244 / 125 triangles, 0.5 s
+  prop:kuchen: 762 / 139 / 105 triangles, 0.3 s
+  prop:pflaumenkuchen: 986 / 222 / 126 triangles, 0.7 s
+  prop:apfelstrudel: 770 / 294 / 126 triangles, 0.8 s
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 83, in <module>
+    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
+                                                                                           ~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 23, in build_parts
+    r = fn(B, q)
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py", line 284, in <lambda>
+    def deco(fn): THINGS[id] = (lambda q: fn(q, **kw), hold, turn, up, other, side); OWNER["prop:" + id] = "props_all"; PARTS["prop:" + id] = lambda B, q: part_of(B, id, q); return fn
+                                                                                                                                                           ~~~~~~~^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py", line 289, in part_of
+    fn, hold, turn, up, other, side = THINGS[id]; k = make(id, q); g = seat(hold, k, turn, side); meta = paint(k, q); g.update({"up": up} if up else {}, **({"with": other} if other else {})); V = np.array(k.v) * CM; k.v = list(V); B.bind = lambda P: (np.zeros((len(P), 4), int), np.tile([255, 0, 0, 0], (len(P), 1)))      # (nothing moves it but the hand)
+                                                                       ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py", line 213, in seat
+    R = G["hand" + s].T @ T; h = np.array(k.hand, float) * CM; m = dict(bone="hand" + s, at=r4(c - R @ h), turn=r4(rig.quat(R)), pose="hold_" + name, arms=arms, hand=r4(h))
+                                                                                                   ~~^~~
+ValueError: matmul: Input operand 1 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)
+
+Error: script failed, file: 'design/blender/people/build.py', exiting.
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
