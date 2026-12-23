@@ -1,0 +1,21 @@
+{
+ "id": "1798044433",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "sit",
+  "n=4",
+  "who=woman,man,kid,heavy,old",
+  "turn=30",
+  "px=220",
+  "out=e3",
+  "/",
+  "look",
+  "sit",
+  "n=4",
+  "who=woman,man",
+  "turn=0,90,180",
+  "px=200",
+  "out=e4"
+ ]
+}
