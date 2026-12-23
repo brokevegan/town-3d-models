@@ -1,0 +1,11 @@
+{
+ "id": "1798029249",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "check",
+  "trousers,chinos,shorts,cargo,leggings,joggers,wide,culottes,skirt,longskirt,pleated,overalls,pinafore",
+  "q=1,2,3",
+  "pose=idle,sit,walk@.1,walk@.6,run@.3",
+  "who=woman,man,child,heavy"
+ ]
+}
