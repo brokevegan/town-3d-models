@@ -27,10 +27,11 @@ def cells3(P, freq, seed=0):
 def tangent(v, n):
     t = v - n * (v * n).sum(1, keepdims=True); l = np.linalg.norm(t, axis=1, keepdims=True); return t / np.maximum(l, 1e-6)
 _a = np.linalg.qr(np.random.default_rng(12).normal(size=(3, 3)))[0].astype(F) # the grid of the noise is turned: along an axis it would show as a weave
-def strands(P, flow, width, length, seed=0, k=4):
+def strands(P, flow, width, length, seed=0, k=None):
     """Fur strands: fine noise smeared along the fur direction, 0..1. width/length may vary per point."""
     w = np.broadcast_to(np.asarray(width, F), (len(P),)); L = np.broadcast_to(np.asarray(length, F), (len(P),)); s = np.zeros(len(P), F)
     fr = 1 / np.median(w); L = L * (.65 + .7 * noise3(P, fr * .22, seed + 11)); side = tangent(np.stack([noise3(P, fr * .13, seed + 20 + i) for i in range(3)], 1) - .5, flow); flow = flow + side * .16 # no two locks run quite the same way
+    if k is None: k = int(np.clip(math.ceil(float(np.percentile(L / w, 80)) * .55), 3, 10)) # steps shorter than a strand is wide: otherwise it falls into beads, which look woven
     for j in range(-k, k + 1): s += noise3((P + flow * (L * j / (2 * k))[:, None]) @ _a, fr, seed)
     s /= 2 * k + 1; m, d = s.mean(), s.std(); return np.clip(0.5 + (s - m) / (d * 4.5), 0, 1)
 

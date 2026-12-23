@@ -40,6 +40,7 @@ def half_lowpoly(solid, tris):
         bm.to_mesh(o.data); bm.free()
     n = len(o.data.vertices); P = np.empty(n * 3, F); o.data.vertices.foreach_get("co", P); P = P.reshape(-1, 3); fine = sum(p.loop_total - 2 for p in o.data.polygons)
     w = solid.detail(P) if solid.detail else None
+    if w is not None: w = np.where(w < 0, 0, np.maximum(w, .42)) # the large plain parts must stay round in outline too; below 0: hidden under hair
     me = decimate(o, tris, w); P, T = tris_of(me); kill(o); bpy.data.meshes.remove(me)
     if solid.half: P[np.abs(P[:, 0]) < 0.0012, 0] = 0
     mid = P[:, 0] == 0 if solid.half else np.zeros(len(P), bool); P2 = solid.onto(P, 2, cap=0.004); P2[mid, 0] = 0

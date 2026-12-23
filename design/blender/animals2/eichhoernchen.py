@@ -25,9 +25,10 @@ def solids():
     fn, k = eye(s, H(.0245, .0042, .0138), .0057, H.d(.40, .14, .90), H.d(-.05, 1), slit=(1.14, .94), tilt=.05, lid=.13, k=.4); s.add(fn, "head", k, "head", H.d(-1)); finish_eyes(s)
     s.add(leaf(H(.006, .009, .0095), H(.001, .0385, .0150), H.d(-.5, 0, 1), .0098, .0038, cup=-.42, wmid=.35, base_w=.80), "earL", .003, "ear", H.d(-.1, 1, .15), soft=.002)
     s.disp(groove([H(.0510, -.0030), H(.0495, -.0082)], .0006, .0011)); s.disp(groove([H(.0490, -.0086, .0004), H(.0465, -.0108, .0040), H(.0410, -.0112, .0080)], .0007, .0011)); s.disp(groove([(.0465, .076, -.030), (.0500, .060, .004), (.0455, .034, .013)], .0040, .0024))
-    floor(s, .0009); s.detail = lambda P: np.clip(ss(.055, .066, P[:, 2]) * ss(.08, .09, P[:, 1]) + .6 * ss(.016, .007, P[:, 1]), 0, 1)
+    floor(s, .0009); s.detail = lambda P: np.where(near_tail(P), -1, np.clip(ss(.055, .066, P[:, 2]) * ss(.08, .09, P[:, 1]) + .6 * ss(.016, .007, P[:, 1]), 0, 1))
     s.grid = (axis(-.004, .056, .0019, [(-.004, .028, .0010)]), axis(-.004, .272, .0022, [(-.004, .010, .0009), (.088, .128, .0010)]), axis(-.172, .126, .0021, [(.072, .122, .0009), (-.018, .006, .0012)])); return [s]
 _TQ = np.array(TAIL, dtype=F)
+def near_tail(P): d, t = seg_dist(P * V(0, 1, 1), _TQ); return (d < .026) & (t > .12)
 def tailw(Q):
     d, t = seg_dist(Q, _TQ); w2 = ss(.22, .42, t); w3 = ss(.50, .68, t); return dict(tail1=1 - w2, tail2=w2 * (1 - w3), tail3=w2 * w3)
 def chart(q, reg):
@@ -50,13 +51,13 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; q = np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - H.o; return np.select([r == n["ear"], (q @ H.f) > .040], [3, 1], 2)
 _g = [.05, .4, .5, .75]
 VARIANTS = {
-    "fuchsrot": dict(lid="#74402A", c=["#844A2C", "#F2E6D2", "#F2E6D2", "#62301C", "#A86C42"], f=["#1A0F0A", "#3A2420", "#2A1A14", "#B98468"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
-    "dunkelbraun": dict(lid="#452E22", c=["#4E3426", "#EFE4D4", "#EFE4D4", "#2E1E17", "#7A5238"], f=["#1A0F0A", "#2E201C", "#1E1412", "#8A6A5A"], rag=.5, soft=.10, fuzz=.7, gloss=_g),
-    "schwarz": dict(lid="#2A2422", c=["#27211F", "#E9E0D2", "#E9E0D2", "#171313", "#4A3A32"], f=["#1A0F0A", "#241C1A", "#15100F", "#6A544A"], rag=.5, soft=.10, fuzz=.6, gloss=_g),
+    "fuchsrot": dict(lid="#74402A", c=["#844A2C", "#F2E6D2", "#F2E6D2", "#62301C", "#A86C42"], f=["#1A0F0A", "#3A2420", "#2A1A14", "#B98468"], rag=.35, soft=.18, fuzz=.7, gloss=_g),
+    "dunkelbraun": dict(lid="#452E22", c=["#4E3426", "#EFE4D4", "#EFE4D4", "#2E1E17", "#7A5238"], f=["#1A0F0A", "#2E201C", "#1E1412", "#8A6A5A"], rag=.35, soft=.18, fuzz=.7, gloss=_g),
+    "schwarz": dict(lid="#2A2422", c=["#27211F", "#E9E0D2", "#E9E0D2", "#171313", "#4A3A32"], f=["#1A0F0A", "#241C1A", "#15100F", "#6A544A"], rag=.35, soft=.18, fuzz=.6, gloss=_g),
 }
 LOOK = ["side", "front", "back", "q", "head", "headf", "headq", "q@dunkelbraun", "clay_side", "foot", "lod1", "lod2"]
 def coat(var, v):
-    P = v.p; ax = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1); x, y, z = ax.T; q = ax - H.o; t, u = q @ H.f, q @ H.u; hd = v.r("head", "nose"); tl = v.r("tail"); lg = v.r("fleg", "hleg", "paw"); belly = np.maximum.reduce([ss(.040, .030, y) * (1 - lg) * (1 - tl), ss(.055, .064, z + .10 * (.075 - y)) * ss(.088, .076, y) * (1 - hd) * ss(.021, .015, x) * (1 - lg), hd * ss(-.0085, -.0125, u) * ss(.046, .036, t)])
+    P = v.p; ax = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1); x, y, z = ax.T; q = ax - H.o; t, u = q @ H.f, q @ H.u; hd = v.r("head", "nose"); tl = v.r("tail"); lg = v.r("fleg", "hleg", "paw"); belly = np.maximum.reduce([ss(.040, .030, y) * (1 - lg) * (1 - tl), ss(.050, .062, z + .10 * (.075 - y)) * (1 - hd) * ss(1.25, .60, np.hypot(x / .0195, (y - .050) / .040)) * (1 - lg), hd * ss(-.0085, -.0125, u) * ss(.046, .036, t)])
     return np.stack([np.clip(belly, 0, 1), 0 * y, np.clip(.45 * ss(.095, .108, y) * (1 - hd) * (1 - tl) + .55 * v.r("ear") + .30 * v.r("paw") + .30 * tl * ss(.13, .08, y), 0, 1), .75 * tl], 1)
 def locks():
     bn = lambda k: "tail1" if k < 2.2 else "tail2" if k < 4.2 else "tail3"; LEN = lambda k, ph: (.030 + .020 * math.sin(math.pi * min(k / 7.4, 1)) ** .8) * (.80 + .20 * math.cos(ph)); WID = lambda k: .021 + .010 * math.sin(math.pi * min(k / 7, 1)) # fullest in the middle
