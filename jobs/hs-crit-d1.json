@@ -1,0 +1,17 @@
+{
+ "id": "1798046517",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "see=dress",
+  "name=wear",
+  "mullet+jacket:puffer",
+  "mullet+jacket:blazer",
+  "bob+jacket:raincoat",
+  "bluntbob+jacket:coat",
+  "curtain+jacket:denim",
+  "perm+jacket:bomber",
+  "who=tall,heavy,child",
+  "turn=35,150",
+  "near=bust"
+ ]
+}
