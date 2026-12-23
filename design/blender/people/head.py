@@ -98,6 +98,7 @@ class Net:
         for _ in range(6): lip = np.maximum(lip * .5 + np.array([lip[j].mean() for j in nb]) * .5, hard * .8)
         k = [i for i in s.nb if .02 < y[i] < .30 and abs(x[i]) < .25 and z[i] > .12 and lip[i] < .05]; f = lambda x, y: np.column_stack([np.ones(len(x)), x * x, x ** 4, y, y * y, x * x * y]); a = np.linalg.lstsq(f(x[k], y[k]), z[k], rcond=None)[0]; g = f(np.clip(x, -.25, .25), np.clip(y, 0, .32)) @ a; h = y - s.mouth_y
         D[:, 2] -= lip * np.maximum(0, z - g - .003) * .80; D[:, 0] -= x * .10 * lip * (np.abs(x) < .2); D[:, 1] -= h * .14 * lip      # lips
+        fr = np.clip((z - .16) / .10, 0, 1) * (sk | (lip > .3)); D[:, 2] -= .011 * np.exp(-(x / .115) ** 2 - ((y - .160) / .062) ** 2) * fr; D[:, 2] += .013 * np.exp(-(x / .085) ** 2 - ((y - .045) / .050) ** 2) * fr      # no muzzle: the mouth goes back, the chin a little forward
         Y = X + D; m = np.exp(-((np.abs(x) - .035) / .035) ** 2 - ((y - .250) / .022) ** 2) * (z > .26) * (lip < .3) * sk
         for _ in range(6): A = np.array([Y[j].mean(axis=0) for j in nb]); Y += (A - Y) * (m * .5)[:, None]      # softer nostrils
         return Y - X
@@ -174,7 +175,7 @@ class Net:
         ri = nose[(nose[:, 1] > s.eye_c[0][1] + .02) & (nose[:, 1] < s.eye_c[0][1] + .2)]; s.brow_y = float(s.eye_c[0][1] + .104)
         z = lambda y: np.interp(y, [v for v, _ in sorted((v[1], v[2]) for v in nose)], [v for _, v in sorted((v[1], v[2]) for v in nose)]); s.zfront = z
 NET = Net(); X0 = NET.X0
-TEETH = np.array([0, 0, .052])
+TEETH = np.array([0, 0, .044])
 class Smile:
     """Smiles shaped by hand. The whole line of the lips takes part in one shallow curve: the corners move about twice as far outwards as up,
     round the teeth, and the cheeks, the fold beside the nose and the lower lids go with them. The upper lids stay where they are."""
