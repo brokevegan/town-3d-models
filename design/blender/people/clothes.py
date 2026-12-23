@@ -47,8 +47,8 @@ def shirt(B, q):
     opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "collar"], covers=["waist"]))
     if q > 1: return m, opt
     # collar: a stand round the neck and two leaves folded over it
-    n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
-    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
+    n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); flat = lambda a: smooth(1.6, 2.3, fr(a)) * (B.neck(2.0)[1] - B.neck(a)[1]); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
+    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, flat(a) + h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
     ys = np.linspace(B.neck(0, .0)[1], up(3.08) - .085, 14 if q == 0 else 7); P, N = zip(*[on_front(B, m, y, 0, .002) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
@@ -61,9 +61,10 @@ def shirt(B, q):
 @part("bottom:jeans")
 def jeans(B, q):
     """Straight jeans with a waistband, back pockets and turned hems."""
-    T = [2.90, 3.04, 3.20, 3.36, 3.46] if q < 3 else [2.90, 3.40]; L = [2.66, 2.36, 2.06, 1.84, 1.66, 1.46, 1.16, .84, .54, .34, .24] if q < 2 else [2.5, 1.95, 1.66, 1.2, .3] if q < 3 else [1.66, .3]
+    T = [2.90, 3.04, 3.20, 3.36, 3.46] if q < 3 else [2.90, 3.40]; L = [2.66, 2.36, 2.06, 1.84, 1.66, 1.46, 1.16, .84, .54, .36, .26] if q < 2 else [2.5, 1.95, 1.66, 1.2, .3] if q < 3 else [1.66, .3]
     m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .098, smooth(1.9, .4, y)), slot="bottom", drape=0, crotch=2.84)
     if q == 0: m = m.subdiv(); m.even_weights(1)
+    m.map(lambda p: p + V3(0, .100 * smooth(-.06, .20, p[2]) * smooth(.62, .26, p[1]), .012 * smooth(.6, .3, p[1])))      # the hem lies on the shoe: higher in front, lower at the heel
     B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.10 and a[2] == "torso" else a[2]))
     if q < 2: m.hem(.016, .05)
     if q == 0:

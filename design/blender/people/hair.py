@@ -109,8 +109,8 @@ def F(v): return v if callable(v) else (lambda t: v)
 @style("shoulder")
 def shoulder(H, q):
     """Example of long hair: a side parting, combed to both sides and back from the crown, ending on the shoulders."""
-    r = H.r; ln = hairline(); H.under(ln, tone=.80); H.meta["noears"] = 1; m = [1.0, .42, .5, .4][q]; k_ = [1, 1.75, 1.5, 1.6][q]; wd = lambda w: (lambda t: w * k_ * lerp(.80, 1, smooth(0, .25, t)) * lerp(1, .55, smooth(.70, 1, t))); px = .15
-    end = lambda t: lerp(-.46, -.36, smooth(2.9, 2.0, abs(t))) if abs(t) > 1.9 else lerp(-.27, -.44, smooth(1.5, 1.05, abs(t)))
+    r = H.r; ln = hairline(); H.under(ln, tone=.80); H.meta["noears"] = 1; m = [1.0, .42, .5, .4][q]; k_ = [1, 1.75, 1.5, 1.6][q]; wd = lambda w: (lambda t: w * k_ * lerp(.80, 1, smooth(0, .25, t)) * lerp(1, .42, smooth(.66, 1, t))); px = .15
+    end = lambda t: lerp(-.46, -.36, smooth(2.9, 2.0, abs(t))) if abs(t) > 1.9 else lerp(-.27, -.33, smooth(1.5, 1.05, abs(t)))
     for y, c, lift, tn in ((.22, 15, .022, .66), (.40, 17, .034, .72)):     # the nape, hidden but dense
         for i in range(int(c * m)): t = pi + lerp(-1.45, 1.45, (i + r.uniform(.2, .8)) / int(c * m)); H.card(H.drop([H.B.on_head(t, max(y, ln(t) + .03), .008)], end(wrap(t)) + r.uniform(-.05, .06), lift, close=.8), wd(.150), tone=tn, fine=False)
     c = int(24 * m)
@@ -122,7 +122,7 @@ def shoulder(H, q):
                 H.card(H.drop(P, end(min(a, 3.1)) + r.uniform(-.09, .07), lift, close=lerp(.10, .60, smooth(1.4, 2.4, a)), drift=lerp(.50, 0, smooth(1.1, 1.9, a)), curl=.035), wd(.125), tone=tn * r.uniform(.90, 1.06), fine=fine)
     if q == 0:
         for sd in (1, -1):     # a few loose strands by the face
-            for i in range(6): t1 = sd * r.uniform(.90, 1.1); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .078, rise=.5, bulge=.015, sway=sd * .16), r.uniform(-.33, -.12), .070, close=.10, drift=.40), .085, "wisp", 1.10)
+            for i in range(6): t1 = sd * r.uniform(.90, 1.1); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .066, rise=.6, bulge=.004, sway=sd * .08), r.uniform(-.33, -.12), .060, close=.10, drift=.40), .085, "wisp", 1.10)
         H.fringe(ln, lambda t: (.9 * (1 if t > .16 else -1), -.55, 0))
 
 @style("side")
@@ -137,7 +137,7 @@ def side(H, q):
     c = int([15, 9, 7, 5][q])
     for lift, tn, sh in ((.030, .90, 0), (.044, 1.0, .5), (.056, 1.07, .25)):
         for i in range(c):
-            k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.272, -.300, k); fr = 1 - smooth(0, .55, k); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift * lerp(1, 1.15, fr), start=.012, rise=.32, bulge=.026 * fr, sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
+            k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); z = lerp(.255, -.300, k); fr = 1 - smooth(0, .55, k); lift_ = lift * lerp(.55, 1, smooth(0, .22, k)) * lerp(1, .75, smooth(.6, 1, k)); root = H.parting(px + .005, z); H.card(H.over(root, (-lerp(.92, 2.55, k), lerp(.70, .56, k) + r.uniform(-.03, .03)), lift_, start=.010, rise=.32, bulge=.024 * fr * smooth(0, .15, k), sway=.12 * fr), w(.140), "short", tn * r.uniform(.94, 1.05))
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .012, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .55, rise=.5), w(.130), "short", tn * r.uniform(.92, 1.02))
     if q == 0: H.fringe(ln, lambda t: (-.9, .30, .1) if abs(t) < .62 else (0, -.62, -.62), a=1.12, n=60, tone=.92)
 

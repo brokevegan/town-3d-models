@@ -83,7 +83,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.86, .95, .92] - [0, 0, .014]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.76, .94, .90] - [0, 0, .016]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         D = mh.delta(tweak); k = mh.BU * mh.HU / HEAD_K; X = D[s.src] * k; e = [np.tile(D[i].mean(axis=0) * k, (len(s.balls[0]), 1)) for i in s.eye_src]
@@ -96,7 +96,7 @@ class Net:
     def flat_ears(s):
         """Ears pressed against the head, for hair and hats that cover them."""
         D_ = np.zeros_like(s.X0); E = np.array(sorted(s.ears)); ed = [i for i in E if any(j not in s.ears for j in s.nb[i])]; A = np.abs(X0[ed])
-        for i in E: w = 1 / (np.linalg.norm(A[:, 1:] - np.abs(X0[i, 1:]), axis=1) + .004) ** 3; r = (A[:, 0] * w).sum() / w.sum() - .006; D_[i, 0] = -np.sign(X0[i, 0]) * (abs(X0[i, 0]) - r) if i not in ed else 0
+        for i in E: w = 1 / (np.linalg.norm(A[:, 1:] - np.abs(X0[i, 1:]), axis=1) + .004) ** 3; r = (A[:, 0] * w).sum() / w.sum(); d = abs(X0[i, 0]) - r; k = min(1, max(0, (d - .010) / .025)); D_[i, 0] = -np.sign(X0[i, 0]) * (d + .006) * k * k * (3 - 2 * k) if i not in ed else 0      # what hardly stands out (the skin before the ear) stays
         return D_
     def blink(s, k):
         """Closes eye k completely, also when it is larger than a real one, and keeps the lid outside the ball."""
