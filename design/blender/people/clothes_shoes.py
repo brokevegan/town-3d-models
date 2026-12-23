@@ -10,6 +10,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
 from headgear_all import slim, count, BUDGET, leaf, orient, FAR, cover, skin_points
+import clothes_bottoms      # the real trousers: shafts are made to fit under them (trouser_legs)
 from math import pi
 TAU = 2 * pi
 TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .130), (.60, .160), (.73, .170), (.84, .159), (.92, .132), (.96, .098), (.985, .059), (.996, .029), (1, 0)],
@@ -158,7 +159,7 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
 _LEGS = {}
 def trouser_legs(B, q):
     """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
-    if q not in _LEGS: import clothes_bottoms; _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers")]
+    if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers")]
     return _LEGS[q]
 def under(B, q, m, gap=.014, free=False, least=.022):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
