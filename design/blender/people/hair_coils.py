@@ -65,8 +65,8 @@ class Coils(Hair):
         def f(d): c = np.sort(np.arccos(np.clip(D @ d, -1, 1)) - w * .6)[:2]; return min(1, (c[1] - c[0]) * math.sqrt(n) * .42) ** sharp - .5
         return f
     # ---- the volume
-    def shell(s, line, lift, n=(24, 12), ov=0.0, bump=None, kind="coil", tone=.86, tile=.055, round_=.40, u=(.36, .64), radial=False, shade=None, slit=None, reg="under", flow=0):
-        """flow: the strands run from the crown down to the hairline, with so many partings between them (short, brushed hair); 0: they run across, for curls.
+    def shell(s, line, lift, n=(24, 12), ov=0.0, bump=None, kind="coil", tone=.86, tile=.055, round_=.40, u=(.36, .64), radial=False, shade=None, slit=None, reg="under", flow=False):
+        """flow: the strands run from the crown down to the hairline (short, brushed hair) and not across (curls).
         lift(t, ph): thickness; ov(t): how far (angle) it hangs over the hairline; bump(direction): added to the thickness;
         shade(t, ph): tone of a face; slit: (half width, how far back -1…1) opens the volume along the middle, so that a parting shows the skin."""
         n = n[min(s.q, len(n) - 1)]; B = s.B; E = s.rim(line); ov = F(ov); lf = lift if callable(lift) else (lambda t, ph: lift); u0, u1 = sheets.STRIPS[kind if kind in sheets.STRIPS else kind + "0"]; a, b = lerp(u0, u1, u[0]), lerp(u0, u1, u[1])
@@ -79,7 +79,7 @@ class Coils(Hair):
                 x, t = square(i, j, n); P[i, j] = (x, t); ph = (E(t) + ov(t)) * x; I[i, j] = s._v(at(t, ph, thick(t, ph) + (.006 if x < .999 or ov(t) > .02 else .003)), B)
                 if slit and i * 2 == n and j * 2 / n - 1 > slit[1]: p = s.m.v[I[i, j]].copy(); s.m.v[I[i, j]] = p - V3(slit[0], .006, 0); J_[i, j] = s._v(p + V3(slit[0], -.006, 0), B)      # the right side of the parting has points of its own
         L = tile * 12; wave = lambda v: .33 + .42 * abs((v / .42) % 2 - 1); h = 1.35 / n
-        if flow: tri = lambda v: abs((v / pi * flow) % 2 - 1); uv_ = lambda c, h, L: (lerp(a, b, lerp(.5, tri(P[c][1]), smooth(.15, .45, P[c][0]))), lerp(.30, .955, P[c][0] ** 1.3) - .05 * (P[c][0] > .99) * (sum(c) % 2))
+        if flow: uv_ = lambda c, h, L: (lerp(a, b, lerp(.5, float((c[1] if abs(c[0] - n / 2) >= abs(c[1] - n / 2) else c[0]) % 2), smooth(.05, .45, P[c][0]))), lerp(.30, .955, P[c][0] ** 1.3) - .05 * (P[c][0] > .99) * (sum(c) % 2))      # along the lines of the net, which run outwards from the crown
         for i in range(n):
             for j in range(n):
                 f = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
@@ -133,14 +133,30 @@ class Coils(Hair):
             for k in range(arc if closed else arc - 1): j = (k + 1) % arc; s._face((R[i][k], R[i][j], R[i + 1][j], R[i + 1][k]), [(U[k], g(i)), (U[k + 1], g(i)), (U[k + 1], g(i + 1)), (U[k], g(i + 1))], T(i / n), slot=slot, reg=reg)
         if cap: c = s._v(Q[-1] + fr[-1][0] * (r(1)[1] if isinstance(r(1), tuple) else r(1)) * .9, s.B, n=fr[-1][0]); bone and s.m.w.__setitem__(c, bone(Q[-1])); [s._face((R[-1][k], R[-1][(k + 1) % arc], c), [(U[k], v[1]), (U[k + 1], v[1]), ((U[k] + U[k + 1]) / 2, v[1])], T(1) * .9, slot=slot, reg=reg) for k in range(arc if closed else arc - 1)]
         return R
-    WHORL = staticmethod(table([(0, .34, .15, .34), (.25, .48, .27, .30), (.6, .58, .31, .16), (.85, .66, .24, .08), (1, .80, .08, .16)]))      # along the winding: how far out, how wide (half), how high, all as shares of its radius
-    def whorl(s, c, n, r, seg, turns=1.2, hand=1, start=0.0, tone=1.0, reg="", far=.0):
+    WHORL = staticmethod(table([(0, .20, .18, .36), (.25, .38, .32, .32), (.6, .50, .40, .16), (.85, .62, .30, .08), (1, .82, .12, .18)]))      # along the winding: how far out, how wide (half), how high, all as shares of its radius
+    def whorl(s, c, n, r, seg, turns=1.2, hand=1, start=0.0, tone=1.0, reg="", kind="curly"):
         """A small curl seen from above: a ribbon wound outwards round c, its light made round by the directions of its points; the middle is dark, the end lies free."""
-        x_ = unit(np.cross(n, V3(.31, .22, .93))); y_ = np.cross(n, x_); a, b = s._strip("straight"); a, b = lerp(a, b, .14), lerp(a, b, .86); R = []; i0 = len(s.m.v); s.pts.append(c)
+        x_ = unit(np.cross(n, V3(.31, .22, .93))); y_ = np.cross(n, x_); a, b = s._strip(kind); a, b = lerp(a, b, .02), lerp(a, b, .98); R = []; i0 = len(s.m.v); s.pts.append(c)
         for i in range(seg + 1):
             k = i / seg; o, w, h = s.WHORL(k); t = start + hand * TAU * turns * k; d = x_ * math.cos(t) + y_ * math.sin(t); R.append((s._v(c + d * r * (o - w) + n * r * (h + .10), s.B, n=unit(n - d * .55)), s._v(c + d * r * (o + w) + n * r * (h - .14), s.B, n=unit(n * .62 + d * .9)))); s.dark[R[-1][0]] = lerp(.92, .30, smooth(0, .75, k)); s.dark[R[-1][1]] = lerp(.34, .10, k)
         for i in range(seg): v = lambda j: lerp(.10, .97, j / seg); s._face((R[i][0], R[i][1], R[i + 1][1], R[i + 1][0]), [(a, v(i)), (b, v(i)), (b, v(i + 1)), (a, v(i + 1))], tone, reg=reg)
         s.hold(i0, c)
+    def scale(s, p, n, d, long, wide, tone=1.0, stand=(-.12, .20), kind="coil", part=None, reg=""):
+        """A short coil lying on the volume at p in direction d: two triangles with a piece of the coil picture; its root dives in, its end stands off a little."""
+        d = unit(d - n * np.dot(d, n)); sd = np.cross(d, n); a, b = s._strip(kind); v0, v1 = part or [(.72, .985), (.36, .62), (.54, .80)][int(s.r.integers(3))]; i0 = len(s.m.v); u = unit(n - d * .25); e = unit(n + d * .45); a, b = (b, a) if s.r.random() < .5 else (a, b)
+        I = [s._v(p + d * long * k + sd * wide * j + n * long * h, s.B, n=unit(m + sd * j * .8)) for k, j, h, m in ((-.5, -.5, stand[0], u), (-.5, .5, stand[0], u), (.5, .5, stand[1], e), (.5, -.5, stand[1], e))]; s.dark.update({I[0]: .72, I[1]: .72, I[2]: .06, I[3]: .06}); s.hold(i0, p); s._face(I, [(a, v0), (b, v0), (b, v1), (a, v1)], tone, reg=reg)
+    def scales(s, k, long, wide, lo=0.0, hi=1.0, lean=.5, most=lambda t, x, ph: True, tone=(.86, 1.12), size=lambda t, x: 1.0, **o):
+        """k (level 0, level 1) of them spread over the volume; lean: how much they follow the fall of the hair."""
+        g = s.r; q = min(s.q, 1); long, wide = [x[q] if isinstance(x, tuple) else x for x in (long, wide)]
+        for t, ph, x in s.spots(k[q], lo, hi, .6):
+            if most(wrap(t), x, ph): m = size(wrap(t), x); s.scale(s.at(t, ph, s.vol(t, ph)), s.nrm(t, ph), s.flow(t, ph) * lean + unit(g.normal(0, 1, 3)), long * m * g.uniform(.8, 1.2), wide * m * g.uniform(.85, 1.2), g.uniform(*tone), **o)
+    def locks(s, k, long, wide, lo=0.0, hi=1.0, kind="curly", tone=(.86, 1.04), wild=.5, lift=(-.012, .012, .004), most=lambda t, x, ph: True):
+        """k locks of painted curls lying on the volume and falling from the crown."""
+        g = s.r; q = min(s.q, 1); n = 2
+        for t, ph, x in s.spots(k[q], lo, hi, .4):
+            if not most(wrap(t), x, ph): continue
+            i0 = len(s.m.v); s.card(s.lay(s._on(s.dir(t, ph), 0), s.flow(t, ph, g.uniform(-wild, wild)), g.uniform(*long) * lerp(1, .7, smooth(.7, 1, x)), lift, 6), lambda k_: (wide[q] if isinstance(wide, tuple) else wide) * lerp(.8, 1, smooth(0, .3, k_)), kind, round(g.uniform(*tone), 2), fine=False)
+            for j in range(i0, len(s.m.v), n): c = (s.m.v[j] + s.m.v[j + 1]) / 2; s.held.update({j: c, j + 1: c})
     def nrm(s, t, ph):
         """The direction in which the volume looks."""
         e = .05; f = lambda t, ph: s.at(t, ph, s.vol(t, ph)); n = np.cross(f(t, ph + e) - f(t, max(.01, ph - e)), f(t + e / max(.2, math.sin(ph)), ph) - f(t - e / max(.2, math.sin(ph)), ph)); n = unit(n); return n if np.dot(n, s.dir(t, ph)) > 0 else -n
@@ -235,11 +251,11 @@ CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp
 def curly(H, q, id):
     """A mop of loose corkscrew curls that fall from the crown to all sides and into the forehead; ears free."""
     r = H.r; b = H.lobes(40, 4); H.shell(CURLY["line"], CURLY["lift"], n=(14, 9), ov=CURLY["ov"], bump=lambda d: .035 * b(d), kind="curly", tone=.62, tile=.10, u=(.26, .74)); H.smooth_normals(.3)
-    H.cover((26, 62), (.080, .105), lo=0, hi=.45 if q == 0 else .86, up=.15, tilt=.7)
-    fr = (12, 8)[q]; P_ = [(t, ph, x) for t, ph, x in H.spots((56, 20)[q], .34 if q == 0 else .74, 1.03, .3)] + [(lerp(-.92, .92, (i + R_(r, .2, .8)) / fr), None, .74 if i % 2 else .90) for i in range(fr)]
+    H.locks((60, 50), (.26, .36), (.13, .16), lo=.02, hi=.95); H.cover((14, 16), (.085, .10), lo=0, hi=.6, up=.2, tilt=.7, seg=(7, 5))
+    fr = (12, 8)[q]; P_ = [(t, ph, x) for t, ph, x in H.spots((48, 18)[q], .20, 1.03, .3)] + [(lerp(-.92, .92, (i + R_(r, .2, .8)) / fr), None, .74 if i % 2 else .90) for i in range(fr)]
     for t, ph, x in P_:
-        ph = H.E(t) * x if ph is None else ph; a = abs(wrap(t)); low = smooth(.70, .98, x); l = R_(r, .22, .32) * lerp(1, .66, low) * (.75 if 1.05 < a < 2.05 and x > .7 else 1); rr = (.050, .060)[q] * R_(r, .85, 1.18) * lerp(1, .85, low)
-        P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.55, .55)), l, (-rr * .4, rr * .7, rr * R_(r, .5, 1.5)), 6); tn = l / (.150 * R_(r, .88, 1.15)); H.ringlet(P, rr, .150 * .78, tn, r.uniform(0, TAU), 1 if r.random() < .5 else -1, seg=(8, 5)[q], tone=R_(r, .88, 1.12), tip=.25, out=.25, round_=.55, shade=.75)
+        ph = H.E(t) * x if ph is None else ph; a = abs(wrap(t)); low = smooth(.70, .98, x); l = R_(r, .22, .32) * lerp(1, .66, low) * (.75 if 1.05 < a < 2.05 and x > .7 else 1); rr = (.052, .060)[q] * R_(r, .85, 1.18) * lerp(1, .85, low)
+        P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.55, .55)), l, (-rr * .4, rr * .7, rr * R_(r, .5, 1.5)), 6); tn = l / (.150 * R_(r, .88, 1.15)); H.ringlet(P, rr, .150 * .86, tn, r.uniform(0, TAU), 1 if r.random() < .5 else -1, seg=(8, 5)[q], tone=R_(r, .92, 1.14), tip=.25, out=.25, round_=.55, shade=.75)
 
 # ---------- small coils ----------
 def ball_lift(H, c, ax, least=.05, n=2.0):
@@ -262,22 +278,22 @@ AFRO = dict(line=hairline(burn=.44, ear=.64, back=.14), ov=lambda t: lerp(.12, .
 def afro(H, q, id):
     """Round and full, of many small coils that gather in soft clumps; an airy edge."""
     b = H.lobes(48, 7, .6); H.shell(AFRO["line"], afro_shape(H), n=(16, 11), ov=AFRO["ov"], bump=lambda d: .050 * b(d), radial=True, tone=.60, tile=.040, round_=.45); H.smooth_normals(.2); H.ao = .09
-    H.cover((168, 96), (.098, .128), up=.02, hi=1.0, rim=(15, 9), rima=1.15, rimr=.72); H.rimtufts((22, 10), .07, .060, a=1.0, sink=.45, x=1.0)
-    q == 0 and springs(H, [(t, ph) for t, ph, x in H.spots(34, 0, .95, .5)], .026, .105, .040, sink=-.03)
+    H.scales((430, 230), (.150, .200), (.085, .115)); H.cover((60, 24), (.085, .110), up=.12, rim=(13, 8), rima=1.15, rimr=.72, seg=(7, 5)); H.rimtufts((20, 10), .07, .060, a=1.0, sink=.45, x=1.0)
+    q == 0 and springs(H, [(t, ph) for t, ph, x in H.spots(24, 0, .95, .5)], .026, .105, .040, sink=-.02)
 COILY = dict(line=hairline(burn=.46, ear=.64, back=.13), lift=lambda t, ph: lerp(.074, .036, smooth(.5, 1.6, ph)) + .022 * nape(t, ph))
 @coils("coily", far=lambda H, q, id: lumps(H, q, COILY["line"], lambda t, ph: COILY["lift"](t, ph) + .020, .03, .020, seed=5, k=(34, 14)))
 def coily(H, q, id):
     """Short and close: dense little coils over the whole head, a shade higher on top."""
-    b = H.lobes(80, 5, .6); H.shell(COILY["line"], COILY["lift"], n=(14, 9), ov=.03, bump=lambda d: .016 * b(d), tone=.60, tile=.034, round_=.5); H.smooth_normals(.2); H.ao = .07
-    H.cover((176, 92), (.064, .088), up=.06, size=lambda t, x: lerp(1, .78, smooth(.75, 1, x)), rim=(16, 9), rimr=.72); H.rimtufts((22, 10), .055, .055, a=1.0, sink=.45)
+    b = H.lobes(80, 5, .6); H.shell(COILY["line"], COILY["lift"], n=(14, 9), ov=.03, bump=lambda d: .016 * b(d), tone=.60, tile=.034, round_=.5); H.smooth_normals(.2); H.ao = .07; sz = lambda t, x: lerp(1, .78, smooth(.75, 1, x))
+    H.scales((300, 180), (.105, .135), (.060, .080), size=sz); H.cover((70, 24), (.060, .080), up=.12, size=sz, rim=(15, 9), rimr=.72, seg=(6, 5)); H.rimtufts((20, 10), .055, .055, a=1.0, sink=.45)
 TOP = dict(line=hairline(burn=.46, ear=.64, back=.12))
 def top_shape(H, more=0.0):
     f = ball_lift(H, V3(0, .02, -.030), V3(.330, .570, .392), .026, 5.5); return lambda t, ph: lerp(f(t, ph), .026, smooth(1.08, 1.62, ph)) + .030 * nape(t, ph) + more * smooth(1.5, 1.0, ph)
 @coils("hightop", far=lambda H, q, id: lumps(H, q, TOP["line"], top_shape(H, .014), 0, .013, seed=8, radial=True))
 def hightop(H, q, id):
     """Sides and back cut close, on top a high block of coils with a flat top and soft edges, a touch higher at the front."""
-    up_ = lambda t: lerp(1.25, 1.02, smooth(.7, 1.3, abs(wrap(t)))); H.shell(TOP["line"], top_shape(H), n=(18, 12), kind="short", radial=True, tone=.90, round_=.16, flow=16, u=(.16, .84), shade=lambda t, ph: lerp(.62, 1, smooth(-.10, .10, ph - up_(t)))); H.smooth_normals(.15); H.ao = .07
-    H.cover((150, 84), (.064, .086), up=.02, tilt=.45, most=lambda t, x, ph: ph < up_(t), rim=(14, 8), rima=.86, rimr=.8); H.rimtufts((18, 8), .055, .055, a=.80, sink=.45)
+    up_ = lambda t: lerp(1.25, 1.02, smooth(.7, 1.3, abs(wrap(t)))); H.shell(TOP["line"], top_shape(H), n=(18, 12), kind="short", radial=True, tone=.90, round_=.16, flow=True, u=(.16, .84), shade=lambda t, ph: lerp(.66, 1, smooth(-.10, .14, ph - up_(t)))); H.smooth_normals(.15); H.ao = .07
+    H.scales((520, 300), (.105, .140), (.060, .082), most=lambda t, x, ph: ph < up_(t) + .02); H.cover((120, 50), (.060, .080), up=.12, tilt=.45, most=lambda t, x, ph: ph < up_(t), rim=(14, 8), rima=.86, rimr=.8, seg=(6, 5)); H.rimtufts((18, 8), .055, .055, a=.80, sink=.45)
 
 # ---------- twists, locs, plaits ----------
 @coils("twists", far=lambda H, q, id: lumps(H, q, hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .095, .02, .042, seed=6, dark=.6))
