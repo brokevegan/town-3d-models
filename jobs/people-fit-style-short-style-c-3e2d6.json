@@ -1,0 +1,31 @@
+{
+ "id": "1798021026",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "style:short",
+  "style:crop",
+  "style:buzz",
+  "style:fade",
+  "style:side",
+  "style:slick",
+  "style:quiff",
+  "style:spiky",
+  "style:messy",
+  "style:curtain",
+  "style:bangs",
+  "style:undercut",
+  "style:mullet",
+  "style:receding",
+  "style:ring",
+  "style:pixie",
+  "style:bob",
+  "style:bluntbob",
+  "style:perm",
+  "hat:helmet",
+  "hat:party",
+  "hat:hijab",
+  "hat:beanie",
+  "hat:cap",
+  "hat:hood"
+ ]
+}
