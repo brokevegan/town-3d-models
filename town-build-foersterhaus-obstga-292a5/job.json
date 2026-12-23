@@ -1,8 +1,8 @@
 {
  "name": "town-build-foersterhaus-obstga-292a5",
- "id": "1797994235",
+ "id": "1797994412",
  "exit": 0,
- "seconds": 27,
+ "seconds": 15,
  "files": [
   "design/blender/town/heads/foersterhaus.json",
   "js/town/assets/town/schafweide.bin",
