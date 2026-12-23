@@ -92,7 +92,7 @@ def curve(Q, Y, m0=None, m1=None):
 
 # ---------- the pose that everything once starts from: the lead's idle at its beginning ----------
 BASE = dict(hips=(.070, 0, .012), hipsR=(-.030, .04, .050), spine=(.020, -.02, -.040), chest=(-.035, -.015, -.028), neck=(.075, 0, .012), head=(-.030, .03, .008), tail=(0, 0, 0),
-            armL=hung(.08, .15, .32), armR=hung(.12, .15, .36), footL=foot(-.075, -.02, .13), footR=foot(-.02, .15, .30))
+            armL=hung(.05, .15, .27, wrist=(-.10, 0, 0)), armR=hung(.09, .15, .31, wrist=(-.10, 0, 0)), footL=foot(-.075, -.02, .13), footR=foot(-.02, .15, .30))
 LAG = dict(hips=0, hipsR=0, spine=.02, chest=.035, neck=.05, head=.06, tail=.10, armL=.03, armR=.03, footL=0, footR=0); HAND = .045      # seconds behind the hips; the hand behind its arm
 SOFT = dict(hipsR=(5, .8), spine=(4.5, .72), chest=(4.2, .66), neck=(4, .66), head=(3.6, .60), armL=(4.6, .66), armR=(4.6, .66), tail=(2.2, .30))      # swings a second and how quickly they die away
 class act:
@@ -172,7 +172,7 @@ JOG_T, JOG_V = .816, 10.9        # 2.45 steps a second, 4.45 body units a step
 def run(t):
     """Fast: the body leans into it, the knee comes up in front, the heel behind, arms bent at a right angle and pulled well back."""
     return runner(t, RUN_V, RUN_T, duty=.235, front=1.02, y=-.20, rise=.075, lean=.24, strike=-.08, push=1.02, width=-.205, yaw=.20, twist=.30, roll=.05, sway=.02, swing=[(.20, -22, 72), (.42, 14, 108), (.64, 50, 92), (.84, 50, 48)],
-                  arms=lambda a, e, w, b: natural(**hang(.72 * a - .20, .32 + .11 * max(0, -a) - .10 * max(0, a), 1.66 + .22 * e, lerp(.36, .54, smooth(-.35, .95, a)), wrist=(.05 - .12 * w, 0, 0), curl=(.85, .74, .45), clav=(.05 + .03 * b, .20 * a))))
+                  arms=lambda a, e, w, b: natural(**hang(.72 * a - .20, .345 + .10 * max(0, -a) - .11 * max(0, a), 1.66 + .22 * e, lerp(.36, .54, smooth(-.35, .95, a)), wrist=(.05 - .12 * w, 0, 0), curl=(.85, .74, .45), clav=(.05 + .03 * b, .20 * a))))
 @clip("jog", JOG_T, fps=30, v=JOG_V, step=round(JOG_V * JOG_T / 2, 3))
 def jog(t):
     """How the player gets about: upright, light and unhurried; low knees, loose shoulders, half-open hands."""
