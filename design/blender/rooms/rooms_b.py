@@ -1160,10 +1160,13 @@ def lieferwagen(k):
         lampglass(k, s * .238, .372, .952, .052, CHROME, d=.75); k.ball(.017, "#D08A3A", s * .262, .270, .925, sz=.7, seg=8); k.box(.030, .080, .016, "#A5463B", s * .330, .330, -.912, b=.005)
         k.box(.034, .080, .030, CHROME, s * .150, .150, .945, b=.008, surf="metal")
     # front: windscreen in two parts, wipers, mouth of slats, bumper, sign of the baker
-    A, B = (.700, .586), (.450, .915); q = lambda x, t, o=.004: (x, A[1] + (B[1] - A[1]) * t + o * .60, A[0] + (B[0] - A[0]) * t + o * .80); N = (0, .60, .80)
+    A, B = (.700, .580), (.450, .895); cr = lambda x: .0209 if x < .079 else .0209 - (x - .079) / .126 * .0088 if x < .205 else max(0, .0121 * (1 - (x - .205) / .125)); q = lambda x, t, o=.004: (x, A[1] + (B[1] - A[1]) * t + cr(abs(x)) + o * .60, A[0] + (B[0] - A[0]) * t + o * .80); N = (0, .62, .78)
     for s in (-1, 1):
-        W = [(.010, .10), (.300, .07), (.322, .13), (.300, .78), (.275, .86), (.010, .90)]; W = [(s * x, t) for x, t in W]
-        with k.having(finish="china", solid=False): k.poly([q(x, t) for x, t in W], [(x, t * .4) for x, t in W], GL, "painted", N); k.poly([q(s * x, t, .0052) for x, t in ((.200, .09), (.250, .08), (.130, .88), (.080, .88))], [(0, 0)] * 4, "#7E959C", "painted", N); k.poly([q(s * x, t, .0052) for x, t in ((.275, .08), (.290, .08), (.170, .87), (.155, .87))], [(0, 0)] * 4, "#7E959C", "painted", N)
+        E = [(.010, .10, .90), (.079, .09, .90), (.205, .08, .89), (.272, .08, .86), (.300, .10, .80), (.316, .15, .72)]; W = [(s * x, a) for x, a, _ in E] + [(s * x, b) for x, _, b in E[::-1]]
+        def strip(E, col, o):
+            for (x0, a0, b0), (x1, a1, b1) in zip(E, E[1:]): k.poly([q(s * x0, a0, o), q(s * x1, a1, o), q(s * x1, b1, o), q(s * x0, b0, o)], [(x0, a0 * .4), (x1, a1 * .4), (x1, b1 * .4), (x0, b0 * .4)], col, "painted", N)
+        with k.having(finish="china", solid=False):
+            strip(E, GL, .004); g = [(.079, .89, .895), (.130, .55, .89), (.205, .085, .56), (.250, .085, .28), (.268, .085, .11)]; strip(g, "#7E959C", .0052)
         k.tube([q(x, t, .005) for x, t in W + W[:1]], .0070, CHROME, 5, "metal", closed=True); k.tube([q(s * .080, .02, .012), q(s * .150, .30, .012)], .0032, D, 4); k.tube([q(s * .150 - .035, .16, .010), q(s * .150 + .040, .50, .010)], .0036, D, 4)
     k.tube([(0, .600, .688), (0, .560, .790), (0, .515, .895)], .0055, CHROME, 5, "metal"); k.ball(.017, CHROME, 0, .520, .900, sx=.6, sz=1.6, seg=9)
     with k.having(finish="satin"): k.poly([(math.copysign(abs(math.cos(a)) ** .7, math.cos(a)) * .165, .300 + math.copysign(abs(math.sin(a)) ** .8, math.sin(a)) * .062, .927) for a in (TAU * i / 24 for i in range(24))], [(0, 0)] * 24, "#26282B", "linen", (0, 0, 1))

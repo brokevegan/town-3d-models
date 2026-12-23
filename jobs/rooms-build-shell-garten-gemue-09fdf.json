@@ -1,0 +1,18 @@
+{
+ "id": "1798008452",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "shell-garten",
+  "gemuesebeet",
+  "blumenbeet",
+  "grill",
+  "gartentisch",
+  "traktor",
+  "giesskanne",
+  "vogelscheuche",
+  "lieferrad",
+  "lieferwagen",
+  "handwagen",
+  "kuehlschrank"
+ ]
+}
