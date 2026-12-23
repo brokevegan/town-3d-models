@@ -1,0 +1,18 @@
+FAULT basket           kid 0.06 (idle 0.10 y 1.7 x -0.4 z 0.1), old 0.06 (walk 0.17 y 2.3 x -0.5 z -0.1)  lowest 0.85 (kid walk 0.50)
+ok    tomate           kid 0.02 (idle 0.10 y 1.5 x -0.4 z 0.1), old 0.03 (walk 0.00 y 2.0 x -0.5 z -0.1)  lowest 0.91 (kid walk 0.50)
+ok    apfel            kid 0.02 (idle 0.10 y 1.5 x -0.4 z 0.1), old 0.03 (walk 0.00 y 2.0 x -0.5 z -0.1)  lowest 0.92 (kid walk 0.50)
+FAULT karotte          kid 0.03 (idle 0.10 y 1.4 x -0.4 z 0.1), old 0.02 (walk 0.00 y 2.0 x -0.5 z -0.1)  lowest 0.86 (kid walk 0.50)
+ok    pilz               lowest 0.94 (kid walk 0.50)
+FAULT ei               kid 0.03 (idle 0.10 y 1.5 x -0.4 z 0.2)  lowest 0.96 (kid walk 0.50)
+ok    wolle              lowest 0.90 (kid walk 0.50)
+ok    garn               lowest 0.92 (kid walk 0.50)
+ok    hut                lowest 2.82 (kid walk 0.00)
+FAULT fishingrod       kid 0.05 (idle 0.10 y 4.3 x -0.1 z -0.1)  lowest 2.92 (kid walk 0.50)
+ok    brush              lowest 2.84 (kid walk 0.50)
+ok    spoon              lowest 2.31 (kid walk 0.00)
+ok    notebook           lowest 2.73 (kid walk 0.50)
+ok    pencil             lowest 2.75 (kid walk 0.50)
+faults: 4 of 14
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
