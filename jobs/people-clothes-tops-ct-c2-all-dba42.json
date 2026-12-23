@@ -1,0 +1,9 @@
+{
+ "id": "1798061566",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-c2",
+  "all",
+  "count=1"
+ ]
+}
