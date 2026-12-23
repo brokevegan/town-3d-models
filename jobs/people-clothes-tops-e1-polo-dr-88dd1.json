@@ -1,0 +1,14 @@
+{
+ "id": "1798016187",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "e1",
+  "polo,dress",
+  "who=slim,man",
+  "turn=150,215",
+  "zoom=.45",
+  "lift=.12",
+  "size=1.5",
+  "hair=0"
+ ]
+}

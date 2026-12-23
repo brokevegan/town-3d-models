@@ -241,7 +241,7 @@ def girth(B, y, a, drape=1.0):
     if k not in B._h: P = B.hang(y, 0, drape, 36); o = V3(0, up(y), lerp(.03, -.05, smooth(4.6, 4.9, y))); B._h[k] = np.array([np.linalg.norm(p - o) for p in P])
     r = B._h[k]; x = (a / TAU * 36) % 36; i = int(x); return float(lerp(r[i % 36], r[(i + 1) % 36], x - i))
 def skirt_w(B, p):
-    y = dn(p[1]); k = .97 * smooth(3.42, 2.60, y); s = smooth(-.24, .24, p[0]); w = W(hips=1 - k, legL=k * s, legR=k * (1 - s)); return w if y < 3.36 else wmix(w, B.weights(p, SKIN), smooth(3.36, 3.60, y))
+    y = dn(p[1]); k = .97 * smooth(3.42, 2.60, y); s = smooth(-.24, .24, p[0]); w = W(hips=1 - k, legL=k * s, legR=k * (1 - s)); return w if y < 2.90 else wmix(w, B.weights(p, SKIN), smooth(2.90, 3.42, y))
 def skirt(m, B, q, rows, n, folds=7, deep=.05, slot="top", ph=.3, lining=True, hem=.016, sway=.35):
     """A skirt that hangs from the waist: rows = [(pattern height, distance from the body, flare to the side, flare to front and back)] from above to below."""
     R, big = [], None; A = [TAU * i / n for i in range(n)]; y1, y0 = rows[0][0], rows[-1][0]
@@ -633,11 +633,11 @@ def bow(m, B, p, n, size=.13, slot="top", tails_=(.30, .36), q=0):
 @part("top:wrap")
 def wrap(B, q):
     """A wrap top: one half lies over the other, tied with a bow at the side; it is narrow at the waist and swings out below, the sleeves are wide."""
-    m = shell(B, q, hem=2.98, sl=1.48, body=((2.98, .110), (3.25, .076), (3.50, .030), (3.72, .032), (4.1, .032), (4.5, .020)), sleeve=((0, .014), (.5, .030), (1.1, .050), (1.48, .086)), drape=.45); g = vee(B, .205, .47, .03, .92, x0=.07)
+    m = shell(B, q, hem=2.98, sl=1.48, body=((2.98, .110), (3.25, .076), (3.50, .030), (3.72, .032), (4.1, .032), (4.5, .020)), sleeve=((0, .014), (.5, .030), (1.1, .050), (1.48, .086)), drape=.45); y0, yc, r = pit(B) - .47, B.neck(pi / 2, 0)[1] + .05, dip(B, .205, .02, .03); g = lambda p: lerp(r(p), min(p[0] - lerp(-.205, .07, (yc - p[1]) / (yc - y0)), lerp(.205, .07, (yc - p[1]) / (yc - y0)) - p[0]) * 5, smooth(-.06, .08, p[2]))
     if q < 3: cut(m, g)
     if q == 0: crumple(m, [(1.05, .20, .014, 5)], .9); wave(m, 2.98, .022, 6, top=3.45)
     lips(m, B, q)
-    if q < 2: P = soften(necklace(m, 40 if q == 0 else 18), 1, fix=(0,)); bind(m, B, P, [(-.060, .002), (-.054, .014), (.004, .016), (.010, .004), (.002, -.012)] if q == 0 else [(-.055, .004), (.004, .016), (.006, -.010)], tone=1.03); t = m.bvh(); strip(m, B, t, spline([V3(.060, pit(B) - .43, 0), V3(.17, pit(B) - .66, 0), V3(.30, up(3.76), 0), V3(.40, up(3.56), 0)], 9 if q == 0 else 4), .055, h=.012, tone=1.03)
+    if q < 2: P = soften(necklace(m, 40 if q == 0 else 18), 1, fix=(0,)); bind(m, B, P, [(-.060, .002), (-.054, .014), (.004, .016), (.010, .004), (.002, -.012)] if q == 0 else [(-.055, .004), (.004, .016), (.006, -.010)], tone=1.03); t = m.bvh(); strip(m, B, t, spline([V3(.045, y0 + .045, 0), V3(.17, y0 - .20, 0), V3(.30, up(3.76), 0), V3(.40, up(3.56), 0)], 9 if q == 0 else 4), .055, h=.012, tone=1.03)
     k = (30, 14, 10, 6)[q]; A = [TAU * i / k for i in range(k)]; sash(m, B, q, A, 3.42, 3.56, .040, "top", 1.03 if q else .97)
     if q < 2: (p,), (n,) = hits(m.bvh(), [(.40, up(3.50))]); bow(m, B, p, n, q=q)
     bare(m, B, q, g) if q < 3 else None; return done(m, TRUNK + ("uparmA", "uparmB"))
