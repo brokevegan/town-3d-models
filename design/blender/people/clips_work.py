@@ -513,8 +513,8 @@ def check(P, names, o):
                         g = grip(id); s2 = "L" if g["side"] == "R" else "R"; M = V3(1 if s2 == "L" else -1, 1, 1); f2 = X["hand" + s2] + G["hand" + s2] @ (HANDPT["fist"] * M); A = X[g["bone"]] + G[g["bone"]] @ np.array(g["at"]); y = G[g["bone"]] @ g["Rg"][:, 1]; off = max(off, float(np.linalg.norm((f2 - A) - y * np.dot(f2 - A, y))))
             print(f"   {w}: lowest {low:.3f}" + (f", arm {deep[0]:.2f} in the body ({deep[1]})" if deep[0] > .03 else "") + (f", thing {tdeep[0]:.2f} in the body ({tdeep[1]})" if tdeep[0] > .03 else "") + (f", thing lowest {tlow:.2f}" if id else "") + (f", second hand {off:.2f} beside the shaft" if off else ""), flush=True)
 if __name__ == "__main__":
-    # several orders in one run: … look hammer out=a / check all / look read hold=buch out=b
-    import clips_work as me, time; t_ = time.time(); orders = [x.split() for x in " ".join(sys.argv[sys.argv.index("--") + 1:]).split(" / ")]; every = [dict(x.split("=", 1) for x in a[2:]) for a in orders]; P_ = me.People(int(every[0].get("q", 1)), sorted({x for o in every for x in o.get("beard", "").split(",") if x})); print("people ready", round(time.time() - t_, 1), flush=True)
+    # several orders in one run: … look hammer out=a then check all then look read hold=buch out=b
+    import clips_work as me, time; t_ = time.time(); orders = [x.split() for x in " ".join(sys.argv[sys.argv.index("--") + 1:]).split(" then ")]; every = [dict(x.split("=", 1) for x in a[2:]) for a in orders]; P_ = me.People(int(every[0].get("q", 1)), sorted({x for o in every for x in o.get("beard", "").split(",") if x})); print("people ready", round(time.time() - t_, 1), flush=True)
     for a, opt in zip(orders, every):
         names = [n for n in me.ORDER if n in me.CLIPS] if a[1] == "all" else a[1].split(",")
         for do in a[0].split("+"): getattr(me, do)(P_, names, opt); print(do, "done", round(time.time() - t_, 1), flush=True)
