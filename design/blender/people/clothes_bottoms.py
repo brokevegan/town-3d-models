@@ -206,14 +206,14 @@ def waistband(m, B, U, N, off, drape=.4, ys=(3.36, 3.37, 3.47, 3.475), out=(.006
 
 # ---------- the upper part of dungarees and pinafore ----------
 GAP = (.024, .028, .044, .050)      # straps above the shoulder of the shirt
-OVER = table([(2.90, .100), (3.0, .104), (3.45, .088), (3.75, .080), (4.1, .062), (4.5, .044)])
+OVER = table([(2.90, .088), (3.0, .094), (3.45, .083), (3.75, .080), (4.1, .062), (4.5, .044)])
 def over(B, q):
     """Smooth surface that lies over the usual tops: over(y, a) = distance from the middle (as in Under.trunk). The straps use it as well."""
     U = body_of(B)
     def go():
         t = shirt_of(B, q)[1]; Y = np.arange(2.80, 4.86, .07); A = np.arange(48) * TAU / 48; R = np.zeros((len(Y), 48))
         for j, y in enumerate(Y):
-            for i, a in enumerate(A): d = V3(math.cos(a), 0, math.sin(a)); h = t.ray_cast(Vector(U.MID(y)), Vector(d), 1.1); R[j, i] = max(U.trunk(y, a, .9) + float(OVER(y)[0]), (h[3] + .022) if h[0] is not None else 0)
+            for i, a in enumerate(A): d = V3(math.cos(a), 0, math.sin(a)); h = t.ray_cast(Vector(U.MID(y)), Vector(d), 1.1); R[j, i] = max(U.trunk(y, a, .9) + float(OVER(y)[0]), (h[3] + .018) if h[0] is not None else 0)
         S = R.copy(); mean = lambda S: (S + np.roll(S, 1, 1) + np.roll(S, -1, 1) + np.vstack([S[:1], S[:-1]]) + np.vstack([S[1:], S[-1:]])) / 5
         for _ in range(7): S = np.maximum(mean(S), R - .004)
         for _ in range(2): S = mean(S)
@@ -567,14 +567,14 @@ def check(B, want, opt):
     who = opt.get("who", "woman,man,child,heavy,old,big").split(","); poses = opt.get("pose", ",".join(["idle", "sit"] + [f"walk@{i / 10}" for i in range(10)] + [f"run@{i / 10}" for i in range(10)])).split(","); qs = [int(x) for x in opt.get("q", "0").split(",")]; U = body_of(B)
     for n in want:
         for q in qs:
-            m, kw = PARTS[full(n)](B, q); hide = kw["meta"]["hide"]; T = [f for f, _ in m.tris()]; bibs = "overalls" in n or "pinafore" in n; mid = lambda p: (U.axis(max(.35, min(2.6, dn(p[1])))) * V3(1 if p[0] > 0 else -1, 0, 1) + V3(0, p[1], 0), None)
-            sk = B.as_mesh([z for z in ZONES if z not in hide and z[:5] in ("thigh", "shinA", "shinB")]); use = sorted({i for f in sk.f for i in f}); P0, W0 = [B.V[i] for i in use], [B.W[i] for i in use]; S0 = shirt_of(B, q)[0]
-            if bibs: ok = [i for i, p in enumerate(S0.v) if 3.0 < dn(p[1])]
-            cov = [f for f, a in m.tris() if a[2] != "waist"]; sets = [("skin", P0, W0, [U.axis(max(.35, min(2.7, dn(p[1])))) * V3(1 if p[0] > 0 else -1, 1, 1) * V3(1, 0, 1) + V3(0, p[1], 0) for p in P0], T)] + ([("shirt", [S0.v[i] for i in ok], [S0.w[i] for i in ok], [V3(0, S0.v[i][1], .03) for i in ok], T)] if bibs else [])
+            m, kw = PARTS[full(n)](B, q); hide = kw["meta"]["hide"]; T = [f for f, _ in m.tris()]; bibs = "overalls" in n or "pinafore" in n
+            sk = B.as_mesh([z for z in ZONES if z not in hide and z[:5] in ("thigh", "shinA", "shinB")]); use = sorted({i for f in sk.f for i in f}); P0, W0 = [B.V[i] for i in use], [B.W[i] for i in use]; S0 = shirt_of(B, q)[0]; body_ = [(f, a) for f, a in zip(S0.f, S0.a) if a[2][:3] != "arm"]; no_arm = {i for f, _ in body_ for i in f}
+            if bibs: ok = [i for i, p in enumerate(S0.v) if 3.0 < dn(p[1]) < 4.5 and i in no_arm]
+            cov = [f for f, a in m.tris() if a[2] != "waist"]; sets = [("skin", P0, W0, [U.axis(max(.35, min(2.7, dn(p[1])))) * V3(1 if p[0] > 0 else -1, 0, 1) + V3(0, p[1], 0) for p in P0], T)] + ([("shirt", [S0.v[i] for i in ok], [S0.w[i] for i in ok], [V3(0, S0.v[i][1], .03) for i in ok], T)] if bibs else [])
             if not bibs: used = sorted({i for f in cov for i in f if dn(m.v[i][1]) > 2.99}); sets.append(("bottom through the shirt", [m.v[i] for i in used], [m.w[i] for i in used], [V3(0, m.v[i][1], .03) for i in used], None))
             for nm, P, Wt, C, F_ in sets:
                 if not P: continue
-                M = S0 if F_ is None else m; Ft = [list(f) for f, _ in M.tris()] if F_ is None else [list(f) for f in F_]; res = {}; base_ = None
+                M = S0 if F_ is None else m; Ft = [list(t_) for f, _ in body_ for t_ in ([f] if len(f) == 3 else [(f[0], f[1], f[2]), (f[0], f[2], f[3])])] if F_ is None else [list(f) for f in F_]; res = {}; base_ = None
                 def through(mix, spec):
                     V = posed(B, M.v, M.w, mix, spec); t = BVHTree.FromPolygons([Vector(p) for p in V], Ft); Q, c = posed(B, P, Wt, mix, spec), posed(B, C, Wt, mix, spec); out = {}
                     for i, (p, o) in enumerate(zip(Q, c)):
@@ -586,7 +586,7 @@ def check(B, want, opt):
                 first = through({}, "")      # points outside the cloth from the start (below a hem) do not count
                 for w in who:
                     for spec in poses:
-                        r = {i: x for i, x in through(WHO[w][0], spec).items() if i not in first or nm != "skin"}
+                        r = {i: x for i, x in through(WHO[w][0], spec).items() if i not in first or nm[:6] == "bottom"}
                         if r: k = max(r, key=lambda i: r[i][0]); res[w + " " + spec] = (len(r), round(r[k][0], 3), [round(float(x), 2) for x in P[k]])
                 worst = sorted(res.items(), key=lambda x: -x[1][1])[:5]; print(f"{full(n)} level {q}: {count(m)} triangles; {nm}: {len(P)} points ({len(first)} outside from the start), {len(res)} of {len(who) * len(poses)} moments with faults", worst, flush=True)
 def gaps(B, want, q=0):
