@@ -1,0 +1,13 @@
+{
+ "id": "1798059427",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-m3",
+  "hoodie,shirt,tunic,cable,peter,dress",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1",
+  "near=torso",
+  "size=1.1",
+  "per=3",
+  "with=bottom:jeans+shoes:sneakers+jacket:denim"
+ ]
+}
