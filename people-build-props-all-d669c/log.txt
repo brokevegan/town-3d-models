@@ -1,0 +1,11 @@
+  prop:hoe: 402 / 129 / 54 triangles, 0.2 s
+  prop:brief: 504 / 82 / 22 triangles, 0.3 s
+   TOO MANY triangles: tomate 1 1596
+  prop:tomate: 1596 / 295 / 125 triangles, 1.6 s
+   TOO MANY triangles: tray 1 1503
+  prop:tray: 1503 / 296 / 126 triangles, 0.8 s
+written kB [59, 0]
+time 19.9
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
