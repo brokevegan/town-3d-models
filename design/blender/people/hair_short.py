@@ -9,6 +9,7 @@
 import sys, os, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from hair import *
+from mathutils.bvhtree import BVHTree
 ME = "hair_short"; LEAST = (.007, .008, .026, .052)
 
 def finish(H):
@@ -59,20 +60,27 @@ def shell(H, line, lift, round_=.42, tone=.74, body=None, kind="straight", n=Non
     for fa in H.m.f: p = [H.m.v[i] for i in fa]; c = np.cross(p[1] - p[0], p[2] - p[0]); c = c if np.dot(c, p[0] - B.SC) > 0 else -c; N[list(fa)] += c
     last = set(G[-1]) | set(G[-2]); [H.N.__setitem__(i, unit(unit(N[i]) * (.25 if i in last else 1) + unit(H.m.v[i] - B.SC) * (1 if i in last else .5))) for i in range(len(N))]      # at its edge the volume rolls down to the skin: that must not catch the light
 
+def full(B):
+    """The skin of the heavy body, whose nape is the fullest of all: (tree of its head and neck, middle of its head, mix, face)."""
+    if not hasattr(B, "full_"):
+        mix, face, _ = FOLK["heavy"]; V = B.shaped(B.V, B.W, mix, face); F_ = [tuple(f) for f, z in zip(B.F, B.zone) if z in ("head", "neck")]; B.full_ = (BVHTree.FromPolygons([tuple(p) for p in V], F_), B.shaped([B.SC], [W(head=1)], mix)[0], mix, face)
+    return B.full_
 def keep_out(H, edge, K):
-    """Between the points of the volume its faces lie deeper than its true shape: where skin would come through, the points around move out."""
-    B, q = H.B, H.q; gap = (.004, .005, .012, .020)[q]
-    for _ in range(4):
-        push = {}
-        for fa in H.m.f:
-            p = [H.m.v[i] for i in fa]; low = [i in edge for i in fa]; W = [[1 / len(fa)] * len(fa)]
-            for i in range(len(fa)): W.append([.5 if j in (i, (i + 1) % len(fa)) else 0 for j in range(len(fa))])
-            for w in W:
-                if sum(a for a, l in zip(w, low) if l) > .55: continue      # the edge itself lies on the skin
-                c = sum(a * v for a, v in zip(w, p)); t, ph, off = B.where(c); d = max(gap, .016 * smooth(1.95, 2.5, abs(t)) * smooth(1.55, 1.95, ph)) * (1 - .8 * sum(a for a, l in zip(w, low) if l)) - off      # most at the nape, which is fuller on heavy people
-                if d > 0:
-                    for i, l in zip(fa, low):
-                        if not l: push[i] = max(push.get(i, 0), d)
+    """Between the points of the volume its faces lie deeper than its true shape: where the skin of the plain or of the heavy body would come through, the points around move out."""
+    B, q = H.B, H.q; gap = (.004, .005, .012, .020)[q]; tree, mid, mix, face = full(B); X = []
+    for fa in H.m.f:
+        n = len(fa); low = [i in edge for i in fa]
+        for w in [[1 / n] * n] + [[.5 if j in (i, (i + 1) % n) else 0 for j in range(n)] for i in range(n)] + ([[.375, .375, .125, .125], [.125, .125, .375, .375]] if n == 4 else []):
+            e = sum(a for a, l in zip(w, low) if l)
+            if e <= .55: X.append((fa, w, low, 1 - .8 * e))      # the edge itself lies on the skin
+    for k in range(6):
+        push = {}; V2 = B.shaped(H.m.v, H.m.w, mix, face)
+        for fa, w, low, g in X:
+            d = gap * g - B.where(sum(a * H.m.v[i] for a, i in zip(w, fa)))[2]; c = sum(a * V2[i] for a, i in zip(w, fa)); o = unit(c - mid); h = tree.ray_cast(tuple(c + o * .30), tuple(-o), .60)
+            if h[0] is not None and h[1].dot(tuple(o)) > .15 and h[3] < .42: d = max(d, .30 - h[3] + gap * g * .8)
+            if d > .0005:
+                for i, l in zip(fa, low):
+                    if not l: push[i] = max(push.get(i, 0), min(d, .03))
         if not push: break
         for i, d in push.items(): H.m.v[i] = H.m.v[i] + unit(H.m.v[i] - B.SC) * d
 
@@ -234,9 +242,9 @@ def short(H):
     r = H.r; ln = hairline(burn=.45, ear=.64, back=.13); f = fat(H); shell(H, ln, capped(egg(H, .330, .412, .395, .455), .020, BD(1.25, .95)), round_=.26, jag=.004)
     tress(H, ln, [(.84, 10, .40, .160), (.66, 11, .38, .150), (.47, 11, .30, .140), (.34, 8, .22, .125)], spin=.30, h=.017); fl = whorl(drc(pi - .3, .42), .45); whirl(H, (pi - .3, .93), (8, 8, 6, 0)[H.q], .30, .145, .9, kind="short")
     for t, y, ph in scatter(H, (17, 9, 6, 2)[H.q], lambda t, y, ph: ph < BD(1.0, .92)(abs(t)) and y > ln(t) + .06 and abs(t) < 2.0, 5):
-        a = .45 * drift(drc(t, ph), 1) - .25; lock(H, stream(H, (t, y), lambda u, k: turned(fl(u, k), u, a), r.uniform(.27, .36), curve(-.012, .012, .019, .018 + r.uniform(0, .014)), 6), .140 * f * r.uniform(.8, 1.2), .026, SPIKE, "short", r.uniform(.96, 1.04), n=6, stand=.45)
+        a = .45 * drift(drc(t, ph), 1) - .25; lock(H, stream(H, (t, y), lambda u, k: turned(fl(u, k), u, a), r.uniform(.27, .36), curve(-.012, .012, .019, .018 + r.uniform(0, .014)), 6), .140 * f * r.uniform(.8, 1.2), .026, SPIKE, "short", r.uniform(.96, 1.04), n=6, stand=.15)
     c = cnt(H, 9, (1, .75, .62, .5))
-    for i in range(c): s = lerp(-1, 1, (i + .5) / c) + r.uniform(-.05, .05); lock(H, stream(H, (s * .70, ln(s * .70) + .004), lambda u, k: V3(-.55 + .5 * s - .5 * k, 1, -.35), r.uniform(.20, .30), curve(-.004, .020, .033, .036 + r.uniform(0, .012)), 6), .140 * f * r.uniform(.85, 1.2), .030, SPIKE, "short", 1.03, n=6, stand=.35)
+    for i in range(c): s = lerp(-1, 1, (i + .5) / c) + r.uniform(-.05, .05); lock(H, stream(H, (s * .70, ln(s * .70) + .004), lambda u, k: V3(-.55 + .5 * s - .5 * k, 1, -.35), r.uniform(.20, .30), curve(-.004, .018, .030, .032 + r.uniform(0, .010)), 6), .145 * f * r.uniform(.85, 1.2), .032, SPIKE, "short", 1.03, n=6, stand=.05)
 
 @cut("crop", seed=8)
 def crop(H):
@@ -260,7 +268,7 @@ def fade(H):
     shell(H, ln, capped(lambda t, ph: top(t, ph) + (.026 if far else .004) + bump(t, ph), lambda t, ph: .006 + nape_room(t, ph, .010) + .003 * smooth(1.75, 2.15, ph), bd, .09), round_=lambda t: lerp(.14, .42, smooth(2.1, 2.6, abs(t))), tone=.88, kind="short", n=((5, 6, 4, 4, 8), (4, 5, 4, 3, 5), (3, 2, 2, 1, 2), None)[H.q], rows=(10, 7, 6, 4)[H.q], edge=.99, us=.72, slot_v=(.25, .60), thin=(4, 3, 0, 0)[H.q], jag=.008 if not far else 0)
     if H.q > 2: speckle(H, 1.0, .92, 1.08); return
     stubble(H, 80, lambda t, y, ph: ph > bd(abs(t)) and y > ln(t) + .07, DOWN, .075, .080)
-    c = drc(pi, .25); fl = whorl(c, .2); m = (9, 6, 3)[H.q]; R_ = [(t, y, r.uniform(-1.6, 1.6)) for t, y, ph in scatter(H, (50, 23, 11)[H.q], lambda t, y, ph: ph < bd(abs(t)) - .01 and y > ln(t) + (.035 if abs(t) < .8 else .015), 11)] + [(lerp(-.86, .86, (i + .5) / m), ln(lerp(-.86, .86, (i + .5) / m)) + .012, (.9, -1.1, 1.3)[i % 3]) for i in range(m)]
+    c = drc(pi, .25); fl = whorl(c, .2); m = (9, 8, 3)[H.q]; R_ = [(t, y, r.uniform(-1.6, 1.6)) for t, y, ph in scatter(H, (50, 21, 11)[H.q], lambda t, y, ph: ph < bd(abs(t)) - .01 and y > ln(t) + (.035 if abs(t) < .8 else .015), 11)] + [(lerp(-.86, .86, (i + .5) / m), ln(lerp(-.86, .86, (i + .5) / m)) + .012, (.9, -1.1, 1.3)[i % 3]) for i in range(m)]
     for i, (t, y, a) in enumerate(R_): ringlet(H, (t, y), lambda u, k: turned(fl(u, k), u, a * (1 - k * .6)), .140 * r.uniform(.85, 1.2) * (1, 1.40, 1.5)[H.q], .082 * (1, 1.70, 2.1)[H.q] * r.uniform(.85, 1.15), .015 * (1, 1.3, 1.0)[H.q], 1.0, (-.014, .008, .016, .010, -.014), .032, (7, 9, 9)[H.q], 1 if i % 2 else -1, r.uniform(0, 6.3), r.uniform(.92, 1.08), "short", stop=lambda t: ln(t) - .015)
 
 @cut("side", seed=2)
