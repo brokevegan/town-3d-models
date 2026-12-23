@@ -1,10 +1,10 @@
 {
  "name": "people-hair-coils-look-f-curly-12db3",
- "id": "1798014824",
- "exit": 1,
- "seconds": 31,
+ "id": "1798015029",
+ "exit": 0,
+ "seconds": 44,
  "files": [
-  "design/blender/people/out/base.cache",
-  "design/blender/people/out/_c.png"
+  "design/blender/people/out/coils-f.jpg",
+  "design/blender/people/out/base.cache"
  ]
 }
