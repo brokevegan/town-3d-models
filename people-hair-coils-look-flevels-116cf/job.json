@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-flevels-116cf",
+ "id": "1798049232",
+ "exit": 0,
+ "seconds": 100,
+ "files": [
+  "design/blender/people/out/coils-flevels.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
