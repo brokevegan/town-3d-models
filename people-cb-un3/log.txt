@@ -1,0 +1,68 @@
+body 17.1
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+overalls 0 
+   turtle sit (0.187, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   sweater sit (0.185, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   cable sit (0.183, 'heavy sit', [-0.5, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   hoodie sit (0.181, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   shirt_rolled sit (0.101, 'heavy sit', [-0.53, 3.05, 0.32], 'legR0.78 hips0.20', 'bottom:', [-0.57, 3.06, 0.33], 'legR0.75 hips0.22 spine0.04')
+overalls 1 
+   jersey sit (0.179, 'heavy sit', [-0.55, 2.95, 0.38], 'legR0.94 hips0.06', 'bottom:', [-0.45, 2.96, 0.47], 'legR0.94 hips0.06') 
+   boat sit (0.147, 'heavy sit', [-0.54, 2.98, 0.37], 'legR0.94 hips0.06', 'bottom:', [-0.45, 2.96, 0.47], 'legR0.94 hips0.06') 
+   tee sit (0.127, 'heavy sit', [-0.54, 3.0, 0.37], 'legR0.92 hips0.08', 'bottom:', [-0.45, 2.96, 0.47], 'legR0.94 hips0.06') 
+   hoodie sit (0.114, 'heavy sit', [0.28, 3.4, 0.49], 'spine0.61 hips0.29 chest0.06 legL0.04', 'bottom:', [0.21, 3.52, 0.56], 'spine0.73 hips0.20 chest0.08') 
+   cable sit (0.11, 'heavy sit', [-0.52, 2.97, 0.35], 'legR0.92 hips0.08', 'bottom:', [-0.45, 2.96, 0.47], 'legR0.94 hips0.06')
+overalls 2 
+   jersey sit (0.118, 'heavy sit', [0.26, 3.3, 0.5], 'hips0.45 spine0.43 legL0.10', 'bottom:', [0.3, 3.02, 0.53], 'legL0.80 hips0.20') 
+   sweater sit (0.114, 'heavy sit', [0.26, 3.3, 0.5], 'hips0.45 spine0.43 legL0.10', 'bottom:', [0.3, 3.02, 0.53], 'legL0.80 hips0.20') 
+   shirt_rolled sit (0.104, 'heavy sit', [0.25, 3.29, 0.49], 'hips0.45 spine0.43 legL0.10', 'bottom:', [0.3, 3.02, 0.53], 'legL0.80 hips0.20') 
+   cable sit (0.102, 'heavy sit', [-0.26, 3.3, 0.5], 'hips0.45 spine0.43 legR0.10', 'bottom:', [-0.3, 3.02, 0.53], 'legR0.80 hips0.20') 
+   tee sit (0.096, 'heavy sit', [0.25, 3.3, 0.48], 'hips0.45 spine0.43 legL0.10', 'bottom:', [0.3, 3.02, 0.53], 'legL0.80 hips0.20')
+   armpit: still 1 faces turn over
+   armpit: still 1 faces turn over
+overalls 3 
+   shirt_rolled run (0.05, 'heavy run@.1', [-0.22, 3.62, -0.41], 'spine0.82 chest0.14 hips0.04', 'bottom:', [-0.43, 3.94, -0.38], 'chest0.67 spine0.33') 
+   shirt_rolled sit (0.05, 'heavy sit', [-0.22, 3.62, -0.41], 'spine0.82 chest0.14 hips0.04', 'bottom:', [-0.43, 3.94, -0.38], 'chest0.67 spine0.33') 
+   jersey run (0.049, 'heavy run@.1', [-0.23, 3.62, -0.41], 'spine0.84 chest0.12 hips0.04', 'bottom:', [-0.43, 3.94, -0.38], 'chest0.67 spine0.33') 
+   jersey sit (0.046, 'heavy sit', [-0.23, 3.62, -0.41], 'spine0.84 chest0.12 hips0.04', 'bottom:', [-0.43, 3.94, -0.38], 'chest0.67 spine0.33') 
+   raglan sit (0.044, 'heavy sit', [-0.21, 3.62, -0.41], 'spine0.82 chest0.14 hips0.04', 'bottom:', [-0.43, 3.94, -0.38], 'chest0.67 spine0.33')
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+pinafore 0 
+   shirt_rolled sit (0.264, 'heavy sit', [-0.0, 3.08, 0.48], 'hips0.80 spine0.08 legL0.08 legR0.04', 'bottom:', [-0.03, 3.05, 0.49], 'hips0.78 spine0.08 legL0.08 legR0.06') 
+   cable sit (0.194, 'heavy sit', [-0.05, 3.31, 0.5], 'spine0.55 hips0.43', 'bottom:', [-0.04, 3.25, 0.53], 'hips0.59 spine0.37') 
+   turtle sit (0.16, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.53, 2.98, 0.38], 'legR0.80 hips0.18') 
+   hoodie sit (0.156, 'heavy sit', [0.0, 3.17, 0.46], 'hips0.76 spine0.18 legL0.04', 'bottom:', [-0.04, 3.25, 0.53], 'hips0.59 spine0.37') 
+   sweater sit (0.146, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.53, 2.98, 0.38], 'legR0.80 hips0.18')
+pinafore 1 
+   shirt_rolled sit (0.263, 'heavy sit', [0.03, 3.08, 0.48], 'hips0.78 spine0.12 legL0.06 legR0.04', 'bottom:', [-0.04, 3.1, 0.54], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   jersey run (0.244, 'heavy run@.1', [-0.0, 2.97, 0.47], 'hips0.82 legL0.10 legR0.06', 'bottom:', [-0.04, 3.1, 0.54], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   shirt_rolled run (0.216, 'heavy run@.1', [0.0, 2.97, 0.45], 'hips0.82 legL0.08 legR0.06 spine0.04', 'bottom:', [-0.04, 3.1, 0.54], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   cable run (0.209, 'heavy run@.1', [-0.0, 2.97, 0.44], 'hips0.82 legL0.10 legR0.06', 'bottom:', [-0.04, 3.1, 0.54], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   raglan run (0.2, 'heavy run@.1', [0.0, 2.97, 0.44], 'hips0.82 legL0.08 legR0.06 spine0.04', 'bottom:', [-0.04, 3.1, 0.54], 'hips0.78 spine0.12 legL0.06 legR0.04')
+pinafore 2 
+   jersey sit (0.128, 'heavy sit', [-0.56, 2.95, 0.39], 'legR0.94 hips0.06', 'bottom:', [-0.48, 2.84, 0.51], 'legR0.92 hips0.08') 
+   boat sit (0.091, 'heavy sit', [0.55, 2.98, 0.38], 'legL0.94 hips0.06', 'bottom:', [0.48, 2.84, 0.51], 'legL0.92 hips0.08') 
+   tee sit (0.07, 'heavy sit', [0.55, 3.0, 0.38], 'legL0.92 hips0.08', 'bottom:', [0.48, 3.12, 0.51], 'legL0.78 hips0.20') 
+   cable sit (0.059, 'heavy sit', [0.53, 2.97, 0.36], 'legL0.92 hips0.08', 'bottom:', [0.48, 2.84, 0.51], 'legL0.92 hips0.08') 
+   hoodie sit (0.055, 'heavy sit', [0.53, 2.97, 0.36], 'legL0.92 hips0.08', 'bottom:', [0.48, 2.84, 0.51], 'legL0.92 hips0.08')
+   armpit: still 1 faces turn over
+pinafore 3 
+   cable sit (0.261, 'heavy sit', [0.0, 3.62, 0.52], 'spine0.82 chest0.12 hips0.06', 'bottom:', [0.23, 3.44, 0.59], 'spine0.67 hips0.25 chest0.06') 
+   jersey sit (0.257, 'heavy sit', [0.0, 3.62, 0.52], 'spine0.82 chest0.12 hips0.06', 'bottom:', [0.23, 3.44, 0.59], 'spine0.67 hips0.25 chest0.06') 
+   sweater sit (0.253, 'heavy sit', [0.0, 3.62, 0.51], 'spine0.82 chest0.12 hips0.06', 'bottom:', [0.23, 3.44, 0.59], 'spine0.67 hips0.25 chest0.06') 
+   hoodie sit (0.253, 'heavy sit', [0.0, 3.62, 0.51], 'spine0.82 chest0.12 hips0.06', 'bottom:', [0.23, 3.44, 0.59], 'spine0.67 hips0.25 chest0.06') 
+   blouse sit (0.243, 'heavy sit', [0.0, 3.62, 0.51], 'spine0.82 chest0.12 hips0.06', 'bottom:', [0.23, 3.44, 0.59], 'spine0.67 hips0.25 chest0.06')
+time 254.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
