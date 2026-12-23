@@ -1,0 +1,12 @@
+{
+ "id": "1798052162",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-f4",
+  "shirt,shirt_rolled,shirt_open,blouse,dress,chef",
+  "views=woman/180/idle@0.1,man/200/idle@0.1,woman/-20/idle@0.1",
+  "per=2",
+  "size=1.2",
+  "hair=0"
+ ]
+}
