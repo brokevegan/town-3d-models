@@ -1,8 +1,8 @@
-  kuhweide         triangles near/middle/far [[16703, 3258, 672], [18094, 3482, 723], [19437, 3870, 787]]  near 185 KB, rest 63 KB, height 2.482, 5 s
-  huehnerstall     triangles near/middle/far [[8017, 2071, 510], [9375, 2369, 582], [10635, 2579, 690]]  near 115 KB, rest 45 KB, height 1.475, 3 s
-  foersterhaus     triangles near/middle/far [[14071, 3285, 539], [16547, 3419, 617], [17102, 3757, 693]]  near 153 KB, rest 60 KB, height 1.83, 4 s
-  schafweide       triangles near/middle/far [[13483, 2898, 372], [15140, 3459, 412], [17681, 3925, 502]]  near 168 KB, rest 56 KB, height 2.059, 4 s
-index: 71 models, 166 KB; middle and far 224 KB, near 621 KB
+  kuhweide         triangles near/middle/far [[16447, 3258, 672], [18094, 3482, 723], [19437, 3870, 787]]  near 184 KB, rest 63 KB, height 2.482, 3 s
+  huehnerstall     triangles near/middle/far [[8017, 2071, 510], [9375, 2369, 582], [10635, 2579, 690]]  near 115 KB, rest 45 KB, height 1.475, 2 s
+  foersterhaus     triangles near/middle/far [[14071, 3285, 539], [16547, 3419, 617], [17102, 3757, 693]]  near 153 KB, rest 60 KB, height 1.83, 2 s
+  schafweide       triangles near/middle/far [[13483, 2898, 372], [15140, 3459, 412], [17425, 3925, 502]]  near 167 KB, rest 56 KB, height 2.059, 2 s
+index: 71 models, 166 KB; middle and far 224 KB, near 619 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
