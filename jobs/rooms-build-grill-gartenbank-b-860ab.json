@@ -1,0 +1,9 @@
+{
+ "id": "1798015866",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "grill",
+  "gartenbank",
+  "badeente"
+ ]
+}
