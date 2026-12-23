@@ -1,0 +1,9 @@
+{
+ "id": "1798057097",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k4",
+  "stripes_",
+  "views=woman/25"
+ ]
+}
