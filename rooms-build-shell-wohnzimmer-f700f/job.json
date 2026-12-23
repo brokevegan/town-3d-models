@@ -1,7 +1,9 @@
 {
  "name": "rooms-build-shell-wohnzimmer-f700f",
- "id": "1797993767",
- "exit": 1,
- "seconds": 8,
- "files": []
+ "id": "1797993882",
+ "exit": 0,
+ "seconds": 9,
+ "files": [
+  "js/town/assets/rooms/shell-wohnzimmer.bin"
+ ]
 }
