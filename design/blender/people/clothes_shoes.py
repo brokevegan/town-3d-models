@@ -71,6 +71,7 @@ class Shoe:
         """Turns the top edge inwards, so that the material has a thickness, and closes the view into the shoe."""
         P = [s.m.v[i] for i in ring_]; c = np.mean(P, axis=0); d = [unit((c - p) * V3(1, 0, 1)) for p in P]; m = s.m
         if FAR[0]: b = m.ring([p + x * lip * 1.5 - V3(0, .012, 0) for p, x in zip(P, d)], None); m.bridge(ring_, b, slot=slot, reg=reg, tone=.6); return
+        if reg == "legL": ring_ = m.ring(P, None)      # points of its own: the outer side then ends with level normals. (Tilted up, figure.js would take the skin just above the shaft for skin that comes through it, and dent it)
         a = m.ring([p + V3(0, up_, 0) + x * lip * .4 for p, x in zip(P, d)], None); b = m.ring([p + x * lip for p, x in zip(P, d)], None); e = m.ring([p + x * lip * 1.15 - V3(0, deep, 0) for p, x in zip(P, d)], None)
         m.bridge(ring_, a, slot=slot, reg=reg); m.bridge(a, b, slot=slot, reg=reg, tone=.92); m.bridge(b, e, slot=inside, reg=reg, tone=dark)
     def plate(s, rings, slot="sole", tone=1.0, shape=None, cap=.7, top=None):
@@ -123,8 +124,8 @@ class Shoe:
             if FAR[0] > 1 and y1 > .6: return
             n = [12, 8, 6][FAR[0]]; o = .011 + .17 * (1 - math.cos(pi / n)); low = lambda p, y: V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p
             R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(s.shaft[-1][0] - .008, 0)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
-        n = [17, 10][s.q]; R = [s.m.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o, n)], None) for y, o in [(y, .034) for y in ys] + [(y1 - .035, .035), (y1 - .030, .043), (y1, .044), (y1 + .004, .014)]]
-        for a, b in zip(R, R[1:]): s.m.bridge(b, a, slot=slot, reg="legL", tone=tone)
+        n = [17, 10][s.q]; R = [s.m.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o, n)], None) for y, o in [(y, .034) for y in ys] + [(y1 - .035, .035), (y1 - .030, .043), (y1, .044), (y1, .044), (y1 + .004, .014)]]
+        for k, (a, b) in enumerate(zip(R, R[1:])): k == len(R) - 3 or s.m.bridge(b, a, slot=slot, reg="legL", tone=tone)
     def lining(s, T, vs, d, slot, tone=.8):
         """The inside of an open upper."""
         R = [s.m.ring([(lambda p, n: p - n * d)(*s.on(t, v)) for t in T], None) for v in vs]; [s.m.bridge(a, b, closed=False, slot=slot, reg="shoe", tone=tone) for a, b in zip(R, R[1:])]
