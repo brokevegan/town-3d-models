@@ -71,7 +71,10 @@ def main():
     tt, bb = tt[ti], bb[ti]; tt = norm(tt - n0_ * (tt * n0_).sum(1, keepdims=True)); bb = norm(bb - n0_ * (bb * n0_).sum(1, keepdims=True))
     nt = np.stack([(tt * nh).sum(1), (bb * nh).sum(1), np.maximum((n0_ * nh).sum(1), 0.05)], 1); nt = norm(nt); nt[:, 0] -= du * nt[:, 2]; nt[:, 1] -= dv * nt[:, 2]; nt = norm(nt)
     mask = tid >= 0; nimg = np.zeros((H, W, 3), F); nimg[..., 2] = 1; nimg[ys, xs] = nt; nimg = nimg * 0.5 + 0.5
-    out["feat"] = np.asarray(out.get("feat", 0)); s_ = plane(np.clip(out["s"] * (0.30 + 0.70 * ao) / 1.6, 0, 1)); m_ = np.zeros((H, W, 3), F); m_[ys, xs, 0] = np.clip(out.get("pat", 0), 0, 1) * (np.asarray(out.get("feat", 0)) < .02); m_[ys, xs, 1] = np.clip(out.get("feat", 0), 0, 1); m_[..., 2] = 1
+    out["feat"] = np.asarray(out.get("feat", 0))
+    for so in solids: # the hollow under the eyeball: dark, so that the far level (it has no ball) still has eyes
+        for e in getattr(so, "eyes", []): q = ss(1.0, .90, np.linalg.norm(np.stack([np.abs(p[:, 0]), p[:, 1], p[:, 2]], 1) - e["c"], axis=1) / e["r"]); out["s"] = mix(out["s"], .13, q); out["feat"] = np.maximum(out["feat"], q)
+    s_ = plane(np.clip(out["s"] * (0.30 + 0.70 * ao) / 1.6, 0, 1)); m_ = np.zeros((H, W, 3), F); m_[ys, xs, 0] = np.clip(out.get("pat", 0), 0, 1) * (np.asarray(out.get("feat", 0)) < .02); m_[ys, xs, 1] = np.clip(out.get("feat", 0), 0, 1); m_[..., 2] = 1
     body = mask.copy(); body[:STRIP] = True; nimg, s_, m_ = [skin.dilate(a, body, 14) for a in (nimg, s_, m_)]
     paint_strip(kind, nimg, s_, m_, W); tex = dict(n=np.clip(nimg, 0, 1), s=np.clip(s_, 0, 1), m=np.clip(m_, 0, 1)); say("maps")
     # ----- the coats as pictures -----

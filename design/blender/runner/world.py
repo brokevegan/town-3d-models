@@ -63,6 +63,9 @@ def make(name, o, lod):
             pos, n, uv, s, ao, lay, di, mo, we = v; nm, _, f = pal[s].partition("*"); f = math.prod(float(x) for x in f.split("*") if x); c = [x * f for x in lin(cols.get(nm, "#FFFFFF") if nm[0] != "#" else nm)]; L = lay & 31; nl = NAMES[L]
             if kind == 0 and LAYERS[nl].get("tint"): c = [x / m for x, m in zip(c, MEAN[nl])]
             if kind == 1: u, w = uv[0] / 16, uv[1] / 16; uv = (round(u * 1.5 * 8), round((1536 + (w - 896) * 1.5) * 8)); lay = 0    # the cut-out pictures sit on the leaf sheet (see sheets.py)
+            if kind == 0 and nl == "art" and uv[1] < 608 * 16 + 8 and uv[0] < 912 * 16 + 8:    # a painted name board: the sheet "signs" has them larger (sheets.mjs), its number is 22
+                px, py = uv[0] / 16, uv[1] / 16; cx, cy = int(min(911, max(0, px)) // 304), int(min(607, max(0, py)) // 76)
+                if name != "x": i_ = cy * 3 + cx; uv = (round(((i_ % 2) * 256 + 1 + (px - cx * 304) / 304 * 254) * 32), round(((i_ // 2) * 42 + 1 + (py - cy * 76) / 76 * 40) * 32)); lay = 22 + (lay >> 5) * 32
             P.append([q / 7000 * UNIT for q in pos]); N.append(n); UV.append(uv); C.append([min(255, round(math.sqrt(max(0, x) / 2.5) * 255)) for x in c]); AO.append(ao); LK.append((lay if kind == 0 else 0, di, mo, we)); SL.append(SLOTS.get(nm, 0)); KIND.append(1 if kind else 0)
         t = np.asarray(p["I"], int).reshape(-1, 3) + b; I.append(t)
     return [np.array(x) for x in (P, N, UV, C, AO, LK, SL, KIND)], np.concatenate(I)
