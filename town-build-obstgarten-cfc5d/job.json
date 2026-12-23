@@ -1,0 +1,12 @@
+{
+ "name": "town-build-obstgarten-cfc5d",
+ "id": "1797995461",
+ "exit": 0,
+ "seconds": 12,
+ "files": [
+  "design/blender/town/heads/obstgarten.json",
+  "js/town/assets/town/obstgarten.bin",
+  "js/town/assets/town/obstgarten.near.bin",
+  "js/town/assets/town/index.json"
+ ]
+}

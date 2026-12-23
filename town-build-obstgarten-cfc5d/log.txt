@@ -1,0 +1,5 @@
+  obstgarten       triangles near/middle/far [[14811, 3734, 676], [16909, 4048, 686], [18585, 4661, 755]]  near 145 KB, rest 64 KB, height 1.841, 2 s
+index: 71 models, 164 KB; middle and far 63 KB, near 145 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
