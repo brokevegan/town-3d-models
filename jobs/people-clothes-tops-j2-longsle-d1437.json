@@ -1,0 +1,16 @@
+{
+ "id": "1798018384",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "j2",
+  "longsleeve,shirt,hoodie,sundress,dress,wrap,chef,tunic",
+  "who=child,heavy",
+  "pose=reach,sit",
+  "turn=150",
+  "near=body",
+  "size=1.25",
+  "zoom=.95",
+  "lift=.02",
+  "hair=0"
+ ]
+}
