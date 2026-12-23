@@ -48,10 +48,8 @@ def field(k, h, x0, x1, z0, z1, nx, nz, surf, color="#FFFFFF", ao=None, scale=1.
 
 def fern(k, x, z, s, r, y=0, n=10, color="#E4F2B4", tone=(.95, 1.35)):
     """A fern: narrow feathers rise from the heart and fall over in an arch, short ones inside."""
-    if k.far: stand(k, "fern", x, z, .30 * s, .17 * s, r.uniform(0, 3), (0, 0), color, y); return
-    if k.lod == 1: tuft3(k, "fern", x, y, z, .28 * s, .19 * s, r, 4, tone, color, .5, ao=.45, wind=.3); return
-    a0 = r.uniform(0, 6)
-    for i in range(n): a = a0 + 2.39996 * i + r.uniform(-.2, .2); ins = i % 3 == 0; up = 2.6 if ins else r.uniform(1.0, 1.5); ln = (.20 if ins else .27) * s * r.uniform(.85, 1.12); leaf3(k, (x + math.sin(a) * .008, y, z + math.cos(a) * .008), (math.sin(a), up, math.cos(a)), ln, ln * .205, "frond", .62 if ins else .92, .30, tint(color, r.uniform(*tone)), (.40, 1), (0, .35), 3, (.40, 1, .72, .10))
+    a0 = r.uniform(0, 6); n = n if k.near else 6 if k.lod == 1 else 3; fat = (.205, .27, .42)[k.lod]
+    for i in range(n): a = a0 + 2.39996 * i + r.uniform(-.2, .2); ins = i % 3 == 0; up = 2.6 if ins else r.uniform(1.0, 1.5); ln = (.20 if ins else .27) * s * r.uniform(.85, 1.12); leaf3(k, (x + math.sin(a) * .008, y, z + math.cos(a) * .008), (math.sin(a), up, math.cos(a)), ln, ln * fat, "frond", .62 if ins else .92, .30, tint(color, r.uniform(*tone)), (.40, 1), (0, .35), 3, (.40, 1, .72, .10))
 
 def bead(k, p, r, color, surf="painted"):
     """A berry: 15 triangles, round enough from one metre."""
@@ -133,8 +131,9 @@ def cratefill(k, x, z, w, d, y, ry, n, thing):
     """Fruit that really lies in the crate: a full layer and a few on top. thing(x, y, z, i)."""
     with k.at(x, 0, z, ry=ry):
         a, b = n
-        for i in range(a * b): thing((-.5 + (i % a + .5) / a) * w + .003 * math.sin(i * 5), y + .004 * math.sin(i * 3), (-.5 + (i // a + .5) / b) * d, i)
-        for i in range(max(2, a * b // 3)): thing((-.33 + .66 * rnd(i + a)) * w, y + .026, (-.28 + .56 * rnd(i + b + 9)) * d, i + a * b)
+        up = lambda u, v: y + .020 * (1 - (2 * u) ** 2) * (1 - (2 * v) ** 2)
+        for i in range(a * b): thing((-.5 + (i % a + .5) / a) * w + .003 * math.sin(i * 5), up(-.5 + (i % a + .5) / a, -.5 + (i // a + .5) / b) + .004 * math.sin(i * 3), (-.5 + (i // a + .5) / b) * d, i)
+        for i in range(max(2, a * b // 3)): thing((-.33 + .66 * ((i + .5) / max(2, a * b // 3))) * w, y + .034, (-.28 + .56 * rnd(i + b + 9)) * d, i + a * b)
 
 SHOOT = (.26, .69, .72, .925)      # the leafy tip of the drawn tomato plant, without fruit
 
@@ -521,11 +520,11 @@ def feld_sonnenblume(k):
                     if not k.near: stand(k, "sunflower", x, z, hh * f * 1.5, hh * f, a + .8, (0, 0), c, y + hh * f * .85, 1, (.65, 1), (0, .04, 1, cut), (.2, .5))
                 m = {2: 4, 3: 4, 4: 5}[lv] if k.near else (3 if lv == 2 else 0); a0 = r.uniform(0, 6)
                 for q in range(m):
-                    t = (.50 if lv == 3 else .34) + (.38 if lv == 3 else .52) * q / max(1, m - 1) if lv > 2 else .5 + .1 * q; a = a0 + q * 2.4; s = ((.215 - .11 * max(0, t - .3)) if lv > 2 else .085) * r.uniform(.88, 1.15) * (1 if k.near else 1.4); p = at_(t); leaf3(k, p if lv > 2 else (x, y + .02 + .012 * q, z), (math.sin(a), .55 if lv > 2 else .7, math.cos(a)), s, s * .80, ("sun", "broad", "sun")[q % 3], .95, .22, tint("#E2F0B4", r.uniform(.88, 1.12)), (.5, 1), (.1, .55), 3, (.16, 1, .80, 0) if k.near else None)
+                    t = (.50 if lv == 3 else .34) + (.38 if lv == 3 else .52) * q / max(1, m - 1) if lv > 2 else .5 + .1 * q; a = a0 + q * 2.4; s = ((.225 - .11 * max(0, t - .3)) if lv > 2 else .085) * r.uniform(.88, 1.15) * (1 if k.near else 1.4); p = at_(t); leaf3(k, p if lv > 2 else (x, y + .02 + .012 * q, z), (math.sin(a), r.uniform(.05, .40) if lv > 2 else .7, math.cos(a)), s, s * .74, ("sun", "broad", "sun")[q % 3], r.uniform(.30, .62) if lv > 2 else .8, .16, tint("#E2F0B4", r.uniform(.88, 1.12)), (.5, 1), (.1, .55), 3, (.22, .96, .82, 0) if k.near else None)
                 back = lv == 4 and i % 7 == 3; yaw = .30 + r.uniform(-.55, .55) + (2.2 if back else 0); n_ = (math.sin(yaw), r.uniform(-.34, .12), math.cos(yaw)); c = add(at_(1), (n_[0] * .030, .004, n_[2] * .030))
                 if lv == 4: flowerface(k, c, n_, r.uniform(.068, .098), petal=("#FFFFFF", r.uniform(.92, 1.10)))
                 if lv == 3:      # the bud: green leaves folded round a first glimpse of yellow
-                    b0 = at_(1); k.ball(.034, "#C2AE3A", b0[0], b0[1] + .012, b0[2], sy=.78, seg=6, surf="plaster", keep=True)
+                    b0 = at_(1); k.ball(.032, "#8DA24C", b0[0], b0[1] + .010, b0[2], sy=.72, seg=6, surf="plaster", keep=True); k.ball(.026, "#D0B23C", b0[0], b0[1] + .024, b0[2], sy=.72, seg=5, surf="plaster", keep=True)
                     if k.near: [leaf3(k, add(b0, (0, .002, 0)), (math.sin(b), .42, math.cos(b)), .062, .044, "light", -.95, .35, tint("#DCEBA4", 1 + .12 * (q % 2)), (.6, 1), (.4, .5), 2, (.5, 1, 0)) for q, b in enumerate(6.2832 * v / 5 + i for v in range(5))]
     with k.level(4):       # seeds are gathered in a basket; one ripe head lies beside it
         basket(k, -.58, .87, .085, .075, .4)
