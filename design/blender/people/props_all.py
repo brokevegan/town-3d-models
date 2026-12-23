@@ -152,7 +152,7 @@ def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at
 SHAFT = unit(V3(-.10, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
 def _over(t): # a long shaft over the shoulder: the hand in front, thumb along the shaft
     return reach((.03, -.46 + s_(t), .56), np.cross((1, 0, .12), SHAFT), SHAFT, "fist", (.5, -1, -.2))
-_side = lambda t: reach((.52 + s_(t), -1.63, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.92 + s_(t), .66), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
+_side = lambda t: reach((.60 + s_(t), -1.60, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
 HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written for the left side, the right one is mirrored), the grip, how the thing is turned
     "side": ("R", lambda t: (_side(t), None), "fist", None),
     "front": ("LR", lambda t: (_front(t), _front(t)), "flat", None),
@@ -226,7 +226,7 @@ def edges(k, deg=50):
                 if find(j) == g: f2[j][f2[j].index(v)] = i
     k.f = [tuple(f) for f in f2]; return k
 def finish(k, q):
-    tidy(k); turned_out(k); seen(k); tidy(k); n = sum(len(f) - 2 for f in k.f); k.raw = n
+    tidy(k); turned_out(k); cut(k); k.raw = len(k.f); seen(k); tidy(k); n = len(k.f)
     if q > 1:
         k.u = [None] * len(k.f)
         if n > LIMIT[q]: m = reduce(k, LIMIT[q] - 4); k.v, k.w, k.f, k.a, k.u = list(m.v), list(m.w), list(m.f), list(m.a), [None] * len(m.f); tidy(k)
@@ -283,35 +283,35 @@ def hoe(q):
 # ========================= PAPER =========================
 @thing("brief", "sheet")
 def brief(q):
-    k = Kit(q); w, h = 21, 14.5; puff = lambda x, y: .5 * (1 - (2 * x / w) ** 4) * (1 - (2 * y / h) ** 4)
+    k = Kit(q); w, h = 25, 17; puff = lambda x, y: .5 * (1 - (2 * x / w) ** 4) * (1 - (2 * y / h) ** 4)
     for s in (1, -1): k.grid(lambda u, v: V3((u - .5) * w, (v - .5) * h, s * (.12 + puff((u - .5) * w, (v - .5) * h))), k.n(8, 2, 1), k.n(6, 2, 1), "paper")
     # the side with the address (towards the person): stamp, postmark, lines of writing
-    if q < 3: k.slab((-7.4, 3.9, -.62), (3.6, 4.4, .14), "white", 0); k.slab((-7.4, 3.9, -.68), (2.8, 3.6, .16), "blue", 0)
+    if q < 3: k.slab((-8.9, 4.7, -.62), (4.2, 5.2, .14), "white", 0); k.slab((-8.9, 4.7, -.68), (3.3, 4.3, .16), "blue", 0)
     if q == 1:
-        k.put(Kit(q).lathe([(1.0, 0), (1.0, .06), (0, .06)], 8, "yellow"), (-7.4, 4.1, -.76), rot(-90))
-        for j in range(3): k.line([(-3.2 + .4 * x - .0, 4.8 - j * 1.3 + .35 * sin(x * 1.5), -.72) for x in range(-6, 9)], .28, "ink", up=V3(0, 0, -1))
-        for j, l in enumerate((9.5, 8, 6)): k.line([(6 - l * i / 12 , -.4 - j * 2.2 + .30 * sin(i * 2.3 + j), -.72) for i in range(13)], .42, "ink", up=V3(0, 0, -1))
+        k.put(Kit(q).lathe([(1.0, 0), (1.0, .06), (0, .06)], 8, "yellow"), (-8.9, 5.0, -.76), rot(-90), 1.2)
+        for j in range(3): k.line([(-3.4 + .45 * x, 6.0 - j * 1.4 + .4 * sin(x * 1.5), -.72) for x in range(-6, 9)], .28, "ink", up=V3(0, 0, -1))
+        for j, l in enumerate((9.5, 8, 6)): k.line([(8 - l * i / 12 , -.6 - j * 2.2 + .30 * sin(i * 2.3 + j), -.72) for i in range(13)], .42, "ink", up=V3(0, 0, -1))
     elif q == 2: [k.slab((3 - j, -.6 - j * 2.4, -.62), (8 - j, .7, .1), "ink", 0) for j in range(2)]
     # the back: the pointed flap and a red seal
-    tip = V3(0, -1.6, .95); A, B_, C = V3(-w / 2 + .2, h / 2, .16), V3(w / 2 - .2, h / 2, .16), tip; mid = V3(0, h / 2, .30); i = [k.vert(p, "root") for p in (A, mid, B_, tip, V3(-w / 4, 2.4, .72), V3(w / 4, 2.4, .72), V3(0, 2.6, .86))]; f = [(i[0], i[4], i[6], i[1]), (i[1], i[6], i[5], i[2]), (i[4], i[3], i[6]), (i[6], i[3], i[5])]
+    tip = V3(0, -2.0, .95); A, B_, C = V3(-w / 2 + .2, h / 2, .16), V3(w / 2 - .2, h / 2, .16), tip; mid = V3(0, h / 2, .30); i = [k.vert(p, "root") for p in (A, mid, B_, tip, V3(-w / 4, 2.4, .72), V3(w / 4, 2.4, .72), V3(0, 2.6, .86))]; f = [(i[0], i[4], i[6], i[1]), (i[1], i[6], i[5], i[2]), (i[4], i[3], i[6]), (i[6], i[3], i[5])]
     for x in f: k.face(x, "paper2" if q > 1 else "paper", .96)
     if q == 1: d = V3(0, -.18, -.12); lo = [k.vert(k.v[j] + d, "root") for j in (i[0], i[4], i[3], i[5], i[2])]; hi = (i[0], i[4], i[3], i[5], i[2]); [k.face((hi[a], lo[a], lo[a + 1], hi[a + 1]), "paper2", .8) for a in range(4)]
-    k.put(Kit(q).lathe([(1.9, 0), (2.0, .3), (1.5, .55), (1.3, .42), (0, .40)] if q == 1 else [(1.9, 0), (1.6, .5), (0, .5)], k.n(14, 6, 4), "red", wob=lambda a, r, y: 1 + .05 * sin(a * 3) + .04 * sin(a * 5 + 1)), (0, -1.4, .92), rot(90))
-    k.hand = V3(-7.5, -5.6, 0); return k
+    k.put(Kit(q).lathe([(1.9, 0), (2.0, .3), (1.5, .55), (1.3, .42), (0, .40)] if q == 1 else [(1.9, 0), (1.6, .5), (0, .5)], k.n(14, 6, 4), "red", wob=lambda a, r, y: 1 + .05 * sin(a * 3) + .04 * sin(a * 5 + 1)), (0, -1.8, .92), rot(90), 1.1)
+    k.hand = V3(-7.5, -6.6, 0); return k
 
 # ========================= CROPS =========================
 @thing("tomate", "side", up=1)
 def tomate(q):
-    k = basket(Kit(q))
+    k = basket(Kit(q), 13.5, 12.5, 21)
     for i, (p, r) in enumerate(dome(k.n(8, 7, 5), 8.2, 9.8, 4.2, 3)): k.put(tomato(q, r.uniform(.92, 1.12), i), p, rot(r.uniform(-28, 28), r.uniform(0, 360), r.uniform(-28, 28)))
     return k
 
 # ========================= CUPS AND PLATES =========================
 def cup(q, what="coffee", foam=None, body="china", band="china2", r=4.1, h=6.2, saucer=True):
-    k = Kit(q); y0 = 1.0 if saucer else 0; n = k.n(14, 7, 5); bow = lambda t: r * (.56 + .44 * math.sin(min(1, t * 1.05) * pi / 2) ** .8)
-    k.lathe([(0, y0), (r * .55, y0), (r * .55, y0 + .5), (bow(.25), y0 + 1.0), (bow(.55), y0 + h * .5), (r * .985, y0 + h * .80), (r, y0 + h * .90, band), (r * 1.02, y0 + h, body), (r * .93, y0 + h, body), (r * .90, y0 + h * .82, body), (0, y0 + h * .82, foam or what)] if q == 1 else [(r * .5, y0), (r * .9, y0 + h * .45), (r, y0 + h, body), (r * .9, y0 + h * .85), (0, y0 + h * .85, foam or what)], n, body)
+    k = Kit(q); y0 = 1.0 if saucer else 0; n = k.n(12, 7, 5); bow = lambda t: r * (.56 + .44 * math.sin(min(1, t * 1.05) * pi / 2) ** .8)
+    k.lathe([(0, y0), (r * .55, y0), (r * .55, y0 + .5), (bow(.45), y0 + h * .4), (r * .985, y0 + h * .80), (r * 1.02, y0 + h, band), (r * .93, y0 + h, body), (r * .90, y0 + h * .82, body), (0, y0 + h * .82, foam or what)] if q == 1 else [(r * .5, y0), (r * .9, y0 + h * .45), (r, y0 + h, body), (r * .9, y0 + h * .85), (0, y0 + h * .85, foam or what)], n, body)
     if q < 3: k.rod([(r * .93, y0 + h * .80, 0), (r * 1.5, y0 + h * .82, 0), (r * 1.62, y0 + h * .50, 0), (r * .98, y0 + h * .28, 0)], .48, k.n(5, 3), body, n=k.n(7, 4), flat=1.5, caps=(False, False))
-    if saucer: k.lathe([(0, .1), (r * .9, 0), (r * 1.1, .5), (r * 1.85, 1.35), (r * 1.88, 1.55), (r * 1.7, 1.45, band), (r * .9, .85, body), (0, .85)] if q == 1 else [(r * .9, 0), (r * 1.88, 1.5), (0, .9)], n + (2 if q == 1 else 0), body)
+    if saucer: k.lathe([(r * .9, 0), (r * 1.85, 1.3), (r * 1.86, 1.6), (r * 1.65, 1.45, band), (r * .9, .85, body), (0, .85)] if q == 1 else [(r * .9, 0), (r * 1.88, 1.5), (0, .9)], n + (2 if q == 1 else 0), body)
     return k
 @thing("tray", "front", up=1)
 def tray(q):
@@ -319,7 +319,7 @@ def tray(q):
     k.lathe([(0, 0), (19.5, 0), (20.6, .8), (21.8, 3.2), (21.2, 3.5), (20.0, 1.4), (19.2, 1.0), (0, 1.0)] if q == 1 else [(0, 0), (19.5, 0), (21.8, 3.4), (19.5, .9), (0, .9)], n, "wood", sq=oval, wob=sq).tex("box", 0)
     for s in (-1, 1): k.rod([(s * 21.0, 2.8, -4.5), (s * 22.6, 5.4, -3.6), (s * 23.2, 6.0, 0), (s * 22.6, 5.4, 3.6), (s * 21.0, 2.8, 4.5)], .62, k.n(6, 3, 3), "brass", n=k.n(9, 4, 3), caps=(False, False))
     for x, z, a, w in ((-10.5, 4.5, 40, "coffee"), (10.5, 3.6, 150, "coffee"), (.3, -5.2, 250, "coffee")): k.put(cup(q, w, "crema" if x > 1 else None), (x, 1.0, z), rot(0, a), .86)
-    k.hand, k.hand2 = V3(-10.5, 0, -2), V3(10.5, 0, -2); return k
+    k.hand, k.hand2 = V3(-10.5, 0, -8), V3(10.5, 0, -8); return k
 
 # ========================= POSES, PICTURES, CHECKS =========================
 def _render(k, path, centre, width, size, spp=28, up=14, labels=()):
@@ -415,9 +415,6 @@ def poses(a):
     """The clips "hold_…" of HOLDS, written with the lead's own build script."""
     import types, clips
     M = types.ModuleType("clips_props"); M.CLIPS = {"hold_" + n: dict(fn=(lambda t, n=n: pose(n, t)), dur=2.0, loop=True, fps=6, meta=dict(hold=1)) for n in HOLDS}; OWNER.update({"clip:" + n: "clips_props" for n in M.CLIPS}); sys.modules["clips_props"] = M; sys.argv = [sys.argv[0], "--", "clips_props"]; import build
-def debug(a):
-    from collections import Counter
-    k = Kit(1); k.rope(arch(12, 20, 0, 11, e=.8), .75, "wicker2", n=19); print("raw", len(k.f), Counter(len(f) for f in k.f), np.round(k.v[:9], 2)); tidy(k); turned_out(k); print("turned", len(k.f)); seen(k); print("seen", len(k.f)); cut(k); edges(k); print("edges", len(k.f), len(k.v), np.round(np.ptp(np.array(k.v), axis=0), 2))
 if __name__ == "__main__":
     import props_all; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check", "debug": "debug"}[x])(a[1:])
+    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check"}[x])(a[1:])
