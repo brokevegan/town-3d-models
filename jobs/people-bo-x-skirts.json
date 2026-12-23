@@ -1,0 +1,13 @@
+{
+ "id": "1798034726",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "f-skirts",
+  "wide+top:peter,culottes+top:blouse,skirt+top:blouse,longskirt+top:tee,pleated+top:shirt,overalls+top:tee,pinafore+top:longsleeve",
+  "who=woman,man,child,heavy,old",
+  "turn=30,180",
+  "near=legs",
+  "size=.72"
+ ]
+}
