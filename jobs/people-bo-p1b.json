@@ -1,0 +1,14 @@
+{
+ "id": "1798016846",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "one",
+  "trousers,chinos,shorts,cargo,leggings,joggers,wide",
+  "who=woman",
+  "turn=30,180",
+  "pose=idle,walk@.1,sit",
+  "near=legs",
+  "size=.9"
+ ]
+}
