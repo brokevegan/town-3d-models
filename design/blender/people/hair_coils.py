@@ -240,7 +240,7 @@ def twists(H, q, id):
     """Short two-strand twists that stand off the crown and fall to all sides."""
     r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034, n=(14, 9), kind="short", tone=.72, round_=.3, u=(.26, .74))
     for t, ph, x in H.spots(54 if q == 0 else 34, 0, .97, .3):
-        a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.35, .35)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
+        a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x) * lerp(.5, 1, smooth(0, .35, x)); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.35, .35)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
         if x > .85 and 1.15 < a < 2.0: l *= .75
         w = .043 * R_(r, .9, 1.1); m = max(6, int(l / .037)); ph0 = r.uniform(0, pi)
         if q == 0: H.rope(P, lambda x: (w * lerp(1, .74, x), w * .56 * lerp(1, .8, x)), m, arc=4, open_=360, spin=lambda x: ph0 + pi * l / .098 * x, kind="straight", u=(.10, .90), v=(.08, .70), tone=round(R_(r, .90, 1.12), 2))
@@ -312,8 +312,10 @@ def puffs(H, q, id):
     for sd in (1, -1):
         d = unit(V3(sd * .66, .74, -.10)); t, ph = math.atan2(d[0], d[2]), math.acos(d[1]); root = B.at_ph(t, ph, .03); ax = unit(d * V3(1, 1.0, 1) + V3(0, .12, -.10)); c = root + ax * .165; b1, b2 = H.lobes(18, 11 + sd, .6), H.lobes(90, 13 + sd, .7); at = H.pom(c, ax, .205, (15, 8, 6, 4)[q:q + 1] or (4,), bump=lambda e: .13 * b1(e) + (.055 * b2(e) if q == 0 else 0), tone=.94, tile=.04, flat=.90, end=(2.75, 2.75, 2.5, 2.15)[q])
         if not far_:
-            n = 92 if q == 0 else 26
+            n = 42 if q == 0 else 26
             for i in range(n): x = math.sqrt((i + .5) / n) * .92; p, e = at(x, i * 2.399963); l = (.110 if q == 0 else .16) * R_(r, .8, 1.2); dd = unit(e + r.normal(0, .5, 3)); H.tuft(p - dd * l * .3, e, dd, l, (.072 if q == 0 else .11), r.uniform(0, pi), v=(.66, .995), tone=R_(r, .92, 1.08), reg="updo")
+            for i in range(26 if q == 0 else 0):      # single coils between them
+                p, e = at(math.sqrt((i + .5) / 26) * .88, i * 2.399963 + 1.2); dd = unit(e + r.normal(0, .5, 3)); H.ringlet([p - dd * .025, p + dd * .035, p + dd * .095 + V3(0, -.010, 0)], .027, .044, 1.4, r.uniform(0, TAU), 1 if i % 2 else -1, seg=4, tone=R_(r, .98, 1.18), out=.6, reg="updo")
             for i in range(11 if q == 0 else 6):      # smooth strands from the hairline to the tie
                 k = i / (10 if q == 0 else 5); t0 = sd * lerp(.10, 3.02, k); a = abs(t0); y0 = ln(a) + (.03 if a < 1.05 or a > 2.1 else .04); H.card(H.over((t0, y0), root, .006, start=-.004, rise=.3, bulge=.004), .125 if q == 0 else .19, "short", round(R_(r, .92, 1.08), 2), fine=q == 0)
         sx = unit(np.cross(Y_, ax)); sy = np.cross(ax, sx)
