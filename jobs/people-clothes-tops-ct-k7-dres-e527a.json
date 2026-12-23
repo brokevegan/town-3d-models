@@ -1,0 +1,15 @@
+{
+ "id": "1798057579",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k7",
+  "dress,longsleeve,sweater",
+  "views=woman/20/idle@0.1,heavy/200/idle@0.1",
+  "near=torso",
+  "size=.9",
+  "per=3",
+  "hair=0",
+  "pattern=dots",
+  "pc=ffd23f"
+ ]
+}
