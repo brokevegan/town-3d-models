@@ -1,0 +1,10 @@
+{
+ "id": "1798049503",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-a2",
+  "sweater,cable,blouse,ruffle,peter,shirt,shirt_rolled,shirt_open,mandarin",
+  "views=woman/25/idle@0.1,woman/180/idle@0.1,heavy/-30/idle@0.1,man/212/idle@0.1,child/90/idle@0.1",
+  "size=1.3"
+ ]
+}
