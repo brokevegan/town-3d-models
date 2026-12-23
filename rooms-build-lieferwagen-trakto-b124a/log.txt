@@ -1,0 +1,10 @@
+  lieferwagen        10180 triangles, 10167 points, 2 parts, 128 colours, 47 KB, box [[-0.502, 0.002, -0.973], [0.502, 1.247, 0.978]], 0 + 1 s
+!! lieferwagen: a piece should have 1,500 to 9,000 triangles
+  traktor            12466 triangles, 13168 points, 2 parts, 51 colours, 65 KB, box [[-0.4, -0.018, -1.352], [0.4, 0.835, 1.208]], 0 + 2 s
+!! traktor: a piece should have 1,500 to 9,000 triangles
+  badeente           3808 triangles, 2774 points, 1 parts, 8 colours, 18 KB, box [[0.445, 0.297, -0.814], [0.775, 0.426, -0.645]], 0 + 0 s
+  giesskanne         2644 triangles, 2147 points, 1 parts, 10 colours, 12 KB, box [[-0.089, 0.0, -0.065], [0.215, 0.232, 0.132]], 0 + 0 s
+  handwagen          6578 triangles, 7230 points, 2 parts, 65 colours, 35 KB, box [[-0.189, -0.002, -0.352], [0.195, 0.414, 0.555]], 0 + 1 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

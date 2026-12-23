@@ -1,0 +1,13 @@
+{
+ "name": "rooms-build-lieferwagen-trakto-b124a",
+ "id": "1798014683",
+ "exit": 0,
+ "seconds": 20,
+ "files": [
+  "js/town/assets/rooms/giesskanne.bin",
+  "js/town/assets/rooms/badeente.bin",
+  "js/town/assets/rooms/lieferwagen.bin",
+  "js/town/assets/rooms/traktor.bin",
+  "js/town/assets/rooms/handwagen.bin"
+ ]
+}
