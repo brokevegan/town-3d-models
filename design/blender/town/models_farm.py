@@ -7,7 +7,7 @@ from contextlib import contextmanager, nullcontext
 from registry import asset
 from kit import *
 import layout
-from models_trees import pathway, along, conifer
+from models_trees import pathway, along, conifer, broadleaf
 
 SAND, SAND2, OAK, OAK2, LIME = "#EDE7DC", "#D9CDB8", "#4C382B", "#6A4E39", "#EDE6D6"
 GREY, GREY2, HAY, JUTE, FLOUR = "#8E8273", "#A59987", "#F2E2B4*1.10", "#B09670", "#D8CCB2"      # weathered boards, hay (a tint on straw), sacks
@@ -921,7 +921,7 @@ def muehle(k):
             for j in range(n): y0, y1 = .14 + (H1 - .14) * j / n, .14 + (H1 - .14) * (j + 1) / n; ww = .098 if (j + i) % 2 else .074; k.bar((0, y0 + .003, A * SEC8 - .012), (0, y1 - .003, A * SEC8 - .012), ww if k.near else .085, .046, "#FFFFFF" if not k.near else tone("#FFFFFF", k.R, .92, 1.05), "ashlar", (0, 0, 1), .005 if k.near else 0, 0, 9, "-z", "flat" if k.near else False, True)
     with side8(k, 0, A): k.walllamp(-.245 + .02, .70, .8) if False else None
     with side8(k, 1, A): flaked(k, .05, .32, .25, .21, 3); climber(k, [(.16, .12), (.15, .55), (.10, .92)], "ivy", .15, .075, .04, seed=2) if not k.far else None
-    with side8(k, 5, A): flaked(k, -.02, .60, .30, .26, 6); flaked(k, .10, .30, .16, .10, 9)
+    with side8(k, 5, A): flaked(k, -.02, .60, .30, .26, 6)
     with side8(k, 7, A): k.walllamp(.165, .74, .85); climber(k, [(-.19, .10), (-.18, .42), (-.17, .60)], "rose", .15, .07, .03, seed=5) if not k.far else None
     # ---- the gallery
     for i in range(16 if not k.far else 0):
@@ -1090,7 +1090,8 @@ def bauernhof(k):
     with k.level(3, 4): tractor(k, .715, .225, .06); rails(k, [(.985, .93), (.985, .60)], .33, GREY, 2, .5, 7) if False else None
     rails(k, [(-.96, .40), (-.96, .94), (-.63, .94)], .33, GREY, 2, .5, 3)
     k.anchor("queue", X, 0, .84, PI); k.anchor("work", -.60, 0, .66); k.anchor("work", .10, 0, .52)
-    if not k.far: [k.plant(n, x, 0, z, a, b, n=c) for n, x, z, a, b, c in (("poppy", -.93, .30, .18, .2, 2), ("sunflower", .56, -.18, .26, .62, 2), ("sunflower", .55, -.02, .24, .52, 2), ("shrub", -.98, -.86, .26, .26, 3), ("daisy", .60, .93, .16, .14, 2))]
+    if not k.far: [k.plant(n, x, 0, z, a, b, n=c) for n, x, z, a, b, c in (("poppy", -.93, .30, .18, .2, 2), ("sunflower", .56, -.18, .26, .62, 2), ("sunflower", .55, -.02, .24, .52, 2), ("daisy", .60, .93, .16, .14, 2))]
+    bush(k, -.90, -.90, .62, seed=9, count=13)
     k.tufts([(-.90, .90), (-.66, .34), (.52, .34), (.94, .90), (.80, .84), (.50, -.80), (-.95, -.05), (.10, -.90), (-.55, -.88), (.46, -.45), (.95, -.30), (-.60, .97)])
 
 # ---------- the hens ----------
@@ -1246,7 +1247,7 @@ def kuhweide(k):
         k.block(-.22, .22, -.09, .09); slab(k, .44, .026, .17, "#A28E74", 0, .150, 0, "planks", keep=True); [slab(k, .030, .15, .14, OAK2, s * .17, 0, 0, "timber", hide="+y-y", keep=not k.far) for s in (-1, 1)]; churn(k, -.125, .005, .176); churn(k, .0, -.01, .176, 1.06); churn(k, .135, .012, .176, .92)
     k.anchor("work", -.80, 0, .40); bucket(k, -.505, .60, ry=.6)
     trough(k, .62, -.760, .50, .15, .135, .02); pump(k, .64, -.862, 0, .42); salt(k, 1.27, .66)
-    oldtree(k, 1.06, -.56, 52, 2.15, .090, .70, .80, 11, ("linden", "beech1", "beech0"), .270, (.80, 1.12), 34, lean=.22, keep=(1, .28, .080))
+    with k.at(1.06, 0, -.56): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.80, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.40, tones=(.84, 1.14), density=.66, roots=.7)
     # ---- the meadow is used: a trodden track, molehills, cow pats, a boulder to rub against
     k.patch([(-.13, .60), (.14, .58), (.16, .36), (.02, .20), (-.22, .10), (-.52, .08), (-.66, .02), (-.66, .16), (-.46, .24), (-.24, .34)], "soil", .007, "#DCCBAA", wobble=.035) if not k.far else None
     if not k.far:
@@ -1254,7 +1255,7 @@ def kuhweide(k):
         for x, z, r in ((.30, .36, .050), (.74, -.14, .044)): k.lathe([(r, 0), (r * .92, .010), (r * .62, .016), (r * .50, .024), (0, .026)], "#7A6644", 11, x, .001, z, surf="soil", cap=False, rough=.10)
     k.rock(1.24, 0, .10, .22, .20, .18, seed=8, sub_=5 if k.near else 3); k.block(1.13, 1.35, .01, .19)
     with k.level(1, 1):      # before there is a milk room: a hay cart stands there
-        def hay(k): hayheap(k, 0, .0, 0, .225, .205, 5, sz=.62); k.tube([(-.20, .085, .10), (-.05, .215, .03), (.10, .215, -.03), (.20, .085, -.10)], .0045, "#A98F5E", 4, "straw")
+        def hay(k): hayheap(k, 0, .0, 0, .225, .205, 5, sz=.62)
         with k.at(.10, 0, -.47, s=1.32): handcart(k, 0, 0, .35, load=hay)
         fork(k, (-.23, .01, -.24), (-.30, .52, -.42))
     with k.level(1, 2):
@@ -1327,7 +1328,8 @@ def schafweide(k):
     climb = [(.30 - .56, .05)]
     with k.at(X, 0, Z), k.on("+x", w): climber(k, [(-.20, .04), (-.205, .40), (-.17, .74)], "ivy", .14, .075, .035, seed=6)
     woolsack(k, -.115, -.62, .3, .25, .088, 2); woolsack(k, -.09, -.43, 1.2, .21, .080, 5); k.block(-.19, -.02, -.71, -.35)
-    trough(k, .745, .06, .42, .16, .125, PI / 2 + .04); oldtree(k, .640, .56, 47, 1.70, .062, .66, .58, 11, ("linden", "birch", "beech0"), .235, (.82, 1.18), 26, lean=.42, inc=(1.2, .45), keep=(1, .30, .09)); hayheap(k, .74, 0, -.26, .115, .085, 4) ; bucket(k, .60, -.12)
+    trough(k, .745, .06, .42, .16, .125, PI / 2 + .04); hayheap(k, .74, 0, -.26, .115, .085, 4) ; bucket(k, .60, -.12)
+    with k.at(.630, 0, .56): broadleaf(k, 19, 1.72, .064, first=.36, lean=.24, limbs=8, R=.60, angle=(1.25, .40), pics=("beech1", "linden"), size=.33, tones=(.86, 1.18), density=.66, roots=.6)
     k.anchor("work", .02, 0, -.40, -PI / 2)
     # ---- level 2: the porch where the wool is spun
     with k.level(2):
@@ -1475,8 +1477,8 @@ def foersterhaus(k):
     # ---- the yard
     stub(k, .69, .43, .155, .092); axe(k, (.700, .163, .425), (.835, .345, .395)); [k.bar((.55 + q * .06, .022, .60 + (q % 2) * .05), (.66 + q * .04, .024, .66 + (q % 2) * .06), .042, .036, ("#C9A67A", "#B88F62", "#D2B793")[q % 3], "timber", (0, 1, .4 * q), 0, 0, 9, "", "flat") for q in range(4)] if not k.far else None
     q_ = random.Random(3); [k.box(.022, .005, .012, "#D9BC90", .69 + q_.uniform(-.20, .20), .004, .47 + q_.uniform(-.14, .20), b=0, surf="timber", ry=q_.uniform(0, 3)) for _ in range(12 if k.near else 0)]
-    for x, z, sd, H_, R, n in ((-.80, -.80, 12, 1.62, .34, 12), (.64, -.80, 25, 1.18, .27, 10), (.885, -.62, 37, .74, .19, 7)):
-        with k.at(x, 0, z): conifer(k, sd, H_, R, .030 * H_ / 1.4, .07, n if not k.far else round(n * .6), droop=.30, ragged=.30)
+    for x, z, sd, H_, R, n in ((-.78, -.80, 12, 1.62, .43, 17), (.70, -.79, 25, 1.14, .34, 12), (.90, -.50, 37, .46, .19, 6)):
+        with k.at(x, 0, z): conifer(k, sd, H_, R, .030 * H_ / 1.4, .06, n if not k.far else round(n * .5), droop=.22, ragged=.22, power=.92)
     for x, z, s, c in ((-.80, -.55, 1.2, "#8E5B3A"), (-.75, -.60, .9, "#96643F"), (-.84, -.50, .7, "#8E5B3A"), (.86, -.42, 1.1, "#A34432"), (.92, -.47, .8, "#A34432")): shroom(k, x, z, s, c)
     [k.plant("fern", x, 0, z, s, s * .85, n=4, lean=.35) for x, z, s in ((-.88, -.20, .26), (-.86, .05, .22), (.93, -.30, .24), (.52, .02, .22))] if not k.far else None
     # ---- level 1: the saw horse by the path; from level 2 it stands before the wood store
