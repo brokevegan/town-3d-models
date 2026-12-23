@@ -62,9 +62,10 @@ class Hair:
         rows = (11, 7, 4, 3)[s.q]; parts = [((0, .84, 9), (.84, 1.30, 11), (1.30, 1.84, 6), (1.84, 2.14, 5), (2.14, pi, 9)), ((0, .84, 5), (.84, 1.30, 6), (1.30, 1.84, 3), (1.84, 2.14, 3), (2.14, pi, 5))][min(s.q, 1)]; T = [x for a, b, k in parts for x in np.linspace(a, b, k, endpoint=False)]; T = T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .26), lerp(u0, u1, .74); G = []
         for k in range(rows + 1): g = 1 - (1 - k / rows) ** 1.45; G.append([s._v(B.at_ph(t, max(.03, edge(t) * g), s.vol(t, edge(t) * g) + (.007 if k < rows else .003)), B, t) for t in T])
         top = s._v(B.at_ph(0, 0.0, s.vol(0, 0) + .007), B, 0); V = [min(.72, .05 + .67 * (1 - (1 - k / rows) ** 1.45)) for k in range(rows)]; ve = lambda t: lerp(.985, .945, smooth(.85, 1.05, abs(wrap(t))))
-        for i in range(n): u = (a, b) if i % 2 else (b, a); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .05), (u[1], .05)])
+        mid = (u0 + u1) / 2; calm = lambda k: lerp(.10, 1, smooth(.62, .95, k / rows)); U = lambda i, k: lerp(mid, a if i % 2 else b, calm(k))      # quiet above, where locks lie on it: strands only towards its edge
+        for i in range(n): u = (U(i, 0), U(i + 1, 0)); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .05), (u[1], .05)])
         for k in range(rows):
-            for i in range(n): j = (i + 1) % n; u = (a, b) if i % 2 else (b, a); s.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone * (.88 if k == rows - 1 else 1), reg="under"); s.uv.append([(u[0], V[k]), (u[1], V[k]), (u[1], V[k + 1] if k < rows - 1 else ve(T[j])), (u[0], V[k + 1] if k < rows - 1 else ve(T[i]))])
+            for i in range(n): j = (i + 1) % n; s.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone * (.88 if k == rows - 1 else 1), reg="under"); s.uv.append([(U(i, k), V[k]), (U(i + 1, k), V[k]), (U(i + 1, k + 1), V[k + 1] if k < rows - 1 else ve(T[j])), (U(i, k + 1), V[k + 1] if k < rows - 1 else ve(T[i]))])
     front = None      # for hanging hair: the angle of its front edge beside the face at a height (body units above the chin)
     def curtain(s, end, lift=.040, front=None, top=.80, close=.6, curl=.030, tone=.84, kind="straight"):
         """A closed sheet of hanging hair, from inside the cap down to end(t), round the back from the front edge on one side to the other."""
@@ -205,4 +206,4 @@ def side(H, q):
             k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); z = lerp(.255, -.300, k); fr = 1 - smooth(0, .55, k)
             H.card(H.over(H.parting(px - .004, z), (-lerp(.96, 2.7, k), lerp(.68, .56, k) + r.uniform(-.03, .03)), lift, sway=.12 * fr, sink=.016), w(.130), "short", tn * r.uniform(.95, 1.04))
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .006, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .7, sink=.016), w(.120), "short", tn * r.uniform(.94, 1.02))
-    H.edge(ln, lambda t: (-.9 if math.sin(t) * .6 < px else .9, .28, .05) if abs(t) < .62 else (0, -.40, -.90), a=.80, n=26)
+    H.edge(ln, lambda t: (-.9 if math.sin(t) * .6 < px else .9, .28, .05) if abs(t) < .62 else (0, -.40, -.90), a=.80, n=22, long=.34, width=.112)

@@ -42,6 +42,7 @@ def shirt(B, q):
     m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.080, .056, smooth(3.00, 3.45, y)) if y < 3.7 else lerp(.050, .022, smooth(3.7, 4.5, y)), aoff=lambda d: lerp(.012, .034, smooth(.2, 1.1, d)) if d < 1.86 else .028, neckoff=lambda y: .024, slot="top", drape=.5)
     m.map(lambda p: V3(p[0], p[1] - .055 * smooth(.42, .05, abs(p[0])) * smooth(3.18, 3.00, dn(p[1])), p[2]) if dn(p[1]) < 3.18 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
+    m.relax(4, .5, lambda p: .10 < abs(p[0]) < .95 and 4.15 < dn(p[1]) < 5.1)      # no pinch where the neck, the shoulder and the armpit meet
     B.lift(m, .018 if q < 2 else .026)
     if q < 2: m.hem(.016, .06, keep=lambda p: dn(p[1]) > 4.8)
     opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"] + ["collar"] * (q < 2), covers=["waist"]))

@@ -95,7 +95,7 @@ def main():
                 f = fs == i
                 if not so.tris[lv]: continue
                 us = np.unique(T[f]); mp = np.full(len(P), -1); mp[us] = np.arange(len(us)); w = np.maximum(so.detail(P[us]), 0) if so.detail else None
-                a, b, c_ = mesh.seam_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, None if w is None else 1 + 1.5 * w) if lv == 1 else mesh.far_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, S, 1 + 3 * np.clip(.9 * ss(.62 * S, .42 * S, P[us][:, 1] - getattr(kind, "GROUND", 0)) + (0 if w is None else .3 * w), 0, 1)); A[0].append(a); A[1].append(b + k); A[2].append(c_); A[3].append(np.full(len(b), i)); k += len(a)
+                a, b, c_ = mesh.seam_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, None if w is None else 1 + 1.5 * w) if lv == 1 else mesh.far_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, S, 1 + 3 * np.clip(.9 * ss(.62 * S, .42 * S, P[us][:, 1] - getattr(kind, "GROUND", 0)) + (0 if w is None else .3 * w) + (so.far(P[us]) if hasattr(so, "far") else 0), 0, 2.5)); A[0].append(a); A[1].append(b + k); A[2].append(c_); A[3].append(np.full(len(b), i)); k += len(a)
             Pl, Tl, Ul, sl = [np.concatenate(a) for a in A]
         # split at the picture's seams
         key = np.concatenate([Tl.reshape(-1, 1).astype(np.float64), np.round(Ul.reshape(-1, 2) * 8)], 1); uq, first, ix = np.unique(key, axis=0, return_index=True, return_inverse=True); ix = ix.reshape(-1, 3)
