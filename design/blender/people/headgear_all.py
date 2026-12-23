@@ -547,7 +547,7 @@ def party(B, q, id):
         for i in range(7): a = TAU * i / 7; d = unit(ax * .8 + x * math.sin(a) + z * math.cos(a)); p = c0 + ax * .455; s = unit(np.cross(d, ax)) * .012; f = m.ring([p + d * .03 - s, p + d * .03 + s, p + d * .115 + s * .4 - ax * .012, p + d * .115 - s * .4 - ax * .012], "head"); m.face(f, slot="gold" if i % 2 else "hat", reg="flat")
     hug = lambda p, d=.007: (lambda a, b, dd, f: a + b * d)(*B.near(p, ("head", "neck")))
     for s in (1, -1): P = [hug(p) for p in spline([B.on_head(s * 1.30, .93, .02), B.on_head(s * 1.10, .72, .01), B.on_head(s * 1.02, .45, .01), B.on_head(s * .98, .20, .01), V3(s * .14, 5.185, .225), V3(0, 5.132, .270)], [15, 8][q])]; tube(P, .0042, 3, m=m, w="head", slot="white", reg="flat", caps=(False, False))
-    return m, dict(inner=inner, line=lambda t: .90, press=dict(below=9, cap=9), meta=dict(mats={"hat": ["plain", .42], "gold": ["plain", .38, .35]}))
+    return m, dict(inner=inner, line=lambda t: .90, press=dict(below=.048, cap=.052, grow=1.3, flat=.03), meta=dict(mats={"hat": ["plain", .42], "gold": ["plain", .38, .35]}))
 @hat("wizard")
 def wizard(B, q, id):
     """A tall pointed hat that has seen better days: the tip sags and curls, folds where it bends, a wide waved brim, a band with a buckle, scattered stars."""
@@ -696,6 +696,20 @@ def seat(B):
         for who, mix in fit.AGES.items():
             for face in fit.head.FACE_SHAPES: sk = fit.tree(fit.face_pts(mix, face, [("ears:flat", 1)]), fit.tri_h + fit.tri_ear); d = fit.sd(sk, fit.shift(e, mix, face)[near.ravel()]).reshape(12, 3).min(axis=1); G.append((float(np.median(d)), float(d.max()), f"{who}, {face}"))
         a, b = max(G), max(G, key=lambda g: g[1]); print(f"seat {n:14s} worst median gap {a[0]:.3f} ({a[2]})   worst single place {b[1]:.3f} ({b[2]})   heads over .115: {sum(g[0] > .115 for g in G)} of {len(G)}", flush=True)
+def through(B, want):
+    """Where hair comes through a hat (fit.py says only how much): the worst head of every pair, its worst points by angle round the head and from the crown, in degrees."""
+    import fit
+    for n in [w for w in want if w.startswith("hat:")]:
+        for s in [w for w in want if w.startswith("style:")]:
+            best = (0,)
+            for who, mix in fit.AGES.items():
+                c = fit.warp(mix)(B.SC[None])[0]
+                for face in fit.head.FACE_SHAPES:
+                    h = fit.lv(fit.H_[n]); M = fit.shell(fit.tree(fit.shift(h, mix, face), h["I"]), c); e = fit.lv(fit.H_[s]); keep = np.zeros(e["n"], bool); keep[e["I"][~e["updo"]].ravel()] = True
+                    P = fit.shift(e, mix, face, fit.press(e["P"], h.get("limit")))[keep]; o = fit.over(M, P, c); sh = float((o > .010).mean())
+                    if sh > best[0]: best = (sh, who, face, o, P, c, int(keep.sum()))
+            if best[0] == 0: print("through", n, s, "nothing"); continue
+            sh, who, face, o, P, c, k = best; t, ph, _ = fit.polar(P, c); i = np.argsort(-o)[:14]; print("through", n, s, f"{sh:.3f} of {k} points, {who}, {face}:", " ".join(f"{o[j]:.3f}@{int(round(((t[j] + .5) % 1 - .5) * 360))}/{int(math.degrees(ph[j]))}" for j in i), flush=True)
 SEATS = {}
 def check(B, want):
     """Numbers of parts: triangles of the four levels against the budget; pieces whose faces look inwards (their normals would be lit wrongly); creases."""
@@ -797,6 +811,7 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
     if a[0] == "seat": import headgear_all as me; [me.PARTS[n](B, 1) for n in me.PARTS if n.startswith("hat:")]; me.seat(B)
+    if a[0] == "through": through(B, rest)
     if a[0] == "check": check(B, rest[0].split(","))
     if a[0] == "tops": tops(B, rest[0].split(","), [int(x) for x in rest[1].split(",")], *[r.split(",") for r in rest[2:]])
     print("time", round(time.time() - t0, 1))
