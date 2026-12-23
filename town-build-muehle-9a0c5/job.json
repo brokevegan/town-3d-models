@@ -1,0 +1,12 @@
+{
+ "name": "town-build-muehle-9a0c5",
+ "id": "1797992037",
+ "exit": 0,
+ "seconds": 11,
+ "files": [
+  "design/blender/town/heads/muehle.json",
+  "js/town/assets/town/muehle.near.bin",
+  "js/town/assets/town/muehle.bin",
+  "js/town/assets/town/index.json"
+ ]
+}
