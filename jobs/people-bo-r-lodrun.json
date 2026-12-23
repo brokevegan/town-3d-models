@@ -1,0 +1,15 @@
+{
+ "id": "1798030295",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "lodrun",
+  "skirt+top:tee,pleated+top:shirt,longskirt+top:tee,pinafore+top:longsleeve",
+  "q=0,1,2",
+  "who=man",
+  "turn=20,100,200",
+  "pose=run@.3,walk@.1",
+  "near=body",
+  "size=.7"
+ ]
+}

@@ -155,7 +155,7 @@ class Shell:
             R = [r] if shut else R + [r]; open_ = not shut
         if open_: seg.append((R, "top"))
         for R, sl in seg: (s.grid(R, sl) if len(R) > 1 else None)
-    def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and s.late else None)
+    def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and getattr(s, "late", None) else None)
     # ---- sections
     def radii(s, y):
         if y not in s._r:
