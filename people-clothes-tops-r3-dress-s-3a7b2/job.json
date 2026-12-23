@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-r3-dress-s-3a7b2",
+ "id": "1798026117",
+ "exit": 0,
+ "seconds": 75,
+ "files": [
+  "design/blender/people/out/tops-r3.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
