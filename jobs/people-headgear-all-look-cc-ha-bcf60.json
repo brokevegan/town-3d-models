@@ -1,0 +1,11 @@
+{
+ "id": "1798026224",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "cc",
+  "hat:flatcap,hat:cowboy,hat:postcap,hat:captain",
+  "near=head",
+  "who=woman@0/90/180,heavy@40,child@-45,old@135"
+ ]
+}
