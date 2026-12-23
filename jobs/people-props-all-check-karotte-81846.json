@@ -1,0 +1,8 @@
+{
+ "id": "1798014381",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "check",
+  "karotte"
+ ]
+}

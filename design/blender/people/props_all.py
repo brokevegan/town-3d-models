@@ -404,8 +404,8 @@ def carrot(q, i=0, l=14, tops=4):
     return k
 @thing("karotte", "side", up=1)
 def karotte(q): # carrots lying across the basket, greens to the outside, tips to the person
-    k = basket(Kit(q), 13.5, 12, 23); A = [(-6.6, 14.4, 5.4, 6), (-2.3, 15.0, 6.0, 2), (2.2, 14.8, 5.2, -3), (6.6, 14.3, 5.8, -7)]; B = [(-4.4, 18.0, 5.0, 4), (0, 18.7, 5.6, -2), (4.5, 18.0, 4.8, -5)]
-    for j, (z, y, x, a) in enumerate((A + B) if q < 3 else A[::2] + B[::2]): k.put(carrot(q, j, 18.5, 4 if j < 4 else 3), (-x, y, z), rot(0, a, 86 - 5 * (j % 3)), 1.06)
+    k = basket(Kit(q), 13, 12, 23); A = [(-6.6, 14.4, 5.4, 6), (-2.3, 15.0, 6.0, 2), (2.2, 14.8, 5.2, -3), (6.6, 14.3, 5.8, -7)]; B = [(-4.4, 18.0, 5.0, 4), (0, 18.7, 5.6, -2), (4.5, 18.0, 4.8, -5)]
+    for j, (z, y, x, a) in enumerate((A + B) if q < 3 else A[::2] + B[::2]): k.put(carrot(q, j, 18.5, 4 if j < 4 else 3), (-x - 1.1, y, z), rot(0, a, 86 - 5 * (j % 3)), 1.03)
     return k
 def lettuce(q, i=0, r=8.4, lay=3):
     k = Kit(q)
