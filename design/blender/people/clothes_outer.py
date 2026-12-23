@@ -31,8 +31,8 @@ def coat_w(B):
     return f
 
 FLOOR = table([(2.95, .098), (3.40, .096), (3.62, .092), (3.76, .082), (4.10, .060), (4.40, .050), (5.0, .044)])      # a tucked shirt falls over the waistband: a jacket has to clear it
-BACK = table([(2.8, .096), (3.1, .100), (3.3, .104), (3.55, .112), (3.75, .098), (4.1, .088), (4.4, .076), (4.65, .070), (4.8, .050)])         # room for a hoodie or a thick sweater under the jacket (`dist` measures it)
-FRONT = table([(2.8, .096), (3.3, .100), (3.55, .100), (3.75, .084), (3.95, .072), (4.4, .064), (4.65, .058), (4.8, .050)])
+BACK = table([(2.8, .124), (3.1, .110), (3.3, .106), (3.55, .112), (3.75, .098), (4.1, .088), (4.4, .076), (4.65, .070), (4.8, .050)])         # room for a hoodie or a thick sweater under the jacket (`dist` measures it)
+FRONT = table([(2.8, .120), (3.1, .106), (3.3, .100), (3.55, .100), (3.75, .084), (3.95, .072), (4.4, .064), (4.65, .058), (4.8, .050)])
 def along(p): return da(float(np.dot(V3(abs(p[0]), p[1], p[2]) - SH, ARM_DIR)))
 def on_arm(p): return abs(p[0]) > SH[0] and along(p) > .16
 class Shell:
@@ -74,7 +74,7 @@ class Shell:
                 for k, (d, o) in enumerate(arms): P = B.arm(d, 0); O = SH + ARM_DIR * ua(d); r = m.ring([(p + unit(p - O) * (F_(o)(pi / 4 * i) + add * .6)) * mm for i, p in enumerate(P)], np.concatenate([[d + 1, 0, 0, 0, 0, 1], np.zeros(NB - 6)])); m.bridge(*((r, prev) if sd == "L" else (prev, r)), slot=slot, reg="arm" + sd if k else "torso"); prev = r
         if q == 0: m = m.subdiv()
         s.m = m; T = np.array(m.w)
-        if q < 2 and relax: m.relax(relax if q == 0 else 2 if arms else 1, .5, lambda p: abs(p[0]) < .95 and 4.12 < dn(p[1]) < ((5.1 if arms or q == 0 else 4.8) if abs(p[0]) > (.10 if q == 0 or not arms else .36) else 4.7))
+        if q < 2 and relax: m.relax(relax if q == 0 else 1, .5, lambda p: abs(p[0]) < .95 and 4.12 < dn(p[1]) < ((5.1 if q == 0 else 4.8) if abs(p[0]) > .10 else 4.7)); (m.relax(1, .5, lambda p: .42 < abs(p[0]) < .95 and 4.12 < dn(p[1]) < 5.1) if q and arms else None)
         if q > 1: m.relax(1, .45, lambda p: abs(p[0]) > .40 and dn(p[1]) > 4.55)
         s.y, s.L, s.R, s.hemv, s.nk, s.arm = T[:, 0] - 1, T[:, 1] > .7, T[:, 2] > .7, T[:, 3] > .7, T[:, 4] > .7, T[:, 5] > .5
         for i in np.nonzero(s.arm)[0]: s.y[i] = along(m.v[i])
@@ -117,12 +117,13 @@ class Shell:
         for i, p in enumerate(s.m.v):
             y = dn(p[1])
             if 2.8 < y < 4.8 and not on_arm(p):
-                a, n, d, _ = s.B.near(p); b, f = smooth(-.10, -.24, p[2]), smooth(.10, .24, p[2]); g = b * float(BACK(y)[0]) + f * float(FRONT(y)[0]) + (s.room + (0, .020, .026, .030)[s.q]) * (b + f)
+                a, n, d, _ = s.B.near(p); b, f = (smooth(.04, -.16, p[2]) if y < 4.0 else smooth(-.10, -.24, p[2])), smooth(.10, .24, p[2]); b *= 1 - f; g = b * float(BACK(y)[0]) + f * float(FRONT(y)[0]) + (s.room + (0, .020 + .032 * smooth(3.5, 3.2, y), .026, .030)[s.q]) * (b + f)
                 if d < g: s.m.v[i] = a + n * g
     def pit(s):
-        """Level 1: in front of the armpit two layers bridge the same crease; the jacket has to lie in front there. Levels 2, 3: a shirt bulges beside the chest, a vest goes round it."""
+        """Levels 0, 1: in front of the armpit two layers bridge the same crease; the jacket has to lie in front there. Levels 2, 3: a shirt bulges beside the chest, a vest goes round it."""
         for i, p in enumerate(s.m.v):
             y, x = dn(p[1]), abs(p[0])
+            if s.q == 0 and not s.vest and p[2] > 0: s.m.v[i] = p + V3(0, 0, .042 * gauss(x - .47, .14) * gauss(y - 4.46, .17))
             if s.q == 1 and not s.vest and p[2] > 0: s.m.v[i] = p + V3(0, 0, .055 * gauss(x - .56, .17) * gauss(y - 4.36, .19))
             if s.q > 1 and s.vest and x > .30 and 3.4 < y < 4.42: a, n, d, _ = s.B.near(p); s.m.v[i] = a + n * max(d, .128 if p[2] > -.1 else .108)
     def settle(s):
@@ -487,7 +488,7 @@ def waistcoat(B, q):
         for g in (1, -1): s.patch(g * .62, 3.36, .24, .052, tone=1.08, h=.012, n=n4(q, (3, 1), (1, 1)), shape=lambda a, b, g=g: (a, b + .8 * a * g))
         if q == 0:
             for g in (1, -1): s.patch(g * .58, 3.98, .18, .045, tone=1.08, h=.012, n=(2, 1), shape=lambda a, b, g=g: (a, b + .8 * a * g))
-        s.belt(3.50, .075, n4(q, .012, .026), "jacket2", 1.10, n4(q, 12, 5), t0=1.75, t1=TAU - 1.75); P, N = s.rim(3.95, n4(q, 1, 1)); s.strip(P, N, .034, .010, tone=1.08, shift=.45)
+        if q == 0: s.belt(3.50, .075, .012, "jacket2", 1.10, n4(q, 12, 5), t0=1.75, t1=TAU - 1.75); P, N = s.rim(3.95, n4(q, 1, 1)); s.strip(P, N, .034, .010, tone=1.08, shift=.45)
         p, n = s.on(pi - .1, 3.50, .016); s.patch(0, 0, 0, 0, "metal", h=.010, n=(1, 1), at=lambda a, b: (p + V3(a * .045, b * .055, 0), n))
     return s.m, opts(q=q, sheet=jsheet(skirt="jacket"), mats={"jacket": ["wool", .85], "jacket2": ["plain", .42]}, cover=VEST)
 
