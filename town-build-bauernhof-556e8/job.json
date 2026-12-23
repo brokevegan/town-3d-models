@@ -1,0 +1,12 @@
+{
+ "name": "town-build-bauernhof-556e8",
+ "id": "1797992547",
+ "exit": 0,
+ "seconds": 12,
+ "files": [
+  "design/blender/town/heads/bauernhof.json",
+  "js/town/assets/town/bauernhof.bin",
+  "js/town/assets/town/bauernhof.near.bin",
+  "js/town/assets/town/index.json"
+ ]
+}

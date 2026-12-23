@@ -1,0 +1,5 @@
+  bauernhof        triangles near/middle/far [[12980, 3168, 831], [13228, 3262, 831], [15118, 4192, 1275], [15366, 4286, 1275]]  near 145 KB, rest 65 KB, height 2.184, 3 s
+index: 65 models, 129 KB; middle and far 65 KB, near 144 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
