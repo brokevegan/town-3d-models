@@ -981,10 +981,25 @@ def dist(B, want, opt):
                 if k is None or on_arm(p) or np.dot(N[i], n) < .3: continue
                 b.setdefault((k, 0 if p[2] > .16 else 2 if p[2] < -.22 else 1), []).append(d)
             f = lambda k, z: (lambda v: f"{sorted(v)[int(len(v) * (.08 if jk else .92))]:.3f}"[1:] if v else "  - ")(b.get((k, z))); print(f"{id:22} L{q}", *("  " + z + " " + " ".join(f(k, i) for k in range(len(H) - 1)) for i, z in enumerate(("front", "side", "back"))), flush=True)
+def collars(B, want, opt):
+    """How far things stand off the neck, by height over its foot: the outermost point behind | at the side | in front (a collar over another one has to clear it)."""
+    ALL = family(); H = [-.12, -.08, -.04, 0, .04, .08, .12, .16, .20, .24]; print("heights", *H[:-1])
+    for id in [n for n in ALL if any(n.startswith(w) for w in want)]:
+        for q in [int(x) for x in opt.get("q", "0").split(",")]:
+            r = ALL[id](B, q)
+            if not r: continue
+            b = {}
+            for p in r[0].v:
+                if p[1] < up(4.60): continue
+                t = math.atan2(p[0], p[2] + .01); f = B.neck(t, 0, 0); h = p[1] - f[1]; k = next((k for k in range(len(H) - 1) if H[k] <= h < H[k + 1]), None)
+                if k is None: continue
+                c = B.neck(t, h, 0); d = math.hypot(p[0], p[2] + .01) - math.hypot(c[0], c[2] + .01); z = 0 if SIDE(t) > 2.3 else 1 if SIDE(t) > 1.1 else 2; b[(k, z)] = max(b.get((k, z), -9), d)
+            print(f"{id:20} L{q}", *("  " + z + " " + " ".join(f"{b[(k, i)]:.3f}"[1:] if (k, i) in b else " -- " for k in range(len(H) - 1)) for i, z in enumerate(("back", "side", "front"))), flush=True)
 if __name__ == "__main__":
     import base, time
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
     if a[0] == "dist": dist(B, rest, opt)
+    if a[0] == "collars": collars(B, rest or ["top:"], opt)
     if a[0] == "check": check(B, rest or ["jacket:", "neck:"], opt)
     print("time", round(time.time() - t0, 1))
