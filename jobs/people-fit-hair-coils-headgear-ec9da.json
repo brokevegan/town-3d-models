@@ -1,0 +1,8 @@
+{
+ "id": "1798015347",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "hair_coils",
+  "headgear_small"
+ ]
+}
