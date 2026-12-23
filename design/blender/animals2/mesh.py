@@ -251,3 +251,59 @@ def far_lod(P, T, U, isl, tris, S, weight=None):
     for k in np.unique(isl[ti]):
         f = np.nonzero(isl[ti] == k)[0]; g = np.nonzero(isl == k)[0]; j, b = nearest(P2[T2[f]].reshape(-1, 3), np.repeat(c[f], 3, 0), P, T[g], S * .02); U2[f] = (U[g[j]] * b[:, :, None]).sum(1).reshape(-1, 3, 2)
     return P2, T2, U2
+
+# ---------- the middle level: near points only, collapsed along the picture's seams, so the coat stays exactly where it was ----------
+def seam_lod(P, T, U, isl, tris, weight=None, half=True):
+    """Half-edge collapse. Points on a seam or on the middle plane only slide along it, corners stay. → P, T, uv per corner"""
+    import heapq
+    P = P.astype(np.float64); n = len(P); w = np.ones(n) if weight is None else weight.astype(np.float64); tri = [list(map(int, t)) for t in T]; ti = list(map(int, isl)); uv = [dict() for _ in range(n)]; lock = np.zeros(n, bool)
+    for f, t in enumerate(tri):
+        for a in range(3):
+            q = uv[t[a]].get(ti[f])
+            if q is None: uv[t[a]][ti[f]] = U[f, a]
+            elif np.abs(q - U[f, a]).max() > .3: lock[t[a]] = True # one island meets itself here
+    c = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); ar = np.linalg.norm(c, axis=1); nn = c / np.maximum(ar, 1e-20)[:, None]; pl = np.concatenate([nn, -(nn * P[T[:, 0]]).sum(1, keepdims=True)], 1); K = pl[:, :, None] * pl[:, None, :] * (ar * w[T].mean(1))[:, None, None]
+    Q = np.zeros((n, 4, 4)); [np.add.at(Q, T[:, a], K) for a in range(3)]; N = neighbours(T); line = set(); deg = np.zeros(n, int)
+    for f in range(len(T)):
+        for a in range(3):
+            g = N[f, a]; i, j = int(T[f, (a + 1) % 3]), int(T[f, (a + 2) % 3])
+            if g >= 0 and ti[g] == ti[f]: continue
+            if g >= 0 and g < f: continue
+            line.add((min(i, j), max(i, j))); deg[i] += 1; deg[j] += 1; e = P[j] - P[i]; l = np.linalg.norm(e); m = np.cross(e / max(l, 1e-20), nn[f]); k = np.append(m, -m @ P[i]); kk = np.outer(k, k) * l * l * (2.0 if g < 0 else .5) * (w[i] + w[j]) / 2; Q[i] += kk; Q[j] += kk # keeps the line itself in shape
+    lock |= (deg != 0) & (deg != 2); F_ = [set() for _ in range(n)]; alive = [True] * len(tri); gone = [False] * n; stamp = [0] * n
+    for f, t in enumerate(tri):
+        for v in t: F_[v].add(f)
+    ring = lambda v: {u for f in F_[v] for u in tri[f]} - {v}; key = lambda a, b: (a, b) if a < b else (b, a); heap = []
+    def push(a, b): # a goes to b
+        if lock[a] or (deg[a] and key(a, b) not in line): return
+        h = np.append(P[b], 1); heapq.heappush(heap, (float(h @ (Q[a] + Q[b]) @ h) + 1e-7 * float(((P[a] - P[b]) ** 2).sum()) ** 2 * (w[a] + w[b]), a, b, stamp[a], stamp[b]))
+    for a in range(n):
+        for b in ring(a): push(a, b)
+    left = len(tri)
+    while left > tris and heap:
+        _, a, b, sa, sb = heapq.heappop(heap)
+        if gone[a] or gone[b] or stamp[a] != sa or stamp[b] != sb: continue
+        sh = F_[a] & F_[b]; ra = ring(a)
+        if len(ra & ring(b)) != len(sh): continue
+        ok = True
+        for f in F_[a] - sh:
+            if ti[f] not in uv[b]: ok = False; break
+            p = [P[u] for u in tri[f]]; q = [P[b] if u == a else P[u] for u in tri[f]]; n0 = np.cross(p[1] - p[0], p[2] - p[0]); n1 = np.cross(q[1] - q[0], q[2] - q[0]); l0, l1 = np.linalg.norm(n0), np.linalg.norm(n1); e2 = max(((q[i] - q[i - 1]) ** 2).sum() for i in range(3)); g = [uv[b][ti[f]] if u == a else uv[u][ti[f]] for u in tri[f]]
+            if n0 @ n1 < .35 * l0 * l1 or l1 < .07 * e2 or (g[1][0] - g[0][0]) * (g[2][1] - g[0][1]) - (g[1][1] - g[0][1]) * (g[2][0] - g[0][0]) <= 1e-3: ok = False; break
+        if not ok: continue
+        Q[b] = Q[a] + Q[b]; w[b] = max(w[a], w[b]); gone[a] = True
+        if deg[a]:
+            for u in ra:
+                if key(a, u) in line: line.discard(key(a, u)); (u != b) and line.add(key(u, b))
+        for f in list(F_[a]):
+            if f in sh:
+                alive[f] = False; left -= 1
+                for u in tri[f]: F_[u].discard(f)
+            else: tri[f][tri[f].index(a)] = b; F_[b].add(f)
+        stamp[b] += 1; r = ring(b)
+        for u in r: stamp[u] += 1
+        for u in r:
+            push(b, u); push(u, b)
+            for v in ring(u):
+                if v != b: push(u, v); (v not in r) and push(v, u)
+    keep = [f for f in range(len(tri)) if alive[f]]; T2 = np.array([tri[f] for f in keep]); U2 = np.array([[uv[v][ti[f]] for v in tri[f]] for f in keep], F); us = np.unique(T2); mp = np.full(n, -1); mp[us] = np.arange(len(us)); return P[us].astype(F), mp[T2], U2

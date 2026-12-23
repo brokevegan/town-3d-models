@@ -26,11 +26,12 @@ def cells3(P, freq, seed=0):
     return np.sqrt(best), rid
 def tangent(v, n):
     t = v - n * (v * n).sum(1, keepdims=True); l = np.linalg.norm(t, axis=1, keepdims=True); return t / np.maximum(l, 1e-6)
+_a = np.linalg.qr(np.random.default_rng(12).normal(size=(3, 3)))[0].astype(F) # the grid of the noise is turned: along an axis it would show as a weave
 def strands(P, flow, width, length, seed=0, k=4):
     """Fur strands: fine noise smeared along the fur direction, 0..1. width/length may vary per point."""
     w = np.broadcast_to(np.asarray(width, F), (len(P),)); L = np.broadcast_to(np.asarray(length, F), (len(P),)); s = np.zeros(len(P), F)
-    fr = 1 / np.median(w)
-    for j in range(-k, k + 1): s += noise3(P + flow * (L * j / (2 * k))[:, None], fr, seed)
+    fr = 1 / np.median(w); L = L * (.65 + .7 * noise3(P, fr * .22, seed + 11)); side = tangent(np.stack([noise3(P, fr * .13, seed + 20 + i) for i in range(3)], 1) - .5, flow); flow = flow + side * .16 # no two locks run quite the same way
+    for j in range(-k, k + 1): s += noise3((P + flow * (L * j / (2 * k))[:, None]) @ _a, fr, seed)
     s /= 2 * k + 1; m, d = s.mean(), s.std(); return np.clip(0.5 + (s - m) / (d * 4.5), 0, 1)
 
 def scatter(P, spacing, seed=0):
@@ -85,8 +86,15 @@ def dilate(img, mask, n=12):
         for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
             mm = np.roll(m, (dy, dx), (0, 1)); acc += np.roll(img, (dy, dx), (0, 1)) * (mm[..., None] if img.ndim == 3 else mm); c += mm
         new = ~m & (c > 0); img[new] = acc[new] / (c[new][:, None] if img.ndim == 3 else c[new]); m |= new
-    if (~m).any(): img[~m] = img[mask].mean(0)
-    return img
+    return fill(img, m)
+def fill(img, m):
+    """Fills what is still empty smoothly from what is there (coarser and coarser copies), so that no triangle or small copy meets a foreign colour."""
+    if m.all(): return img
+    if min(m.shape) < 3 or not m.any(): out = img.copy(); out[~m] = img[m].mean(0) if m.any() else 0; return out
+    h, w = m.shape; H, W = (h + 1) // 2, (w + 1) // 2; a = np.zeros((H, W) + img.shape[2:], F); c = np.zeros((H, W), F)
+    for y in (0, 1):
+        for x in (0, 1): q = img[y::2, x::2]; k = m[y::2, x::2]; a[:q.shape[0], :q.shape[1]] += q * (k[..., None] if img.ndim == 3 else k); c[:q.shape[0], :q.shape[1]] += k
+    g = c > 0; a[g] /= c[g][:, None] if img.ndim == 3 else c[g]; a = fill(a, g); big = np.repeat(np.repeat(a, 2, 0), 2, 1)[:h, :w]; out = img.copy(); out[~m] = big[~m]; return out
 def slopes(h, isl, ppm):
     """Height in metres → slope along u and v, never across island edges."""
     out = []
