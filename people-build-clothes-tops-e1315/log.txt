@@ -1,31 +1,31 @@
-  top:shirt: 1780 / 499 / 310 / 155 triangles, 2.6 s
-  top:tee: 1768 / 424 / 224 / 156 triangles, 0.9 s
-  top:longsleeve: 1768 / 500 / 256 / 156 triangles, 1.0 s
-  top:henley: 1760 / 500 / 284 / 155 triangles, 1.1 s
-  top:scoop: 1758 / 474 / 206 / 156 triangles, 0.9 s
-  top:boat: 1630 / 470 / 246 / 156 triangles, 0.9 s
-  top:tank: 1668 / 499 / 156 / 106 triangles, 0.9 s
-  top:raglan: 1733 / 500 / 268 / 156 triangles, 1.0 s
-  top:jersey: 1780 / 500 / 222 / 156 triangles, 1.0 s
-  top:polo: 1774 / 490 / 232 / 156 triangles, 0.9 s
-  top:turtle: 1774 / 500 / 310 / 155 triangles, 1.0 s
-  top:sweater: 1768 / 499 / 310 / 155 triangles, 1.1 s
-  top:cable: 1770 / 500 / 310 / 155 triangles, 1.1 s
-  top:hoodie: 1773 / 500 / 310 / 155 triangles, 1.1 s
-  top:shirt_rolled: 1779 / 500 / 310 / 156 triangles, 1.0 s
-  top:shirt_open: 1779 / 500 / 310 / 155 triangles, 1.2 s
-  top:mandarin: 1779 / 500 / 296 / 156 triangles, 1.1 s
-  top:blouse: 1774 / 500 / 310 / 156 triangles, 1.1 s
-  top:ruffle: 1780 / 500 / 271 / 156 triangles, 1.1 s
-  top:peter: 1744 / 478 / 296 / 155 triangles, 1.0 s
-  top:chef: 1780 / 499 / 310 / 155 triangles, 1.1 s
-  top:scrubs: 1765 / 468 / 248 / 156 triangles, 1.1 s
-  top:wrap: 1774 / 500 / 300 / 155 triangles, 1.2 s
-  top:dress: 2050 / 559 / 264 / 169 triangles, 1.1 s
-  top:sundress: 2002 / 559 / 278 / 170 triangles, 1.0 s
-  top:tunic: 1768 / 500 / 300 / 155 triangles, 1.2 s
-written kB [421, 798]
-time 43.3
+  top:shirt: 1847 / 491 / 310 / 155 triangles, 2.6 s
+  top:tee: 1495 / 480 / 224 / 156 triangles, 0.8 s
+  top:longsleeve: 1499 / 479 / 256 / 156 triangles, 0.9 s
+  top:henley: 1705 / 524 / 284 / 155 triangles, 1.1 s
+  top:scoop: 1499 / 454 / 204 / 156 triangles, 0.8 s
+  top:boat: 1500 / 479 / 246 / 156 triangles, 0.9 s
+  top:tank: 1658 / 483 / 172 / 114 triangles, 0.9 s
+  top:raglan: 1499 / 480 / 268 / 156 triangles, 0.9 s
+  top:jersey: 1759 / 485 / 252 / 156 triangles, 1.0 s
+  top:polo: 1616 / 479 / 232 / 156 triangles, 0.9 s
+  top:turtle: 1588 / 479 / 310 / 155 triangles, 0.9 s
+  top:sweater: 1748 / 480 / 310 / 155 triangles, 1.1 s
+  top:cable: 2284 / 705 / 310 / 155 triangles, 1.2 s
+  top:hoodie: 2066 / 583 / 310 / 155 triangles, 1.1 s
+  top:shirt_rolled: 1831 / 507 / 310 / 156 triangles, 1.0 s
+  top:shirt_open: 2029 / 509 / 310 / 155 triangles, 1.2 s
+  top:mandarin: 1672 / 490 / 296 / 156 triangles, 1.0 s
+  top:blouse: 1808 / 504 / 310 / 156 triangles, 1.0 s
+  top:ruffle: 1904 / 480 / 272 / 155 triangles, 1.1 s
+  top:peter: 1849 / 480 / 296 / 155 triangles, 1.0 s
+  top:chef: 1780 / 563 / 310 / 155 triangles, 1.1 s
+  top:scrubs: 1655 / 479 / 248 / 156 triangles, 1.0 s
+  top:wrap: 1929 / 651 / 300 / 155 triangles, 1.1 s
+  top:dress: 2095 / 625 / 264 / 169 triangles, 1.0 s
+  top:sundress: 1953 / 693 / 292 / 170 triangles, 0.9 s
+  top:tunic: 1693 / 476 / 310 / 156 triangles, 1.2 s
+written kB [467, 792]
+time 42.4
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
