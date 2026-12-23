@@ -1,0 +1,8 @@
+{
+ "id": "1798057801",
+ "script": "design/blender/people/clothes_shoes.py",
+ "args": [
+  "cuffs",
+  "bottom:jeans,bottom:trousers,bottom:chinos,bottom:cargo,bottom:joggers,bottom:wide,bottom:overalls,bottom:leggings"
+ ]
+}
