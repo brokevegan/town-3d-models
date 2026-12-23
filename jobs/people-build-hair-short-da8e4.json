@@ -1,0 +1,7 @@
+{
+ "id": "1798013802",
+ "script": "design/blender/people/build.py",
+ "args": [
+  "hair_short"
+ ]
+}
