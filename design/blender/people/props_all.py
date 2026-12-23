@@ -415,6 +415,9 @@ def poses(a):
     """The clips "hold_…" of HOLDS, written with the lead's own build script."""
     import types, clips
     M = types.ModuleType("clips_props"); M.CLIPS = {"hold_" + n: dict(fn=(lambda t, n=n: pose(n, t)), dur=2.0, loop=True, fps=6, meta=dict(hold=1)) for n in HOLDS}; OWNER.update({"clip:" + n: "clips_props" for n in M.CLIPS}); sys.modules["clips_props"] = M; sys.argv = [sys.argv[0], "--", "clips_props"]; import build
+def debug(a):
+    from collections import Counter
+    k = Kit(1); k.rope(arch(12, 20, 0, 11, e=.8), .75, "wicker2", n=19); print("raw", len(k.f), Counter(len(f) for f in k.f), np.round(k.v[:9], 2)); tidy(k); turned_out(k); print("turned", len(k.f)); seen(k); print("seen", len(k.f)); cut(k); edges(k); print("edges", len(k.f), len(k.v), np.round(np.ptp(np.array(k.v), axis=0), 2))
 if __name__ == "__main__":
     import props_all; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check"}[x])(a[1:])
+    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check", "debug": "debug"}[x])(a[1:])
