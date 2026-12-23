@@ -1,0 +1,14 @@
+{
+ "id": "1798043349",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "p2",
+  "coily+earrings:stud,coily+earrings:hoop,coily+earrings:drop,coily+earrings:pearl,coily+earrings:tri,coily+earrings:star,coily+earrings:tassel,coily+earrings:cuff,coily+earrings:pencil,coily+earrings:aid,coily+earrings:bud",
+  "who=woman",
+  "turn=40,90",
+  "q=0,1",
+  "w=300",
+  "zoom=.4"
+ ]
+}
