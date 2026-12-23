@@ -92,6 +92,7 @@ def hat(*names):
                 if q: m = orient(slim(m, b))
                 if q > 1 and "lift" in o: m = above(B, q, over(B, q, lift_off(B, m, o["lift"]), .020), .014)
                 elif q > 1: m = lift_off(B, m, .028, it=8, only=lambda p: (lambda d, a: math.acos(max(-1, min(1, d[1] / np.linalg.norm(d)))) < B.ph_of(a, line(a)) - .02)(p - B.SC, math.atan2(p[0] - B.SC[0], p[2] - B.SC[2])))
+                if "lift" in o: m.a = [(a[0], a[1], "under") if a[2] == "" and (lambda c: c[1] < 4.98 and abs(math.atan2(c[0], c[2] + .05)) > 1.05)(np.mean([m.v[i] for i in f], axis=0)) else a for f, a in zip(m.f, m.a)]      # what lies on back and shoulders goes into a jacket (region "under", as with the hood of a jumper)
                 o.pop("lift", 0)
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, final=m, far=q > 1, **soft), **meta), **o)
             PARTS["hat:" + n] = go; OWNER["hat:" + n] = fn.__module__
@@ -732,12 +733,14 @@ def above(B, q, m, gap, low=4.35, it=6, most=.050):
         D = {}
         for mix, L in zip(BODIES, _FULL[q]):
             c = Mesh(); c.v = list(B.shaped(P0 + M, m.w, mix, "oval")); c.w, c.f, c.a = m.w, m.f, m.a; t = c.bvh(); TR = [f for f, _ in c.tris()]
-            for p, n in L:
-                h = t.ray_cast(Vector(p + n * .16), Vector(-n), .24)
-                if h[0] is None or .16 - h[3] >= gap: continue
-                x = min(gap - .16 + h[3], .03)
+            for p, n in L:      # the nearest place of the scarf, measured straight away from the scarf; beside its hem nothing is moved
+                h = t.find_nearest(Vector(p), .09)
+                if h[0] is None: continue
+                a, d = np.array(h[0]), np.array(h[1]); d = d if np.dot(d, n) >= 0 else -d; k = float(np.dot(a - p, d))
+                if k >= gap or abs(k) < .75 * h[3] and h[3] > .004: continue
+                x = min(gap - k, .04)
                 for i in TR[h[2]]:
-                    if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = n * x
+                    if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = d * x
         if not D: break
         for i, v in D.items(): M[i] += v; M[i] *= min(1, most / max(1e-9, np.linalg.norm(M[i])))
     m.v = [p for p in P0 + M]; return m
@@ -865,7 +868,7 @@ def look(B, name, want, opt):
                     if key: c2[key] = own if n != "glasses:round" else cols["frame"]; o = hx(own); c2[key + "2"] = to(o * (.78 if key != "bag" else .75)) if lum(o) > .6 or key == "bag" else to(o + (1 - o) * (.3 if key == "hat" else .18))
                     if key == "shoes": c2["sole"] = "#4A3428" if n.split(":")[1] in ("loafers", "ankleboots", "boots", "heels") else to(hx(own) * .6) if n.split(":")[1] in ("wellies", "flats", "slippers") else cols["sole"]
                     if key == "frame" and own == "#8A6A5A": c2["frame"] = cols["frame"]
-                    P = np.array(m.v) + (m.normals() * float(opt["out"]) if s == "bag" and "out" in opt else tucked(B, m, float(opt["tuck"])) if n in ("hat:hijab", "hat:hood") and "tuck" in opt else 0); P = pressed(P, lim) if sty and lim else P; f = [i for i, a in enumerate(m.a) if not (sty and lim and a[2] == "updo")]; mm = Mesh(); mm.f = [m.f[i] for i in f]; mm.a = [m.a[i] for i in f]; obs.append(draw(V_(P, m.w), mm, c2, kw.get("meta", {}).get("mats", {})))
+                    P = np.array(m.v) + (m.normals() * float(opt["out"]) if s == "bag" and "out" in opt else tucked(B, m, float(opt["tuck"])) if n in ("hat:hijab", "hat:hood") and "tuck" in opt else 0); P = pressed(P, lim) if sty and lim else P; f = [i for i, a in enumerate(m.a) if not (sty and lim and a[2] == "updo") and not ("tuck" in opt and a[2] == "under" and s == "hat")]; mm = Mesh(); mm.f = [m.f[i] for i in f]; mm.a = [m.a[i] for i in f]; obs.append(draw(V_(P, m.w), mm, c2, kw.get("meta", {}).get("mats", {})))
                 hd = V_(np.array([B.SC]), [W(head=1)])[0]; tgt, dist, wide = {"head": (hd + V3(0, .03 + float(opt.get("lift", 0)), .02), 6.0, 1.62), "face": (hd + V3(0, -.05, .1), 5.0, .95), "feet": (V3(0, .36, .16), 6.0, 1.45), "legs": (V3(0, 1.0, .0), 9.0, 2.6), "body": (V3(0, hd[1] * .52, 0), 16.0, hd[1] * 1.16), "torso": (V3(0, hd[1] * .68, 0), 10.0, 3.3)}[near]; wide *= float(opt.get("zoom", 1)); cam.angle = 2 * math.atan(max(1, W_ / H_) * wide / 2 / dist)
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(up_deg); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); so.rotation_euler = (math.radians(50), 0, math.radians(38) + (r if opt.get("sun") == "cam" else 0))
