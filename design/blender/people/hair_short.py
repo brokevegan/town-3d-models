@@ -11,8 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_b
 from hair import *
 ME = "hair_short"; LEAST = (.007, .008, .026, .052)
 
+EDGE = {}
+def H_edge(B, name, q, t): f = EDGE.get((name, q)); return f(t) if f else 9
 def finish(H):
-    m = H.m; g = 8 * 7 / 32767      # positions on a grid of half a millimetre and normals in steps of three degrees pack a fifth smaller
+    m = H.m; EDGE[H.id, H.q] = getattr(H, "edge_at", None); g = 8 * 7 / 32767      # positions on a grid of half a millimetre and normals in steps of three degrees pack a fifth smaller
     for k, f in enumerate(m.f):      # every face looks the way its points do
         p = [m.v[i] for i in f]; n = np.cross(p[1] - p[0], p[2] - p[0]) + (np.cross(p[2] - p[0], p[3] - p[0]) if len(f) > 3 else 0)
         if np.dot(n, sum(H.N[i] for i in f)) < 0: m.f[k] = tuple(reversed(f)); H.uv[k] = H.uv[k][::-1]
@@ -76,7 +78,7 @@ def keep_out(H, edge, K):
         push = {}; V2 = B.shaped(H.m.v, H.m.w, mix, face)
         for fa, w, low, g in X:
             d = gap * g - B.where(sum(a * H.m.v[i] for a, i in zip(w, fa)))[2]; c = sum(a * V2[i] for a, i in zip(w, fa)); o = unit(c - mid); h = tree.ray_cast(tuple(c + o * .30), tuple(-o), .60)
-            if h[0] is not None and h[1].dot(tuple(o)) > .15 and h[3] < .42: d = max(d, .30 - h[3] + gap * g * .8)
+            if h[0] is not None and abs(h[1].dot(Vector(tuple(o)))) > .15 and h[3] < .42: d = max(d, .30 - h[3] + gap * g * .8)
             if d > .0005:
                 for i, l in zip(fa, low):
                     if not l: push[i] = max(push.get(i, 0), min(d, .03))
@@ -257,7 +259,7 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, an uneven hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); rd = egg(H, .306, .368, .356, .412, .007); shell(H, ln, lambda t, ph: rd(t, ph) + nape_room(t, ph, .016) + .006 * smooth(1.60, 2.10, ph), round_=lambda t: lerp(.12, .42, smooth(2.1, 2.6, abs(t))), tone=.90, kind="short", n=((5, 6, 4, 4, 8), (4, 6, 4, 4, 6), None, None)[H.q], rows=(10, 7, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.24, .60), thin=2, jag=.007); speckle(H, 9, .95, 1.03)
+    ln = hairline(burn=.46, ear=.65, back=.16); rd = egg(H, .306, .368, .356, .412, .007); shell(H, ln, lambda t, ph: rd(t, ph) + nape_room(t, ph, .008), round_=lambda t: lerp(.12, .42, smooth(2.1, 2.6, abs(t))), tone=.90, kind="short", n=((5, 6, 4, 4, 8), (4, 6, 4, 4, 6), None, None)[H.q], rows=(10, 7, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.24, .60), thin=2, jag=.007); speckle(H, 9, .95, 1.03)
     stubble(H, 170, lambda t, y, ph: y > ln(t) + .035 and ph > .12, whorl(drc(pi - .3, .42), .35, .15))
 
 @cut("fade", seed=7)
@@ -275,7 +277,7 @@ def side(H):
     """A straight parting on the left; the top is combed over it in one long wave that is highest at the front."""
     r = H.r; ln = hairline(burn=.45, ear=.63, back=.12); px = .150; f = fat(H, (1, 1.35, 1.7, 2.3)); X = lambda t, ph: math.sin(ph) * math.sin(t) * .345; base_ = capped(egg(H, .335, .418, .395, .462), .020, BD(1.28, .98)); wave = toward((-.25, .70), .42, .030)
     shell(H, ln, lambda t, ph: base_(t, ph) + wave(t, ph) - (base_(t, ph) - .012) * .75 * gauss(X(t, ph) - px, .030) * smooth(-.35, .05, math.cos(t) * math.sin(ph)) - .4 * (base_(t, ph) - .02) * smooth(px, px + .06, X(t, ph)), round_=.26)
-    tress(H, ln, [(.74, 9, .36, .150), (.54, 10, .34, .145), (.38, 9, .25, .135)], spin=-.25, bend=.18, h=.013, lift=(-.012, .008, .013, .015), phase=1.5)
+    tress(H, ln, [(.74, 9, .36, .150), (.54, 10, .34, .145), (.38, 9, .25, .135)], spin=-.25, bend=.18, h=.013, lift=(-.012, .008, .013, .015), phase=1.5, over_=.010)
     for lf, w, sh, tn, m in ((.004, .230, 0, .97, 8), (.013, .115, .5, 1.05, 6)):
         if sh and H.q > 1: continue
         c = cnt(H, m, (1, .65, .7, .55))
@@ -584,6 +586,22 @@ def look(cells, path, w=330, h=360, cols=6, B=None, fov=20):
     os.remove(os.path.join(OUT, "_v.png")); S[..., 3] = 1; o = bpy.data.images.new("o", S.shape[1], S.shape[0]); o.pixels.foreach_set(S.ravel()); o.filepath_raw = path; o.file_format = "JPEG"; o.save(); print("picture", os.path.basename(path), S.shape, flush=True)
 if __name__ == "__main__":
     import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME] + ["bald"]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all")
+    if kind == "skin":      # how far skin comes through the closed volume of a style, on every body: nothing may come through further than a millimetre or two
+        import base; B = base.load()
+        for s_ in ids:
+            for q in range(4):
+                m, kw = PARTS["style:" + s_](B, q); row = []; F_ = [i for i, a_ in enumerate(m.a) if a_[2] == "under"]
+                for w_, (mix, face, _) in FOLK.items():
+                    V = B.shaped(m.v, m.w, mix, face); K = B.shaped(B.V, B.W, mix, face); c = B.shaped([B.SC], [W(head=1)], mix)[0]; hair_ = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(f) for f in m.f]); vol_ = [V[i] for k in F_ for i in m.f[k]]; worst = (0, "")
+                    for f, z, r_ in zip(B.F, B.zone, B.reg):
+                        if z not in ("head", "neck") or r_ == "ear": continue
+                        p = np.mean([K[i] for i in f], axis=0); o = unit(p - c); far = hair_.ray_cast(tuple(p + o * .4), tuple(-o), .8); t_, ph_, _r = B.where(np.mean([B.V[i] for i in f], axis=0))
+                        if far[0] is None: continue
+                        d = far[3] - .4
+                        if 0 < d < .06 and ph_ < H_edge(B, s_, q, t_) - .10 and d > worst[0]: worst = (d, "t %.1f ph %.2f" % (t_, ph_))
+                    row.append(f"{w_} {worst[0]:.3f} {worst[1]}")
+                print(" ", s_, q, " | ".join(row), flush=True)
+        sys.exit(0)
     if kind == "head":
         import base; B = base.load(); H = Hair(B, 0); ln = hairline(); print("radius per t (rows) and ph .2 .4 ..."); [print(f"  t {t:.2f}", " ".join(f"{B.radius(t, ph):.3f}" for ph in np.arange(0, 2.5, .2)), "  hairline at ph %.2f" % B.ph_of(t, ln(t)), "ear top ph %.2f" % B.ph_of(t, .66)) for t in (0, .3, .6, .9, 1.2, 1.57, 1.9, 2.3, 2.7, pi)]; print({k: np.round(v, 3).tolist() for k, v in B.mark.items()}, B.SC, "around neck", [round(H.around(t, 0), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .2), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .4), 3) for t in (1, 1.5, 2, 2.6, 3.1)]); sys.exit(0)
     ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(",")

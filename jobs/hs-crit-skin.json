@@ -1,0 +1,25 @@
+{
+ "id": "1798045544",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "see=skin",
+  "short",
+  "crop",
+  "buzz",
+  "fade",
+  "side",
+  "slick",
+  "quiff",
+  "spiky",
+  "messy",
+  "curtain",
+  "bangs",
+  "undercut",
+  "mullet",
+  "receding",
+  "pixie",
+  "bob",
+  "bluntbob",
+  "perm"
+ ]
+}
