@@ -673,7 +673,7 @@ def view(ids, q=0, views=(0, 40, 90, 180), out="view-hl", look_=None, size=440, 
     os.remove(f_); A = np.concatenate(rows[::-1], axis=0); A[..., 3] = 1; im = bpy.data.images.new("o", A.shape[1], A.shape[0]); im.pixels.foreach_set(A.ravel()); im.filepath_raw = os.path.join(OUT, out + ".png"); im.file_format = "PNG"; im.save(); print("picture", out)
 def folk(name, rows, opt):
     """Many people, bodies, jackets and moments of a movement in one picture: hair_coils.look draws, this adds the movement. rows: 'long+jacket:puffer', ...; who=, turn=, q= as there; pose=walk@.25"""
-    import base, hair_coils, rig, clips; B = base.load(); opt = dict(opt); opt["from"] = "hair_long,clothes_outer,clothes_tops"; put = opt.pop("pose", None); shaped = B.shaped
+    import base, hair_coils, rig, clips; B = base.load(); opt = dict(opt); opt["from"] = "hair_long,clothes_outer,clothes_tops" + ("," + opt["more"] if "more" in opt else ""); put = opt.pop("pose", None); shaped = B.shaped
     if put:
         n, t = (put.split("@") + ["0"])[:2]; n in clips.CLIPS or __import__("clips_moves"); T_, hp, _ = rig.solve(clips.CLIPS[n]["fn"](float(t)))
         def moved(P, Wt, mix, head=None):
