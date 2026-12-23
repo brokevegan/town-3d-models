@@ -363,7 +363,7 @@ def bare(m, B, q, g=None, arms=False, most=(280, 72, 46, 26)):
     if sum(len(t) - 2 for t in f) > most[q]: s = fewer(s, most[q], keep=lambda p: ((.8 if q == 0 else .55) if .46 < abs(p[0]) < .86 and p[1] > 4.3 or p[1] > 4.5 and abs(p[0]) < .30 else .30) if arms and q < 2 else (1.0 if q == 0 and p[2] > 0 else .8) if p[1] > 4.5 and abs(p[0]) < .30 or arms and abs(p[0]) > .8 else 0); s.w = [B.weights(p) for p in s.v]
     s.v = [np.array(B.near(p)[0]) for p in s.v]; X = B.V[u]; NN = B._nn[u]; NN = NN * np.sign((NN * (X - X.mean(axis=0) * V3(0, 1, 0))).sum() or 1); o = len(m.v); m.nn = getattr(m, "nn", {}); d = .007 if q == 0 else .010
     for i, p in enumerate(s.v):
-        n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = ((.020, .052, .034, .034) if arms else (.030, .052, .060, .065))[q] * (smooth(-.02, -.8 * margin, val(p)) if q != 1 else smooth(.0, -.5 * margin, val(p))) + (d * (smooth(-.056, -.034, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
+        n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = ((.020, .068, .034, .034) if arms else (.030, .052, .060, .065))[q] * (smooth(-.02, -.8 * margin, val(p)) if q != 1 else smooth(.0, -.5 * margin, val(p))) + (d * (smooth(-.056, -.034, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
         if arms and abs(p[0]) > .55: k += 0 if q < 2 else .003
         s.v[i] = p - n * k; m.nn[o + i] = n
     # (core.py knows six regions only and turns unknown ones into "body"; a jacket never covers the region "leg" of a top)
