@@ -1,0 +1,15 @@
+{
+ "id": "1798048106",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "z1",
+  "curly,coily,twists",
+  "who=heavy,tall",
+  "turn=180,150",
+  "q=0,1",
+  "w=330",
+  "near=head",
+  "zoom=.8"
+ ]
+}
