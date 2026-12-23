@@ -20,7 +20,7 @@ def bag(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                FAR[0] = q > 1; m, meta = fn(B, min(q, 1), n); FAR[0] = False; b = BUDGET["bag"][q]
+                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; b = BUDGET["bag"][q]
                 if q < 2 and count(m) > b: print(f"  bag:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 if q: m = orient(slim(m, b))

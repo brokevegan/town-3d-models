@@ -9,7 +9,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
-from headgear_all import slim, count, BUDGET, leaf, orient, FAR
+from headgear_all import slim, count, BUDGET, leaf, orient, FAR, cover
 from math import pi
 TAU = 2 * pi
 TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .130), (.60, .160), (.73, .170), (.84, .159), (.92, .132), (.96, .098), (.985, .059), (.996, .029), (1, 0)],
@@ -19,7 +19,7 @@ TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.
 def shaft_w(p): return foot_w(p) if p[1] < .28 else wmix(foot_w(p), leg_w(p[1]), smooth(.28, .62, p[1]))
 class Shoe:
     def __init__(s, B, q, shape="round", z=(-.285, .650), wide=1.0, heel=0.0, toe=.030, base=.085, n=None):
-        s.B, s.q, s.t, s.z0, s.z1, s.k, s.h, s.toe, s.y0, s.m = B, q, table(TOE[shape]), z[0], z[1], wide, heel, toe, base, Mesh(); s.n = n or [28, 16][q]; s.T = [TAU * i / s.n + .26 * math.sin(TAU * i / s.n) for i in range(s.n)]; s.ix = {t: i for i, t in enumerate(s.T)}; s.top = s.shaft = None; s.boxy, s.full, s.wr = .10, .30, None; s._l = {}
+        s.B, s.q, s.t, s.z0, s.z1, s.k, s.h, s.toe, s.y0, s.m = B, q, table(TOE[shape]), z[0], z[1], wide, heel, toe, base, Mesh(); s.n = [12, 10][FAR[0] - 1] if FAR[0] else n or [28, 16][q]; s.x = Mesh(); s.T = [TAU * i / s.n + .26 * math.sin(TAU * i / s.n) for i in range(s.n)]; s.ix = {t: i for i, t in enumerate(s.T)}; s.top = s.shaft = None; s.boxy, s.full, s.wr = .10, .30, None; s._l = {}
     def lift(s, z): return s.h * smooth(.30, -.14, z) + s.toe * smooth(.20, .76, z)
     def at(s, x, y, z): return shoe_at(x, y + s.lift(z), z)
     def raw(s, th):
@@ -57,10 +57,13 @@ class Shoe:
         return R
     def rim(s, ring_, lip=.014, deep=.07, slot="shoes", inside="shoes", up_=.006, reg="shoe", dark=.42):
         """Turns the top edge inwards, so that the material has a thickness, and closes the view into the shoe."""
-        P = [s.m.v[i] for i in ring_]; c = np.mean(P, axis=0); d = [unit((c - p) * V3(1, 0, 1)) for p in P]; m = s.m; a = m.ring([p + V3(0, up_, 0) + x * lip * .4 for p, x in zip(P, d)], None); b = m.ring([p + x * lip for p, x in zip(P, d)], None); e = m.ring([p + x * lip * 1.15 - V3(0, deep, 0) for p, x in zip(P, d)], None)
+        P = [s.m.v[i] for i in ring_]; c = np.mean(P, axis=0); d = [unit((c - p) * V3(1, 0, 1)) for p in P]; m = s.m
+        if FAR[0]: b = m.ring([p + x * lip * 1.5 - V3(0, .012, 0) for p, x in zip(P, d)], None); m.bridge(ring_, b, slot=slot, reg=reg, tone=.6); return
+        a = m.ring([p + V3(0, up_, 0) + x * lip * .4 for p, x in zip(P, d)], None); b = m.ring([p + x * lip for p, x in zip(P, d)], None); e = m.ring([p + x * lip * 1.15 - V3(0, deep, 0) for p, x in zip(P, d)], None)
         m.bridge(ring_, a, slot=slot, reg=reg); m.bridge(a, b, slot=slot, reg=reg, tone=.92); m.bridge(b, e, slot=inside, reg=reg, tone=dark)
     def plate(s, rings, slot="sole", tone=1.0, shape=None, cap=.7, top=None):
         """The sole: rings (height, how far out[, slot, tone]) from below to above. shape(th, k): extra offset (tread). top: slot of a closed upper side."""
+        if FAR[0] and not callable(rings[0][0]): a, r = rings[1], rings[2:]; rings = [(0, *a[1:])] + ([a] if len(a) > 2 else []) + (r[1:] if r[0][:2] == a[:2] else r)      # from afar without the bevel below
         R = [s.m.ring([s.at(x, r[0] if not callable(r[0]) else r[0](z), z) for th in s.T for u, x, z in [s.edge(th, r[1] + (shape(th, k) if shape else 0))]], None) for k, r in enumerate(rings)]
         if cap: s.m.cap(R[0], slot=rings[0][2] if len(rings[0]) > 2 else slot, reg="shoe", tone=cap)
         for k, (a, b) in enumerate(zip(R, R[1:])):
@@ -97,13 +100,15 @@ class Shoe:
             for sg in (1, -1): tube([k + x * sg * a_ + u * b_ + n * c_ for a_, b_, c_ in ((0, 0, 0), (.040, .020, .012), (.084, .004, .012), (.086, -.026, .014), (.046, -.014, .012), (.004, 0, .004))], r, 4, m=m, slot=slot, reg="shoe", caps=(False, False)); tube([k + x * sg * a_ + u * b_ + n * c_ for a_, b_, c_ in ((0, 0, 0), (.022, -.035, .014), (.050, -.088, .018))], (r[0] * .8, r[1]), 4, m=m, slot=slot, reg="shoe")
     def sock(s, y1=.50, slot="white", ys=(.31, .40), tone=1.0):
         """The end of a sock between the shoe and the leg (hidden by long trousers)."""
+        if s.q:      # a few clean rings that are kept out of the reduction, or the hem would be torn
+            n = [12, 8, 6][FAR[0]]; o = .011 + .17 * (1 - math.cos(pi / n)); R = [s.x.ring(s.B.leg(y, o + d, n), None) for y, d in [(max(.30, ys[0]), 0)] + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
         n = [16, 10][s.q]; R = [s.m.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o + [.004, .008][s.q], n)], None) for y, o in [(y, .014) for y in ys] + [(y1 - .035, .014), (y1 - .03, .019), (y1, .019), (y1 + .003, .002)]]
         for a, b in zip(R, R[1:]): s.m.bridge(b, a, slot=slot, reg="legL", tone=tone)
     def lining(s, T, vs, d, slot, tone=.8):
         """The inside of an open upper."""
         R = [s.m.ring([(lambda p, n: p - n * d)(*s.on(t, v)) for t in T], None) for v in vs]; [s.m.bridge(a, b, closed=False, slot=slot, reg="shoe", tone=tone) for a, b in zip(R, R[1:])]
     def done(s, skin=None):
-        q = s.q; s.m.weigh(lambda p: shaft_w(p) if p[1] < .27 else wmix(shaft_w(p), s.B.weights(p, ("legL", "footL")), smooth(.27, .37, p[1])))      # shaft and sock move exactly as the leg inside them, on every body and in every pose
+        q = s.q; s.m.x = s.x; [m.weigh(lambda p: shaft_w(p) if p[1] < .27 else wmix(shaft_w(p), s.B.weights(p, ("legL", "footL")), smooth(.27, .37, p[1]))) for m in (s.m, s.x) if m.v]      # shaft and sock move exactly as the leg inside them, on every body and in every pose
         if skin: s.m.add(skin)
         return s.m
     def tuck(s, foot_, up_, gap=.012):
@@ -169,23 +174,32 @@ def seen(m):
         P = [m.v[i] for i in f]; c = np.mean(P, axis=0)
         if any(t.ray_cast(Vector(p) + d * .0015, d, 2.0)[0] is None for p in [c] + [c + (x - c) * .85 for x in P] for d in D): keep.append(k)
     m.f, m.a = [m.f[k] for k in keep], [m.a[k] for k in keep]; return m
+_LEG = []
+def leg_points(B):
+    """The skin of the left leg above the foot, with the way straight outwards."""
+    if not _LEG:
+        Y = np.linspace(.28, 1.6, 15); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); F = [f for f, r in zip(B.F, B.reg) if r in ("legL", "footL")]
+        for p in [B.V[i] for i in sorted({i for f in F for i in f})] + [B.V[list(f)].mean(axis=0) for f in F]:
+            if .32 < p[1] < 1.55: _LEG.append((np.array(p), unit(V3(p[0] - np.interp(p[1], Y, C[:, 0]), 0, p[2] - np.interp(p[1], Y, C[:, 2])))))
+    return _LEG
 SHOES = {}
 def shoe(*names):
     """fn(B, q, id) -> (left shoe, meta) for q 0 and 1; the levels 2 and 3 are the same shape with fewer triangles."""
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                FAR[0] = q > 1; m, meta = fn(B, min(q, 1), n); FAR[0] = False; b = BUDGET["shoes"][q] // 2
+                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); b = BUDGET["shoes"][q] // 2 - count(x)
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
-                m = orient(m)
+                m = orient(m); ref = m.copy().add(x)
                 if q > 1:      # from afar the skin stays well inside the shoe
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
-                if q: m = orient(slim(seen(m), b))
+                if q: m = orient(slim(seen(m), b)).add(x)
                 if q > 1:
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
                 under(B, q, m)
+                if q: cover(m, ref, leg_points(B), [0, .005, .009, .012][q])
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
