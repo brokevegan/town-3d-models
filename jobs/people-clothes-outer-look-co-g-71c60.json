@@ -1,0 +1,12 @@
+{
+ "id": "1798046743",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-g1",
+  "neck:shawl,jacket:coat+neck:shawl,jacket:puffer+neck:knitscarf,neck:knitscarf,neck:scarf,jacket:smock",
+  "views=woman/20/idle@0,man/325/idle@0,child/180/idle@0,heavy/160/walk@0.3,woman/100/idle@0",
+  "near=torso",
+  "px=.9"
+ ]
+}

@@ -145,7 +145,7 @@ class Shell:
         """Vests, most of all from further away: without the soft corners of level 0 the ends of the shoulders would stand off like little wings."""
         if getattr(s, "vest", False):
             for i, p in enumerate(s.m.v):
-                if dn(p[1]) > 4.35: a, n, d, _ = s.B.near(p); s.m.v[i] = a + n * min(d, (.060, .078, .106, .116)[s.q])
+                if dn(p[1]) > 4.35: a, n, d, _ = s.B.near(p); s.m.v[i] = a + n * min(d, (.060, .078, .092, .104)[s.q])
     def seams(s, Ys, Ds=(), tol=.045):
         """Quilting: the cloth is cut along the rows at these heights (and distances along the arm), so that the light breaks at the seam. The very last step."""
         m = s.m; at = {}; twin = {}
@@ -377,7 +377,7 @@ def longcardigan(B, q):
     s.paint(lambda ar, t, y: ("jacket", 1.06) if (y > 1.61 if ar else y < 2.05) else None); s.hem(.020, .05, collar=False)
     P, N = s.rim(every=n4(q, 1, 1, 2)); w = lambda v: .17 + .12 * smooth(.16, .34, v) * smooth(.84, .66, v); s.strip(P, N, w, .030, "jacket", 1.08, sec=s.ROLL if q == 0 else s.FLAT, shift=.42, lay=q < 2, soft=(4, 2, 1, 1)[q])
     if q < 2: # the band at the hem, and a low belt of the same wool that gathers the back
-        s.belt(3.42, .13, .026, tone=1.06, n=n4(q, 9, 5), t0=pi - .80, t1=pi + .80, sec=s.SOFT if q == 0 else s.FLAT); [s.stud(*s.on(pi + g * .72, 3.42, .024), .034, "jacket2", .014, n4(q, 8, 6)) for g in (1, -1)]
+        s.belt(3.42, .13, n4(q, .026, .046), tone=1.06, n=n4(q, 9, 5), t0=pi - .80, t1=pi + .80, sec=s.SOFT if q == 0 else s.FLAT); [s.stud(*s.on(pi + g * .72, 3.42, .024), .034, "jacket2", .014, n4(q, 8, 6)) for g in (1, -1)]
         for g in (1, -1): s.patch(g * .78, 2.72, .36, .40, h=.018, n=n4(q, (4, 3), (2, 1)), shape=soft, h2=lambda a, b: .014 + .022 * (1 - a * a) * (b > .1), tone=1.0); s.line([(g * (.78 + x), 2.885) for x in (-.27, 0, .27)], .060, .040, "jacket", 1.10, n4(q, 5, 2), sec=s.FLAT)
     return s.m, opts(q=q, uv=cuv(flip=True), sheet=jsheet("knit"), mats={"jacket": ["knit", .95]})
 
@@ -457,7 +457,7 @@ def bomber(B, q):
 def quilt(B, q, hem, n, front, neck, arms, base, deep, yoke=.7, **k):
     """Rolls of down: n rolls between hem and armhole (equal in real height), two above. -> Shell, seams. Afterwards s.seams(seams) makes the stitching sharp."""
     n = min(n, 3) if q > 1 else n; SE = [dn(y) for y in np.linspace(up(hem), up(4.30), n + 1)] + [4.52, 4.72]; mid = [dn((up(a) + up(b)) / 2) for a, b in zip(SE[:n], SE[1:n + 1])]
-    def relief(t, y): Y = up(y); i = min(range(len(SE)), key=lambda j: abs(up(SE[j]) - Y)); e = abs(Y - up(SE[i])); h = .5 * ((up(SE[1]) - up(SE[0])) if y < 4.30 else .21); x = min(1, e / h); r = int(np.searchsorted([up(v) for v in SE], Y)); return deep * (1 - (1 - x) ** 2.5) * (1 if y < 4.31 else yoke * smooth(4.88, 4.72, y)) * (1 + .14 * math.sin(5 * t + 2.3 * r) + .10 * math.sin(11 * t - 1.7 * r))
+    def relief(t, y): Y = up(y); i = min(range(len(SE)), key=lambda j: abs(up(SE[j]) - Y)); e = abs(Y - up(SE[i])); h = .5 * ((up(SE[1]) - up(SE[0])) if y < 4.30 else .21); x = min(1, e / h); r = int(np.searchsorted([up(v) for v in SE], Y)); return deep * (1 - (1 - x) ** 2.5) * (1 if y < 4.31 else yoke * smooth(4.88, 4.72, y)) * (1 + .14 * math.sin(5 * t + 2.3 * r) + .10 * math.sin(11 * t - 1.7 * r)) * (1 - .30 * gauss(t, .50) - .25 * gauss(SIDE(t) - 2.62, .34))      # flatter where the ends of a scarf hang
     room = lambda t, y: lerp(max(.086, float(FRONT(y)[0]) + .004), float(BACK(y)[0]) + .004, smooth(1.35, 2.0, SIDE(t)))      # the seams keep the distance that a thick top needs, or the rolls behind would be pressed flat
     base_ = base; b2 = lambda t, y: max(base_(y), room(t, y)) - .020 * gauss(t, .50) * smooth(3.8, 4.1, y) * bool(arms)      # flatter in front of the chest: a scarf hangs there
     return Shell(B, q, [(y, (lambda t, y=y: b2(t, y) + (deep * .5 if q > 2 else 0))) for y in (sorted(set(SE + mid)) if q < 3 else [SE[0], 3.6, 4.30, 4.52, 4.72])], front, neck, arms, drape=1.0, relax=2, disp=relief if q < 3 else None, **k), SE
@@ -611,12 +611,12 @@ def smock(B, q):
         f = min(t, TAU - t); u = V3(math.sin(t), 0, math.cos(t)); a0, b0 = B.neck(t, -.01, .058 + MORE[q]), B.neck(t, .035, .062 + MORE[q]); w_ = W_(f) * smooth(-.02, .30, f) ** .5; o = s.rest(b0 + u * w_ * .8 - V3(0, w_ * .55, 0), .016); G.append([a0, b0, s.rest((b0 + o) / 2 + V3(0, .02, 0), .024), o, s.rest(o, .001)] if q < 2 else [a0, b0, o])
     s.grid([list(r) for r in zip(*G)], "jacket", 1.08, w=s.nws)
     if q < 2:
-        Y_ = sorted((math.atan2(s.m.v[i][0], s.m.v[i][2] + .02), dn(s.m.v[i][1])) for i in range(len(s.y0)) if abs(s.y0[i] - 4.30) < .055 and not s.arm[i] and abs(s.m.v[i][0]) < .60); yk = lambda t: float(np.interp(wrap(t), [a_ for a_, _ in Y_], [b_ for _, b_ in Y_], period=TAU))
+        Y_ = sorted((math.atan2(s.m.v[i][0], s.m.v[i][2] + .02), dn(s.m.v[i][1])) for i in range(len(s.y0)) if abs(s.y0[i] - 4.30) < .055 and not s.arm[i] and abs(s.m.v[i][0]) < .40); yk = lambda t: float(np.interp(wrap(t), [a_ for a_, _ in Y_], [b_ for _, b_ in Y_], period=TAU))
         s.belt(yk, .034, .014, tone=.88, n=n4(q, 14, 7), t0=pi - 1.22, t1=pi + 1.22); s.belt(yk, .034, .014, tone=.88, n=n4(q, 11, 5), t0=-1.12, t1=1.12)
         for g in (1, -1): s.patch(g * .72, 2.86, .38, .36, h=.018, n=n4(q, (4, 3), (2, 1)), shape=soft, h2=lambda a_, b: .014 + .024 * (1 - a_ * a_) * (b > .3), tone=1.03)
     if q < 3:
         for t, y, r, c, sd in ((.30, 3.62, .070, "red", 1), (-.42, 3.95, .052, "blue", 2), (.10, 3.20, .046, "yellow", 3), (.86, 2.90, .050, "yellow", 4), (-.62, 2.80, .062, "red", 5), (-.22, 2.62, .045, "green", 6), (.50, 4.10, .034, "green", 7), (-.10, 3.70, .028, "yellow", 8))[:n4(q, 8, 5, 3)]:
-            k = n4(q, 13, 7, 5); r *= n4(q, 1.05, 1.1, 1.4); h_ = n4(q, .022, .026, .034); lay = lambda x, z, h: s.on(t + x / .55, dn(up(y) + z), h)[0]; rad = lambda a: r * (1 + .26 * math.sin(3 * a + sd) + .15 * math.sin(5 * a + 2.1 * sd)); I = s.m.ring([lay(math.cos(a) * rad(a), math.sin(a) * rad(a), h_) for a in [TAU * i / k for i in range(k)]], s.w(lay(0, 0, 0))); c0 = s.m.vert(lay(0, 0, h_), s.m.w[I[0]]); [s.m.face((I[i], I[(i + 1) % k], c0), slot=c, reg="torso") for i in range(k)]
+            k = n4(q, 13, 7, 5); r *= n4(q, 1.05, 1.1, 1.4); h_ = n4(q, .017, .024, .034); lay = lambda x, z, h: s.on(t + x / .55, dn(up(y) + z), h)[0]; rad = lambda a: r * (1 + .17 * math.sin(2 * a + sd) + .12 * math.sin(5 * a + 2.1 * sd)); I = s.m.ring([lay(math.cos(a) * rad(a), math.sin(a) * rad(a), h_) for a in [TAU * i / k for i in range(k)]], s.w(lay(0, 0, 0))); c0 = s.m.vert(lay(0, 0, h_), s.m.w[I[0]]); [s.m.face((I[i], I[(i + 1) % k], c0), slot=c, reg="torso") for i in range(k)]
     return s.m, opts(q=q, uv=cuv(turn=False, start=4.26), sheet=jsheet(), mats={"jacket": ["canvas", .88], "red": ["plain", .42], "blue": ["plain", .42], "yellow": ["plain", .42], "green": ["plain", .42]})
 
 @part("jacket:hivis")
@@ -727,7 +727,7 @@ def scarf(B, q):
     """A soft scarf wound once round the neck, its two short ends in front, with fringes."""
     if q == 3: return None
     s = Neck(B, q); s.wound(*[(24, 8), (13, 5), (7, 3)][q], out=.108, h=.036, groove=.22)
-    for g, x0, x1, y1 in ((1, .09, .16, 4.02), (-1, .01, -.13, 3.84)): G, _ = s.hang(x0, x1, 4.80, y1, OVER + (.022 if g > 0 else 0), (5, 3, 3)[q], bulge=(0, 0, .035)[q], wide=lambda t: lerp(.15, .215, smooth(0, .6, t)), thick=.034, m_=(4, 2, 1)[q]); s.fringe(G, 6, m_=4) if q == 0 else None
+    for g, x0, x1, y1 in ((1, .09, .16, 4.02), (-1, .01, -.13, 3.84)): G, _ = s.hang(x0, x1, 4.80, y1, OVER + (.034 if g > 0 else .014), (5, 3, 3)[q], bulge=(0, 0, .035)[q], wide=lambda t: lerp(.15, .215, smooth(0, .6, t)), thick=.034, m_=(4, 2, 1)[q]); s.fringe(G, 6, m_=4) if q == 0 else None
     return s.m, nopts({"neck": ["wool", .95]}, sheet="skirt", uv=s.folds())
 
 @part("neck:knitscarf")
@@ -735,8 +735,8 @@ def knitscarf(B, q):
     """A very long thick knitted scarf with broad stripes: one end hangs in front to the hip, the other is thrown over the shoulder and hangs down the back."""
     if q == 3: return None
     s = Neck(B, q); s.wound(*[(20, 7), (11, 4), (7, 2)][q], r=(.092, .118), out=.120, h=.040, folds=.9, groove=.24)
-    st = lambda k: [1.12 if (i // max(1, k // 6)) % 2 else .74 for i in range(k)]; k = (10, 6, 4)[q]; G, _ = s.hang(-.09, -.15, 4.80, 3.14, OVER, k, bulge=(0, 0, .035)[q], wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st(k), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
-    G, _ = s.hang(.17, .22, 4.62, 3.50, OVER - .018, (8, 5, 3)[q], z=-1, start=B.neck(2.55, .10, .125 + MORE[q]), wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st((8, 5, 3)[q] + 0), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
+    st = lambda k: [1.12 if (i // max(1, k // 6)) % 2 else .74 for i in range(k)]; k = (10, 6, 4)[q]; G, _ = s.hang(-.09, -.15, 4.80, 3.14, OVER + .040, k, bulge=(0, 0, .035)[q], wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st(k), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
+    G, _ = s.hang(.17, .22, 4.62, 3.50, OVER + .036, (8, 5, 3)[q], z=-1, start=B.neck(2.55, .10, .125 + MORE[q]), wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st((8, 5, 3)[q] + 0), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
     return s.m, nopts({"neck": ["knit", .95]}, sheet=lambda a: "skirt" if a[2] == "ring" else None, uv=s.folds(.15))
 
 @part("neck:neckerchief")
@@ -843,11 +843,12 @@ def headphones(B, q):
 def shawl(B, q):
     """A large shawl round the shoulders: point down the back, ends laid over each other in front and held by a brooch, fringes all round."""
     if q == 3: return None
-    s = Neck(B, q); n, r = [(24, 8), (14, 4), (10, 2)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2)
+    s = Neck(B, q); n, r = [(24, 8), (14, 4), (10, 2)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2); A_ = B.arm(.60, e - .02)
+    def over_arm(t): c = math.cos(t) / .5; f = max(-1.2, min(1.2, c)) * 66 / 45 % 8; i = int(f); return lerp(A_[i], A_[(i + 1) % 8], f - i) * V3(1 if math.sin(t) > 0 else -1, 1, 1)
     for j in range(r + 1):
         v = j / r; v += .055 * math.sin(TAU * v) * (q == 0); row = []
         for i in range(n):
-            t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), lerp(up(4.08), up(3.46), smooth(1.8, pi, f)), smooth(.2, 1.2, f)); R_ = V3(.92, 0, .46 if math.cos(t) > 0 else .44); o = V3(math.sin(t) * R_[0], 0, math.cos(t) * R_[2] - .03); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], yl, v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
+            t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(1.9, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, math.cos(t) * R_[2] - .03), over_arm(t), smooth(.62, .90, wx)); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
     sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax((5, 3, 3)[q], .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.80))({key3(sm.v[i]) for i in R[-1]} if q < 2 else set())); B.lift(sm, e - .02, REG); (sm.relax(5, .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.76) and abs(p[0]) > .36)({key3(sm.v[i]) for i in R[-1]})), B.lift(sm, e - .036, REG)) if q < 2 else None
     for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.074, .108, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0))
