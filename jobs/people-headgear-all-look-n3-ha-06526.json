@@ -1,0 +1,24 @@
+{
+ "id": "1798027974",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "n3",
+  "hat:toque,hat:hardhat,hat:party",
+  "near=head",
+  "sun=cam",
+  "who=woman@0/90/180,heavy@150,child@-45,old@-90",
+  "C:/Program Files/Git/",
+  "n4",
+  "hat:cowboy,hat:sunhat,hat:wizard",
+  "near=head",
+  "zoom=1.3",
+  "sun=cam",
+  "who=woman@90/180,heavy@20,child@-60",
+  "C:/Program Files/Git/",
+  "n5",
+  "glasses:cat,glasses:half",
+  "near=face",
+  "who=woman@0/40,heavy@0,child@-35"
+ ]
+}
