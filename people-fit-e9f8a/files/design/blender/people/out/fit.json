@@ -1,0 +1,137 @@
+[
+ {
+  "pair": "hat:beanie on the skull",
+  "what": "sinks in",
+  "worst": 0.1278,
+  "failed": true,
+  "where": "old woman, long",
+  "failures": 108,
+  "heads": 108
+ },
+ {
+  "pair": "hat:beanie on the skull",
+  "what": "ear through the hat",
+  "worst": -0.0568,
+  "failed": false,
+  "where": "old woman, oval",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:beanie on the skull",
+  "what": "gap at the rim (median)",
+  "worst": 0.061,
+  "failed": false,
+  "where": "man, square",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "style:shoulder on the skull",
+  "what": "under layer in the skin (share)",
+  "worst": 0.1263,
+  "failed": true,
+  "where": "heavy man, oval",
+  "failures": 40,
+  "heads": 108
+ },
+ {
+  "pair": "style:shoulder on the skull",
+  "what": "stands off (top tenth)",
+  "worst": 0.0301,
+  "failed": false,
+  "where": "boy, jowl",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "style:shoulder under hat:beanie",
+  "what": "hair through the hat (share)",
+  "worst": 0.0015,
+  "failed": false,
+  "where": "old woman, heart",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "style:side on the skull",
+  "what": "under layer in the skin (share)",
+  "worst": 0.1869,
+  "failed": true,
+  "where": "old man, oval",
+  "failures": 108,
+  "heads": 108
+ },
+ {
+  "pair": "style:side on the skull",
+  "what": "stands off (top tenth)",
+  "worst": 0.0286,
+  "failed": false,
+  "where": "man, diamond",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "style:side under hat:beanie",
+  "what": "hair through the hat (share)",
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "glasses:round on the face",
+  "what": "frame sinks in",
+  "worst": 0.0638,
+  "failed": true,
+  "where": "old woman, thin, nose straight",
+  "failures": 297,
+  "heads": 1296
+ },
+ {
+  "pair": "glasses:round on the face",
+  "what": "gap at the bridge",
+  "worst": 0.0009,
+  "failed": false,
+  "where": "boy, jowl, nose straight",
+  "failures": 0,
+  "heads": 1296
+ },
+ {
+  "pair": "glasses:round on the face",
+  "what": "arm sinks into the head",
+  "worst": 0.085,
+  "failed": true,
+  "where": "old man, heart",
+  "failures": 108,
+  "heads": 108
+ },
+ {
+  "pair": "glasses:round on the face",
+  "what": "arm stands off (middle)",
+  "worst": 0.017,
+  "failed": false,
+  "where": "man, long",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "glasses:round on the face",
+  "what": "gap at the ear",
+  "worst": 0.0045,
+  "failed": false,
+  "where": "heavy man, diamond",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "glasses:round with hat:beanie",
+  "what": "front inside the hat (share)",
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
+  "heads": 108
+ }
+]

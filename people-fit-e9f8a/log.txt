@@ -1,0 +1,31 @@
+checked woman
+checked man
+checked girl
+checked boy
+checked teen
+checked old woman
+checked old man
+checked heavy man
+checked slim woman
+
+108 heads, 3996 checks, 661 failures
+  hat on the skull         sinks in                       worst 0.128  (hat:beanie on the skull; old woman, long)  failures 108 of 108
+  hat on the skull         ear through the hat            worst -0.057  (hat:beanie on the skull; old woman, oval)  failures 0 of 108
+  hat on the skull         gap at the rim (median)        worst 0.061  (hat:beanie on the skull; man, square)  failures 0 of 108
+  style on the skull       under layer in the skin (share) worst 0.187  (style:side on the skull; old man, oval)  failures 148 of 216
+  style on the skull       stands off (top tenth)         worst 0.030  (style:shoulder on the skull; boy, jowl)  failures 0 of 216
+  style under hat          hair through the hat (share)   worst 0.001  (style:shoulder under hat:beanie; old woman, heart)  failures 0 of 216
+  glasses on the face      frame sinks in                 worst 0.064  (glasses:round on the face; old woman, thin, nose straight)  failures 297 of 1296
+  glasses on the face      gap at the bridge              worst 0.001  (glasses:round on the face; boy, jowl, nose straight)  failures 0 of 1296
+  glasses on the face      arm sinks into the head        worst 0.085  (glasses:round on the face; old man, heart)  failures 108 of 108
+  glasses on the face      arm stands off (middle)        worst 0.017  (glasses:round on the face; man, long)  failures 0 of 108
+  glasses on the face      gap at the ear                 worst 0.005  (glasses:round on the face; heavy man, diamond)  failures 0 of 108
+  glasses with hat         front inside the hat (share)   worst 0.000  (glasses:round with hat:beanie; woman, oval)  failures 0 of 108
+  FAILS hat:beanie on the skull | sinks in 0.128 | old woman, long | 108 heads
+  FAILS style:shoulder on the skull | under layer in the skin (share) 0.126 | heavy man, oval | 40 heads
+  FAILS style:side on the skull | under layer in the skin (share) 0.187 | old man, oval | 108 heads
+  FAILS glasses:round on the face | frame sinks in 0.064 | old woman, thin, nose straight | 297 heads
+  FAILS glasses:round on the face | arm sinks into the head 0.085 | old man, heart | 108 heads
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
