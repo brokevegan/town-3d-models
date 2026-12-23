@@ -1,35 +1,35 @@
-  jacket:cardigan: 3196 / 920 / 304 / 152 triangles, 2.7 s
-  jacket:longcardigan: 3196 / 906 / 264 / 184 triangles, 2.6 s
-  jacket:blazer: 2898 / 824 / 248 / 188 triangles, 2.4 s
-  jacket:denim: 3593 / 985 / 240 / 176 triangles, 2.8 s
-  jacket:leather: 3062 / 900 / 232 / 188 triangles, 2.4 s
-  jacket:bomber: 2946 / 750 / 284 / 176 triangles, 2.5 s
-  jacket:puffer: 3384 / 980 / 304 / 188 triangles, 2.9 s
-  jacket:raincoat: 2899 / 785 / 240 / 180 triangles, 2.2 s
-  jacket:coat: 3352 / 912 / 280 / 176 triangles, 2.6 s
-  jacket:waistcoat: 1657 / 549 / 96 / 48 triangles, 1.3 s
-  jacket:puffervest: 1724 / 580 / 128 / 88 triangles, 1.5 s
-  jacket:fleece: 2636 / 708 / 252 / 176 triangles, 2.2 s
-  jacket:uniform: 3440 / 984 / 260 / 200 triangles, 2.7 s
-  jacket:labcoat: 2922 / 840 / 264 / 188 triangles, 2.3 s
-  jacket:smock: 2488 / 694 / 271 / 168 triangles, 2.2 s
-  jacket:hivis: 1620 / 538 / 144 / 80 triangles, 1.3 s
-  jacket:robe: 3588 / 1000 / 360 / 196 triangles, 2.8 s
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 133, in <module>
-    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
-                                                                                           ~~~~~~~~~~~^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 23, in build_parts
-    r = fn(B, q)
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 620, in apron
-    bibcloth(s, RY(q, 1.76, (3.62, 3.95), (3.62,))[:-2] + [4.38], half, off, (11, 9, 6, 5)[q]); s.hem(.014, .05, collar=False)
-                                                                                                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 158, in hem
-    def hem(s, thick=.018, depth=.06, collar=True): (s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None); (s.behind(s.late) if s.q == 1 and s.late else None)
-                                                                                                                                                                                          ^^^^^^
-AttributeError: 'Shell' object has no attribute 'late'. Did you mean: 'flare'?
-
-Error: script failed, file: 'design/blender/people/build.py', exiting.
+  jacket:cardigan: 3196 / 920 / 304 / 152 triangles, 1.6 s
+  jacket:longcardigan: 3196 / 906 / 264 / 184 triangles, 1.6 s
+  jacket:blazer: 2898 / 824 / 248 / 188 triangles, 1.4 s
+  jacket:denim: 3593 / 985 / 240 / 176 triangles, 1.5 s
+  jacket:leather: 3062 / 900 / 232 / 188 triangles, 1.4 s
+  jacket:bomber: 2946 / 750 / 284 / 176 triangles, 1.3 s
+  jacket:puffer: 3384 / 980 / 304 / 188 triangles, 1.6 s
+  jacket:raincoat: 2899 / 785 / 240 / 180 triangles, 1.2 s
+  jacket:coat: 3352 / 912 / 280 / 176 triangles, 1.5 s
+  jacket:waistcoat: 1657 / 549 / 96 / 48 triangles, 0.7 s
+  jacket:puffervest: 1724 / 580 / 128 / 88 triangles, 0.8 s
+  jacket:fleece: 2636 / 708 / 252 / 176 triangles, 1.2 s
+  jacket:uniform: 3440 / 984 / 260 / 200 triangles, 1.5 s
+  jacket:labcoat: 2922 / 840 / 264 / 188 triangles, 1.2 s
+  jacket:smock: 2488 / 694 / 271 / 168 triangles, 1.2 s
+  jacket:hivis: 1620 / 538 / 144 / 80 triangles, 0.7 s
+  jacket:robe: 3588 / 1000 / 360 / 196 triangles, 1.7 s
+  jacket:apron: 1426 / 564 / 204 / 32 triangles, 0.5 s
+  jacket:halfapron: 1928 / 508 / 164 / 48 triangles, 0.6 s
+  neck:scarf: 530 / 176 / 68 triangles, 0.1 s
+  neck:knitscarf: 548 / 194 / 76 triangles, 0.2 s
+  neck:neckerchief: 504 / 200 / 68 triangles, 0.2 s
+  neck:bowtie: 298 / 156 / 52 triangles, 0.1 s
+  neck:tie: 126 / 64 / 32 triangles, 0.0 s
+  neck:lanyard: 282 / 144 / 68 triangles, 0.1 s
+  neck:whistle: 304 / 150 / 74 triangles, 0.1 s
+  neck:stethoscope: 580 / 199 / 61 triangles, 0.1 s
+  neck:headphones_neck: 592 / 244 / 80 triangles, 0.1 s
+  neck:shawl: 567 / 152 / 40 triangles, 0.2 s
+  neck:tape: 224 / 90 / 36 triangles, 0.1 s
+written kB [482, 947]
+time 39.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
