@@ -162,8 +162,8 @@ def kueche(k):
         k.light(-.45, 1.13, .17, .55)
     with k.on("+x", -1.2):   # the door to the hall, a peg rail with an apron and a shopping bag, a calendar
         k.wallface(-1, 1); k.skirting(-1, 1, gaps=[(-.68, -.22)]); DR = "#9E7C58"; x = -.45
-        for s in (-1, 1): k.box(.040, .862, .026, W, x + s * .210, 0, .013, b=.006, hide="-z-y", vert=True)
-        k.box(.480, .046, .030, W, x, .846, .015, b=.007, hide="-z"); k.box(.38, .022, .020, "#8C6A46", x, 0, .010, b=.004, surf="timber", hide="-z-y")
+        for s in (-1, 1): k.box(.040, .850, .026, W, x + s * .210, 0, .013, b=.006, hide="-z-y", vert=True)
+        k.box(.480, .030, .030, W, x, .836, .015, b=.007, hide="-z"); k.box(.38, .022, .020, "#8C6A46", x, 0, .010, b=.004, surf="timber", hide="-z-y")
         for s in (-1, 1): k.plaque(x + s * .160, .432, .060, .820, .014, DR, b=.003, surf="timber", vert=True, wob=0, slim=True)
         for y, h in ((.062, .080), (.400, .070), (.806, .072)): k.plaque(x, y, .260, h, .014, DR, b=.003, surf="timber", vert=False, wob=0, slim=True)
         for y, h in ((.232, .262), (.603, .336)): k.plaque(x, y, .260, h, .006, tone(DR, .94), b=0, surf="timber", vert=True, wob=0, slim=True); k.plaque(x, y, .205, h - .055, .011, DR, b=.006, surf="timber", vert=True, wob=0)
@@ -388,7 +388,7 @@ def badewanne(k):
     def ring(w, d, y, e=2.6, dx=0, f=1): return [(x + dx, y + lift(x) * f, z) for x, z in oval(w, d, N, e)]
     with k.having(finish="china"):
         loft(k, [ring(.66, .24, .072, 2.4, f=0), ring(.80, .335, .092, 2.4, f=0), ring(.90, .410, .160, 2.5, f=.1), ring(.955, .452, .245, 2.6, f=.5), ring(.985, .474, .320, 2.6, f=.9), ring(.995, .480, .346, 2.6)], DUSK, "painted", 80)
-        loft(k, [ring(.995, .480, .346), ring(1.022, .500, .350), ring(1.036, .512, .362), ring(1.032, .508, .374), ring(1.010, .490, .381), ring(.975, .458, .379), ring(.945, .430, .366), ring(.925, .412, .335), ring(.900, .392, .290)], PORC, "painted", 80, wear=[0, .3, .6, .5, .2, 0, 0, 0, 0])
+        loft(k, [ring(.995, .480, .346), ring(1.022, .500, .350), ring(1.036, .512, .362), ring(1.032, .508, .374), ring(1.010, .490, .381), ring(.975, .458, .379), ring(.945, .430, .366), ring(.925, .412, .335), ring(.905, .396, .300), ring(.870, .366, .262, f=0)], PORC, "painted", 80, wear=[0, .3, .6, .5, .2, 0, 0, 0, 0, 0])
     with k.having(finish="water", solid=False): W = ring(.905, .398, .302, f=0); k.poly(W, [(p[0], -p[2]) for p in W], "#A7CDD2", "painted", (0, 1, 0), ao=.92)
     foam(k, -.330, .301, .050, .26, .27, .050, 2); foam(k, .230, .301, -.095, .26, .15, .034, 5, lumps=9); foam(k, -.080, .301, .135, .22, .09, .024, 7, 18, 6, 8); foam(k, .330, .301, .080, .15, .15, .036, 9, 18, 6, 7)
     for sx in (-1, 1):
@@ -525,7 +525,7 @@ def waschmaschine(k):
 
 @piece("handtuch", "bad", at=(-.30, 0, -1.0, 0))
 def handtuch(k):
-    C, S = "#B9614E", "#EFE4CF"; n, m = 20, 18; P = []
+    C, S = "#A0574A", "#EFE4CF"; n, m = 20, 18; P = []
     for i in range(m + 1):   # it hangs from its loop on the hook and falls in soft folds
         v = 1 - i / m; g = .24 + .76 * min(1, v * 1.9) ** .60; row = []
         for j in range(n + 1):
@@ -883,8 +883,8 @@ def wheel_(k, x, y, z, R, w, side=1, rr=.55, rim=WHEEL, cap=CHROME, lugs=0, seg=
                 a = TAU * (i + .25 * s) / lugs; b = a + TAU * .46 / lugs; c = b + TAU * .16 / lugs; t = TAU * .17 / lugs; H = 1.055
                 A = [(a, s * w * .02, R * .99, R * H), (b, s * w * .36, R * .97, R * (H - .03)), (c, s * w * .52, R * .86, R * .90)]
                 for (a0, h0, i0, o0), (a1, h1, i1, o1) in zip(A, A[1:]):
-                    k.poly([P(a0 - t, h0, o0), P(a1 - t, h1, o1), P(a1 + t, h1, o1), P(a0 + t, h0, o0)], [(0, 0), (.1, 0), (.1, .03), (0, .03)], "#3D3E42", "linen", P((a0 + a1) / 2, 0 if h1 < w * .5 else s * .3, 1), wear=.3)
-                    for q in (-1, 1): k.poly([P(a0 + q * t, h0, i0), P(a1 + q * t, h1, i1), P(a1 + q * t, h1, o1), P(a0 + q * t, h0, o0)], [(0, 0), (.1, 0), (.1, .03), (0, .03)], "#2A2B2E", "linen", P(a0 + q * 1.4, -s * .5 * q, .2))
+                    k.poly([P(a0 - t, h0, o0), P(a1 - t, h1, o1), P(a1 + t, h1, o1), P(a0 + t, h0, o0)], [(0, 0), (.1, 0), (.1, .03), (0, .03)], "#47423C", "linen", P((a0 + a1) / 2, 0 if h1 < w * .5 else s * .3, 1), wear=.3)
+                    for q in (-1, 1): k.poly([P(a0 + q * t, h0, i0), P(a1 + q * t, h1, i1), P(a1 + q * t, h1, o1), P(a0 + q * t, h0, o0)], [(0, 0), (.1, 0), (.1, .03), (0, .03)], "#322E29", "linen", P(a0 + q * 1.4, -s * .5 * q, .2))
         if big: [k.ball(r * .055, STEEL, math.sin(TAU * i / 6) * r * .66, w * .15, math.cos(TAU * i / 6) * r * .66, seg=5, half=True) for i in range(6)]
 def lampglass(k, x, y, z, r, rim=CHROME, color="#F6EBCB", d=1.0):
     """A headlight that looks along +z and glows in the evening."""
