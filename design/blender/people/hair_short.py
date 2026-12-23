@@ -191,7 +191,7 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, a clean hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .007 + .006 * smooth(1.75, 2.15, ph), round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
+    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .007 + (.006 + .007 * smooth(2.5, 3.0, abs(t))) * smooth(1.70, 2.10, ph), round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
 
 @cut("fade", seed=7)
 def fade(H):
@@ -410,9 +410,11 @@ def bluntbob(H):
 @cut("perm", seed=18)
 def perm(H):
     """Permanent waves: a soft round cloud of small curls, over the ears, free over the forehead."""
-    r = H.r; ln = hairline(burn=.30, ear=.28, back=.08); H.meta["noears"] = 1; eg = egg(H, .378, .430, .438, .470, .030); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: (.075 * (grain(t, ph) - .5) if far else .012 * math.sin(6 * t) * math.sin(7 * ph)) * smooth(2.2, 1.6, ph)
-    shell(H, ln, lambda t, ph: eg(t, ph) * (1.08 if far else .92) * lerp(1, .30, smooth(1.85, 2.35, ph)) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 3, 2, 2, 3), (2, 2, 1, 1, 1))[H.q], rows=(6, 5, 6, 4)[H.q])
-    if far: speckle(H, 9, .74, 1.20); return      # from far the curls are bumps and spots of light
+    r = H.r; ln = hairline(burn=.30, ear=.28, back=.08); H.meta["noears"] = 1; eg = egg(H, .378, .430, .438, .470, .030); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: .012 * math.sin(6 * t) * math.sin(7 * ph) * smooth(2.2, 1.6, ph)
+    shell(H, ln, lambda t, ph: eg(t, ph) * .92 * lerp(1, .30, smooth(1.85, 2.35, ph)) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, None, None)[H.q], rows=(6, 5, 4, 3)[H.q])
+    if far:      # from far the curls are soft lumps, each with its own light
+        for t, y, ph in scatter(H, (16, 9)[H.q - 2], lambda t, y, ph: y > max(ln(t) + .06, .34) and ph < 1.95, 21): a = r.uniform(0, 6.3); lock(H, stream(H, (t, y), lambda u, k: V3(math.cos(a), math.sin(a), math.cos(2 * a)), (.19, .26)[H.q - 2], curve(-.020, .030, .030, -.020), 6), (.18, .25)[H.q - 2], .060, curve(.45, 1, 1, .45), "wavy", r.uniform(.84, 1.12), n=8, stand=.0)
+        return
     for t, y, ph in scatter(H, (62, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .02, .30) and ph < 2.05, 21):      # every curl is a small shell: wide outside, narrow where it rolls in, so its inner side never crosses itself
         lock(H, curl(H, (t, y), .084 * f * r.uniform(.88, 1.1), 1.12, r.uniform(0, 6.3), (-.014, .026, .044, .046), 11, 1 if r.random() < .5 else -1), .100 * f, .046, curve(.22, .80, 1, .84, .55, .20), "wavy", r.uniform(.94, 1.06), n=9, stand=.30, v=(.1, .6), tilt=1.0)
 
@@ -466,7 +468,7 @@ def strands(n=1024):
     return tone, op
 FOLK = {"woman": (dict(fem=1), "heart", (.78, .50, .36)), "man": (dict(masc=1), "square", (.70, .42, .28)), "child": (dict(kid=1, masc=.1), "round", (.86, .60, .46)), "old": (dict(fem=1, elder=1), "soft", (.86, .62, .50)), "heavy": (dict(masc=1, heavy=.9), "jowl", (.80, .52, .40)), "dark": (dict(fem=1), "oval", (.20, .09, .045))}
 TINT = {"brown": (.105, .045, .022), "blond": (.56, .32, .10), "black": (.016, .012, .010), "red": (.40, .085, .025), "grey": (.52, .50, .47)}
-def look(cells, path, w=330, h=360, cols=6, B=None):
+def look(cells, path, w=330, h=360, cols=6, B=None, fov=20):
     """cells: (style, level, who, hair colour, degrees round, degrees up). One picture."""
     import bpy, base; B = B or base.load(); sc = bpy.context.scene
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -477,12 +479,14 @@ def look(cells, path, w=330, h=360, cols=6, B=None):
         at_ = T.nodes.new("ShaderNodeVertexColor"); at_.layer_name = "tone"; mx = T.nodes.new("ShaderNodeVectorMath"); mx.operation = "MULTIPLY"; mx.inputs[1].default_value = col; T.links.new(at_.outputs[0], mx.inputs[0]); T.links.new(mx.outputs[0], bs.inputs["Base Color"])
         if tex: ti = T.nodes.new("ShaderNodeTexImage"); ti.image = im; sp = T.nodes.new("ShaderNodeSeparateColor"); T.links.new(ti.outputs[0], sp.inputs[0]); ma = T.nodes.new("ShaderNodeMath"); ma.operation = "MULTIPLY_ADD"; ma.inputs[1].default_value = 1.15; ma.inputs[2].default_value = .42; T.links.new(sp.outputs[0], ma.inputs[0]); m2 = T.nodes.new("ShaderNodeVectorMath"); m2.operation = "SCALE"; T.links.new(mx.outputs[0], m2.inputs[0]); T.links.new(ma.outputs[0], m2.inputs["Scale"]); T.links.new(m2.outputs[0], bs.inputs["Base Color"]); g = T.nodes.new("ShaderNodeMath"); g.operation = "GREATER_THAN"; g.inputs[1].default_value = .35; T.links.new(sp.outputs[1], g.inputs[0]); T.links.new(g.outputs[0], bs.inputs["Alpha"])
         return m
-    X = lambda p: (p[0], -p[2], p[1]); made, bodies, info = {}, {}, {}; M0 = B.as_mesh(); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "forearmB", "hand", "thighA", "thighB", "shinA", "shinB", "foot")
+    X = lambda p: (p[0], -p[2], p[1]); made, bodies, info, capes = {}, {}, {}, {}; M0 = B.as_mesh(); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "forearmB", "hand", "thighA", "thighB", "shinA", "shinB", "foot")
     def body(who):
         if who not in bodies:
-            mix, face, col = FOLK[who]; V = B.shaped(M0.v, M0.w, mix, face); me = bpy.data.meshes.new(who); me.from_pydata([X(p) for p in V], [], [list(f) for f in M0.f]); ob = bpy.data.objects.new(who, me); bpy.context.collection.objects.link(ob)
+            mix, face, col = FOLK[who]; V = B.shaped(M0.v, M0.w, mix, face); keep = [i for i, z in enumerate(B.zone) if z in ("head", "neck", "collar")]; me = bpy.data.meshes.new(who); me.from_pydata([X(p) for p in V], [], [list(M0.f[i]) for i in keep]); ob = bpy.data.objects.new(who, me); bpy.context.collection.objects.link(ob)
             for n, c in (("skin", col), ("suit", (.10, .16, .30)), ("eye", (.10, .07, .05))): me.materials.append(mat(who + n, c, None))
-            for i, p in enumerate(me.polygons): p.use_smooth = True; p.material_index = 1 if B.zone[i] in SUIT else 2 if B.slot and all(B.slot[j] != "skin" for j in M0.f[i]) else 0
+            for i, p in zip(keep, me.polygons): p.use_smooth = True; p.material_index = 1 if B.zone[i] in SUIT else 2 if B.slot and all(B.slot[j] != "skin" for j in M0.f[i]) else 0
+            z0 = np.mean([p[2] for p, w in zip(M0.v, M0.w) if w[BI["neck"]] > .5]); ring_ = [(5.03, .20, .20), (4.97, .29, .27), (4.86, .50, .35), (4.72, .72, .43), (4.50, .86, .52), (4.10, .97, .64), (3.40, 1.10, .80), (2.60, 1.22, .92)]; C = [V3(math.sin(2 * pi * i / 40) * a, y, z0 + math.cos(2 * pi * i / 40) * b) for y, a, b in ring_ for i in range(40)]      # a hairdresser's cape hides the body: only the head matters here
+            C = B.shaped(C, [W(chest=1)] * len(C), mix); cm = bpy.data.meshes.new(who + "cape"); cm.from_pydata([X(p) for p in C], [], [[k * 40 + i, k * 40 + (i + 1) % 40, k * 40 + 40 + (i + 1) % 40, k * 40 + 40 + i] for k in range(len(ring_) - 1) for i in range(40)]); cm.materials.append(me.materials[1]); [setattr(p, "use_smooth", True) for p in cm.polygons]; co_ = bpy.data.objects.new(who + "cape", cm); bpy.context.collection.objects.link(co_); capes[who] = co_
             bodies[who] = ob
         return bodies[who]
     def hair_(st, q, who, tint):
@@ -497,18 +501,18 @@ def look(cells, path, w=330, h=360, cols=6, B=None):
             me.normals_split_custom_set_from_vertices([X(n) for n in kw["normals"]]); me.materials.append(mat("h", TINT[tint], q < 2)); ob = bpy.data.objects.new("hair", me); bpy.context.collection.objects.link(ob); made[k] = ob
         return made[k]
     wd = bpy.data.worlds.new("w"); wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (.55, .68, .82, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75; sc.world = wd; su = bpy.data.lights.new("sun", "SUN"); su.energy = 3.2; su.angle = .06; so = bpy.data.objects.new("sun", su); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; cam.lens_unit = "FOV"; from mathutils import Matrix
-    S = np.ones((h * math.ceil(len(cells) / cols), w * cols, 4), "f4"); tx = bpy.data.curves.new("t", "FONT"); tx.size = .055; tx.align_x = "CENTER"; to = bpy.data.objects.new("t", tx); bpy.context.collection.objects.link(to); em = mat("ink", (0, 0, 0), None); em.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0; tx.materials.append(em); to.visible_shadow = False
+    S = np.ones((h * math.ceil(len(cells) / cols), w * cols, 4), "f4"); tx = bpy.data.curves.new("t", "FONT"); tx.size = .055 * fov / 20 * 360 / h if h > 200 else .10 * fov / 20; tx.align_x = "CENTER"; to = bpy.data.objects.new("t", tx); bpy.context.collection.objects.link(to); em = mat("ink", (0, 0, 0), None); em.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0; tx.materials.append(em); to.visible_shadow = False
     for n, (st, q, who, tint, a, el, *far) in enumerate(cells):
         b = body(who)
-        try: hr = hair_(st, q, who, tint)
+        try: hr = hair_(st, q, who, tint) if st != "bald" else None
         except Exception: import traceback; traceback.print_exc(); continue
-        [setattr(o, "hide_render", o not in (b, hr)) for o in bpy.data.objects if o.type == "MESH"]; mix = FOLK[who][0]; c = B.shaped([B.SC], [W(head=1)], mix)[0] - V3(0, .06, 0); a, el = math.radians(a), math.radians(el); d = V3(math.sin(a) * math.cos(el), math.sin(el), math.cos(a) * math.cos(el)); dist = far[0] if far else 4.4; cam.angle = math.radians(20); e = c + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); co.matrix_world = Matrix([[*(X(x)[i], X(y)[i], X(d)[i], X(e)[i])] for i in range(3)] + [[0, 0, 0, 1]])
-        tx.body = st + ("" if q == 0 else f"  {q}"); lp = e - d * 2 - y * .335; to.matrix_world = Matrix([[*(X(x)[i], X(y)[i], X(d)[i], X(lp)[i])] for i in range(3)] + [[0, 0, 0, 1]])      # the name of the style, written under every picture
+        [setattr(o, "hide_render", o not in (b, hr, capes[who])) for o in bpy.data.objects if o.type == "MESH"]; mix = FOLK[who][0]; c = B.shaped([B.SC], [W(head=1)], mix)[0] - V3(0, .06, 0); a, el = math.radians(a), math.radians(el); d = V3(math.sin(a) * math.cos(el), math.sin(el), math.cos(a) * math.cos(el)); dist = far[0] if far else 4.4; cam.angle = math.radians(fov); e = c + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); co.matrix_world = Matrix([[*(X(x)[i], X(y)[i], X(d)[i], X(e)[i])] for i in range(3)] + [[0, 0, 0, 1]])
+        tx.body = st + ("" if q == 0 else f"  {q}"); lp = e - d * 2 - y * .335 * math.tan(math.radians(fov / 2)) / math.tan(math.radians(10)); to.matrix_world = Matrix([[*(X(x)[i], X(y)[i], X(d)[i], X(lp)[i])] for i in range(3)] + [[0, 0, 0, 1]])      # the name of the style, written under every picture
         l = unit(V3(math.sin(a + .75) * .8, .8, math.cos(a + .75) * .8)); lx = unit(np.cross(V3(0, 1, 0), l)); ly = np.cross(l, lx); so.matrix_world = Matrix([[*(X(lx)[i], X(ly)[i], X(l)[i], 0)] for i in range(3)] + [[0, 0, 0, 1]])
         sc.render.filepath = os.path.join(OUT, "_v.png"); bpy.ops.render.render(write_still=True); pi_ = bpy.data.images.load(sc.render.filepath); buf = np.empty(w * h * 4, "f4"); pi_.pixels.foreach_get(buf); bpy.data.images.remove(pi_); r_, c_ = n // cols, n % cols; r_ = math.ceil(len(cells) / cols) - 1 - r_; S[r_ * h:(r_ + 1) * h, c_ * w:(c_ + 1) * w] = buf.reshape(h, w, 4)
     os.remove(os.path.join(OUT, "_v.png")); S[..., 3] = 1; o = bpy.data.images.new("o", S.shape[1], S.shape[0]); o.pixels.foreach_set(S.ravel()); o.filepath_raw = path; o.file_format = "JPEG"; o.save(); print("picture", os.path.basename(path), S.shape, flush=True)
 if __name__ == "__main__":
-    import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all")
+    import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME] + ["bald"]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all")
     if kind == "head":
         import base; B = base.load(); H = Hair(B, 0); ln = hairline(); print("radius per t (rows) and ph .2 .4 ..."); [print(f"  t {t:.2f}", " ".join(f"{B.radius(t, ph):.3f}" for ph in np.arange(0, 2.5, .2)), "  hairline at ph %.2f" % B.ph_of(t, ln(t)), "ear top ph %.2f" % B.ph_of(t, .66)) for t in (0, .3, .6, .9, 1.2, 1.57, 1.9, 2.3, 2.7, pi)]; print({k: np.round(v, 3).tolist() for k, v in B.mark.items()}, B.SC, "around neck", [round(H.around(t, 0), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .2), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .4), 3) for t in (1, 1.5, 2, 2.6, 3.1)]); sys.exit(0)
     ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(",")
@@ -519,5 +523,5 @@ if __name__ == "__main__":
             if kind == "all": C += [(s, 0, w, t, 0, 4), (s, 0, w, t, 38, 8), (s, 0, w, t, 90, 4), (s, 0, w, t, 145, 12), (s, 0, w, t, 180, 8), (s, 0, w, t, 20, 40)]
             if kind == "levels": C += [(s, 1, w, t, 35, 6), (s, 1, w, t, 160, 8), (s, 2, w, t, 35, 6, 9), (s, 2, w, t, 160, 8, 9), (s, 3, w, t, 35, 6, 9), (s, 3, w, t, 160, 8, 9)]
             if kind == "folk": C += [(s, 0, k, t, a_, 8) for k, a_ in (("woman", 30), ("man", 300), ("child", 40), ("old", 330), ("heavy", 20), ("dark", 215))]
-            if kind == "back": C += [(s, 1, w, t, 165, 14, 20)]      # six metres away
-        N = int(opt.get("page", 24)); [look(C[k:k + N], os.path.join(OUT, f"hair_short_{opt.get('out', kind)}_{k // N}.jpg"), cols=int(opt.get("cols", 6))) for k in range(0, len(C), N)]
+            if kind == "back": C += [(s, 1, w, t, 165, 14, 20)]      # six metres away, at the size of the game, cut out round the head
+        N = int(opt.get("page", 24)); [look(C[k:k + N], os.path.join(OUT, f"hair_short_{opt.get('out', kind)}_{k // N}.jpg"), cols=int(opt.get("cols", 6)), **(dict(w=110, h=120, fov=20 / 3) if kind == "back" else {})) for k in range(0, len(C), N)]
