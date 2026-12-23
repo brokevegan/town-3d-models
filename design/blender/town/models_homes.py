@@ -217,9 +217,9 @@ def fen(k, x, y, w, h, look=0, arch=0, frame="#E9E3D4", trim=None, sill=SAND, sh
     H["make"] = make; return H
 def tuer(k, x, y, w, h, color="door", trim=None, frame=OAK, step=True, arch=0, tw=.036, straps=True):
     """A plain door of boards for a back or side entrance (about 100 triangles; the front door comes from the kit and opens)."""
-    H = dict(x=x, y=y, w=w, h=h, depth=.055, arch=arch, open_bottom=True)
+    H = dict(x=x, y=y, w=w, h=h, depth=.055, arch=arch, open_bottom=True); k.has_door = k.far
     def make(k):
-        X, Y1 = w / 2, y + h - arch; S = LAYERS["planks"]["size"]; o = math.floor(k.R.random() * 12) / 12; z = -.055 if not k.far else .004; N = 6
+        X, Y1 = w / 2, y + h - arch; S = LAYERS["planks"]["size"]; o = math.floor(k.R.random() * 12) / 12; z = -.055 if not k.far else .024; N = 6
         pts = [(x - X, y), (x + X, y), (x + X, Y1)] + [(x + X * math.cos(math.pi * i / N), Y1 + arch * math.sin(math.pi * i / N)) for i in range(1, N)] * (arch > 0) + [(x - X, Y1)]
         k.poly([(*p, z) for p in pts], [(p[1] / S, -p[0] / S + o) for p in pts], color, "planks", (0, 0, 1))
         if not k.far:
