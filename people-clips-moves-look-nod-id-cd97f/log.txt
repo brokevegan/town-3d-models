@@ -1,0 +1,10 @@
+people ready 16.0
+01:02.224  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-h5.jpg'
+picture moves-h5.jpg 520 9832
+time 57.3
+01:21.552  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-h6.jpg'
+picture moves-h6.jpg 520 4916
+time 76.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
