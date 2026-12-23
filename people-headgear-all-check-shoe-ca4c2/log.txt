@@ -1,0 +1,16 @@
+  shoes:hightops level 1: 1000 triangles, budget 840
+shoes:hightops  2990/840/260/170    L0:white 80f 0.50 at 0.38,0.75,-0.03  L0:white 8f 0.37 at 0.41,0.32,0.28  L0:white 80f 0.50 at -0.38,0.75,-0.03  L0:white 8f 0.37 at -0.41,0.32,0.28  L2:white 25f 0.44 at 0.38,0.75,-0.02  L2:white 25f 0.44 at -0.38,0.75,-0.02
+  shoes:hiking level 1: 1000 triangles, budget 840
+shoes:hiking  2984/840/258/170    L0:red 8f 0.37 at 0.41,0.29,0.37  L0:red 8f 0.37 at 0.41,0.33,0.28  L0:red 8f 0.37 at 0.41,0.32,0.28  L0:red 8f 0.37 at 0.41,0.37,0.21  L0:red 8f 0.65 at 0.40,0.36,0.20  L0:metal 12f 0.45 at 0.40,0.49,0.11
+  shoes:ankleboots level 1: 910 triangles, budget 840
+shoes:ankleboots  2986/838/260/168    L2:sole 6f 0.50 at 0.37,0.03,-0.14
+  shoes:boots level 1: 910 triangles, budget 840
+shoes:boots  2942/838/260/168    L0:shoes2 60f 0.47 at 0.39,0.37,0.04  L0:shoes2 15f 0.47 at 0.22,0.98,-0.01  L0:shoes2 60f 0.47 at -0.39,0.37,0.04  L0:shoes2 15f 0.47 at -0.22,0.98,-0.01  L2:sole 6f 0.48 at 0.37,0.03,-0.14
+  shoes:wellies level 1: 864 triangles, budget 840
+shoes:wellies  2972/840/260/170  
+  shoes:sandals level 1: 928 triangles, budget 840
+shoes:sandals  2692/840/258/170    L0:leather 112f 0.36 at 0.38,0.06,0.24  L0:shoes 36f 0.44 at 0.40,0.15,0.42  L0:shoes 36f 0.44 at 0.41,0.17,0.21  L0:skin 466f 0.47 at 0.41,0.15,0.36  L0:leather 112f 0.36 at -0.38,0.06,0.24  L0:shoes 36f 0.44 at -0.40,0.15,0.42
+time 13.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
