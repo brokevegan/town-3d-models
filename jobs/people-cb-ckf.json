@@ -1,0 +1,9 @@
+{
+ "id": "1798053044",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "check",
+  "all",
+  "q=0,1"
+ ]
+}
