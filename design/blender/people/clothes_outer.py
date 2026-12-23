@@ -797,7 +797,14 @@ def shawl(B, q):
         for i in range(n):
             t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(4.02), lerp(up(4.38), up(3.52), smooth(1.9, pi, f)), smooth(.2, 1.3, f)); R_ = V3(.92, 0, .46 if math.cos(t) > 0 else .44); o = V3(math.sin(t) * R_[0], 0, math.cos(t) * R_[2] - .03); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], yl, v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
-    sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax(3, .5, lambda p: p[1] < up(4.80)); B.lift(sm, e - .02, REG); G = [[sm.v[i] for i in r_] for r_ in R]; w_ = lambda p: wmix(B.weights(p, REG), NW(p), smooth(4.75, 4.98, p[1])); s.grid(G, "neck", closed=True, w=lambda r_: [w_(p) for p in r_])
+    sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax(3, .5, lambda p: p[1] < up(4.80)); B.lift(sm, e - .02, REG)
+    for _ in range(4 if q else 0): # large triangles: their middles have to clear the shoulders too
+        for f in sm.f:
+            for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]:
+                c = np.mean([sm.v[i] for i in K], axis=0); _, nn, d, _ = B.near(c, REG)
+                if d < e - .035:
+                    for i in K: sm.v[i] = sm.v[i] + nn * min(.03, e - .035 - d)
+    G = [[sm.v[i] for i in r_] for r_ in R]; w_ = lambda p: wmix(B.weights(p, REG), NW(p), smooth(4.75, 4.98, p[1])); s.grid(G, "neck", closed=True, w=lambda r_: [w_(p) for p in r_])
     if q == 0:
         L = G[-1]
         for i in range(n):
