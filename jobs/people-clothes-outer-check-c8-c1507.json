@@ -1,0 +1,9 @@
+{
+ "id": "1798016797",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "check",
+  "c8",
+  "jacket:"
+ ]
+}
