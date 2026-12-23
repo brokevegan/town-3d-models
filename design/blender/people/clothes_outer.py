@@ -851,6 +851,9 @@ def posed(B, P, Wt, mix, spec, face=None):
     P = B.shaped(P, Wt, mix, face); Wt = np.asarray(Wt); L, hp, e = clip_pose(spec); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
     for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
     out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
+def slim(m):
+    """figure.js draws what lies under a jacket a little nearer to the body (`under`)."""
+    m.orient(); return np.array(m.v) - m.normals() * np.array([.028, 0, .028]) if m.f else np.array(m.v)
 def without(m, skip):
     """The mesh without the groups that a layer over it hides (as figure.js does it)."""
     o = Mesh(); keep = [i for i, a in enumerate(m.a) if not any((a[2][:3] == "arm" if k == "arm" else a[2] == k) for k in skip)]; o.v, o.w = m.v, m.w; o.f = [m.f[i] for i in keep]; o.a = [m.a[i] for i in keep]; return o
@@ -890,7 +893,7 @@ def look(B, name, want, opt):
                     sty = n[:6] == "style:"; m, kw = part_(n, 2 if sty else q) or (Mesh(), {}); sl, id = n.split(":"); own = OWN.get(id, "#8A6A5A"); c2 = dict(cols); m = without(m, {k for o in order.get(sl, ()) for k in cov.get(o, ())}); o = hx(own); two = to(o * .78 if lum(o) > .6 else o + (1 - o) * .22)
                     if sl in ("jacket", "neck"): c2[sl] = own; c2[sl + "2"] = two
                     if sl == "neck": c2["neck"] = own
-                    if len(m.f): obs.append(draw(posed(B, np.array(m.v), m.w, mix, spec, face), m, c2, kw.get("meta", {}).get("mats", {})))
+                    if len(m.f): obs.append(draw(posed(B, slim(m) if sl == "top" and "jacket" in cov else np.array(m.v), m.w, mix, spec, face), m, c2, kw.get("meta", {}).get("mats", {})))
                 hd = posed(B, np.array([B.SC]), [W(head=1)], mix, spec)[0]; tgt, dist, wide = {"legs": (V3(0, 1.45, 0), 10.0, 3.4), "body": (V3(hd[0] * .5, hd[1] * .52, hd[2] * .5), 16.0, hd[1] * 1.16), "torso": (V3(hd[0], hd[1] * .72, hd[2] * .7), 10.0, 2.9), "bust": (hd - V3(0, .62, 0), 8.0, 2.0)}[near]; wide *= float(opt.get("zoom", 1)); cam.angle = 2 * math.atan(max(1, W_ / H_) * wide / 2 / dist)
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(float(opt.get("up", 6))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); so.rotation_euler = (math.radians(50), 0, math.radians(38) + r)
@@ -902,7 +905,7 @@ def poke(B, over, under, skip, mix, spec, top=4.74):
     """How far points of the layer below stand outside the layer over them: the upper layer lies under them (towards the body) and nowhere above them."""
     u = without(under, skip); (u.orient() if u.f else None); used = sorted({i for f in u.f for i in f})
     if not used: return []
-    P = np.array(u.v)[used]; Uw = np.array(u.w)[used]; Q = posed(B, P, Uw, mix, spec); N = posed(B, P + .02 * np.array([B.near(p)[1] for p in P]), Uw, mix, spec) - Q; N /= np.linalg.norm(N, axis=1)[:, None]; o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); t = o.bvh(); out = []
+    P = (slim(u) if any(a[0] == "top" for a in u.a) else np.array(u.v))[used]; Uw = np.array(u.w)[used]; Q = posed(B, P, Uw, mix, spec); N = posed(B, P + .02 * np.array([B.near(p)[1] for p in P]), Uw, mix, spec) - Q; N /= np.linalg.norm(N, axis=1)[:, None]; o = without(over, ()); o.v = list(posed(B, np.array(over.v), over.w, mix, spec)); t = o.bvh(); out = []
     for p0, p, n in zip(P, Q, N):
         if dn(p0[1]) > (top if abs(p0[0]) < .36 else 5.2): continue
         h = t.ray_cast(Vector(p - n * .002), Vector(-n), .075)
