@@ -1,0 +1,11 @@
+{
+ "name": "people-beards-0e91f",
+ "id": "1798012926",
+ "exit": 0,
+ "seconds": 53,
+ "files": [
+  "design/blender/people/out/people-beards.bin",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-beards-hi.bin"
+ ]
+}

@@ -1,0 +1,39 @@
+  beard:short: 1024 / 248 / 60 / 28 triangles
+  beard:full: 1184 / 236 / 60 / 28 triangles
+  beard:long: 1328 / 292 / 80 / 42 triangles
+  beard:wild: 1296 / 264 / 80 / 28 triangles
+  beard:braided: 1586 / 392 / 216 / 28 triangles
+  beard:goatee: 576 / 118 / 24 / 12 triangles
+  beard:circle: 692 / 124 / 30 / 16 triangles
+  beard:chinstrap: 848 / 196 / 60 / 28 triangles
+  beard:chops: 1048 / 186 / 48 / 24 triangles
+  moustache:_trim: 304 / 72 / 24 triangles
+  moustache:_plain: 368 / 80 / 24 triangles
+  moustache:_bushy: 400 / 80 / 24 / 16 triangles
+  moustache:_ring: 304 / 72 / 24 triangles
+  moustache:chevron: 400 / 80 / 24 triangles
+  moustache:walrus: 464 / 88 / 24 / 16 triangles
+  moustache:handlebar: 536 / 160 / 60 triangles
+  moustache:pencil: 272 / 64 triangles
+  moustache:horseshoe: 528 / 96 / 24 triangles
+  moustache:soft: 192 / 24 triangles
+written kB 77 168
+  mouth  beard:short           line hidden   0 % (smile)   lower lip hidden  18 % (sad)
+  mouth  beard:full            line hidden  15 % (smile)   lower lip hidden  27 % (smile)
+  mouth  beard:long            line hidden  15 % (smile)   lower lip hidden  27 % (smile)
+  mouth  beard:wild            line hidden  15 % (smile)   lower lip hidden  55 % (sad)
+  mouth  beard:braided         line hidden  15 % (smile)   lower lip hidden  27 % (smile)
+  mouth  beard:goatee          line hidden   0 % (smile)   lower lip hidden   0 % (smile)
+  mouth  beard:circle          line hidden   0 % (smile)   lower lip hidden  18 % (sad)
+  mouth  beard:chinstrap       line hidden   0 % (smile)   lower lip hidden   0 % (smile)
+  mouth  beard:chops           line hidden   0 % (smile)   lower lip hidden   0 % (smile)
+  mouth  moustache:chevron     line hidden   8 % (smile)   lower lip hidden   9 % (smile)
+  mouth  moustache:walrus      line hidden  31 % (sad)   lower lip hidden  64 % (sad)
+  mouth  moustache:handlebar   line hidden   0 % (smile)   lower lip hidden   0 % (smile)
+  mouth  moustache:pencil      line hidden   0 % (smile)   lower lip hidden   0 % (smile)
+  mouth  moustache:horseshoe   line hidden  15 % (sad)   lower lip hidden  18 % (smile)
+  mouth  moustache:soft        line hidden   0 % (smile)   lower lip hidden   0 % (smile)
+time 30.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
