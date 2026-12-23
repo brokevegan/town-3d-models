@@ -1,0 +1,27 @@
+00:37.269  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:45.190  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:53.205  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:dress triangles 723
+   weld: level 1 still upside down at [-0.19, 4.82, 0.18] edges [0.13, 0.07, 0.1]
+   weld: level 1 still upside down at [0.17, 4.81, 0.19] edges [0.1, 0.18, 0.12]
+   weld: 2 faces upside down, 2 left
+01:01.712  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:09.735  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:17.833  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:wrap triangles 662
+01:26.227  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:34.159  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:42.185  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:turtle triangles 596
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.13, 0.11, 0.06, 0.18]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.17] edges [0.11, 0.13, 0.18, 0.06]
+   weld: 2 faces upside down, 2 left
+01:51.693  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:59.679  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+02:07.746  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:jersey triangles 592
+picture (1452, 1254, 4)
+time 124.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
