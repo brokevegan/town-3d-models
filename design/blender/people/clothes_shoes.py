@@ -140,7 +140,7 @@ def under(B, q, m, gap=.014):
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = t.ray_cast(Vector(c), Vector(d), 1.0); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
-        if h[0] is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h[3] - gap - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .27) / .06))
+        if h[0] is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h[3] - gap - .007 * smooth(.85, 1.05, p[1]) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .27) / .06))
     G = np.zeros((22, 16))
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
@@ -148,8 +148,8 @@ def under(B, q, m, gap=.014):
     G = np.max([np.roll(G, r, 1) for r in (-1, 0, 1)], axis=0); G = np.max([G, np.vstack([G[1:], G[-1:]]), np.vstack([G[:1], G[:-1]])], axis=0)
     for _ in range(2): G = .5 * G + .25 * np.roll(G, 1, 1) + .25 * np.roll(G, -1, 1); G = .5 * G + .25 * np.vstack([G[1:], G[-1:]]) + .25 * np.vstack([G[:1], G[:-1]])
     for i, d, o, room, a, y in K:
-        j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o - max(0, top - room)
-        if q < 3 and top > room: x = min(o, max(x, lerp(min(o, .007), max(room, .016), min(1, max(0, (o / top - .30) / .70)))))      # all layers stay above the skin in their order: the innermost just over it, or it would show through with bare legs
+        j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o
+        if top > room: x = min(o, max(min(o, .007), o * max(room, .016) / top))      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
