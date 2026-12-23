@@ -851,7 +851,7 @@ def shawl(B, q):
             t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(2.0, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, max(-1, min(1, 1.42 * math.cos(t))) * R_[2] - .03), over_arm(t), smooth(.52, .99, wx)) + V3(0, .26 * gauss(wx - .80, .115), 0); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
     sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax((5, 3, 3)[q], .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.80))({key3(sm.v[i]) for i in R[-1]} if q < 2 else set())); B.lift(sm, e - .02, REG); (sm.relax(5, .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.76) and abs(p[0]) > .36)({key3(sm.v[i]) for i in R[-1]})), B.lift(sm, e - (.036, .016, 0)[q], REG)) if q < 2 else None
-    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.080, .124, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0) + (.056, .076, .05)[q] * gauss(abs(p[0]) - .28, .17) * gauss(dn(p[1]) - 4.10, .15) * (p[2] > 0) - .058 * gauss(p[0], .42) * gauss(dn(p[1]) - 4.12, .34) * (p[2] < 0) + (.040, .02, 0)[q] * gauss(abs(p[0]) - .50, .15) * gauss(dn(p[1]) - 4.48, .15) * (p[2] > 0))
+    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.080, .124, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0) + (.056, .076, .05)[q] * gauss(abs(p[0]) - .28, .17) * gauss(dn(p[1]) - 4.10, .15) * (p[2] > 0) - .058 * gauss(p[0], .42) * max(gauss(dn(p[1]) - 4.12, .34), 1.35 * gauss(dn(p[1]) - 4.46, .16)) * (p[2] < 0) + (.072, .05, 0)[q] * gauss(abs(p[0]) - .45, .17) * gauss(dn(p[1]) - 4.58, .17) * (p[2] > 0))
     for _ in range(4 if q else 3): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
             for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]:
@@ -1018,7 +1018,7 @@ def check(B, want, opt):
                 for n in un:
                     x = ALL[n](B, q); w = []; sk = set(kw["meta"].get("covers", ())) | {"arm"}
                     for who in ("woman", "heavy", "child"):
-                        for spec in opt.get("poses", "idle,walk@0.1,walk@0.35,sit").split(","): z = poke(B, m, x[0], sk, WHO[who], spec); w += [(max(z, key=lambda k: k[0]), len(z), who, spec)] if z else []
+                        for spec in opt.get("poses", "idle,walk@0.1,walk@0.35,sit").split(","): z = poke(B, m, x[0], sk, WHO[who], spec, float(opt.get("top", 4.74))); w += [(max(z, key=lambda k: k[0]), len(z), who, spec)] if z else []
                     if w: (d, p), k, who, spec = max(w, key=lambda k: k[0][0]); bad.append(f"L{q} {n}: {d:.3f} at {p[0]:.2f},{dn(p[1]):.2f},{p[2]:.2f} ({k} points, {who} {spec}; {len(w)} of 12)")
         b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *bad, sep="\n      " if bad else "  ", flush=True)
 def dist(B, want, opt):
