@@ -83,7 +83,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - [0, 0, .038]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - .038; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         own = {k: w for k, w in tweak.items() if k in ("smile", "smirk")}
