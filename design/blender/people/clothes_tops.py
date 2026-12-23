@@ -303,6 +303,7 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
         n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = (.030, .040, .055, .060)[q] * smooth(-.02, -.8 * margin, val(p)) + (d * (smooth(-.060, -.030, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
         if arms and abs(p[0]) > .6: k += d * smooth(.48, .54, arm_at(p)[0])
         s.v[i] = p - n * k; m.nn[o + i] = n
+    s.a = [("skin", 1.0, "skin" if abs(x) < .46 or not arms else "armL" if x > 0 else "armR") for x in (float(np.mean([s.v[i][0] for i in f])) for f in s.f)]
     m.add(s); return m
 def plain(w):
     """Weights in steps of 1/51, at most four, adding up to 1."""
@@ -854,6 +855,7 @@ def look(B, name, ids, opt):
     import bpy, importlib, hair, rig, clips; from mathutils import Matrix
     lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c); lum = lambda h: float(np.dot(hx(h), (.3, .59, .11)))
     q, made = int(opt.get("q", 0)), {}
+    if "jacket:" in opt.get("with", ""): import clothes_outer
     def get(n, lv=q):
         if (n, lv) not in made: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv)
         return made[(n, lv)]
@@ -889,10 +891,10 @@ def look(B, name, ids, opt):
             b = B.as_mesh(); Z_ = app_zone(B); b.f = [f for f, z in zip(B.F, Z_) if z not in hide]; b.a = [("skin", 1.0, "")] * len(b.f)
             if q: nn = B.as_mesh().orient().normals(); b.v = [p - nn[i] * (.030 if q == 1 else .040) if abs(p[0]) < .62 and 4.5 < p[1] < B.neck(math.atan2(p[0], p[2] + .01), 0)[1] else p for i, p in enumerate(b.v)]
             zn = [z for z in Z_ if z not in hide]; cols["lash"] = "#19E04A"
-            b.a = [("lash", 1, "") if z in ("chest", "belly", "hips") else ("bottom", 1, "") if z[:5] in ("thigh", "shinA") and not n.endswith("dress") else ("eye" if B.slot[f[0]] == "eye" else "skin", 1.0, "") for f, z in zip(b.f, zn)]
+            b.a = [("lash", 1, "") if z in ("chest", "belly", "hips", "collar") else ("bottom", 1, "") if z[:5] in ("thigh", "shinA") and not n.endswith("dress") else ("eye" if B.slot[f[0]] == "eye" else "skin", 1.0, "") for f, z in zip(b.f, zn)]
             for spec in poses:
                 V_ = lambda P, Wt: posed(B.shaped(P, Wt, mix), Wt, mix, spec); obs = [draw(V_(b.v, b.w), b, cols, {})]
-                for x in ps + (["style:" + sty] if opt.get("hair", "1") == "1" else []): m, kw = get(x, 2 if x.startswith("style") else q); m = m.copy(); keep = [i for i, t in enumerate(m.a) if not (x.startswith("bottom") and t[2] in get(n)[1]["meta"].get("covers", ()))]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]; obs.append(draw(V_(m.v, m.w), m, cols, kw.get("meta", {}).get("mats", {})))
+                for x in ps + (["style:" + sty] if opt.get("hair", "1") == "1" else []): m, kw = get(x, 2 if x.startswith("style") else q); m = m.copy(); over_ = dict(bottom=("top", "jacket"), top=("jacket",)).get(x.split(":")[0], ()); gone = {c for y in ps if y.split(":")[0] in over_ for c in get(y)[1]["meta"].get("covers", ())}; keep = [i for i, t in enumerate(m.a) if t[2] not in gone and t[2][:3] not in gone]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]; obs.append(draw(V_(m.v, m.w), m, cols, kw.get("meta", {}).get("mats", {})))
                 hd = V_(np.array([B.SC]), [W(head=1)])[0]; tall = hd[1] if spec.split("@")[0] != "sit" else hd[1] + 1.2; tgt = V3(hd[0] * .6, hd[1] - tall * (1 - cy), 0)
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(float(opt.get("up", 5))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * 14; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); M = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); co.matrix_world = M; h_ = tall * hh; cam.ortho_scale = h_ * max(1, W_ / H_); cu = bpy.data.curves.new("t", "FONT"); cu.body = n.split(":")[1] + (f"  {w}" if ci == 0 or len(who) > 1 else ""); cu.size = h_ * .045; tx = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(tx); tx.matrix_world = M @ Matrix.Translation((-h_ * W_ / H_ * .47, -h_ * .485, -2)); cu.materials.append(mat(1.0, 0)); so.rotation_euler = (math.radians(50), 0, math.radians(38) + r)
