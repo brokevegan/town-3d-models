@@ -1,0 +1,15 @@
+{
+ "id": "1798034819",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "walk2",
+  "long,wavy,sweptlong,longcurly,pony,braids",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "w=230",
+  "pose=walk@.75",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
