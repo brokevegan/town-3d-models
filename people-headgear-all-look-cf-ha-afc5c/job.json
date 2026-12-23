@@ -1,0 +1,10 @@
+{
+ "name": "people-headgear-all-look-cf-ha-afc5c",
+ "id": "1798026329",
+ "exit": 0,
+ "seconds": 50,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-cf.png"
+ ]
+}
