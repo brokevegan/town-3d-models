@@ -1,0 +1,31 @@
+{
+ "id": "1798046113",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "walk_calm,walk_bouncy,walk_hurry,jog,run",
+  "n=9",
+  "who=tall",
+  "turn=90",
+  "cw=3.9",
+  "ch=8.2",
+  "px=190",
+  "out=z-gaits-side",
+  "/",
+  "look",
+  "walk_calm,walk_bouncy,walk_hurry,jog,run",
+  "n=8",
+  "who=woman",
+  "turn=0",
+  "px=180",
+  "out=z-gaits-front",
+  "/",
+  "look",
+  "walk_calm,jog,run",
+  "n=8",
+  "who=kid,woman,heavy",
+  "turn=180",
+  "px=180",
+  "out=z-run-back"
+ ]
+}
