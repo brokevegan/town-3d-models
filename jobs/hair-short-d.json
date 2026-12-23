@@ -1,0 +1,16 @@
+{
+ "id": "1798015553",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "buzz",
+  "fade",
+  "pixie",
+  "bangs",
+  "bluntbob",
+  "perm",
+  "page=36",
+  "hair=brown,black,grey,brown,red,grey",
+  "who=man,dark,woman,child,woman,woman",
+  "out=d"
+ ]
+}
