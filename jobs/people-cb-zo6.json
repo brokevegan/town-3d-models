@@ -1,0 +1,14 @@
+{
+ "id": "1798050350",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "cf5",
+  "shorts,cargo,chinos,joggers",
+  "who=heavy,child",
+  "turn=180,225",
+  "near=hips",
+  "q=0",
+  "with=top:shirt+shoes:sneakers"
+ ]
+}
