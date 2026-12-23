@@ -1,20 +1,24 @@
 {
- "id": "1798047555",
+ "id": "1798047892",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "look",
-  "harvest,pet,pick_up,harvest",
+  "eat",
   "who=woman,kid",
   "turn=25,-60",
-  "at=.29,.3,.40,.43",
-  "n=1",
-  "per=8",
+  "n=4",
+  "from=.02",
+  "to=.2",
+  "per=2",
   "cw=2.9",
   "ch=3.4",
-  "low=-.15",
-  "px=260",
+  "low=-2.5",
+  "px=250",
   "ink=.2",
-  "aid=0",
-  "out=c-n2"
+  "out=c-n6",
+  "then",
+  "check",
+  "eat,fish,knock",
+  "n=20"
  ]
 }
