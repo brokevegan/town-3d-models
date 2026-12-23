@@ -488,8 +488,9 @@ def waistcoat(B, q):
         for g in (1, -1): s.patch(g * .62, 3.36, .24, .052, tone=1.08, h=.012, n=n4(q, (3, 1), (1, 1)), shape=lambda a, b, g=g: (a, b + .8 * a * g))
         if q == 0:
             for g in (1, -1): s.patch(g * .58, 3.98, .18, .045, tone=1.08, h=.012, n=(2, 1), shape=lambda a, b, g=g: (a, b + .8 * a * g))
-        if q == 0: s.belt(3.50, .075, .012, "jacket2", 1.10, n4(q, 12, 5), t0=1.75, t1=TAU - 1.75); P, N = s.rim(3.95, n4(q, 1, 1)); s.strip(P, N, .034, .010, tone=1.08, shift=.45)
-        p, n = s.on(pi - .1, 3.50, .016); s.patch(0, 0, 0, 0, "metal", h=.010, n=(1, 1), at=lambda a, b: (p + V3(a * .045, b * .055, 0), n))
+        P, N = s.rim(3.95, n4(q, 1, 1)); s.strip(P, N, .034, .010, tone=1.08, shift=.45)
+    if q == 0:
+        s.belt(3.50, .075, .012, "jacket2", 1.10, 12, t0=1.75, t1=TAU - 1.75); p, n = s.on(pi - .1, 3.50, .016); s.patch(0, 0, 0, 0, "metal", h=.010, n=(1, 1), at=lambda a, b: (p + V3(a * .045, b * .055, 0), n))
     return s.m, opts(q=q, sheet=jsheet(skirt="jacket"), mats={"jacket": ["wool", .85], "jacket2": ["plain", .42]}, cover=VEST)
 
 @part("jacket:puffervest")
