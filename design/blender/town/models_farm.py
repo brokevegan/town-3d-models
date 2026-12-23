@@ -1033,7 +1033,7 @@ def huehnerstall(k):
     """A hen house on stilts with nest boxes, a ramp and a wired run. Level 2: the egg stall by the path. Level 3: a second, pointed house
     behind the run, and an iron cock on the roof. The run is empty: the hens belong to the animals."""
     calm(k); X, Z, W, D, F, H, rise = -.47, -.42, .78, .62, .255, .80, .40; w, d = W / 2, D / 2; tr = "#E3D9C2"; T_ = lambda *a, **o: tim(k, *a, **o); k.block(X - w, X + w, Z - d, Z + d)
-    k.patch([(-.30, .86), (.90, .86), (.90, -.16), (-.30, -.16)], "gravel", .010, "#B4936B", wobble=.03, scale=1.8); k.patch([(-.86, .98), (-.36, .98), (-.36, -.06), (-.86, -.06)], "gravel", .010)
+    k.patch([(-.08, .86), (.90, .86), (.90, -.16), (-.30, -.16), (-.30, .38), (-.08, .38)], "gravel", .010, "#B4936B", wobble=.03, scale=1.8); k.patch([(-.86, .98), (-.12, .98), (-.12, .44), (-.36, .40), (-.36, -.06), (-.86, -.06)], "gravel", .010)
     with k.at(X, 0, Z):
         for sx in (-1, 0, 1):   # stilts on field stones, with braces
             for sz in (-1, 1):
@@ -1045,9 +1045,9 @@ def huehnerstall(k):
         k.poly([(-w, F, d), (w, F, d), (w, F, -d), (-w, F, -d)], [(0, 0), (.9, 0), (.9, .7), (0, .7)], OLDWOOD, "planks", (0, -1, 0), ao=.35)
         rk = lambda x: H + rise * (1 - abs(x) / d) - .008
         with k.on("+z", d):
-            pop = hatch(k, .235, F + .055, .155, .215, "door", hay=False, leaves=(0, 0)); boarding(k, -w, w, F, H, "wall", [tuer(k, -.215, F + .025, .215, .42, "door", step=False, frame=tr, tw=.03, straps=True), fen(k, .02, F + .235, .15, .16, 4, frame=tr, bars=(2, 1), sill=None, depth=.03), pop], .062, (), .009, 3, (.84, 1.10))
+            pop = hatch(k, .235, F + .055, .155, .215, "door", hay=False, leaves=(0, 0)); boarding(k, -w, w, F, H, "wall", [tuer(k, -.215, F + .025, .215, .42, "door", step=False, frame=tr, tw=.03, straps=True), fen(k, .02, F + .235, .17, .18, 4, frame=tr, bars=(2, 1), sill=None, depth=.03), pop], .062, (), .009, 3, (.84, 1.10))
             for s in (-1, 1): T_((s * (w - .018), F), (s * (w - .018), H), w=.044, t=.022, color=tr)
-            for x0, x1, y0, y1 in ((-.215 - .1075, -.215 + .1075, F + .025, F + .445), (.02 - .075, .02 + .075, F + .235, F + .395), (.235 - .0775, .235 + .0775, F + .055, F + .270)):
+            for x0, x1, y0, y1 in ((-.215 - .1075, -.215 + .1075, F + .025, F + .445), (.02 - .085, .02 + .085, F + .235, F + .415), (.235 - .0775, .235 + .0775, F + .055, F + .270)):
                 for x in (x0 - .012, x1 + .012): T_((x, y0 - .012), (x, y1 + .012), w=.024, t=.020, color=tr)
                 T_((x0 - .028, y1 + .012), (x1 + .028, y1 + .012), w=.026, t=.024, color=tr); T_((x0 - .024, y0 - .012), (x1 + .024, y0 - .012), w=.024, t=.026, color=tr)
             slab(k, .17, .16, .012, "door", .235, F + .285, .018, "planks", b=0, vert=True, keep=True); [T_((.235 + s * .098, F + .055), (.235 + s * .098, H - .07), w=.018, t=.034, color=tr) for s in (-1, 1)]; ropeline(k, (.235, F + .445, .028), (.235, H - .01, .05))     # the slide of the hens' door hangs on a string
@@ -1064,7 +1064,7 @@ def huehnerstall(k):
             hayheap(k, .05, 0, -d - .10, .150, .085, 7, "#8A6B4C", 1.25, .62)
         for face, s in (("+x", 1), ("-x", -1)):
             with k.on(face, w):
-                boarding(k, -d, d, F, rk, "wall", [fen(k, 0, F + .27, .17, .17, 5, frame=tr, bars=(2, 1), sill=None, depth=.03)] if s > 0 else (), .062, (0,), .009, 4 + s, (.84, 1.10)); [T_((q * (d - .018), F), (q * (d - .018), H), w=.044, t=.022, color=tr) for q in (-1, 1)]
+                boarding(k, -d, d, F, rk, "wall", [fen(k, 0, F + .27, .17, .17, 4, frame=tr, bars=(2, 1), sill=None, depth=.03)] if s > 0 else (), .062, (0,), .009, 4 + s, (.84, 1.10)); [T_((q * (d - .018), F), (q * (d - .018), H), w=.044, t=.022, color=tr) for q in (-1, 1)]
                 k.poly([(math.cos(a) * .055, H + .13 + math.sin(a) * .055, .024) for a in (2 * PI * i / 10 for i in range(10))], [(math.cos(2 * PI * i / 10) * .05, math.sin(2 * PI * i / 10) * .05) for i in range(10)], "#2B221B", "timber", (0, 0, 1), ao=.6) if k.near else None
                 if s < 0:   # the nest boxes with their sloping lid
                     y0, y1, y2, o = F + .05, F + .20, F + .285, .165; x = .225
@@ -1076,8 +1076,8 @@ def huehnerstall(k):
         with k.level(3): weathercock(k, w - .02, H + rise + .035, 0, .85, .8)
     with k.at(X, 0, Z + d): k.walllamp(-.075, F + .47, .70)
     # ---- the run
-    x0, x1, z0, z1, h = -.30, .915, -.17, .885, .62; G = (.02, .36)
-    mesh_fence(k, (x0, z1), (G[0], z1), h, posts=2, seed=1); mesh_fence(k, (G[1], z1), (x1, z1), h, posts=3, seed=2); mesh_fence(k, (x1, z1), (x1, z0), h, posts=4, seed=3); mesh_fence(k, (x0, z1), (x0, Z + d + .0), h, posts=4, seed=5)
+    x0, x1, z0, z1, h = -.30, .915, -.17, .885, .62; G = (.02, .36); xs, zs = -.075, .40     # the front corner on the left steps back: there is the place of the egg stall
+    mesh_fence(k, (xs, z1), (G[0], z1), h, posts=2, seed=1); mesh_fence(k, (x0, zs), (xs, zs), h, posts=2, seed=9); mesh_fence(k, (xs, zs), (xs, z1), h, posts=2, seed=10); mesh_fence(k, (G[1], z1), (x1, z1), h, posts=3, seed=2); mesh_fence(k, (x1, z1), (x1, z0), h, posts=4, seed=3); mesh_fence(k, (x0, zs), (x0, Z + d + .0), h, posts=3, seed=5)
     with k.level(1, 2): mesh_fence(k, (x1, z0), (X + w + .02, z0), h, posts=3, seed=4)
     with k.level(3):   # an opening in the wire for the ramp of the second house
         mesh_fence(k, (x1, z0), (.670, z0), h, posts=2, seed=4); mesh_fence(k, (.462, z0), (X + w + .02, z0), h, posts=2, seed=6); mesh_fence(k, (.670, z0), (.462, z0), h, y=.31, posts=0, seed=7); lite(k, (.462, .31, z0), (.670, .31, z0), .024, .024, OAK2, keep=True)
@@ -1089,21 +1089,23 @@ def huehnerstall(k):
     if not k.far:   # a perch, an old stump, a dust bath
         k.tube([(.50, .235, -.02), (.86, .250, .30)], .013, "#8C735A", 7, "bark", keep=True); [k.tube([(p[0], 0, p[1]), (p[0], q, p[1])], .015, "#8C735A", 6, "bark") for p, q in (((.54, .015), .235), ((.83, .273), .25))]; k.lathe([(.085, 0), (.070, .03), (.066, .125)], "#E0D2BE", 10, .73, 0, .60, surf="bark", keep=True, cap=False); k.disc(.066, "#C6A77E", .73, .125, .60, 10, surf="timber")
         k.lathe([(.12, .004), (.10, .022), (.07, .012), (0, .010)], "#E6D3B0*1.2", 13, .10, 0, .14, surf="soil", cap=False)
-    straws(k, .10, .30, .34, 42, 2); straws(k, .60, .20, .28, 24, 5); k.anchor("tier", .30, 0, .28, name="huehner", r=.42)
+    straws(k, .10, .30, .34, 42, 2); straws(k, .60, .20, .28, 24, 5); k.anchor("tier", .36, 0, .28, name="huehner", r=.42)
     # ---- in front, by the path
-    with k.level(1, 1): k.crate(-.66, 0, .42, None, .24, .17, .13, .2); basket(k, -.66, .42, .070, .060, .5, y=.13); eggs(k, -.66, .165, .42, 6, .017, 2, .085, .075)
+    with k.level(1, 1): k.crate(-.30, 0, .60, None, .24, .17, .13, .2); basket(k, -.30, .60, .070, .060, .5, y=.13); eggs(k, -.30, .165, .60, 6, .017, 2, .085, .075)
     bale(k, -.885, 0, .23, .125, .125, .21, .12, HAY, 4); fork(k, (-.93, .01, .37), (-.955, .50, .20)); bucket(k, -.46, .115, fill="#E3C076*1.1")
     with k.level(2):   # the egg stall
-        with k.at(-.655, 0, .60, ry=.10):
+        with k.at(-.350, 0, .640, ry=-.06):
             k.block(-.24, .24, -.12, .16); w2 = .44
             for sx in (-1, 1): k.box(.034, .70, .034, OAK2, sx * (w2 / 2 - .01), 0, -.09, b=.004 if k.near else 0, surf="timber", vert=True, keep=True); k.box(.034, .60, .034, OAK2, sx * (w2 / 2 - .01), 0, .10, b=.004 if k.near else 0, surf="timber", vert=True, keep=True)
-            slab(k, w2 + .04, .024, .25, "#B39873", 0, .315, .01, "planks", keep=True); slab(k, w2 - .02, .018, .17, "#A58B68", 0, .10, .0, "planks"); k._flat(0, .21, w2 - .03, .19, .0, "wall", "planks", -.085, 0, True); k._flat(0, .47, w2 - .05, .28, .0, "#B39873", "planks", -.090, 0, True)
+            slab(k, w2 + .04, .024, .25, "#B39873", 0, .315, .01, "planks", keep=True); slab(k, w2 - .02, .018, .17, "#A58B68", 0, .10, .0, "planks"); k._flat(0, .21, w2 - .03, .19, .0, "wall", "planks", -.085, 0, True)
+            with k.having(moss=-1): k._flat(0, .47, w2 - .05, .28, .0, "#B39873", "planks", -.090, 0, True)     # moss=-1: lit at night, like the goods in a shop window
+            k.lantern(-.15, .55, .13, .55); k.anchor("light", -.15, .56, .15)
             k.slope((-w2 / 2 - .06, .585, .185), (w2 / 2 + .06, .585, .185), (w2 / 2 + .06, .735, -.145), (-w2 / 2 - .06, .735, -.145), "roof", .016, "shingle"); plank_board(k, "eier", 0, .512, .40, .118, .014)
             if not k.far:
                 for i, (x, z, r_) in enumerate(((-.135, .0, .060), (.0, .015, .058))): basket(k, x, z, r_, .048, .3 * i, False, y=.340); eggs(k, x, .362, z, 6, .0165, i + 3, .075, .070)
                 for j in range(3): k.box(.085, .026, .058, ("#A9B0A6", "#B5A99A", "#A9B0A6")[j], .140, .340 + .027 * j, .01 + .004 * j, b=.004 if k.near else 0, surf="plaster", ry=.05 * j)      # boxes of six
                 k.box(.050, .055, .040, "#7D4A3C", .070, .340, .085, b=0, surf="metal"); k.box(.024, .003, .005, "#2A211C", .070, .3955, .085, b=0); [k.crate(x, .12, .0, None, .17, .12, .08) for x in (-.10, .10)] if k.near else None
-        k.anchor("shelf", -.655, .36, .60); k.anchor("work", -.655, 0, .86, PI)
+        k.anchor("shelf", -.350, .36, .64); k.anchor("work", -.350, 0, .92, PI)
     with k.level(1, 1): k.anchor("work", .19, 0, .985, PI)
     with k.level(3):   # the little pointed house at the back of the run
         with k.at(.565, 0, -.545, ry=-.06):
@@ -1116,7 +1118,7 @@ def huehnerstall(k):
                         boarding(k, -hw + .02, hw - .02, y, tp, "wall", [hatch(k, 0, y + .04, .15, .20, "door", hay=False, leaves=(0, 0))] if f > 0 else (), .062, (0,), .008, 5 + f, (.86, 1.10)); [k.bar((s * hw, y - .01, .012), (0, y + hh - .01, .012), .034, .016, tr, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True) for s in (-1, 1)]; T_((-hw + .02, y + .01), (hw - .02, y + .01), w=.026, t=.018, color=tr)
                         if f > 0: k.pic(0, y + .30, .10, .10, "heart", .013, "#FFFFFF") if False else None; k.bar((0, .012, .30), (0, y + .035, .0), .12, .014, "#9A866C", "planks", (0, 1, .4), 0, 0, 9, "", False, True)
         mesh_fence(k, (.29, z0), (.29, -.52), .40, posts=2, top=False, seed=8) if False else None
-    k.anchor("queue", -.62, 0, .93, PI)
+    k.anchor("queue", -.60, 0, .95, PI)
     bush(k, -.80, -.80, .74, seed=3); k.plant("sunflower", -.93, 0, -.10, .24, .62, n=2) if not k.far else None
     k.tufts([(-.32, .92), (.44, .93), (.95, .60), (.95, .15), (-.9, .92), (.10, -.24), (-.15, -.80), (-.80, -.10), (.90, -.90), (.70, .94), (-.52, -.80)]); salvia(k, [(.95, .93), (-.38, .95), (.02, -.70), (.95, -.35), (.25, -.92)])
 
@@ -1153,10 +1155,10 @@ def kuhweide(k):
             with k.on("-z", d - .030):
                 ladder(k, (-.34, .57, .022), (.30, .60, .022), .13, "#A08E78", 7); [k.box(.014, .05, .040, IRON, q, .505, 0, b=0) for q in (-.22, .18)]; wheel(k, .30, .135, .062, .135, .026, 8, "#8A6F54", lean=.12) if False else None
         with k.on("-z", d - .045): boarding(k, -w, w, .20, H, "wall", (), .080, (), .010, 2)
-        with k.on("+z", -d + .038): k.poly([(-w, .20, 0), (w, .20, 0), (w, H, 0), (-w, H, 0)], [(0, 0), (1.2, 0), (1.2, .8), (0, .8)], "wall*.80", "planks", (0, 0, 1), ao=[.55, .55, .35, .35])
+        with k.on("+z", -d + .038), k.having(moss=-1): boarding(k, -w + .05, w - .05, .20, H, "wall*1.20", (), .096, (), .008, 4, (.86, 1.14))     # moss=-1: lit at night by the lantern
         for face, s in (("+x", 1), ("-x", -1)):
             with k.on(face, w - .045): boarding(k, -d, d, .20, rk, "wall", [fen(k, -.02 * s, .44, .24, .17, "dark", frame=OAK2, bars=(3, 1), sill=None, depth=.04)], .078, (0,), .010, 5 + s)
-            with k.on("-x" if s > 0 else "+x", -w + .052): k.poly([(-d, .20, 0), (d, .20, 0), (d, H, 0), (0, H + rise, 0), (-d, H, 0)], [(0, 0), (.95, 0), (.95, .8), (.47, 1.4), (0, .8)], "wall*.80", "planks", (0, 0, 1), ao=[.6, .75, .5, .3, .35])
+            with k.on("-x" if s > 0 else "+x", -w + .052): k.poly([(-d, .20, 0), (d, .20, 0), (d, H, 0), (0, H + rise, 0), (-d, H, 0)], [(0, 0), (.95, 0), (.95, .8), (.47, 1.4), (0, .8)], "wall*1.05", "planks", (0, 0, 1), ao=[.8, .9, .65, .4, .5])
         for x in (-w + .035, 0, w - .035):   # the open front: posts with braces under a beam
             k.box(.062, H - .02, .062, OAK, x, .02, d - .035, b=.007 if k.near else 0, surf="timber", vert=True, wob=.003, keep=True); k.rock(x, 0, d - .035, .13, .05, .13, seed=int(x * 9) + 4, sub_=2) if k.near else None
             for s in (-1, 1):
@@ -1170,7 +1172,7 @@ def kuhweide(k):
         # the rack: rungs lean out from the back wall, hay behind them
         for i in range(12 if k.near else 5 if not k.far else 0): x = -w + .10 + (W - .20) * i / (11 if k.near else 4); k.tube([(x, .30, -d + .10), (x, .60, -d + .24)], .0085, OAK2, 5, "timber")
         for y, z in ((.30, -d + .10), (.60, -d + .24)): lite(k, (-w + .06, y, z), (w - .06, y, z), .030, .030, OAK2, keep=not k.far)
-        hayheap(k, 0, .40, -d + .155, W * .40, .19, 6, sz=.21); straws(k, 0, .05, .42, 50, 3, .016); hayheap(k, .28, .010, .02, .13, .045, 8)
+        hayheap(k, 0, .40, -d + .155, W * .40, .19, 6, sz=.21); k.lantern(.16, H - .19, .02, .62) if not k.far else None; k.tube([(.16, H - .10, .02), (.16, H + .03, .02)], .0035, IRON, 4) if k.near else None; k.anchor("light", .16, H - .17, .06); straws(k, 0, .05, .42, 50, 3, .016); hayheap(k, .28, .010, .02, .13, .045, 8)
         dach(k, W, D, H, rise, "roof", over=.12, ends=.085, barge=OAK2, rafters=OAK2, gap=.24, sag=.030, gutter=False, backlow=k.lod > 0)
         lampx = -w + .11
         if not k.far: k.tube([(0, H - .03, d + .045), (0, H + .01, d + .03)], .004, IRON, 4); k.lantern(0, H - .155, d + .045, .70)
@@ -1180,7 +1182,7 @@ def kuhweide(k):
         k.block(-.22, .22, -.09, .09); slab(k, .44, .026, .17, "#A28E74", 0, .150, 0, "planks", keep=True); [slab(k, .030, .15, .14, OAK2, s * .17, 0, 0, "timber", hide="+y-y", keep=not k.far) for s in (-1, 1)]; [churn(k, a, b, .176, c) for a, b, c in ((-.125, .005, 1), (.0, -.01, 1.06), (.135, .012, .92)) if not k.far or a == 0]
     k.anchor("work", -.80, 0, .40); bucket(k, -.505, .60, ry=.6)
     trough(k, .62, -.760, .50, .15, .135, .02); pump(k, .64, -.862, 0, .42); salt(k, 1.27, .66)
-    with k.at(1.02, 0, -.50): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.73, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.42, tones=(.84, 1.14), density=(.54, .40, .54)[k.lod], roots=.7)
+    with k.at(1.02, 0, -.50): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.73, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.44, tones=(.88, 1.16), density=(.44, .36, .54)[k.lod], roots=.7)
     # ---- the meadow is used: a trodden track, molehills, cow pats, a boulder to rub against
     k.patch([(-.13, .60), (.14, .58), (.16, .36), (.02, .20), (-.22, .10), (-.52, .08), (-.66, .02), (-.66, .16), (-.46, .24), (-.24, .34)], "soil", .007, "#DCCBAA", wobble=.035) if not k.far else None
     if not k.far:

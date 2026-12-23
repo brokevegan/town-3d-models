@@ -149,9 +149,9 @@ def trimmed(k, polys, limit):
         else:
             if n > limit: print(f"!! level {L}: still {n} triangles, limit {limit}")
     print(f"  small pieces left out for the limit of {limit}: {len(gone)} faces, up to {big:.2f} long", flush=True); return [q for i, q in enumerate(polys) if i not in gone]
-LIMIT = {"near": 20000, 1: 4000, 2: 700}
+LIMIT = {0: 20000, 1: 4000, 2: 700}   # triangles for near, middle and far, at every level of a building (near for small things: 4000)
 def bake(k, a, lod):
-    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); whole = polys; polys = unseen(k, polys, a["ground"]); polys = trimmed(k, polys, LIMIT[lod]) if lod else polys; print(f"  detail {lod}: {len(whole) - len(polys)} of {len(whole)} faces left out", flush=True); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
+    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); whole = polys; polys = unseen(k, polys, a["ground"]); polys = trimmed(k, polys, 4000 if not lod and a["group"] == "small" else LIMIT[lod]); print(f"  detail {lod}: {len(whole) - len(polys)} of {len(whole)} faces left out", flush=True); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
     levels = sorted({n["lv"][0] for n in k.nodes.values()}); trees = {}
     for L in levels:
         vs, fs = [], []

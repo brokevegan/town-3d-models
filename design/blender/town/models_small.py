@@ -295,7 +295,7 @@ def canes(k, n, R, H, r0, seed, color="#8A7560", surf="bark"):
 def busch(k):
     """A hazel: round, loose, taller on one side."""
     k.block(-.20, .20, -.20, .20); canes(k, 7, .20, .30, .015, 4)
-    cushions(k, [(.03, .33, -.02, .24), (-.17, .26, .05, .19), (.18, .25, .10, .18), (.12, .22, -.18, .17), (-.05, .19, .22, .17), (-.17, .18, -.16, .16), (.10, .47, -.07, .15), (-.10, .44, .06, .14), (.24, .14, -.05, .14), (-.27, .14, .02, .12), (.12, .13, .25, .13)], ("beech1", "linden", "beech0"), .245, (0, .16, 0), (.80, 1.18), count=21, seed=5, loose=.34); k.tufts([(.29, .20), (-.30, .20), (-.12, -.30), (.02, .37)], h=.10)
+    cushions(k, [(.03, .33, -.02, .24), (-.17, .26, .05, .19), (.18, .25, .10, .18), (.12, .22, -.18, .17), (-.05, .19, .22, .17), (-.17, .18, -.16, .16), (.10, .47, -.07, .15), (-.10, .44, .06, .14), (.24, .14, -.05, .14), (-.27, .14, .02, .12), (.12, .13, .25, .13)], ("beech1", "linden", "beech0"), .245, (0, .16, 0), (.88, 1.20), count=21, seed=5, loose=.20, stick=(.5, .8), dark=.86); k.tufts([(.29, .20), (-.30, .20), (-.12, -.30), (.02, .37)], h=.10)
 
 # ---------- more fields ----------
 def fruitball(k, x, y, z, r, color, sy=.92, seg=6, stalk=None, **o):
@@ -438,8 +438,9 @@ def feld_tomate(k):
             cratefill(k, -.60, .87, .205, .135, .086, .12, (5, 3), lambda x, y, z, i: fruitball(k, x, y, z, .0250, TOM[i % 3], .88, 6)); [k.disc(.014, "#5F7F35", -.60 + dx, .1125, .87 + dz, 5, surf="plaster") for dx, dz in ((-.075, .045), (.028, .05), (.075, -.0))]
             [fruitball(k, -.30 + math.sin(i * 2.4) * .034 * (i > 0), .062 + .012 * (i < 1), .88 + math.cos(i * 2.4) * .034 * (i > 0), .024, TOM[i % 4], .88, 7) for i in range(5)]
 
-def strawberry(k, x, y, z, s=1, ry=0, color="#B02025"):
-    with k.at(x, y + .012 * s, z, ry=ry, rx=1.25): k.lathe([(0, -.024 * s), (.011 * s, -.013 * s), (.0165 * s, .002 * s), (.012 * s, .013 * s)], color, 5, surf="painted", cap=False, keep=k.near); k.disc(.014 * s, "#5F7F35", 0, .0135 * s, 0, 5, surf="plaster")
+def strawberry(k, x, y, z, s=1, ry=0, color="#B02025", mid=False):
+    if k.lod and not mid: return
+    with k.at(x, y + .012 * s, z, ry=ry, rx=1.25), k.having(dirt=.2, solid=False): k.lathe([(0, -.024 * s), (.0145 * s, -.007 * s), (.0125 * s, .013 * s)] if mid else [(0, -.024 * s), (.011 * s, -.013 * s), (.0165 * s, .002 * s), (.012 * s, .013 * s)], color, 4 if k.lod else 5, surf="painted", cap=False, keep=True); k.disc(.014 * s, "#6F9440", 0, .0135 * s, 0, 4 if mid else 5, surf="plaster")
 @asset("feld-erdbeere", 2, 2, "small", seed=19, kind="prop")
 def feld_erdbeere(k):
     k.wob = .004; R_, h = soil(k, 5, .050, .7, seed=19); fringe(k, 19, 22); label(k, "erdbeere"); p = R_[1] - R_[0]
@@ -457,11 +458,13 @@ def feld_erdbeere(k):
                 y = h(x, z); tuft3(k, ("potato", "potato", "berry")[lv - 2], x, y, z, w * (1, 1.25, 2.4)[k.lod], hh, r, m, (1.0, 1.25), "#EFFFB4", .55, (0, 0, 1, .60 if lv == 2 else 1 if lv == 3 else .92), .45, 1, .25)
                 if k.near and lv > 2:
                     for q in range(1 + (i % 3 == 0)): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * .35, z), (math.sin(a), .75, math.cos(a)), hh * .72, hh * .62, ("broad", "dark")[q], .9, .3, tint("#EFFFB4", r.uniform(.95, 1.15)), (.6, 1), (0, .2), 2, (.2, 1, .35))
-                    if lv == 4 and i % 5 < 4: s = 1 if r.random() < .5 else -1; X, Z = x + s * r.uniform(.090, .125), z + r.uniform(-.05, .05); strawberry(k, X, h(X, Z) + .012, Z, r.uniform(1.05, 1.4), r.uniform(0, 6), ("#A3181E", "#B0202A", "#C2483E")[i % 3])
+                    pass
+                if lv == 4 and not k.far:      # ripe berries hang out on both sides over the straw, in twos and threes: big, or nobody sees them from the path
+                    for q in range(2 if k.near else 1): s = 1 if (i + q) % 2 else -1; X, Z = x + s * r.uniform(.092, .120), z + r.uniform(-.055, .055); strawberry(k, X, h(X, Z) + .016, Z, r.uniform(1.75, 2.15), r.uniform(0, 6), ("#D01C22*1.25", "#C8202A*1.25", "#DC3A30*1.2")[(i + q) % 3], True)
     with k.level(4):
         for x, z in ((-.64, .86), (-.44, .89)):
             basket(k, x, z, .072, .062, x * 3)
-            if not k.far: r = random.Random(x); [strawberry(k, x + math.sin(i * 2.4) * .016 * i ** .6, .046 + .012 * (i < 4), z + math.cos(i * 2.4) * .016 * i ** .6, 1.05, i, ("#A3181E", "#B0202A")[i % 2]) for i in range(9 if k.near else 4)]
+            if not k.far: r = random.Random(x); [strawberry(k, x + math.sin(i * 2.4) * .018 * i ** .6, .048 + .014 * (i < 3), z + math.cos(i * 2.4) * .018 * i ** .6, 1.5, i, ("#D01C22*1.2", "#C8202A*1.2")[i % 2], True) for i in range(7 if k.near else 4)]
 
 @asset("feld-mais", 2, 2, "small", seed=20, kind="prop")
 def feld_mais(k):
@@ -620,7 +623,7 @@ def busch2(k):
 def busch3(k):
     """A copper barberry: upright shoots of small leaves, bronze where the sun gets in, dark wine red in the shade."""
     k.block(-.16, .16, -.16, .16); canes(k, 7, .15, .52, .0085, 9, "#A88C74"); L = [(0, .44, 0, .15), (.14, .56, .05, .12), (-.14, .54, -.05, .13), (.02, .68, -.10, .11), (-.05, .60, .13, .11), (.12, .36, -.14, .14), (-.15, .32, .10, .15), (.16, .28, .12, .14), (-.08, .20, -.14, .14), (.02, .17, .12, .15), (.12, .15, -.05, .14), (-.13, .15, .03, .14), (-.15, .66, .03, .10), (.16, .67, -.01, .10), (.05, .78, .03, .10), (-.05, .72, -.03, .10)]
-    cushions(k, L, ("shrub",), .150, (0, .16, 0), (.88, 1.22), ("#FF7E80*1.28", "#FF8C78*1.30", "#F87888*1.20", "#FF9478*1.30"), count=22, seed=12, loose=.45, low=-.60, stick=(.6, .95), dark=.72); k.tufts([(.25, .12), (-.24, .16), (-.05, -.27), (.08, .28)], h=.11)
+    cushions(k, L, ("shrub",), .150, (0, .16, 0), (.88, 1.22), ("#FF8E84*1.55", "#FF9C7C*1.60", "#FF8A8C*1.50", "#FFA47C*1.62"), count=22, seed=12, loose=.36, low=-.60, stick=(.5, .85), dark=.92); k.tufts([(.25, .12), (-.24, .16), (-.05, -.27), (.08, .28)], h=.11)
 
 # ---------- flower beds ----------
 def cobblering(k, n, rx, rz, seed, h=.080, d=.085, surf="rock"):
@@ -746,8 +749,8 @@ def stein(k):
 def stein2(k):
     """Slabs that have slid over each other, fern in the gap."""
     k.block(-.32, .32, -.20, .22)
-    with k.at(-.12, 0, -.03, ry=.3, rz=-.10): crag(k, 0, 0, 0, .46, .22, .38, 14, 6, [((.1, 1, .1), .62), ((-.8, .3, .6), .80), ((.9, .1, .3), .84), ((-.1, .2, 1), .84), ((-.5, .3, -.9), .8)], "#F4EEE4", strata=.06)
-    with k.at(.15, .045, .05, ry=-.35, rz=.38): crag(k, 0, 0, 0, .42, .15, .32, 21, 6, [((.0, 1, .15), .60), ((.9, .1, .5), .82), ((-.6, .2, .8), .82), ((.4, 0, -1), .8)], "#E4E4DF", strata=.07, sink=.2)
+    with k.at(-.12, 0, -.03, ry=.3, rz=-.05): crag(k, 0, 0, 0, .50, .17, .42, 14, 6, [((.1, 1, .1), .62), ((-.8, .3, .6), .80), ((.9, .1, .3), .84), ((-.1, .2, 1), .84), ((-.5, .3, -.9), .8)], "#F4EEE4", strata=.06)
+    with k.at(.10, .075, .02, ry=-.55, rz=.72): crag(k, 0, 0, 0, .50, .105, .32, 21, 6, [((.0, 1, .1), .58), ((.9, .1, .5), .84), ((-.6, .2, .8), .84), ((.4, 0, -1), .82)], "#FFF6E6*1.14", strata=.03, sink=.0, moss=.5)
     if not k.far: crag(k, .01, 0, .27, .18, .12, .15, 30, 4, 5); crag(k, .36, 0, .19, .09, .07, .08, 33, 3, 4) if k.near else None
     k.tufts([(-.36, .06), (-.14, .22), (.38, .10), (.16, -.20), (-.20, -.24)], h=.10); (fern(k, .30, -.14, .75, random.Random(2), n=6) if not k.far else None)
 @asset("stein3", 1, 1, "small", seed=73, kind="prop")

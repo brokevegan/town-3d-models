@@ -92,13 +92,13 @@ def back_z(B, x, y, side=-1):
 def backpack(B, q, id):
     """A day pack: round-topped main bag with a zip over it, front pocket, two side pockets, padded straps, loop."""
     m = Mesh(); y0, y1 = up(3.42), up(4.86); hy = (y1 - y0) / 2; za, zb = back_z(B, .0, lerp(y0, y1, .25)) - .085, back_z(B, .0, lerp(y0, y1, .80)) - .085; Y = unit(V3(0, (y1 - y0) * .55, zb - za)); Z = np.cross(V3(1, 0, 0), Y); Z = Z if Z[2] < 0 else -Z; X = np.cross(Y, Z); w = wmix(W(chest=1), W(spine=1), .30); dz = .36
-    mid = V3(0, (y0 + y1) / 2, (za + zb) / 2) + Z * dz / 2; c = Case(mid, (.86, 2 * hy, dz), (X, Y, Z), 3.6, 3.4, .16, taper=.14, sag=.10, round_top=.16); n = [22, 14][q]; c.mesh(m, n, [-.985, -.93, -.78, -.5, -.15, .2, .52, .78, .93, .985] if not q else [-.97, -.75, 0, .6, .88, .98], w, slots=lambda a, v: ("bag2", 1.0) if v < -.76 else ("bag", 1.0))
-    pk = Case(mid - Y * hy * .36 + Z * (dz * .5 + .035), (.66, hy * .98, .20), (X, Y, Z), 3.6, 3.4, .16, round_top=.10); pk.mesh(m, [18, 10][q], [-.97, -.86, -.5, .1, .6, .88, .98] if not q else [-.96, -.6, .5, .96], w, slots=lambda a, v: ("bag", .97))
+    mid = V3(0, (y0 + y1) / 2, (za + zb) / 2) + Z * dz / 2; c = Case(mid, (.86, 2 * hy, dz), (X, Y, Z), 3.6, 3.4, .16, taper=.14, sag=.10, round_top=.16); n = [20, 14][q]; c.mesh(m, n, [-.985, -.93, -.78, -.5, -.15, .2, .52, .78, .93, .985] if not q else [-.97, -.75, 0, .6, .88, .98], w, slots=lambda a, v: ("bag2", 1.0) if v < -.76 else ("bag", 1.0))
+    pk = Case(mid - Y * hy * .36 + Z * (dz * .5 + .035), (.66, hy * .98, .20), (X, Y, Z), 3.6, 3.4, .16, round_top=.10); pk.mesh(m, [16, 10][q], [-.97, -.86, -.4, .3, .82, .98] if not q else [-.96, -.6, .5, .96], w, slots=lambda a, v: ("bag", .97))
     for s in (1, -1): sp = Case(mid - Y * hy * .52 + X * s * .425 + Z * .01, (.15, hy * .74, .25), (X, Y, Z), 3.0, 4.0, .12); sp.mesh(m, [12, 8][q], [-.95, -.6, .2, .92, .99] if not q else [-.95, .3, .98], w, slots=lambda a, v: ("bag2", 1.05) if v > .90 and not q else ("bag2", 1.0))
     # straps: from the top of the pack over the shoulder, down the chest, under the arm and back to the bottom
     for s in (1, -1):
         L = [V3(.20, up(4.72), back_z(B, .20, up(4.72)) - .05), V3(.27, up(4.88), -.20), V3(.315, up(4.93), .0), V3(.35, up(4.70), .26), V3(.40, up(4.38), .32), V3(.46, up(4.08), .28), V3(.56, up(3.86), .08), V3(.50, up(3.66), -.14), V3(.36, up(3.52), -.30)]; P = []; N = []
-        for p in spline(L, [21, 11][q]): a, nn, *_ = B.near(p, ("torso", "neck")); P.append(a + nn * OFF); N.append(nn)
+        for p in spline(L, [20, 11][q]): a, nn, *_ = B.near(p, ("torso", "neck")); P.append(a + nn * OFF); N.append(nn)
         for _ in range(3): P = [P[0]] + [(P[i - 1] + 2 * P[i] + P[i + 1]) / 4 for i in range(1, len(P) - 1)] + [P[-1]]; N = [N[0]] + [unit(N[i - 1] + 2 * N[i] + N[i + 1]) for i in range(1, len(N) - 1)] + [N[-1]]
         M_ = V3(s, 1, 1); wd = lambda t: lerp(.155, .062, smooth(.52, .66, t)); P, N = [p * M_ for p in P], [k * M_ for k in N]; strap(m, P, N, wd, .062, "bag2", tw_, tone=1.0)
         if not q:
@@ -115,7 +115,7 @@ def backpack(B, q, id):
 def across(B, q, id):
     """A bag at the right hip on a strap over the left shoulder: small in leather with a clasp, or the big bag of the post with an envelope on its flap and letters in it."""
     post = id == "postbag"; m = Mesh(); a = V3(.330, up(4.86), 0); b = V3(-.62, up(3.42), 0); u = unit(b - a); c0 = (a + b) / 2 + V3(0, 0, -.03); P, N = loop(B, c0, u, OFF - .010, [40, 22][q], regs=("torso", "neck")); slot = "bag2"
-    tilt = .62; out = V3(-math.cos(tilt), 0, -math.sin(tilt)); fwd = V3(-math.sin(tilt), 0, math.cos(tilt)); size = (.86, .58, .25) if post else (.62, .44, .19); yb = up(3.40) - size[1] / 2 - (.10 if post else .12); t = B.tree(("torso", "legR"))[0]; best = 0
+    tilt = .42 if post else .36; out = V3(-math.cos(tilt), 0, -math.sin(tilt)); fwd = V3(-math.sin(tilt), 0, math.cos(tilt)); size = (.86, .58, .25) if post else (.62, .44, .19); yb = up(3.40) - size[1] / 2 - (.10 if post else .12); t = B.tree(("torso", "legR"))[0]; best = 0
     for y in (yb - .2, yb, yb + .2):
         o = V3(0, y, -.06); x = t.ray_cast(Vector(o + out * 2), Vector(-out)); best = max(best, 2 - x[3] if x[0] is not None else 0)
     cc = V3(0, yb, -.06) + out * (best + .075 + size[2] / 2); w = wmix(W(hips=1), W(legR=1), .12); ax = (fwd, V3(0, 1, 0), out); c = Case(cc, size, ax, 4.6 if not post else 5, 4.5, .14, sag=.18, taper=.04); c.mesh(m, [20, 12][q], [-.985, -.9, -.6, 0, .6, .92, .985] if not q else [-.97, -.6, .6, .97], w, slots=lambda t_, v: ("bag2", 1.0) if abs(math.cos(t_)) > .86 else ("bag", 1.0))
@@ -165,7 +165,7 @@ def beltbag(B, q, id):
 def toolbelt(B, q, id):
     """A wide leather belt with a brass buckle, two open pouches, a hammer in its loop, screwdriver, pliers and pencil."""
     m = Mesh(); P, N = belt(m, B, q, 3.42, .125, "bag"); Y = V3(0, 1, 0); p, n, t = at_belt(P, N, 0); frame_buckle(m, p, n, t, .150, tw_(p), "gold", .013)
-    for a, size, big in ((1.12, (.34, .40, .17), 0), (-1.18, (.44, .46, .19), 1)):
+    for a, size, big in ((.86, (.34, .40, .17), 0), (-.90, (.44, .46, .19), 1)):
         p, n, t = at_belt(P, N, a); n = unit(n * V3(1, 0, 1)); t = unit(np.cross(Y, n)); w = wmix(W(hips=1), W(**{"legL" if a > 0 else "legR": 1}), .18); cc = p + n * (size[2] / 2 + .005) - Y * (size[1] / 2 - .03); c = Case(cc, size, (t, Y, n), 3.6, 5.0, .16, taper=-.05); k = [16, 10][q]; rows = [-.985, -.9, -.6, 0, .6, .90] if not q else [-.96, -.5, .4, .90]; A = [TAU * (i + .5) / k for i in range(k)]; R = [m.ring([c.P(x, v) for x in A], w) for v in rows]
         for g, h in zip(R, R[1:]): m.bridge(h, g, slot="bag", reg="torso")
         m.face(R[0], slot="bag", tone=.8, reg="torso"); inn = m.ring([c.c + (m.v[i] - c.c) * V3(.90, 1, .90) for i in R[-1]], w); low = m.ring([c.c + (m.v[i] - c.c) * V3(.86, .35, .86) for i in R[-1]], w); m.bridge(inn, R[-1], slot="bag2", reg="torso"); m.bridge(low, inn, slot="bag2", tone=.6, reg="torso"); m.face(low[::-1], slot="bag2", tone=.45, reg="torso")

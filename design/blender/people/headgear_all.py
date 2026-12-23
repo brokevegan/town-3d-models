@@ -201,9 +201,9 @@ def peaked(B, q, id):
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["twill", .86], "dark": ["twill", .8], "black": ["plain", .16]}))
 
 # ---------- felt, straw and cotton hats: a crown, a ribbon, a brim ----------
-def brimmed(m, S, T, wide, high, thick, slot="hat", rows=(0, .5, 1), under=.8, reg="brim", edge_slot=None, keep=lambda x: 1 - .6 * x, tone=None):
+def brimmed(m, S, T, wide, high, thick, slot="hat", rows=(0, .5, 1), under=.8, reg="brim", edge_slot=None, keep=lambda x: 1 - .6 * x, tone=None, curved=False):
     """A brim: wide(t) outwards, high(t, x) over the seat line at x = 0 … 1 of its width."""
-    up_ = [lambda t, x=x: (1, high(t, x) + .014 * (x == 0), wide(t) * x, keep(x)) for x in rows]; lo = (1, 0) if len(rows) < 3 else (1, .5, 0); dn_ = [lambda t, x=x: (1, high(t, x) - thick, wide(t) * x, keep(x)) for x in lo]; e = lambda t: (1, high(t, 1) - thick / 2, wide(t) + thick * .5, keep(1)); k = len(rows) - 1
+    up_ = [lambda t, x=x: (1, high(t, x) + .014 * (x == 0), wide(t) * x, keep(x)) for x in rows]; lo = rows[::-1] if curved else (1, 0) if len(rows) < 3 else (1, .5, 0); dn_ = [lambda t, x=x: (1, high(t, x) - thick, wide(t) * x, keep(x)) for x in lo]; e = lambda t: (1, high(t, 1) - thick / 2, wide(t) + thick * .5, keep(1)); k = len(rows) - 1
     return turn(m, S, T, up_ + [e] + dn_, slot=[slot] * k + [edge_slot or slot] * 2 + [slot] * (len(lo) - 1), reg=reg, tone=(tone or [1.0] * k) + [.92, .85] + [under] * (len(lo) - 1))
 def on_crown(S, tr, t, h, d=0.0):
     """Point on the outside of a crown (tr = its .bvh()) in direction t, h over the seat line, and its outward direction."""
@@ -242,7 +242,7 @@ def cowboy(B, q, id):
     side = lambda r, h, k=0: (lambda t: (r + dent(t, h), h * (1 + .10 * math.cos(t) + .04 * math.cos(2 * t)) - .066 * k * gauss(math.sin(t) * r, .22), 0, 1 - smooth(0, .3, h)))
     prof = [side(1, 0), side(.99, .12), side(.965, .21), side(.925, .30), side(.875, .375), side(.79, .425, .5), side(.62, .445, 1.1), side(.34, .440, 1.5)] if not q else [side(1, 0), side(.99, .12), side(.94, .27), side(.83, .405, .45), side(.45, .44, 1.4)]
     inner = crown(m, S, T, prof, 4 if not q else 2, .375, B); ribbon_round(m, S, T, inner, .008, .078, slot="leather"); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8)
-    brimmed(m, S, T, lambda t: .285 + .03 * math.cos(t) ** 2, lambda t, x: .200 * x ** 2.0 * abs(math.sin(t)) ** 2.4 - x * (.055 * gauss(tw(t), .75) + .030 * gauss(tw(t - pi), .7)), .013, rows=(0, .33, .68, 1) if not q else (0, .5, 1), edge_slot="hat2")
+    brimmed(m, S, T, lambda t: .285 + .03 * math.cos(t) ** 2, lambda t, x: .200 * x ** 2.0 * abs(math.sin(t)) ** 2.4 - x * (.055 * gauss(tw(t), .75) + .030 * gauss(tw(t - pi), .7)), .013, rows=(0, .33, .68, 1) if not q else (0, .5, 1), edge_slot="hat2", curved=True)
     c, nn = on_crown(S, inner.bvh(), .85, .044, .010); x = np.cross(S.U, nn)
     if not q: tube([c + (x * a + S.U * b) * .034 + nn * .004 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], .0055, 4, m=m, w="head", slot="metal", reg="flat", caps=(False, False), up=nn); tube([c + x * -.030 + nn * .005, c + x * .036 + nn * .008], .004, 4, m=m, w="head", slot="metal", reg="flat", up=nn)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["suede", .92], "dark": ["leather", .6]}))
@@ -400,6 +400,12 @@ class Drape:
     def ground(s, t, r):
         """Height of the shoulders and the chest below the point r away from the neck's middle line."""
         x, z = math.sin(t) * r, s.AX + math.cos(t) * r; h = s.B.tree(("torso", "neck", "armL", "armR"))[0].ray_cast(Vector((x, 5.12, z)), Vector((0, -1, 0))); return h[0][1] if h[0] is not None else 4.6
+    def clear(s, t, q, off):
+        """A point of the falling cloth, moved off the skin: round jaw and neck straight outwards, on the shoulders along the skin."""
+        lo = lerp(.020, off * .8, smooth(5.15, 4.95, q[1]))
+        if q[1] > 5.04:
+            d = V3(math.sin(t), 0, math.cos(t)); o = V3(0, q[1], s.AX); h = s.B.tree(("head", "neck", "torso"))[0].ray_cast(Vector(o + d * 1.1), Vector(-d), 1.1); r = math.hypot(q[0], q[2] - s.AX); m = 1.1 - h[3] + lo if h[0] is not None else 0; return o + d * max(r, min(m, r + .16))
+        a, n_, d, _ = s.B.near(q, ("neck", "torso", "head", "armL", "armR")); return q if d > lo else a + n_ * lo
     def wt(s, p): a = smooth(.02, -.30, p[1] - CHIN); return wmix(W(head=1), wmix(W(neck=1), W(chest=1), smooth(.35, 1, a)), a)
     def upper(s, m, off, rows, slot="hat", reg="", tone=1.0):
         return [m.ring([(lambda ph, k: s.B.at_ph(t, ph * k, off(t, k)))(s.B.ph_of(t, s.y0(t)), k) for t in s.T], "head") for k in rows]
@@ -413,7 +419,7 @@ class Drape:
             R = []
             for t, p, (r1, y1) in zip(s.T, start, E):
                 r0 = math.hypot(p[0], p[2] - s.AX); c = (max(r0, r1 * .55) + .02, lerp(y1, p[1], bulge)); r = (1 - k) ** 2 * r0 + 2 * k * (1 - k) * c[0] + k * k * r1; y = (1 - k) ** 2 * p[1] + 2 * k * (1 - k) * c[1] + k * k * y1; r += fold(t, k); q = V3(math.sin(t) * r, y, s.AX + math.cos(t) * r)
-                a, n_, d, _ = s.B.near(q, ("neck", "torso", "head")); lo = lerp(.020, off * .8, smooth(5.15, 4.95, q[1])); R.append(q if d > lo else a + n_ * lo)
+                R.append(s.clear(t, q, off))
             out.append(R)
         G = [list(start)] + out; n = len(s.T)
         for _ in range(3):
@@ -425,7 +431,7 @@ class Drape:
             G = H
         for k in range(1, len(G)):
             for i in range(n):
-                q = G[k][i]; a, n_, d, _ = s.B.near(q, ("neck", "torso", "head", "armL", "armR")); lo = lerp(.020, off * .8, smooth(5.15, 4.95, q[1])); G[k][i] = q if d > lo else a + n_ * lo
+                G[k][i] = s.clear(s.T[i], G[k][i], off)
         return G[1:]
     def build(s, m, G, slot="hat", reg="", tone=1.0):
         n = len(s.T)

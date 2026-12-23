@@ -946,10 +946,10 @@ def altbau(k):
 def bungalow(k):
     """A long low house from the sixties, made fit for today: a wide shallow roof with solar panels, a chimney wall of rough stone, a glass front to the terrace."""
     ruhig(k)
-    Z, bw, bd, P, H, rise = -.32, 1.60, .90, .05, 1.02, .30; f = Z + bd / 2; DK = "#4E4A46"
+    Z, bw, bd, P, H, rise = -.32, 1.60, .90, .05, 1.02, .30; f = Z + bd / 2; DK, LARCH = "#6E665C", "#D2AC80*1.30"     # light larch boards: the front lies in the shade of the eaves
     sockel(k, bw, bd, P, z=Z); k.patch([(-.70, .97), (-.40, .97), (-.40, f + .02), (-.70, f + .02)], "paving", cell=.16)
     with k.on("+z", f):
-        wand(k, -bw / 2, -.24, .02, H, WOOD, [tor(k, -.55, .045, .33, .78, "door", trim=DK, trimsurf="painted", frame=DK, step=1, lamp=False, kind="panel"), fen(k, -.315, .34, .10, .48, 5, frame=DK, sill=None, bars=(1, 1))], surf="planks", ground=False)
+        wand(k, -bw / 2, -.24, .02, H, LARCH, [tor(k, -.55, .045, .33, .78, "door", trim=DK, trimsurf="painted", frame=DK, step=1, lamp=False, kind="panel"), fen(k, -.315, .34, .10, .48, 5, frame=DK, sill=None, bars=(1, 1))], surf="planks", ground=False)
         panes = [fen(k, .375 + q * .262, .075, .260, .80, (4, 7, 0)[q + 1], frame=DK, sill=None, bars=(1, 1), t=.017) for q in (-1, 0, 1)]
         def glassfront(k): [w["make"](k) for w in panes]
         wand(k, -.04, bw / 2, .02, H, "wall", [dict(x=.375, y=.075, w=.788, h=.80, depth=.060, arch=0, open_bottom=False, make=glassfront)], ground=False); slab(k, .84, .026, .05, DK, .375, .885, .020, "painted", .004, "-z", keep=not k.far); slab(k, .82, .024, .08, SAND, .375, .050, .020, b=.006, keep=not k.far); lampe(k, -.735, .72); plate(k, -.14, .80, "3", .124)
@@ -962,7 +962,7 @@ def bungalow(k):
             wand(k, -bd / 2, bd / 2, .02, H, "wall", [fen(k, .0, .40, .50, .40, "shop:buch", frame=DK, bars=(3, 1), sill=SAND)] if s > 0 else [fen(k, -.14, .44, .32, .36, 1, frame=DK, bars=(2, 1), box="mix"), fen(k, .26, .52, .16, .26, 5, frame=DK, bars=(1, 1))], ground=False)
             boarding(k, -bd / 2 - .004, bd / 2 + .004, H - .02, lambda x: H + rise * (1 - abs(x) / (bd / 2)) + .008, WOOD, breaks=(0,), seed=14 + s); lite(k, (-bd / 2 - .01, H - .026, .014), (bd / 2 + .01, H - .026, .014), .030, .036, WOOD, up=(0, 0, 1), keep=not k.far)
     with k.on("-z", -(Z - bd / 2)): wand(k, -bw / 2, bw / 2, .02, H, "wall", [fen(k, -.50, .42, .34, .36, 2, frame=DK), tuer(k, .02, .05, .30, .76, frame=DK, trim=None), fen(k, .50, .42, .34, .36, 3, frame=DK)], ground=False, detail=(.3, .6, 9)[k.lod])
-    dach(k, bw, bd, H, rise, "roof", z=Z, over=.24, ends=.15, barge="#EDE6D8", rafters=WOOD, gap=.20, sag=.008, pipes=[(bw / 2 + .08, -H + .02)])
+    dach(k, bw, bd, H, rise, "roof", z=Z, over=.16, ends=.15, barge="#EDE6D8", rafters=WOOD, gap=.20, sag=.008, pipes=[(bw / 2 + .08, -H + .02)])
     a = math.atan2(rise, bd / 2)   # solar panels on the sunny side
     with k.at(0, H + rise, Z, rx=a):
         for i in range(3):
@@ -974,12 +974,12 @@ def bungalow(k):
     # the terrace: wooden deck, parasol, two deck chairs, a small table
     k.box(.90, .050, .52, "#A98B69", .43, 0, f + .29, surf="planks", b=.006, hide="-y", keep=True); parasol(k, .74, .50, .92, .36, ("#C9694A", "#EFE6D2")); deckchair(k, .19, .44, .15, "#7E9AA6", .05); deckchair(k, .47, .46, -.12, "#C9A24B", .05)
     if not k.far: k.lathe([(.055, 0), (.050, .008), (.010, .02), (.010, .13), (.075, .140), (.078, .150), (.070, .154)], WOOD2, 10, .335, .050, .40, surf="timber"); k.lathe([(.013, 0), (.017, .040), (.015, .040)], "#D9A441", 7, .320, .204, .40); k.lathe([(.012, 0), (.015, .036), (.013, .036)], "#C95F4A", 7, .355, .204, .415)
-    tub(k, .84, f + .10, "lavender", 1.05, .05); tub(k, .845, f + .50, "leafy", 1.0, .05); swing(k, -.10, .84); grill(k, -.02, .33)
+    tub(k, .84, f + .10, "lavender", 1.05, .05); tub(k, .845, f + .50, "leafy", 1.0, .05); grill(k, .30, .33); tub(k, -.27, f + .16, "rose", .95)
     # the garden
     hedge(k, -.94, .94, -.98, -.87, .42, seed=5); treelet(k, -.86, .68, 1.72, .34, 6, ("linden", "beech0"), n=52, size=.24); shrub(k, .84, .80, .22, .26, "shrub", 11, seed=29)
     [shrub(k, -.86, .24 + .22 * i, .20, .22, ("leafy", "shrub", "fern", "rose")[i], 9, seed=20 + i) for i in range(4)]; beds(k, .36, .66, .80, .93, ("tulip", "daisy", "lavender"), seed=3)
     postbox(k, -.765, .955, "#5A5650")
-    k.anchor("work", .02, 0, .52); k.seam(bw + .04, bd + .04, 0, Z, skip=[(-.75, .95, 0, .5)]); k.tufts([(-.72, .97), (-.38, .96), (.2, .97), (-.95, -.4), (.95, .3), (.96, -.5), (-.94, .98)])
+    k.anchor("work", -.20, 0, .55); k.seam(bw + .04, bd + .04, 0, Z, skip=[(-.75, .95, 0, .5)]); k.tufts([(-.72, .97), (-.38, .96), (.2, .97), (-.95, -.4), (.95, .3), (.96, -.5), (-.94, .98)])
 
 def parasol(k, x, z, h=.90, r=.34, colors=("#C9694A", "#EFE6D2"), y=.05):
     """A garden parasol: eight strips of cloth, a wooden pole, a stone foot."""
