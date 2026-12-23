@@ -1,0 +1,24 @@
+{
+ "id": "1798018952",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "style:shoulder",
+  "style:wavy",
+  "style:long",
+  "style:longbangs",
+  "style:sweptlong",
+  "style:longcurly",
+  "style:halfup",
+  "style:pony",
+  "style:highpony",
+  "style:bun",
+  "style:messybun",
+  "style:bunlow",
+  "style:manbun",
+  "style:spacebuns",
+  "style:braid",
+  "style:braids",
+  "style:crownbraid",
+  "style:pigtails"
+ ]
+}
