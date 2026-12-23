@@ -108,7 +108,7 @@ class Net:
         return D
     def cover(s, D):
         """How much of the iris the lids hide after a move D: percent of its height, (above, below)."""
-        b = s.balls[0]; B = s.X0[b] + D[b]; r = np.ptp(B[:, 0]) / 2; c = (B[:, 1].max() + B[:, 1].min()) / 2; ir = r * math.sin(rad(29)); up = s.lids[0][7][1] + D[s.top_lid].mean(axis=0)[1]; lo = s.lids[0][21][1] + D[s.bot_lid].mean(axis=0)[1]; return (c + ir - up) / (2 * ir) * 100, (lo - c + ir) / (2 * ir) * 100
+        b = s.balls[0]; B = s.X0[b] + D[b]; r = np.ptp(B[:, 1]) / 2; c = (B[:, 1].max() + B[:, 1].min()) / 2; ir = r * math.sin(rad(29)); up = s.lids[0][7][1] + D[s.top_lid].mean(axis=0)[1]; lo = s.lids[0][21][1] + D[s.bot_lid].mean(axis=0)[1]; return (c + ir - up) / (2 * ir) * 100, (lo - c + ir) / (2 * ir) * 100
     def set_lid(s, D, want):
         """The same move, but with the upper lid hiding `want` percent of the iris."""
         L = s.lid_up() * .01; a, b = s.cover(D)[0], s.cover(D + L)[0]; return D + L * ((a - want) / (a - b))
@@ -225,7 +225,7 @@ class Smile:
         if name in s.done: return s.done[name]
         if name == "smile": D = s.field(.036, .0240, .26, .004, .020, .012, pad=.007)
         elif name == "grin":      # a small, wide opening; the upper teeth show, the lower ones do not
-            D = s.field(.038, .0215, .30, .005, .023, .013, mid=.0085, pad=.008) + s.jaw(.040); D[NET.tth[0]] += TEETH
+            D = s.field(.038, .0215, .30, .005, .023, .013, mid=.0045, pad=.008) + s.jaw(.038); D[NET.tth[0]] += TEETH
         elif name == "joy": D = s.shut() + s.field(0, 0, 0, 0, .010, 0, fold=0)
         else: S = s.make("smile"); a = np.tanh(X0[:, 0:1] / .035); D = S * a if name == "lop" else S * (1 + a) * .60
         s.done[name] = D; return D
