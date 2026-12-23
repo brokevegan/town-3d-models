@@ -1,7 +1,10 @@
 {
  "name": "runner-world-c476a",
- "id": "1797992436",
- "exit": 1,
- "seconds": 30,
- "files": []
+ "id": "1797992554",
+ "exit": 0,
+ "seconds": 27,
+ "files": [
+  "design/blender/runner/out/world.json",
+  "design/blender/runner/out/world.bin"
+ ]
 }
