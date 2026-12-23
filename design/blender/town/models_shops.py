@@ -799,7 +799,7 @@ def markt(k):
     k.wob = min(k.wob, .005); k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
     # 1: fruit and vegetables
     X, Z = -.95, -.50; w, zb, zf = .84, Z - .24, Z + .30
-    for sx in (-1, 1): pole(k, X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); pole(k, X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or k.bar((X + sx * (w / 2 - .02), .86, zb), (X + sx * (w / 2 - .02), 1.02, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False)
+    for sx in (-1, 1): pole(k, X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); pole(k, X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or (k.bar((X + sx * (w / 2 - .02), 1.195, zb), (X + sx * (w / 2 - .02), 1.050, zf - .02), .022, .026, wood, "timber", (1, 0, 0), .003, wob=0), k.bar((X + sx * (w / 2 - .02), .90, zb), (X + sx * (w / 2 - .02), 1.140, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False))
     for zz, yy in ((zb, 1.20), (zf - .02, 1.05)): k.bar((X - w / 2 - .02, yy, zz), (X + w / 2 + .02, yy, zz), .034, .030, wood, "timber", (0, 1, 0), .004, keep=True)
     cloth(k, X - w / 2 - .05, X + w / 2 + .05, zb - .04, 1.235, zf + .10, 1.050, (green, creme), 9)
     with k.at(0, 0, zf + .108): k.sign("obst", X, 1.115, .60, 0)
@@ -888,7 +888,7 @@ def spielplatz(k):
         def goods(k):
             for i, c in enumerate(("#A8382C", "#C9A04A", "#6F8A5A", "#7FA0A4")): bottle(k, -.27 + .042 * i, 0, -.045 - .010 * (i % 2), c, .080, .014)
             for i, c in enumerate(("#D98F98", "#E8DDBB", "#8FB0A0")): k.near and (k.lathe([(.022, 0), (.026, .010), (.026, .045), (.018, .055)], "#DDE3DF", 9, .02 + .060 * i, 0, -.055, cap=False), k.ball(.020, c, .02 + .060 * i, .030, -.055, seg=7, surf="plaster"), k.ball(.012, IRON, .02 + .060 * i, .062, -.055, seg=6))
-        k.wall(-W / 2, W / 2, .39, H, creme, [shopwin(k, 0, .425, W - .02, .42, "shop:imbiss", (0, .10, 1, .98), .13, (3, 1), dark, goods=goods, t=.018, front=.012)], ground=False, corners=0)
+        k.wall(-W / 2, W / 2, .41, H, creme, [shopwin(k, 0, .425, W - .02, .42, "shop:imbiss", (0, .10, 1, .98), .13, (3, 1), dark, goods=goods, t=.018, front=.012)], ground=False, corners=0)
         tiles(k, -W / 2, W / 2, .02, .405, ("#6F8488", "#7D9094", "#647A7F", "#EDE5D3"), .083, .064, .010); k.box(W + .10, .026, .15, woodL, 0, .418, .062, surf="planks", b=.007, keep=True, hide="-z"); k.anchor("shelf", 0, .44, .05)
     with k.on("-x", w / 2 - X, Z): k.pic(-.06, .47, .20, .27, "menu:kiosk", .014); k.plaque(-.06, .605, .225, .295, .012, dark, b=.004, wob=0); k.pic(-.06, .06, .20, .30, "poster1", .018)
     with k.on("+x", X + w / 2, -Z):   # a rack with papers and picture cards
@@ -965,5 +965,7 @@ def spielplatz(k):
     # the name on two round posts, a bench for the parents, a tree, a fence behind
     k.box(.60, .165, .014, wood, TX, 1.085, TZ + t + .024, surf="planks", b=.004, keep=True); k.sign("spielplatz", TX, 1.168, .56, TZ + t + .031)
     k.bench(1.24, -.38, -PI / 2, .54, "#8A6440"); yardtree(k, 1.16, -.76, 2.3, .50, .055, .50, 7, 84, pics=("birch", "linden"), seed=9)
-    for i in range(9 if not k.far else 0): x = -.30 + .0 + 1.70 * i / 8; k.bar((x, .0, -.925), (x, .36 + .02 * (i % 3), -.925), .034, .016, creme, "painted", (0, 0, 1), .005, caps="flat") if x < .20 or x > .72 else None
+    for x0, x1, n in ((-.32, .20, 6), (.72, 1.42, 8)):
+        for y in (.10, .27): k.bar((x0 - .02, y, -.912), (x1 + .02, y, -.912), .022, .014, creme, "painted", (0, 1, 0), .003, keep=True)
+        for i in range(n if not k.far else 0): x = x0 + (x1 - x0) * i / (n - 1); k.bar((x, .02, -.926), (x + k.R.uniform(-.006, .006), .335 + .018 * (i % 3 == 1), -.926), .036, .013, creme, "painted", (0, 0, 1), .004, caps="flat")
     k.tufts([(-1.45, .30), (1.44, -.92), (-1.42, -.93), (.52, .93), (1.42, .96), (.18, -.80), (.75, -.80), (-.62, .20), (1.44, .0)])
