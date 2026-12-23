@@ -178,6 +178,10 @@ def worn(k, x, y, w, h, seed=0, edge="#CDBF9F", surf="brick"):
     for i in range(n):
         a, b, p, q = X[i], X[i + 1], Y[i], Y[i + 1]; f = [(a, y - .02), (b, y - .02), (b, q), (a, p)]; k.poly([(*c, .0035) for c in f], [(c / S, d / S) for c, d in f], "#FFFFFF", surf, (0, 0, 1), ao=.82); m = norm((p - q, b - a, 0)); o = .011
         k.poly([(a, p, .0068), (b, q, .0068), (b + m[0] * o, q + m[1] * o, .0010), (a + m[0] * o, p + m[1] * o, .0010)], [(a, p), (b, q), (b, q + .01), (a, p + .01)], edge, "plaster", [(0, 0, 1), (0, 0, 1), (m[0] * .6, m[1] * .6, .8), (m[0] * .6, m[1] * .6, .8)]); k.poly([(a, p, .0032), (b, q, .0032), (b, q, .0068), (a, p, .0068)], [(a, p), (b, p), (b, p + .004), (a, p + .004)], edge, "plaster", (-m[0], -m[1], .3), ao=.5)
+def log(k, x, y, z, l, r):
+    """Firewood: a round of bark with a pale sawn end towards the yard."""
+    k.tube([(x, y, z), (x, y, z + l)], [r, r], "#7A6048", 6, "bark")
+    with k.at(x, y, z + l + .0005, rx=PI / 2): k.disc(r * .97, "#C8A67A", 0, 0, 0, 6, surf="timber")
 def dustbin(k, x, z, s=1.0):
     """A dented zinc bin with a lid and two handles."""
     if k.far: return
@@ -401,7 +405,7 @@ def gasthaus(k):
         with side(k, s, X, Z, bw, bd): k.wall(-bd / 2, bd / 2, .12, H, plas, [k.win(-.31, .42, .22, .42, 2, **sh), k.win(.23, .42, .22, .42, 0, **sh)] if s == "l" else [], ground=False, corners=(0, .016) if s == "l" else 0, detail=None if s == "l" else .6)
     with side(k, "l", X, Z, bw, bd): [corner(k, s * bd / 2, .18, H - .05, side=s, h=.155) for s in (-1, 1)]; climber(k, -.46, 0, .34, 1.12, 13, "ivy"); worn(k, .06, .185, .46, .17, 9)
     with side(k, "b", X, Z, bw, bd):   # the yard behind the kitchen
-        k.walllamp(.25, .82); climber(k, -.76, 0, .20, 1.05, 8, "rose"); k.far or [k.bar((.80 - .075 * (i % 5), .055 + .062 * (i // 5), .015), (.80 - .075 * (i % 5), .055 + .062 * (i // 5), .150), .058, .056, ("#8A6A48", "#A07C52", "#76583A")[i % 3], "bark", b=.012, wob=0) for i in range(5 if k.lod else 15)]
+        k.walllamp(.25, .82); climber(k, -.76, 0, .20, 1.05, 6, "rose"); k.far or [log(k, .82 - .068 * (i % 6) - .034 * (i // 6 % 2), .050 + .058 * (i // 6), .020, .13 + .02 * (i * 7 % 3), .030 + .003 * (i * 5 % 3)) for i in range(18) if not (i // 6 % 2 and i % 6 == 5) and (k.near or i > 11)]
     with side(k, "b", X, Z, bw, bd), plain(k): k.wall(-bw / 2, bw / 2, .12, H, plas, [k.win(-.52, .44, .25, .38, trim=sand, bars=(2, 1)), k.win(.52, .44, .25, .38, trim=sand, bars=(2, 1)), k.door(0, .06, .33, .74, "door", trim=sand, step=1, lamp=False, glass=False, name=None, kind="board")], ground=False); [corner(k, s * bw / 2, .18, H - .05, side=s) for s in (-1, 1)]
     # the half-timbered storey leans out over the street and over the side
     x0, x1, z0, z1 = X - bw / 2 - J, X + bw / 2, Z - bd / 2, f + J; UX, UZ, uw, ud = (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0; wy, wh = H + .27, .34; b = beams(k, wood)
@@ -445,7 +449,7 @@ def gasthaus(k):
     with plainback(k): k.gable(ww, wd, WH, .60, "roof", x=WX, z=WZ, barge=wood, over=.11, ends=.10, rafters=None, sag=.02, pipes=[(ww / 2 - .03, -WH + .02)])
     # yard
     barrel(k, .60, .016, .30, .070, .19); barrel(k, 1.09, .016, .30, .078, .20, .4)
-    beerset(k, -.90, .665, mugs=3, cloth="#A8453C"); yardtree(k, 1.20, .60, 2.45, .58, .058, .58, 7, 70, seed=6)
+    beerset(k, -.90, .665, mugs=3, cloth="#A8453C"); yardtree(k, 1.20, .60, 2.45, .58, .058, .58, 7, 62, seed=6)
     ballplant(k, -.30, f + .12, 1.0); ballplant(k, .29, f + .12, .95); aboard(k, -.36, .86, .25, "menu2", wood)
     k.anchor("queue", 0, 0, f + .52, PI); k.anchor("work", .30, 0, f + .22); k.anchor("shelf", -.90, .30, .665)
     k.seam(bw + .04, bd + .04, X, Z, gap=.14, skip=[(-.26, .26, f - .1, f + .3)]); k.seam(ww + .04, wd + .04, WX, WZ, gap=.20, skip=[(.55, 1.1, .0, .3)]); k.tufts([(-1.45, .90), (-1.44, -.40), (1.30, .74), (1.12, .74), (1.42, -.9), (-.40, .95), (.50, .96), (1.45, .95), (-1.44, .35)])
