@@ -1,0 +1,11 @@
+{
+ "id": "1798015504",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "check",
+  "all",
+  "pose=idle",
+  "who=woman",
+  "q=0,1,2,3"
+ ]
+}
