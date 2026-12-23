@@ -1,0 +1,14 @@
+{
+ "id": "1798040207",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "hu2",
+  "long+jacket:blazer,long+jacket:raincoat,wavy+top:polo,shoulder+jacket:coat,longbangs+jacket:bomber,halfup+top:turtle,sweptlong+jacket:denim,longcurly+jacket:fleece",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "w=230",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
