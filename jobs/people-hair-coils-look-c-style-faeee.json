@@ -1,0 +1,12 @@
+{
+ "id": "1798013487",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "c",
+  "style:side+hairAcc:bow,style:side+hairAcc:clips,style:side+hairAcc:flower,style:side+hairAcc:flowercrown,style:side+hairAcc:headband,style:side+hairAcc:sweatband,style:side+hairAcc:headphones,style:side+hairAcc:shades_up,style:side+hairAcc:earmuffs",
+  "who=woman",
+  "turn=-35,30,180",
+  "w=300"
+ ]
+}
