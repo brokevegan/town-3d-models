@@ -1,0 +1,35 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:825: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:829: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if k not in mats: mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; nt.links.new(at.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt
+00:21.051  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:21.234  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:21.906  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:22.088  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:23.297  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:23.480  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:24.162  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:24.351  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+jacket:puffervest 128
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 889, in <module>
+    if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 843, in look
+    for n in ps: mt = part_(n)[1].get("meta", {}); hide |= set(mt.get("hide", ())); noears |= bool(mt.get("noears")); cov[n.split(":")[0]] = mt.get("covers", ())
+                      ~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 822, in part_
+    if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
+                                          ~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 482, in fleece
+    s.paint(lambda ar, t, y: ("jacket2", 1.0) if (y > 1.84 if ar else y < 2.98) else None); s.hem(.026, .05)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 93, in paint
+    c = np.mean([s.m.v[i] for i in f], axis=0); ar = s.m.a[k][2][:3] == "arm"; v = along(c) if ar else float(np.mean([s.y[i] for i in f if not s.arm[i]] or [4.5])); r = fn(ar, math.atan2(c[0], c[2] + .02), v)
+                                                                                                                                               ~~~~~^^^
+IndexError: index 117 is out of bounds for axis 0 with size 117
+
+Error: script failed, file: 'design/blender/people/clothes_outer.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
