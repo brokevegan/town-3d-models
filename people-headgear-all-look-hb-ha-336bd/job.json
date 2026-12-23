@@ -1,0 +1,10 @@
+{
+ "name": "people-headgear-all-look-hb-ha-336bd",
+ "id": "1798006941",
+ "exit": 0,
+ "seconds": 40,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-hB.png"
+ ]
+}
