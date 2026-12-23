@@ -1,0 +1,15 @@
+{
+ "id": "1798044145",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "gg2",
+  "peter,shirt,tee,hoodie,turtle,dress",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=0",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers+jacket:denim"
+ ]
+}
