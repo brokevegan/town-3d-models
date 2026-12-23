@@ -1,23 +1,23 @@
-  style:shoulder: 1808 / 580 / 168 / 64 triangles, 16.7 s
-  style:wavy: 2204 / 688 / 224 / 80 triangles, 15.3 s
-  style:long: 1968 / 626 / 224 / 96 triangles, 14.2 s
-  style:longbangs: 2348 / 728 / 272 / 104 triangles, 16.0 s
-  style:sweptlong: 2006 / 648 / 224 / 96 triangles, 14.2 s
-  style:longcurly: 3388 / 952 / 224 / 80 triangles, 15.6 s
-  style:halfup: 2512 / 846 / 292 / 104 triangles, 16.7 s
-  style:pony: 2552 / 780 / 208 / 78 triangles, 11.4 s
-  style:highpony: 2644 / 808 / 208 / 86 triangles, 10.6 s
-  style:bun: 1672 / 568 / 160 / 78 triangles, 11.0 s
-  style:messybun: 2148 / 674 / 160 / 78 triangles, 11.2 s
-  style:bunlow: 1972 / 686 / 204 / 92 triangles, 19.3 s
-  style:manbun: 1702 / 544 / 160 / 78 triangles, 10.3 s
-  style:spacebuns: 2630 / 936 / 288 / 104 triangles, 19.7 s
-  style:braid: 2472 / 806 / 240 / 98 triangles, 19.8 s
-  style:braids: 3392 / 1092 / 304 / 108 triangles, 18.4 s
-  style:crownbraid: 2298 / 632 / 208 / 102 triangles, 11.2 s
-  style:pigtails: 3182 / 1022 / 320 / 108 triangles, 19.9 s
-written kB [248, 525]
-time 294.6
+  style:shoulder: 1831 / 591 / 179 / 64 triangles, 12.5 s
+  style:wavy: 2227 / 699 / 235 / 80 triangles, 11.0 s
+  style:long: 1991 / 637 / 235 / 96 triangles, 10.1 s
+  style:longbangs: 2371 / 739 / 283 / 104 triangles, 11.3 s
+  style:sweptlong: 2029 / 659 / 235 / 96 triangles, 10.1 s
+  style:longcurly: 3411 / 963 / 235 / 80 triangles, 11.3 s
+  style:halfup: 2535 / 857 / 303 / 104 triangles, 11.9 s
+  style:pony: 2552 / 780 / 208 / 78 triangles, 8.2 s
+  style:highpony: 2644 / 808 / 208 / 86 triangles, 8.2 s
+  style:bun: 1672 / 568 / 160 / 78 triangles, 7.8 s
+  style:messybun: 2148 / 674 / 160 / 78 triangles, 8.0 s
+  style:bunlow: 1997 / 697 / 215 / 92 triangles, 13.8 s
+  style:manbun: 1702 / 544 / 160 / 78 triangles, 7.9 s
+  style:spacebuns: 2630 / 936 / 288 / 104 triangles, 14.0 s
+  style:braid: 2497 / 817 / 251 / 98 triangles, 14.2 s
+  style:braids: 3392 / 1092 / 304 / 108 triangles, 13.2 s
+  style:crownbraid: 2298 / 632 / 208 / 102 triangles, 8.0 s
+  style:pigtails: 3182 / 1022 / 320 / 108 triangles, 14.4 s
+written kB [253, 528]
+time 212.0
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
