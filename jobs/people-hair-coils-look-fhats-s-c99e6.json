@@ -1,0 +1,15 @@
+{
+ "id": "1798047936",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "fhats",
+  "style:afro+hat:beanie,style:locs+hat:cap,style:coily+hat:fedora,style:puffs+hat:sunhat,style:curly+hat:cap,style:boxbraids+hat:beanie,style:hightop+hat:cap,style:twists+hat:fedora",
+  "from=headgear_all",
+  "who=woman,child,heavy",
+  "turn=30,180",
+  "q=0",
+  "w=230",
+  "near=bust"
+ ]
+}
