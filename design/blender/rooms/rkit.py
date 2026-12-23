@@ -187,10 +187,11 @@ class Room(kit.Kit):
             if piping is not False: k.cord(edge, .0040, piping or tone(color, .85), surf if surf in ("linen", "jersey") else "linen", 4)
             if tassel:
                 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1)): p = P(u, v, 0); k.ball(.007, tassel, *p, seg=6, surf="linen"); k.tube([p, add(p, (u * .008, -.020, .004)), add(p, (u * .009, -.036, .004))], [.004, .007, .008], tassel, 6, "wool")
-    def drape(k, w, d, x, y, z, color, surf="wool", ry=0, nx=26, frames=46, stiff=1.0, hem=.0035, fringe=None, pin=(), pic=None, turn=False, floor=0.0, keep=.0045, start=None, shrink=0.0):
+    def drape(k, w, d, x, y, z, color, surf="wool", ry=0, nx=26, frames=46, stiff=1.0, hem=.0035, fringe=None, pin=(), pic=None, turn=False, floor=0.0, keep=.0045, start=None, shrink=0.0, repeat=1):
         """Real falling cloth: a cloth w x d is dropped flat from height y over everything built so far (Blender's cloth simulation) and stays as it
         falls: throws, blankets, table cloths, towels. Build what it lies on first. pin: corners that are held, for example ("-x-z", "+x-z").
-        start(u, v) -> point: another shape to start from (u, v 0..1). stiff: 0.3 silk, 1 cotton, 4 thick wool. Costs 2 * nx * nx * d / w triangles."""
+        start(u, v) -> point: another shape to start from (u, v 0..1). stiff: 0.3 silk, 1 cotton, 4 thick wool. Costs 2 * nx * nx * d / w triangles.
+        pic: a cloth picture; repeat: how often across the width (nx must be a multiple of it)."""
         import bpy
         S = 2.1; nz = max(3, round(nx * d / w)); m = k.m * T(x, y, z) * RY(ry); to = lambda p: (p[0] * S, -p[2] * S, p[1] * S); scene = bpy.context.scene
         vs, fs = [], []
@@ -212,11 +213,11 @@ class Room(kit.Kit):
         for _ in range(1): Q = [[mul(add(add(mul(Q[i][j], 4), Q[max(0, i - 1)][j]), add(Q[min(nz, i + 1)][j], add(Q[i][max(0, j - 1)], Q[i][min(nx, j + 1)]))), 1 / 8) for j in range(nx + 1)] for i in range(nz + 1)]
         uv = [[((i / nz * d, j / nx * w) if turn else (j / nx * w, i / nz * d)) for j in range(nx + 1)] for i in range(nz + 1)]; old = k.solid; k.solid = False
         if pic:
-            X, Y, cw, ch = layout.B[pic]
+            X, Y, cw, ch = layout.B[pic]; rz = max(1, round(repeat * d / w))
             for i in range(nz):
                 for j in range(nx):
-                    f = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; nn = lambda a, b: norm(cross(sub(Q[a][min(nx, b + 1)], Q[a][max(0, b - 1)]), sub(Q[min(nz, a + 1)][b], Q[max(0, a - 1)][b])))
-                    with k.having(finish="cloth"): k.poly([Q[a][b] for a, b in f], [(X + 1 + b / nx * (cw - 2), Y + ch - 1 - a / nz * (ch - 2)) for a, b in f], color, "art", [nn(a, b) for a, b in f], two=True)
+                    bx, by = j * repeat // nx, i * rz // nz; f = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; nn = lambda a, b: norm(cross(sub(Q[a][min(nx, b + 1)], Q[a][max(0, b - 1)]), sub(Q[min(nz, a + 1)][b], Q[max(0, a - 1)][b])))
+                    with k.having(finish="cloth"): k.poly([Q[a][b] for a, b in f], [(X + 1 + (b * repeat / nx - bx) * (cw - 2), Y + ch - 1 - (a * rz / nz - by) * (ch - 2)) for a, b in f], color, "art", [nn(a, b) for a, b in f], two=True)
         else: k.sheet_(Q, color, surf, uv, two=True, angle=89)
         k.solid = old
         if hem: k.cord([Q[0][j] for j in range(nx)] + [Q[i][nx] for i in range(nz)] + [Q[nz][j] for j in range(nx, 0, -1)] + [Q[i][0] for i in range(nz, 0, -1)], hem, tone(color, .92), surf if surf in ("linen", "jersey") else "linen", 4)
@@ -303,7 +304,7 @@ class Room(kit.Kit):
         with k.having(finish=finish): k.lathe(prof, color, seg, x, y, z, surf, cap=False, **o)
     def vase(k, x, y, z, h, color="#5C7F95", kind=0, r=None):
         """kind 0 round belly, 1 slim bottle, 2 wide bowl vase."""
-        r = r or h * (.34, .24, .48)[kind]; p = ([(.55, 0), (.60, .02), (.92, .28), (1, .45), (.86, .66), (.48, .84), (.42, .91), (.55, 1), (.50, .995), (.36, .92)], [(.80, 0), (.86, .02), (1, .30), (.92, .48), (.40, .68), (.34, .90), (.46, 1), (.40, .995), (.28, .92)], [(.50, 0), (.55, .04), (.94, .45), (1, .75), (.96, 1), (.90, .98), (.88, .7)])[kind]; k.turned([(a * r, b * h) for a, b in p], color, x, y, z)
+        r = r or h * (.34, .24, .48)[kind]; p = ([(.55, 0), (.60, .02), (.92, .28), (1, .45), (.86, .66), (.48, .84), (.42, .91), (.55, 1), (.50, .995), (.36, .92)], [(.80, 0), (.86, .02), (1, .30), (.92, .48), (.40, .68), (.34, .90), (.46, 1), (.40, .995), (.28, .92)], [(.50, 0), (.55, .04), (.94, .45), (1, .75), (.96, 1), (.90, .98), (.88, .7), (.45, .10), (0, .07)])[kind]; k.turned([(a * r, b * h) for a, b in p], color, x, y, z)
     def mug(k, x, y, z, color="#E9E2D2", s=1, ry=0, drink="#5A3A26"):
         with k.at(x, y, z, ry=ry): k.turned([(.015 * s, 0), (.0175 * s, .002), (.018 * s, .040 * s), (.0165 * s, .040 * s), (.0155 * s, .034 * s)], color, seg=16); k.tube(curve([(.017 * s, .032 * s, 0), (.029 * s, .030 * s, 0), (.029 * s, .014 * s, 0), (.017 * s, .009 * s, 0)], 3), .0024 * s, color, 6); drink and k.disc(.016 * s, drink, 0, .033 * s, 0, 14)
     def pane_(k, x, y, w, h, z=0, color="#DDE8E6", finish="glass"):
