@@ -1,11 +1,11 @@
-  cafe             triangles near/middle/far [[17049, 3395, 699], [20077, 3931, 859], [24579, 5055, 1191]]  near 232 KB, rest 81 KB, height 3.061, 5 s
-  gasthaus         triangles near/middle/far [[20154, 3837, 650], [22252, 4381, 793], [25708, 4993, 967]]  near 217 KB, rest 71 KB, height 3.123, 5 s
-  sandwichladen    triangles near/middle/far [[15878, 3290, 701], [17064, 4002, 779], [19641, 4947, 891]]  near 166 KB, rest 65 KB, height 2.195, 3 s
+  cafe             triangles near/middle/far [[17057, 3395, 699], [20085, 3931, 859], [24595, 5055, 1191]]  near 232 KB, rest 81 KB, height 3.061, 6 s
+  gasthaus         triangles near/middle/far [[20162, 3837, 650], [22260, 4381, 793], [25716, 4993, 967]]  near 217 KB, rest 71 KB, height 3.123, 5 s
+  sandwichladen    triangles near/middle/far [[15886, 3290, 701], [17072, 4002, 779], [19647, 4947, 891]]  near 166 KB, rest 65 KB, height 2.195, 4 s
   eisdiele         triangles near/middle/far [[13594, 3735, 627], [16800, 4193, 777], [20650, 5393, 893]]  near 171 KB, rest 73 KB, height 2.939, 4 s
-  friseur          triangles near/middle/far [[19310, 3846, 639]]  near 152 KB, rest 50 KB, height 3.128, 3 s
+  friseur          triangles near/middle/far [[19322, 3846, 639]]  near 152 KB, rest 50 KB, height 3.128, 4 s
   markt            triangles near/middle/far [[19756, 3734, 601]]  near 129 KB, rest 43 KB, height 1.477, 3 s
-  spielplatz       triangles near/middle/far [[17282, 3021, 603]]  near 119 KB, rest 40 KB, height 2.344, 2 s
-index: 31 models, 84 KB; middle and far 422 KB, near 1185 KB
+  spielplatz       triangles near/middle/far [[17282, 3021, 603]]  near 119 KB, rest 40 KB, height 2.344, 3 s
+index: 43 models, 103 KB; middle and far 422 KB, near 1186 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
