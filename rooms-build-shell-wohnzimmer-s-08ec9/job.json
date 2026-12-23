@@ -1,0 +1,11 @@
+{
+ "name": "rooms-build-shell-wohnzimmer-s-08ec9",
+ "id": "1797993414",
+ "exit": 0,
+ "seconds": 12,
+ "files": [
+  "js/town/assets/rooms/buecherregal.bin",
+  "js/town/assets/rooms/sofa.bin",
+  "js/town/assets/rooms/shell-wohnzimmer.bin"
+ ]
+}

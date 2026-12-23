@@ -1,0 +1,7 @@
+  shell-wohnzimmer   7656 triangles, 6855 points, 4 parts, 28 colours, 32 KB, box [[-1.33, 0.0, -1.08], [1.2, 1.35, 1.0]], 0 + 1 s
+  sofa               9728 triangles, 7206 points, 3 parts, 15 colours, 46 KB, box [[-0.21, -0.002, -0.977], [0.823, 0.493, -0.489]], 2 + 1 s
+!! sofa: a piece should have 1,500 to 9,000 triangles
+  buecherregal       5320 triangles, 6275 points, 3 parts, 74 colours, 28 KB, box [[-0.82, 0.0, -0.992], [-0.28, 1.188, -0.747]], 0 + 1 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
