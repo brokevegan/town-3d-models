@@ -306,6 +306,7 @@ def down(B, t, s, off):
 # ---------- details ----------
 def stud(m, p, n, r=.022, w=None, slot="button", reg="torso", k=6, q=0):
     """A small button: a flat dome; at level 1 a little pyramid."""
+    if reg == "torso" and p[1] < up(4.14): reg = "under"      # the lower buttons go under a jacket: figure.js moves their points one by one and would pull them out of shape in a narrow opening
     if q: x = unit(np.cross(V3(0, 1, .01), n)); y = np.cross(n, x); c = m.vert(p + n * .022, w); R = m.ring([p + (x * math.cos(a) + y * math.sin(a)) * r - n * .002 for a in [TAU * i / 5 for i in range(5)]], w); [m.face((R[i], R[(i + 1) % 5], c), slot=slot, reg=reg) for i in range(5)]; return
     x = unit(np.cross(V3(0, 1, .01), n)); y = np.cross(n, x); k = 8 if r > .03 else 7; c = m.vert(p + n * .024, w); R = m.ring([p + (x * math.cos(a) + y * math.sin(a)) * r * 1.05 + n * .005 for a in [TAU * i / k for i in range(k)]], w); [m.face((R[i], R[(i + 1) % k], c), slot=slot, reg=reg) for i in range(k)]
 def hits(tree, P, z=1, off=.0):
