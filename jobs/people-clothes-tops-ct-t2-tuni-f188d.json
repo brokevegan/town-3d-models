@@ -1,0 +1,13 @@
+{
+ "id": "1798063941",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-t2",
+  "tunic",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1,child/90/walk@0.33,man/200/walk@0.66,woman/25/sit,heavy/200/sit",
+  "per=1",
+  "size=1.1",
+  "q=2",
+  "near=body"
+ ]
+}
