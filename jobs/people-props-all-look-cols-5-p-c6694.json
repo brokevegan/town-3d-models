@@ -1,0 +1,9 @@
+{
+ "id": "1797996364",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "cols=5",
+  "px=380"
+ ]
+}
