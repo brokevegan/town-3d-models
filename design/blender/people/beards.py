@@ -21,13 +21,13 @@ class Skin:
         T = head.tris([f for f, sl in N.faces[:N.nskin] if sl == "skin"]); c = X0[T].mean(axis=1); fl = np.linalg.norm(N.flat_ears(), axis=1) > .012
         T = T[(c[:, 1] < .62) & (c[:, 1] > -.25) & (c[:, 2] > -.25) & ~fl[T].any(axis=1)]; s.T = T; s.A, B, C = X0[T[:, 0]], X0[T[:, 1]], X0[T[:, 2]]; s.e1, s.e2 = B - s.A, C - s.A; fn = np.cross(s.e1, s.e2); nn = np.zeros_like(X0)
         for k in range(3): np.add.at(nn, T[:, k], fn)
-        s.N = nn / np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12); s.TT = np.arange(-92, 93, 4.0); s.EE = np.arange(-86, 74, 3.0); s.Y = np.array([[s.cast(t, e)[0][1] for e in s.EE] for t in s.TT]); s.memo = {}
+        s.N = nn / np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12); G = (s.A + B + C) / 3 - K; gl = np.linalg.norm(G, axis=1); s.G = G / gl[:, None]; s.R = np.max([np.arccos(np.clip(((q - K) * s.G).sum(1) / np.linalg.norm(q - K, axis=1), -1, 1)) for q in (s.A, B, C)], axis=0) + .01; s.CR = np.cos(np.minimum(s.R, 3.1)); s.TT = np.arange(-92, 93, 4.0); s.EE = np.arange(-86, 74, 3.0); s.Y = np.array([[s.cast(t, e)[0][1] for e in s.EE] for t in s.TT]); s.memo = {}
     def cast(s, t, e):
         """-> (point, normal, three net points, their weights) in direction t, e (degrees; e = up)."""
-        a, b = rad(t), rad(e); d = V3(math.cos(b) * math.sin(a), math.sin(b), math.cos(b) * math.cos(a)); o = K + d * 1.2; h = np.cross(-d, s.e2); q = (s.e1 * h).sum(1); ok = np.abs(q) > 1e-12; f = np.where(ok, 1 / np.where(ok, q, 1), 0); r = o - s.A; u = f * (r * h).sum(1); g = np.cross(r, s.e1); v = f * (g @ -d); z = f * (s.e2 * g).sum(1)
+        a, b = rad(t), rad(e); d = V3(math.cos(b) * math.sin(a), math.sin(b), math.cos(b) * math.cos(a)); o = K + d * 1.2; J_ = np.where(s.G @ d >= s.CR)[0]; A, e1, e2 = s.A[J_], s.e1[J_], s.e2[J_]; h = np.cross(-d, e2); q = (e1 * h).sum(1); ok = np.abs(q) > 1e-12; f = np.where(ok, 1 / np.where(ok, q, 1), 0); r = o - A; u = f * (r * h).sum(1); g = np.cross(r, e1); v = f * (g @ -d); z = f * (e2 * g).sum(1)
         ok &= (u >= -1e-5) & (v >= -1e-5) & (u + v <= 1 + 1e-5) & (z > 0) & (z < 1.19)
         if not ok.any(): return s.cast(t * .985, e + (.8 if e < 0 else -.8))
-        k = np.where(ok)[0]; k = k[np.argmin(z[k])]; w = np.array([1 - u[k] - v[k], u[k], v[k]]); i = s.T[k]; n = unit((s.N[i] * w[:, None]).sum(0)); return o - d * z[k], unit(n * .6 + d * .4), i, w
+        k = np.where(ok)[0]; k = k[np.argmin(z[k])]; w = np.array([1 - u[k] - v[k], u[k], v[k]]); i = s.T[J_[k]]; n = unit((s.N[i] * w[:, None]).sum(0)); return o - d * z[k], unit(n * .6 + d * .4), i, w
     def elev(s, t, y):
         """The angle at which the skin in direction t is y high."""
         a = np.clip((t + 92) / 4, 0, len(s.TT) - 1.001); j = int(a); u = a - j; Y = s.Y[j] * (1 - u) + s.Y[j + 1] * u; Y = np.maximum.accumulate(Y); return float(np.interp(y, Y + np.arange(len(Y)) * 1e-7, s.EE))
@@ -70,7 +70,8 @@ class Sheet:
         g = smooth(.22, .62, k) * (1 - smooth(.66, 1.0, k)); L = s.drop(t) * env; q = p + n * (d + lift) + V3(-p[0] * s.taper * g, -L * g, s.fwd * g); return q, (i, w)
     def col(s, t):
         """Places along one column, evenly spaced by length: f(0 … 1) -> k. And the place of its lowest point."""
-        if t not in s.sp: k = np.linspace(0, 1, 29); P = np.array([s.raw(t, x)[0] for x in k]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; s.sp[t] = (k, L / L[-1], float(np.interp(k[int(np.argmin(P[:, 1]))], k, L / L[-1])), L[-1])
+        t = float(np.clip(round(t / 3) * 3, s.t0, s.t1))
+        if t not in s.sp: k = np.linspace(0, 1, 25); P = np.array([s.raw(t, x)[0] for x in k]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; s.sp[t] = (k, L / L[-1], float(np.interp(k[int(np.argmin(P[:, 1]))], k, L / L[-1])), L[-1])
         return s.sp[t]
     def at(s, t, a, lift=0.0): k, L, _, _ = s.col(t); return s.raw(t, float(np.interp(a, L, k)), lift)
     def normal(s, t, a):
