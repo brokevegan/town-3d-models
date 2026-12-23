@@ -1,0 +1,8 @@
+{
+ "id": "1797995399",
+ "script": "design/blender/town/count.py",
+ "args": [
+  "teich",
+  "0"
+ ]
+}
