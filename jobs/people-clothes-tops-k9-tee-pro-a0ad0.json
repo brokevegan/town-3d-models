@@ -1,0 +1,9 @@
+{
+ "id": "1798019840",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "k9",
+  "tee",
+  "probe=1"
+ ]
+}
