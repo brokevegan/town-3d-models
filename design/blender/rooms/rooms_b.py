@@ -325,3 +325,226 @@ def uhr(k):
     for a, l, w in ((-.92, .052, .0095), (.35, .082, .0062)):
         with k.at(0, y, .026, rz=a): k.box(w, l + .018, .0025, "#33302B", 0, -.018, 0, b=.001); k.ball(w * .9, "#33302B", 0, l * .62, .0012, sz=.2, seg=8)
     k.disc_(.0085, RED, 0, y, .027, 12, t=.004); k.tube(curve([(-.020, y + .126, .012), (0, y + .150, .012), (.020, y + .126, .012)], 3), .0036, RED, 6)
+
+# ---------- the bathroom ----------
+PORC, DUSK, LINENW = "#F1EDE4", "#5E8090", "#E9E2D2"
+def foam(k, x, y, z, w, d, h, seed=1, n=22, rings=6, lumps=16, color="#F7F4EE"):
+    """A heap of bath foam: many round bubbles grown together into one soft skin."""
+    r = random.Random(seed * 13 + 1); L = [(math.sqrt(r.random()) * .86, r.random() * TAU, r.uniform(.20, .36)) for _ in range(lumps)]; L = [(a * math.cos(b), a * math.sin(b), c) for a, b, c in L]
+    def H(u, v): q = math.hypot(u, v); e = max(0, 1 - q ** 3); return h * e * (.35 + .75 * max([0] + [math.sqrt(max(0, 1 - ((u - a) ** 2 + (v - b) ** 2) / c ** 2)) * (c / .36) for a, b, c in L]))
+    out = lambda a: .82 + .16 * math.sin(a * 3 + seed) + .10 * math.sin(a * 5 + seed * 2); R = []
+    for i in range(rings): t = 1 - i / rings; R.append([(x + math.cos(TAU * j / n) * t * out(TAU * j / n) * w / 2, y - .003 * (i == 0) + H(math.cos(TAU * j / n) * t, math.sin(TAU * j / n) * t), z - math.sin(TAU * j / n) * t * out(TAU * j / n) * d / 2) for j in range(n)])
+    with k.having(finish="satin", solid=False): loft(k, R, color, "painted", 89, cap1=True)
+def folded(k, x, y, z, w, d, h, color, n=3, ry=0, surf="pile"):
+    """A pile of folded towels, their round folds to the front."""
+    for i in range(n):
+        c = color[i % len(color)]; hh = h / n
+        with k.at(x + .003 * math.sin(i * 5), y + i * hh, z, ry=ry + .05 * math.sin(i * 3 + 1)):
+            for q in (0, 1): k.softbox(w, hh * .50, d, c, 0, q * hh * .49, .002 * q, r=hh * .24, puff=.0015, surf=surf, n=2, cs=1, hide="-z-y" if not q else "-z")
+def stripedcloth(k, P, bands, surf="pile", hem=None):
+    """A cloth from rows of points with woven bands: bands = [(from row, to row, colour)]."""
+    for a, b, c in bands: k.sheet_([P[i] for i in range(a, b + 1)], c, surf, two=True, angle=89)
+    if hem: k.cord([P[0][j] for j in range(len(P[0]))], .0035, hem, "linen", 4, closed=False)
+def ball_(k, f, color, seg=16, rings=10, surf="painted"):
+    """A ball pushed into another shape: f(x, y, z) -> point, x, y, z on the unit ball. For animals and soft things."""
+    loft(k, [[f(math.sin(math.pi * i / rings) * math.cos(TAU * j / seg), -math.cos(math.pi * i / rings), -math.sin(math.pi * i / rings) * math.sin(TAU * j / seg)) for j in range(seg)] for i in range(1, rings)], color, surf, 80, cap0=True, cap1=True)
+
+@shell("bad")
+def bad(k):
+    T, B, s = "#EDEAE1", "#7C9FAE", .62 / 8
+    def tiled(u0, u1, o):
+        tilefield(k, u0, u1, 0, .62 - s, T, o=o, size=s); tilefield(k, u0, u1, .62 - s, .62, B, o=o, size=s); k.plaque((u0 + u1) / 2, .627, u1 - u0, .016, .016, tone(B, .86), b=.006, wob=0, slim=True); k.plaque((u0 + u1) / 2, .62 - s, u1 - u0, .006, .0085, tone(B, .86), b=.002, wob=0, slim=True)
+        k.plaque((u0 + u1) / 2, .030, u1 - u0, .060, .010, tone(B, .92), b=.004, wob=0, slim=True)
+    with k.on("+z", -1):
+        k.wallface(-1.2, 1.2, [(.65, 1.04, .36, .30)]); tiled(-1.2, 1.2, (-1.2, 0)); k.window(.65, 1.04, .36, .30, frosted=True, sillout=.045)
+        with k.at(-.30, .905, 0):   # hook on a little oak board
+            k.plaque(0, 0, .085, .050, .012, OAK, b=.004, surf="timber", vert=False); k.tube(curve([(0, .004, .010), (0, -.002, .040), (0, -.022, .058), (0, -.018, .072), (0, 0, .074)], 3), .0050, BRASS, 7); k.ball(.0075, BRASS, 0, .003, .074, seg=8)
+        # on the window sill: a shell, a blue bottle, a little plant
+        k.turned([(.014, 0), (.016, .003), (.016, .040), (.007, .052), (.006, .064), (.008, .066)], "#5F8CA0", .575, .8855, .010, 14, finish="varnish"); herb(k, .740, .886, .008, .85, "ivy", "#E6DECB", 7, .075)
+        ball_(k, lambda a, b, c: (.655 + a * .020, .894 + b * .010 * (1 + .25 * math.cos(math.atan2(c, a) * 8)), .012 + c * .017), "#D9B99A", 16, 7)
+    with k.on("+x", -1.2):
+        k.wallface(-1, 1); tiled(-1, 1, (-1, 0))
+        # a dressing gown on a peg near the front, a small shelf over the toilet with rolls and a plant, a picture
+        for x in (-.86, -.70): k.disc_(.016, OAK, x, 1.02, 0, 12, "timber", t=.008); k.tube([(x, 1.02, .006), (x, 1.022, .040), (x, 1.032, .048)], [.0050, .0045, .0068], OAK, 7, "timber")
+        hang(k, -.86, 1.028, .018, .235, .60, "#B9C6C2", "pile", top=.30, folds=2.3, amp=.026, seed=2, n=16, m=10); k.tube(curve([(-.925, .730, .058), (-.86, .722, .074), (-.800, .730, .056)], 4), .0062, "#93A6A2", 5, "linen"); k.tube(curve([(-.845, .724, .072), (-.838, .660, .074), (-.842, .600, .068)], 3), .0052, "#93A6A2", 5, "linen")
+        hang(k, -.70, 1.028, .016, .085, .20, "#C98F6A", "linen", top=.35, folds=1.6, amp=.012, seed=6, n=8, m=5)   # wash bag
+        S = .870; k.board(.36, .016, .105, OAK, -.36, S, .054, b=.004); [k.tube(curve([(-.36 + q * .13, S - .060, .004), (-.36 + q * .13, S - .045, .045), (-.36 + q * .13, S - .002, .080)], 4), .0040, BRASS, 6) for q in (-1, 1)]
+        for i, (x, y) in enumerate(((-.480, 0), (-.480 + .072, 0), (-.480 + .036, .052))):
+            with k.at(x, S + .016 + .032 + y, .055, rx=math.pi / 2): k.lathe([(.012, -.030), (.030, -.030), (.033, -.027), (.033, .027), (.030, .030), (.012, .030), (.010, .010)], "#F0ECE3", 14, surf="linen", cap=False)
+        t = k.pottery(-.245, S + .016, .054, .036, .056, "#E6DECB", "painted", finish="china"); k.fernplant(-.245, t, .054, .105, 11, "fern", up=.8); k.trailing(-.235, t + .002, .088, .20, 4, out=(0, 0, 1), width=.05)
+        k.frame(-.36, 1.10, .150, .190, "pic1", OAK, .012, .014, mat=.012)
+    k.wallcaps(); k.light(-.05, 1.30, .10, .9, "#FFD9A8", "room")
+
+@piece("badewanne", "bad", at=(.64, 0, -.74, 0))
+def badewanne(k):
+    lift = lambda x: .050 * max(0, min(1, (-x - .10) / .40)) ** 2 * (3 - 2 * max(0, min(1, (-x - .10) / .40))); N = 36
+    def ring(w, d, y, e=2.6, dx=0, f=1): return [(x + dx, y + lift(x) * f, z) for x, z in oval(w, d, N, e)]
+    with k.having(finish="china"):
+        loft(k, [ring(.66, .24, .072, 2.4, f=0), ring(.80, .335, .092, 2.4, f=0), ring(.90, .410, .160, 2.5, f=.1), ring(.955, .452, .245, 2.6, f=.5), ring(.985, .474, .320, 2.6, f=.9), ring(.995, .480, .346, 2.6)], DUSK, "painted", 80)
+        loft(k, [ring(.995, .480, .346), ring(1.022, .500, .350), ring(1.036, .512, .362), ring(1.032, .508, .374), ring(1.010, .490, .381), ring(.975, .458, .379), ring(.945, .430, .366), ring(.925, .412, .335), ring(.900, .392, .290)], PORC, "painted", 80, wear=[0, .3, .6, .5, .2, 0, 0, 0, 0])
+    with k.having(finish="water", solid=False): W = ring(.905, .398, .302, f=0); k.poly(W, [(p[0], -p[2]) for p in W], "#A7CDD2", "painted", (0, 1, 0), ao=.92)
+    foam(k, -.330, .301, .050, .26, .27, .050, 2); foam(k, .230, .301, -.095, .26, .15, .034, 5, lumps=12); foam(k, -.080, .301, .135, .22, .09, .024, 7, 18, 5, 9); foam(k, .330, .301, .080, .15, .15, .036, 9, 16, 5, 8)
+    for sx in (-1, 1):
+        for sz in (-1, 1):   # lion's feet
+            x, z = sx * .330, sz * .135; o = (sx * .5, sz * .8); P = lambda a, y: (x + o[0] * a, y, z + o[1] * a); k.tube(curve([P(-.012, .125), P(.040, .105), P(.052, .062), P(.028, .030), P(.045, .013)], 3), [.030, .026, .021, .018, .016, .0135, .012, .012, .0125, .014, .015, .015, .013], BRASS, 9)
+            sz > 0 and [k.ball(.0105, BRASS, x + o[0] * .055 + math.cos(a) * .013, .0095, z + o[1] * .055 + math.sin(a) * .013, sy=.9, seg=7) for a in (math.atan2(o[1], o[0]) + q for q in (-.95, 0, .95))]
+    # taps with a hand shower on the wall at the foot end
+    with k.at(.400, .470, -.26):
+        for s in (-1, 1): k.disc_(.017, BRASS, s * .050, 0, 0, 14, t=.006); k.tube([(s * .050, 0, .004), (s * .050, 0, .050)], .0085, BRASS, 8); k.ball(.0135, BRASS, s * .050, 0, .050, seg=10); k.lathe([(.0080, 0), (.0060, .010), (.0100, .018), (.0100, .024)], BRASS, 10, s * .050, .010, .050); [k.tube([(s * .050 - math.cos(a) * .020, .038, .050 - math.sin(a) * .020), (s * .050 + math.cos(a) * .020, .038, .050 + math.sin(a) * .020)], [.0050, .0030, .0050], PORC, 6) for a in (.4, .4 + math.pi / 2)]
+        k.tube([(-.062, 0, .050), (.062, 0, .050)], .0105, BRASS, 9); k.tube(curve([(0, 0, .050), (0, .004, .085), (0, -.014, .110), (0, -.040, .112)], 3), .0092, BRASS, 9)
+        k.tube([(0, 0, .050), (0, .050, .050)], .0060, BRASS, 7); k.tube([(-.030, .062, .050), (0, .050, .050), (.030, .062, .050)], .0045, BRASS, 6)
+        k.tube([(-.052, .066, .050), (.034, .066, .050)], [.0085, .0070], PORC, 9); k.tube(curve([(.034, .066, .050), (.062, .066, .052), (.074, .050, .060)], 3), .0058, BRASS, 7)
+        with k.at(.076, .044, .064, rz=.5): k.lathe([(.024, -.010), (.026, -.006), (.012, .006), (.006, .012)], BRASS, 14)
+        k.tube(curve([(-.052, .066, .050), (-.092, .040, .052), (-.095, -.060, .046), (-.040, -.105, .040), (.012, -.050, .046), (.012, -.010, .050)], 4), .0034, "#C9B27C", 6)
+    # a board across the tub: a book, a candle, tea
+    with k.at(.185, .385, 0):
+        for x in (-.034, 0, .034): k.board(.031, .013, .560, OAK, x, 0, 0, b=.003)
+        for z in (-.20, .20): k.board(.105, .010, .022, OAK, 0, -.010, z, b=.002)
+        with k.at(.002, .0135, .070, ry=.25): k.box(.082, .009, .120, "#6E3A34", 0, 0, 0, b=.002); [k.softbox(.0385, .010, .114, "#EFE7D4", s * .020, .008, 0, r=.004, puff=.001, surf="paper", n=1, cs=1, hide="-y", rz=-s * .10) for s in (-1, 1)]; k.box(.005, .001, .150, RED, .003, .020, .018, b=0)
+        k.mug(0, .013, -.090, "#C98F5E", .95, ry=.4); k.turned([(.018, 0), (.021, .002), (.022, .024), (.019, .024), (.017, .012), (0, .012)], "#8FA7AF", 0, .013, .205, 14); k.lathe([(.0150, .010), (.0150, .032), (0, .033)], "#EFE4C8", 12, 0, .013, .205); k.tube([(0, .045, .205), (.001, .053, .205)], .0012, "#33302B", 4)
+    # a towel over the high end
+    P = []; prof = [(-.150, 1.040), (-.075, 1.043), (-.020, 1.050), (.002, 1.036), (.006, 1.010), (-.004, .975), (-.030, .940), (-.060, .925)]
+    for i, (dy, w) in enumerate(prof): P.append([(-w / 2 * math.cos(a) + (.004 * math.sin(j * 1.7) if i < 2 else 0) - .006, .432 + dy - .006 * abs(j - 4) / 4 * (i > 5), w / 2 * math.sin(a) * .49) for j, a in enumerate([-.05 + .62 * q / 8 for q in range(9)])][::-1])
+    stripedcloth(k, P, [(0, 7, "#D8A08A")], "pile")
+
+@piece("dusche", "bad", at=(.88, 0, -.69, 0))
+def dusche(k):
+    s, h, C = .62, 1.13, CHROME; X, Z = s / 2 - .012, s / 2 - .012
+    with k.having(finish="china"):   # tray of cast stone with a sunk floor
+        r = lambda i, y, q=.030: [(a, y, -b) for a, b in rrect(s - 2 * i, s - 2 * i, max(.006, q - i * .4), 3, 4)]
+        loft(k, [r(0, 0), r(0, .046), r(.004, .054), r(.012, .056), r(.034, .055), r(.040, .050), r(.046, .034)], PORC, "painted", 50, cap1=True, wear=[0, 0, .5, .3, 0, 0, 0])
+    k.lathe([(.030, 0), (.028, .003), (.020, .004), (0, .003)], C, 16, .12, .034, .10, cap=False)
+    for i in range(6): k.board(.40, .011, .046, "#A9784A", -.045, .040, -.165 + i * .064, b=.003)   # a slatted board
+    for x in (-.19, .10): k.board(.022, .007, .36, "#8F6239", x, .034, -.005, b=.001)
+    # frame and clear glass in front, on the left and on the right; the front one is the door
+    for x, z in ((-X, Z), (X, Z), (-X, -Z), (X, -Z)): k.box(.014, h - .055, .014, C, x, .055, z, b=.003, surf="metal")
+    for a, b in (((-X, Z), (X, Z)), ((-X, Z), (-X, -Z)), ((X, Z), (X, -Z))): k.bar((a[0], h, a[1]), (b[0], h, b[1]), .016, .016, C, "metal", (0, 1, 0), .003); k.bar((a[0], .060, a[1]), (b[0], .060, b[1]), .012, .012, C, "metal", (0, 1, 0), .002)
+    G = "#D5E6E6"; k.pane_(0, .595, s - .038, h - .080, Z + .002, G)
+    with k.at(-X - .002, 0, 0, ry=-math.pi / 2): k.pane_(0, .595, s - .038, h - .080, 0, G)
+    with k.at(X + .002, 0, 0, ry=math.pi / 2): k.pane_(0, .595, s - .038, h - .080, 0, G)
+    k.box(.010, h - .10, .012, C, -.060, .070, Z, b=.002, surf="metal"); k.handle(-.085, .570, Z + .006, .150, C, True, .0062)
+    for y in (.200, .950): k.box(.040, .034, .016, C, X - .016, y, Z, b=.003, surf="metal")
+    overrail(k, .130, h + .008, Z, .200, .300, .200, .013, rep=(1, 1), n=10, seed=3)
+    # shower: thermostat, riser, big round head, hand shower with hose
+    x0, z0 = .150, -.31; k.tube([(x0 - .085, .520, z0 + .040), (x0 + .085, .520, z0 + .040)], .0155, C, 12); [(k.ball(.0215, C, x0 + q * .088, .520, z0 + .040, sx=.8, seg=12), k.tube([(x0 + q * .045, .520, z0), (x0 + q * .045, .520, z0 + .030)], .0105, C, 9)) for q in (-1, 1)]
+    k.tube(curve([(x0, .530, z0 + .040), (x0, .800, z0 + .040), (x0, 1.040, z0 + .040), (x0, 1.095, z0 + .062), (x0, 1.105, z0 + .115), (x0, 1.098, z0 + .175)], 4), .0082, C, 9); k.lathe([(.078, 0), (.080, .003), (.078, .007), (.020, .013), (.010, .024)], C, 26, x0, 1.072, z0 + .178); k.tube([(x0, .930, z0), (x0, .930, z0 + .040)], .0065, C, 7)
+    k.ball(.014, C, x0, .800, z0 + .046, seg=10); k.tube([(x0 + .004, .760, z0 + .062), (x0 + .014, .850, z0 + .078)], [.0068, .0085], C, 8)
+    with k.at(x0 + .015, .862, z0 + .082, rx=1.0): k.lathe([(.032, .010), (.034, .006), (.030, -.004), (.012, -.012)][::-1], C, 16)
+    k.tube(curve([(x0 + .004, .760, z0 + .062), (x0 - .035, .600, z0 + .075), (x0 - .055, .360, z0 + .070), (x0 - .010, .265, z0 + .062), (x0 + .030, .380, z0 + .058), (x0 + .012, .505, z0 + .050)], 4), .0042, "#B9BEC3", 6)
+    # a wire basket with shampoo, a loofah on its cord, a stool with soap
+    bx, by, bz = -.120, .600, -.300; k.board(.200, .012, .080, C, bx, by, bz + .044, b=.003, surf="metal"); k.tube([(bx - .100, by + .040, bz + .084), (bx + .100, by + .040, bz + .084)], .0030, C, 5)
+    for i, (dx, r, hh, c, lab, cap) in enumerate(((-.062, .021, .105, "#C9763F", 1, "#F1EDE4"), (-.008, .019, .088, "#6E9A86", 6, "#33302B"), (.046, .023, .072, "#E6DDC8", 7, "#A8784A"))):
+        k.turned([(r * .9, 0), (r, .004), (r, hh * .80), (r * .5, hh * .92), (r * .45, hh)], c, bx + dx, by + .012, bz + .042, 14, finish="varnish"); k.lathe([(r * .55, hh), (r * .55, hh + .016), (0, hh + .017)], cap, 10, bx + dx, by + .012, bz + .042); k.pic(bx + dx, by + .012 + hh * .16, r * 1.5, r * 1.7, f"label{lab}", bz + .042 + r + .001)
+    k.tube(curve([(-.230, .860, -.306), (-.236, .800, -.292), (-.230, .745, -.290)], 3), .0020, "#D9CBA8", 4, "linen"); k.disc_(.012, C, -.230, .865, -.310, 10, t=.012); ball_(k, lambda a, b, c: (-.230 + a * .026 * (1 + .08 * math.sin(b * 9)), .690 + b * .062, -.280 + c * .022), "#D8BE8C", 12, 9, "wool")
+    with k.at(-.175, .051, -.165): k.lathe([(.066, .150), (.070, .154), (.070, .166), (.066, .170), (0, .169)], "#A9784A", 20, surf="timber"); [k.tube([(math.cos(a) * .062, 0, math.sin(a) * .062), (math.cos(a) * .040, .152, math.sin(a) * .040)], [.0075, .0095], "#A9784A", 7, "timber") for a in (.5, .5 + TAU / 3, .5 + 2 * TAU / 3)]; k.softbox(.052, .018, .034, "#D9C6A6", 0, .170, 0, r=.008, puff=.002, n=1, cs=2, surf="painted", ry=.5)
+
+@piece("waschbecken", "bad", at=(-1.2, 0, -.30, math.pi / 2))
+def waschbecken(k):
+    W, n = "#B78A56", 36; B = BRASS; cz = .170
+    for sx in (-1, 1):   # an oak washstand on turned feet
+        for z in (.040, .285): k.leg(sx * .178, z, .190, W, .0165, "turned")
+    k.board(.375, .014, .250, W, 0, .085, .162, b=.004); folded(k, -.085, .099, .170, .130, .150, .072, ["#E4DBC6", "#8CAAB4", "#D8A08A"], 3); basket(k, .150, .170, .070, .095, .099, .165, handles=False)
+    [k.lathe([(.010, -.026), (.026, -.026), (.028, -.022), (.028, .022), (.026, .026), (.010, .026)], "#F0ECE3", 12, .075 + i * .045, .172, .165, "linen", cap=False) for i in range(2)]
+    k.box(.400, .270, .285, W, 0, .188, .160, b=.004, surf="timber", hide="-z+y", vert=False, wob=0)
+    with k.at(0, 0, .3015): k.panel(0, .425, .388, .058, W, .012, kind="slab", surf="timber", knob=("cup", B)); [k.panel(s * .097, .293, .194, .196, W, .012, kind="frame", surf="timber", knob=B, knobx=-s * .36, knoby=.28, rail=.028) for s in (-1, 1)]
+    ring = lambda w, d, y, e, z=cz: [(a, y, b) for a, b in oval(w, d, n, e, 0, z)]
+    with k.having(finish="china"): loft(k, [ring(.432, .330, .462, 9), ring(.440, .338, .470, 9), ring(.440, .338, .536, 9), ring(.434, .332, .546, 8), ring(.424, .322, .549, 7), ring(.330, .232, .548, 2.5, .185), ring(.322, .224, .556, 2.4, .185), ring(.308, .210, .5575, 2.4, .185), ring(.294, .196, .550, 2.3, .185), ring(.262, .170, .512, 2.2, .185), ring(.170, .110, .482, 2.1, .180), ring(.050, .034, .474, 2, .175)], PORC, "painted", 52, cap1=True, wear=[0, .4, 0, .5, .3, 0, .4, .4, .1, 0, 0, 0])
+    k.lathe([(.014, 0), (.013, .003), (.004, .004), (0, .004)], B, 12, 0, .4745, .175, cap=False); k.plaque(0, .580, .436, .066, .014, PORC, b=.005, wob=0)
+    with k.at(0, .549, .048):   # tap with two china handles
+        for s in (-1, 1): k.lathe([(.017, 0), (.015, .006), (.0085, .012), (.0080, .030), (.0120, .034), (.0120, .042)], B, 12, s * .066, 0, 0); [k.tube([(s * .066 - math.cos(a) * .020, .046, -math.sin(a) * .020), (s * .066 + math.cos(a) * .020, .046, math.sin(a) * .020)], [.0052, .0032, .0052], PORC, 6) for a in (.7, .7 + math.pi / 2)]
+        k.lathe([(.018, 0), (.016, .006), (.010, .012)], B, 14); k.tube(curve([(0, .008, 0), (0, .060, 0), (0, .098, .018), (0, .108, .048), (0, .090, .078), (0, .076, .080)], 4), .0082, B, 9)
+    # mirror with a round top, a lamp on each side
+    A = [(math.cos(math.pi * i / 14) * .150, .890 + math.sin(math.pi * i / 14) * .150) for i in range(15)] + [(-.150, .702), (.150, .702)]; ins = lambda f, z: [((x * f), .882 + (y - .882) * (1 - (1 - f) * .85), z) for x, y in A]
+    loft(k, [ins(1.13, .002), ins(1.13, .012), ins(1.10, .018), ins(1.03, .018), ins(1.0, .012)], W, "timber", 40, wear=[0, .4, .4, .3, 0])
+    with k.having(finish="mirror"): M_ = ins(1.005, .0125); k.poly(M_, [(p[0], p[1]) for p in M_], "#DCE6E8", "painted", (0, 0, 1), ao=1)
+    for s in (-1, 1):
+        x = s * .212; k.disc_(.019, B, x, .880, 0, 14, t=.008); k.tube(curve([(x, .880, .006), (x, .872, .036), (x, .888, .056), (x, .908, .058)], 3), .0050, B, 7); k.lathe([(.013, 0), (.018, .006), (.018, .012)], B, 12, x, .906, .058)
+        with k.having(finish="lamp"): k.lathe([(.015, .010), (.028, .024), (.033, .046), (.028, .068), (.015, .082), (0, .087)], "#F6EBD2", 16, x, .906, .058, cap=False)
+    k.light(0, .960, .110, .6)
+    with k.at(-.160, .5495, .105):   # cup with two toothbrushes, soap in its dish
+        k.turned([(.021, 0), (.0225, .003), (.0245, .052), (.0225, .052), (.021, .010)], "#8FB2C2", seg=16)
+        for a, c in ((.45, RED), (2.6, "#5E8A6B")): d = (math.cos(a), math.sin(a)); k.tube([(-d[0] * .012, .006, -d[1] * .012), (d[0] * .016, .070, d[1] * .016), (d[0] * .024, .104, d[1] * .024)], [.0030, .0028, .0034], c, 5); k.box(.009, .017, .009, "#F4F1E8", d[0] * .0245 + .002, .092, d[1] * .0245 + .004, b=.002, rz=-.15)
+    with k.at(.168, .549, .100, ry=.2): k.turned([(.022, 0), (.030, .004), (.034, .011), (.031, .011), (.024, .006), (0, .005)], "#8FB2C2", sx=1.15, sz=.85, seg=16); k.softbox(.040, .014, .025, "#D9B99A", 0, .008, 0, r=.006, puff=.002, n=1, cs=2, surf="painted")
+
+@piece("toilette", "bad", at=(-1.2, 0, .36, math.pi / 2))
+def toilette(k):
+    W, n = "#B07F4C", 28; bowl = lambda w, l, y, z, e=2.2: [(a, y, b) for a, b in oval(w, l, n, e, 0, z)]
+    with k.having(finish="china"):
+        loft(k, [bowl(.190, .300, 0, .185, 2.8), bowl(.196, .306, .006, .185, 2.8), bowl(.186, .296, .022, .185, 2.8), bowl(.142, .235, .070, .175, 2.5), bowl(.146, .240, .120, .185, 2.4), bowl(.205, .315, .185, .235, 2.3), bowl(.252, .352, .235, .260, 2.3), bowl(.262, .360, .252, .262, 2.3), bowl(.258, .356, .262, .262, 2.3), bowl(.200, .270, .262, .272, 2.2), bowl(.180, .250, .240, .272, 2.1), bowl(.120, .170, .200, .270, 2)], PORC, "painted", 70, wear=[0, .4, .2, 0, 0, 0, 0, .3, .4, 0, 0, 0])
+        k.softbox(.322, .300, .118, PORC, 0, .272, .072, r=.024, puff=.003, n=2, cs=2, hide="-z", surf="painted"); k.softbox(.342, .036, .136, PORC, 0, .572, .074, r=.012, puff=.002, n=2, cs=2, hide="-z", surf="painted"); k.box(.200, .030, .120, PORC, 0, .246, .080, b=.008, hide="-z")
+    with k.having(finish="water"): k.poly(bowl(.126, .176, .206, .270, 2), [(p[0], p[2]) for p in bowl(.12, .17, 0, 0)], "#B9D3D3", "painted", (0, 1, 0), ao=.8)
+    def seat(f, y0, y1, hole):   # an oak ring with round edges
+        o = lambda i, y: bowl(.268 - 2 * i, .336 - 2 * i, y, .272, 2.25); q = lambda i, y: bowl(.160 + 2 * i, .220 + 2 * i, y, .276, 2.1); loft(k, [o(.004, y0), o(0, y0 + .005), o(0, y1 - .006), o(.005, y1), *([q(.006, y1), q(0, y1 - .005), q(0, y0)] if hole else [])], W, "timber", 60, cap1=not hole, wear=[0, .4, .3, .3, .2, .3, 0][:7 if hole else 4])
+    seat(1, .264, .282, True)
+    with k.at(0, .284, .134, rx=-1.66), k.at(0, 0, -.106): seat(1, -.006, .010, False)   # the lid leans on the cistern
+    for s in (-1, 1): k.tube([(s * .050 - .012, .282, .122), (s * .050 + .012, .282, .122)], .0085, BRASS, 8)
+    k.lathe([(.026, 0), (.026, .005), (.020, .008), (.018, .006), (0, .006)], BRASS, 16, -.075, .608, .074, cap=False)
+    with k.at(.070, .608, .072): t = k.pottery(0, 0, 0, .030, .046, "#7FA0AE", "painted", finish="china"); [k.leafblade((math.cos(i * 2.4) * .006, t, math.sin(i * 2.4) * .006), (math.cos(i * 2.4) * .8, .75 + .4 * (i % 3), math.sin(i * 2.4) * .8), .050, .020, mixc("#6E9468", "#A8B98A", (i % 4) / 4), bend=.3, fold=.35, n=3) for i in range(14)]
+    # paper roll on an oak holder, brush, a basket with something to read
+    with k.at(-.300, .450, 0): k.plaque(0, .045, .150, .030, .012, W, b=.004, surf="timber", vert=False); [k.box(.010, .064, .060, W, s * .066, -.012, .036, b=.003, surf="timber") for s in (-1, 1)]; k.tube([(-.064, 0, .048), (.064, 0, .048)], .0060, W, 7, "timber")
+    with k.at(-.300, .450, .048, rz=math.pi / 2): k.lathe([(.014, -.050), (.041, -.050), (.043, -.047), (.043, .047), (.041, .050), (.014, .050)], "#F2EEE6", 20, surf="linen", cap=False)
+    k.sheet_([[(-.300 + (j / 2 - .5) * .098, .450 + y, .048 + z) for j in range(3)] for y, z in ((-.120, .038), (-.080, .043), (-.040, .0445), (0, .0445))], "#F2EEE6", "linen", two=True, angle=89)
+    with k.at(-.205, 0, .075): k.turned([(.040, 0), (.044, .004), (.046, .060), (.040, .100), (.024, .110), (.024, .114)], "#7FA0AE", seg=18); k.tube([(0, .110, 0), (0, .220, 0)], [.0055, .0045], W, 7, "timber"); k.ball(.010, W, 0, .226, 0, sy=1.2, seg=8, surf="timber")
+    with k.at(.240, 0, .110, ry=.10): basket(k, .150, .200, .110, handles=False); [k.box(.110, .006, .150, c, .004 * i, .078 + .012 * i, .010, b=.001, rz=.10 + .06 * i, ry=.1 * i) for i, c in enumerate(("#8C6B45", "#4C6E7E"))]
+    with k.at(.248, .118, .118, ry=.35, rx=-math.pi / 2 + .12, rz=.12): k.pic(0, -.080, .112, .158, "mag0")
+
+@piece("waschmaschine", "bad", at=(-.95, 0, -.79, 0))
+def waschmaschine(k):
+    W, F = "#EFEBE1", .205; w, h = .420, .500
+    [k.leg(s * .160, .150, .014, "#33353A", .014, "bun") for s in (-1, 1)]
+    n = 32; sq = lambda i, z, r=.024: [(a, .262 + b, z) for a, b in rrect(w - 2 * i, .470 - 2 * i, r, 5, 4)]
+    def match(R, r, z, cy=.208): return [(math.cos(a) * r, cy + math.sin(a) * r, z) for a in (math.atan2(y - cy, x) for x, y, _ in R)]
+    with k.having(finish="china"):
+        O = sq(0, 0); front = sq(.010, F); loft(k, [sq(0, -.205), sq(0, F - .010), sq(.003, F - .003), front, match(front, .150, F), match(front, .143, F - .012)], W, "painted", 40, wear=[0, .3, .5, .3, 0, 0])
+        k.box(w - .02, .012, .40, W, 0, .490, -.004, b=.005)
+    ring = lambda r, z: [(math.cos(TAU * i / n) * r, .208 + math.sin(TAU * i / n) * r, z) for i in range(n)]
+    loft(k, [ring(.143, F - .012), ring(.146, F + .010), ring(.138, F + .020), ring(.120, F + .022), ring(.112, F + .014), ring(.108, F - .006)], CHROME, "metal", 50); loft(k, [ring(.108, F - .006), ring(.104, F - .030), ring(.110, F - .090)], "#5A5E63", "metal", 60); k.poly(ring(.110, F - .090), [(p[0], p[1]) for p in ring(.11, 0)], "#3B3E42", "metal", (0, 0, 1), ao=.4)
+    for x, y, r, c in ((-.045, .150, .050, "#A5463B"), (.035, .142, .046, "#C99A3F"), (.070, .190, .034, "#5E8090"), (-.005, .185, .042, "#E4DBC6"), (-.072, .200, .030, "#6E8F5B")): k.ball(r, c, x, y, F - .050, sy=.8, sz=.8, seg=11, surf="jersey", rough=.22, seed=round(r * 1000))
+    with k.having(solid=False, finish="glass", ao=1): loft(k, [ring(r, F + z) for r, z in ((.112, .015), (.095, .023), (.060, .031), (.022, .034))], "#C9D8DC", "glass", 80, cap1=True)
+    k.box(.018, .058, .018, CHROME, .136, .180, F + .016, b=.005, surf="metal"); k.tube([(-.140, .188, F + .008), (-.140, .228, F + .008)], .008, CHROME, 8)
+    # the panel: drawer for the powder, dial, display
+    k.plaque(0, .452, w - .024, .074, .006, "#DAD5C8", z=F, b=.003, wob=0); k.plaque(-.134, .452, .112, .056, .010, W, z=F + .001, b=.003, wob=0); k.plaque(-.134, .436, .070, .010, .004, "#C2BDB0", z=F + .010, b=.002, wob=0)
+    with k.at(.010, .452, F + .006, rx=math.pi / 2): k.lathe([(.029, 0), (.029, .003), (.024, .005), (.022, .020), (.019, .023), (0, .0235)], CHROME, 20, cap=False); k.box(.004, .003, .018, "#33353A", 0, .0225, -.008, b=0)
+    k.pic(.110, .436, .104, .034, "panel:wash", F + .0068); [k.disc_(.0055, ("#6E8F5B", "#C2BDB0", "#C2BDB0")[i], .078 + i * .026, .427, F + .006, 8, t=.003) for i in range(3)]
+    k.plaque(.130, .052, .090, .048, .004, W, z=F, b=.002, wob=0); k.tube([(.112, .052, F + .005), (.148, .052, F + .005)], .0022, "#B9B4A6", 5)
+    folded(k, -.090, .502, -.010, .190, .230, .096, ["#8CAAB4", "#E4DBC6", "#D8A08A", "#E4DBC6"], 4, .06)   # what is clean lies on top
+    with k.at(.120, .502, -.030, ry=-.2):
+        k.softbox(.092, .130, .058, "#5F8CA0", r=.016, puff=.003, surf="painted", n=1, cs=2, hide="-y"); k.lathe([(.020, .128), (.022, .134), (.022, .156), (.018, .160)], "#E9E2D2", 14, -.018, 0, 0); k.tube(curve([(.020, .124, 0), (.044, .150, 0), (.058, .110, 0), (.044, .070, 0)], 3), .0075, "#5F8CA0", 7); k.pic(0, .030, .062, .062, "label2", .0325)
+    with k.at(.360, 0, .100):   # the basket, full of washing
+        basket(k, .260, .230, .190, color="#C2A06C", flare=1.22, e=2.2)
+        for x, y, z, r, c in ((-.045, .185, .020, .062, "#E9E2D2"), (.050, .180, .035, .056, "#8CAAB4"), (.012, .200, -.035, .060, "#D8A08A"), (.000, .222, .030, .044, "#C99A3F")): k.ball(r, c, x, y, z, sy=.62, seg=13, surf="jersey", rough=.30, seed=round(r * 999 + x * 100))
+        P = [[((j / 6 - .5) * .075 + .050 + .004 * math.sin(i + j), y, z + .004 * math.sin(j * 1.9 + i * .6)) for j in range(7)] for i, (y, z) in enumerate(((.085, .131), (.120, .134), (.155, .137), (.186, .139), (.203, .130), (.208, .108), (.206, .070)))]; stripedcloth(k, P, [(0, 1, "#F1EDE4"), (1, 2, RED), (2, 6, "#F1EDE4")], "jersey")
+
+@piece("handtuch", "bad", at=(-.30, 0, -1.0, 0))
+def handtuch(k):
+    C, S = "#C76A55", "#EFE4CF"; n, m = 20, 18; P = []
+    for i in range(m + 1):   # it hangs from its loop on the hook and falls in soft folds
+        v = 1 - i / m; g = .16 + .84 * min(1, v * 1.7) ** .55; row = []
+        for j in range(n + 1):
+            u = j / n * 2 - 1; f = math.sin(u * 2.4 * math.pi + .8 + .8 * math.sin(v * 2.6)); d = .5 + .5 * math.cos(u * math.pi); row.append((u * .130 * g + .010 * math.sin(v * 3) * v, .880 - v * .450 * (1 - .035 * u * u * (1 - v)) - .050 * abs(u) ** 1.5 * (1 - v) * min(1, v * 9) - .010 * (u > .2) * v, .020 + .034 * (1 - v) + (.014 + .010 * v) * (1 + f) * (.45 + .55 * min(1, v * 3)) + .012 * d * (1 - v)))
+        P.append(row)
+    stripedcloth(k, P, [(0, 1, C), (1, 2, S), (2, 3, C), (3, 5, S), (5, 6, C), (6, 7, S), (7, 13, C), (13, 14, S), (14, 18, C)], "pile", hem=C)
+    k.fringe(P[0], [(0, -1, .1)] * (n + 1), .016, S); k.tube(curve([(-.014, .872, .060), (-.006, .898, .068), (.006, .898, .068), (.014, .872, .060)], 3), .0026, S, 5, "linen")
+
+@piece("badematte", "bad", at=(.62, 0, -.20, 0), flat=True)
+def badematte(k):
+    C, D = "#7FA6B5", "#E6E1D3"; r = lambda i, y: [(a, y, -b) for a, b in rrect(.56 - 2 * i, .32 - 2 * i, max(.012, .042 - i * .5), 5, 4)]
+    with k.having(solid=False):
+        loft(k, [r(.002, 0), r(0, .006), r(.006, .013), r(.022, .0145)], C, "pile", 80); loft(k, [r(.022, .0145), r(.030, .0155), r(.046, .0155), r(.054, .0145)], D, "pile", 80); loft(k, [r(.054, .0145), r(.090, .0150), r(.130, .0150)], C, "pile", 80, cap1=True)
+        for i in range(6):   # tufted dots
+            for j in range(3): x, z = (i - 2.5) * .076 + (.0 if j != 1 else .0), (j - 1) * .072; k.lathe([(.0205, .0140), (.0195, .0195), (.0110, .0225), (0, .0232)], D, 12, x, 0, z, "pile", cap=False)
+    k.cord([(p[0], .008, p[2]) for p in r(.001, 0)], .0040, tone(C, .82), "linen", 4)
+
+@piece("badeente", "bad", at=(.64, 0, -.74, 0), on=.30)
+def badeente(k):
+    def duck(x, z, s, ry, scarf=None):
+        Y, O = "#E3B93C", "#D07F31"
+        with k.at(x, .300, z, ry=ry, s=s), k.having(finish="varnish"):   # it looks along +x
+            def body(a, b, c): t = max(0, -a - .25); return (a * .066, .030 + b * (.034 if b < 0 else .032) + .052 * t ** 1.4 - (.010 * max(0, a) if b > 0 else 0), c * .049 * (1 - .55 * t))
+            ball_(k, body, Y, 20, 11); ball_(k, lambda a, b, c: (.030 + a * .036, .092 + b * .035, c * .034), Y, 18, 11)
+            ball_(k, lambda a, b, c: (.068 + a * .016 * (1 - .15 * abs(c)), .087 + b * .0052 + .003 * max(0, a), c * .0155), O, 12, 7); ball_(k, lambda a, b, c: (.066 + a * .013, .081 + b * .0040, c * .0125), tone(O, .82), 10, 6)
+            for q in (-1, 1):
+                ball_(k, lambda a, b, c: (-.012 + a * .036, .040 + b * .021 + .014 * max(0, -a) ** 1.5, q * (.0405 + .009 * abs(c) * (1 if c * q > 0 else .2) - .010 * max(0, -a) ** 2)), tone(Y, .95), 12, 8)
+                k.ball(.0078, "#F7F4EC", .049, .103, q * .0205, seg=9); k.ball(.0050, "#2B2622", .0535, .104, q * .0232, seg=8)
+            if scarf: k.tube([(.022 + math.cos(TAU * i / 12) * .029, .063 + .002 * math.sin(i), math.sin(TAU * i / 12) * .028) for i in range(13)], .0062, scarf, 6, "linen", closed=True)
+    duck(-.14, -.02, 1, -.75, RED); duck(.08, .06, .68, -2.0 + 1.6)
