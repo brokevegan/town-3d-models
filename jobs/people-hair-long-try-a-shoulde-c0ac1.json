@@ -1,0 +1,14 @@
+{
+ "id": "1798048925",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "try",
+  "a",
+  "shoulder",
+  "long",
+  "braids",
+  "messybun",
+  "pigtails",
+  "q=0,1,2"
+ ]
+}
