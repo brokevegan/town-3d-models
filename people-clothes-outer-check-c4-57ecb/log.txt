@@ -1,0 +1,187 @@
+jacket:cardigan
+      3196/890/288/144
+      
+      L0 top:shirt: 0.110 at -0.33,3.45,0.35 (15 points, heavy sit; 12 of 12)
+      L0 bottom:jeans: 0.110 at 0.63,2.89,0.02 (16 points, woman sit; 10 of 12)
+      L1 top:shirt: 0.100 at 0.04,3.50,0.48 (5 points, woman idle; 12 of 12)
+      L1 bottom:jeans: 0.107 at -0.15,3.04,0.30 (7 points, child sit; 11 of 12)
+      L2 top:shirt: 0.109 at 0.42,3.86,-0.21 (16 points, heavy walk@0.35; 12 of 12)
+      L2 bottom:jeans: 0.109 at -0.14,3.04,0.30 (6 points, child sit; 12 of 12)
+jacket:longcardigan
+      3196/876/248/176
+      
+      L0 top:shirt: 0.108 at 0.42,3.44,-0.20 (4 points, child sit; 12 of 12)
+      L0 bottom:jeans: 0.099 at -0.19,3.13,0.33 (30 points, heavy sit; 8 of 12)
+      L1 top:shirt: 0.109 at 0.04,4.02,0.48 (2 points, child walk@0.1; 9 of 12)
+      L1 bottom:jeans: 0.107 at -0.36,2.66,0.38 (6 points, heavy sit; 10 of 12)
+      L2 top:shirt: 0.110 at -0.49,3.86,0.31 (19 points, heavy idle; 12 of 12)
+      L2 bottom:jeans: 0.109 at -0.12,2.90,0.27 (13 points, woman sit; 12 of 12)
+jacket:blazer
+      2898/794/232/180
+      
+      L0 top:shirt: 0.107 at 0.02,4.07,0.47 (10 points, heavy walk@0.35; 12 of 12)
+      L0 bottom:jeans: 0.108 at -0.24,2.78,0.34 (21 points, heavy sit; 8 of 12)
+      L1 top:shirt: 0.109 at -0.58,4.42,-0.23 (3 points, heavy idle; 11 of 12)
+      L1 bottom:jeans: 0.093 at 0.61,3.20,0.03 (8 points, woman sit; 11 of 12)
+      L2 top:shirt: 0.105 at 0.52,4.30,-0.27 (18 points, heavy walk@0.35; 12 of 12)
+      L2 bottom:jeans: 0.107 at -0.61,3.20,0.03 (6 points, heavy sit; 12 of 12)
+jacket:denim
+      3713/974/224/168
+      OVER
+      L0 top:shirt: 0.103 at -0.16,4.50,-0.34 (2 points, child sit; 12 of 12)
+      L0 bottom:jeans: 0.101 at -0.32,3.05,0.34 (25 points, heavy sit; 9 of 12)
+      L1 top:shirt: 0.107 at 0.04,3.50,0.48 (2 points, heavy idle; 12 of 12)
+      L1 bottom:jeans: 0.110 at 0.48,3.04,0.31 (4 points, heavy sit; 9 of 12)
+      L2 top:shirt: 0.108 at -0.49,3.86,0.31 (19 points, heavy idle; 12 of 12)
+      L2 bottom:jeans: 0.109 at 0.27,3.20,-0.44 (6 points, child sit; 12 of 12)
+jacket:leather
+      3070/870/216/180
+      
+      L0 top:shirt: 0.110 at -0.01,3.56,0.47 (12 points, heavy walk@0.1; 12 of 12)
+      L0 bottom:jeans: 0.104 at -0.32,3.13,0.34 (23 points, heavy sit; 9 of 12)
+      L1 top:shirt: 0.109 at -0.58,4.42,-0.23 (5 points, heavy idle; 11 of 12)
+      L1 bottom:jeans: 0.108 at -0.15,3.04,0.30 (10 points, woman sit; 9 of 12)
+      L2 top:shirt: 0.109 at -0.49,3.86,0.31 (20 points, heavy idle; 12 of 12)
+      L2 bottom:jeans: 0.102 at -0.02,3.20,-0.34 (4 points, woman sit; 12 of 12)
+jacket:bomber
+      2954/732/256/168
+      
+      L0 top:shirt: 0.106 at -0.16,4.50,-0.34 (6 points, child sit; 12 of 12)
+      L0 bottom:jeans: 0.109 at 0.32,3.13,0.34 (15 points, woman sit; 10 of 12)
+      L1 top:shirt: 0.102 at -0.60,4.40,0.19 (1 points, heavy walk@0.1; 8 of 12)
+      L1 bottom:jeans: 0.110 at 0.64,2.90,0.03 (9 points, woman sit; 10 of 12)
+      L2 top:shirt: 0.109 at -0.54,3.86,0.03 (14 points, heavy walk@0.35; 12 of 12)
+      L2 bottom:jeans: 0.106 at 0.14,3.04,0.30 (7 points, child sit; 10 of 12)
+jacket:puffer
+      3384/1006/272/180
+      OVER
+      L0 top:shirt: 0.110 at -0.32,4.51,-0.36 (5 points, child walk@0.1; 12 of 12)
+      L0 bottom:jeans: 0.099 at 0.60,2.89,0.17 (12 points, woman sit; 5 of 12)
+      L1 top:shirt: 0.078 at 0.58,4.42,-0.23 (2 points, woman idle; 9 of 12)
+      L1 bottom:jeans: 0.105 at -0.15,3.04,0.30 (5 points, child sit; 3 of 12)
+      L2 top:shirt: 0.109 at -0.42,3.86,-0.21 (11 points, heavy sit; 12 of 12)
+      L2 bottom:jeans: 0.107 at -0.27,3.20,-0.44 (8 points, child sit; 10 of 12)
+jacket:raincoat
+      2955/809/240/180
+      
+      L0 top:shirt: 0.109 at -0.16,4.50,-0.34 (6 points, child walk@0.35; 12 of 12)
+      L0 bottom:jeans: 0.100 at -0.31,2.97,0.34 (20 points, heavy sit; 5 of 12)
+      L1 top:shirt: 0.110 at 0.04,3.50,0.48 (6 points, heavy idle; 12 of 12)
+      L1 bottom:jeans: 0.109 at -0.01,3.20,-0.33 (9 points, child sit; 10 of 12)
+      L2 top:shirt: 0.109 at 0.52,4.30,-0.27 (13 points, heavy sit; 12 of 12)
+      L2 bottom:jeans: 0.105 at 0.48,3.04,0.31 (5 points, heavy sit; 10 of 12)
+jacket:coat
+      3352/882/264/168
+      
+      L0 top:shirt: 0.110 at 0.01,3.59,0.47 (16 points, heavy idle; 12 of 12)
+      L0 bottom:jeans: 0.109 at 0.60,2.89,0.17 (13 points, child sit; 5 of 12)
+      L1 top:shirt: 0.081 at -0.58,4.28,0.03 (3 points, heavy idle; 7 of 12)
+      L1 bottom:jeans: 0.101 at -0.01,3.20,-0.33 (7 points, child sit; 10 of 12)
+      L2 top:shirt: 0.109 at -0.54,3.86,0.03 (11 points, heavy walk@0.35; 12 of 12)
+      L2 bottom:jeans: 0.109 at 0.60,2.50,0.20 (6 points, heavy sit; 12 of 12)
+jacket:waistcoat
+      1657/591/64/48
+      
+      L0 top:shirt: 0.110 at 1.64,3.65,-0.06 (135 points, child idle; 12 of 12)
+      L0 bottom:jeans: 0.108 at -0.59,2.97,0.18 (21 points, heavy sit; 7 of 12)
+      L1 top:shirt: 0.108 at 1.57,3.43,-0.01 (24 points, heavy idle; 12 of 12)
+      L1 bottom:jeans: 0.096 at 0.15,3.04,0.30 (6 points, child sit; 7 of 12)
+      L2 top:shirt: 0.110 at -1.54,3.43,-0.02 (28 points, woman idle; 12 of 12)
+      L2 bottom:jeans: 0.101 at 0.14,3.04,0.30 (3 points, child sit; 11 of 12)
+jacket:puffervest
+      1716/580/112/88
+      
+      L0 top:shirt: 0.110 at 1.43,3.59,0.13 (201 points, child idle; 12 of 12)
+      L0 bottom:jeans: 0.102 at -0.63,2.89,0.02 (5 points, woman sit; 9 of 12)
+      L1 top:shirt: 0.110 at -1.55,3.44,-0.01 (19 points, heavy idle; 12 of 12)
+      L1 bottom:jeans: 0.109 at 0.15,3.04,0.30 (4 points, child sit; 10 of 12)
+      L2 top:shirt: 0.109 at -1.76,3.57,-0.01 (20 points, child walk@0.35; 12 of 12)
+      L2 bottom:jeans: 0.105 at 0.64,2.90,0.03 (3 points, woman sit; 10 of 12)
+jacket:fleece
+      2644/690/224/168
+      
+      L0 top:shirt: 0.093 at -0.61,4.35,0.01 (9 points, heavy sit; 12 of 12)
+      L0 bottom:jeans: 0.108 at 0.63,2.89,0.02 (14 points, woman sit; 11 of 12)
+      L1 top:shirt: 0.103 at -0.60,4.40,0.19 (3 points, heavy walk@0.1; 12 of 12)
+      L1 bottom:jeans: 0.088 at 0.64,2.90,0.03 (7 points, woman sit; 10 of 12)
+      L2 top:shirt: 0.108 at -0.52,4.30,-0.27 (20 points, heavy idle; 12 of 12)
+      L2 bottom:jeans: 0.106 at -0.02,3.20,-0.34 (8 points, child sit; 12 of 12)
+jacket:uniform
+      3424/1032/252/0
+      OVER
+      L0 top:shirt: 0.109 at -0.42,3.44,-0.20 (6 points, child sit; 12 of 12)
+      L0 bottom:jeans: 0.109 at 0.60,2.89,0.17 (13 points, woman sit; 3 of 12)
+      L1 top:shirt: 0.109 at -0.58,4.42,-0.23 (5 points, heavy idle; 10 of 12)
+      L1 bottom:jeans: 0.107 at -0.15,3.04,0.30 (4 points, child sit; 7 of 12)
+      L2 top:shirt: 0.109 at -0.20,3.46,-0.32 (20 points, child sit; 12 of 12)
+      L2 bottom:jeans: 0.110 at 0.00,2.90,0.35 (7 points, child sit; 11 of 12)
+      L3 FAILED           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 92, in paint |     c = np.mean([s.m.v[i] for i in f], axis=0); ar = s.m.a[k][2][:3] == "arm"; v = along(c) if ar else float(np.mean([s.y[i] for i in f])); r = fn(ar, math.atan2(c[0], c[2] + .02), v) |                                                                                                                       ~~~^^^ | IndexError: index 107 is out of bounds for axis 0 with size 107
+jacket:labcoat
+      2922/810/248/180
+      
+      L0 top:shirt: 0.109 at -0.50,3.44,0.16 (3 points, child idle; 12 of 12)
+      L0 bottom:jeans: 0.107 at 0.60,2.89,0.17 (24 points, heavy sit; 7 of 12)
+      L1 top:shirt: 0.107 at 0.04,4.02,0.48 (3 points, child idle; 12 of 12)
+      L1 bottom:jeans: 0.091 at 0.36,1.16,-0.36 (8 points, woman sit; 11 of 12)
+      L2 top:shirt: 0.099 at -0.42,3.86,-0.21 (11 points, heavy sit; 12 of 12)
+      L2 bottom:jeans: 0.103 at 0.14,3.04,0.30 (7 points, child sit; 11 of 12)
+jacket:smock
+      2496/694/271/168
+      
+      L0 top:shirt: 0.106 at -0.16,4.50,-0.34 (7 points, child walk@0.35; 12 of 12)
+      L0 bottom:jeans: 0.105 at -0.31,2.97,0.34 (11 points, woman sit; 3 of 12)
+      L1 top:shirt: 0.092 at -0.60,4.40,0.19 (4 points, heavy walk@0.1; 12 of 12)
+      L1 bottom:jeans: 0.071 at 0.27,3.20,-0.44 (7 points, child sit; 6 of 12)
+      L2 top:shirt: 0.106 at -0.52,4.30,-0.27 (13 points, heavy idle; 12 of 12)
+      L2 bottom:jeans: 0.107 at -0.14,3.04,0.30 (1 points, child sit; 3 of 12)
+jacket:hivis
+      1896/754/160/80
+      
+      L0 top:shirt: 0.110 at 0.72,4.50,0.19 (26 points, woman sit; 12 of 12)
+      L0 bottom:jeans: 0.107 at -0.32,3.05,0.34 (23 points, heavy sit; 9 of 12)
+      L1 top:shirt: 0.108 at -0.86,4.12,-0.01 (21 points, heavy idle; 12 of 12)
+      L1 bottom:jeans: 0.102 at -0.19,3.20,0.36 (4 points, heavy sit; 3 of 12)
+      L2 top:shirt: 0.109 at -1.68,3.33,-0.02 (23 points, child walk@0.35; 12 of 12)
+      L2 bottom:jeans: 0.108 at -0.49,2.90,0.31 (5 points, child sit; 8 of 12)
+jacket:robe
+      3636/1008/352/188
+      OVER
+      L0 top:shirt: 0.110 at -0.16,4.50,-0.34 (4 points, child walk@0.1; 12 of 12)
+      L0 bottom:jeans: 0.102 at -0.31,2.97,0.34 (18 points, heavy sit; 4 of 12)
+      L1 top:shirt: 0.108 at 0.04,4.25,0.46 (1 points, child idle; 9 of 12)
+      L1 bottom:jeans: 0.108 at -0.52,3.20,-0.27 (17 points, child sit; 10 of 12)
+      L2 top:shirt: 0.108 at 0.57,3.46,0.03 (6 points, child sit; 12 of 12)
+      L2 bottom:jeans: 0.105 at -0.27,3.20,-0.44 (7 points, woman idle; 11 of 12)
+jacket:apron
+      1426/564/204/32
+      
+      L0 top:shirt: 0.110 at -1.58,3.45,0.08 (72 points, child idle; 12 of 12)
+      L0 bottom:jeans: 0.110 at 0.62,2.78,0.13 (27 points, heavy sit; 3 of 12)
+      L1 top:shirt: 0.109 at 1.72,3.45,-0.13 (32 points, child sit; 12 of 12)
+      L1 bottom:jeans: 0.094 at 0.15,3.04,0.30 (6 points, child sit; 9 of 12)
+      L2 top:shirt: 0.109 at -1.56,3.42,-0.01 (14 points, heavy sit; 11 of 12)
+      L2 bottom:jeans: 0.062 at -0.36,2.50,0.37 (4 points, heavy sit; 3 of 12)
+jacket:halfapron
+      1928/508/164/48
+      
+      L0 top:shirt: 0.110 at -1.69,3.59,-0.06 (88 points, woman walk@0.35; 12 of 12)
+      L0 bottom:jeans: 0.109 at 0.02,3.41,0.42 (23 points, heavy sit; 6 of 12)
+      L1 top:shirt: 0.109 at 1.87,3.47,-0.01 (22 points, woman idle; 12 of 12)
+      L1 bottom:jeans: 0.106 at 0.49,2.90,0.31 (13 points, child sit; 9 of 12)
+      L2 top:shirt: 0.108 at 1.69,3.34,-0.04 (16 points, woman idle; 12 of 12)
+      L2 bottom:jeans: 0.109 at 0.36,2.50,0.37 (17 points, woman sit; 11 of 12)
+neck:scarf  530/176/68/0  
+neck:knitscarf  548/194/84/0  OVER
+neck:neckerchief  504/200/68/0  
+neck:bowtie  298/156/52/0  
+neck:tie  126/64/32/0  
+neck:lanyard  282/144/68/0  
+neck:whistle  304/150/74/0  
+neck:stethoscope  580/199/61/0  
+neck:headphones_neck  592/244/80/0  
+neck:shawl  555/156/40/0  
+neck:tape  224/90/36/0  
+time 257.2
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
