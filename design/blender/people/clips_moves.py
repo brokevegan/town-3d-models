@@ -397,7 +397,7 @@ def look(P, names, o):
     n = int(o.get("n", 8)); who = o.get("who", "man").split(","); turns = [float(x) for x in o.get("turn", "90").split(",")]; px = int(o.get("px", 150)); cw, ch = float(o.get("cw", 3.3)), float(o.get("ch", 7.8)); t0, t1 = float(o.get("from", 0)), float(o.get("to", 1)); el = math.radians(float(o.get("up", 5))); rows = [(c, w, r) for c in names for w in who for r in turns]; lab = []
     lin = lambda h: [(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]; V, F, C = [], [], []; base_ = 0
     for ri, (c, w, r) in enumerate(rows):
-        at = baked(c)[0]; loop = CLIPS[c]["loop"]; S = P.shape(w); skin, hc, top, bot, sho, sty = DRESS[w]; col = {"skin": skin, "eye": "#F4F0EA", "top": top, "top2": top, "bottom": bot, "bottom2": bot, "shoes": sho, "shoes2": sho, "sole": "#EFE8DA", "button": "#EFE9DC", "white": "#FBF8F1", "gold": "#E8B437", "hair": hc}; R = ry(math.radians(-r)); hh = [sty] + [x for x in P.hair if ":" in x]
+        at = baked(c)[0]; loop = CLIPS[c]["loop"]; S = P.shape(w); skin, hc, top, bot, sho, sty = DRESS[w]; col = {"skin": skin, "eye": "#F4F0EA", "top": top, "top2": top, "bottom": bot, "bottom2": bot, "shoes": sho, "shoes2": sho, "sole": "#EFE8DA", "button": "#EFE9DC", "white": "#FBF8F1", "gold": "#E8B437", "hair": hc}; R = ry(math.radians(-r)); hh = [sty] + [x for x in P.hair if x in o.get("beard", "").split(",")]
         for k in range(n):
             ph = t0 + (t1 - t0) * (k / n if loop and t1 - t0 >= 1 else k / max(1, n - 1)); G, X = P.bones(w, *at(ph)); D = [(P.skin(w, G, X, S["P"], P.body.w), P.body)] + [(P.skin(w, G, X, S["H"][h], P.hair[h].w), P.hair[h]) for h in hh]
             for pts, m in D:

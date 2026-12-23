@@ -104,7 +104,11 @@ class Long(Hair):
     def out(s, p): return unit(V3(p[0], (p[1] - s.B.SC[1]) * smooth(-.15, .20, p[1] - s.B.SC[1]), p[2] - lerp(AX, s.B.SC[2], smooth(-.1, .2, p[1] - s.B.SC[1]))))
     def wt(s, p, sway=0.0):
         """What lies on the shoulders stays there when the head turns; `sway`: the part that swings after the head."""
-        y = p[1] - CHIN; k = .70 * smooth(.02, -.36, y) + .25 * smooth(-.28, -.80, y); n = k * .45 * smooth(-.75, -.30, y); t = sway * smooth(.02, -.50, y); w = np.round(np.array([k, n, t]) * 32) / 32; k, n, t = w; return W(head=(1 - k) * (1 - t), neck=n * (1 - t), chest=(k - n) * (1 - t), tail=t)
+        y = p[1] - CHIN; k = .70 * smooth(.02, -.36, y) + .25 * smooth(-.28, -.80, y); n = k * .45 * smooth(-.75, -.30, y); t = sway * smooth(.02, -.50, y); w = np.round(np.array([k, n, t]) * 32) / 32; k, n, t = w; w = W(head=(1 - k) * (1 - t), neck=n * (1 - t), chest=(k - n) * (1 - t), tail=t)
+        if -.20 < y < .62:      # close to the nape the hair bends with the skin below it, else the skin comes through when the head tilts back
+            a = smooth(.15, .06, s.B.near(p, ("head", "neck"))[2]) * smooth(.62, .42, y) * smooth(-.20, -.05, y)
+            if a > .02: w = lerp(w, s.B.weights(p, ("head", "neck")), a); w = np.round(w * 32) / 32; w[np.argmax(w)] += 1 - w.sum()
+        return w
     def pt(s, p, n, w=None, at=None):
         """at: the place on the hair or head this point goes with when body and face change shape (s.on: one place for everything that follows, such as a bun)."""
         s.N.append(unit(n)); i = s.m.vert(p, s.wt(p, .22) if w is None else w(p) if callable(w) else w); s.hold[i] = s.on if s.on is not None else p if at is None else at; return i
