@@ -1,0 +1,16 @@
+hoe triangles 402 before the cut 402 colours 4 size cm [ 17.  146.1  14. ]
+brief triangles 506 before the cut 506 colours 7 size cm [21.  14.5  2.3]
+tomate triangles 1285 before the cut 1285 colours 6 size cm [27.3 31.6 26.4]
+tray triangles 1862 before the cut 1862 colours 6 size cm [47.6  7.2 29.6]
+00:05.713  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-look.jpg'
+picture design/blender/people/out/props-look.jpg
+00:34.361  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-worn.jpg'
+picture design/blender/people/out/props-worn.jpg
+FAULT hoe                deepest in the body 0.592 (woman walk 0.33 at height 5.0), lowest point 0.97 (kid walk 0.00)
+ok    brief              deepest in the body 0.000 (), lowest point 3.25 (kid walk 0.00)
+FAULT tomate             deepest in the body 0.422 (woman walk 0.50 at height 2.5), lowest point 0.89 (kid walk 0.50)
+FAULT tray               deepest in the body 0.507 (kid idle 0.10 at height 3.3), lowest point 2.85 (kid walk 0.50)
+faults: 3 of 4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
