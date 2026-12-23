@@ -27,7 +27,7 @@ def idle(t):
 
 # ---------- walking and running ----------
 HEEL, BALL = V3(0, -.27, -.24), V3(0, -.245, .40)  # from the ankle joint
-def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.150, bob=.038, ahead=.44, bobph=.0, yaw=.13, roll=.050, sway=.050, lean=.035, sw=.42, flex=(.28, .18), ab=.085, twist=.13, strike=-.30, push=.74, headb=.6, toe=.11, bounce=0, cl=0, arms=None, knee=0):
+def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.130, bob=.060, ahead=.42, bobph=.0, yaw=.13, roll=.050, sway=.050, lean=.035, sw=.42, flex=(.28, .18), ab=.085, twist=.13, strike=-.30, push=.74, headb=.6, toe=.11, bounce=0, cl=0, arms=None, knee=0):
     out = {}; travel = v * T
     def foot(ph):
         ph %= 1; z0 = travel * stance * ahead
@@ -55,7 +55,7 @@ def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.150, bob=.038, ahead=.4
         out["arm" + s] = hang(sw * a * (1 if a < 0 else .82) + .02, ab + .02 * abs(a), flex[0] + flex[1] * el, .34, wrist=(.12 - .16 * wr, 0, 0), curl=(.40, .46, .3), clav=(cl + .02 * mid, .10 * a))
     if arms: out.update(arms(t))
     return out
-WALK_V, WALK_T = 4.20, 1.12      # 1.79 steps a second; one cycle is two steps
+WALK_V, WALK_T = 4.00, 1.12      # 1.79 steps a second; one cycle is two steps
 @clip("walk", WALK_T, fps=30, v=WALK_V)
 def walk(t):
     """Example of a moving clip: v is the speed in body units per second at which the feet stand still on the ground."""
