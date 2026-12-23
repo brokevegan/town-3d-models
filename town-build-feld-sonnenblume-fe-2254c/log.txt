@@ -1,0 +1,9 @@
+  feld-sonnenblume triangles near/middle/far [[1264, 220, 2], [2292, 580, 70], [4292, 1312, 62], [4002, 1418, 122]]  near 62 KB, rest 27 KB, height 1.043, 1 s
+  feld-kuerbis     triangles near/middle/far [[1520, 344, 2], [1744, 398, 38], [4014, 1430, 138], [4067, 1771, 184]]  near 64 KB, rest 29 KB, height 0.346, 1 s
+  feld-erdbeere    triangles near/middle/far [[1678, 244, 2], [1654, 302, 32], [2010, 364, 32], [4056, 832, 30]]  near 41 KB, rest 11 KB, height 0.347, 1 s
+  feld-mais        triangles near/middle/far [[1346, 196, 2], [2340, 472, 42], [2120, 288, 30], [3910, 444, 42]]  near 49 KB, rest 11 KB, height 1.168, 1 s
+  tor              triangles near/middle/far [[3984, 776, 236], [3964, 838, 196]]  near 40 KB, rest 15 KB, height 1.613, 1 s
+index: 71 models, 164 KB; middle and far 93 KB, near 256 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

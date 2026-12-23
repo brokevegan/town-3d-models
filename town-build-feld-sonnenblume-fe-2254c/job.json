@@ -1,0 +1,24 @@
+{
+ "name": "town-build-feld-sonnenblume-fe-2254c",
+ "id": "1797995784",
+ "exit": 0,
+ "seconds": 19,
+ "files": [
+  "design/blender/town/heads/tor.json",
+  "design/blender/town/heads/feld-kuerbis.json",
+  "design/blender/town/heads/feld-sonnenblume.json",
+  "design/blender/town/heads/feld-erdbeere.json",
+  "design/blender/town/heads/feld-mais.json",
+  "js/town/assets/town/feld-kuerbis.bin",
+  "js/town/assets/town/feld-erdbeere.bin",
+  "js/town/assets/town/feld-mais.near.bin",
+  "js/town/assets/town/feld-sonnenblume.near.bin",
+  "js/town/assets/town/feld-erdbeere.near.bin",
+  "js/town/assets/town/feld-sonnenblume.bin",
+  "js/town/assets/town/feld-mais.bin",
+  "js/town/assets/town/tor.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/feld-kuerbis.near.bin",
+  "js/town/assets/town/tor.bin"
+ ]
+}
