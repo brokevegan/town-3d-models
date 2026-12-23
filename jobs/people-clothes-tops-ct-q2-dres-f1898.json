@@ -1,0 +1,17 @@
+{
+ "id": "1798061368",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-q2",
+  "dress",
+  "views=heavy/25/idle@0.1,woman/25/idle@0.1",
+  "near=neck",
+  "lift=-.10",
+  "zoom=1.2",
+  "size=1.3",
+  "q=1",
+  "per=2",
+  "hair=0",
+  "app=0"
+ ]
+}
