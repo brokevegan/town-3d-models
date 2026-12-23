@@ -491,12 +491,10 @@ def hoodie(B, q):
     m = shell(B, q, hem=3.10, sl=1.80, body=((3.10, .060), (3.24, .092), (3.45, .086), (3.72, .076), (4.1, .058), (4.5, .038)), sleeve=((0, .022), (.40, .046), (1.1, .056), (1.62, .062), (1.80, .040)), drape=.8, soft=5)
     if q == 0: crumple(m, [(1.10, .22, .020, 5.2), (1.66, .14, .016, 7.5)], .6); wave(m, 3.2, .008, 4)
     E = rims(m)
-    if q < 3: tail(m, B, E["hem"], [(-.05, -.006), (-.03, .012), (.115, .000), (.125, -.022), (.05, -.030)] if q < 2 else [(-.02, .006), (.12, .0)], n=(36, 14, 10)[q], rib=.0035 * (q == 0), tone=.95, least=.04)
-    for s in "LR":
-        if q < 3: tail(m, B, E[s], [(-.03, .000), (-.015, .010), (.125, -.010), (.135, -.022), (.06, -.028)] if q < 2 else [(-.02, .004), (.13, -.006)], n=(20, 8, 6)[q], rib=.003 * (q == 0), tone=.95, least=.016)
+    for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .125, tight=.006 if s == "hem" else .012, gap=.014) if q < 3 else None
     if q < 3: hood(m, B, q, (32, 14, 9)[q])
     if q < 2:
-        t = m.bvh(); patch(m, B, t, [(-.34, up(3.17)), (.34, up(3.17)), (.20, up(3.62)), (-.20, up(3.62))], 6 if q == 0 else 3, 4 if q == 0 else 2, off=.012, puff=.022, reg="under", tone=1.0)
+        t = m.bvh(); patch(m, B, t, [(-.34, up(3.17)), (.34, up(3.17)), (.20, up(3.62)), (-.20, up(3.62))], 6 if q == 0 else 3, 4 if q == 0 else 2, off=.012 + .016 * q, puff=.022, reg="under", tone=1.0)
         if q == 0:
             for s in (1, -1): strip(m, B, m.bvh(), [(s * .335, up(3.24)), (s * .205, up(3.60))], .020, h=.008, reg="under", tone=.62, n=4)
             for s in (1, -1): A, N = hits(m.bvh(), [(s * lerp(.075, .10, i / 5), lerp(up(4.62), up(4.16) - .03 * s, i / 5)) for i in range(6)], 1, .014); tube(A, .011, 5, m=m, slot="white", reg="under", w=lambda p: B.weights(p, SKIN))
