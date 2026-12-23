@@ -40,7 +40,7 @@ def schule(k):
         with k.at(0, PH + .205, .016, rx=math.pi / 2): k.disc(.112, "#FFFFFF", 0, .006, 0, 28 if k.near else 14, pic="clock"); k.lathe([(.108, 0), (.136, 0), (.136, .016), (.122, .026), (.108, .016)], SAND, 28 if k.near else 12, surf="ashlar", cap=False)
         with k.at(0, PH + .205, 0): k.clockhands(.10, z=.026)
     for s, face in ((1, "+x"), (-1, "-x")):
-        with k.on(face, pw / 2, -s * (pf + f) / 2): k.wall(-(pf - f) / 2, (pf - f) / 2, .12, PH, B, [], surf="brick", ground=False)
+        with k.on(face, pw / 2, -s * (pf + f) / 2): k.wall(-(pf - f) / 2 - (.05 if s < 0 else 0), (pf - f) / 2 + (.05 if s > 0 else 0), .12, PH, B, [], surf="brick", ground=False)   # reaches into the wing: no gap in the corner
         with k.on(face, bw / 2, -s * Z):
             k.wall(-bd / 2, bd / 2, .12, H, B, [k.win(-.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)), k.win(.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)), k.win(0, H + .16, .24, .30, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.10)], surf="brick", gable=(0, H + rise, bd / 2), ground=False)
             k.box(bd + .01, .044, .034, SAND, 0, H - .02, .010, surf="ashlar", hide="-z")
