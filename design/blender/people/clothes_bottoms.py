@@ -283,8 +283,8 @@ def over(B, q):
             for _ in range(7): S = np.maximum(mean(S), R - .004)
             return np.maximum(mean(mean(S)), R - .008)
         S = soft(R)
-        if q < 2: k = np.array([smooth(2.96, 3.08, y) for y in Y])[:, None]; S = soft(R0) * (1 - k) + S * k      # the lowest part goes under the hems of the jackets, so it stays close
-        far = lambda y, a: lerp((0, .056, .080, .130)[q], (0, .008, .028, .040)[q], smooth(3.45, 3.95, y)) * (smooth(2.90, 3.06, y) if q < 2 else smooth(2.58, 2.80, y)) * lerp(1, .6, smooth(.2, .9, math.sin(a))) * lerp(1, (1, .7, .35, 1)[q], smooth(.62, .95, abs(math.cos(a))))      # not at the sides: there the arms hang. There the tops are thicker and the sheet has fewer corners
+        if q == 0: k = np.array([smooth(2.96, 3.08, y) for y in Y])[:, None]; S = soft(R0) * (1 - k) + S * k      # the lowest part goes under the hems of the jackets, so it stays close
+        far = lambda y, a: lerp((0, .056, .080, .112)[q], (0, .008, .028, .040)[q], smooth(3.45, 3.95, y)) * (smooth(2.90, 3.06, y) if q == 0 else smooth(2.76, 2.90, y) if q == 1 else smooth(2.58, 2.80, y)) * lerp(1, .6, smooth(.2, .9, math.sin(a))) * lerp(1, (1, .7, .35, .6)[q], smooth(.62, .95, abs(math.cos(a))))      # not at the sides: there the arms hang. There the tops are thicker and the sheet has fewer corners
         return Y, S + np.array([[far(y, a) for a in A] for y in Y])
     Y, S = U.keep(("over", q), go)
     def f(y, a): v = max(0, min(len(Y) - 1.001, (y - Y[0]) / .07)); j = int(v); u = (a % TAU) / TAU * 48; i = int(u) % 48; k = u - int(u); r = lambda j: S[j, i] * (1 - k) + S[j, (i + 1) % 48] * k; return lerp(r(j), r(j + 1), v - j)
@@ -337,8 +337,15 @@ def buckle(m, B, p, n, t, w=.115, slot="gold"):
     s = unit(np.cross(t, n)); wt_ = B.weights(p, SKIN); L = [p + s * a * w * .60 + t * b * .10 + n * .024 for a, b in ((-.42, -.95), (-1, -.05), (-1, .75), (1, .75), (1, -.05), (.42, -.95), (-.42, -.95))]; tube(L, .0095, 3, m=m, slot=slot, reg="", w=wt_, caps=(False, False)); stud(m, p - t * .085 + n * .008, n, .032, wt_, slot, "")
 
 # ---------- the parts ----------
+def heel_free(m, B):
+    """Furthest level: a leg has only four corners there, so the hem behind stands off from the heel of the shoe."""
+    U = body_of(B)
+    for i, p in enumerate(m.v):
+        y = dn(p[1]); c = U.axis(max(y, .3))[2]
+        if y < .75: m.v[i] = p + V3(0, 0, -.075 * smooth(c + .05, c - .12, p[2])) + V3(math.copysign(.02, p[0]), 0, 0) * smooth(c + .05, c - .12, p[2])
 def finish(m, B, q, sheet="trousers", hide=ALL_LEG, mats=None, uv=cloth_uv, covers=None, on=None):
     if on: settle(m, on)
+    if q == 3 and "shinA" in hide and hasattr(m, "legs"): heel_free(m, B)
     if getattr(m, "under", 0) and q < 2: tucked(m, B, q, gap=.030, lo=2.80, slope=.6)      # pockets and seams stay under the hem, too
     if getattr(m, "under", 0): over_shirt(m, B, q)
     meta = dict(hide=list(hide), mats=mats or {}); (meta.update(covers=covers) if covers else None); return m, dict(uv=uv, sheet=sheet, meta=meta, asis=True)
@@ -504,7 +511,7 @@ def pleated(B, q):
     n = [22, 15, 10, 8][q]; d = TAU / n; C = [x for i in range(n) for x in ((i * d, 1), (i * d + d * .90, -1))] if q < 2 else [((i + n / 4 + .5) * d, 0) for i in range(n)]
     if q == 1: C = apart(C)
     ys = [[3.37, 3.22, 3.07, 2.92, 2.72, 2.48, 2.20, 1.94], [3.42, 3.22, 3.07, 2.90, 2.5, 1.94], [3.47, 3.07, 2.6, 1.94], [3.47, 3.07, 1.94]][q]
-    U = body_of(B); m = skirt(B, q, ys, C, (.18, .15), .0, follow(U, .032, (2.40, 1.90, .40)), base=hipline(U, lambda y: lerp(.050, .012, smooth(2.9, 3.3, y)) + (.012 if q > 1 else 0))); tucked(m, B, q, gap=.084, lo=2.30, slope=.44); cen = U.MID(3)
+    U = body_of(B); m = skirt(B, q, ys, C, (.18, .15), .0, follow(U, .032, (2.40, 1.90, .40)), base=hipline(U, lambda y: lerp(.050, .012, smooth(2.9, 3.3, y)) + (.012 if q > 1 else 0)), mid=(.115, .095, .034, .034)); tucked(m, B, q, gap=.084, lo=2.30, slope=.44); cen = U.MID(3)
     if q < 2:
         for k, R in enumerate(m.trunk[::-1]):
             g = lerp(.008, .040, smooth(3.0, 2.1, ys[k]))
@@ -532,7 +539,7 @@ def overalls(B, q):
     edge = table([(0, 4.27), (.45, 4.275), (.72, 4.24), (.92, 4.00), (1.20, 3.68), (1.55, 3.52), (1.90, 3.60), (2.25, 3.88), (2.55, 4.05), (3.1416, 4.07)]); spread = lambda d, v: lerp(d, (d * .72 / .785 if d < .785 else .72 + (d - .785) * (pi - .72) / (pi - .785)), v)
     ov = bib(B, q, lambda d: float(edge(d)[0]), 3.15, spread, [[.14, .30, .48, .66, .84, 1.0], [.33, .66, 1.0], [.45, 1.0], [.34, 1.0]][q])
     m = legs(B, q, prof, rows, trunk=[(2.86, 3.00, 3.15), (2.86, 2.99, 3.15), (2.86, 3.12), (2.86,)][q], band=(), wide=over(B, q), off=lambda y: 0, ease=lambda y: lerp(.052, .04, smooth(2.6, 2.0, y)), drape=.5, crotch=2.74, upper=ov)
-    on_shoe(m, .085, y0=.32, y1=.80); B.lift(m, .012 if q < 2 else .022); q == 3 and B.lift(m, .110, only=lambda p: dn(p[1]) < .9); on = None
+    on_shoe(m, .085, y0=.32, y1=.80); B.lift(m, .012 if q < 2 else .022); on = None
     m.paint(lambda c, a: (a[0], 1.20, a[2]) if c[1] < .50 and a[2][:3] == "leg" and q < 2 else a)
     if q == 0: m.hem(.018, .05)
     if q < 2: on = On(m, m.U)
@@ -552,7 +559,7 @@ def pinafore(B, q):
     """A corduroy pinafore dress over the top: a rounded bib, broad straps with big buttons, a seam at the waist and a skirt that swings out from there."""
     C = apart(folds_free(11, q, 6, .22)) if q < 2 else [(TAU * (i + .5) / 12, 0) for i in range(12)] if q == 2 else [(TAU * (i + .5) / 8, 0) for i in range(8)]; U, O = body_of(B), over(B, q); Y0 = 3.44
     ys = [[Y0, 3.25, 3.05, 2.85, 2.60, 2.34, 2.08, 1.86], [Y0, 3.10, 2.80, 2.3, 1.86], [Y0, 3.12, 2.84, 1.86], [Y0, 3.10, 2.80, 1.86]][q]
-    m = skirt(B, q, ys, C, (.24, .18), .068 if q < 2 else 0, w=follow(U, .032, (2.40, 1.86, .45), (2.96, 2.50)), base=lambda y, a: max(O(max(y, 2.90), a) + (0, .036, .016, .016)[q] * smooth(3.42, 3.2, y), U.fall(min(y, 3.4), a) + lerp(.03, .055, smooth(2.6, 2.2, y))) if y < 3.4 else O(y, a), zone=lambda y: "", start=3.10)
+    m = skirt(B, q, ys, C, (.24, .18), .068 if q < 2 else 0, w=follow(U, .032, (2.40, 1.86, .45), (2.96, 2.50)), base=lambda y, a: max(O(max(y, 2.90), a) + (0, .036, .016, .016)[q] * smooth(3.42, 3.2, y), U.fall(min(y, 3.4), a) + lerp(.03, .055, smooth(2.6, 2.2, y))) if y < 3.4 else O(y, a), zone=lambda y: "", start=3.10, mid=(.120, .100, .034, .034))
     edge = table([(0, 4.20), (.35, 4.21), (.58, 4.17), (.78, 4.03), (1.02, 3.78), (1.30, 3.60), (1.6, 3.56), (1.90, 3.64), (2.25, 3.94), (2.55, 4.16), (3.1416, 4.18)]); spread = lambda d, v: lerp(d, (d * .60 / .785 if d < .785 else .60 + (d - .785) * (pi - .60) / (pi - .785)), v)
     R = [m.trunk[-1]] + bib(B, q, lambda d: float(edge(d)[0]), Y0, spread, [[.16, .34, .54, .77, 1.0], [.33, .66, 1.0], [.5, 1.0], [1.0]][q], [a for a, _ in C])(m, len(C))
     for a, b in zip(R, R[1:]): m.bridge(b, a, slot="bottom")
