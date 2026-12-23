@@ -10,7 +10,7 @@ O = V3(0, CHIN, ZH); rad = math.radians; pi = math.pi
 
 # ---------- the faces people can have (ids of js/cast2/parts.js): mixtures of single changes. "x/l-…" means both sides ----------
 FACE_SHAPES = {
-    "oval": {"head/head-oval": .55}, "round": {"head/head-round": .75, "cheek/l-cheek-volume-incr": .35}, "square": {"head/head-square": .75, "chin/chin-width-incr": .25}, "long": {"head/head-rectangular": .45, "head/head-scale-vert-incr": .30},
+    "oval": {"head/head-oval": .55}, "round": {"head/head-round": .75, "cheek/l-cheek-volume-incr": .65}, "square": {"head/head-square": .75, "chin/chin-width-incr": .25}, "long": {"head/head-rectangular": .45, "head/head-scale-vert-incr": .30},
     "heart": {"head/head-invertedtriangular": .55, "cheek/l-cheek-bones-incr": .30, "chin/chin-width-decr": .30}, "soft": {"head/head-round": .35, "head/head-fat-incr": .30, "cheek/l-cheek-volume-incr": .20}, "wide": {"head/head-scale-horiz-incr": .55, "cheek/l-cheek-bones-incr": .25}, "thin": {"head/head-scale-horiz-decr": .45, "head/head-fat-decr": .50},
     "jowl": {"head/head-fat-incr": .75, "head/head-square": .25, "neck/neck-double-incr": .40}, "diamond": {"head/head-diamond": .70, "cheek/l-cheek-bones-incr": .45}, "pear": {"head/head-triangular": .60, "head/head-fat-incr": .25}, "chin": {"chin/chin-prominent-incr": .45, "chin/chin-width-incr": .45, "chin/chin-cleft-incr": .50, "chin/chin-height-incr": .25}}
 NOSES = {
@@ -22,7 +22,7 @@ EYES = {
     "monolid": {"eyes/l-eye-epicanthus-in": .60, "eyes/l-eye-eyefold-down": .60, "eyes/l-eye-height2-decr": .08}, "hooded": {"eyes/l-eye-eyefold-down": .85, "eyes/l-eye-eyefold-convex": .40}, "lashes": {"eyes/l-eye-corner2-up": .25, "eyes/l-eye-height3-incr": .30}, "wide": {"eyes/l-eye-trans-out": .35, "eyes/l-eye-height2-incr": .15, "eyes/l-eye-scale-incr": .12}, "twinkle": {"eyes/l-eye-bag-incr": .35, "eyes/l-eye-height2-decr": .25},
     "deep": {"eyes/l-eye-push1-in": .25, "eyes/l-eye-push2-in": .25, "eyebrows/eyebrows-trans-forward": .15}, "small": {"eyes/l-eye-scale-decr": .50}}
 MOUTHS = {
-    "soft": {"smile": .10}, "small": {"mouth/mouth-scale-horiz-decr": .50}, "wide": {"mouth/mouth-scale-horiz-incr": .50}, "full": {"mouth/mouth-lowerlip-volume-incr": .40, "mouth/mouth-upperlip-volume-incr": .35, "mouth/mouth-upperlip-height-incr": .15, "mouth/mouth-lowerlip-height-incr": .12}, "thin": {"mouth/mouth-lowerlip-volume-decr": .50, "mouth/mouth-upperlip-volume-decr": .50, "mouth/mouth-upperlip-height-decr": .40, "mouth/mouth-lowerlip-height-decr": .40},
+    "soft": {"smile": .10}, "small": {"mouth/mouth-scale-horiz-decr": .50}, "wide": {"mouth/mouth-scale-horiz-incr": .50}, "full": {"mouth/mouth-lowerlip-volume-incr": .16, "mouth/mouth-upperlip-volume-incr": .14, "mouth/mouth-upperlip-height-incr": .14, "mouth/mouth-lowerlip-height-incr": .10}, "thin": {"mouth/mouth-lowerlip-volume-decr": .50, "mouth/mouth-upperlip-volume-decr": .50, "mouth/mouth-upperlip-height-decr": .40, "mouth/mouth-lowerlip-height-decr": .40},
     "smirk": {"smirk": .35}, "grin": {"smile": .28, "mouth/mouth-scale-horiz-incr": .30, "mouth/mouth-dimples-in": .40}, "shy": {"mouth/mouth-scale-horiz-decr": .30, "smile": .12}, "gap": {"smile": .20}, "braces": {"smile": .18}, "bow": {"mouth/mouth-cupidsbow-incr": .70, "mouth/mouth-upperlip-volume-incr": .35, "mouth/mouth-scale-horiz-decr": .25}, "gruff": {"mouth/mouth-angles-down": .45, "mouth/mouth-laugh-lines-in": .40}}
 E_ = "expression/units/caucasian/"
 FACES = {     # smile, grin, joy, smirk and lop are shaped by hand further down (Smile); the rest are units of the base head
@@ -43,6 +43,10 @@ def hits(o, d, P, T, far=9.):
     return out
 tris = lambda F: np.array([(f[0], f[i], f[i + 1]) for f in F for i in range(1, len(f) - 1)])
 BS, BA = 20, [0, 9, 17, 25, 29, 42, 58, 80]      # the eyeball: points round it, rings (degrees)
+EYE_K, EYE_OUT = 1.15, .012      # our people have eyes 15 % larger than life and a little further apart
+def lid_edges(L):
+    """(edge of the upper lid, of the lower lid, middle, half width) as functions of the place across one eye; L: the line round it."""
+    n = len(L) // 2; o = lambda A: A[np.argsort(A[:, 0])]; up, lo = o(L[:n + 1]), o(np.vstack([L[n:], L[:1]])); return (lambda x: np.interp(x, up[:, 0], up[:, 1])), (lambda x: np.interp(x, lo[:, 0], lo[:, 1])), (up[0, 0] + up[-1, 0]) / 2, (up[-1, 0] - up[0, 0]) / 2
 class Net:
     """n points: first those of the base (s.src = their numbers there), then two eyeballs of our own.
     faces: (points, slot); slot "ghost" = one more row down the neck, never drawn, only there so that the light runs on over the seam."""
@@ -75,7 +79,39 @@ class Net:
             for r in range(2, len(BA)):
                 for i in range(BS): s.faces.append(((g(r, i), g(r, i + 1), g(r - 1, i + 1), g(r - 1, i)), "eye"))
             base += len(ids)
-        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.own = 0; s.X0 = s.with_balls(P); s._features(); s.own = s._lips()[:len(s.src)]; keep = s.lip_line, s.lip_edge, s.mouth_y; s.X0 = s.with_balls(P); s._features(); s.lip_line, s.lip_edge, s.mouth_y = keep
+        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.own = 0; s.X0 = s.with_balls(P); s.balls_plain(); s._features(); D_ = s._lips(); Xb = s.X0; s.X0 = s.X0 + D_; keep = s.lip_line, s.lip_edge, s.mouth_y; D_ += s._style(); s.own = D_[:len(s.src)]; s.X0 = s.with_balls(P); s._features(); s.lip_line, s.lip_edge, s.mouth_y = s._moved(keep, D_, Xb)
+        L = s.lid_up(); c0, _ = s.cover(np.zeros_like(s.X0)); c1, _ = s.cover(L * .01); s.own = s.own + (L * .01 * (c0 - 9) / (c0 - c1))[:len(s.src)]; keep = s.lip_line, s.lip_edge, s.mouth_y; s.X0 = s.with_balls(P); s._features(); s.lip_line, s.lip_edge, s.mouth_y = keep
+    def balls_plain(s):
+        """For the first look at the lids: the eyeballs at their natural size and place."""
+        for k in range(2): b = s.balls[k]; B = s.X0[b]; r = np.ptp(B[:, 0]) / 2; c = V3(B[0][0], B[0][1], B[-BS:, 2].mean() - r * math.cos(rad(BA[-1]))); c0 = c - [math.copysign(EYE_OUT, c[0]), 0, -r / EYE_K * (EYE_K - 1) * .55]; s.X0[b] = c0 + (B - c) / EYE_K
+    def _moved(s, keep, D, Xb):
+        """The lines of the lips after a move of the net."""
+        o = []; k = np.array(s.lipv)
+        for L in keep[:2]: d = np.linalg.norm(L[:, None, :2] - Xb[k][None, :, :2], axis=2); i = np.argsort(d, axis=1)[:, :3]; w = 1 / (np.take_along_axis(d, i, 1) + .001); w /= w.sum(1, keepdims=True); o.append(L + (D[k][i] * w[..., None]).sum(1))
+        return (*o, keep[2])
+    def _style(s):
+        """Our own proportions: larger eyes set a little wider, a small plain nose, flat small lips, full clean cheeks."""
+        X = s.X0; D = np.zeros_like(X); x, y, z = X.T; sk = np.zeros(s.n, bool); sk[list(s.nb)] = True; sk[s.lash] = True
+        for k in range(2):
+            c = s.eye_c[k]; r = np.ptp(X[s.balls[k]][:, 0]) / 2; q = X - c; d = np.linalg.norm(q * [1, 1, .8], axis=1); w = np.clip((.168 - d) / .072, 0, 1); w = (w * w * (3 - 2 * w))[:, None] * sk[:, None] * (z > c[2] - .10)[:, None]; D += w * (q * (EYE_K - 1) + [math.copysign(EYE_OUT, c[0]), 0, -r * (EYE_K - 1) * .55])
+        lip = np.zeros(s.n); lip[s.lipv] = 1; lip[sorted(s.inner)] = 1; hard = lip > 0; nb = [np.array(sorted(s.nb[i])) if i in s.nb else np.array([i]) for i in range(s.n)]
+        for _ in range(6): lip = np.maximum(lip * .5 + np.array([lip[j].mean() for j in nb]) * .5, hard * .8)
+        k = [i for i in s.nb if .02 < y[i] < .30 and abs(x[i]) < .25 and z[i] > .12 and lip[i] < .05]; f = lambda x, y: np.column_stack([np.ones(len(x)), x * x, x ** 4, y, y * y, x * x * y]); a = np.linalg.lstsq(f(x[k], y[k]), z[k], rcond=None)[0]; g = f(np.clip(x, -.25, .25), np.clip(y, 0, .32)) @ a; h = y - s.mouth_y
+        D[:, 2] -= lip * np.maximum(0, z - g - .006) * .55; D[:, 0] -= x * .10 * lip * (np.abs(x) < .2); D[:, 1] -= h * .14 * lip      # lips
+        Y = X + D; m = np.exp(-((np.abs(x) - .035) / .035) ** 2 - ((y - .250) / .022) ** 2) * (z > .26) * (lip < .3) * sk
+        for _ in range(6): A = np.array([Y[j].mean(axis=0) for j in nb]); Y += (A - Y) * (m * .5)[:, None]      # softer nostrils
+        return Y - X
+    def lid_up(s):
+        """Lifts the edge of both upper lids by 1, with a soft end below the brow."""
+        X = s.X0; D = np.zeros_like(X); sk = np.array(sorted(s.nb))
+        for k in range(2): U, L, m, hw = lid_edges(s.lids[k]); c = s.eye_c[k]; i = sk[(np.abs(X[sk, 0] - m) < hw * 1.2) & (X[sk, 2] > c[2] - .02) & (X[sk, 1] > (U(X[sk, 0]) + L(X[sk, 0])) / 2) & (X[sk, 1] < U(X[sk, 0]) + .10)]; q = (X[i, 0] - m) / hw; d = X[i, 1] - U(X[i, 0]); D[i, 1] = np.sqrt(np.clip(1.08 - q * q, 0, 1)) * np.where(d < 0, 1, np.exp(-(d / .040) ** 2)); D[i, 2] = -.45 * D[i, 1]
+        return D
+    def cover(s, D):
+        """How much of the iris the lids hide after a move D: percent of its height, (above, below)."""
+        b = s.balls[0]; B = s.X0[b] + D[b]; r = np.ptp(B[:, 0]) / 2; c = (B[:, 1].max() + B[:, 1].min()) / 2; ir = r * math.sin(rad(29)); up = s.lids[0][7][1] + D[s.top_lid].mean(axis=0)[1]; lo = s.lids[0][21][1] + D[s.bot_lid].mean(axis=0)[1]; return (c + ir - up) / (2 * ir) * 100, (lo - c + ir) / (2 * ir) * 100
+    def set_lid(s, D, want):
+        """The same move, but with the upper lid hiding `want` percent of the iris."""
+        L = s.lid_up() * .01; a, b = s.cover(D)[0], s.cover(D + L)[0]; return D + L * ((a - want) / (a - b))
     def _lips(s):
         """What we change on everybody's mouth: closed lips that touch, and soft corners without a bulge."""
         X = s.X0; D = np.zeros_like(X); y, w = s.mouth_y, np.abs(s.lip_edge[:, 0]).max(); on = np.zeros(s.n); on[s.lipv] = 1; on[sorted(s.inner)] = 1; h = X[:, 1] - y; u = np.abs(X[:, 0]) / w; g = max(0, float(s.lip_line[7, 1] - s.lip_line[21, 1])) / 2 + .0008
@@ -84,9 +120,9 @@ class Net:
         return Q - X
     def ball(s, k, P):
         """Our eyeball where the base's eye helper is, for people points P (body units) -> head units."""
-        E = P[s.eye_src[k]]; c = (E.max(axis=0) + E.min(axis=0)) / 2; r = np.ptp(E, axis=0).mean() / 2 / HEAD_K; c = (c - O) / HEAD_K; o = []
+        E = P[s.eye_src[k]]; c = (E.max(axis=0) + E.min(axis=0)) / 2; r = np.ptp(E, axis=0).mean() / 2 / HEAD_K; c = (c - O) / HEAD_K; o = []; c2 = c + V3(math.copysign(EYE_OUT, c[0]), 0, -r * (EYE_K - 1) * .55)
         for q, a in enumerate(BA):
-            for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
+            for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c2 + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * EYE_K * b)
         return np.array(o)
     def with_balls(s, P):
         X = (P[s.src] - O) / HEAD_K + s.own; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - .038; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
@@ -113,9 +149,9 @@ class Net:
         if len(w): M[w] += q[w] / d[w][:, None] * (r * 1.035 - d[w])[:, None]
         return M
     @property
-    def top_lid(s): c = s.eye_c[0]; r = s.lids[0][7]; return sorted((i for i in s.nb if X0[i, 2] > c[2]), key=lambda i: np.linalg.norm(X0[i] - r))[:3]
+    def top_lid(s): c = s.eye_c[0]; r = s.lids[0][7]; return sorted((i for i in s.nb if s.X0[i, 2] > c[2]), key=lambda i: np.linalg.norm(s.X0[i] - r))[:3]
     @property
-    def bot_lid(s): c = s.eye_c[0]; r = s.lids[0][21]; return sorted((i for i in s.nb if X0[i, 2] > c[2]), key=lambda i: np.linalg.norm(X0[i] - r))[:3]
+    def bot_lid(s): c = s.eye_c[0]; r = s.lids[0][21]; return sorted((i for i in s.nb if s.X0[i, 2] > c[2]), key=lambda i: np.linalg.norm(s.X0[i] - r))[:3]
     def low_lid(s, k): return float(np.min(s.lids[k][:, 1]))
     def _features(s):
         """Where eyes, lips, nose lie on this head, as lines of points: the painter needs them."""
@@ -135,7 +171,7 @@ class Net:
             P = X[list(P)]; w = np.abs(P[:, 0]).max(); a = np.arctan2((P[:, 1] - my) * 2.2, P[:, 0]); o = np.argsort(a); a, P = a[o], P[o]; t = [pi - 2 * pi * i / n for i in range(n)]; t = [v if v <= pi else v - 2 * pi for v in t]; return np.column_stack([np.interp(t, np.r_[a - 2 * pi, a, a + 2 * pi], np.tile(P[:, c], 3)) for c in range(3)])
         s.lip_edge = loop(R[6]); s.lip_line = loop(R[1]); s.mouth_y = float(my); nose = X[vis][np.abs(X[vis][:, 0]) < .02]; tip = nose[np.argmax(nose[:, 2])]; s.tip = tip
         below = nose[(nose[:, 1] < tip[1]) & (nose[:, 1] > s.mouth_y + .06)]; s.nose_base = float(below[np.argmin(np.abs(below[:, 2] - (tip[2] - .045))), 1])
-        ri = nose[(nose[:, 1] > s.eye_c[0][1] + .02) & (nose[:, 1] < s.eye_c[0][1] + .2)]; s.brow_y = float(s.eye_c[0][1] + .095)
+        ri = nose[(nose[:, 1] > s.eye_c[0][1] + .02) & (nose[:, 1] < s.eye_c[0][1] + .2)]; s.brow_y = float(s.eye_c[0][1] + .104)
         z = lambda y: np.interp(y, [v for v, _ in sorted((v[1], v[2]) for v in nose)], [v for _, v in sorted((v[1], v[2]) for v in nose)]); s.zfront = z
 NET = Net(); X0 = NET.X0
 TEETH = np.array([0, 0, .026])
@@ -159,15 +195,16 @@ class Smile:
         P = X0.copy(); P[:, 0] = np.clip(P[:, 0], -.27, .27); P[:, 1] = np.clip(P[:, 1], .0, .34); return (s._f(P + D * [1, 1, 0]) - s._f(P)) @ s.q
     def lids(s, k):
         """(edge of the upper lid, of the lower lid, middle, half width) as functions of the place across eye k."""
-        L = NET.lids[k]; n = len(L) // 2; up, lo = L[:n + 1], np.vstack([L[n:], L[:1]]); o = lambda A: A[np.argsort(A[:, 0])]; up, lo = o(up), o(lo); return (lambda x: np.interp(x, up[:, 0], up[:, 1])), (lambda x: np.interp(x, lo[:, 0], lo[:, 1])), (up[0, 0] + up[-1, 0]) / 2, (up[-1, 0] - up[0, 0]) / 2
+        return lid_edges(NET.lids[k])
     def off_ball(s, D, k):
         c = NET.eye_c[k]; r = np.ptp(X0[NET.balls[k]][:, 0]) / 2; q = X0 + D - c; d = np.linalg.norm(q, axis=1); w = (~s.fix) & (np.abs(D).max(axis=1) > .0015) & (d < r * 1.035) & (q[:, 2] > 0); w[NET.lash] |= (d[NET.lash] < r * 1.05); D[w] += q[w] / d[w][:, None] * (r * 1.035 - d[w])[:, None]; return D
-    def field(s, out, up, thin, flat, cheek, lid, mid=0.0, fold=.0032):
+    def field(s, out, up, thin, flat, cheek, lid, mid=0.0, fold=.0032, pad=0.0):
         x, y = X0[:, 0], X0[:, 1]; sg = np.sign(x); u = np.abs(x) / s.w; h = y - s.y; D = np.zeros_like(X0); g = np.linspace(0, 3, 121); O_, U_ = [np.interp(u, g, [t(v)[0] for v in g]) for t in (s.OUT, s.UP)]
         v = np.exp(-(h / np.where(h > 0, .115, .085)) ** 2); near = np.exp(-(h / .050) ** 2) * np.clip(1.25 - u, 0, 1) ** .5
-        D[:, 0] = sg * out * O_ * v; D[:, 1] = (up * U_ + mid * np.clip(1 - u ** 2, 0, 1) * (h > -.004)) * v - thin * h * near * s.lip * np.where(h > 0, 1.15, 1.1)
+        D[:, 0] = sg * out * O_ * v; D[:, 1] = (up * U_ + mid * (np.exp(-((u - .52) / .30) ** 2) + .35 * np.exp(-(u / .3) ** 2)) * (h > -.004)) * v - thin * h * near * s.lip * np.where(h > 0, 1.15, 1.1)
         for sx in (1, -1):      # the cheeks lift, with a soft fold from the wing of the nose to the corner of the mouth
             e = ((x * sx - .165) / .075) ** 2 + ((y - .285) / .060) ** 2; b = np.exp(-e) * (x * sx > 0); D[:, 1] += cheek * b; D[:, 0] += sx * cheek * .25 * b; D[:, 2] += cheek * .55 * b
+            e = ((x * sx - .150) / .062) ** 2 + ((y - .372) / .020) ** 2; b = np.exp(-e) * (x * sx > 0); D[:, 1] += pad * .5 * b; D[:, 2] += pad * b      # the soft pad under the eye
             t = np.clip((.262 - y) / .115, 0, 1); lx = .072 + .058 * t + .012 * np.sin(pi * t); e = np.abs(x * sx - lx) / .020; D[:, 2] -= fold * np.exp(-e * e) * (np.clip((.275 - y) / .03, 0, 1) * np.clip((y - .172) / .03, 0, 1))
         D[:, 2] += s.slide(D) * np.clip((X0[:, 2] - .02) / .12, 0, 1) - flat * s.lip * np.clip(1.2 - u, 0, 1); D[s.fix] = 0; tg = sorted(NET.tongue); D[tg] *= .3; D = s.even(D, 3, (X0[:, 1] < .34) & ~s.fix)
         for k in range(2):
@@ -186,20 +223,21 @@ class Smile:
         return D
     def make(s, name):
         if name in s.done: return s.done[name]
-        if name == "smile": D = s.field(.036, .0240, .30, .008, .014, .005)
+        if name == "smile": D = s.field(.036, .0240, .26, .004, .020, .012, pad=.007)
         elif name == "grin":      # a small, wide opening; the upper teeth show, the lower ones do not
-            D = s.field(.040, .0215, .34, .010, .018, .007, mid=.0090) + s.jaw(.036); D[NET.tth[0]] += TEETH
+            D = s.field(.038, .0215, .30, .005, .023, .013, mid=.0085, pad=.008) + s.jaw(.040); D[NET.tth[0]] += TEETH
         elif name == "joy": D = s.shut() + s.field(0, 0, 0, 0, .010, 0, fold=0)
         else: S = s.make("smile"); a = np.tanh(X0[:, 0:1] / .035); D = S * a if name == "lop" else S * (1 + a) * .60
         s.done[name] = D; return D
     def jaw(s, drop):
         """The lower jaw goes down by `drop` in the middle; towards the corners the opening closes in one round curve."""
-        M = NET.moves({E_ + "mouth-open": 1.0}); lo = [i for i in NET.lipv if abs(X0[i, 0]) < .02 and X0[i, 1] < s.y - .01]; M = M * (drop / -M[lo, 1].min()); u = np.abs(X0[:, 0]) / s.w; ref = np.interp(u, *s._prof(M)); want = drop * np.clip(1 - np.minimum(u, 1) ** 2.4, 0, 1) ** .85
+        M = NET.moves({E_ + "mouth-open": 1.0}); lo = [i for i in NET.lipv if abs(X0[i, 0]) < .02 and X0[i, 1] < s.y - .01]; M = M * (drop / -M[lo, 1].min()); u = np.abs(X0[:, 0]) / s.w; ref = np.interp(u, *s._prof(M)); want = drop * np.clip(1 - np.minimum(u, 1) ** 2, 0, 1)
         k = np.where(ref > drop * .08, want / np.maximum(ref, 1e-6), 1); k = np.clip(k, 0, 1.5); near = np.exp(-((X0[:, 1] - s.y + .02) / .06) ** 2) * s.lip * np.clip((1.5 - u) / .4, 0, 1); M[:, 1] *= 1 + (k - 1) * near; M[NET.tth[0]] = 0; return s.even(M, 3, (X0[:, 1] < .34) & ~s.fix)
     def _prof(s, M):
         """How far the edge of the lower lip goes down, from the middle to the corner."""
         i = np.array([i for i in NET.lipv if X0[i, 1] < s.y - .002]); u = np.abs(X0[i, 0]) / s.w; b = np.linspace(0, 1.05, 12); v = [np.median(-M[i[np.abs(u - c) < .09], 1]) if (np.abs(u - c) < .09).any() else 0 for c in b]; return b, np.array(v)
 FACE = Smile()
+LID = {"who:fem": 8, "who:masc": 10, "who:kid": 6, "who:elder": 11, "eyes:round": 5, "eyes:big": 6, "eyes:droopy": 11, "eyes:upturned": 9, "eyes:sleepy": 17, "eyes:narrow": 14, "eyes:monolid": 11, "eyes:hooded": 13, "eyes:lashes": 7, "eyes:wide": 5, "eyes:twinkle": 10, "eyes:deep": 9, "eyes:small": 9, "who:heavy": 9, "who:slim": 9, "who:strong": 9}
 MOVES = {}
 def _lid_near():
     o = {}
@@ -215,6 +253,7 @@ def moves(name):
     if name not in MOVES:
         g, k = name.split(":"); D_ = NET.person(k)[1] if g == "who" else NET.flat_ears() if name == "ears:flat" else NET.blink(0 if k == "blink_l" else 1) if k[:5] == "blink" else FACE.make(k) if g == "x" and "own" in FACES[k] else NET.moves(dict(GROUPS)[g][k])
         if name in ("x:aa", "x:ee"): D_[NET.tth[0]] += TEETH * (.5 if k == "aa" else .9)
+        if name in LID: D_ = NET.set_lid(D_, LID[name])
         if name != 'x:joy': D_ = with_lid(D_)
         MOVES[name] = D_
     return MOVES[name]

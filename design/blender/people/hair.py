@@ -26,7 +26,7 @@ def style(*names):
         return fn
     return deco
 def wrap(t): return (t + pi) % (2 * pi) - pi
-def hairline(front=.825, temple=.72, burn=.40, ear=.625, back=.10):
+def hairline(front=.778, temple=.695, burn=.40, ear=.625, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
     f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.15, burn + .005), (1.18, burn + .04), (1.22, lerp(burn, ear, .75)), (1.27, ear), (1.60, ear), (1.78, ear - .05), (1.90, .50), (2.0, .39), (2.12, .29), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:

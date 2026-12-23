@@ -77,3 +77,22 @@ def feathers(px, L, Wd, sp=.42, seed=2, amp=.0009, barb=1.0, w=None):
 def wing(s, base, tip, w, thick, curve, cup, bones, split, reg="wing", k=.004, side=(0, 1, .12)):
     """A folded wing as its own closed skin, lying on the body."""
     s.add(leaf(base, tip, side, w, thick, cup=cup, curve=curve, wmid=.34, base_w=.52, point=1.25), along((0, 0, -1), [(bones[0], -9), (bones[1], split)], .02), k, reg, V(*tip) - V(*base))
+def brush(pts, radii, bones, L, W, card, rows=9, around=4, span=None, lift=.6, droop=(0, 0, 0), core=.7, lv=(0,), seed=3, solid=0, n_out=.85, close=.35):
+    """A bushy tail: overlapping rows of locks all round a line in the middle plane (x = 0), shorter and longer, more or less raised.
+    L(k, phi), W(k): length and width of a lock; k: place along pts, phi: 0 on the back (outside of the bend) .. pi inside.
+    bones(k) → name. close: how far the tips lean back along the line."""
+    P = Table([(i, *p, r) for i, (p, r) in enumerate(zip(pts, radii))]); n = len(pts) - 1; a, b = span or (.6, n - .2); rnd = np.random.default_rng(seed); o = []
+    at = lambda k: P(np.array([min(max(k, 0), n)]))[0]; tan = lambda k: unit(at(min(k + .12, n))[:3] - at(min(k + .12, n) - .24)[:3])
+    for i in range(rows):
+        k0 = a + (b - a) * i / max(rows - 1, 1)
+        for j in range(around):
+            ph = (j + .5 + (.22 if i % 2 else -.22) + rnd.uniform(-.14, .14)) / around * math.pi; k = min(max(k0 + rnd.uniform(-.35, .35) * (b - a) / rows, 0), n - .02); c = at(k); f = tan(k); f2 = tan(min(k + .7, n)); back = unit(np.cross(f, (1, 0, 0))); q = back * math.cos(ph) + V(1, 0, 0) * math.sin(ph); r = float(c[3]) * core
+            l = L(k, ph) * rnd.uniform(.80, 1.18); w = W(k) * rnd.uniform(.85, 1.15); li = lift * rnd.uniform(.72, 1.25); d0 = f * math.cos(li) + q * math.sin(li); g = V(*droop); p0 = c[:3] + q * r; d1 = unit(d0 + g * .6); p1 = p0 + d1 * l * .52; d2 = unit(d0 * (1 - close) + f2 * close + g * 1.4); p2 = p1 + d2 * l * .50; side = unit(-back * math.sin(ph) + V(1, 0, 0) * math.cos(ph) + f * rnd.uniform(-.12, .12))
+            o.append(dict(pts=[p0, p1, p2], w=(w * .80, w, w * .72), side=side, card=card, bone=bones(k), lv=lv, solid=solid, n=unit(q * n_out + f * .15), round=.60, **{"from": c[:3] + q * float(c[3]) + V(.001, 0, 0)}))
+    return o
+def tip(p, d, length, width, card, bone, lv, frm, n=3, spread=.35):
+    """The last tuft: locks that fan out round the direction d."""
+    d = unit(d); u = unit(np.cross(d, (1, 0, 0))); o = []
+    for i in range(n):
+        a = math.pi * (i + .5) / n; q = u * math.cos(a) + V(1, 0, 0) * math.sin(a); e = unit(d + q * spread); o.append(dict(pts=[V(*p) - d * length * .25 + q * width * .15, V(*p) + e * length * .4, V(*p) + unit(e + d * .5) * length], w=(width * .8, width, width * .55), side=unit(np.cross(q, d)), card=card, bone=bone, lv=lv, n=q, round=.6, **{"from": frm}))
+    return o

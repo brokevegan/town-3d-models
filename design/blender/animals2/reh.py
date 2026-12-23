@@ -12,7 +12,7 @@ EYE = dict(pupil=(.74, .56), iris=.92, light=(.22, .34)); CARDS = dict(rump=(96,
 GAIN = {"head": 1.5, "headu": 1.2, "earo": 1.0, "eari": 1.25, "body": .95, "fsole": .4, "hsole": .4, "fhoofi": .8, "hhoofi": .8, "tail": .8}
 KITZ = dict(hips=.355, trunk=[.58, .58, .54], neck=.56, head=.72, leg=.60, ear=.84, tail=[.6, .6, .6])
 def solids():
-    s = Solid("body"); s.tris = (5500, 1450, 300); b = torso(J, (-.11, .07), .075)
+    s = Solid("body"); s.tris = (8800, 2700, 310); b = torso(J, (-.11, .07), .075)
     s.add(loft([(-.368, .660, .570, .040), (-.340, .705, .520, .072), (-.265, .738, .455, .098), (-.15, .728, .412, .104, .05), (-.02, .708, .372, .114, .05), (.10, .704, .348, .114, .05), (.20, .716, .354, .102), (.28, .704, .392, .082), (.345, .645, .470, .048)], ends=(.035, .035)), b, .025, "body", (0, -.25, -1), soft=.025)
     s.add(cap((.050, .640, .165), (.070, .465, .250), .036, .044, ((1, 0, 0), .6)), "chest", .04, "body", (0, -.8, -.5))
     s.add(tube([(0, .575, .265), (0, .690, .345), (0, .805, .415), (0, .905, .465)], [.108, .076, .056, .049], flat=((1, 0, 0), .84)), along((0, .84, .54), [("chest", -9), ("neck1", .69), ("neck2", .83), ("head", .985)], .035), .045, "neck", (0, -.85, -.45), soft=.02)
@@ -59,7 +59,7 @@ SHAPES = {"kitz": KITZ}
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@winter", "q@kitz", "clay_side", "foot", "headf", "lod2"]
 def coat(var, v):
     P = v.p; ax = np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1); x, y, z = ax.T; q = ax - H.o; t, u = q @ H.f, q @ H.u; hd = v.r("head", "nose"); ear = v.r("ear"); lg = v.r("fleg", "hleg", "hoof")
-    belly = np.maximum.reduce([ss(.44, .37, y) * (1 - lg) * ss(.09, .05, x), .55 * lg * ss(.03, -.02, v.n[:, 0] * np.sign(P[:, 0] + 1e-6)), hd * ss(-.020, -.038, u) * ss(.17, .10, t), .55 * ear_in(v)]); rump = ss(1.12, .92, np.linalg.norm((ax - V(0, .600, -.375)) / V(.075, .090, .060), axis=1)) * (1 - lg)
+    belly = np.maximum.reduce([ss(.44, .37, y) * (1 - lg) * ss(.09, .05, x), .30 * lg * ss(.35, -.45, v.n[:, 0] * np.sign(P[:, 0] + 1e-6)), hd * ss(-.020, -.038, u) * ss(.17, .10, t), .55 * ear_in(v)]); rump = ss(1.12, .92, np.linalg.norm((ax - V(0, .600, -.375)) / V(.075, .090, .060), axis=1)) * (1 - lg)
     chin = hd * np.maximum(ss(-.018, -.026, u) * ss(.145, .165, t), 0 * y); dark = np.clip(.45 * ss(.68, .72, y) * (1 - hd) * (1 - ear) + .75 * hd * ss(.165, .188, t) * ss(-.018, -.010, u) + .30 * hd * ss(.02, .04, u) * ss(.12, .06, t) + .35 * lg * ss(.2, .06, y) + .5 * ear * ss(1.02, 1.055, y), 0, 1)
     return np.stack([np.clip(belly, 0, 1), np.maximum(rump, chin), dark, (var == "kitz") * np.ones(len(y))], 1)
 def locks():

@@ -11,7 +11,7 @@ EYE = dict(pupil=(.66, .34), shape="slot", iris=.80, light=(.10, .36)); CARDS = 
 GAIN = {"head": 1.45, "headu": 1.2, "earo": 1.0, "eari": 1.1, "horn": .9, "udder": .9, "fsole": .4, "hsole": .4, "fhoofi": .7, "hhoofi": .7, "flegi": .8, "hlegi": .8, "body": .92}
 
 def solids():
-    s = Solid("body"); s.tris = (5400, 1400, 300); b = torso(J, (-.26, .20), .16)
+    s = Solid("body"); s.tris = (9000, 2700, 310); b = torso(J, (-.26, .20), .16)
     s.add(loft([(-.82, 1.28, 1.08, .080), (-.755, 1.355, .97, .155, .2), (-.60, 1.405, .78, .238, .25), (-.38, 1.385, .60, .280, .1), (-.08, 1.365, .545, .315, -.1), (.22, 1.375, .555, .302, -.1), (.46, 1.415, .60, .245, 0), (.62, 1.39, .66, .205), (.76, 1.30, .74, .150), (.86, 1.17, .85, .085)], ends=(.06, .07)), b, .05, "body", (0, -.35, -1), soft=.05)
     s.add(cap((.115, 1.28, .47), (.195, .93, .63), .075, .105, ((1, 0, 0), .55)), "chest", .09, "body", (0, -1, -.4)); s.add(ell((0, .80, .76), (.075, .17, .13)), "chest", .10, "body", (0, -1, 0))
     s.add(tube([(0, 1.10, .62), (0, 1.235, .88), (0, 1.335, 1.10)], [.265, .190, .145], flat=((1, 0, 0), .62)), along((0, .45, .9), [("chest", -9), ("neck1", 1.06), ("neck2", 1.33), ("head", 1.58)], .07), .10, "neck", (0, -.7, -.7), soft=.05)
@@ -25,7 +25,7 @@ def solids():
     s.add(ell(H(.07, -.085, .070), (.050, .080, .095), H.f), "head", .05, "head", H.d(-1, -.4)); s.add(cap(H(.12, -.135), H(.455, -.108), .060, .040, (H.l, 1.35)), "jaw", .02, "head", H.d(-1), soft=.008)
     s.add(ell(H(.500, -.018), (.074, .050, .034), H.f), "head", .015, "nose", H.d(1), soft=.006); s.add(ell(H(.480, -.090), (.060, .026, .040), H.f), "jaw", .012, "nose", H.d(1), soft=.008)
     s.add(ell(H(.135, .056, .088), (.026, .018, .045), H.f), "head", .04, "head", H.d(-1)); s.add(ell(H(-.015, .070), (.060, .035, .045), H.f), "head", .04, "head", H.d(.5, -.5))
-    fn, k = eye(s, H(.158, .026, .099), .0345, H.d(.34, .10, .94), H.d(-.10, 1), slit=(1.22, .80), tilt=-.02, lid=.13); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
+    fn, k = eye(s, H(.158, .026, .099), .0345, H.d(.38, .08, .92), H.d(-.32, .95), slit=(1.18, .84), tilt=-.02, lid=.13); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
     s.add(leaf(H(.028, .010, .085), (.325, 1.335, 1.075), (0, 1, .25), .068, .020, cup=.30, curve=-.06, wmid=.5, base_w=.42), "earL", .022, "ear", (1, -.1, -.1), soft=.012)
     s.add(tube([H(-.015, .055, .070), (.165, 1.475, 1.115), (.215, 1.535, 1.155), (.205, 1.590, 1.185)], [.030, .026, .018, .006]), "head", .010, "horn", (0, 1, 0), soft=.004)
     s.sub(ell(H(.527, -.002, .047), (.013, .009, .022), H.d(1, .1, .6)), .008); s.disp(groove([H(.538, -.040, .0), H(.520, -.052, .045), H(.478, -.066, .080), H(.40, -.078, .080), H(.33, -.080, .085)], .010, .012)); s.disp(groove([H(.545, .02), H(.545, -.04)], .006, .005))
@@ -52,8 +52,8 @@ def feat(v):
     """1 nose and lids, 2 hoof, 3 udder and ear, 4 horn, 5 ear tag, 6 lids"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([near_eye(v, H(.158, .026, .099), .0345), r == n["hoof"], r == n["udder"], r == n["horn"], (r == n["ear"]) & (v.n[:, 2] < -.1) & (v.lod == 0) & (np.abs(np.abs(v.p[:, 0]) - .235) < .06), r == n["ear"], v.p[:, 1] < .2], [6, 2, 3, 4, 5, 3, 2], 1)
 VARIANTS = {
-    "schwarzbunt": dict(lid="#2A2423", c=["#ECE7DE", "#1D1A1B", "#1D1A1B", "#C9BCA8", "#1D1A1B"], f=["#3A2414", "#4A3638", "#4A4038", "#E3A595", "#D8C9A6", "#E9B21E", "#2A2020"], rag=.45, soft=.05, gloss=[.1, .32, .5, .7, .45, .5, .6]),
-    "fleckvieh": dict(lid="#6E3F2A", c=["#EDE5D8", "#7C4830", "#7C4830", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E", "#B98272"], rag=.45, soft=.06, gloss=[.1, .32, .5, .7, .45, .5, .6]),
+    "schwarzbunt": dict(lid="#2A2423", c=["#ECE7DE", "#1D1A1B", "#1D1A1B", "#C9BCA8", "#1D1A1B"], f=["#3A2414", "#4A3638", "#4A4038", "#E3A595", "#D8C9A6", "#E9B21E", "#2A2020"], rag=.30, soft=.16, gloss=[.1, .32, .5, .7, .45, .5, .6]),
+    "fleckvieh": dict(lid="#6E3F2A", c=["#EDE5D8", "#7C4830", "#7C4830", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E", "#B98272"], rag=.30, soft=.17, gloss=[.1, .32, .5, .7, .45, .5, .6]),
     "braunvieh": dict(lid="#5A4638", c=["#8C7562", "#5A4638", "#E3D9C9", "#4B3A30", "#4B3A30"], f=["#33200F", "#2B2425", "#3B332E", "#D09C8E", "#D9CDB4", "#E9B21E", "#33281F"], rag=.5, soft=.30, gloss=[.1, .3, .5, .7, .45, .5, .6]),
 }
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@fleckvieh", "q@braunvieh", "clay_side", "foot", "lod1", "lod2"]
@@ -63,9 +63,8 @@ def coat(var, v):
     n = skin.fbm3(P, 1.55, 11 if var == "schwarzbunt" else 23, 2, .35) + .05 * (skin.fbm3(P, 9, 3, 2) - .5)
     if var == "schwarzbunt": m = half(.50 - n - .06 * ss(.75, .55, y), .045); m = m * np.clip(1 - hd - ear, 0, 1) * (1 - v.r("fleg", "hleg")) + hd * half(.020 + .030 * ss(.30, .1, t) - ax[:, 0], .018) * ss(.47, .42, t) + ear; m = m * ss(.36, .60, y) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
     else: m = half(.44 - n - .12 * ss(.75, .55, y), .045); m = m * np.clip(1 - hd - ear, 0, 1) + ear + .9 * hd * blob(ax, H(.150, .03, .110), (.05, .06, .06), .4); m = m * ss(.45, .55, y) * (1 - ss(1.02, 1.12, z) * (1 - hd) * (1 - ear)) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
-    return np.stack([m, 0 * y, dirt * (1 - m), 0 * y], 1)
+    m = m * (1 - np.clip(1.6 * v.r("udder"), 0, 1)); return np.stack([m, 0 * y, dirt * (1 - m), 0 * y], 1)
 def locks():
-    o = []
-    for a in (0, 1.05, 2.1): d = V(math.sin(a), 0, math.cos(a)); o.append(dict(pts=[(0, .66, -.892), (0, .50, -.888), (0, .37, -.880), (0, .27, -.875)], w=(.05, .13, .13, .08), side=d, card="tail", both=False, bone="tail3", lod=1 if a == 0 else 0, n=(.4, .3, -.8)))
-    for x, y in ((.0, 0), (.035, .0)): o.append(dict(pts=[H(-.02, .095, x), H(.03, .105, x * 1.1), H(.085, .088, x * 1.2)], w=(.09, .10, .07), side=(1, 0, 0), card="poll", both=x > 0, n=H.d(.3, .95), **{"from": H(.0, .08, x)}))
+    line = [(0, .72, -.893), (0, .62, -.890), (0, .52, -.886), (0, .42, -.880)]; r = [.024, .028, .024, .010]; o = brush(line, r, lambda k: "tail3", lambda k, ph: .20, lambda k: .075, "tail", rows=5, around=3, span=(.3, 2.8), lift=.30, core=.6, seed=7) + brush(line, r, lambda k: "tail3", lambda k, ph: .24, lambda k: .13, "tail", rows=2, around=2, span=(.6, 2.6), lift=.30, core=.5, lv=(1,), seed=8)
+    for x, y in ((.0, 0), (.035, .0)): o.append(dict(pts=[H(-.02, .095, x), H(.03, .105, x * 1.1), H(.085, .088, x * 1.2)], w=(.09, .10, .07), side=(1, 0, 0), card="poll", both=x > 0, n=H.d(.3, .95), round=.35, **{"from": H(.0, .08, x)}))
     return o

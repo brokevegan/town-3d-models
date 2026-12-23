@@ -8,7 +8,7 @@ J = dict(hips=(0, .58, -.25), spine=(0, .60, -.09), chest=(0, .57, .12), neck1=(
 BONES = quad_bones(J); MIRROR = mirror_of(BONES); MARKS = dict(nose=H(.272, -.015), belly=(0, .27, 0), top=(0, .95, .52))
 REGS = ["wool", "head", "nose", "ear", "tail", "fleg", "hleg", "hoof", "body", "topknot"]
 HEAD = (H(.10, .0), .46); FOOT = ((.09, .15, .22), .42)
-EYE = dict(pupil=(.76, .42), shape="slot", iris=.88, light=(.16, .36)); CARDS = dict(wisp=(96, 128, "down"))
+EYE = dict(pupil=(.78, .56), shape="slot", iris=.94, light=(.20, .36)); CARDS = dict(wisp=(96, 128, "down"))
 GAIN = {"head": 1.55, "headu": 1.2, "earo": 1.2, "eari": 1.2, "woolf": .92, "woolh": .92, "neck": .95, "top": .95, "fsole": .4, "hsole": .4, "fhoofi": .8, "hhoofi": .8, "tail": .8}
 LAMB = dict(hips=.355, trunk=[.62, .60, .56], neck=.60, head=.80, leg=.72, ear=.86, tail=[.55, 1.0, .55])  # read by animal.js (shapes)
 
@@ -16,7 +16,7 @@ def curls(P):
     """Wool in locks: rounded clumps of about 5 cm with small curls on them."""
     d, r = skin.cells3(P, (17, 19, 17), 3); d2, r2 = skin.cells3(P + .01, (42, 46, 42), 5); return (1 - np.clip(d, 0, 1.1) ** 2) * .022 + (1 - np.clip(d2, 0, 1) ** 2) * .0065, d, d2
 def solids():
-    s = Solid("body"); s.tris = (5600, 1450, 300); b = torso(J, (-.13, .07), .09)
+    s = Solid("body"); s.tris = (9000, 2700, 310); b = torso(J, (-.13, .07), .09)
     s.add(loft([(-.455, .66, .48, .060), (-.415, .715, .385, .125), (-.32, .755, .315, .178), (-.18, .768, .285, .200, -.05), (0, .765, .268, .208, -.1), (.16, .765, .275, .198, -.05), (.29, .752, .315, .162), (.38, .705, .385, .110), (.425, .64, .46, .060)], ends=(.05, .05)), b, .03, "wool", (0, -.4, -1), soft=.03)
     s.add(tube([(0, .585, .31), (0, .700, .43), (0, .805, .505)], [.158, .125, .092], flat=((1, 0, 0), .88)), along((0, .77, .64), [("chest", -9), ("neck1", .69), ("neck2", .845), ("head", .955)], .04), .06, "wool", (0, -.8, -.5), soft=.02)
     hoofed(s, J, dict(f=dict(up=(.062, .046), mid=(.033, .0195), joint=.0215, bone=.0145, hoof=.024), h=dict(up=(.090, .062), mid=(.047, .0205), joint=.0215, bone=.0150, hoof=.0235, flat=.62)))
@@ -27,7 +27,7 @@ def solids():
     s.add(loft([(-.015, .030, -.062, .042), (.020, .048, -.088, .058, .1), (.060, .050, -.094, .063, .2), (.100, .046, -.088, .056, .15), (.145, .041, -.074, .044), (.190, .034, -.062, .0385), (.228, .025, -.055, .0385, 0, 2.3), (.262, .008, -.044, .029)], o=H.o, fwd=H.f, ends=(.03, .02)), "head", .014, "head", H.d(-1, -.2), soft=.008)
     s.add(ell(H(.055, -.045, .034), (.026, .042, .050), H.f), "head", .025, "head", H.d(-1, -.4)); s.add(cap(H(.07, -.072), H(.228, -.052), .030, .0195, (H.l, 1.3)), "jaw", .010, "head", H.d(-1), soft=.005)
     s.add(ell(H(.255, -.012), (.026, .017, .013), H.f), "head", .007, "nose", soft=.004)
-    fn, k = eye(s, H(.082, .014, .0525), .0168, H.d(.36, .06, .93), H.d(-.10, 1), slit=(1.22, .66), tilt=-.03, lid=.13, low=-.06); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
+    fn, k = eye(s, H(.082, .0135, .0525), .0178, H.d(.46, .02, .89), H.d(-.42, .90), slit=(1.12, .86), tilt=-.03, lid=.13, low=.02); s.add(fn, "head", k * .8, "head", H.d(-1)); finish_eyes(s)
     s.add(leaf(H(.012, .010, .046), (.178, .845, .468), (0, 1, .35), .030, .0115, cup=.32, curve=-.08, wmid=.5, base_w=.42), "earL", .010, "ear", (1, -.2, -.1), soft=.005)
     tk = ell(H(-.016, .026), (.062, .030, .062), H.f); s.add(lambda P: tk(P) - curls(P)[0] * .55, "head", .016, "topknot", H.d(.6, -.5), soft=.006)
     s.sub(ell(H(.268, -.004, .0135), (.0036, .0030, .0078), H.d(1, .2, .7)), .002); s.disp(groove([H(.274, -.010), H(.270, -.024)], .0022, .003)); s.disp(groove([H(.267, -.026, .002), H(.252, -.034, .018), H(.222, -.036, .034), H(.185, -.037, .037), H(.160, -.030, .042)], .0032, .0042))
@@ -50,7 +50,7 @@ def chart(q, reg):
 def paint(px):
     ax = np.stack([px.x, px.y, px.z], 1); wo = np.clip(px.r("wool", "tail", "topknot", "body"), 0, 1); hf, sf, _ = fur(px, .0042, .024, .0008, .024, .007, .009, .0007, 3, .6 * np.ones(len(px.p), F)); amp, d, d2 = curls(px.p); d3, r3 = skin.cells3(px.p, (95, 105, 95), 8); swirl = np.sin((d2 * 7 + r3 * 2 + d * 3)) * .5 + .5; fine = skin.strands(px.p, px.flow, .0048, .02, 4)
     hw = (1 - np.clip(d3, 0, 1) ** 2) * .0036 + swirl * .0016 + fine * .0008; sw = .74 + .16 * (1 - np.clip(d, 0, 1.1) ** 2) + .16 * (1 - np.clip(d2, 0, 1) ** 2) + .16 * (1 - np.clip(d3, 0, 1) ** 2) - .13 + .08 * (fine - .5) + .05 * (swirl - .5); h, s = mix(hf, hw, wo), mix(sf, sw, wo)
-    nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); e = np.linalg.norm(ax - V(*H(.082, .014, .0525)), axis=1) / .0168; lid = ss(1.17, 1.08, e); ein = px.r("ear") * ss(.05, -.45, px.n[:, 1]) * .85; f = np.clip(np.maximum.reduce([nose, hoof, lid, ein]), 0, 1); hole = ss(1.5, .8, np.linalg.norm(ax - V(*H(.272, -.004, .0145)), axis=1) / .006)
+    nose = ss(.35, .75, px.r("nose")); hoof = leg_marks(px); e = np.linalg.norm(ax - V(*H(.082, .0135, .0525)), axis=1) / .0178; lid = ss(1.17, 1.08, e); ein = px.r("ear") * ss(.05, -.45, px.n[:, 1]) * .85; f = np.clip(np.maximum.reduce([nose, hoof, lid, ein]), 0, 1); hole = ss(1.5, .8, np.linalg.norm(ax - V(*H(.272, -.004, .0145)), axis=1) / .006)
     return dict(h=h * (1 - f), s=s * (1 - f) + f * (.86 + .08 * np.sin(px.y * 900) * hoof) - .45 * hole * nose, feat=f)
 def feat(v):
     """1 nose and lids, 2 hoof, 3 inside of the ear"""

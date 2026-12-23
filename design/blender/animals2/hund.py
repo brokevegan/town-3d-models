@@ -10,11 +10,12 @@ BONES = quad_bones(J); MIRROR = mirror_of(BONES)
 REGS = ["body", "neck", "head", "muzzle", "nose", "ear", "tail", "fleg", "hleg", "paw"]
 HEAD = (H(.10, -.01), .40); FOOT = ((.09, .1, .15), .4)
 MARKS = dict(nose=H(.252, .008), belly=(0, .26, .1), top=(0, .765, .33))
-EYE = dict(pupil=(0.40, 0.40), iris=0.74, light=(0.24, 0.30)); CARDS = dict(tail=(96, 160, "hair"), ruff=(256, 128, "fringe"), leg=(384, 128, "fringe"))
+EYE = dict(pupil=(0.50, 0.50), iris=0.90, light=(0.24, 0.32)); CARDS = dict(tail=(96, 160, "hair"), ruff=(256, 128, "fringe"), leg=(384, 128, "fringe"))
 GAIN = {"head": 1.5, "headu": 1.3, "earo": 1.2, "eari": 0.8, "legi": 0.85, "pawi": 0.7, "tail": 0.9, "body": 0.95}
 
+TAIL = [(0, .512, -.270), (0, .482, -.360), (0, .435, -.445), (0, .400, -.535), (0, .402, -.620)]; TR = [.034, .024, .020, .016, .007]
 def solids():
-    s = Solid("body"); s.tris = (4900, 1250, 280); b = torso(J, (-.10, .05), .075)
+    s = Solid("body"); s.tris = (8200, 2500, 300); b = torso(J, (-.10, .05), .075)
     # the trunk: rump, tucked loin, deep chest
     s.add(loft([(-.305, .505, .405, .046), (-.27, .537, .375, .078), (-.20, .548, .345, .096), (-.11, .552, .335, .094), (-.03, .553, .308, .106, .05), (.06, .560, .275, .115, .08), (.14, .574, .258, .110, .05), (.21, .562, .266, .096), (.27, .533, .312, .073), (.305, .495, .372, .046)], ends=(.03, .03)), b, .02, "body", (0, -.25, -1), soft=.02)
     s.add(ell((.056, .474, -.205), (.048, .055, .085)), "hips", .03, "body", (0, -.5, -1))                                   # croup muscle
@@ -32,14 +33,14 @@ def solids():
     s.add(ell((.090, .166, -.308), (.0175, .021, .021)), "h3L", .012, "hleg", (0, -1, 0)); s.add(cap((.090, .158, -.306), (.090, .05, -.287), .0185, .0195, ((1, 0, 0), 1.05)), "h3L", .012, "hleg", (0, -1, .1))
     s.add(ell((.091, .027, -.270), (.030, .026, .042)), "h4L", .014, "paw", (0, -.3, 1)); toes(s, (.092, 0, -.237), (.06, 0, 1), "h4L", 4, .0134, (.0105, .016, .023), .0075)
     # tail
-    s.add(tube([(0, .512, -.270), (0, .482, -.360), (0, .435, -.445), (0, .400, -.535), (0, .402, -.620)], [.036, .030, .030, .026, .008], flat=((1, 0, 0), .85)), along((0, -.15, -1), [("tail1", -9), ("tail2", .315), ("tail3", .425)], .03), .03, "tail", (0, -.35, -1))
+    s.add(tube(TAIL, TR, flat=((1, 0, 0), .88)), along((0, -.15, -1), [("tail1", -9), ("tail2", .315), ("tail3", .425)], .03), .03, "tail", (0, -.35, -1))
     # head: skull, stop, muzzle, cheeks, lips
     s.add(loft([(-.012, .036, -.045, .045), (.03, .058, -.058, .058), (.07, .063, -.062, .0635), (.105, .056, -.060, .056, -.1), (.13, .038, -.057, .042, -.15), (.155, .027, -.054, .0345, -.2), (.19, .024, -.050, .0325, -.15, 2.4), (.222, .022, -.043, .029, -.1, 2.4), (.240, .018, -.034, .023)], o=H.o, fwd=H.f, ends=(.03, .018)), "head", .035, "head", H.d(-1, -.15), soft=.012)
     s.add(ell(H(.075, -.026, .036), (.029, .034, .044), H.f), "head", .025, "head", H.d(-1, -.4)); s.add(ell(H(.188, -.030, .0175), (.0175, .020, .046), H.f), "head", .014, "muzzle", H.d(-1, -.35), soft=.012)
     s.add(cap(H(.09, -.052), H(.205, -.047), .026, .0155, (H.l, 1.25)), "jaw", .012, "muzzle", H.d(-1, -.1), soft=.005)
     s.add(ell(H(.104, .037, .031), (.016, .009, .016), H.f), "head", .024, "head", H.d(-1, .1))                                  # brow
     s.add(ell(H(.236, .012), (.0185, .0135, .0135), H.f), "head", .005, "nose", H.d(1), soft=.0025)
-    fn, k = eye(s, H(.122, .0185, .0345), .0140, H.d(.86, .10, .52), H.d(-.05, 1), slit=(1.18, .66), tilt=-.12, lid=.12); s.add(fn, "head", k * .8, "head", H.d(-1, -.1))
+    fn, k = eye(s, H(.122, .0185, .0345), .0150, H.d(.84, .10, .54), H.d(-.05, 1), slit=(1.12, .84), tilt=-.06, lid=.12); s.add(fn, "head", k * .8, "head", H.d(-1, -.1))
     finish_eyes(s)
     # drop ears
     s.add(leaf(H(.034, .050, .040), H(.078, -.080, .088), H.d(1, .30), .042, .0125, cup=-.10, curve=.13, wmid=.58, base_w=.42), "earL", .012, "ear", H.d(.3, -1, .3), soft=.006)
@@ -75,7 +76,7 @@ def paint(px):
     h = h * (1 - nose) * (1 - .9 * lid) + nose * .0005 * pore; s = s * (1 - nose) + nose * (.72 + .25 * pore); feat = np.clip(np.maximum(np.maximum(nose, lid), mouth * .9), 0, 1)
     pads = ss(-.55, -.85, px.n[:, 1]) * px.r("paw") * ss(.014, .006, px.y); cl = claws(px); feat = np.maximum(feat, np.maximum(pads, cl)); return dict(h=h, s=s, feat=feat)
 def seg(P, pts): return seg_dist(np.stack([np.abs(P[:, 0]), P[:, 1], P[:, 2]], 1), pts)[0]
-def SOL_EYE(): return dict(c=V(*H(.122, .0185, .0345)), r=.0140)
+def SOL_EYE(): return dict(c=V(*H(.122, .0185, .0345)), r=.0150)
 def claws(px):
     m = np.zeros(len(px.p), F)
     for c in ((.092, 0, .236), (.092, 0, -.237)):
@@ -85,12 +86,12 @@ def claws(px):
     return m
 def feat(v):
     """Which feature colour: 1 nose and lips, 2 pads and claws, 3 lids."""
-    return np.where(v.p[:, 1] < .1, 2, np.where(near_eye(v, H(.122, .0185, .0345), .0140), 3, 1))
+    return np.where(v.p[:, 1] < .1, 2, np.where(near_eye(v, H(.122, .0185, .0345), .0150), 3, 1))
 
 VARIANTS = {
-    "gold": dict(lid="#B07C42", c=["#C28A4A", "#E9CFA0", "#F3E4C6", "#8E5526", "#5A3416"], f=["#5B3418", "#241B1A", "#2E2624", "#4A3426"], rag=.5, soft=.22),
-    "schwarz": dict(lid="#2A2422", c=["#1F1B1B", "#A4602C", "#F2EDE4", "#0E0C0D", "#0E0C0D"], f=["#4A2A14", "#151213", "#231F1F", "#1C1817"], rag=.55, soft=.07),
-    "braun": dict(lid="#5C331C", c=["#6B3D22", "#F1E8DA", "#F1E8DA", "#43230F", "#43230F"], f=["#7A5226", "#3A2119", "#4A332B", "#45291E"], rag=.55, soft=.07),
+    "gold": dict(lid="#B07C42", c=["#C28A4A", "#E9CFA0", "#F3E4C6", "#8E5526", "#5A3416"], f=["#5B3418", "#241B1A", "#2E2624", "#4A3426"], rag=.35, soft=.26),
+    "schwarz": dict(lid="#2A2422", c=["#1F1B1B", "#A4602C", "#F2EDE4", "#0E0C0D", "#0E0C0D"], f=["#4A2A14", "#151213", "#231F1F", "#1C1817"], rag=.40, soft=.15),
+    "braun": dict(lid="#5C331C", c=["#6B3D22", "#F1E8DA", "#F1E8DA", "#43230F", "#43230F"], f=["#7A5226", "#3A2119", "#4A332B", "#45291E"], rag=.40, soft=.15),
 }
 LOOK = ["side", "front", "back", "q", "top", "head", "headf", "headq", "q@schwarz", "q@braun", "clay_side", "clay_headq", "foot", "lod1", "lod2", "under"]
 def coat(var, v):
@@ -104,9 +105,7 @@ def coat(var, v):
     n = skin.fbm3(P, 5.5, 4, 2); m = half(.50 - n + .22 * ss(.36, .28, y), .10); m = np.maximum.reduce([m * (1 - hd) * (1 - ear), half(y - .17, .05), blob(P, (0, .42, .29), (.075, .14, .12), .4, .25, 25), half(np.abs(x) - .008 - .018 * ss(.10, .20, t), .012) * hd, ss(-.52, -.56, z)]); return np.stack([m, 0 * y, np.clip(.35 * ear, 0, 1), 0 * y], 1)
 
 def locks():
-    """Fringes at the outline: under the tail, breast, breeches, belly, behind the forelegs, ears."""
-    o = []; T = Table([(0, .512, -.270), (1, .482, -.360), (2, .435, -.445), (3, .400, -.535), (4, .402, -.620)])
-    for i, t in enumerate((.9, 1.6, 2.3, 3.0, 3.6)):
-        y, z = T(np.array([t]))[0]; ln = (.09, .11, .115, .10, .075)[i]; o.append(dict(pts=[(0, y - .005, z), (0, y - ln * .5, z - .025), (0, y - ln * .95, z - .06)], w=(.085, .10, .085), side=(0, -.25, 1), card="tail", both=False, n=(.55, .5, 0), bone="tail1" if t < 1.2 else "tail2" if t < 2.4 else "tail3", **{"from": (.004, y, z)}, lod=1 if i in (1, 3) else 0))
-    o.append(dict(pts=[(0, .401, -.580), (0, .403, -.640), (0, .392, -.700)], w=(.055, .070, .050), side=(0, 1, -.1), card="tail", both=False, n=(.55, .5, 0), bone="tail3", lod=1, **{"from": (.004, .40, -.60)})); o.append(dict(pts=[(0, .404, -.580), (0, .404, -.640), (0, .394, -.690)], w=(.050, .064, .045), side=(1, 0, 0), card="tail", both=False, n=(0, .9, -.3), bone="tail3", **{"from": (.004, .40, -.60)}))
-    return o
+    """The feathered tail: long hair hanging below, short hair lying on top."""
+    bn = lambda k: "tail1" if k < 1.2 else "tail2" if k < 2.5 else "tail3"; LEN = lambda k, ph: (.052 + .062 * (.5 + .5 * math.cos(ph)) ** 1.3) * (.70 + .45 * math.sin(math.pi * min(k / 4.6, 1))); WID = lambda k: .040 + .012 * math.sin(math.pi * k / 4)
+    o = brush(TAIL, TR, bn, LEN, WID, "tail", rows=9, around=4, span=(.55, 3.75), lift=.42, droop=(0, -.42, 0), core=.70, seed=4) + tip(TAIL[-1], (0, -.12, -1), .075, .042, "tail", "tail3", (0,), (.004, .400, -.590), 3, .22)
+    return o + brush(TAIL, TR, bn, lambda k, ph: LEN(k, ph) * 1.25, lambda k: WID(k) * 1.9, "tail", rows=5, around=2, span=(.8, 3.6), lift=.38, droop=(0, -.40, 0), core=.6, lv=(1,), seed=9) + tip(TAIL[-1], (0, -.12, -1), .075, .055, "tail", "tail3", (1,), (.004, .400, -.590), 1, .2)
