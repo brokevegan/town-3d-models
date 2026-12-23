@@ -1,0 +1,15 @@
+{
+ "id": "1798033995",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-x2",
+  "jacket:cardigan,jacket:longcardigan,jacket:blazer,jacket:denim,jacket:leather,jacket:bomber,jacket:puffer,jacket:raincoat,jacket:coat,jacket:waistcoat,jacket:puffervest,jacket:fleece,jacket:uniform,jacket:apron,jacket:halfapron,jacket:labcoat,jacket:smock,jacket:hivis,jacket:robe",
+  "near=torso",
+  "px=.42",
+  "q=2",
+  "who=mean",
+  "turn=28,185",
+  "spp=8"
+ ]
+}
