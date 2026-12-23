@@ -1,0 +1,15 @@
+{
+ "id": "1798027421",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-s4",
+  "top:hoodie+jacket:denim,top:sweater+jacket:blazer,top:sweater+jacket:raincoat,top:shirt+jacket:labcoat,top:sweater+jacket:leather,top:sweater+jacket:bomber,top:sweater+jacket:uniform",
+  "near=torso",
+  "px=.5",
+  "q=1",
+  "who=woman,heavy",
+  "turn=30,160",
+  "spp=8"
+ ]
+}

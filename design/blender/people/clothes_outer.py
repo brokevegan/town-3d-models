@@ -127,6 +127,7 @@ class Shell:
             if s.q == 0 and not s.vest and p[2] > 0: p = s.m.v[i] = p + V3(0, 0, .042 * gauss(x - .47, .14) * gauss(y - 4.46, .17))
             if s.q < 2 and p[2] > 0: p = s.m.v[i] = p + V3(0, 0, (.026 if s.vest else .010) * gauss(x - .32, .12) * gauss(y - 4.42, .15))
             if s.q == 1 and not s.vest and p[2] > 0: s.m.v[i] = p + V3(0, 0, .055 * gauss(x - .56, .17) * gauss(y - 4.36, .19))
+            if s.q > 1 and s.vest and p[2] > 0: p = s.m.v[i] = p + V3(0, 0, .034 * gauss(x - .34, .16) * gauss(y - 4.42, .20))
             if s.q > 1 and s.vest and x > .30 and 3.4 < y < 4.42: a, n, d, _ = s.B.near(p); s.m.v[i] = a + n * max(d, .128 if p[2] > -.1 else .108)
     def settle(s):
         """Vests from further away: without the soft corners of level 0 the ends of the shoulders would stand off like little wings."""
@@ -300,7 +301,7 @@ def fill(K, step, real):
     return out
 def RY(q, hem, keep=(), far=(), far3=()):
     """Heights of the rows of a trunk: the hem, the armhole, what a cut needs (keep; from afar only `far`), and evenly filled in between."""
-    K = {hem, 4.30, *(keep if q < 2 else far if q == 2 else far3)}; g = (.33, .54, .95, 1.6)[q]; c = min([k for k in K if k >= HIP]); a = fill([k for k in K if k < c] + [c], g * 1.45, up)[:-1] + fill([k for k in K if k >= c], g, up); return a + [4.52, 4.72]
+    K = {hem, 4.30, *(keep if q < 2 else far if q == 2 else far3)}; K |= {3.34} if q == 1 and hem < 3.2 and not any(3.2 < k < 3.5 for k in K) else set(); g = (.33, .54, .95, 1.6)[q]; c = min([k for k in K if k >= HIP]); a = fill([k for k in K if k < c] + [c], g * 1.45, up)[:-1] + fill([k for k in K if k >= c], g, up); return a + [4.52, 4.72]
 def rows_(q, hem, off, keep=(), far=(), far3=()): return [(y, off(y) if not hasattr(off, "both") else (lambda t, y=y: off.both(t, y))) for y in RY(q, hem, keep, far, far3)]
 class both:
     """A distance that depends on direction and height."""
