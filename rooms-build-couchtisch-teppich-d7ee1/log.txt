@@ -1,0 +1,7 @@
+  couchtisch         480 triangles, 490 points, 1 parts, 3 colours, 4 KB, box [[-0.11, -0.001, -0.3], [0.41, 0.275, 0.04]], 0 + 0 s
+!! couchtisch: a piece should have 1,500 to 9,000 triangles
+  teppich            8 triangles, 9 points, 1 parts, 1 colours, 0 KB, box [[-0.375, 0.008, -0.605], [0.875, 0.008, 0.245]], 0 + 0 s
+!! teppich: a piece should have 1,500 to 9,000 triangles
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

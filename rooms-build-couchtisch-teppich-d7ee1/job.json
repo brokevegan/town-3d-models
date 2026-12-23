@@ -1,0 +1,10 @@
+{
+ "name": "rooms-build-couchtisch-teppich-d7ee1",
+ "id": "1797997879",
+ "exit": 0,
+ "seconds": 9,
+ "files": [
+  "js/town/assets/rooms/teppich.bin",
+  "js/town/assets/rooms/couchtisch.bin"
+ ]
+}
