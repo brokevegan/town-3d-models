@@ -220,11 +220,11 @@ class Smile:
             d = np.where(up, y[i] - eu, el - y[i]); f = np.where(d < 0, 1, np.exp(-(d / np.where(up, .040, .055)) ** 2)) * side; ny = y[i] + f * np.where(up, arc - .0012 - eu, arc + .0012 - el);
             w = v.copy(); w[:, 1] = ny - c[1]; rad_ = np.where(front, np.maximum(d0, R * np.where(up, 1.10, 1.06)), d0); z2 = rad_ ** 2 - w[:, 0] ** 2 - w[:, 1] ** 2; w[:, 2] = np.where((z2 > 0) & (np.abs(q) < 1.05), lerp(w[:, 2], np.sqrt(np.maximum(z2, 0)), f), w[:, 2])      # the lid keeps its distance from the ball
             hid_ = (~front) & (d0 < R * 1.14) & (np.abs(q) < 1.12); rh = R * (.97 + .075 * np.clip((np.abs(q) - .72) / .2, 0, 1)); t = np.column_stack([w[:, 0], arc - c[1], np.sqrt(np.maximum(rh ** 2 - w[:, 0] ** 2 - (arc - c[1]) ** 2, 1e-6))]); w[hid_] = t[hid_]; D[i] = c + w - X0[i]      # the inner side of the lids lies out of sight
-            g = [j for j in NET.lash if (X0[j, 0] > 0) == (m > 0)]; e = U(x[g]); ar = cy + .005 - .015 * np.minimum(((x[g] - m) / hw) ** 2, 1.5); D[g, 1] = ar - .8 * (y[g] - e) - y[g]; h = X0[g] + D[g] - c; h2 = (R * 1.16) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; D[g, 2] = np.where(h2 > 0, np.maximum(0, np.sqrt(np.maximum(h2, 0)) - h[:, 2]), 0)
+            g = [j for j in NET.lash if (X0[j, 0] > 0) == (m > 0)]; e = U(x[g]); ar = cy + .005 - .015 * np.minimum(((x[g] - m) / hw) ** 2, 1.5); D[g, 1] = ar - np.clip(.6 * (y[g] - e), -.002, .0055) - y[g]; h = X0[g] + D[g] - c; h2 = (R * 1.16) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; D[g, 2] = np.where(h2 > 0, np.maximum(0, np.sqrt(np.maximum(h2, 0)) - h[:, 2]), 0)
         return D
     def make(s, name):
         if name in s.done: return s.done[name]
-        if name == "smile": D = s.field(.036, .0240, .26, .004, .020, .012, pad=.007)
+        if name == "smile": D = s.field(.036, .0240, .26, .004, .020, .012, pad=.007); t = np.array(NET.tth[0]); D[t, 2] -= .026; D[t, 0] -= X0[t, 0] * .15
         elif name == "grin":      # a small, wide opening; the upper teeth show, the lower ones do not
             D = s.field(.038, .0215, .30, .005, .023, .013, mid=.0045, pad=.008) + s.jaw(.038); D[NET.tth[0]] += TEETH
         elif name == "joy": D = s.shut() + s.field(0, 0, 0, 0, .010, 0, fold=0)

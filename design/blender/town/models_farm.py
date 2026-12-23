@@ -82,7 +82,7 @@ def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size
     r = random.Random(seed)
     with k.at(x, 0, z):
         k.block(-r0 * 1.3, r0 * 1.3, -r0 * 1.3, r0 * 1.3); top = H - R * flat; hs = max(.34, min(.62, first)) * H * .92; P = pathway(r, (0, -.02, 0), (r.uniform(-.16, .16), 1, r.uniform(-.16, .16)), top + R * .15, 6, .3, .45)
-        k.tube(P, [r0 * (1.45, 1.08, .95, .82, .64, .44, .2)[i] for i in range(7)], bark, 8, "bark", keep=True, flare=(lambda a, i: 1 + .22 * math.cos(3 * a + seed) * math.exp(-1.3 * i)) if k.near else None); (k.tube([(*P[0][:1], .03, P[0][2]), P[1], P[2]], [r0 * 1.36, r0 * 1.16, r0 * 1.02], "#E6E0D2", 8, "plaster") if lime and not k.far else None); c = (P[5][0], top, P[5][2]); m = 7 if R > .36 else 6; B = [(add(c, (0, R * flat * .52, 0)), .50)]
+        k.tube(P, [r0 * (1.45, 1.08, .95, .82, .64, .44, .2)[i] for i in range(7)], bark, 8, "bark", keep=True, flare=(lambda a, i: 1 + .22 * math.cos(3 * a + seed) * math.exp(-1.3 * i)) if k.near else None); (k.tube([(P[0][0], -.02, P[0][2]), lerp(P[0], P[1], .35), P[1], P[2]], [r0 * 1.92, r0 * 1.42, r0 * 1.17, r0 * 1.02], "#E6E0D2", 8, "plaster") if lime and not k.far else None); c = (P[5][0], top, P[5][2]); m = 7 if R > .36 else 6; B = [(add(c, (0, R * flat * .52, 0)), .50)]
         for i in range(m):
             a = i * 2.39996 + seed + r.uniform(-.25, .25); lv = (i + .5) / m; e = add(c, (math.sin(a) * R * r.uniform(.50, .66) * (1.05 - .30 * lv), R * flat * (-.42 + .66 * lv) + r.uniform(-.03, .03), math.cos(a) * R * r.uniform(.50, .66) * (1.05 - .30 * lv))); B.append((e, r.uniform(.40, .52)))
             t = min(.95, (hs + (e[1] - hs) * .30) / (top + R * .15)); p, _ = along(P, max(.3, t)); (k.tube([p, add(lerp(p, e, .45), (r.uniform(-.02, .02), -R * .05, r.uniform(-.02, .02))), add(e, (0, -R * .06, 0))], [r0 * .56, r0 * .38, r0 * .14], bark, 5, "bark") if not k.far else None)
@@ -635,9 +635,10 @@ def fruits(k, crown, color, r=.024, n=14, seed=1, sy=.94, pairs=False):
         e, R = crown[1 + i % (len(crown) - 1)]; a, v = q.uniform(0, 6.28), q.uniform(-.75, .35); s = math.sqrt(1 - v * v); p = add(e, (math.sin(a) * s * R * 1.02, v * R * .92, math.cos(a) * s * R * 1.02)); g = r * q.uniform(.88, 1.1) * (1 if k.near else 1.5)
         if pairs and k.near:
             for o in (-1, 1): b = add(p, (o * r * .95, -.052 + .006 * o, 0)); k.ball(g, tone(color, q, .8, 1.15), *b, seg=5, keep=True); k.tube([p, b], .0022, "#6D7F45", 3, keep=True)
-        else: k.ball(g, tone(color, q, .82, 1.14), *p, sy=sy, seg=5 if g < .022 else 6, keep=True)
+        else:
+            with k.having(finish="satin", moss=0, dirt=0): k.ball(g, tone(color, q, .82, 1.14), *p, sy=sy, seg=8, surf="plaster", keep=True)
 def windfall(k, pts, color, r=.022, seed=1):
-    q = random.Random(seed); [k.ball(r * q.uniform(.85, 1.1), tone(color, q, .75, 1.1), x, r * .75, z, sy=.92, seg=6) for x, z in pts] if k.near else None
+    q = random.Random(seed); [k.ball(r * q.uniform(.85, 1.1), tone(color, q, .75, 1.1), x, r * .75, z, sy=.92, seg=8, surf="plaster") for x, z in pts] if k.near else None
 def beehive(k, x, z, ry=0, color="#7FA0A0", boxes=2, stand_=True):
     """A bee hive: wooden boxes with grips, a landing board and a tin lid."""
     with k.at(x, 0, z, ry=ry):
@@ -1230,9 +1231,9 @@ def obstgarten(k):
     level 2, the plums from level 3, when the fruit press stands by the gate."""
     calm(k); T = {}
     for n, x, z, H, R, s, pics, tn in (("a", -.56, -.55, 1.52, .43, 4, ("beech0", "linden"), (.82, 1.10)), ("b", .06, -.63, 1.62, .45, 8, ("linden", "beech1"), (.86, 1.16)), ("c", .63, -.52, 1.55, .42, 12, ("beech1", "birch"), (.74, 1.0)), ("d", -.64, .13, 1.42, .39, 17, ("birch", "beech0"), (.76, 1.02)), ("e", .62, .13, 1.46, .41, 22, ("linden", "beech0"), (.90, 1.20))): T[n] = treelet(k, x, z, H, R, s, pics, 92, .225, None, .036, .42, tn, lime=True)
-    fruits(k, T["a"], "#B5402F", .026, 20, 1); fruits(k, T["b"], "#C0503A", .026, 22, 2); fruits(k, T["e"], "#A9B04A", .026, 18, 3)
+    fruits(k, T["a"], "#B5402F", .026, 17, 1); fruits(k, T["b"], "#C0503A", .026, 19, 2); fruits(k, T["e"], "#A9B04A", .026, 15, 3)
     with k.level(2): fruits(k, T["c"], "#9C1F2C", .0165, 24, 4, pairs=True)
-    with k.level(3): fruits(k, T["d"], "#5E4668", .022, 24, 5, 1.22)
+    with k.level(3): fruits(k, T["d"], "#5E4668", .022, 20, 5, 1.22)
     windfall(k, [(-.42, -.30), (-.33, -.44), (-.70, -.28), (.22, -.36), (-.05, -.40), (.14, -.44)], "#B5402F", .023, 3); windfall(k, [(.46, .34), (.72, .37), (.50, -.06)], "#A9B04A", .023, 4)
     # ---- the gate with the name over it, the fence
     for i, (x, z, w, d, ry) in enumerate(((0, .80, .17, .12, .2), (.02, .60, .15, .12, 1.1), (-.03, .41, .16, .11, .4), (.01, .22, .14, .12, 2.0), (-.02, .04, .15, .11, .9), (.03, -.14, .13, .11, .1))):
@@ -1246,8 +1247,8 @@ def obstgarten(k):
     ladder(k, (.235, .0, -.26), (.105, 1.08, -.54), .15, "#B0946C", 9); k.block(.15, .32, -.32, -.20)
     beehive(k, -.76, .60, .5, "#86A19E"); beehive(k, -.52, .67, .25, "#C9A45A", 1)
     k.crate(.345, 0, .30, "apfel", .20, .14, .10, .4); k.crate(.36, .102, .30, "apfel", .20, .14, .10, .1) if not k.far else None; basket(k, .26, .12, .072, .070, .6); windfall(k, [(.24, .11), (.28, .13), (.26, .145)], "#B5402F", .024, 6) if False else None
-    if k.near: [k.ball(.024, ("#B5402F", "#C0503A", "#B8883A")[i % 3], .26 + math.sin(i * 2.4) * .038 * (i > 0), .062 + .006 * (i == 0), .12 + math.cos(i * 2.4) * .036 * (i > 0), seg=7) for i in range(7)]
-    barrow(k, -.22, .16, 2.35, load=lambda k: [k.ball(.027, ("#B5402F", "#C0503A", "#A9B04A", "#B8883A")[i % 4], -.02 + math.sin(i * 2.4) * .021 * math.sqrt(i), .028 + .022 * (i < 4), math.cos(i * 2.4) * .015 * math.sqrt(i), seg=6, keep=False) for i in range(16 if k.near else 6)])
+    if k.near: [k.ball(.024, ("#B5402F", "#C0503A", "#B8883A")[i % 3], .26 + math.sin(i * 2.4) * .038 * (i > 0), .062 + .006 * (i == 0), .12 + math.cos(i * 2.4) * .036 * (i > 0), seg=8, surf="plaster") for i in range(7)]
+    barrow(k, -.22, .16, 2.35, load=lambda k: [k.ball(.027, ("#B5402F", "#C0503A", "#A9B04A", "#B8883A")[i % 4], -.02 + math.sin(i * 2.4) * .021 * math.sqrt(i), .028 + .022 * (i < 4), math.cos(i * 2.4) * .015 * math.sqrt(i), seg=7, surf="plaster", keep=False) for i in range(16 if k.near else 6)])
     with k.level(2): k.crate(.80, 0, -.18, None, .20, .14, .09, 1.2); basket(k, .80, -.18, .06, .055, .2, True, y=.02); [k.ball(.0165, "#9C1F2C", .80 + math.sin(i * 2.4) * .011 * math.sqrt(i), .072, -.18 + math.cos(i * 2.4) * .011 * math.sqrt(i), seg=5) for i in range(14 if k.near else 0)]
     with k.level(3):
         press(k, .665, .62, -.35); k.crate(.43, 0, .665, None, .17, .13, .09, -.2); [k.lathe([(.015, 0), (.017, .004), (.017, .056), (.008, .072), (.008, .088), (0, .089)], ("#B87A2E", "#8E5A2A", "#C28A3A")[i % 3], 9, .43 + (i % 3 - 1) * .044, .018, .665 + (i // 3 - .5) * .048, surf="painted") for i in range(6 if not k.far else 0)]; k.anchor("shelf", .43, .10, .665); k.block(.34, .52, .59, .74)
