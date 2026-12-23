@@ -72,6 +72,13 @@ All lengths in room units; x, y, z = middle of the foot of the part unless said 
 - `drape` falls on what is already built in this piece: build the bed first, then the cover. A cloth that lies half over an edge slides off when anything changes: use `throw` or `pin=("row=0.5",)`.
 - `drape`: 2 · nx² · d/w triangles. nx 13 for a small throw, 24 to 30 for a bed.
 - `pic="karo"` and the other small cloth pictures show one small piece of cloth. Repeat them: `pillow(..., repeat=3)` (n must be a multiple), `drape(..., pic="karo", repeat=6, nx=24)`.
+- A rug or a mat (these may have few triangles):
+
+      with k.having(flat=1, solid=False, finish="pile"), k.at(0, .008, 0, rx=-math.pi / 2):      # @piece(..., flat=True); import math
+          for sx in (-1, 1):
+              for sy in (-1, 1): k.pic(sx * .3125, 0 if sy > 0 else -.425, .625, .425, "rug", crop=(0 if sx < 0 else 1, 0 if sy > 0 else 1, 1 if sx < 0 else 0, 1 if sy > 0 else 0))
+
+  Give it a thick edge (`k.cord`) and fringes (`k.fringe`).
 - `two=True` (leaves, thin cloth seen from both sides) costs one draw call for the piece, no triangles.
 - Things on another piece (`kuscheltier` on the bed, `obstschale` on the table, `kaffeemaschine`): build at their height and give `on=.35` (height of what they stand on), so the shade falls there and not on the floor.
 - Lamps: only the three strongest of a room are lit.
