@@ -1,0 +1,8 @@
+{
+ "id": "1798016431",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "gaps",
+  "skirt,trousers"
+ ]
+}
