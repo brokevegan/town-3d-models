@@ -215,6 +215,19 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
             if tall and q == 0: x = float(np.interp(o + more[i], [-.014, .024, mid_, max(top + more[i], mid_ + .014)], [-.014, .000, max(.016, wide[i] + .004) + ease, max(room, .024, wide[i] + .011) + ease])); x = min(x, -.004) if i in deep else x      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
+def calf(B, q, m):
+    """From very far the shaft of a tall shoe is thinner than the calf (the trousers have so few corners there). The body's own shin, whose long triangles
+    would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to the knee, inside every trouser leg."""
+    t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [PARTS["bottom:leggings"](B, q)[0].bvh()]; x = Mesh(); R = []
+    for k, y in enumerate((rim_ - .06, 1.44, 2.04)):
+        P = B.leg(y, 0, 5); c = np.mean(np.array(P), axis=0); r = []
+        for p in P:
+            d = unit((p - c) * V3(1, 0, 1)); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60) for b in tr) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + .012] + [z - .022 for z in h])
+            if not k: z = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60); s = min(s, z[3] - .012) if z[0] is not None else s
+            r.append(V3(c[0], p[1], c[2]) + d * max(.02, s))
+        R.append(x.ring(r, None))
+    for a, b in zip(R, R[1:]): x.bridge(b, a, slot="skin", reg="legL")
+    x.weigh(lambda p: B.weights(p, ("legL", "footL"))); return orient(x)
 def belt(m, y):
     """One more ring of points round the shaft at the height y, on the faces as they are: with few triangles a tall shaft has none between ankle and rim,
     does not follow the calf, and the app (it looks at points only) does not notice that it stands under a trouser leg."""
@@ -265,7 +278,7 @@ def shoe(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); b = BUDGET["shoes"][q] // 2 - count(x)
+                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); free = "shinB" in meta.get("hide", ()); b = BUDGET["shoes"][q] // 2 - count(x) - 20 * free
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
                 m = orient(m); ref = m.copy().add(x)
                 if q > 1:      # from afar the skin stays well inside the shoe
@@ -282,10 +295,11 @@ def shoe(*names):
                 if q > 1:
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
-                free = "shinB" in meta.get("hide", ()); ease = meta.pop("ease", 0.0)
+                ease = meta.pop("ease", 0.0)
                 if q > 1 and not free:      # (nearer than that figure.js itself puts the skin under the shoes)
                     k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .006, .012][q], into=.035) if k else None
                 under(B, q, m, free=free, ease=ease)
+                if free: m.add(calf(B, q, m))
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
@@ -358,7 +372,7 @@ def boots(B, q, id):
         s.seam([(pi + a, s.arc(0, abs(a))) for a in np.linspace(-1, 1, 11) * s.caps[0][2]], .005, tone=.78)
         p, n = s.on(*at_(pi / 2 + .50), .011); s.buckle(p, n, s.on(*at_(pi / 2 + .75))[0] - p, .100)
         for c in (pi / 2, -pi / 2): s.seam([(c, 1.24), (c, 1.5), (c, 1.9)], .0045, tone=.82, k=9); p, n = s.on(c, 1.80, .007); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.012, .115), (-.004, .130), (-.020, .10), (-.020, .04))]; o = V3(n[0], 0, n[2]); ribbon(s.m, L, [o, o, unit(o + V3(0, .6, 0)), V3(0, 1, 0), -o, -o], .050, "shoes2", reg="legL", h=.005)
-    return s.done(), dict(ease=.002, hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
+    return s.done(), dict(ease=.002, hide=["foot", "shinA", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
 @shoe("wellies")
 def wellies(B, q, id):
     """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and toe, and a band at the top."""
@@ -367,7 +381,7 @@ def wellies(B, q, id):
     rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.14, 1.32, 1.52, 1.74, 1.91, 1.91, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.91 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], slot="shoes2", reg="legL")
     if not q:
         s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17)
-    return s.done(), dict(ease=.001, hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
+    return s.done(), dict(ease=.001, hide=["foot", "shinA", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
 
 # ---------- low and open shoes: the foot shows ----------
 def bow(s, th, v, big, q, slot="shoes2"):
