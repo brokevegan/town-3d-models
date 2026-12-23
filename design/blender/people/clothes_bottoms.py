@@ -290,13 +290,13 @@ def real_tops(B, q):
         try: sp = importlib.util.spec_from_file_location("tops_under_bibs", os.path.join(HERE, "clothes_tops.py")); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); _TOPS["file"] = dict(clothes.PARTS)
         except Exception as e: print("bibs: clothes_tops.py cannot be used:", repr(e)[:120], flush=True)
         finally: clothes.PARTS, clothes.OWNER = keep
-    T, K, Z = [], [], []
+    T, K, Z, Y_ = [], [], [], []
     for n in BIB_TOPS:
         fn = _TOPS["file"].get("top:" + n)
         if not fn: continue
-        try: m = fn(B, q)[0]; F = [f for f, a in zip(m.f, m.a) if a[2] != "collar" and not sleeve(m, f)]; k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm" and a[2] != "collar"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; T.append(m.bvh()); K.append(outer_points(m, F)); V_ = [i for i in {i for f in m.f for i in f} if 2.6 < dn(m.v[i][1]) < 3.6]; Z.append(([m.v[i] for i in V_], [m.w[i] for i in V_]))
+        try: m = fn(B, q)[0]; F = [f for f, a in zip(m.f, m.a) if a[2] != "collar" and not sleeve(m, f)]; k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm" and a[2] != "collar"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; T.append(m.bvh()); K.append(outer_points(m, F)); Y_.append((np.array(m.v, float), np.array(m.w, float), [list(f) for f in F])); V_ = [i for i in {i for f in m.f for i in f} if 2.6 < dn(m.v[i][1]) < 3.6]; Z.append(([m.v[i] for i in V_], [m.w[i] for i in V_]))
         except Exception as e: print("bibs: top", n, "left out:", repr(e)[:120], flush=True)
-    _TOPS[("moves", id(B), q)] = (np.array([v for z in Z for v in z[0]]), np.array([w for z in Z for w in z[1]])); _TOPS[(id(B), q)] = T; _TOPS[("points", id(B), q)] = np.vstack([k[0] for k in K]) if K else np.zeros((0, 3)); _TOPS[("bones", id(B), q)] = np.vstack([k[1] for k in K]) if K else np.zeros((0, len(BONES))); return T
+    _TOPS[("moves", id(B), q)] = (np.array([v for z in Z for v in z[0]]), np.array([w for z in Z for w in z[1]])); _TOPS[(id(B), q)] = T; _TOPS[("points", id(B), q)] = np.vstack([k[0] for k in K]) if K else np.zeros((0, 3)); _TOPS[("cloth", id(B), q)] = Y_; _TOPS[("bones", id(B), q)] = np.vstack([k[1] for k in K]) if K else np.zeros((0, len(BONES))); return T
 ARMS_ = [i for i, b in enumerate(BONES) if b[:3] == "arm" or b[:4] == "fore" or b[:4] == "hand"]
 def sleeve(m, f): return float(np.mean([m.w[i][ARMS_].sum() for i in f])) > .5      # by the bones, not by the name of the region: the cloth beside the bust is called "arm" as well
 def outer_points(m, F):
@@ -348,6 +348,15 @@ def room(m, B, q, margin=(.014, .024, .024, .020)):
                 for i, x in zip(f, c): push[i] = max(push.get(i, 0), min(x * k, need * 1.3))
             for i, x in push.items(): m.v[i] = m.v[i] + unit((m.v[i] - axis(m.v[i])) * V3(1, 0, 1)) * x
             near = nx
+            if most < .002: break
+        # and the other way round: no corner and no edge of the bib may lie below a top (rays through the points of a top pass beside the free edge of the bib)
+        X = [BVHTree.FromPolygons([Vector(p) for p in B.shaped(v, w, mix)], f) for v, w, f in _TOPS[("cloth", id(B), q)]]; E = [(i, i) for i in sorted({i for f in T for i in f}) if dn(m.v[i][1]) > 2.95] + sorted({(min(a, b), max(a, b)) for f in T for a, b in zip(f, f[1:] + f[:1]) if min(dn(m.v[a][1]), dn(m.v[b][1])) > 2.95})
+        for round_ in range(4):
+            mv = np.array(m.v); V = B.shaped(mv, np.array(m.w), mix); push, most = {}, 0
+            for a, b in E:
+                p, o = (V[a] + V[b]) / 2, (mv[a] + mv[b]) / 2; d = unit((o - axis(o)) * V3(1, 0, 1)); L = margin[q] * lerp(.35, 1, smooth(2.98, 3.14, dn(o[1]))); need = max((L + .30 - h[3] for h in (t.ray_cast(Vector(p + d * .30), Vector(-d), .30 + L) for t in X) if h[0] is not None), default=0)
+                if 0 < need < .16: push[a] = max(push.get(a, 0), need); push[b] = max(push.get(b, 0), need); most = max(most, need)
+            for i, x in push.items(): m.v[i] = m.v[i] + unit((m.v[i] - axis(m.v[i])) * V3(1, 0, 1)) * x
             if most < .002: break
     return m
 def along(m, B, q, lo=2.45, hi=2.76, top=3.5):
