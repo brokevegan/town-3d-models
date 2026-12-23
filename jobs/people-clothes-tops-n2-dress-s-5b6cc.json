@@ -1,0 +1,14 @@
+{
+ "id": "1798020258",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "n2",
+  "dress,sundress,tank,boat,scoop,jersey,wrap,tunic",
+  "who=child,man",
+  "turn=0,180",
+  "q=1",
+  "near=torso",
+  "size=1",
+  "hair=0"
+ ]
+}
