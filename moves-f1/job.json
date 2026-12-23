@@ -1,0 +1,14 @@
+{
+ "name": "moves-f1",
+ "id": "1798037712",
+ "exit": 0,
+ "seconds": 256,
+ "files": [
+  "design/blender/people/out/moves-f-walk-front.jpg",
+  "design/blender/people/out/moves-f-idle2.jpg",
+  "design/blender/people/out/moves-f-idle1.jpg",
+  "design/blender/people/out/moves-f-run.jpg",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/moves-f-walk.jpg"
+ ]
+}
