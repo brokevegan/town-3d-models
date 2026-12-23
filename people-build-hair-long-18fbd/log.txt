@@ -1,23 +1,33 @@
-  style:shoulder: 1720 / 520 / 168 / 64 triangles, 1.2 s
-  style:wavy: 2116 / 628 / 224 / 80 triangles, 1.3 s
-  style:long: 1880 / 566 / 224 / 96 triangles, 1.2 s
-  style:longbangs: 2260 / 668 / 272 / 100 triangles, 1.3 s
-  style:sweptlong: 1918 / 588 / 224 / 96 triangles, 1.2 s
-  style:longcurly: 3446 / 1090 / 224 / 80 triangles, 1.8 s
-  style:halfup: 2424 / 786 / 292 / 104 triangles, 1.5 s
-  style:pony: 2552 / 780 / 208 / 84 triangles, 1.5 s
-  style:highpony: 2644 / 800 / 208 / 92 triangles, 1.6 s
-  style:bun: 1672 / 564 / 160 / 84 triangles, 1.1 s
-  style:messybun: 2112 / 664 / 160 / 84 triangles, 1.4 s
-  style:bunlow: 1782 / 628 / 204 / 76 triangles, 3.2 s
-  style:manbun: 1684 / 536 / 160 / 84 triangles, 1.1 s
-  style:spacebuns: 2626 / 936 / 288 / 108 triangles, 1.8 s
-  style:braid: 2328 / 690 / 240 / 82 triangles, 4.0 s
-  style:braids: 3248 / 940 / 304 / 96 triangles, 3.8 s
-  style:crownbraid: 2298 / 516 / 200 / 78 triangles, 1.3 s
-  style:pigtails: 3182 / 1022 / 320 / 96 triangles, 2.2 s
-written kB [236, 509]
-time 54.3
+  style:shoulder: 1720 / 520 / 168 / 64 triangles, 6.6 s
+  style:wavy: 2116 / 628 / 224 / 80 triangles, 5.4 s
+  style:long: 1880 / 566 / 224 / 96 triangles, 4.8 s
+  style:longbangs: 2260 / 668 / 272 / 100 triangles, 5.2 s
+  style:sweptlong: 1918 / 588 / 224 / 96 triangles, 4.8 s
+  style:longcurly: 4468 / 1378 / 224 / 80 triangles, 6.2 s
+  style:halfup: 2424 / 786 / 292 / 104 triangles, 5.6 s
+  style:pony: 2572 / 796 / 208 / 78 triangles, 3.8 s
+  style:highpony: 2688 / 800 / 208 / 86 triangles, 3.8 s
+  style:bun: 1688 / 572 / 160 / 78 triangles, 3.5 s
+  style:messybun: 2168 / 674 / 160 / 78 triangles, 3.7 s
+  style:bunlow: 2000 / 686 / 204 / 76 triangles, 7.3 s
+  style:manbun: 1738 / 552 / 160 / 78 triangles, 3.5 s
+  style:spacebuns: 2674 / 952 / 288 / 108 triangles, 6.1 s
+  style:braid: 2516 / 794 / 240 / 82 triangles, 7.6 s
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 133, in <module>
+    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
+                                                                                           ~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 23, in build_parts
+    r = fn(B, q)
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py", line 355, in go
+    def go(B, q): H = Long(B, min(q, 1)); H.q = q; fn(H, q); H.cover(); H.clear(.006); return H.done()
+                                                   ~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py", line 561, in braids
+    H.sheet(F_, F_.pick[q], (9, 6, 5, 4)[q], d=(-.002, -.002, .008, .012)[q], edge=.035 if q < 3 else 0); layers(H, F_, [(9, (.0, .05), (.94, 1.0), .150, (-.002, .012, .012, .006), .96, dict(rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (8, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))]); drape(H, sd, G_, -.82, .125)
+                ^^^^^^^
+AttributeError: 'Flow' object has no attribute 'pick'
+
+Error: script failed, file: 'design/blender/people/build.py', exiting.
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
