@@ -277,7 +277,7 @@ class Long(Hair):
                     e = (c + 1) % k_; f = [x[0], y[c], y[e]] if len(x) == 1 else [x[c], x[e], y[0]] if len(y) == 1 else [x[c], x[e], y[e], y[c]]; s._face([i_ for i_, _ in f], [c_ for _, c_ in f], "hair", tn, reg)
         return at
     def done(s):
-        k = 7.0 / 32767 * 12; s.m.v = [np.round(p / k) * k for p in s.m.v]; q = s.q      # half a millimetre is fine enough, and the file gets smaller
+        k = 7.0 / 32767 * 16; s.m.v = [np.round(p / k) * k for p in s.m.v]; q = s.q      # half a millimetre is fine enough, and the file gets smaller
         return s.m, dict(corner=s.uv, normals=[np.round(n * 28) / 28 for n in s.N], asis=True, noao=False, ao=(s.B.tree(("head", "neck"))[0],), aodist=.24, meta=s.meta)
 
 def look(*names):
@@ -353,8 +353,8 @@ def longcurly(H, q):
     if q > 1: return
     layers(H, W_, [(17, (0, .03), (.34, .50), .150, (-.002, .012, .020), .98, dict(rows=8, kind="wavy", shape=(.7, 1, .95, .5)))])
     C_ = F_.waved(.045, .014, 1.7, lambda i: i * 2.1, .45)
-    for n, v0, v1, R, pt, lf, tn in ((10, (.44, .56), (.97, 1.08), .076, .215, .004, .90), (12, (.20, .34), (.78, 1.0), .082, .225, .022, 1.0), (8, (.14, .24), (.50, .72), .074, .205, .034, 1.05)):
-        n = n if q == 0 else (n * 3 + 2) // 4; k = 1 if q == 0 else 1.2
+    for n, v0, v1, R, pt, lf, tn in ((9, (.44, .56), (.97, 1.08), .080, .235, .004, .90), (11, (.20, .34), (.78, 1.0), .085, .240, .022, 1.0), (7, (.14, .24), (.50, .72), .077, .220, .034, 1.05)):
+        n = n if q == 0 else (n * 2 + 2) // 3; k = 1 if q == 0 else 1.25
         for i, a in enumerate(F_.spread(n, .7, .01, .99)): H.ringlet(C_, a + H.r.uniform(-.25, .25), H.r.uniform(*v0), H.r.uniform(*v1), R * k * H.r.uniform(.80, 1.18), pt * k * H.r.uniform(.88, 1.12), lf, lean=H.r.uniform(-1.6, 1.6), hand=H.r.choice((-1, 1)), phase=H.r.uniform(0, 1), tone=tn)
 
 @look("halfup")
