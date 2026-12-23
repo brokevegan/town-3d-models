@@ -1,14 +1,14 @@
 {
- "id": "1798014139",
+ "id": "1798014553",
  "script": "design/blender/people/clothes_bottoms.py",
  "args": [
   "look",
   "first",
-  "trousers,skirt,overalls",
+  "trousers,skirt,overalls,pinafore",
   "who=woman",
   "turn=20,75,160",
   "pose=idle,sit",
   "near=hips",
-  "size=1.25"
+  "size=1.1"
  ]
 }
