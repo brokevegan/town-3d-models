@@ -1,0 +1,92 @@
+L1 top:shirt            backpack - | postbag 0% 0.000 off 0.034 | beltbag 0% 0.000 off 0.051 | toolbelt 0% 0.000 off 0.064
+L1 jacket:cardigan      backpack - | postbag 63% 0.040 off 0.000 | beltbag 81% 0.040 off 0.000 | toolbelt 61% 0.025 off 0.000
+L1 jacket:longcardigan  backpack - | postbag 60% 0.047 off 0.000 | beltbag 90% 0.062 off 0.000 | toolbelt 69% 0.043 off 0.000
+L1 jacket:blazer        backpack - | postbag 57% 0.033 off 0.000 | beltbag 94% 0.030 off 0.000 | toolbelt 62% 0.026 off 0.000
+L1 jacket:denim         backpack - | postbag 63% 0.070 off 0.000 | beltbag 100% 0.085 off 0.000 | toolbelt 89% 0.057 off 0.000
+L1 jacket:leather       backpack - | postbag 63% 0.037 off 0.000 | beltbag 76% 0.029 off 0.000 | toolbelt 52% 0.018 off 0.003
+L1 jacket:bomber        backpack - | postbag 100% 0.066 off 0.000 | beltbag 100% 0.121 off 0.000 | toolbelt 98% 0.094 off 0.000
+L1 jacket:puffer        backpack - | postbag 65% 0.071 off 0.000 | beltbag 99% 0.060 off 0.000 | toolbelt 96% 0.064 off 0.000
+L1 jacket:raincoat      backpack - | postbag 69% 0.064 off 0.000 | beltbag 81% 0.036 off 0.000 | toolbelt 58% 0.023 off 0.000
+L1 jacket:coat          backpack - | postbag 63% 0.039 off 0.000 | beltbag 95% 0.053 off 0.000 | toolbelt 81% 0.034 off 0.000
+L1 jacket:waistcoat     backpack - | postbag 57% 0.031 off 0.000 | beltbag 72% 0.060 off 0.000 | toolbelt 43% 0.035 off 0.006
+L1 jacket:puffervest    backpack - | postbag 100% 0.085 off 0.000 | beltbag 100% 0.107 off 0.000 | toolbelt 90% 0.089 off 0.000
+L1 jacket:fleece        backpack - | postbag 67% 0.058 off 0.000 | beltbag 82% 0.052 off 0.000 | toolbelt 69% 0.032 off 0.000
+L1 jacket:uniform       backpack - | postbag 63% 0.045 off 0.000 | beltbag 74% 0.028 off 0.000 | toolbelt 50% 0.021 off 0.003
+L1 jacket:labcoat       backpack - | postbag 63% 0.094 off 0.000 | beltbag 96% 0.053 off 0.000 | toolbelt 65% 0.048 off 0.000
+L1 jacket:smock         backpack - | postbag 76% 0.079 off 0.000 | beltbag 100% 0.077 off 0.000 | toolbelt 90% 0.058 off 0.000
+L1 jacket:hivis         backpack - | postbag 65% 0.068 off 0.000 | beltbag 100% 0.086 off 0.000 | toolbelt 88% 0.065 off 0.000
+L1 jacket:robe          backpack - | postbag 63% 0.060 off 0.000 | beltbag 100% 0.069 off 0.000 | toolbelt 90% 0.063 off 0.000
+L1 jacket:apron         backpack - | postbag 44% 0.038 off 0.000 | beltbag 62% 0.026 off 0.000 | toolbelt 41% 0.014 off 0.009
+L1 top:tee              backpack - | postbag 0% 0.000 off 0.030 | beltbag 9% 0.000 off 0.024 | toolbelt 0% 0.000 off 0.036
+L1 top:longsleeve       backpack - | postbag 0% 0.000 off 0.050 | beltbag 0% 0.000 off 0.060 | toolbelt 0% 0.000 off 0.067
+L1 top:henley           backpack - | postbag 0% 0.000 off 0.036 | beltbag 0% 0.000 off 0.043 | toolbelt 0% 0.000 off 0.054
+L1 top:scoop            backpack - | postbag 0% 0.000 off 0.051 | beltbag 0% 0.000 off 0.062 | toolbelt 0% 0.000 off 0.069
+L1 top:boat             backpack - | postbag 0% 0.000 off 0.031 | beltbag 3% 0.000 off 0.032 | toolbelt 0% 0.000 off 0.042
+L1 top:tank             backpack - | postbag 0% 0.000 off 0.040 | beltbag 0% 0.000 off 0.042 | toolbelt 0% 0.000 off 0.051
+L1 top:raglan           backpack - | postbag 0% 0.000 off 0.032 | beltbag 0% 0.000 off 0.036 | toolbelt 0% 0.000 off 0.047
+L1 top:jersey           backpack - | postbag 24% 0.012 off 0.008 | beltbag 28% 0.015 off 0.013 | toolbelt 22% 0.008 off 0.023
+L1 top:polo             backpack - | postbag 0% 0.000 off 0.035 | beltbag 0% 0.000 off 0.040 | toolbelt 0% 0.000 off 0.051
+L1 top:turtle           backpack - | postbag 0% 0.000 off 0.047 | beltbag 0% 0.000 off 0.058 | toolbelt 0% 0.000 off 0.065
+L1 top:sweater          backpack - | postbag 7% 0.004 off 0.016 | beltbag 28% 0.012 off 0.010 | toolbelt 23% 0.005 off 0.022
+L1 top:cable            backpack - | postbag 13% 0.010 off 0.010 | beltbag 52% 0.028 off 0.001 | toolbelt 28% 0.011 off 0.016
+L1 top:hoodie           backpack - | postbag 7% 0.005 off 0.013 | beltbag 42% 0.013 off 0.005 | toolbelt 35% 0.011 off 0.018
+L1 top:shirt_rolled     backpack - | postbag 0% 0.000 off 0.026 | beltbag 5% 0.000 off 0.026 | toolbelt 0% 0.000 off 0.035
+L1 top:shirt_open       backpack - | postbag 23% 0.020 off 0.007 | beltbag 57% 0.026 off 0.000 | toolbelt 35% 0.018 off 0.010
+L1 top:mandarin         backpack - | postbag 0% 0.000 off 0.030 | beltbag 3% 0.000 off 0.029 | toolbelt 0% 0.000 off 0.037
+L1 top:blouse           backpack - | postbag 1% 0.000 off 0.028 | beltbag 3% 0.000 off 0.050 | toolbelt 0% 0.000 off 0.062
+L1 top:ruffle           backpack - | postbag 0% 0.000 off 0.028 | beltbag 0% 0.000 off 0.051 | toolbelt 0% 0.000 off 0.063
+L1 top:peter            backpack - | postbag 0% 0.000 off 0.035 | beltbag 0% 0.000 off 0.051 | toolbelt 0% 0.000 off 0.064
+L1 top:chef             backpack - | postbag 7% 0.009 off 0.013 | beltbag 32% 0.014 off 0.011 | toolbelt 23% 0.009 off 0.020
+L1 top:scrubs           backpack - | postbag 7% 0.010 off 0.015 | beltbag 35% 0.017 off 0.007 | toolbelt 28% 0.010 off 0.016
+L1 top:wrap             backpack - | postbag 0% 0.000 off 0.045 | beltbag 29% 0.011 off 0.029 | toolbelt 0% 0.000 off 0.047
+L1 top:dress            backpack - | postbag 0% 0.000 off 0.047 | beltbag 5% 0.000 off 0.036 | toolbelt 0% 0.000 off 0.051
+L1 top:sundress         backpack - | postbag 0% 0.000 off 0.050 | beltbag 5% 0.000 off 0.043 | toolbelt 0% 0.000 off 0.051
+L1 top:tunic            backpack - | postbag 1% 0.000 off 0.024 | beltbag 21% 0.009 off 0.017 | toolbelt 14% 0.000 off 0.026
+L3 top:shirt            backpack 0% 0.000 off 0.047 | postbag - | beltbag 0% 0.000 off 0.069 | toolbelt 0% 0.000 off 0.069
+L3 jacket:cardigan      backpack 14% 0.064 off 0.012 | postbag 0% 0.000 off 0.075 | beltbag 0% 0.000 off 0.033 | toolbelt 1% 0.094 off 0.084
+L3 jacket:longcardigan  backpack 19% 0.056 off 0.010 | postbag 0% 0.000 off 0.105 | beltbag 38% 0.034 off 0.000 | toolbelt 1% 0.073 off 0.079
+L3 jacket:blazer        backpack 14% 0.066 off 0.017 | postbag 0% 0.000 off 0.069 | beltbag 0% 0.000 off 0.030 | toolbelt 1% 0.093 off 0.087
+L3 jacket:denim         backpack 19% 0.068 off 0.010 | postbag 0% 0.000 off 0.070 | beltbag 0% 0.000 off 0.037 | toolbelt 8% 0.101 off 0.082
+L3 jacket:leather       backpack 14% 0.065 off 0.016 | postbag 0% 0.000 off 0.071 | beltbag 0% 0.000 off 0.044 | toolbelt 1% 0.094 off 0.068
+L3 jacket:bomber        backpack 19% 0.069 off 0.007 | postbag 0% 0.000 off 0.071 | beltbag 32% 0.000 off 0.024 | toolbelt 8% 0.103 off 0.015
+L3 jacket:puffer        backpack 35% 0.013 off 0.004 | postbag 0% 0.000 off 0.083 | beltbag 0% 0.000 off 0.039 | toolbelt 1% 0.000 off 0.081
+L3 jacket:raincoat      backpack 19% 0.088 off 0.007 | postbag 100% 0.020 off 0.000 | beltbag 83% 0.067 off 0.000 | toolbelt 49% 0.159 off 0.000
+L3 jacket:coat          backpack 14% 0.092 off 0.015 | postbag 100% 0.023 off 0.000 | beltbag 38% 0.063 off 0.000 | toolbelt 8% 0.156 off 0.078
+L3 jacket:waistcoat     backpack 46% 0.076 off 0.000 | postbag 0% 0.000 off 0.062 | beltbag 38% 0.000 off 0.024 | toolbelt 9% 0.093 off 0.021
+L3 jacket:puffervest    backpack 55% 0.015 off 0.003 | postbag 0% 0.000 off 0.074 | beltbag 62% 0.036 off 0.014 | toolbelt 42% 0.032 off 0.000
+L3 jacket:fleece        backpack 19% 0.071 off 0.005 | postbag 0% 0.000 off 0.070 | beltbag 32% 0.008 off 0.016 | toolbelt 8% 0.107 off 0.009
+L3 jacket:uniform       backpack 0% 0.000 off 0.034 | postbag 0% 0.000 off 0.095 | beltbag 62% 0.039 off 0.016 | toolbelt 41% 0.019 off 0.000
+L3 jacket:labcoat       backpack 19% 0.070 off 0.010 | postbag 0% 0.000 off 0.078 | beltbag 38% 0.033 off 0.000 | toolbelt 1% 0.094 off 0.080
+L3 jacket:smock         backpack 19% 0.102 off 0.007 | postbag 82% 0.009 off 0.000 | beltbag 100% 0.073 off 0.000 | toolbelt 49% 0.158 off 0.000
+L3 jacket:hivis         backpack 0% 0.000 off 0.009 | postbag 0% 0.000 off 0.092 | beltbag 62% 0.032 off 0.017 | toolbelt 42% 0.028 off 0.000
+L3 jacket:robe          backpack 19% 0.079 off 0.004 | postbag 0% 0.000 off 0.032 | beltbag 38% 0.032 off 0.000 | toolbelt 25% 0.137 off 0.069
+L3 jacket:apron         backpack - | postbag - | beltbag 100% 0.065 off 0.000 | toolbelt 100% 0.046 off 0.000
+L3 top:tee              backpack 0% 0.000 off 0.045 | postbag 0% 0.000 off 0.090 | beltbag 0% 0.000 off 0.071 | toolbelt 0% 0.000 off 0.058
+L3 top:longsleeve       backpack 0% 0.000 off 0.056 | postbag 0% 0.000 off 0.115 | beltbag 0% 0.000 off 0.102 | toolbelt 0% 0.000 off 0.088
+L3 top:henley           backpack 0% 0.000 off 0.050 | postbag 0% 0.000 off 0.087 | beltbag 0% 0.000 off 0.072 | toolbelt 0% 0.000 off 0.060
+L3 top:scoop            backpack 0% 0.000 off 0.055 | postbag 0% 0.000 off 0.109 | beltbag 0% 0.000 off 0.103 | toolbelt 0% 0.000 off 0.089
+L3 top:boat             backpack 0% 0.000 off 0.046 | postbag 0% 0.000 off 0.099 | beltbag 0% 0.000 off 0.078 | toolbelt 0% 0.000 off 0.064
+L3 top:tank             backpack 0% 0.000 off 0.058 | postbag 0% 0.000 off 0.101 | beltbag 0% 0.000 off 0.088 | toolbelt 0% 0.000 off 0.074
+L3 top:raglan           backpack 0% 0.000 off 0.049 | postbag 0% 0.000 off 0.084 | beltbag 0% 0.000 off 0.065 | toolbelt 0% 0.000 off 0.053
+L3 top:jersey           backpack 0% 0.000 off 0.034 | postbag 0% 0.000 off 0.086 | beltbag 0% 0.000 off 0.049 | toolbelt 0% 0.000 off 0.036
+L3 top:polo             backpack 0% 0.000 off 0.047 | postbag 0% 0.000 off 0.100 | beltbag 0% 0.000 off 0.078 | toolbelt 0% 0.000 off 0.063
+L3 top:turtle           backpack 0% 0.000 off 0.054 | postbag 0% 0.000 off 0.089 | beltbag 0% 0.000 off 0.091 | toolbelt 0% 0.000 off 0.079
+L3 top:sweater          backpack 0% 0.000 off 0.034 | postbag 0% 0.000 off 0.074 | beltbag 0% 0.000 off 0.056 | toolbelt 0% 0.000 off 0.045
+L3 top:cable            backpack 0% 0.000 off 0.028 | postbag 0% 0.000 off 0.067 | beltbag 0% 0.000 off 0.050 | toolbelt 0% 0.000 off 0.038
+L3 top:hoodie           backpack 0% 0.000 off 0.030 | postbag 0% 0.000 off 0.076 | beltbag 0% 0.000 off 0.059 | toolbelt 0% 0.000 off 0.046
+L3 top:shirt_rolled     backpack 0% 0.000 off 0.042 | postbag 0% 0.000 off 0.077 | beltbag 0% 0.000 off 0.056 | toolbelt 0% 0.000 off 0.044
+L3 top:shirt_open       backpack 0% 0.000 off 0.023 | postbag 0% 0.000 off 0.054 | beltbag 0% 0.000 off 0.084 | toolbelt 0% 0.000 off 0.084
+L3 top:mandarin         backpack 0% 0.000 off 0.046 | postbag 0% 0.000 off 0.124 | beltbag 0% 0.000 off 0.063 | toolbelt 0% 0.000 off 0.057
+L3 top:blouse           backpack 0% 0.000 off 0.044 | postbag - | beltbag 0% 0.000 off 0.066 | toolbelt 0% 0.000 off 0.068
+L3 top:ruffle           backpack 0% 0.000 off 0.045 | postbag - | beltbag 0% 0.000 off 0.068 | toolbelt 0% 0.000 off 0.068
+L3 top:peter            backpack 0% 0.000 off 0.049 | postbag - | beltbag 0% 0.000 off 0.070 | toolbelt 0% 0.000 off 0.069
+L3 top:chef             backpack 0% 0.000 off 0.033 | postbag 0% 0.000 off 0.093 | beltbag 0% 0.000 off 0.048 | toolbelt 0% 0.000 off 0.038
+L3 top:scrubs           backpack 0% 0.000 off 0.036 | postbag 0% 0.000 off 0.090 | beltbag 0% 0.000 off 0.045 | toolbelt 0% 0.000 off 0.034
+L3 top:wrap             backpack 0% 0.000 off 0.052 | postbag 0% 0.000 off 0.093 | beltbag 0% 0.000 off 0.084 | toolbelt 0% 0.000 off 0.057
+L3 top:dress            backpack 0% 0.000 off 0.053 | postbag - | beltbag 0% 0.000 off 0.073 | toolbelt 0% 0.000 off 0.051
+L3 top:sundress         backpack 0% 0.000 off 0.067 | postbag 0% 0.000 off 0.147 | beltbag 0% 0.000 off 0.074 | toolbelt 0% 0.000 off 0.053
+L3 top:tunic            backpack 0% 0.000 off 0.042 | postbag 0% 0.000 off 0.064 | beltbag 32% 0.000 off 0.025 | toolbelt 0% 0.000 off 0.024
+time 17.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
