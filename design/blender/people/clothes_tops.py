@@ -871,7 +871,7 @@ def shirt_rolled(B, q):
     for s in "LR": turnup(m, B, q, E[s]) if q < 3 else None
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.10); return done(m, TRUNK + ("uparmA", "uparmB"))
     collar(m, B, q, gap=.20, stand=.105, tip=.150, at=.42, wide=.24, spread=.016); placket(m, B, q, pit(B) - .12, low(m) + .008, buttons=6 * (q < 2))
-    if q == 0: pocket(m, B); at = yoke(m, B, 4.50); [seam(m, B, k * .040, at(0)[1], up(3.62), .014, n=10) for k in (1, -1)]; strip(m, B, m.bvh(), [(0, at(0)[1] + e) for e in (.006, -.028, -.062)], .026, -1, .009)
+    if q == 0: pocket(m, B); n0 = len(m.f); at = yoke(m, B, 4.50); [seam(m, B, k * .040, at(0)[1], up(3.62), .014, n=10) for k in (1, -1)]; strip(m, B, m.bvh(), [(0, at(0)[1] + e) for e in (.006, -.028, -.062)], .026, -1, .009); behind(m, n0)
     return done(m, TRUNK + ("uparmA", "uparmB"))
 @part("top:shirt_open")
 def shirt_open(B, q):
@@ -1105,6 +1105,19 @@ def hands(B, ids, opt):
                         if hit[-1][0] > worst: worst = hit[-1][0]; g = P[list(f)].mean(axis=0); at = (round(dn(g[1]), 2), round(math.degrees(math.atan2(g[2], g[0]))))
                 line.append(f"{c}{t:.1f}:{cnt}/{worst:.2f}{at or ''}" if cnt else f"{c}{t:.1f}:-")
             print(n, w, " ".join(line), flush=True)
+def beneath(m, coats, base, gap=.03, most=.08, top=4.7):
+    """fitted() of figure.js for the preview: what is worn under a jacket goes under its cloth, point by point (levels 0 and 1)."""
+    CP = []
+    for c, kw in coats: us = {i for f, a in zip(c.f, c.a) if a[0] != "skin" for i in f}; N = kw.get("normals"); N = c.normals() if N is None or len(N) != len(c.v) else N; CP += [(np.asarray(c.v[i], float), unit(np.asarray(N[i], float))) for i in us]
+    kd = KDTree(len(CP)); [kd.insert(Vector(p), i) for i, (p, _) in enumerate(CP)]; kd.balance(); N = m.normals(); out = []
+    for i, v in enumerate(m.v):
+        v = np.asarray(v, float); out.append(v)
+        if v[1] > top and abs(v[0]) < .36: continue
+        c = next((c for c in kd.find_n(Vector(v), 16) if c[2] < .15 and float(np.dot(CP[c[1]][1], N[i])) >= .3), None)
+        if not c: continue
+        p, u = CP[c[1]]; s = float(np.dot(v - p, u)); off = math.sqrt(max(0, c[2] ** 2 - s * s)); low = base * (1 - smooth(4.7, 4.95, v[1])); g = gap + .02 * (base > 0 and v[1] > 4.5 and abs(v[0]) > .36)
+        if s <= .075 and s > low - g + 1e-9: k = min(most, s - low + g) * (1 - smooth(.05, .12, off)); out[-1] = v - u * k if k > .002 else v
+    return out
 def look(B, name, ids, opt):
     """A sheet: one row per garment (its id under it), one column per person, moment and direction (views=woman/25/idle@0,heavy/180/sit or who=, turn=, pose=). The cloth is drawn as figure.js draws it: weave, folds, pattern=dots. Bright green = a place without skin in the app (must never show). per=2: two garments side by side."""
     import bpy, importlib, hair, rig, clips; from mathutils import Matrix; from mathutils.kdtree import KDTree
@@ -1197,6 +1210,7 @@ def look(B, name, ids, opt):
                 if bare_ and x == n: k_ = [i for i, (f, t) in enumerate(zip(m.f, m.a)) if not (t[0] == "skin" and all(abs(m.v[j][0]) > .7 for j in f))]; m.f = [m.f[i] for i in k_]; m.a = [m.a[i] for i in k_]; sk_ = {j for f, t in zip(m.f, m.a) if t[0] == "skin" for j in f}; vis = sorted({j for f in b.f for j in f if 4.2 < b.v[j][1] < 5.3}); kd = KDTree(len(vis)); [kd.insert(Vector(b.v[j]), j) for j in vis]; kd.balance(); BN = B.as_mesh().orient().normals(); near_ = {i: kd.find(Vector(m.v[i])) for i in sk_}; m.v = [v - BN[near_[i][1]] * min(.08, max(0, float(np.dot(v - b.v[near_[i][1]], BN[near_[i][1]])) + .014)) if i in sk_ and near_[i][2] < .15 else v for i, v in enumerate(m.v)]      # bareArms() and fitted(join) of figure.js
                 if not m.f: continue
                 if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
+                if q < 2 and x.split(":")[0] in ("top", "bottom") and any(y.startswith("jacket:") for y in ps): m.v = beneath(m, [get(y) for y in ps if y.startswith("jacket:")], .028 if x[:4] == "top:" else 0)
                 nn = kw.get("normals"); nn = m0.normals() if nn is None or len(nn) != len(m.v) else nn; obs.append(draw(V_(m.v, m.w), m, cols, dict(kw, turned=Tn(nn, m.w)), pt if x == n else None))
             hd = V_(np.array([B.SC]), [W(head=1)])[0]; tall = hd[1] if spec.split("@")[0] != "sit" else hd[1] + 1.2; tgt = V3(hd[0] * .6, hd[1] - tall * (1 - cy), 0)
             for tr in turns:
