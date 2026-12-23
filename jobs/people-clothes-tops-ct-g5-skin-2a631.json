@@ -1,0 +1,10 @@
+{
+ "id": "1798052110",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-g5",
+  "skin,tee,dress",
+  "hands=1",
+  "spread=5"
+ ]
+}
