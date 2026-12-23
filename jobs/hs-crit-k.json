@@ -1,0 +1,12 @@
+{
+ "id": "1798050003",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "out=k",
+  "page=60",
+  "see=back",
+  "cols=10",
+  "hair=brown,black,blond,red,grey",
+  "who=man,woman,child,heavy"
+ ]
+}
