@@ -1,7 +1,9 @@
 {
  "name": "rooms-build-probe3-4ff81",
- "id": "1797997280",
- "exit": 1,
+ "id": "1797997374",
+ "exit": 0,
  "seconds": 9,
- "files": []
+ "files": [
+  "js/town/assets/rooms/probe3.bin"
+ ]
 }
