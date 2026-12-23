@@ -1016,7 +1016,7 @@ def bauernhof(k):
     for i, (x, z) in enumerate(((.235, .345), (.325, .355))[:1 if k.far else 2]): churn(k, x, z, 0, 1.0 + .08 * i)
     k.block(.19, .37, .30, .41); bucket(k, .115, .715, fill=None)
     with k.level(2, 2): can(k, .515, .885, .5)
-    with k.level(4, 4): can(k, .085, .600, 2.4)
+    with k.level(4, 4): can(k, .515, .885, .5)      # the same free place as without the tractor: beside the door the trough hid it
     with k.level(1, 2):
         for i, (x, y, z, ry) in enumerate(((.660, 0, .16, .06), (.875, 0, .15, -.05), (.770, .125, .155, .03), (.700, 0, .36, 1.45), (.885, 0, .375, 1.62))): bale(k, x, y, z, .205, .125, .135, ry, HAY if i % 2 else "#EAD8A6*1.10", i + 1)
         k.block(.55, .99, .08, .48); fork(k, (.575, .01, .43), (.605, .47, .235)); rails(k, [(.97, .93), (.97, -.22)], .33, GREY, 2, .56, 7)
