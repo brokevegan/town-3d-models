@@ -448,9 +448,9 @@ def staves(k, x, z, y0, y1, r, n=18, color="#9C8B76", belly=.0, seed=1):
     """A round wall of upright boards: silo, barrel."""
     n = max(8, round(n * (1, .6, .45)[k.lod])); q = random.Random(seed); S = LAYERS["timber"]["size"]; m = 3 if belly and not k.far else 1
     for i in range(n):
-        a, b = 2 * PI * i / n, 2 * PI * (i + 1) / n; c = tone(color, q, .84, 1.14) if k.near else color; o = q.random() * 7; N = lambda t: (math.sin(t), 0, math.cos(t)); R_ = lambda t: r + belly * math.sin(PI * t); d = q.uniform(-.0025, .0025) if k.near else 0
+        a, b = 2 * PI * i / n, 2 * PI * (i + 1) / n; c = tone(color, q, .84, 1.14) if k.near else color; o = q.random() * 7; N = lambda t: (math.sin(t), 0, math.cos(t)); R_ = lambda t: r + belly * math.sin(PI * t); d = q.uniform(-.0025, .0025) if k.near else 0; e = .007 / r if k.near else 0      # near boards overlap a little: no daylight between them
         for j in range(m):
-            t0, t1 = j / m, (j + 1) / m; p = lambda t, u: (x + math.sin(t) * (R_(u) + d), y0 + (y1 - y0) * u, z + math.cos(t) * (R_(u) + d)); k.poly([p(a, t0), p(b, t0), p(b, t1), p(a, t1)], [((y0 + (y1 - y0) * u) / S + o, t * r / S + o) for t, u in ((a, t0), (b, t0), (b, t1), (a, t1))], c, "timber", [N(a), N(b), N(b), N(a)])
+            t0, t1 = j / m, (j + 1) / m; p = lambda t, u: (x + math.sin(t) * (R_(u) + d), y0 + (y1 - y0) * u, z + math.cos(t) * (R_(u) + d)); k.poly([p(a - e, t0), p(b + e, t0), p(b + e, t1), p(a - e, t1)], [((y0 + (y1 - y0) * u) / S + o, t * r / S + o) for t, u in ((a, t0), (b, t0), (b, t1), (a, t1))], c, "timber", [N(a), N(b), N(b), N(a)])
 def churn(k, x, z, y=0, s=1, color=ZINC):
     """A milk can with a lid and two handles."""
     k.lathe([(.040 * s, 0), (.044 * s, .006 * s), (.044 * s, .105 * s), (.040 * s, .120 * s), (.025 * s, .140 * s), (.024 * s, .160 * s), (.031 * s, .166 * s), (.031 * s, .176 * s), (.010 * s, .184 * s), (0, .185 * s)] if k.near else [(.044 * s, 0), (.044 * s, .112 * s), (.024 * s, .145 * s), (.030 * s, .172 * s), (0, .185 * s)] if not k.far else [(.044 * s, 0), (.044 * s, .115 * s), (.022 * s, .18 * s)], color, 13 if k.near else 12, x, y, z, surf="metal", keep=True)
