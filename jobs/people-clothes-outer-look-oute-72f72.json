@@ -1,0 +1,15 @@
+{
+ "id": "1798038271",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-k1",
+  "neck:neckerchief,neck:neckerchief+jacket:leather,neck:neckerchief+jacket:denim",
+  "near=torso",
+  "px=.5",
+  "q=1",
+  "who=woman,oldman,child",
+  "turn=22,185",
+  "spp=8"
+ ]
+}
