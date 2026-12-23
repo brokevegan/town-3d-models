@@ -1,9 +1,10 @@
 {
  "name": "people-headgear-all-look-sa-sh-e84df",
- "id": "1797996344",
- "exit": 1,
- "seconds": 22,
+ "id": "1797996518",
+ "exit": 0,
+ "seconds": 63,
  "files": [
+  "design/blender/people/out/view-sA.png",
   "design/blender/people/out/base.cache"
  ]
 }
