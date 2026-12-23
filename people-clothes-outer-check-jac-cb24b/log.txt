@@ -1,0 +1,241 @@
+jacket:cardigan
+      3196/920/304/152
+      
+      L0 top:hoodie: 0.069 at 0.37,2.97,0.35 (6 points, woman sit; 9 of 12)
+      L0 top:cable: 0.074 at 0.22,2.97,0.38 (7 points, child sit; 9 of 12)
+      L0 top:sweater: 0.066 at -0.36,2.97,0.36 (5 points, woman sit; 9 of 12)
+      L0 top:turtle: 0.065 at -0.36,2.97,0.35 (4 points, woman sit; 9 of 12)
+      L0 top:tee: 0.052 at 0.52,3.00,0.29 (4 points, heavy sit; 10 of 12)
+      L1 top:turtle: 0.049 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.021 at -0.10,4.61,0.35 (2 points, woman walk@0.35; 12 of 12)
+      L2 top:blouse: 0.062 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:longcardigan
+      3348/906/284/184
+      
+      L0 top:hoodie: 0.044 at -0.63,2.98,0.20 (6 points, heavy sit; 12 of 12)
+      L0 top:cable: 0.041 at -0.63,2.98,0.20 (7 points, heavy sit; 12 of 12)
+      L0 top:sweater: 0.043 at 0.63,2.98,0.20 (8 points, heavy sit; 12 of 12)
+      L0 top:turtle: 0.052 at 0.63,4.35,-0.25 (7 points, heavy sit; 12 of 12)
+      L0 top:tee: 0.032 at 0.64,3.00,0.19 (8 points, heavy sit; 12 of 12)
+      L1 top:turtle: 0.048 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.018 at 0.10,4.61,0.35 (2 points, woman idle; 12 of 12)
+      L2 top:blouse: 0.059 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:blazer
+      2898/824/248/188
+      
+      L0 top:hoodie: 0.072 at -0.22,2.97,0.37 (4 points, child sit; 12 of 12)
+      L0 top:cable: 0.074 at 0.22,2.98,0.38 (37 points, child sit; 12 of 12)
+      L0 top:sweater: 0.075 at 0.21,2.98,0.38 (6 points, child sit; 12 of 12)
+      L0 top:turtle: 0.074 at 0.21,2.96,0.35 (5 points, child sit; 12 of 12)
+      L0 top:tee: 0.034 at -0.52,3.00,0.30 (11 points, heavy sit; 11 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.026 at 0.10,4.61,0.35 (2 points, heavy idle; 12 of 12)
+      L2 top:blouse: 0.068 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:denim
+      3584/985/240/176
+      
+      L0 top:hoodie: 0.029 at -0.63,2.98,0.20 (5 points, woman sit; 12 of 12)
+      L0 top:cable: 0.046 at -0.11,2.97,0.40 (7 points, woman walk@0.35; 12 of 12)
+      L0 top:sweater: 0.039 at -0.11,2.97,0.39 (8 points, woman walk@0.35; 12 of 12)
+      L0 top:turtle: 0.037 at 0.63,4.35,-0.25 (5 points, heavy sit; 12 of 12)
+      L0 top:tee: 0.024 at -0.65,3.00,-0.14 (6 points, heavy sit; 12 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.020 at -0.10,4.61,0.35 (2 points, woman walk@0.35; 12 of 12)
+      L2 top:blouse: 0.060 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:leather
+      3062/900/232/188
+      
+      L0 top:hoodie: 0.042 at -0.11,2.97,0.39 (5 points, woman walk@0.35; 12 of 12)
+      L0 top:cable: 0.060 at -0.11,2.97,0.40 (22 points, woman walk@0.35; 12 of 12)
+      L0 top:sweater: 0.053 at -0.11,2.97,0.39 (7 points, woman walk@0.35; 12 of 12)
+      L0 top:turtle: 0.036 at 0.63,4.35,-0.25 (3 points, heavy sit; 12 of 12)
+      L0 top:tee: 0.022 at 0.64,3.00,0.19 (2 points, heavy sit; 10 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy walk@0.1; 12 of 12)
+      L1 top:blouse: 0.020 at 0.10,4.61,0.35 (1 points, heavy walk@0.1; 12 of 12)
+      L2 top:blouse: 0.050 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:bomber
+      2986/750/284/176
+      
+      L0 top:hoodie: 0.030 at -0.63,2.98,0.20 (5 points, woman sit; 12 of 12)
+      L0 top:cable: 0.061 at -0.11,2.97,0.40 (8 points, woman walk@0.35; 12 of 12)
+      L0 top:sweater: 0.051 at -0.11,2.97,0.39 (9 points, woman walk@0.35; 12 of 12)
+      L0 top:turtle: 0.052 at 0.63,4.35,-0.25 (5 points, heavy sit; 12 of 12)
+      L0 top:tee: 0.022 at 0.64,3.00,0.19 (3 points, heavy walk@0.1; 11 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L2 top:blouse: 0.059 at 0.00,4.54,0.41 (5 points, heavy walk@0.1; 12 of 12)
+jacket:puffer
+      3590/994/352/188
+      
+      L0 top:cable: 0.004 at -0.11,2.97,0.40 (1 points, woman walk@0.35; 1 of 12)
+      L0 top:turtle: 0.026 at 0.63,4.35,-0.25 (1 points, heavy sit; 3 of 12)
+      L0 top:tee: 0.047 at -0.55,4.27,-0.11 (2 points, heavy idle; 3 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.012 at -0.10,4.61,0.35 (1 points, heavy walk@0.1; 1 of 12)
+      L2 top:blouse: 0.059 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:raincoat
+      2899/785/256/180
+      
+      L0 top:hoodie: 0.046 at -0.63,2.98,0.20 (2 points, heavy sit; 7 of 12)
+      L0 top:cable: 0.044 at -0.14,3.27,0.47 (12 points, heavy sit; 7 of 12)
+      L0 top:sweater: 0.044 at -0.63,2.98,0.20 (4 points, heavy sit; 7 of 12)
+      L0 top:turtle: 0.052 at 0.63,4.35,-0.25 (5 points, heavy sit; 7 of 12)
+      L0 top:tee: 0.022 at 0.64,3.00,0.19 (3 points, woman sit; 4 of 12)
+jacket:coat
+      3352/944/296/176
+      
+      L0 top:hoodie: 0.033 at -0.63,2.98,0.20 (4 points, heavy sit; 4 of 12)
+      L0 top:cable: 0.056 at -0.12,3.27,0.47 (12 points, heavy sit; 11 of 12)
+      L0 top:sweater: 0.032 at 0.63,2.98,0.20 (3 points, heavy sit; 6 of 12)
+      L0 top:turtle: 0.074 at -0.21,2.96,0.35 (4 points, child sit; 6 of 12)
+      L0 top:tee: 0.008 at 0.64,3.00,0.19 (1 points, heavy sit; 2 of 12)
+      L1 top:turtle: 0.049 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.022 at 0.10,4.61,0.35 (2 points, heavy idle; 12 of 12)
+      L2 top:blouse: 0.064 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:waistcoat
+      1657/549/96/48
+      
+      L0 top:hoodie: 0.072 at -0.52,2.97,0.29 (4 points, child sit; 9 of 12)
+      L0 top:cable: 0.074 at -0.52,2.97,0.30 (58 points, child sit; 12 of 12)
+      L0 top:sweater: 0.074 at -0.51,2.97,0.30 (3 points, child sit; 10 of 12)
+      L0 top:turtle: 0.061 at -0.63,2.98,0.20 (8 points, heavy sit; 8 of 12)
+      L0 top:tee: 0.059 at 0.53,3.00,0.31 (13 points, heavy sit; 11 of 12)
+      L1 top:hoodie: 0.074 at -0.59,3.22,-0.31 (11 points, child sit; 12 of 12)
+      L1 top:cable: 0.074 at 0.59,3.22,-0.31 (29 points, heavy sit; 12 of 12)
+      L1 top:sweater: 0.075 at 0.32,3.22,-0.51 (7 points, woman walk@0.1; 11 of 12)
+      L1 top:turtle: 0.070 at 0.30,3.22,-0.48 (13 points, woman sit; 8 of 12)
+      L1 top:tee: 0.070 at -0.32,3.22,-0.50 (6 points, woman sit; 10 of 12)
+      L1 top:blouse: 0.019 at -0.44,3.43,-0.22 (2 points, woman sit; 2 of 12)
+      L2 top:hoodie: 0.056 at 0.52,4.30,0.33 (6 points, heavy sit; 12 of 12)
+      L2 top:cable: 0.075 at -0.09,3.26,0.53 (15 points, child sit; 12 of 12)
+      L2 top:sweater: 0.074 at -0.52,4.30,0.33 (2 points, woman walk@0.1; 12 of 12)
+      L2 top:turtle: 0.066 at -0.50,4.30,0.32 (2 points, woman sit; 7 of 12)
+      L2 top:tee: 0.072 at -0.51,4.30,0.32 (5 points, woman sit; 10 of 12)
+      L2 top:blouse: 0.074 at -0.51,4.30,0.32 (4 points, woman sit; 7 of 12)
+jacket:puffervest
+      1944/636/176/88
+      
+      L0 top:hoodie: 0.068 at -0.36,2.97,0.35 (3 points, child sit; 3 of 12)
+      L0 top:cable: 0.048 at -0.52,2.98,0.34 (2 points, child sit; 2 of 12)
+      L0 top:sweater: 0.051 at -0.51,2.98,0.34 (3 points, child sit; 2 of 12)
+      L0 top:turtle: 0.048 at -0.51,2.98,0.34 (2 points, child sit; 3 of 12)
+      L0 top:tee: 0.014 at -0.37,3.00,0.35 (1 points, woman sit; 1 of 12)
+      L1 top:hoodie: 0.031 at -0.54,2.97,0.33 (4 points, heavy sit; 2 of 12)
+      L1 top:cable: 0.055 at 0.16,3.27,0.51 (16 points, heavy sit; 11 of 12)
+      L1 top:sweater: 0.025 at -0.54,2.97,0.33 (4 points, heavy sit; 2 of 12)
+      L1 top:turtle: 0.074 at -0.49,4.07,0.03 (5 points, heavy sit; 10 of 12)
+      L1 top:tee: 0.074 at -0.51,4.07,0.03 (7 points, child sit; 9 of 12)
+      L2 top:hoodie: 0.060 at 0.52,4.30,0.33 (5 points, heavy idle; 12 of 12)
+      L2 top:cable: 0.063 at 0.53,4.30,0.33 (8 points, heavy idle; 12 of 12)
+      L2 top:sweater: 0.074 at 0.55,3.86,0.03 (3 points, child sit; 12 of 12)
+      L2 top:turtle: 0.071 at 0.52,3.85,0.03 (4 points, woman walk@0.35; 12 of 12)
+      L2 top:tee: 0.070 at 0.47,3.86,0.30 (2 points, heavy walk@0.35; 12 of 12)
+      L2 top:blouse: 0.074 at 0.47,3.86,0.30 (1 points, heavy sit; 12 of 12)
+jacket:fleece
+      2636/708/252/176
+      
+      L0 top:hoodie: 0.036 at -0.63,2.98,0.20 (3 points, heavy sit; 8 of 12)
+      L0 top:cable: 0.033 at -0.03,3.32,0.50 (14 points, woman sit; 9 of 12)
+      L0 top:sweater: 0.034 at -0.63,2.98,0.20 (2 points, heavy sit; 8 of 12)
+      L0 top:turtle: 0.037 at 0.63,4.35,-0.25 (3 points, heavy sit; 8 of 12)
+      L0 top:tee: 0.019 at 0.37,3.00,0.35 (5 points, child sit; 11 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.014 at -0.10,4.61,0.35 (1 points, woman walk@0.35; 12 of 12)
+      L2 top:blouse: 0.059 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:uniform
+      3536/996/260/200
+      
+      L0 top:hoodie: 0.060 at 0.37,2.97,0.35 (5 points, woman sit; 2 of 12)
+      L0 top:cable: 0.072 at 0.37,2.97,0.36 (21 points, woman sit; 12 of 12)
+      L0 top:sweater: 0.072 at 0.37,2.97,0.35 (6 points, woman sit; 2 of 12)
+      L0 top:turtle: 0.073 at 0.36,2.97,0.35 (6 points, woman sit; 6 of 12)
+      L0 top:tee: 0.022 at -0.52,3.00,0.30 (4 points, heavy sit; 1 of 12)
+      L1 top:turtle: 0.050 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L2 top:blouse: 0.067 at 0.00,4.54,0.41 (5 points, woman idle; 12 of 12)
+jacket:labcoat
+      2922/840/280/188
+      
+      L0 top:hoodie: 0.050 at -0.63,2.98,0.20 (5 points, heavy sit; 12 of 12)
+      L0 top:cable: 0.049 at -0.14,3.27,0.47 (14 points, heavy sit; 12 of 12)
+      L0 top:sweater: 0.048 at 0.63,2.98,0.20 (7 points, woman sit; 12 of 12)
+      L0 top:turtle: 0.052 at 0.63,4.35,-0.25 (7 points, heavy sit; 12 of 12)
+      L0 top:tee: 0.033 at 0.64,3.00,0.19 (7 points, woman sit; 11 of 12)
+      L1 top:turtle: 0.049 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.019 at -0.10,4.61,0.35 (2 points, woman walk@0.35; 12 of 12)
+      L2 top:blouse: 0.059 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:smock
+      2658/759/287/168
+      
+      L0 top:hoodie: 0.030 at -0.63,2.98,0.20 (2 points, heavy sit; 3 of 12)
+      L0 top:cable: 0.038 at -0.37,2.97,0.36 (4 points, child sit; 3 of 12)
+      L0 top:sweater: 0.058 at -0.36,2.97,0.36 (4 points, child sit; 3 of 12)
+      L0 top:turtle: 0.054 at -0.36,2.97,0.35 (5 points, child sit; 6 of 12)
+      L0 top:tee: 0.005 at 0.64,3.00,0.19 (1 points, woman sit; 1 of 12)
+jacket:hivis
+      1620/538/144/80
+      
+      L0 top:hoodie: 0.060 at -0.36,2.97,0.35 (3 points, child sit; 3 of 12)
+      L0 top:cable: 0.068 at -0.37,2.97,0.36 (3 points, child sit; 4 of 12)
+      L0 top:sweater: 0.071 at 0.37,2.97,0.35 (4 points, child sit; 4 of 12)
+      L0 top:turtle: 0.074 at 0.36,2.97,0.35 (4 points, child sit; 4 of 12)
+      L1 top:hoodie: 0.062 at -0.54,2.97,0.33 (2 points, woman sit; 3 of 12)
+      L1 top:cable: 0.074 at 0.54,2.97,0.33 (18 points, woman sit; 3 of 12)
+      L1 top:sweater: 0.073 at 0.54,2.97,0.33 (5 points, woman sit; 3 of 12)
+      L1 top:turtle: 0.071 at 0.53,2.96,0.33 (4 points, woman sit; 3 of 12)
+      L1 top:tee: 0.074 at 0.57,3.02,0.34 (6 points, child sit; 3 of 12)
+      L2 top:hoodie: 0.045 at 0.26,3.30,0.47 (6 points, woman sit; 12 of 12)
+      L2 top:cable: 0.059 at -0.09,3.26,0.53 (16 points, heavy sit; 12 of 12)
+      L2 top:sweater: 0.045 at 0.26,3.30,0.47 (6 points, woman sit; 12 of 12)
+      L2 top:turtle: 0.041 at 0.55,2.96,0.33 (2 points, heavy sit; 2 of 12)
+      L2 top:tee: 0.058 at -0.59,3.00,0.36 (3 points, heavy sit; 5 of 12)
+jacket:robe
+      3592/992/360/196
+      
+      L0 top:hoodie: 0.026 at -0.63,2.98,0.20 (2 points, heavy sit; 6 of 12)
+      L0 top:cable: 0.027 at -0.11,2.97,0.40 (4 points, woman walk@0.35; 7 of 12)
+      L0 top:sweater: 0.025 at 0.63,2.98,0.20 (2 points, heavy sit; 6 of 12)
+      L0 top:turtle: 0.052 at 0.63,4.35,-0.25 (3 points, heavy sit; 6 of 12)
+      L1 top:turtle: 0.048 at 0.00,4.73,0.30 (1 points, heavy idle; 12 of 12)
+      L1 top:blouse: 0.019 at -0.10,4.61,0.35 (2 points, woman walk@0.35; 12 of 12)
+      L2 top:blouse: 0.059 at 0.00,4.54,0.41 (5 points, heavy idle; 12 of 12)
+jacket:apron
+      1430/532/204/32
+      
+      L0 top:hoodie: 0.072 at 0.37,2.97,0.35 (4 points, child sit; 6 of 12)
+      L0 top:cable: 0.074 at 0.05,3.50,-0.42 (59 points, woman sit; 12 of 12)
+      L0 top:sweater: 0.070 at -0.51,2.98,0.34 (7 points, woman sit; 5 of 12)
+      L0 top:turtle: 0.066 at 0.51,2.98,0.34 (7 points, woman sit; 6 of 12)
+      L0 top:tee: 0.009 at 0.37,3.00,0.35 (3 points, child sit; 1 of 12)
+      L1 top:hoodie: 0.037 at -0.55,3.22,0.34 (4 points, woman walk@0.1; 11 of 12)
+      L1 top:cable: 0.068 at -0.04,3.53,-0.40 (31 points, heavy sit; 12 of 12)
+      L1 top:sweater: 0.035 at -0.55,3.22,0.34 (3 points, woman walk@0.1; 6 of 12)
+      L1 top:turtle: 0.003 at -0.54,3.11,0.33 (1 points, woman walk@0.1; 1 of 12)
+      L1 top:tee: 0.023 at -0.54,3.22,0.33 (4 points, woman walk@0.1; 5 of 12)
+      L1 top:blouse: 0.008 at -0.01,3.50,0.47 (2 points, heavy sit; 1 of 12)
+      L2 top:hoodie: 0.047 at 0.54,3.30,0.34 (3 points, woman idle; 8 of 12)
+      L2 top:cable: 0.075 at -0.06,3.27,-0.54 (9 points, woman walk@0.35; 12 of 12)
+      L2 top:sweater: 0.064 at -0.54,3.30,0.34 (3 points, woman walk@0.1; 8 of 12)
+      L2 top:turtle: 0.031 at -0.55,3.11,0.33 (3 points, woman walk@0.1; 3 of 12)
+      L2 top:tee: 0.046 at -0.53,3.30,0.33 (2 points, woman walk@0.1; 9 of 12)
+jacket:halfapron
+      1928/508/164/48
+      
+      L0 top:hoodie: 0.069 at 0.52,2.98,0.34 (7 points, woman sit; 6 of 12)
+      L0 top:cable: 0.074 at 0.05,3.50,-0.42 (38 points, heavy idle; 12 of 12)
+      L0 top:sweater: 0.066 at 0.51,2.98,0.34 (8 points, woman sit; 6 of 12)
+      L0 top:turtle: 0.064 at 0.51,2.98,0.34 (6 points, woman sit; 4 of 12)
+      L0 top:tee: 0.006 at -0.37,3.00,0.35 (2 points, child sit; 1 of 12)
+      L1 top:hoodie: 0.074 at -0.54,2.97,0.33 (26 points, child sit; 12 of 12)
+      L1 top:cable: 0.074 at -0.54,2.97,0.33 (40 points, child sit; 12 of 12)
+      L1 top:sweater: 0.074 at 0.59,3.22,-0.31 (16 points, woman sit; 12 of 12)
+      L1 top:turtle: 0.075 at 0.53,2.96,0.33 (23 points, child sit; 12 of 12)
+      L1 top:tee: 0.073 at -0.60,3.00,-0.31 (13 points, woman sit; 12 of 12)
+      L2 top:hoodie: 0.072 at -0.70,2.97,0.03 (3 points, woman sit; 12 of 12)
+      L2 top:cable: 0.073 at 0.09,3.27,-0.54 (7 points, woman sit; 12 of 12)
+      L2 top:sweater: 0.075 at 0.59,2.97,-0.31 (15 points, woman walk@0.1; 12 of 12)
+      L2 top:turtle: 0.075 at 0.59,2.96,-0.31 (15 points, woman walk@0.1; 11 of 12)
+      L2 top:tee: 0.075 at 0.74,3.00,0.03 (6 points, woman walk@0.35; 10 of 12)
+      L2 top:blouse: 0.061 at 0.52,3.38,0.03 (2 points, child sit; 4 of 12)
+time 411.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
