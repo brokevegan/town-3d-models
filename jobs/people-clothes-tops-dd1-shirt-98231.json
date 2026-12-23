@@ -1,0 +1,15 @@
+{
+ "id": "1798040324",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "dd1",
+  "shirt,blouse,ruffle,peter,henley,mandarin,cable,tank",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=1",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:chinos"
+ ]
+}
