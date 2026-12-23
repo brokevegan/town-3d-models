@@ -1,0 +1,13 @@
+{
+ "name": "rooms-build-sessel-schaukelstu-e167e",
+ "id": "1798008332",
+ "exit": 0,
+ "seconds": 28,
+ "files": [
+  "js/town/assets/rooms/sessel.bin",
+  "js/town/assets/rooms/ecksofa.bin",
+  "js/town/assets/rooms/himmelbett.bin",
+  "js/town/assets/rooms/bett.bin",
+  "js/town/assets/rooms/schaukelstuhl.bin"
+ ]
+}

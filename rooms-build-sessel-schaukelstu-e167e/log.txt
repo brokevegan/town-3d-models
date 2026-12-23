@@ -1,0 +1,11 @@
+  sessel             4862 triangles, 3879 points, 2 parts, 8 colours, 27 KB, box [[0.686, -0.003, -0.046], [1.193, 0.493, 0.445]], 2 + 0 s
+  schaukelstuhl      6557 triangles, 4838 points, 3 parts, 8 colours, 31 KB, box [[0.686, -0.001, -0.031], [1.231, 0.719, 0.476]], 0 + 0 s
+!! schaukelstuhl: goes through a wall or the floor: [[0.686, -0.001, -0.031], [1.231, 0.719, 0.476]]
+  bett               8858 triangles, 7131 points, 2 parts, 14 colours, 42 KB, box [[-0.434, 0.0, -0.996], [0.821, 0.594, 0.306]], 6 + 1 s
+  himmelbett         14624 triangles, 11778 points, 2 parts, 11 colours, 66 KB, box [[-0.422, 0.0, -0.997], [0.675, 1.334, 0.335]], 5 + 1 s
+!! himmelbett: a piece should have 1,500 to 9,000 triangles
+  ecksofa            10069 triangles, 7915 points, 3 parts, 14 colours, 49 KB, box [[-0.23, -0.002, -0.974], [0.938, 0.497, -0.056]], 2 + 1 s
+!! ecksofa: a piece should have 1,500 to 9,000 triangles
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
