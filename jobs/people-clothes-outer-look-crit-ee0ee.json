@@ -1,0 +1,11 @@
+{
+ "id": "1798043834",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "critout-f",
+  "neck:stethoscope,neck:headphones_neck,neck:shawl,neck:whistle,neck:tape",
+  "near=torso",
+  "views=woman/25/idle@0,man/180/idle@0,heavy/90/idle@0,child/20/idle@0"
+ ]
+}
