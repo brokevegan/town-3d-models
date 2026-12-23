@@ -1,86 +1,81 @@
   shoes:sneakers level 1: 912 triangles, budget 840
-shoes:sneakers  2990/840/260/170    L0:sole 161 faces at 0.39,0.05,0.21  L0:shoes2 276 faces at 0.39,0.22,0.10  L0:white 8 faces at 0.40,0.29,0.40  L0:white 8 faces at 0.41,0.29,0.40  L0:white 8 faces at 0.41,0.31,0.34  L0:white 8 faces at 0.41,0.31,0.34
-  bag:backpack level 0: 2148 triangles, budget 2000
-bag:backpack  2148/528/259/119  OVER  L0:black 16 faces at 0.54,4.24,0.28  L0:black 12 faces at 0.55,4.24,0.28  L0:bag2 16 faces at 0.54,4.14,0.28  L0:black 16 faces at -0.54,4.24,0.28  L0:black 12 faces at -0.55,4.24,0.28  L0:bag2 16 faces at -0.54,4.14,0.28
-bag:shoulder  1312/466/260/120    L0:metal 16 faces at 0.14,4.73,-0.37  L0:metal 12 faces at 0.14,4.73,-0.38
-bag:postbag  1254/466/259/120    L0:metal 16 faces at 0.14,4.73,-0.37  L0:metal 12 faces at 0.14,4.73,-0.38
-bag:beltbag  1142/348/260/120    L0:dark 64 faces at -0.08,3.71,0.69  L0:dark 40 faces at -0.09,3.64,0.72  L0:gold 12 faces at 0.19,3.65,0.71  L0:gold 12 faces at -0.25,3.61,0.72  L0:bag2 18 faces at 0.30,3.65,0.56  L0:bag2 18 faces at -0.45,3.65,0.51
-bag:toolbelt  1464/680/253/119    L0:gold 16 faces at 0.01,3.65,0.52  L0:gold 12 faces at 0.01,3.65,0.53  L0:blue 18 faces at 0.53,3.66,0.42  L0:blue 18 faces at 0.47,3.67,0.49  L0:metal 18 faces at -0.59,3.63,0.39  L0:yellow 21 faces at -0.59,3.84,0.39
-bag:tote  884/252/252/120    L0:bag 73 faces at 2.37,2.92,-0.30
-bag:handbag  1266/308/260/119    L0:gold 32 faces at 2.28,3.06,-0.02  L0:gold 32 faces at 2.10,3.10,-0.32
-bag:briefcase  1012/350/259/120    L0:bag2 84 faces at 2.00,3.28,-0.03  L1:bag2 32 faces at 2.01,3.27,-0.04  L2:bag2 28 faces at 2.01,3.28,-0.03  L3:bag2 16 faces at 2.00,3.28,-0.03
-bag:basket  1972/402/260/118    L0:wood 48 faces at 2.20,3.13,-0.37  L0:green 120 faces at 2.34,3.23,-0.35  L0:wood 12 faces at 2.40,3.17,-0.08  L0:wood 12 faces at 2.26,3.10,-0.19  L1:wood 20 faces at 2.20,3.14,-0.37  L2:wood 13 faces at 2.22,3.12,-0.37
+shoes:sneakers  2990/840/258/170    L0:white 8f 0.36 at 0.41,0.31,0.34  L0:white 8f 0.37 at 0.41,0.33,0.28  L0:white 8f 0.51 at 0.42,0.34,0.23  L0:white 8f 0.36 at -0.41,0.31,0.34  L0:white 8f 0.37 at -0.41,0.33,0.28  L0:white 8f 0.51 at -0.42,0.34,0.23
+  bag:backpack level 0: 2008 triangles, budget 2000
+bag:backpack  2008/528/259/119  OVER  L0:bag 40f 0.53 at 0.40,4.81,0.23  L0:bag 40f 0.53 at -0.40,4.81,0.23  L0:dark 56f 0.36 at 0.00,4.25,-0.80  L2:bag2 52f 0.77 at -0.01,4.37,-0.51  L2:bag 20f 0.61 at -0.00,4.04,-0.70  L2:bag2 28f 0.42 at 0.39,4.55,0.07
+bag:shoulder  1312/466/260/120    L0:metal 16f 0.41 at -0.75,3.46,-0.09  L0:metal 16f 0.41 at -0.59,3.46,-0.54  L2:bag2 26f 0.67 at -0.67,3.28,-0.31  L3:bag2 13f 0.41 at -0.67,3.26,-0.31  L3:bag2 16f 0.54 at -0.74,3.34,-0.34
+bag:postbag  1254/466/259/120    L0:metal 16f 0.49 at -0.81,3.47,-0.06  L0:metal 16f 0.44 at -0.54,3.47,-0.66  L2:bag2 26f 0.51 at -0.67,3.23,-0.36  L3:bag2 21f 0.39 at -0.75,3.36,-0.39  L3:bag2 14f 0.82 at -0.68,3.22,-0.36
+bag:beltbag  1142/348/260/120    L0:dark 40f 0.47 at -0.09,3.64,0.72  L2:bag 38f 0.42 at 0.03,3.61,0.58  L2:bag 22f 0.68 at 0.03,3.58,0.67  L3:bag2 50f 0.46 at -0.00,3.68,0.06  L3:bag 18f 0.66 at 0.06,3.62,0.58
+bag:toolbelt  1464/680/255/120    L2:gold 15f 0.55 at 0.02,3.65,0.51  L2:bag 29f 0.50 at -0.53,3.48,0.42  L2:steel 13f 0.61 at -0.53,3.77,-0.27  L3:steel 4f 0.50 at -0.54,3.76,-0.26
+bag:tote  884/252/252/120  
+bag:handbag  1266/308/260/119    L0:bag2 16f 0.45 at 2.37,3.09,-0.08  L0:bag2 16f 0.45 at 2.19,3.12,-0.37  L1:bag 52f 0.42 at 2.30,3.07,-0.24  L2:bag 50f 0.40 at 2.37,2.93,-0.30  L2:gold 11f 0.63 at 2.48,3.06,-0.35  L3:bag 29f 0.65 at 2.38,2.92,-0.31
+bag:briefcase  1012/350/259/120    L2:bag 26f 0.82 at 2.28,3.02,-0.22  L3:bag2 10f 0.58 at 2.28,3.02,-0.23  L3:gold 5f 0.49 at 2.54,3.08,-0.08
+bag:basket  1972/402/260/118    L0:red 60f 0.51 at 2.46,3.11,-0.13  L0:red 60f 0.42 at 2.32,3.04,-0.23  L0:yellow 60f 0.44 at 2.41,3.18,-0.28  L1:red 24f 0.38 at 2.32,3.04,-0.23  L2:bag 26f 0.46 at 2.51,2.96,-0.37  L2:red 19f 0.74 at 2.46,3.11,-0.13
   shoes:hightops level 1: 1000 triangles, budget 840
-shoes:hightops  2990/840/260/170    L0:sole 138 faces at 0.39,0.06,0.20  L0:shoes2 345 faces at 0.39,0.37,0.06  L0:white 8 faces at 0.40,0.29,0.37  L0:white 8 faces at 0.41,0.28,0.37  L0:white 8 faces at 0.41,0.33,0.28  L0:white 8 faces at 0.41,0.32,0.28
+shoes:hightops  2990/840/260/170    L0:white 80f 0.49 at 0.38,0.75,-0.03  L0:white 8f 0.37 at 0.41,0.32,0.28  L0:white 80f 0.49 at -0.38,0.75,-0.03  L0:white 8f 0.37 at -0.41,0.32,0.28  L2:white 25f 0.44 at 0.38,0.75,-0.02  L2:white 25f 0.44 at -0.38,0.75,-0.02
   shoes:hiking level 1: 1000 triangles, budget 840
-shoes:hiking  2984/840/258/170    L0:dark 168 faces at 0.38,0.07,0.21  L0:dark 312 faces at 0.39,0.40,0.05  L0:red 8 faces at 0.40,0.29,0.37  L0:red 8 faces at 0.41,0.29,0.37  L0:red 8 faces at 0.41,0.33,0.28  L0:red 8 faces at 0.41,0.32,0.28
+shoes:hiking  2984/840/258/170    L0:red 8f 0.37 at 0.41,0.29,0.37  L0:red 8f 0.37 at 0.41,0.33,0.28  L0:red 8f 0.37 at 0.41,0.32,0.28  L0:red 8f 0.50 at 0.40,0.36,0.20  L0:metal 12f 0.44 at 0.41,0.49,0.14  L0:red 8f 0.37 at -0.41,0.29,0.37
   shoes:ankleboots level 1: 910 triangles, budget 840
-shoes:ankleboots  2986/838/260/168    L0:sole 168 faces at 0.39,0.05,0.21  L0:dark 19 faces at 0.38,0.02,-0.15  L0:shoes 448 faces at 0.39,0.41,0.05  L0:shoes 24 faces at 0.36,0.30,-0.22  L0:sole 168 faces at -0.39,0.05,0.21  L0:dark 19 faces at -0.38,0.02,-0.15
+shoes:ankleboots  2986/838/260/168    L2:sole 6f 0.50 at 0.37,0.03,-0.14
   shoes:boots level 0: 3114 triangles, budget 3000
   shoes:boots level 1: 910 triangles, budget 840
-shoes:boots  3114/838/260/168  OVER  L0:sole 156 faces at 0.39,0.05,0.20  L0:dark 19 faces at 0.38,0.02,-0.15  L0:shoes 416 faces at 0.39,0.55,0.04  L0:metal 16 faces at 0.52,0.36,0.09  L0:metal 12 faces at 0.53,0.36,0.09  L0:sole 156 faces at -0.39,0.05,0.20
+shoes:boots  3114/838/260/168  OVER  L0:shoes2 60f 0.44 at 0.39,0.37,0.03  L0:shoes 24f 0.47 at 0.24,0.64,-0.00  L0:shoes2 60f 0.44 at -0.39,0.37,0.03  L0:shoes 24f 0.47 at -0.24,0.64,-0.00  L2:sole 6f 0.48 at 0.37,0.03,-0.14
   shoes:wellies level 1: 864 triangles, budget 840
-shoes:wellies  2972/840/260/170    L0:sole 84 faces at 0.38,0.02,0.21  L0:sole 112 faces at 0.38,0.08,0.21  L0:shoes2 420 faces at 0.39,0.59,0.04  L0:metal 16 faces at 0.59,0.85,0.03  L0:metal 12 faces at 0.60,0.85,0.03  L0:sole 84 faces at -0.38,0.02,0.21
+shoes:wellies  2972/840/260/170  
   shoes:loafers level 1: 854 triangles, budget 840
-shoes:loafers  2950/838/260/168    L0:sole 168 faces at 0.39,0.04,0.22  L0:dark 19 faces at 0.38,0.01,-0.14  L0:shoes 308 faces at 0.39,0.16,0.12  L0:shoes 72 faces at 0.40,0.16,0.39  L0:sole 168 faces at -0.39,0.04,0.22  L0:dark 19 faces at -0.38,0.01,-0.14
+shoes:loafers  2950/838/260/170    L0:skin 157f 0.36 at 0.39,0.24,0.06  L0:skin 157f 0.36 at -0.39,0.24,0.06  L1:skin 83f 0.37 at 0.39,0.24,0.06  L1:skin 83f 0.37 at -0.39,0.24,0.06
   shoes:flats level 1: 1054 triangles, budget 840
-shoes:flats  2978/840/258/170    L0:sole 112 faces at 0.38,0.02,0.23  L0:dark 19 faces at 0.38,0.01,-0.15  L0:shoes 252 faces at 0.39,0.11,0.17  L0:shoes2 60 faces at 0.40,0.17,0.44  L0:sole 112 faces at -0.38,0.02,0.23  L0:dark 19 faces at -0.38,0.01,-0.15
+shoes:flats  2978/840/260/170    L0:shoes2 24f 0.37 at 0.40,0.16,0.45  L0:shoes2 24f 0.37 at -0.40,0.16,0.45  L3:shoes 7f 0.58 at 0.42,0.06,0.21  L3:shoes 7f 0.58 at -0.42,0.06,0.21
   shoes:heels level 1: 950 triangles, budget 840
-shoes:heels  2478/838/260/170    L0:sole 364 faces at 0.39,0.14,0.20  L0:dark 37 faces at 0.38,0.06,-0.14  L0:sole 364 faces at -0.39,0.14,0.20  L0:dark 37 faces at -0.38,0.06,-0.14  L1:sole 128 faces at 0.39,0.14,0.21  L1:dark 16 faces at 0.38,0.08,-0.13
+shoes:heels  2478/840/258/170    L0:skin 325f 0.36 at 0.42,0.17,0.26  L0:skin 325f 0.36 at -0.42,0.17,0.26  L1:skin 139f 0.43 at 0.42,0.17,0.25  L1:skin 139f 0.43 at -0.42,0.17,0.25
   shoes:sandals level 1: 928 triangles, budget 840
-shoes:sandals  2692/840/260/168    L0:sole 196 faces at 0.38,0.04,0.24  L0:metal 16 faces at 0.56,0.14,0.40  L0:metal 12 faces at 0.56,0.14,0.40  L0:metal 16 faces at 0.55,0.14,0.19  L0:metal 12 faces at 0.55,0.14,0.19  L0:metal 16 faces at 0.50,0.38,0.04
-  shoes:clogs level 0: 3212 triangles, budget 3000
-  shoes:clogs level 1: 954 triangles, budget 840
-shoes:clogs  3212/838/260/168  OVER  L0:wood 168 faces at 0.38,0.08,0.22  L0:shoes 140 faces at 0.40,0.20,0.32  L0:wood 168 faces at -0.38,0.08,0.22  L0:shoes 140 faces at -0.40,0.20,0.32  L1:wood 56 faces at 0.38,0.08,0.19  L1:shoes 36 faces at 0.40,0.20,0.33
+shoes:sandals  2692/840/260/168    L0:leather 112f 0.36 at 0.38,0.06,0.24  L0:shoes 36f 0.44 at 0.40,0.15,0.42  L0:shoes 36f 0.44 at 0.41,0.17,0.21  L0:skin 466f 0.47 at 0.41,0.15,0.36  L0:leather 112f 0.36 at -0.38,0.06,0.24  L0:shoes 36f 0.44 at -0.40,0.15,0.42
+  shoes:clogs level 0: 3072 triangles, budget 3000
+  shoes:clogs level 1: 936 triangles, budget 840
+shoes:clogs  3072/840/260/168  OVER  L0:wood 196f 0.47 at 0.38,0.07,0.22  L0:shoes 40f 0.37 at 0.41,0.26,0.24  L0:gold 12f 0.36 at 0.52,0.11,0.08  L0:gold 12f 0.44 at 0.28,0.11,0.08  L0:skin 173f 0.47 at 0.39,0.24,0.06  L0:wood 196f 0.47 at -0.38,0.07,0.22
   shoes:slippers level 1: 922 triangles, budget 840
-shoes:slippers  2916/840/260/170    L0:sole 224 faces at 0.38,0.04,0.22  L0:shoes 140 faces at 0.40,0.17,0.32  L0:cream 154 faces at 0.41,0.25,0.14  L0:sole 224 faces at -0.38,0.04,0.22  L0:shoes 140 faces at -0.40,0.17,0.32  L0:cream 154 faces at -0.41,0.25,0.14
-hat:beanie  900/330/180/89  
-  glasses:round level 1: 496 triangles, budget 400
-glasses:round  1076/496/154/102  OVER  L0:frame 120 faces at 0.13,5.58,0.45  L0:frame 72 faces at 0.29,5.65,0.16  L0:frame 30 faces at 0.25,5.64,0.43  L0:frame 120 faces at -0.13,5.58,0.45  L0:frame 72 faces at -0.29,5.65,0.16  L0:frame 30 faces at -0.25,5.64,0.43
-hat:bobble  1154/438/180/90  
-hat:cap  876/320/180/90    L0:gold 16 faces at 0.00,5.91,0.43
-hat:capback  934/344/180/90    L0:hat 84 faces at 0.00,5.54,-0.41  L0:hat 32 faces at -0.00,5.79,0.39  L0:metal 40 faces at 0.14,5.80,0.41  L1:hat 16 faces at -0.00,5.79,0.39
-hat:flatcap  712/320/179/89  
-hat:postcap  947/368/180/90    L0:white 5 faces at 0.00,5.95,0.43  L1:white 5 faces at 0.00,5.95,0.43
-hat:captain  966/380/179/90    L0:white 12 faces at 0.00,5.96,0.43
-hat:fedora  1034/462/179/89    L0:hat 180 faces at -0.00,5.74,0.02  L0:hat2 11 faces at 0.31,5.76,0.02  L0:hat2 11 faces at 0.32,5.77,0.02  L1:hat 80 faces at 0.00,5.75,0.01  L1:hat2 11 faces at 0.31,5.76,0.02  L2:hat 38 faces at -0.01,5.74,0.03
-hat:cowboy  1158/520/179/90    L0:hat 240 faces at -0.00,5.75,0.01  L0:metal 16 faces at 0.28,5.81,0.23  L0:metal 12 faces at 0.28,5.81,0.23  L1:hat 120 faces at 0.00,5.76,0.01  L2:hat 60 faces at -0.01,5.74,0.01  L3:hat 33 faces at 0.02,5.74,0.02
-hat:sunhat  1132/546/179/90    L0:hat 224 faces at 0.00,5.67,0.03  L0:leather 11 faces at -0.01,5.70,-0.37  L0:leather 11 faces at -0.00,5.70,-0.39  L1:hat 120 faces at 0.00,5.67,0.03  L1:leather 11 faces at -0.01,5.70,-0.37  L2:hat 59 faces at -0.01,5.69,0.05
-hat:bucket  1136/340/180/89    L0:hat 256 faces at -0.00,5.64,0.03  L1:hat 80 faces at 0.00,5.63,0.03  L2:hat 41 faces at -0.00,5.65,0.03  L3:hat 32 faces at -0.00,5.66,0.04
-hat:beret  654/284/180/90    L0:hat 24 faces at 0.01,6.09,-0.06  L1:hat 16 faces at 0.01,6.09,-0.06
-hat:kufi  776/260/180/89  
-hat:toque  781/260/180/90  
-hat:baker  703/220/180/89  
-hat:hardhat  1048/300/180/90    L0:dark 60 faces at 0.00,5.72,0.03  L1:dark 20 faces at 0.00,5.73,0.02  L2:dark 19 faces at 0.01,5.73,0.03  L3:dark 12 faces at 0.01,5.73,0.04
-hat:helmet  1080/440/180/90    L0:hat 375 faces at 0.00,5.85,-0.08  L0:black 5 faces at 0.14,5.18,0.22  L1:hat 148 faces at 0.00,5.83,-0.08  L2:hat 103 faces at 0.00,5.84,-0.06  L3:hat 72 faces at 0.01,5.84,-0.08
-hat:kerchief  939/320/180/90    L0:hat 42 faces at 0.10,5.40,-0.36  L0:hat 42 faces at -0.08,5.36,-0.36  L1:hat 20 faces at 0.10,5.40,-0.36  L1:hat 20 faces at -0.08,5.36,-0.36
-hat:headwrap  1184/316/179/89    L0:hat 128 faces at -0.00,6.03,0.42  L1:hat 60 faces at -0.00,6.03,0.42  L2:hat 28 faces at 0.01,6.03,0.42  L3:hat 8 faces at 0.01,6.03,0.42
-hat:turban  1170/270/180/90  
-hat:hijab  930/318/179/89  
-hat:hood  1032/378/179/90    L0:hat 100 faces at 0.00,5.51,0.24  L0:white 58 faces at 0.06,4.85,0.21  L0:white 58 faces at -0.06,4.91,0.33  L1:hat 36 faces at 0.00,5.50,0.24  L1:white 24 faces at -0.12,4.92,0.32  L2:hat 18 faces at -0.00,5.42,0.22
+shoes:slippers  2916/840/258/170    L0:shoes 140f 0.39 at 0.38,0.05,0.22  L0:skin 212f 0.38 at 0.40,0.19,0.05  L0:shoes 140f 0.39 at -0.38,0.05,0.22  L0:skin 212f 0.38 at -0.40,0.19,0.05  L1:skin 96f 0.45 at 0.40,0.21,0.05  L1:skin 96f 0.45 at -0.40,0.21,0.05
+hat:beanie  900/330/180/89    L1:hat 88f 0.49 at 0.00,5.72,0.02
+glasses:round  1076/356/154/102  
+hat:bobble  1154/438/180/90    L0:hat 216f 0.37 at 0.00,5.71,0.02  L0:cream 36f 0.53 at -0.00,5.91,-0.01  L1:hat 88f 0.43 at 0.00,5.72,0.02  L1:cream 22f 0.37 at -0.00,5.91,-0.01  L2:cream 22f 0.37 at -0.00,5.91,-0.01  L3:hat 21f 0.57 at 0.00,5.86,-0.01
+hat:cap  876/320/180/90    L2:hat 19f 0.50 at 0.03,5.78,0.46  L3:hat 16f 0.40 at 0.01,5.78,0.45
+hat:capback  934/344/180/90    L1:hat 32f 0.52 at 0.00,5.52,-0.43  L2:hat 16f 0.53 at -0.00,5.55,-0.38  L2:hat 14f 0.46 at -0.00,5.80,0.39  L3:hat 13f 0.68 at -0.01,5.56,-0.37
+hat:flatcap  712/320/179/89    L1:hat 100f 0.38 at -0.00,5.89,0.01  L1:hat 32f 0.43 at 0.00,5.78,0.50  L3:hat 16f 0.45 at -0.00,5.78,0.43
+hat:postcap  947/368/180/90    L0:gold 11f 0.47 at -0.30,5.78,0.19  L0:gold 11f 0.47 at 0.30,5.78,0.19  L1:black 24f 0.40 at 0.00,5.80,0.31  L1:gold 7f 0.49 at -0.30,5.78,0.19  L1:gold 7f 0.49 at 0.30,5.78,0.19  L2:dark 64f 0.42 at 0.01,5.88,0.00
+hat:captain  966/380/180/90    L0:gold 11f 0.47 at -0.30,5.78,0.19  L0:gold 11f 0.47 at 0.30,5.78,0.19  L1:gold 24f 0.40 at 0.00,5.80,0.31  L1:gold 7f 0.49 at -0.30,5.78,0.19  L1:gold 7f 0.49 at 0.30,5.78,0.19  L2:dark 70f 0.36 at -0.00,5.90,0.00
+hat:fedora  1034/462/179/89    L0:hat 240f 0.44 at -0.00,5.99,-0.02  L0:hat2 11f 0.43 at 0.31,5.76,0.02  L1:hat 110f 0.39 at -0.00,5.95,-0.01  L2:hat 60f 0.37 at -0.00,5.91,-0.01  L3:hat2 9f 0.42 at -0.01,5.75,-0.13
+hat:cowboy  1158/520/179/90    L0:hat 240f 0.36 at -0.00,5.75,0.01  L1:hat 110f 0.40 at 0.00,5.97,-0.02  L2:leather 26f 0.64 at 0.02,5.77,-0.03  L3:leather 8f 0.81 at -0.01,5.76,-0.01
+hat:sunhat  1132/546/179/90    L2:hat 36f 0.77 at 0.01,5.93,-0.01  L2:leather 29f 0.39 at 0.01,5.78,-0.01  L2:leather 8f 0.95 at -0.01,5.70,-0.37  L3:hat 18f 0.56 at -0.00,5.94,0.01  L3:leather 13f 0.68 at 0.01,5.76,-0.02  L3:leather 4f 0.50 at 0.00,5.63,-0.49
+hat:bucket  1136/340/180/89    L2:hat 49f 0.45 at -0.00,5.94,-0.02  L2:hat 41f 0.36 at -0.00,5.65,0.03  L3:hat 21f 0.39 at -0.01,5.93,0.01
+hat:beret  654/284/180/90    L0:hat 306f 0.45 at -0.00,5.86,-0.02  L1:hat 120f 0.41 at -0.00,5.87,-0.02  L3:hat 51f 0.43 at -0.03,5.84,-0.02
+hat:kufi  776/260/180/89    L2:hat 88f 0.47 at 0.00,5.95,-0.03  L3:hat 42f 0.54 at -0.00,5.97,-0.02
+hat:toque  781/260/180/90    L1:hat 120f 0.38 at 0.00,6.08,-0.06  L2:hat 96f 0.78 at -0.01,6.04,-0.05  L3:hat 55f 1.00 at -0.01,6.02,-0.04
+hat:baker  703/220/180/89    L2:hat 88f 0.45 at -0.00,5.88,-0.02  L3:hat 59f 0.54 at -0.00,5.87,-0.03
+hat:hardhat  1048/300/180/90    L0:dark 60f 0.36 at 0.00,5.72,0.03  L0:dark 11f 0.46 at 0.00,5.62,-0.35
+hat:helmet  1080/440/180/90    L0:dark 4f 0.52 at -0.27,5.85,0.22  L0:dark 4f 0.49 at -0.26,5.85,-0.17  L0:dark 4f 0.52 at 0.27,5.85,0.22  L0:dark 4f 0.49 at 0.26,5.85,-0.17  L0:dark 9f 0.46 at 0.23,5.30,0.12  L0:black 5f 0.46 at 0.14,5.18,0.22
+hat:kerchief  939/320/180/90    L2:hat 16f 0.38 at -0.00,5.47,-0.31
+hat:headwrap  1184/316/179/89    L0:hat 90f 0.36 at -0.00,5.97,0.00  L0:hat 120f 0.46 at -0.01,5.88,0.00  L1:hat 18f 0.40 at -0.00,5.93,0.00  L2:hat 18f 0.49 at -0.01,5.92,-0.00  L2:hat 28f 0.38 at 0.01,6.03,0.42  L3:hat 14f 0.71 at -0.03,5.91,-0.00
+hat:turban  1170/270/180/90    L0:hat 78f 0.43 at -0.00,6.11,-0.00  L0:hat 104f 0.38 at -0.00,5.86,0.00  L1:hat 36f 0.41 at -0.00,6.12,-0.00  L2:hat 22f 0.43 at -0.01,6.08,-0.01  L3:hat 10f 0.46 at -0.01,6.07,-0.01
+hat:hijab  930/318/179/89    L0:hat 392f 0.36 at 0.00,5.36,-0.02  L0:hat 55f 0.52 at 0.05,5.06,0.20  L1:hat 126f 0.40 at 0.00,5.37,0.00  L2:hat 94f 0.47 at 0.01,5.33,0.01  L2:hat 13f 0.56 at 0.07,5.06,0.18  L3:hat 64f 0.63 at 0.02,5.32,-0.00
+hat:hood  1032/378/179/89    L0:hat 336f 0.37 at -0.00,5.45,-0.01  L2:hat 14f 0.46 at 0.00,5.50,0.23  L3:metal 4f 0.50 at -0.12,4.88,0.32
 hat:party  652/220/180/90  
   hat:wizard level 1: 602 triangles, budget 550
-hat:wizard  1166/550/180/90    L0:hat 182 faces at 0.00,5.69,0.02  L0:metal 16 faces at 0.00,5.84,0.45  L0:gold 10 faces at -0.20,6.02,0.24  L0:gold 10 faces at 0.03,6.16,0.21  L0:gold 10 faces at -0.29,5.92,-0.05  L0:gold 10 faces at 0.26,6.01,-0.05
-  glasses:rect level 1: 552 triangles, budget 400
-glasses:rect  1068/552/154/102  OVER  L0:frame 144 faces at 0.14,5.58,0.45  L0:frame 72 faces at 0.29,5.64,0.16  L0:frame 30 faces at 0.26,5.63,0.43  L0:frame 144 faces at -0.14,5.58,0.45  L0:frame 72 faces at -0.29,5.64,0.16  L0:frame 30 faces at -0.26,5.63,0.43
-  glasses:cat level 1: 552 triangles, budget 400
-glasses:cat  1068/552/154/102  OVER  L0:frame 144 faces at 0.14,5.59,0.45  L0:frame 72 faces at 0.29,5.65,0.16  L0:frame 30 faces at 0.26,5.65,0.42  L0:frame 144 faces at -0.14,5.59,0.45  L0:frame 72 faces at -0.29,5.65,0.16  L0:frame 30 faces at -0.26,5.65,0.42
-  glasses:half level 1: 496 triangles, budget 400
-glasses:half  1076/496/154/102  OVER  L0:frame 120 faces at 0.12,5.52,0.46  L0:frame 30 faces at 0.25,5.55,0.44  L0:frame 120 faces at -0.12,5.52,0.46  L0:frame 30 faces at -0.25,5.55,0.44  L0:frame 60 faces at 0.00,5.55,0.47  L0:metal 12 faces at 0.03,5.52,0.46
-  glasses:oval level 1: 496 triangles, budget 400
-glasses:oval  1076/496/154/102  OVER  L0:frame 120 faces at 0.13,5.58,0.45  L0:frame 72 faces at 0.29,5.64,0.16  L0:frame 30 faces at 0.26,5.61,0.43  L0:frame 120 faces at -0.13,5.58,0.45  L0:frame 72 faces at -0.29,5.64,0.16  L0:frame 30 faces at -0.26,5.61,0.43
-  glasses:big level 1: 552 triangles, budget 400
-glasses:big  1068/552/154/102  OVER  L0:frame 144 faces at 0.14,5.57,0.45  L0:frame 72 faces at 0.29,5.65,0.16  L0:frame 30 faces at 0.26,5.65,0.42  L0:frame 144 faces at -0.14,5.57,0.45  L0:frame 72 faces at -0.29,5.65,0.16  L0:frame 30 faces at -0.26,5.65,0.42
-  glasses:square level 1: 552 triangles, budget 400
-glasses:square  1068/552/154/102  OVER  L0:frame 144 faces at 0.14,5.58,0.45  L0:frame 72 faces at 0.29,5.65,0.16  L0:frame 30 faces at 0.26,5.64,0.43  L0:frame 144 faces at -0.14,5.58,0.45  L0:frame 72 faces at -0.29,5.65,0.16  L0:frame 30 faces at -0.26,5.64,0.43
-  glasses:rimless level 1: 496 triangles, budget 400
-glasses:rimless  1076/496/154/102  OVER  L0:glass 120 faces at 0.14,5.58,0.45  L0:frame 30 faces at 0.26,5.61,0.42  L0:glass 120 faces at -0.14,5.58,0.45  L0:frame 30 faces at -0.26,5.61,0.42  L0:frame 60 faces at -0.00,5.60,0.46  L0:metal 12 faces at 0.04,5.57,0.45
-  glasses:sun level 1: 580 triangles, budget 400
-glasses:sun  1116/580/170/114  OVER  L0:frame 144 faces at 0.14,5.58,0.45  L0:frame 72 faces at 0.29,5.65,0.16  L0:frame 30 faces at 0.26,5.65,0.42  L0:frame 144 faces at -0.14,5.58,0.45  L0:frame 72 faces at -0.29,5.65,0.16  L0:frame 30 faces at -0.26,5.65,0.42
-  glasses:aviator level 1: 542 triangles, budget 400
-  glasses:aviator level 2: 188 triangles, budget 180
-glasses:aviator  1164/542/188/114  OVER  L0:frame 110 faces at 0.14,5.58,0.45  L0:frame 72 faces at 0.29,5.65,0.16  L0:frame 30 faces at 0.26,5.63,0.42  L0:frame 110 faces at -0.14,5.58,0.45  L0:frame 72 faces at -0.29,5.65,0.16  L0:frame 30 faces at -0.26,5.63,0.42
-time 20.3
+hat:wizard  1166/550/180/90    L0:hat 286f 0.43 at 0.04,6.27,-0.18  L1:hat 104f 0.42 at 0.03,6.21,-0.14  L2:gold 16f 0.74 at 0.00,5.77,0.01  L3:gold 10f 0.72 at -0.05,5.75,-0.07
+  glasses:rect level 1: 408 triangles, budget 400
+glasses:rect  1068/408/154/102  OVER  L1:frame 24f 0.41 at 0.00,5.59,0.46
+  glasses:cat level 1: 408 triangles, budget 400
+glasses:cat  1068/408/154/102  OVER  L1:frame 24f 0.47 at 0.00,5.59,0.46  L2:frame 16f 0.51 at 0.14,5.59,0.45  L2:frame 16f 0.51 at -0.14,5.59,0.45
+glasses:half  1076/356/154/102  
+glasses:oval  1076/356/154/102  
+  glasses:big level 1: 408 triangles, budget 400
+glasses:big  1068/408/154/102  OVER  L0:frame 60f 0.44 at 0.00,5.61,0.46  L1:frame 24f 0.45 at -0.00,5.59,0.46
+  glasses:square level 1: 408 triangles, budget 400
+glasses:square  1068/408/154/102  OVER  L0:frame 60f 0.40 at 0.00,5.61,0.46  L1:frame 20f 0.38 at 0.26,5.65,0.43  L1:frame 20f 0.38 at -0.26,5.65,0.43  L1:frame 24f 0.47 at -0.00,5.59,0.46
+glasses:rimless  1076/356/154/102  
+  glasses:sun level 1: 434 triangles, budget 400
+glasses:sun  1116/434/170/114  OVER  L0:frame 60f 0.42 at -0.00,5.61,0.46  L1:frame 20f 0.38 at 0.26,5.65,0.43  L1:frame 20f 0.38 at -0.26,5.65,0.43  L1:frame 24f 0.46 at -0.00,5.59,0.46
+  glasses:aviator level 1: 408 triangles, budget 400
+glasses:aviator  1164/408/160/114  OVER
+time 28.3
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
