@@ -1,0 +1,6 @@
+  grill              5280 triangles, 5585 points, 2 parts, 22 colours, 35 KB, box [[0.683, -0.001, -0.518], [1.154, 0.643, -0.056]], 0 + 1 s
+  gartenbank         4126 triangles, 3301 points, 1 parts, 15 colours, 17 KB, box [[-0.69, -0.001, -1.026], [-0.15, 0.473, -0.675]], 0 + 0 s
+  badeente           3920 triangles, 2861 points, 1 parts, 8 colours, 18 KB, box [[0.445, 0.297, -0.814], [0.775, 0.426, -0.645]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

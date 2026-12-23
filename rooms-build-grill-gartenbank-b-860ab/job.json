@@ -1,0 +1,11 @@
+{
+ "name": "rooms-build-grill-gartenbank-b-860ab",
+ "id": "1798015866",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "js/town/assets/rooms/gartenbank.bin",
+  "js/town/assets/rooms/badeente.bin",
+  "js/town/assets/rooms/grill.bin"
+ ]
+}
