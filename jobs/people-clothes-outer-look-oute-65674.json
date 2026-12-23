@@ -1,0 +1,15 @@
+{
+ "id": "1798018549",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-j4",
+  "neck:shawl,neck:knitscarf,neck:tie,neck:bowtie,neck:neckerchief,neck:whistle",
+  "near=torso",
+  "px=.6",
+  "q=0",
+  "who=woman,man",
+  "turn=0,90,180",
+  "spp=12"
+ ]
+}
