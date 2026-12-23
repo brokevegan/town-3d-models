@@ -1,0 +1,24 @@
+  fachwerk       [(2573, 4467), (487, 951)] of 659, 45 KB, 1.0 s
+  wohnhaus       [(1792, 3154), (472, 915)] of 610, 36 KB, 0.7 s
+  wohnhaus2      [(1826, 3304), (468, 878)] of 659, 34 KB, 0.7 s
+  altbau         [(2706, 4705), (507, 918)] of 689, 43 KB, 1.1 s
+  stadtvilla     [(2448, 4065), (536, 1012)] of 703, 41 KB, 0.9 s
+  baeckerei      [(2515, 4282), (552, 958)] of 811, 42 KB, 1.7 s
+  cafe           [(2282, 3608), (536, 978)] of 707, 38 KB, 1.6 s
+  gasthaus       [(2743, 4755), (516, 924)] of 654, 44 KB, 1.5 s
+  friseur        [(2582, 4304), (524, 967)] of 647, 42 KB, 1.2 s
+  sandwichladen  [(2392, 3643), (568, 859)] of 701, 37 KB, 1.2 s
+  buecherei      [(2044, 3437), (497, 906)] of 695, 36 KB, 0.8 s
+  eisdiele       [(2480, 3818), (523, 821)] of 627, 36 KB, 1.5 s
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/runner/world.py", line 95, in <module>
+    try: main()
+         ~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/runner/world.py", line 89, in main
+    A, I = make(name, o, lod); b, h, n0 = pack(A, I, o["view"]); h["at"] = len(blob); h["lod"] = lod; blob += b; H[name]["l"].append(h)
+           ~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/runner/world.py", line 63, in make
+    pos, n, uv, s, ao, lay, di, mo, we = v; nm, _, f = pal[s].partition("*"); f = float(f or 1); c = [x * f for x in lin(cols.get(nm, "#FFFFFF") if nm[0] != "#" else nm)]; L = lay & 31; nl = NAMES[L]
+                                                                                  ~~~~~^^^^^^^^
+ValueError: could not convert string to float: '.8*.40'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
