@@ -1,0 +1,15 @@
+{
+ "id": "1798050809",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "cg3",
+  "overalls+top:mandarin,overalls+top:hoodie,pinafore+top:mandarin",
+  "who=woman,heavy,child",
+  "turn=20,180",
+  "near=body",
+  "q=0,1,2,3",
+  "with=top:tee+shoes:sneakers",
+  "spp=8"
+ ]
+}

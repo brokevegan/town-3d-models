@@ -63,12 +63,12 @@ def shirt_of(B, q):
     return _SH[(id(B), q)]
 def swap(w): perm = [BI[b[:-1] + {"L": "R", "R": "L"}[b[-1]]] if b[-1] in "LR" and b[:-1] else i for i, b in enumerate(BONES)]; return w[perm]
 
-def tucked(m, B, q, lo=2.80, gap=(.030, .036, .036, .040), slope=.6):
+def tucked(m, B, q, lo=2.80, gap=(.030, .036, .036, .040), slope=.6, thin=None):
     """Trousers and skirts stay under the hem of the tops: from the middle outwards they end before the example shirt begins, and at the height of the hem they move with the same bones as the shirt, so no thigh pushes through it.
-    slope < .9 (skirts): below the hem the cloth opens evenly, and it does not follow the dent of the seat."""
+    thin: the gap for pockets and seams, so they are not pressed into the cloth they lie on. slope < .6 (skirts): below the hem the cloth opens evenly, and it does not follow the dent of the seat."""
     U, (S, t) = body_of(B), shirt_of(B, q); T = [f for f, _ in S.tris()]; g_ = gap[q] if isinstance(gap, tuple) else gap
     def hit(o, a): return t.ray_cast(Vector(o), Vector((math.cos(a), 0, math.sin(a))), 1.2)
-    E = {}
+    E = {}; on_top = {i for f, a in zip(m.f, m.a) if len(a) > 3 for i in f} if thin is not None else ()
     def even(y):      # the shirt without its folds and without the dent of the seat
         y = round(y, 2)
         if y not in E:
@@ -81,11 +81,16 @@ def tucked(m, B, q, lo=2.80, gap=(.030, .036, .036, .040), slope=.6):
         if y < min(lo, 2.78) or y > 3.12: continue      # higher up a top that hangs over it hides the cloth
         o = U.MID(max(y, 3.04)); d = (p - o) * V3(1, 0, 1); r = np.linalg.norm(d); d = d / r; a = math.atan2(d[2], d[0]); h = hit(o, a)
         if h[0] is None: continue
-        gap = g_ * lerp(1, .55 if slope > .55 else .80, smooth(.3, .9, math.sin(a))); k = h[3] - gap + max(0, 2.97 - y) * slope      # in front the tops lie close to the thighs
+        gap = thin if i in on_top else g_ * lerp(1, .55 if slope > .55 else .80, smooth(.3, .9, math.sin(a))); k = h[3] - gap + max(0, 2.97 - y) * slope      # in front the tops lie close to the thighs
         if slope < .6 and q < 2: k = min(even(max(y, 3.04))(a) - gap + max(0, 2.99 - y) * slope, h[3] - gap * .5 + max(0, 2.99 - y))
         if y >= lo and r > k: m.v[i] = p - d * (r - k)
-        f = T[h[2]]; w = np.array([1 / (np.linalg.norm(S.v[v] - np.array(h[0])) + 1e-3) for v in f]); m.w[i] = wmix(m.w[i], sum(S.w[v] * x for v, x in zip(f, w / w.sum())), smooth(2.78, 2.93, y))
+        f = T[h[2]]; w = np.array([1 / (np.linalg.norm(S.v[v] - np.array(h[0])) + 1e-3) for v in f]); t_ = tops_w(B, q, p); m.w[i] = wmix(m.w[i], sum(S.w[v] * x for v, x in zip(f, w / w.sum())) if t_ is None else t_, smooth(2.78, 2.93, y))
     return m
+def tops_w(B, q, p):
+    """How the real tops move at this place (None if clothes_tops.py cannot be used)."""
+    real_tops(B, q); V, Wt = _TOPS[("moves", id(B), q)]
+    if not len(V): return None
+    d = np.linalg.norm((V - p) * V3(1, 1.6, 1), axis=1); k = np.argsort(d)[:10]; x = 1 / (d[k] + .02); return (Wt[k] * x[:, None]).sum(axis=0) / x.sum()
 
 def soften(m, lo=2.50, hi=3.33, n=3):
     """Rounds the outline between waistband and thigh: no corner at a ring, no step where the legs begin. Back and forth, so nothing shrinks."""
@@ -240,7 +245,7 @@ def folds_free(n, q, seed=4, spread=.32):
     for i in range(n): C += [(at[i] - .27 * w[i], .66 * h[i]), (at[i], h[i]), (at[i] + .25 * w[i], .70 * h[i]), (at[i] + w[i] / 2, lo[i])] if q == 0 else [(at[i], h[i]), (at[i] + w[i] / 2, lo[i])]
     return C
 REACH = 1.0      # only for tries: check … reach=.3,.6
-def follow(U, X=.42, knee=None, hip=(2.92, 2.40), swing=None, droop=.30):
+def follow(U, X=.42, knee=None, hip=(2.92, 2.40), swing=None, droop=.08):
     """Bone weights of a skirt: the hips above, the legs below; X = how far from the middle a point follows its own leg completely (more than .16: in the clip run a thigh comes through). knee: (from, to, share): the hem goes over to the shins, so it falls over the knees of a person who sits. swing: share of the own shin at the back of the hem; the rest comes from the other one, so the hem does not follow one heel like a flag (only where the leg below is hidden). droop: share of the hips at the sides of the hem: seated, the sides hang down beside the thighs."""
     X = X * REACH
     def w(p, y):
@@ -270,7 +275,7 @@ THIGH = lambda p: dn(p[1]) < 2.40
 def lining(m, B, q, w, to=2.20, slot="bottom"):
     """Short dark shorts below a skirt: nobody sees a gap when a person sits, climbs or jumps. They move with w, the weights of the skirt."""
     if q > 1: return
-    x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.84,), band=(), off=-.15, ease=lambda y: lerp(.020, -.080, smooth(2.24, 2.50, y)), crotch=2.74, slot=slot); x.map(lambda p: V3(math.copysign(max(.012, abs(p[0]) - .030 * smooth(.36, .20, abs(p[0]))), p[0]), p[1], p[2] - .075 * smooth(.02, .16, p[2]))); x.paint(lambda c, a: (a[0], .70, a[2] or "")); x.w = [w(p, dn(p[1])) for p in x.v]; m.add(x)
+    x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.84,), band=(), off=-.15, ease=lambda y: lerp(.020, -.080, smooth(2.24, 2.50, y)), crotch=2.74, slot=slot); x.map(lambda p: V3(math.copysign(max(.012, abs(p[0]) - .030 * smooth(.36, .20, abs(p[0]))), p[0]), p[1], p[2] - .075 * smooth(.02, .16, p[2]))); x.paint(lambda c, a: (a[0], .70, a[2] or "")); x.w = [wmix(o, w(p, dn(p[1])), smooth(2.34, 2.56, dn(p[1]))) for p, o in zip(x.v, x.w)]; m.add(x)
 def ring_at(B, U, y, N, off, drape, extra=0): return [U.MID(y) + V3(math.cos(a), 0, math.sin(a)) * (U.trunk(y, a, drape) + off + extra) for a in [TAU * i / N for i in range(N)]]
 # ---------- the upper part of dungarees and pinafore ----------
 GAP = (.024, .032, .040, .050)      # straps above the shoulder of the shirt
@@ -297,7 +302,7 @@ def outer_points(m):
     P = []
     for f in m.f: q = [m.v[i] for i in f]; P += q + [(q[i] + q[i - 1]) / 2 for i in range(len(q))] + [np.mean(q, axis=0)]
     P = np.unique(np.round(np.array(P), 4), axis=0) if P else np.zeros((0, 3)); y = np.array([dn(v) for v in P[:, 1]]); return P[(y > 2.60) & (y < 4.25)]
-def enclose(m, B, q, margin=(.013, .017, .022, .012)):
+def enclose(m, B, q, margin=(.018, .018, .024, .018)):
     """Bib and hips are pushed out exactly where one of the real tops would come through, corners, edges and faces of them, and nowhere else. (Room for all everywhere made hips like a pear.)"""
     real_tops(B, q); U = body_of(B); P = _TOPS[("points", id(B), q)]; nb = [set() for _ in m.v]; axis = lambda y: V3(0, y, U.MID(dn(y))[2])
     for f in m.f:
@@ -319,13 +324,11 @@ def enclose(m, B, q, margin=(.013, .017, .022, .012)):
                 if 2.70 < y < 3.9 and nb[i]: g = rad_[list(nb[i])].mean() - rad_[i] - .010; m.v[i] = X[i] + (unit((X[i] - axis(X[i][1])) * V3(1, 0, 1)) * g * .35 if 0 < g < .1 else 0)
         if most < .0015: break
     return m
-def along(m, B, q, lo=2.70, hi=2.96, top=3.5):
-    """Hips and lower bib take the bone weights of the tops below them, so a leg that steps forward does not push cloth of the top out."""
-    real_tops(B, q); V, Wt = _TOPS[("moves", id(B), q)]
-    if not len(V): return m
+def along(m, B, q, lo=2.55, hi=2.80, top=3.5):
+    """Hips and lower bib take the bone weights of the tops below them (the longest reaches down to 2.80), so a leg that steps forward does not push cloth of the top out."""
     for i, p in enumerate(m.v):
         y = dn(p[1])
-        if lo < y < top: d = np.linalg.norm((V - p) * V3(1, .8, 1), axis=1); k = np.argsort(d)[:8]; x = 1 / (d[k] + .02); m.w[i] = wmix(m.w[i], (Wt[k] * x[:, None]).sum(axis=0) / x.sum(), smooth(lo, hi, y) * smooth(top, top - .2, y))
+        if lo < y < top: w = tops_w(B, q, p); m.w[i] = m.w[i] if w is None else wmix(m.w[i], w, smooth(lo, hi, y) * smooth(top, top - .2, y))
     return m
 def over(B, q):
     """Smooth surface that lies over the usual tops: over(y, a) = distance from the middle (as in Under.trunk). The straps use it as well."""
@@ -413,7 +416,7 @@ def heel_free(m, B):
 def finish(m, B, q, sheet="trousers", hide=ALL_LEG, mats=None, uv=trunk_uv, covers=None, on=None):
     if on: settle(m, on)
     if q == 3 and "shinA" in hide and hasattr(m, "legs"): heel_free(m, B)
-    if getattr(m, "under", 0) and q < 2: tucked(m, B, q, gap=(.020, .026, .03, .03))      # pockets and seams stay under the hem, too
+    if getattr(m, "under", 0) and q < 2: tucked(m, B, q, gap=(.020, .026, .03, .03), thin=.002)      # pockets and seams stay under the hem, too
     if getattr(m, "under", 0): over_shirt(m, B, q)
     N = np.array(m.normals()); N = np.round(N * 28) / 28; m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees
     meta = dict(hide=list(hide), mats=mats or {}); (meta.update(covers=covers) if covers else None); return m, dict(uv=lambda p, a, c: tuple(round(float(x) * 200) / 200 for x in uv(p, a, c)), sheet=lambda a: None if len(a) > 3 else sheet, normals=N, meta=meta, asis=True)
