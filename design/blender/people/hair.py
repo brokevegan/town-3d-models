@@ -119,10 +119,10 @@ class Hair:
         for _ in range(2):
             for i in range(1, n - 1): L[i][2] = max(s.around(L[i][0], L[i][1]) + lift * .8 + .045 * smooth(.04, -.08, L[i][1]), (L[i - 1][2] + 2 * L[i][2] + L[i + 1][2]) / 4)
         return list(P) + [V3(math.sin(a) * (r - curl * smooth(.6, 1, (i + 1) / n)), CHIN + y, s.AX + math.cos(a) * (r - curl * smooth(.6, 1, (i + 1) / n))) for i, (a, y, r) in enumerate(L)]
-    def edge(s, line, way, a=1.0, n=26, long=.24, width=.080, kind="short", tone=.92, lift=(.002, .008, -.004)):
-        """Locks that grow out of the hairline and are combed away from it, so that it never ends in a hard edge. way(t): direction the hair is combed in."""
+    def edge(s, line, way, a=1.0, n=26, long=.24, width=.080, kind="short", tone=.92, lift=(.002, .008, -.004), rows=2):
+        """Locks that grow out of the hairline and are combed away from it, so that it never ends in a hard edge. way(t): direction the hair is combed in. rows: a second row further up covers the volume where the top locks start."""
         n = max(6, int(n * (1, .5, .4, .4)[s.q]))
-        for i in range(n): t = lerp(-a, a, (i + s.r.uniform(.3, .7)) / n); w_ = np.array(way(t), float); s.card(s.lay((t, line(t) + s.r.uniform(-.006, .010) + width * .55 * math.hypot(w_[0], w_[2]) / np.linalg.norm(w_)), way(t), long * s.r.uniform(.85, 1.15), lift, 6, stop=lambda t: line(t) + .02), lambda k: width * lerp(.9, .55, smooth(.4, 1, k)), kind, tone * s.r.uniform(.94, 1.05))
+        for i, h in ((i, h) for h in ([.075, 0] if rows > 1 and s.q == 0 else [0]) for i in range(n)): t = lerp(-a, a, (i + s.r.uniform(.3, .7)) / n); w_ = np.array(way(t), float); s.card(s.lay((t, line(t) + h + s.r.uniform(-.006, .010) + width * .30 * math.hypot(w_[0], w_[2]) / np.linalg.norm(w_)), way(t), long * s.r.uniform(.85, 1.15), lift, 6, stop=lambda t: line(t) + .02), lambda k: width * lerp(.9, .55, smooth(.4, 1, k)), kind, tone * s.r.uniform(.94, 1.05))
     def card(s, P, width, kind="straight", tone=1.0, reg="", bone=None, tip=1.0, face=None, fine=True):
         """Lays a card along points P. width: a number or a function of 0 root … 1 tip. face: direction its flat side looks (default: away from the head). fine=False: a lower layer that is hardly seen (a third of the triangles)."""
         n = max(3, [min(len(P), 9) if fine else min(len(P), 5), 5, 4, 3][s.q]); Q = spline(P, n) if len(P) < 15 or s.q > 1 else spline(P[:11], (9 if fine else 5, 4)[s.q])[:-1] + spline(P[10:], (6 if fine else 4, 3)[s.q]); n = len(Q); B = s.B; s.pts += Q; w = F(width); a, b = s._strip(kind); fr = []; side0 = None
@@ -182,25 +182,25 @@ def shoulder(H, q):
     end = lambda t: lerp(-.30, -.13, smooth(2.9, 2.1, abs(t))) if abs(t) > 1.9 else lerp(-.13, -.20, smooth(1.6, 1.05, abs(t)))
     H.curtain(end, .046, front=table([(-.40, .98), (-.15, 1.01), (.12, 1.10), (.30, 1.10), (.46, .98), (.7, .90)]), close=.45)
     c = int(17 * m)
-    for lift, tn, sh, w, fine in ((.004, .90, 0, .135, False), (.012, 1.0, .5, .115, True)):     # two layers from the parting; behind it everything starts at the crown and crosses the middle
+    for lift, tn, sh, w, fine in ((.003, .92, 0, .135, False), (.009, 1.0, .5, .115, True)):     # two layers from the parting; behind it everything starts at the crown and crosses the middle
         for sd in (1, -1):
             for i in range(c):
-                k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); root = H.parting(px * (1 - smooth(.45, .85, k)) + sd * .004, lerp(.262, -.17, k ** .9)); t1 = sd * lerp(1.00, 3.22, k ** .85)
-                P = H.over(root, (t1, .50), lift, sway=sd * .10 * (1 - k)); a = abs(t1); H.card(H.drop(P, end(min(a, 3.1)) + r.uniform(-.05, .03), .050 + lift, close=.45, curl=.035), wd(w), tone=tn * r.uniform(.93, 1.05), fine=fine)
+                k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); root = H.parting(px * (1 - smooth(.45, .85, k)) + sd * .004, lerp(.262, -.17, k ** .9)); t1 = sd * lerp(1.03, 3.22, k ** .85)
+                P = H.over(root, (t1, lerp(.67, .50, smooth(0, .22, k))), lift, sway=sd * .12 * (1 - k)); a = abs(t1); H.card(H.drop(P, end(min(a, 3.1)) + r.uniform(-.05, .03), .050 + lift, close=.45, curl=.035), wd(w), tone=tn * r.uniform(.93, 1.05), fine=fine)
     H.edge(ln, lambda t: (lerp(.85, .25, smooth(.5, .85, abs(t))) * (1 if math.sin(t) * .6 > px * .9 else -1), lerp(.30, -.25, smooth(.45, .90, abs(t))), lerp(-.1, -1, smooth(.45, .85, abs(t)))), a=.74, n=26)
 
 @style("side")
 def side(H, q):
     """Example of short hair: sides and back in long soft rows, the top combed over from a parting."""
     r = H.r; ln = hairline(burn=.48, back=.13); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.6, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .60, smooth(.6, 1, t)))
-    H.cap(ln, lambda t, ph: lerp(.050, .020, smooth(.70, 1.45, ph)) + .022 * gauss(ph - .80, .30) * smooth(1.3, .3, abs(wrap(t) + .25)) - .014 * smooth(.05, .5, math.sin(t) * ph) * smooth(2.4, 1.4, abs(wrap(t))) * smooth(1.6, .9, ph), round_=.36)
-    for y, c, l in ((.74, 18, .30), (.62, 20, .30), (.50, 18, .28), (.38, 15, .26), (.27, 12, .20)):
+    H.cap(ln, lambda t, ph: lerp(.050, .020, smooth(.70, 1.45, ph)) + .022 * gauss(ph - .80, .30) * smooth(1.3, .3, abs(wrap(t) + .25)) - .014 * smooth(.05, .5, math.sin(t) * ph) * smooth(2.4, 1.4, abs(wrap(t))) * smooth(1.6, .9, ph), round_=.36, tone=.90)
+    for y, c, l, w0 in ((.74, 18, .30, .115), (.62, 20, .30, .115), (.50, 20, .28, .115), (.39, 20, .26, .120), (.30, 19, .20, .120)):
         for i in range(int(c * m)):
             t = pi + lerp(-2.02, 2.02, (i + r.uniform(.25, .75)) / int(c * m)); a = abs(wrap(t)); y_ = y + r.uniform(-.03, .03)
             if y_ < ln(t) + .06: continue
-            H.card(H.lay((t, y_), (math.sin(t) * .1 + .16, -1, -.55 * smooth(2.4, 1.6, a)), l * r.uniform(.9, 1.1), (-.010, .006, -.004), 6, stop=lambda t: ln(t) + .015), w(.115), "short", r.uniform(.90, 1.02))
+            H.card(H.lay((t, y_), (math.sin(t) * .1 + .16, -1, -.55 * smooth(2.4, 1.6, a)), l * r.uniform(.9, 1.1), (-.010, .006, -.004), 6, stop=lambda t: ln(t) + .015), w(w0), "short", r.uniform(.90, 1.02))
     c = int([14, 8, 7, 5][q])
-    for lift, tn, sh in ((.004, .93, 0), (.012, 1.03, .5)):
+    for lift, tn, sh in ((.003, .94, 0), (.009, 1.02, .5)):
         for i in range(c):
             k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); z = lerp(.255, -.300, k); fr = 1 - smooth(0, .55, k)
             H.card(H.over(H.parting(px - .004, z), (-lerp(.96, 2.7, k), lerp(.68, .56, k) + r.uniform(-.03, .03)), lift, sway=.12 * fr, sink=.016), w(.130), "short", tn * r.uniform(.95, 1.04))
