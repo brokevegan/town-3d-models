@@ -233,7 +233,10 @@ def look(cells, path, w=330, h=360, cols=6, B=None):
         sc.render.filepath = os.path.join(OUT, "_v.png"); bpy.ops.render.render(write_still=True); pi_ = bpy.data.images.load(sc.render.filepath); buf = np.empty(w * h * 4, "f4"); pi_.pixels.foreach_get(buf); bpy.data.images.remove(pi_); r_, c_ = n // cols, n % cols; r_ = math.ceil(len(cells) / cols) - 1 - r_; S[r_ * h:(r_ + 1) * h, c_ * w:(c_ + 1) * w] = buf.reshape(h, w, 4)
     os.remove(os.path.join(OUT, "_v.png")); S[..., 3] = 1; o = bpy.data.images.new("o", S.shape[1], S.shape[0]); o.pixels.foreach_set(S.ravel()); o.filepath_raw = path; o.file_format = "JPEG"; o.save(); print("picture", os.path.basename(path), S.shape, flush=True)
 if __name__ == "__main__":
-    import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all"); ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(","); C = []
+    import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all")
+    if kind == "head":
+        import base; B = base.load(); H = Hair(B, 0); ln = hairline(); print("radius per t (rows) and ph .2 .4 ..."); [print(f"  t {t:.2f}", " ".join(f"{B.radius(t, ph):.3f}" for ph in np.arange(0, 2.5, .2)), "  hairline at ph %.2f" % B.ph_of(t, ln(t)), "ear top ph %.2f" % B.ph_of(t, .66)) for t in (0, .3, .6, .9, 1.2, 1.57, 1.9, 2.3, 2.7, pi)]; print({k: np.round(v, 3).tolist() for k, v in B.mark.items()}, B.SC, "around neck", [round(H.around(t, 0), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .2), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .4), 3) for t in (1, 1.5, 2, 2.6, 3.1)]); sys.exit(0)
+    ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(","); C = []
     for i, s in enumerate(ids):
         w, t = wh[i % len(wh)], ti[i % len(ti)]
         if kind == "all": C += [(s, 0, w, t, 0, 4), (s, 0, w, t, 38, 8), (s, 0, w, t, 90, 4), (s, 0, w, t, 145, 12), (s, 0, w, t, 180, 8), (s, 0, w, t, 20, 40)]
