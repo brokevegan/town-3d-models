@@ -11,7 +11,7 @@
  {
   "pair": "hat:beanie on the skull",
   "what": "ear through the hat",
-  "worst": -0.0568,
+  "worst": -0.0567,
   "failed": false,
   "where": "old woman, oval",
   "failures": 0,
@@ -20,27 +20,27 @@
  {
   "pair": "hat:beanie on the skull",
   "what": "gap at the rim (median)",
-  "worst": 0.06,
+  "worst": 0.061,
   "failed": false,
-  "where": "boy, thin",
+  "where": "heavy man, long",
   "failures": 0,
   "heads": 108
  },
  {
   "pair": "style:shoulder on the skull",
   "what": "under layer in the skin (share)",
-  "worst": 0.1263,
+  "worst": 0.0253,
   "failed": true,
-  "where": "heavy man, oval",
-  "failures": 40,
+  "where": "heavy man, jowl",
+  "failures": 6,
   "heads": 108
  },
  {
   "pair": "style:shoulder on the skull",
   "what": "stands off (top tenth)",
-  "worst": 0.0301,
+  "worst": 0.0355,
   "failed": false,
-  "where": "boy, jowl",
+  "where": "old man, diamond",
   "failures": 0,
   "heads": 108
  },
@@ -49,25 +49,25 @@
   "what": "hair through the hat (share)",
   "worst": 0.0015,
   "failed": false,
-  "where": "old woman, heart",
+  "where": "old woman, square",
   "failures": 0,
   "heads": 108
  },
  {
   "pair": "style:side on the skull",
   "what": "under layer in the skin (share)",
-  "worst": 0.1465,
+  "worst": 0.0354,
   "failed": true,
-  "where": "old man, wide",
-  "failures": 57,
+  "where": "heavy man, jowl",
+  "failures": 20,
   "heads": 108
  },
  {
   "pair": "style:side on the skull",
   "what": "stands off (top tenth)",
-  "worst": 0.0286,
+  "worst": 0.0346,
   "failed": false,
-  "where": "man, diamond",
+  "where": "heavy man, diamond",
   "failures": 0,
   "heads": 108
  },

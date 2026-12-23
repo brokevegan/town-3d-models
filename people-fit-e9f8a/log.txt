@@ -11,30 +11,30 @@ checked slim woman
    why mean glasses:round -0.005 at [0.06, 5.65, 0.44] | -0.004 at [-0.06, 5.65, 0.44] | -0.003 at [-0.02, 5.53, 0.45] | -0.003 at [0.02, 5.53, 0.45]
    why mean style:shoulder -0.015 at [0.23, 5.5, -0.09] | -0.015 at [-0.23, 5.5, -0.09] | 0.005 at [0.16, 5.88, 0.33] | 0.005 at [0.28, 5.66, -0.04]
    why mean style:side -0.015 at [0.23, 5.5, -0.09] | -0.015 at [-0.23, 5.5, -0.09] | 0.003 at [0.16, 5.88, 0.33] | 0.005 at [0.28, 5.66, -0.04]
-   why man hat:beanie 0.046 at [0.0, 5.81, -0.32] | 0.046 at [0.0, 5.81, -0.32] | 0.048 at [0.0, 5.81, -0.32] | 0.048 at [0.0, 5.81, -0.32]
+   why man hat:beanie 0.048 at [-0.34, 5.98, 0.23] | 0.048 at [0.34, 5.98, 0.23] | 0.050 at [-0.34, 5.98, 0.23] | 0.050 at [0.34, 5.98, 0.23]
    why man glasses:round -0.012 at [-0.1, 5.95, 0.51] | -0.006 at [0.1, 5.95, 0.52] | -0.005 at [0.06, 5.94, 0.51] | -0.005 at [-0.14, 5.95, 0.51]
-   why man style:shoulder -0.180 at [0.0, 5.58, -0.12] | -0.046 at [0.15, 5.69, -0.06] | -0.046 at [-0.15, 5.69, -0.06] | -0.026 at [0.24, 5.79, -0.05]
-   why man style:side -0.161 at [0.0, 5.6, -0.12] | -0.077 at [0.11, 5.66, -0.09] | -0.077 at [-0.11, 5.66, -0.09] | -0.036 at [0.16, 5.7, -0.06]
-   why old woman hat:beanie 0.042 at [-0.0, 5.28, -0.25] | 0.042 at [-0.0, 5.28, -0.25] | 0.043 at [-0.0, 5.28, -0.25] | 0.043 at [-0.0, 5.28, -0.25]
+   why man style:shoulder 0.004 at [0.16, 6.17, 0.4] | 0.004 at [-0.29, 5.96, 0.01] | 0.004 at [0.29, 5.96, 0.01] | 0.005 at [-0.09, 6.18, 0.44]
+   why man style:side 0.001 at [0.16, 6.17, 0.4] | 0.004 at [-0.29, 5.96, 0.01] | 0.004 at [0.29, 5.96, 0.01] | 0.005 at [-0.09, 6.18, 0.44]
+   why old woman hat:beanie 0.044 at [-0.0, 5.28, -0.25] | 0.044 at [-0.0, 5.28, -0.25] | 0.045 at [-0.0, 5.28, -0.25] | 0.045 at [-0.0, 5.28, -0.25]
    why old woman glasses:round -0.007 at [-0.05, 5.42, 0.48] | -0.007 at [0.05, 5.42, 0.48] | -0.005 at [0.02, 5.31, 0.48] | -0.005 at [0.09, 5.44, 0.47]
-   why old woman style:shoulder -0.035 at [-0.15, 5.19, -0.05] | -0.035 at [0.15, 5.19, -0.05] | -0.004 at [-0.22, 5.28, -0.03] | -0.004 at [0.22, 5.28, -0.03]
-   why old woman style:side -0.022 at [-0.15, 5.2, -0.06] | -0.022 at [0.15, 5.2, -0.06] | -0.004 at [-0.22, 5.28, -0.03] | -0.004 at [0.22, 5.28, -0.03]
+   why old woman style:shoulder 0.004 at [-0.08, 5.67, 0.4] | 0.006 at [0.15, 5.65, 0.37] | 0.006 at [-0.0, 5.65, 0.42] | 0.007 at [-0.29, 5.3, 0.2]
+   why old woman style:side 0.004 at [-0.08, 5.67, 0.4] | 0.004 at [0.15, 5.65, 0.37] | 0.005 at [-0.22, 5.61, 0.32] | 0.006 at [-0.0, 5.65, 0.42]
 
-108 heads, 3996 checks, 417 failures
+108 heads, 3996 checks, 346 failures
   hat on the skull         sinks in                       worst 0.000  (hat:beanie on the skull; woman, oval)  failures 0 of 108
   hat on the skull         ear through the hat            worst -0.057  (hat:beanie on the skull; old woman, oval)  failures 0 of 108
-  hat on the skull         gap at the rim (median)        worst 0.060  (hat:beanie on the skull; boy, thin)  failures 0 of 108
-  style on the skull       under layer in the skin (share) worst 0.146  (style:side on the skull; old man, wide)  failures 97 of 216
-  style on the skull       stands off (top tenth)         worst 0.030  (style:shoulder on the skull; boy, jowl)  failures 0 of 216
-  style under hat          hair through the hat (share)   worst 0.001  (style:shoulder under hat:beanie; old woman, heart)  failures 0 of 216
+  hat on the skull         gap at the rim (median)        worst 0.061  (hat:beanie on the skull; heavy man, long)  failures 0 of 108
+  style on the skull       under layer in the skin (share) worst 0.035  (style:side on the skull; heavy man, jowl)  failures 26 of 216
+  style on the skull       stands off (top tenth)         worst 0.035  (style:shoulder on the skull; old man, diamond)  failures 0 of 216
+  style under hat          hair through the hat (share)   worst 0.001  (style:shoulder under hat:beanie; old woman, square)  failures 0 of 216
   glasses on the face      frame sinks in                 worst 0.067  (glasses:round on the face; old woman, long, nose straight)  failures 317 of 1296
   glasses on the face      gap at the bridge              worst 0.001  (glasses:round on the face; boy, jowl, nose straight)  failures 0 of 1296
   glasses on the face      arm sinks into the head        worst 0.013  (glasses:round on the face; old woman, diamond)  failures 3 of 108
   glasses on the face      arm stands off (middle)        worst 0.026  (glasses:round on the face; boy, round)  failures 0 of 108
-  glasses on the face      gap at the ear                 worst 0.005  (glasses:round on the face; heavy man, diamond)  failures 0 of 108
+  glasses on the face      gap at the ear                 worst 0.004  (glasses:round on the face; heavy man, diamond)  failures 0 of 108
   glasses with hat         front inside the hat (share)   worst 0.000  (glasses:round with hat:beanie; woman, oval)  failures 0 of 108
-  FAILS style:shoulder on the skull | under layer in the skin (share) 0.126 | heavy man, oval | 40 heads
-  FAILS style:side on the skull | under layer in the skin (share) 0.146 | old man, wide | 57 heads
+  FAILS style:shoulder on the skull | under layer in the skin (share) 0.025 | heavy man, jowl | 6 heads
+  FAILS style:side on the skull | under layer in the skin (share) 0.035 | heavy man, jowl | 20 heads
   FAILS glasses:round on the face | frame sinks in 0.067 | old woman, long, nose straight | 317 heads
   FAILS glasses:round on the face | arm sinks into the head 0.013 | old woman, diamond | 3 heads
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
