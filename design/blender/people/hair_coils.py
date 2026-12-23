@@ -183,7 +183,9 @@ def mop(H, k, rad, long, thick, turn, wild=.55, stand=(.4, 1.4), kind="curly", f
     for t, ph, x in list(H.spots(k[q], .04, 1.03)) + [(t, H.E(t) * (.74 if i % 2 else .90), .74) for t, i in more]:
         a = abs(wrap(t)); low = smooth(.70, .98, x); side = 1.05 < a < 2.05; l = R_(r, *long) * lerp(1, .62, low) * (.75 if side and x > .7 else 1); rr = rad * R_(r, .85, 1.18) * lerp(1, .85, low); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -wild, wild)), l, (-rr * .5, rr * .6, rr * R_(r, *stand)), 6)
         if q == 0: H.curl(P, rr * .60, rr * thick, l / (turn * R_(r, .85, 1.15)), r.uniform(0, TAU), 1 if r.random() < .5 else -1, per=6, arc=3, tone=R_(r, .90, 1.10))
-        else: H.ringlet(P, rr * .85, rr * 1.25, l / (turn * 1.15), r.uniform(0, TAU), 1 if r.random() < .5 else -1, seg=4, tone=R_(r, .88, 1.14), tip=.45, out=.55)      # level 1: wide flat coils, so that enough of them cover the volume and make the outline
+        else:      # level 1: fat curls, open at the back (4 triangles a step), so that enough of them cover the volume and make the outline
+            n = 4; Q = spline(P, n + 1); fr = frames(Q, up=unit(Q[0] - H.B.SC)); hand = 1 if r.random() < .5 else -1; f0 = r.uniform(0, TAU); C = [Q[i] + (fr[i][2] * math.cos(f0 + hand * TAU * 1.05 * i / n) * .75 + fr[i][1] * math.sin(f0 + hand * TAU * 1.05 * i / n)) * rr * (.45 if i == 0 else .85) for i in range(n + 1)]
+            H.rope(C, lambda x: rr * .74 * lerp(.8, 1, smooth(0, .25, x)) * lerp(1, .32, smooth(.5, 1, x)), n, arc=3, open_=215, kind="straight", tone=R_(r, .86, 1.14), u=(.12, .88), v=(.10, .97), cap=False)
 def springs(H, places, rad, long, wide, seg=4, turns=1.4, sink=.010, tone=(.96, 1.16), fall=.012, wild=.45):
     """Single small coils that stand on the volume. places: (t, ph)"""
     r = H.r
@@ -194,7 +196,7 @@ CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp
 def curly(H, q, id):
     """A mop of loose corkscrew curls that fall from the crown to all sides and into the forehead; ears free."""
     b = H.lobes(40, 4); H.shell(CURLY["line"], CURLY["lift"], n=(16, 10), ov=CURLY["ov"], bump=lambda d: .035 * b(d), kind="curly", tone=.80, tile=.10, u=(.26, .74)); H.smooth_normals(.3); H.roots(.05, .15, .75)
-    mop(H, (49, 60), .052, (.20, .30), .74, .165, front=(11, 9))
+    mop(H, (49, 40), .052, (.20, .30), .74, .165, front=(11, 9))
 
 # ---------- small coils ----------
 def ball_lift(H, c, ax, least=.05, n=2.0):
