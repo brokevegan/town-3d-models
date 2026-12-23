@@ -1,5 +1,5 @@
-  baeckerei        triangles near/middle/far [[20981, 4075, 807], [23207, 4640, 1166], [25739, 5318, 1426]]  near 188 KB, rest 70 KB, height 2.878, 3 s
-index: 31 models, 74 KB; middle and far 70 KB, near 188 KB
+  baeckerei        triangles near/middle/far [[21265, 4113, 807], [23491, 4678, 1166], [26055, 5364, 1426]]  near 190 KB, rest 71 KB, height 2.878, 3 s
+index: 31 models, 74 KB; middle and far 70 KB, near 190 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
