@@ -556,7 +556,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
             p = m.v[i]
             if p[2] > .05 and abs(p[0]) < .36 and up(2.75) < p[1] < up(4.40):
                 b = B.near(p, SKIN)[1]; d = float(np.dot(N[i], b))
-                if -.35 < d < .42: N[i] = unit(N[i] - b * d) * .89 + b * .455
+                if -.5 < d < .60: N[i] = unit(N[i] - b * d) * .78 + b * .625
     if q < 2: unseen(m, B)
     m.a = [(a, t if t in (RIB, EVEN) else 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
     m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees: a quarter less to download
@@ -1222,7 +1222,7 @@ def look(B, name, ids, opt):
                 if bare_ and x == n: k_ = [i for i, (f, t) in enumerate(zip(m.f, m.a)) if not (t[0] == "skin" and all(abs(m.v[j][0]) > .7 for j in f))]; m.f = [m.f[i] for i in k_]; m.a = [m.a[i] for i in k_]; sk_ = {j for f, t in zip(m.f, m.a) if t[0] == "skin" for j in f}; vis = sorted({j for f in b.f for j in f if 4.2 < b.v[j][1] < 5.3}); kd = KDTree(len(vis)); [kd.insert(Vector(b.v[j]), j) for j in vis]; kd.balance(); BN = B.as_mesh().orient().normals(); near_ = {i: kd.find(Vector(m.v[i])) for i in sk_}; m.v = [v - BN[near_[i][1]] * min(.08, max(0, float(np.dot(v - b.v[near_[i][1]], BN[near_[i][1]])) + .014)) if i in sk_ and near_[i][2] < .15 else v for i, v in enumerate(m.v)]      # bareArms() and fitted(join) of figure.js
                 if not m.f: continue
                 if q < 2 and x.split(":")[0] in ("top", "bottom") and any(y.startswith("jacket:") for y in ps): m.v = beneath(m, kw.get('normals'), [get(y) for y in ps if y.startswith("jacket:")], .028 if x[:4] == "top:" else 0)
-                if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m0.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
+                if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = kw.get("normals"); N_ = m0.normals() if N_ is None or len(N_) != len(m.v) else N_; m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
                 nn = kw.get("normals"); nn = m0.normals() if nn is None or len(nn) != len(m.v) else nn; obs.append(draw(V_(m.v, m.w), m, cols, dict(kw, turned=Tn(nn, m.w)), pt if x == n else None))
             hd = V_(np.array([B.SC]), [W(head=1)])[0]; tall = hd[1] if spec.split("@")[0] != "sit" else hd[1] + 1.2; tgt = V3(hd[0] * .6, hd[1] - tall * (1 - cy), 0)
             for tr in turns:
