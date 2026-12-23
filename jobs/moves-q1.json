@@ -1,0 +1,29 @@
+{
+ "id": "1798034955",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "greet,nod,bigwave,highfive,cheer,thumbs,think,point",
+  "n=10",
+  "who=kid,old",
+  "turn=25",
+  "cw=3.6",
+  "ch=8.4",
+  "from=0.08",
+  "to=.8",
+  "out=g4",
+  "px=150",
+  "/",
+  "look",
+  "sit_down,sit,stand_up",
+  "n=10",
+  "who=woman,heavy",
+  "turn=60",
+  "cw=3.8",
+  "out=s4",
+  "px=165",
+  "/",
+  "check",
+  "sit_down,stand_up"
+ ]
+}
