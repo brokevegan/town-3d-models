@@ -193,7 +193,7 @@ HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written
     "side": ("R", lambda t: (_side(t), None), "fist", None),
     "front": ("LR", lambda t: (_front(t), _front(t)), "flat", None),
     "one": ("R", lambda t: (_one(t), None), "fist", None),
-    "glass": ("R", lambda t: (reach((.38, -.80 + s_(t), .66), (.10, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
+    "glass": ("R", lambda t: (reach((.54, -.80 + s_(t), .58), (.24, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
     "narrow": ("LR", lambda t: (_near(t), _near(t)), "flat", None),
     "neck": ("R", lambda t: (reach((.36, -.90 + s_(t), .70), (.05, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
     "flat": ("R", lambda t: (reach((.36, -.82 + s_(t), .52), (.20, .02, 1), (1, 0, -.2), "flat", (.45, -.8, -.6)), None), "flat", None),
