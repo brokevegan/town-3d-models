@@ -6,22 +6,28 @@ def clip(name, dur, loop=True, fps=24, **meta):
     return deco
 S1 = lambda t, k=1, ph=0.0: sin(tau * (k * t + ph))
 
-def hang(sw=0.0, ab=.12, flex=.30, inw=.2, wrist=(.10, 0, 0), curl=(.34, .40, .25), clav=(0, 0)):
-    at, pole = fk_arm(sw, ab, flex, inw); return dict(at=at, pole=pole, wrist=wrist, curl=curl, clav=clav)
+def hang(sw=0.0, ab=.075, flex=.20, inw=.34, wrist=(.10, 0, 0), curl=(.34, .40, .25), clav=(0, 0)):
+    """An arm hanging down: swing forwards, out from the body, bend of the elbow. The shoulders hang too (clav 0 = relaxed)."""
+    at, pole = fk_arm(sw, ab, flex, inw); return dict(at=at, pole=pole, wrist=wrist, curl=curl, clav=(clav[0] - .13, clav[1]))
 def feet(l=(0, 0, 0), r=(0, 0, 0), yl=.16, yr=.16): return dict(footL=dict(at=l, yaw=yl), footR=dict(at=r, yaw=yr))
+def stand(x, z, turn, foot, leg="L", k=.9975):
+    """Where the hips have to be so that the standing leg is straight (k = 1 would be stretched out completely): (x, height, z)."""
+    m = 1 if leg == "L" else -1; o = eul(turn) @ ((J["leg" + leg] - J["hips"])); a = np.array(foot["at"], float) * V3(m, 1, 1) + J["foot" + leg]; d = a - (J["hips"] + V3(x, 0, z) + o); n = (np.linalg.norm(LU) + np.linalg.norm(LF)) * k
+    return (x, a[1] + math.sqrt(n * n - d[0] ** 2 - d[2] ** 2) - o[1] - J["hips"][1], z)
 
 # ---------- standing ----------
 @clip("idle", 5.0, fps=12)
 def idle(t):
-    """Example of a quiet clip: weight on one leg and slowly over to the other; hips lead, chest, arms and head follow later."""
-    br = S1(t, 2); sh = S1(t, 1); lag = S1(t, 1, -.08); lg2 = S1(t, 1, -.14); lb = S1(t, 2, -.07)
-    return dict(hips=(.045 + .055 * sh, -.050 + .008 * br, .01), hipsR=(-.075, .05 + .03 * sh, .035 + .025 * sh), spine=(.075 - .010 * br, -.03 - .02 * sh, -.030 - .018 * sh), chest=(-.015 - .020 * br, -.02 - .02 * lag, -.018 - .020 * lag),
-                neck=(.08, .02 * lg2, .010 * lag), head=(-.05 + .012 * lb, .05 + .07 * lg2, .015 - .016 * lg2), tail=(.02 * lb, 0, .03 * lag),
-                armL=hang(-.03 + .03 * lg2, .145 - .012 * lb, .34 + .04 * lb, inw=.32, clav=(.018 * br, 0)), armR=hang(.02 - .025 * lg2, .135 - .012 * lb, .40 + .04 * lb, inw=.32, clav=(.018 * br, 0)), footL=dict(at=(.0, 0, -.05), yaw=.14), footR=dict(at=(.05, 0, .12), yaw=.30))
+    """Example of a quiet clip: upright, the weight on the left leg, the right one a little forward and loose; breath, chest, arms and head follow one another."""
+    br = S1(t, 2); sh = S1(t, 1); lag = S1(t, 1, -.08); lg2 = S1(t, 1, -.14); lb = S1(t, 2, -.07); fl, fr = dict(at=(-.075, 0, -.02), yaw=.13), dict(at=(-.02, 0, .15), yaw=.30)
+    turn = (-.030, .04 + .02 * sh, .050 + .008 * sh); h = stand(.070 + .012 * sh, .030, turn, fl)
+    return dict(hips=h, hipsR=turn, spine=(.020 - .008 * br, -.02 - .012 * sh, -.040 - .006 * sh), chest=(-.035 - .016 * br, -.015 - .015 * lag, -.028 - .010 * lag),
+                neck=(.075, .02 * lg2, .012 + .006 * lag), head=(-.030 + .010 * lb, .03 + .06 * lg2, .008 - .012 * lg2), tail=(.02 * lb, 0, .03 * lag),
+                armL=hang(-.02 + .02 * lg2, .085 - .006 * lb, .17 + .025 * lb, clav=(.014 * br, 0)), armR=hang(.03 - .02 * lg2, .070 - .006 * lb, .21 + .025 * lb, clav=(.014 * br, 0)), footL=fl, footR=fr)
 
 # ---------- walking and running ----------
 HEEL, BALL = V3(0, -.27, -.24), V3(0, -.245, .40)  # from the ankle joint
-def gait(t, v, T, stance=.62, lift=.34, width=-.135, y=-.165, bob=.055, ahead=.40, bobph=.0, yaw=.13, roll=.055, sway=.060, lean=.05, sw=.46, flex=(.34, .22), ab=.13, twist=.15, strike=-.36, push=.86, headb=.6, toe=.11, bounce=0, cl=0, arms=None, knee=0):
+def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.125, bob=.040, ahead=.42, bobph=.0, yaw=.13, roll=.050, sway=.050, lean=.035, sw=.42, flex=(.28, .18), ab=.085, twist=.13, strike=-.36, push=.86, headb=.6, toe=.11, bounce=0, cl=0, arms=None, knee=0):
     out = {}; travel = v * T
     def foot(ph):
         ph %= 1; z0 = travel * stance * ahead
@@ -46,10 +52,10 @@ def gait(t, v, T, stance=.62, lift=.34, width=-.135, y=-.165, bob=.055, ahead=.4
     out["tail"] = (.10 * cos(tau * 2 * (t - .22)) + .04, 0, .12 * sin(tau * (t - .10)))
     for s, sg in (("L", -1), ("R", 1)):
         a = sg * cos(tau * (t - .03)); el = sg * cos(tau * (t - .10)); wr = sg * cos(tau * (t - .16)) # shoulder, then elbow, then wrist
-        out["arm" + s] = hang(sw * a * (1 if a < 0 else .82) + .02, ab + .02 * abs(a), flex[0] + flex[1] * el, .28, wrist=(.12 - .16 * wr, 0, 0), curl=(.40, .46, .3), clav=(cl + .02 * mid, .10 * a))
+        out["arm" + s] = hang(sw * a * (1 if a < 0 else .82) + .02, ab + .02 * abs(a), flex[0] + flex[1] * el, .34, wrist=(.12 - .16 * wr, 0, 0), curl=(.40, .46, .3), clav=(cl + .02 * mid, .10 * a))
     if arms: out.update(arms(t))
     return out
-WALK_V, WALK_T = 4.4, 1.04
+WALK_V, WALK_T = 4.42, 1.12      # 1.79 steps a second; one cycle is two steps
 @clip("walk", WALK_T, fps=30, v=WALK_V)
 def walk(t):
     """Example of a moving clip: v is the speed in body units per second at which the feet stand still on the ground."""

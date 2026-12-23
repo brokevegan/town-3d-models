@@ -212,15 +212,20 @@ class Smile:
             U, L_, m, hw = s.lids(k); q = (x - m) / hw; e = L_(x); d = e - y; w = np.sqrt(np.clip(1.10 - q * q, 0, 1)) * np.where(d < 0, np.exp(-(d / .008) ** 2), np.exp(-(d / .040) ** 2)) * (np.abs(x - m) < hw * 1.1) * (X0[:, 2] > .15) * ~s.fix; D[:, 1] += lid * w; D = s.off_ball(D, k)
         return D
     def shut(s):
-        """Both eyes closed into soft arcs, as in a hearty laugh: the cheeks push the lower lids up to meet the upper ones."""
-        x, y = X0[:, 0], X0[:, 1]; D = np.zeros_like(X0); sk = np.array(sorted(NET.nb))
+        """Both eyes closed into soft arcs, as in a hearty laugh. The upper lid lies over the lower one, both on one smooth dome, so that no fold and no gap shows."""
+        x, y = X0[:, 0], X0[:, 1]; D = np.zeros_like(X0); sk = np.array(sorted(NET.nb)); ss = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1))
         for k in range(2):
-            U, L_, m, hw = s.lids(k); c = NET.eye_c[k]; R = np.ptp(X0[NET.balls[k]][:, 0]) / 2; cy = (U(m - hw) + U(m + hw)) / 2; i = sk[(np.abs(x[sk] - m) < hw * 1.55) & (np.abs(y[sk] - cy) < .13) & (X0[sk, 2] > c[2])]
-            q = (x[i] - m) / hw; arc = cy + .005 - .015 * np.minimum(q * q, 1.5); eu, el = U(x[i]), L_(x[i]); side = np.clip((1.5 - np.abs(q)) / .45, 0, 1); side = side * side * (3 - 2 * side); v = X0[i] - c; d0 = np.linalg.norm(v, axis=1); front = (NET.N[i] * v).sum(axis=1) / d0 > .45; up = y[i] > (eu + el) / 2
-            d = np.where(up, y[i] - eu, el - y[i]); f = np.where(d < 0, 1, np.exp(-(d / np.where(up, .040, .055)) ** 2)) * side; ny = y[i] + f * np.where(up, arc - .0012 - eu, arc + .0012 - el);
-            w = v.copy(); w[:, 1] = ny - c[1]; rad_ = np.where(front, np.maximum(d0, R * np.where(up, 1.10, 1.06)), d0); z2 = rad_ ** 2 - w[:, 0] ** 2 - w[:, 1] ** 2; w[:, 2] = np.where((z2 > 0) & (np.abs(q) < 1.05), lerp(w[:, 2], np.sqrt(np.maximum(z2, 0)), f), w[:, 2])      # the lid keeps its distance from the ball
-            hid_ = (~front) & (d0 < R * 1.14) & (np.abs(q) < 1.12); rh = R * (.97 + .075 * np.clip((np.abs(q) - .72) / .2, 0, 1)); t = np.column_stack([w[:, 0], arc - c[1], np.sqrt(np.maximum(rh ** 2 - w[:, 0] ** 2 - (arc - c[1]) ** 2, 1e-6))]); w[hid_] = t[hid_]; D[i] = c + w - X0[i]      # the inner side of the lids lies out of sight
-            g = [j for j in NET.lash if (X0[j, 0] > 0) == (m > 0)]; e = U(x[g]); ar = cy + .005 - .015 * np.minimum(((x[g] - m) / hw) ** 2, 1.5); D[g, 1] = ar - np.clip(.6 * (y[g] - e), -.002, .0055) - y[g]; h = X0[g] + D[g] - c; h2 = (R * 1.16) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; D[g, 2] = np.where(h2 > 0, np.maximum(0, np.sqrt(np.maximum(h2, 0)) - h[:, 2]), 0)
+            U, L_, m, hw = s.lids(k); c = NET.eye_c[k]; R = np.ptp(X0[NET.balls[k]][:, 0]) / 2; cy = (U(m - hw) + U(m + hw)) / 2; arc = lambda q: cy + .012 - .022 * np.minimum(q * q, 1.6)
+            i = sk[(np.abs(x[sk] - m) < hw * 1.75) & (np.abs(y[sk] - cy) < .15) & (X0[sk, 2] > c[2] - .01)]; q = (x[i] - m) / hw; a = arc(q); eu, el = U(x[i]), L_(x[i]); v = X0[i] - c; d0 = np.linalg.norm(v, axis=1)
+            inner = ((NET.N[i] * v).sum(axis=1) / d0 < .45) & (d0 < R * 1.14) & (np.abs(q) < 1.15); up = y[i] > (eu + el) / 2; side = ss((1.65 - np.abs(q)) / .60); d = np.maximum(np.where(up, y[i] - eu, el - y[i]), 0)
+            f = np.exp(-(d / np.where(up, .052, .058)) ** 2) * side; w = v.copy(); w[:, 1] = y[i] + f * np.where(up, a - .005 - eu, a + .008 - el) - c[1]
+            r = np.where(up, lerp(R * 1.115, np.maximum(d0, R * 1.115), ss(d / .060)), lerp(R * 1.045, np.maximum(d0, R * 1.045), ss(d / .050))); z2 = r ** 2 - w[:, 0] ** 2 - w[:, 1] ** 2; g = f * ss((1.12 - np.abs(q)) / .40); w[:, 2] = np.where(z2 > 0, lerp(w[:, 2], np.sqrt(np.maximum(z2, 0)), g), w[:, 2])
+            rh = R * 1.005; w[inner] = np.column_stack([w[inner, 0], (a + .004 - c[1])[inner], np.sqrt(np.maximum(rh ** 2 - w[inner, 0] ** 2 - (a - c[1])[inner] ** 2, 1e-6))]); Y = X0.copy(); Y[i] = c + w
+            soft = np.zeros(NET.n); soft[i] = side * np.where(inner, 0, ss((d - .003) / .012)); live = [n for n, t in zip(i, inner) if not t and soft[n] > 0]; hid = set(i[inner]); nb = {n: np.array([b for b in NET.nb[n] if b not in hid]) for n in live}      # iron out the old fold of the lid
+            for _ in range(10):
+                A = {n: Y[nb[n]].mean(axis=0) for n in live if len(nb[n])}
+                for n, b in A.items(): Y[n] += (b - Y[n]) * .5 * soft[n]
+            D[i] = Y[i] - X0[i]; g = [n for n in NET.lash if (x[n] > 0) == (m > 0)]; e = U(x[g]); q = np.clip((x[g] - m) / hw, -1.04, 1.04); h = np.column_stack([m + q * hw, arc(q) - .006 + np.clip(.9 * (y[g] - e), -.003, .0065) * (1 - .55 * np.abs(q) ** 3), X0[g, 2]]) - c; z2 = (R * 1.135) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; h[:, 2] = np.where(z2 > 0, np.sqrt(np.maximum(z2, 0)), h[:, 2]); D[g] = c + h - X0[g]
         return D
     def make(s, name):
         if name in s.done: return s.done[name]
