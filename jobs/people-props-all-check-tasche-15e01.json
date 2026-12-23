@@ -1,0 +1,24 @@
+{
+ "id": "1798008620",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "check",
+  "tasche",
+  "karotte",
+  "ei",
+  "weizen",
+  "hafer",
+  "basket",
+  "paintbucket",
+  "wateringcan",
+  "saw",
+  "brush",
+  "picknickkorb",
+  "breadbag",
+  "feedbucket",
+  "brennholz",
+  "erdbeere",
+  "sonnenblume",
+  "fishingrod"
+ ]
+}
