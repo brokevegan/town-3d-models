@@ -1,0 +1,15 @@
+{
+ "id": "1798057817",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k8",
+  "tee,shirt,polo",
+  "views=heavy/200/idle@0.1,heavy/180/idle@0.1",
+  "near=torso",
+  "size=2.2",
+  "per=3",
+  "hair=0",
+  "pattern=stripes",
+  "pc=ffd23f"
+ ]
+}
