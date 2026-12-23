@@ -1,0 +1,15 @@
+{
+ "id": "1798045538",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "mm3",
+  "all",
+  "who=old,child",
+  "turn=0,90",
+  "q=0",
+  "near=body",
+  "size=.8",
+  "with=bottom:trousers",
+  "pose=idle@0"
+ ]
+}
