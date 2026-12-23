@@ -1,0 +1,21 @@
+{
+ "id": "1798044263",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "wave,highfive,thumbs,point,clap,cheer",
+  "n=10",
+  "who=man",
+  "turn=0",
+  "px=160",
+  "out=d3",
+  "/",
+  "look",
+  "thumbs,point,highfive,cheer",
+  "n=10",
+  "who=woman",
+  "turn=180",
+  "px=160",
+  "out=d4"
+ ]
+}
