@@ -1,0 +1,6 @@
+total 16899
+called by the model: [('ball', 6328), ('tube', 2826), ('-', 2810), ('lathe', 1113), ('bar', 680), ('spray', 640), ('crate', 640), ('box', 620), ('tufts', 344), ('rock', 216), ('mesh', 198), ('ridgetiles', 144), ('slope', 128), ('sign', 106), ('plant', 72), ('disc', 34)]
+made by: [('ball', 6328), ('tube', 2826), ('-', 2810), ('bar', 1948), ('lathe', 1079), ('spray', 640), ('plant', 416), ('mesh', 414), ('ridgetiles', 144), ('slope', 128), ('heap', 96), ('disc', 68)]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
