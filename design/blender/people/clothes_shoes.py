@@ -178,6 +178,9 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
+        if k[0] is None and q == 0: k = next((z for z in (sk.ray_cast(Vector(c + unit(d + V3(u, 0, -u))), Vector(unit(d + V3(u, 0, -u)) * -1), 1.0) for u in (.004, -.004, .012)) if z[0] is not None), k)      # (a ray that slips through between two faces)
+        if h is None and q == 0: h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(unit(d + V3(u, 0, -u))), .60) for t in tr for u in (.004, -.004, .012)) if x[0] is not None), default=None); print(f"  under: {V3(*p).round(3)} no trousers there: {h}")
+        if h is None or k[0] is None: print(f"  under: left out {V3(*p).round(3)} level {q}: trousers {h}, skin {k[3]}") if q == 0 and p[1] > .5 else None
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide, more = {}, {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
