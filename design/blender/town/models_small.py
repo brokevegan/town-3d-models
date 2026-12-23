@@ -518,14 +518,14 @@ def feld_sonnenblume(k):
                     k.tube([at_(0), at_(.55), at_(1)], [.0115, .0095, .0075], "#7D9150", 4 if k.near else 3, "plaster", keep=True, wind=None); a = r.uniform(0, 3); f = .62 if lv == 3 else .40; c = tint("#F2FDC0", r.uniform(.90, 1.10))
                     for q in range(2): stand(k, "sunflower", x, z, hh * f * 1.40, hh * f, a + 1.57 * q, (0, 0), c, y, 1, (.40, .85), (0, .04, 1, cut), (0, .3))
                     if not k.near: stand(k, "sunflower", x, z, hh * f * 1.5, hh * f, a + .8, (0, 0), c, y + hh * f * .85, 1, (.65, 1), (0, .04, 1, cut), (.2, .5))
-                m = {2: 4, 3: 4, 4: 5}[lv] if k.near else (3 if lv == 2 else 0); a0 = r.uniform(0, 6)
+                m = {2: 4, 3: 3, 4: 5}[lv] if k.near else (3 if lv == 2 else 0); a0 = r.uniform(0, 6)
                 for q in range(m):
                     t = (.50 if lv == 3 else .34) + (.38 if lv == 3 else .52) * q / max(1, m - 1) if lv > 2 else .5 + .1 * q; a = a0 + q * 2.4; s = ((.225 - .11 * max(0, t - .3)) if lv > 2 else .085) * r.uniform(.88, 1.15) * (1 if k.near else 1.4); p = at_(t); leaf3(k, p if lv > 2 else (x, y + .02 + .012 * q, z), (math.sin(a), r.uniform(.05, .40) if lv > 2 else .7, math.cos(a)), s, s * .74, ("sun", "broad", "sun")[q % 3], r.uniform(.30, .62) if lv > 2 else .8, .16, tint("#E2F0B4", r.uniform(.88, 1.12)), (.5, 1), (.1, .55), 3, (.22, .96, .82, 0) if k.near else None)
                 back = lv == 4 and i % 7 == 3; yaw = .30 + r.uniform(-.55, .55) + (2.2 if back else 0); n_ = (math.sin(yaw), r.uniform(-.34, .12), math.cos(yaw)); c = add(at_(1), (n_[0] * .030, .004, n_[2] * .030))
                 if lv == 4: flowerface(k, c, n_, r.uniform(.068, .098), petal=("#FFFFFF", r.uniform(.92, 1.10)))
                 if lv == 3:      # the bud: green leaves folded round a first glimpse of yellow
-                    b0 = at_(1); k.ball(.032, "#8DA24C", b0[0], b0[1] + .010, b0[2], sy=.72, seg=6, surf="plaster", keep=True); k.ball(.026, "#D0B23C", b0[0], b0[1] + .024, b0[2], sy=.72, seg=5, surf="plaster", keep=True)
-                    if k.near: [leaf3(k, add(b0, (0, .002, 0)), (math.sin(b), .42, math.cos(b)), .062, .044, "light", -.95, .35, tint("#DCEBA4", 1 + .12 * (q % 2)), (.6, 1), (.4, .5), 2, (.5, 1, 0)) for q, b in enumerate(6.2832 * v / 5 + i for v in range(5))]
+                    b0 = at_(1); k.ball(.032, "#8DA24C", b0[0], b0[1] + .010, b0[2], sy=.72, seg=5 if k.near else 4, surf="plaster", keep=True); (k.ball(.025, "#D0B23C", b0[0], b0[1] + .026, b0[2], sy=.72, seg=4, surf="plaster", keep=True) if k.near else None)
+                    if k.near: [leaf3(k, add(b0, (0, .002, 0)), (math.sin(b), .42, math.cos(b)), .062, .044, "light", -.95, .35, tint("#DCEBA4", 1 + .12 * (q % 2)), (.6, 1), (.4, .5), 2, (.5, 1, 0)) for q, b in enumerate(6.2832 * v / 4 + i for v in range(4))]
     with k.level(4):       # seeds are gathered in a basket; one ripe head lies beside it
         basket(k, -.58, .87, .085, .075, .4)
         if not k.far: k.disc(.070, "#8A7E74", -.58, .062, .87, 10, surf="gravel"); flowerface(k, (-.38, .030, .88), (.3, 1, .35), .080)
