@@ -1,0 +1,12 @@
+{
+ "id": "1798016596",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "f2",
+  "all",
+  "who=woman",
+  "turn=25,180",
+  "q=1",
+  "size=.85"
+ ]
+}
