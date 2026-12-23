@@ -1,0 +1,5 @@
+  himmelbett         14624 triangles, 11790 points, 2 parts, 11 colours, 67 KB, box [[-0.426, 0.0, -1.001], [0.675, 1.334, 0.34]], 5 + 1 s
+!! himmelbett: a piece should have 1,500 to 9,000 triangles
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
