@@ -294,13 +294,15 @@ def real_tops(B, q):
     for n in BIB_TOPS:
         fn = _TOPS["file"].get("top:" + n)
         if not fn: continue
-        try: m = fn(B, q)[0]; k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm" and a[2] != "collar"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; T.append(m.bvh()); K.append(outer_points(m)); V_ = [i for i in {i for f in m.f for i in f} if 2.6 < dn(m.v[i][1]) < 3.6]; Z.append(([m.v[i] for i in V_], [m.w[i] for i in V_]))
+        try: m = fn(B, q)[0]; F = [f for f, a in zip(m.f, m.a) if a[2] != "collar" and not sleeve(m, f)]; k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm" and a[2] != "collar"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; T.append(m.bvh()); K.append(outer_points(m, F)); V_ = [i for i in {i for f in m.f for i in f} if 2.6 < dn(m.v[i][1]) < 3.6]; Z.append(([m.v[i] for i in V_], [m.w[i] for i in V_]))
         except Exception as e: print("bibs: top", n, "left out:", repr(e)[:120], flush=True)
     _TOPS[("moves", id(B), q)] = (np.array([v for z in Z for v in z[0]]), np.array([w for z in Z for w in z[1]])); _TOPS[(id(B), q)] = T; _TOPS[("points", id(B), q)] = np.vstack([k[0] for k in K]) if K else np.zeros((0, 3)); _TOPS[("bones", id(B), q)] = np.vstack([k[1] for k in K]) if K else np.zeros((0, len(BONES))); return T
-def outer_points(m):
+ARMS_ = [i for i, b in enumerate(BONES) if b[:3] == "arm" or b[:4] == "fore" or b[:4] == "hand"]
+def sleeve(m, f): return float(np.mean([m.w[i][ARMS_].sum() for i in f])) > .5      # by the bones, not by the name of the region: the cloth beside the bust is called "arm" as well
+def outer_points(m, F):
     """Corners, middles of edges and faces of a top between hem and armhole, and their bone weights."""
     P, w_ = [], []
-    for f in m.f:
+    for f in F:
         for L, src in ((P, m.v), (w_, m.w)): q = [np.asarray(src[i], float) for i in f]; L += q + [(q[i] + q[i - 1]) / 2 for i in range(len(q))] + [np.mean(q, axis=0)]
     if not P: return np.zeros((0, 3)), np.zeros((0, len(BONES)))
     P, k = np.unique(np.round(np.array(P), 4), axis=0, return_index=True); y = np.array([dn(v) for v in P[:, 1]]); ok = (y > 2.60) & (y < 4.25); return P[ok], np.array(w_)[k][ok]
@@ -646,7 +648,7 @@ def overalls(B, q):
     E = straps(m, B, q, (.60, 4.22), (.42, 4.03), w=.120)
     if q < 2:
         for (p, n), _, t, _ in E: buckle(m, B, p, n, t) if q == 0 else stud(m, p + n * .02, n, .045, B.weights(p, SKIN), "gold", "", 6)
-        patch(m, grid(lambda u, y: on.trunk(y - (.035 * (1 - abs(u) / .42) if y < 3.8 else 0), pi / 2 + u), np.linspace(-.42, .42, 5 if q == 0 else 3), (4.10, 3.93, 3.74) if q == 0 else (4.10, 3.72)), .012, tone=1.06)      # pocket on the bib
+        patch(m, grid(lambda u, y: on.trunk(y - (.035 * (1 - abs(u) / .42) if y < 3.8 else 0), pi / 2 + u), np.linspace(-.42, .42, 5 if q == 0 else 3), (4.10, 3.93, 3.74) if q == 0 else (4.10, 3.72)), .012 if q == 0 else .026, tone=1.06)      # pocket on the bib
         if q == 0:
             seat_pockets(m, on, q, C15(1, 2, 3), (3.20, 3.10, 3.00, 2.88))
             front_pockets(m, on, ((3.40, .66), (3.26, .72), (3.14, .88), (3.07, 1.10), (3.05, 1.34)), .030, 1.12, .009); seam(m, on, rows, .034, 1.09, .006, ends=(0, -4)); strip(m, [on.trunk(y, pi / 2) for y in (3.36, 3.2, 3.05, 2.92)], .016, tone=.82, h=.005); strip(m, [on.trunk(3.42, pi / 2 + a) for a in np.linspace(0, TAU, 25)], .050, tone=1.10, h=.014)
@@ -674,7 +676,7 @@ def pinafore(B, q):
     E = straps(m, B, q, (.44, 4.15), (.40, 4.13), w=.150, x=.300, cross=False)
     if q < 2:
         for (p, n), _, t, _ in E: button(m, p + n * .014 + t * .02, n, .050, B.weights(p, SKIN), "button", "") if q == 0 else stud(m, p + n * .018 + t * .02, n, .050, B.weights(p, SKIN), "button", "", 6)
-        for sg in (1, -1): patch(m, grid(lambda u, y: on.trunk(y - (.05 if y < 2.9 and u == .72 else 0), pi / 2 - sg * u), (.46, .72, .98), (3.10, 2.98, 2.80)) if q == 0 else grid(lambda u, y: on.trunk(y, pi / 2 - sg * u), (.46, .98), (3.10, 2.80)), .014, tone=1.07)
+        for sg in (1, -1): patch(m, grid(lambda u, y: on.trunk(y - (.05 if y < 2.9 and u == .72 else 0), pi / 2 - sg * u), (.46, .72, .98), (3.10, 2.98, 2.80)) if q == 0 else grid(lambda u, y: on.trunk(y, pi / 2 - sg * u), (.46, .98), (3.10, 2.80)), .014 if q == 0 else .034, tone=1.07)
     lining(m, B, q, w_); under_jackets(m); return finish(m, B, q, "skirt", hide=["hips", "thighA"], mats={"bottom": ["corduroy", .92]}, uv=plain_uv, on=on)
 
 # ---------- looking and checking (not part of the app) ----------
@@ -824,7 +826,7 @@ def under(B, want, opt):
                 for spec in poses:
                     V = posed(B, m.v, m.w, WHO[w][0], spec); t = BVHTree.FromPolygons([Vector(p) for p in V], F_)
                     for tn, x in X.items():
-                        ids = sorted({i for f, a in zip(x.f, x.a) if a[2][:3] != "arm" and a[2] != "collar" for i in f if dn(x.v[i][1]) < 4.7}); P, Wt = [x.v[i] for i in ids], [x.w[i] for i in ids]; Q, C = posed(B, P, Wt, WHO[w][0], spec), posed(B, [V3(p[0] * .4, p[1], .03) for p in P], Wt, WHO[w][0], spec)
+                        ids = sorted({i for f, a in zip(x.f, x.a) if a[2] != "collar" and not sleeve(x, f) for i in f if dn(x.v[i][1]) < 4.7}); P, Wt = [x.v[i] for i in ids], [x.w[i] for i in ids]; Q, C = posed(B, P, Wt, WHO[w][0], spec), posed(B, [V3(p[0] * .4, p[1], .03) for p in P], Wt, WHO[w][0], spec)
                         for p, wt_, a, c in zip(P, Wt, Q, C):
                             L = np.linalg.norm(a - c); d = (a - c) / max(L, 1e-6); h = t.ray_cast(Vector(c), Vector(d), L)
                             if h[0] is not None and L - h[3] > bad.get((tn, spec.split("@")[0]), (0,))[0]: k = int(np.argmin(np.linalg.norm(MV - p, axis=1))); say = lambda ww: " ".join(f"{BONES[b]}{ww[b]:.2f}" for b in np.argsort(-ww)[:4] if ww[b] > .02); bad[(tn, spec.split("@")[0])] = (round(float(L - h[3]), 3), w + " " + spec, [round(float(z), 2) for z in (p[0], dn(p[1]), p[2])], say(wt_), "bottom:", [round(float(z), 2) for z in (MV[k][0], dn(MV[k][1]), MV[k][2])], say(m.w[k]))
