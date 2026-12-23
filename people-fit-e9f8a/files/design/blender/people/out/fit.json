@@ -416,16 +416,16 @@
  {
   "pair": "hat:hardhat on the skull",
   "what": "ear through the hat",
-  "worst": -1.0,
+  "worst": -0.0452,
   "failed": false,
-  "where": "woman, oval",
+  "where": "old woman, round",
   "failures": 0,
   "heads": 108
  },
  {
   "pair": "hat:hardhat on the skull",
   "what": "gap at the rim (median)",
-  "worst": 0.0256,
+  "worst": 0.0419,
   "failed": false,
   "where": "boy, diamond",
   "failures": 0,
@@ -542,10 +542,10 @@
  {
   "pair": "hat:hijab on the skull",
   "what": "sinks in",
-  "worst": 0.0298,
-  "failed": true,
-  "where": "boy, jowl",
-  "failures": 64,
+  "worst": 0.0034,
+  "failed": false,
+  "where": "man, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -560,7 +560,7 @@
  {
   "pair": "hat:hijab on the skull",
   "what": "gap at the rim (median)",
-  "worst": 0.3417,
+  "worst": 0.3412,
   "failed": true,
   "where": "slim woman, thin",
   "failures": 108,
@@ -587,7 +587,7 @@
  {
   "pair": "hat:hood on the skull",
   "what": "gap at the rim (median)",
-  "worst": 0.3885,
+  "worst": 0.3789,
   "failed": true,
   "where": "heavy man, thin",
   "failures": 108,

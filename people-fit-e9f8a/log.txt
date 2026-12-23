@@ -23,12 +23,12 @@ checked slim woman
    why mean hat:kufi -0.000 at [-0.11, 5.89, 0.36] | 0.001 at [0.11, 5.89, 0.36] | 0.001 at [0.0, 5.88, 0.38] | 0.005 at [0.2, 5.89, 0.29]
    why mean hat:toque -0.002 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.21, 5.85, 0.29]
    why mean hat:baker -0.002 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.21, 5.85, 0.29]
-   why mean hat:hardhat 0.018 at [0.22, 5.87, 0.3] | 0.018 at [-0.22, 5.87, 0.3] | 0.018 at [-0.12, 5.88, 0.38] | 0.019 at [0.26, 5.83, 0.2]
+   why mean hat:hardhat 0.034 at [0.23, 5.87, 0.31] | 0.034 at [-0.23, 5.87, 0.31] | 0.034 at [-0.13, 5.89, 0.4] | 0.034 at [0.28, 5.83, 0.2]
    why mean hat:helmet -0.005 at [0.15, 5.17, 0.23] | -0.005 at [-0.15, 5.17, 0.23] | -0.002 at [-0.2, 5.22, 0.18] | -0.002 at [0.2, 5.22, 0.18]
    why mean hat:kerchief -0.002 at [-0.12, 5.86, 0.37] | -0.002 at [0.12, 5.86, 0.37] | 0.001 at [0.0, 5.85, 0.4] | 0.001 at [0.2, 5.85, 0.29]
    why mean hat:headwrap 0.005 at [-0.11, 5.94, 0.33] | 0.010 at [-0.0, 5.96, 0.34] | 0.014 at [0.12, 5.95, 0.33] | 0.015 at [-0.14, 5.79, 0.4]
    why mean hat:turban 0.022 at [-0.13, 5.93, 0.36] | 0.023 at [-0.23, 5.89, 0.27] | 0.029 at [0.0, 5.69, -0.35] | 0.029 at [0.0, 5.69, -0.35]
-   why mean hat:hijab -0.023 at [-0.16, 5.21, 0.17] | -0.005 at [-0.24, 5.36, 0.15] | -0.003 at [0.12, 5.16, 0.3] | -0.003 at [-0.12, 5.16, 0.3]
+   why mean hat:hijab 0.002 at [0.21, 5.23, 0.24] | 0.002 at [0.26, 5.64, 0.2] | 0.002 at [-0.26, 5.64, 0.2] | 0.002 at [-0.26, 5.49, 0.18]
    why mean hat:hood 0.002 at [-0.2, 5.21, 0.2] | 0.002 at [0.2, 5.21, 0.2] | 0.013 at [0.21, 5.2, 0.22] | 0.013 at [-0.21, 5.2, 0.22]
    why mean hat:party -0.002 at [0.13, 5.16, 0.23] | -0.001 at [-0.13, 5.16, 0.23] | 0.000 at [-0.25, 5.87, 0.13] | 0.002 at [-0.23, 5.25, 0.19]
    why mean hat:wizard -0.000 at [-0.12, 5.85, 0.38] | 0.000 at [0.12, 5.86, 0.38] | 0.002 at [0.0, 5.85, 0.4] | 0.005 at [0.21, 5.85, 0.3]
@@ -59,12 +59,12 @@ checked slim woman
    why man hat:kufi -0.001 at [0.12, 6.18, 0.44] | -0.000 at [-0.12, 6.18, 0.44] | 0.001 at [0.0, 6.17, 0.46] | 0.003 at [-0.21, 6.18, 0.36]
    why man hat:toque -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
    why man hat:baker -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
-   why man hat:hardhat 0.018 at [-0.22, 6.16, 0.37] | 0.018 at [0.22, 6.16, 0.37] | 0.018 at [-0.3, 6.04, -0.03] | 0.018 at [0.3, 6.04, -0.03]
+   why man hat:hardhat 0.034 at [-0.24, 6.17, 0.38] | 0.034 at [0.31, 6.04, -0.03] | 0.034 at [-0.31, 6.04, -0.03] | 0.034 at [0.24, 6.17, 0.38]
    why man hat:helmet 0.000 at [-0.23, 6.02, -0.14] | 0.000 at [0.23, 6.02, -0.14] | 0.001 at [-0.24, 6.13, 0.28] | 0.001 at [0.25, 6.13, 0.25]
    why man hat:kerchief -0.002 at [-0.12, 6.15, 0.45] | -0.001 at [0.12, 6.15, 0.45] | 0.001 at [0.0, 6.14, 0.48] | 0.001 at [0.21, 6.15, 0.37]
    why man hat:headwrap 0.006 at [-0.12, 6.23, 0.4] | 0.009 at [-0.0, 6.25, 0.42] | 0.013 at [0.12, 6.24, 0.41] | 0.014 at [-0.15, 6.08, 0.48]
    why man hat:turban 0.022 at [-0.24, 6.18, 0.34] | 0.023 at [-0.13, 6.22, 0.43] | 0.029 at [0.23, 6.06, -0.21] | 0.029 at [-0.23, 6.06, -0.21]
-   why man hat:hijab -0.018 at [-0.17, 5.46, 0.2] | -0.005 at [-0.25, 5.65, 0.19] | -0.001 at [-0.13, 5.43, 0.37] | -0.001 at [0.13, 5.43, 0.37]
+   why man hat:hijab 0.001 at [-0.27, 5.78, 0.23] | 0.001 at [0.27, 5.78, 0.23] | 0.002 at [0.22, 5.49, 0.29] | 0.002 at [0.15, 6.11, 0.45]
    why man hat:hood -0.001 at [-0.21, 5.48, 0.24] | -0.001 at [0.21, 5.48, 0.24] | 0.013 at [-0.22, 5.47, 0.27] | 0.013 at [0.22, 5.47, 0.27]
    why man hat:party 0.000 at [-0.24, 5.52, 0.24] | 0.001 at [-0.25, 6.16, 0.19] | 0.001 at [-0.27, 5.86, 0.23] | 0.002 at [0.24, 5.52, 0.24]
    why man hat:wizard 0.001 at [-0.12, 6.15, 0.45] | 0.001 at [0.12, 6.15, 0.45] | 0.003 at [0.0, 6.14, 0.48] | 0.005 at [-0.21, 6.14, 0.37]
@@ -95,12 +95,12 @@ checked slim woman
    why old woman hat:kufi -0.002 at [-0.11, 5.66, 0.4] | -0.000 at [-0.0, 5.64, 0.43] | 0.001 at [0.11, 5.66, 0.4] | 0.003 at [-0.19, 5.66, 0.33]
    why old woman hat:toque -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.62, 0.34]
    why old woman hat:baker -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.62, 0.34]
-   why old woman hat:hardhat 0.015 at [-0.21, 5.64, 0.34] | 0.015 at [-0.12, 5.64, 0.42] | 0.017 at [0.12, 5.65, 0.42] | 0.017 at [0.21, 5.64, 0.35]
+   why old woman hat:hardhat 0.030 at [-0.22, 5.64, 0.35] | 0.030 at [-0.12, 5.65, 0.44] | 0.032 at [0.12, 5.65, 0.44] | 0.032 at [0.22, 5.64, 0.35]
    why old woman hat:helmet 0.000 at [0.24, 5.6, 0.26] | 0.000 at [-0.25, 5.45, 0.23] | 0.000 at [0.25, 5.45, 0.23] | 0.001 at [-0.24, 5.6, 0.26]
    why old woman hat:kerchief -0.005 at [-0.11, 5.62, 0.41] | -0.004 at [0.11, 5.62, 0.41] | -0.001 at [-0.2, 5.62, 0.34] | -0.001 at [-0.0, 5.61, 0.44]
    why old woman hat:headwrap 0.002 at [-0.11, 5.71, 0.37] | 0.010 at [0.0, 5.72, 0.38] | 0.013 at [0.11, 5.72, 0.37] | 0.013 at [-0.0, 5.57, 0.47]
    why old woman hat:turban 0.019 at [-0.12, 5.69, 0.4] | 0.022 at [-0.22, 5.66, 0.32] | 0.028 at [-0.0, 5.46, -0.27] | 0.028 at [-0.0, 5.46, -0.27]
-   why old woman hat:hijab -0.011 at [-0.16, 4.96, 0.19] | -0.007 at [0.11, 4.95, 0.33] | -0.007 at [-0.11, 4.95, 0.33] | -0.005 at [-0.23, 5.13, 0.21]
+   why old woman hat:hijab 0.002 at [-0.0, 5.59, 0.45] | 0.002 at [-0.14, 5.58, 0.42] | 0.002 at [0.14, 5.58, 0.42] | 0.002 at [-0.25, 5.4, 0.25]
    why old woman hat:hood 0.004 at [0.2, 5.0, 0.25] | 0.004 at [-0.2, 5.0, 0.25] | 0.016 at [-0.21, 4.99, 0.28] | 0.016 at [0.21, 4.99, 0.28]
    why old woman hat:party 0.000 at [-0.25, 5.63, 0.18] | 0.001 at [-0.26, 5.33, 0.23] | 0.003 at [0.25, 5.64, 0.18] | 0.003 at [-0.26, 5.49, 0.21]
    why old woman hat:wizard -0.002 at [-0.11, 5.62, 0.42] | -0.002 at [0.11, 5.62, 0.42] | 0.001 at [-0.0, 5.61, 0.44] | 0.003 at [-0.2, 5.62, 0.34]
@@ -131,12 +131,12 @@ checked slim woman
    why heavy man hat:kufi -0.001 at [0.12, 6.23, 0.47] | -0.001 at [-0.12, 6.23, 0.47] | 0.001 at [0.0, 6.22, 0.5] | 0.003 at [-0.21, 6.23, 0.39]
    why heavy man hat:toque -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.19, 0.4]
    why heavy man hat:baker -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.19, 0.4]
-   why heavy man hat:hardhat 0.018 at [-0.22, 6.21, 0.41] | 0.018 at [0.22, 6.21, 0.41] | 0.018 at [-0.3, 6.09, 0.01] | 0.018 at [0.3, 6.09, 0.01]
+   why heavy man hat:hardhat 0.034 at [-0.24, 6.21, 0.42] | 0.034 at [0.24, 6.21, 0.42] | 0.034 at [0.31, 6.09, 0.0] | 0.034 at [-0.31, 6.09, 0.0]
    why heavy man hat:helmet 0.000 at [-0.23, 6.07, -0.11] | 0.000 at [0.23, 6.07, -0.11] | 0.001 at [-0.24, 6.17, 0.31] | 0.001 at [0.25, 6.17, 0.29]
    why heavy man hat:kerchief -0.002 at [-0.12, 6.19, 0.49] | -0.002 at [0.12, 6.2, 0.49] | 0.001 at [0.0, 6.18, 0.51] | 0.001 at [0.21, 6.19, 0.4]
    why heavy man hat:headwrap 0.006 at [-0.12, 6.28, 0.44] | 0.009 at [-0.0, 6.3, 0.45] | 0.013 at [0.12, 6.29, 0.44] | 0.014 at [-0.15, 6.13, 0.52]
    why heavy man hat:turban 0.022 at [-0.24, 6.23, 0.38] | 0.022 at [-0.13, 6.27, 0.47] | 0.029 at [0.0, 5.87, -0.27] | 0.029 at [0.0, 5.87, -0.27]
-   why heavy man hat:hijab -0.012 at [-0.17, 5.48, 0.22] | -0.005 at [-0.25, 5.7, 0.23] | -0.001 at [-0.13, 5.47, 0.4] | -0.001 at [0.13, 5.47, 0.4]
+   why heavy man hat:hijab 0.001 at [-0.27, 5.83, 0.27] | 0.001 at [0.27, 5.83, 0.27] | 0.001 at [0.22, 5.54, 0.33] | 0.002 at [0.15, 6.16, 0.49]
    why heavy man hat:hood -0.003 at [0.21, 5.52, 0.28] | -0.003 at [-0.21, 5.52, 0.28] | 0.012 at [0.22, 5.51, 0.31] | 0.012 at [-0.22, 5.51, 0.31]
    why heavy man hat:party 0.001 at [-0.24, 5.57, 0.27] | 0.001 at [-0.25, 6.21, 0.23] | 0.001 at [-0.27, 5.9, 0.27] | 0.002 at [0.24, 5.57, 0.28]
    why heavy man hat:wizard 0.000 at [-0.12, 6.19, 0.49] | 0.001 at [0.12, 6.19, 0.49] | 0.003 at [0.0, 6.18, 0.51] | 0.005 at [-0.21, 6.19, 0.41]
@@ -153,8 +153,8 @@ checked slim woman
    why heavy man style:shoulder -0.016 at [0.23, 5.99, 0.11] | -0.016 at [0.23, 5.99, 0.11] | -0.016 at [-0.23, 5.99, 0.11] | -0.016 at [-0.23, 5.99, 0.11]
    why heavy man style:side 0.005 at [0.19, 6.18, 0.45] | 0.005 at [-0.27, 5.93, 0.25] | 0.005 at [0.27, 5.93, 0.25] | 0.005 at [-0.07, 6.18, 0.52]
 
-108 heads, 69768 checks, 796 failures
-  hat on the skull         sinks in                       worst 0.030  (hat:hijab on the skull; boy, jowl)  failures 64 of 2592
+108 heads, 69768 checks, 732 failures
+  hat on the skull         sinks in                       worst 0.012  (hat:helmet on the skull; boy, jowl)  failures 0 of 2592
   hat on the skull         ear through the hat            worst -0.008  (hat:headwrap on the skull; woman, long)  failures 0 of 2592
   hat on the skull         gap at the rim (median)        worst 0.409  (hat:sunhat on the skull; heavy man, wide)  failures 551 of 2592
   style on the skull       under layer in the skin (share) worst 0.015  (style:shoulder on the skull; man, wide)  failures 0 of 216
@@ -170,9 +170,8 @@ checked slim woman
   FAILS hat:cowboy on the skull | gap at the rim (median) 0.179 | old man, soft | 11 heads
   FAILS hat:sunhat on the skull | gap at the rim (median) 0.409 | heavy man, wide | 108 heads
   FAILS hat:bucket on the skull | gap at the rim (median) 0.209 | man, wide | 108 heads
-  FAILS hat:hijab on the skull | sinks in 0.03 | boy, jowl | 64 heads
-  FAILS hat:hijab on the skull | gap at the rim (median) 0.342 | slim woman, thin | 108 heads
-  FAILS hat:hood on the skull | gap at the rim (median) 0.388 | heavy man, thin | 108 heads
+  FAILS hat:hijab on the skull | gap at the rim (median) 0.341 | slim woman, thin | 108 heads
+  FAILS hat:hood on the skull | gap at the rim (median) 0.379 | heavy man, thin | 108 heads
   FAILS hat:wizard on the skull | gap at the rim (median) 0.393 | heavy man, wide | 108 heads
   FAILS style:shoulder on the skull | stands off (top tenth) 0.235 | heavy man, thin | 108 heads
   FAILS style:side on the skull | stands off (top tenth) 0.066 | man, thin | 73 heads
