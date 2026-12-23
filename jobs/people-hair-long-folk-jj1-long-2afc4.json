@@ -1,0 +1,13 @@
+{
+ "id": "1798025583",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "jJ1",
+  "long+jacket:coat,wavy+jacket:denim,longcurly+jacket:puffer,sweptlong+jacket:cardigan",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "near=bust",
+  "w=280"
+ ]
+}
