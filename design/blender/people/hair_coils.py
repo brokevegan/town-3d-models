@@ -385,6 +385,19 @@ def pressed(B, P, L):
         if ph > L["max"]: out.append(np.array(p)); continue
         a = (math.atan2(d[0], d[2]) / TAU + 1) % 1 * L["t"]; b = min(ph / L["max"] * (L["p"] - 1), L["p"] - 1.001); i, j = int(a) % L["t"], int(b); u, v = a - int(a), b - j; k = (i + 1) % L["t"]; r = lambda y, x: L["r"][y * L["t"] + x]; m = lerp(lerp(r(j, i), r(j, k), u), lerp(r(j + 1, i), r(j + 1, k), u), v); out.append(np.array(p) if R <= m else B.SC + d * (m - .012 * (1 - m / R)) / R)
     return np.array(out)
+def skin_gap(B, n, q, w, SV, SF, HV, m, c):
+    """look … gap=1: where the closed layer of a hairstyle that a hat presses down dips into the skin (looked at from the middle of the skull)."""
+    from mathutils.bvhtree import BVHTree; from mathutils import Vector
+    skin = BVHTree.FromPolygons([tuple(v) for v in SV], [tuple(f) for f in SF]); bad = []; count = 0
+    for f, a in zip(m.f, m.a):
+        if a[2] != "under": continue
+        p = [np.array(HV[i]) for i in f]; tri = [p[:3]] + ([[p[0], p[2], p[3]]] if len(p) == 4 else [])
+        for t in tri:
+            for i in range(5):
+                for j in range(5 - i):
+                    x = t[0] + (t[1] - t[0]) * i / 4 + (t[2] - t[0]) * j / 4; d = x - c; R = float(np.linalg.norm(d)); d = d / R; h = skin.ray_cast(Vector(c + d * .1), Vector(d)); count += 1
+                    if h[0] is not None and R - (h[3] + .1) < .004: bad.append((round(R - h[3] - .1, 3), round(math.degrees(math.atan2(d[0], d[2]))), round(math.degrees(math.acos(max(-1, min(1, d[1])))))))
+    print(f"GAP {n} level {q} {w}: {len(bad)} of {count} in the skin, worst", sorted(bad)[:4], "by angle down", {k: sum(1 for b in bad if b[2] // 10 * 10 == k) for k in sorted({b[2] // 10 * 10 for b in bad})}, flush=True)
 def look(B, name, want, opt):
     import bpy, importlib; from mathutils import Matrix; ALL = {}
     for f in sorted(os.listdir(HERE)):
@@ -429,6 +442,7 @@ def look(B, name, want, opt):
                 for n in ps:
                     m, kw = part_(n, q); P_ = np.array(m.v)
                     if lim and n[:6] == "style:": P_ = pressed(B, P_, lim); keep = [i for i, a in enumerate(m.a) if a[2] != "updo"]; m2 = Mesh(); m2.v, m2.w, m2.f, m2.a = m.v, m.w, [m.f[i] for i in keep], [m.a[i] for i in keep]; m = m2; kw = dict(kw, corner=[kw["corner"][i] for i in keep]) if kw.get("corner") else kw
+                    if lim and n[:6] == "style:" and "gap" in opt: skin_gap(B, n, q, w, V_(np.array(b.v), b.w), b.f, V_(P_, m.w), m, V_(np.array([B.SC]), [W(head=1)])[0])
                     obs.append(draw(V_(P_, m.w), m, cols, kw, bool(kw.get("meta", {}).get("card")) and q < 2))
                 hd = V_(np.array([B.SC]), [W(head=1)])[0]; tgt, wide = {"head": (hd + V3(0, float(opt.get("lift", .02)), 0), 1.55), "bust": (hd + V3(0, -.22 + float(opt.get("lift", 0)), 0), 2.2), "far": (V3(0, hd[1] * .55, 0), hd[1] * 1.3), "neck": (V3(0, up(4.75) + float(opt.get("lift", 0)), .05), 1.1), "ear": (hd + V3(.40, -.17, 0), .62)}[near]; wide *= float(opt.get("zoom", 1)); dist = 6.0; cam.angle = 2 * math.atan(wide / 2 / dist * max(W_ / H_, 1))
                 for tr in turns:
