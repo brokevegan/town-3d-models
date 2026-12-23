@@ -1,0 +1,14 @@
+{
+ "id": "1798027728",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "pC",
+  "bun,messybun,bunlow,manbun,spacebuns",
+  "who=heavy,child",
+  "w=280",
+  "near=bust",
+  "zoom=.92",
+  "turn=30,95,180"
+ ]
+}
