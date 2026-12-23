@@ -1,0 +1,9 @@
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_moves.py", line 464
+    HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in [((1.28, .62, float(x)), (1.18, .66)) for x in opt["thumb"].split(",")] if "thumb" in opt else ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None))]
+                                                                                                                                                                                                    ^^^^
+SyntaxError: invalid syntax
+
+Error: script failed, file: 'design/blender/people/clips_moves.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
