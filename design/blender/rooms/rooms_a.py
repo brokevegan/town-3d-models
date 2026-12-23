@@ -111,7 +111,7 @@ def my_tuft(k, H, w, color, nx, ny, y0=0, deep=.020, m=4, surf="jersey", button=
     k.sheet_(P, color, surf, [[(j / m * A, i / m * .06) for j in range(C + 1)] for i in range(R + 1)], angle=70)
     for a in range(1, nx):
         for b in range(1, ny):
-            if (a + b) % 2 == 0: x = -w / 2 + a * A; k.ball(br, button or tone(color, .9), x, y0 + H(x) * b * B, .004 + deep * .34, sz=.7, seg=7, surf="jersey")
+            if (a + b) % 2 == 0: x = -w / 2 + a * A; with_ = k.at(x, y0 + H(x) * b * B, .004 + deep * .26, rx=pi / 2); with_.__enter__(); k.lathe([(br * 1.2, 0), (br, br * .55), (0, br * .75)], button or tone(color, .9), 6, surf="jersey", cap=False); with_.__exit__(None, None, None)
 def my_firm(k, a, b):
     """Copies of the faces a..b that only stop falling cloth; take them away with del k.polys[c:d] afterwards. Returns (c, d)."""
     c = len(k.polys); k.polys += [q[:7] + (True,) + q[8:] for q in k.polys[a:b]]; return c, len(k.polys)
@@ -134,14 +134,14 @@ def ecksofa(k):
     for x, z in ((-.49, .175), (-.49, -.17), (.13, .175), (.24, .62), (.535, .62), (.535, -.17)): k.leg(x, z, .048, W, .0150, lean=((.006 if x > .2 else -.006), .006 if z > 0 else -.006)); k.tube([(x + (.006 if x > .2 else -.006), 0, z + (.006 if z > 0 else -.006)), (x + (.004 if x > .2 else -.004), .016, z + (.004 if z > 0 else -.004))], [.0100, .0112], BRASS, 10, keep=True)
     k.board(.70, .024, .392, W, -.180, .046, .010, b=.005); k.board(.400, .024, .845, W, .372, .046, .230, b=.005)   # plinth of walnut
     k.softbox(.690, .074, .400, C, -.190, .070, .012, r=.016, puff=.004, surf="tweed", n=2, cs=1, hide="-z-y+x"); k.softbox(.405, .074, .862, C, .370, .070, .232, r=.016, puff=.004, surf="tweed", n=2, cs=1, hide="-z-y-x")
-    k.softbox(1.010, .388, .100, C, -.010, .100, -.176, r=.036, puff=.010, surf="tweed", n=3, cs=2, hide="-y-z", shape=lambda x, y, z: (x, y, z - .022 * max(0, y + .05)))
+    k.softbox(1.010, .388, .098, C, -.010, .100, -.163, r=.036, puff=.010, surf="tweed", n=3, cs=2, hide="-y-z", shape=lambda x, y, z: (x, y, z - .022 * max(0, y + .05)))
     side = curve([(-.300, .0), (.225, .0), (.232, .20), (.230, .345), (.205, .384), (.150, .392), (.040, .378), (-.060, .325), (-.140, .245), (-.215, .188), (-.270, .180), (-.300, .160)], 3); side = [p for p in side if p[1] >= 0]
     k.upholster(side, .086, C, .570, .072, .000, "tweed", e=.012, puff=.005, piping=D, ry=pi / 2, back=True)   # the sweeping side
     arm = [(-.040, 0), (.040, 0)] + [(.043 * cos(pi * i / 6), .165 + .034 * sin(pi * i / 6)) for i in range(7)]; k.upholster(arm, .400, C, -.505, .072, .012, "tweed", e=.011, puff=.004, piping=D)
-    for x, dent in ((-.307, .9), (.012, .4)): k.cushion(.314, .096, .330, C, x, .140, .040, surf="tweed", dent=dent, crown=.022, n=5, cord=D)
-    k.cushion(.336, .096, .765, C, .346, .140, .262, surf="tweed", dent=.5, crown=.020, n=5, cord=D)
+    for x, dent in ((-.307, .9), (.012, .4)): k.cushion(.314, .096, .330, C, x, .140, .040, surf="tweed", dent=dent, crown=.022, n=4, cord=D)
+    k.cushion(.336, .096, .765, C, .346, .140, .262, surf="tweed", dent=.5, crown=.020, n=4, cord=D)
     for x, a, dent in ((-.305, .02, .7), (.020, -.02, .3), (.345, .0, .5)): k.cushion(.312, .100, .235, tone(C, 1.05), x, .268, -.062, surf="tweed", rx=1.28, ry=a, crown=.030, dent=dent, n=4, cord=D)
-    k.pillow(.200, .195, "#456057", -.385, .243, .070, t=.105, n=8, surf="corduroy", ry=.42, rx=-.34); k.pillow(.170, .165, "#B98A45", -.245, .243, .100, t=.085, n=8, surf="jersey", ry=.12, rx=-.50); k.pillow(.190, .185, "#FFFFFF", .440, .245, .070, t=.090, n=8, pic="ticking", back="#D8D2C4", ry=-.62, rx=-.36, repeat=2)
+    k.pillow(.200, .195, "#456057", -.385, .243, .070, t=.105, n=7, surf="corduroy", ry=.42, rx=-.34); k.pillow(.170, .165, "#B98A45", -.245, .243, .100, t=.085, n=7, surf="jersey", ry=.12, rx=-.50); k.pillow(.190, .185, "#FFFFFF", .440, .245, .070, t=.090, n=8, pic="ticking", back="#D8D2C4", ry=-.62, rx=-.36, repeat=2)
     k.drape(.300, .440, .345, .272, .560, "#E3D8C2", surf="wool", nx=14, frames=52, stiff=2.0, hem=.0045, fringe=.024, keep=.006, pin=("row=0.65",))
 
 @piece("teppich", "wohnzimmer", at=(.25, 0, -.18, 0), flat=True)
@@ -185,7 +185,7 @@ def sessel(k):
         if s < La: p, nn = (R, zf - s), (1, 0)
         elif s > LL - La: p, nn = (-R, zc + (s - (LL - La))), (-1, 0)
         else: a = (s - La) / R; p, nn = (R * cos(a), zc - R * sin(a)), (cos(a), -sin(a))
-        c = 1 - abs(2 * s / LL - 1); h = .292 + .158 * smooth((c - .16) / .70) + .013 * pf; T_.append((s, p, nn, h, .0105 * pf, 1.0, 0))
+        c = 1 - abs(2 * s / LL - 1); h = .292 + .158 * smooth((c - .16) / .70) + .020 * pf; T_.append((s, p, nn, h, .0165 * pf - .004, 1.0, 0))
     s0, p0, n0, h0, _, _, _ = T_[0]; s1, p1, n1, h1, _, _, _ = T_[-1]; T_ = [(-.014, (p0[0], p0[1] + .014), n0, h0 - .022, 0, .45, 0), (-.007, (p0[0], p0[1] + .010), n0, h0 - .008, 0, .80, 0)] + T_ + [(s1 + .007, (p1[0], p1[1] + .010), n1, h1 - .008, 0, .80, 0), (s1 + .014, (p1[0], p1[1] + .014), n1, h1 - .022, 0, .45, 0)]
     sec = lambda h, f: [(.021, .064), (.029, .078), (.030 + f, .5 * h), (.028 + f, h - .050), (.021 + f * .6, h - .016), (.006, h), (-.012, h - .004), (-.024 - f * .4, h - .026), (-.029 - f, h - .070), (-.028 - f * .6, .150)]; rows = []; vs = []
     for r in range(10): rows.append([(p[0] + nn[0] * (sec(h, f)[r][0] * g + .024 * (sec(h, f)[r][1] / .45) ** 2), sec(h, f)[r][1], p[1] + nn[1] * (sec(h, f)[r][0] * g + .024 * (sec(h, f)[r][1] / .45) ** 2)) for s, p, nn, h, f, g, _ in T_])
@@ -197,7 +197,7 @@ def sessel(k):
     k.softbox(.320, .090, .350, C, 0, .064, .012, r=.022, puff=.004, surf="corduroy", n=2, cs=1, hide="-y-z-x+x"); k.cushion(.308, .078, .330, tone(C, 1.06), 0, .150, .030, surf="corduroy", dent=.8, crown=.026, n=5, r=.04)
     for sx in (-1, 1):
         for sz in (-1, 1): k.leg(sx * .135, sz * .125 - .006, .068, NUT, .0150, lean=(sx * .016, sz * .016))
-    k.drape(.215, .430, .030, .486, -.196, "#FFFFFF", start=lambda u, v: (lambda t: ((u - .5) * .215, -max(0, abs(t) - .036) * .97 - (min(1, abs(t) / .036)) ** 2 * .006, (1 if t > 0 else -1) * (min(abs(t), .036) + max(0, abs(t) - .036) * .22)))((.30 - v) * .43), pin=("row=0.3",), pic="patchwork", repeat=2, nx=12, frames=52, stiff=1.6, hem=.0042, keep=.006)
+    k.drape(.165, .400, -.060, .490, -.192, "#FFFFFF", start=lambda u, v: (lambda t: ((u - .5) * .165, -max(0, abs(t) - .036) * .97 - (min(1, abs(t) / .036)) ** 2 * .006, (1 if t > 0 else -1) * (min(abs(t), .036) + max(0, abs(t) - .036) * .22)))((.30 - v) * .40), pin=("row=0.3",), pic="patchwork", repeat=2, nx=12, frames=52, stiff=1.6, hem=.0042, keep=.006)
     k.book(-.196, .328, .115, .016, .098, .070, 4, lie=True, ry=1.3)
 
 @piece("schaukelstuhl", "wohnzimmer", at=(.98, 0, .22, -pi / 2 - .35))
@@ -215,7 +215,7 @@ def schaukelstuhl(k):
     for i in range(6): x = -.108 + i * .0432; turned((x * .86, .262, -.146), (x, .648, zt(x)), .0066, [(0, .8), (.15, .75), (.38, 1.25), (.55, .8), (1, .7)], 7)
     my_sweep(k, [(x, .664 + .012 * cos(x / .20 * pi / 2) ** 2, zt(x)) for x in (-.206 + .412 * i / 14 for i in range(15))], rr(.017, .062, .007), C, up=(0, 1, 0), scale=lambda t: (1, .62 + .56 * sin(pi * t) ** .7 + .06 * cos(2 * pi * t * 3) * sin(pi * t)), wear=.6)   # the carved top rail
     k.cushion(.292, .034, .268, "#96483C", 0, .264, .012, surf="tweed", dent=.8, crown=.020, n=5, r=.045, cord="#6E3128")
-    k.throw(.175, .500, -.070, .716, -.203, "#7F937F", half=.014, over=.36, surf="wool", nx=12, frames=52, stiff=2.0, hem=.0045, fringe=.026, keep=.006)
+    k.throw(.130, .420, -.118, .716, -.196, "#7F937F", half=.014, over=.36, surf="wool", nx=12, frames=52, stiff=2.0, hem=.0045, fringe=.026, keep=.006)
     k.ball(.029, "#C9A04E", .070, .330, .020, seg=12, surf="wool"); k.tube([(.040, .325, .050), (.120, .372, -.030)], .0021, "#D9C39A", 5); k.tube([(.050, .372, -.020), (.112, .324, .055)], .0021, "#D9C39A", 5)
 
 @piece("stehlampe", "wohnzimmer", at=(-1.04, 0, -.86, 0))
@@ -245,7 +245,6 @@ def fernseher(k):
     k.softbox(.150, .030, .110, "#ECE8DF", -.030, .164, .045, r=.007, puff=0, surf="painted", n=1, cs=1); k.box(.030, .003, .003, "#7FB4D8", -.062, .176, .101, b=0)   # the console
     x = -.118
     for i, (t, c) in enumerate(((.008, 3), (.010, 0), (.007, 15), (.011, 12), (.008, 10), (.010, 1), (.008, 6), (.012, 8))): k.book(x + t / 2, .077, .110, t, .062 - .006 * rnd(i), .085, c); x += t + .0012
-    k.pillow  # (nothing else on the shelf: the doors hide the cables)
     k.box(.742, .420, .020, "#26282C", 0, .322, -.062, b=.0045, surf="painted"); k.box(.50, .30, .022, "#202225", 0, .37, -.082, b=.008)   # the screen
     with k.having(finish="screen", solid=False): k.pic(0, .338, .722, .396, "tv", -.0512)
     k.box(.034, .0022, .002, "#8A9096", 0, .3285, -.0508, b=0)
@@ -273,10 +272,278 @@ def pflanze(k):
     k.lathe([(.075, 0), (.092, .004), (.096, .014), (.090, .016), (.078, .008), (.02, .007)], "#A85F42", 24, surf="clay", cap=False); s = k.pottery(0, .008, 0, .084, .152, "#B26A4A"); r = k.R
     stems = 13
     for i in range(stems):
-        t = i / (stems - 1); a = i * 2.39996 + .5; out = .020 + .108 * (1 - t) ** .8 + .016 * r.random(); top = s + .115 + .235 * t ** .9 + .020 * r.random(); wall = .72 if cos(a) * out < -.05 or sin(a) > 2 else 1; e = (cos(a) * out * wall, top, sin(a) * out); b = (cos(a) * .018, s, sin(a) * .018); c = curve([b, (cos(a) * (.018 + out * .25), s + (top - s) * .55, sin(a) * (.018 + out * .25)), e], 5)
-        k.tube(c, [.0052, .0042, .0032], "#6F8A4C", 6, "painted", keep=True); L = .150 - .035 * t + .015 * r.random(); L *= .80 if cos(a) < -.3 else 1; k.leafblade(e, (cos(a), .50 + .65 * t, sin(a)), L, L * .66, mixc("#3E6A44", "#7FA257", .12 + .50 * t * r.random()), bend=1.25, fold=.20, n=6, shape=1)
+        t = i / (stems - 1); a = i * 2.39996 + .5; out = .020 + .108 * (1 - t) ** .8 + .016 * r.random(); top = s + .115 + .235 * t ** .9 + .020 * r.random(); wall = .50 if cos(a) < -.3 else 1; e = (cos(a) * out * wall, top, sin(a) * out); b = (cos(a) * .018, s, sin(a) * .018); c = curve([b, (cos(a) * (.018 + out * .25), s + (top - s) * .55, sin(a) * (.018 + out * .25)), e], 5)
+        k.tube(c, [.0052, .0042, .0032], "#6F8A4C", 6, "painted", keep=True); L = .150 - .035 * t + .015 * r.random(); L *= .72 if cos(a) < -.3 else 1; k.leafblade(e, (cos(a), .50 + .65 * t, sin(a)), L, L * .66, mixc("#3E6A44", "#7FA257", .12 + .50 * t * r.random()), bend=1.25, fold=.20, n=6, shape=1)
         k.tube([e, add(e, mul(norm((cos(a), .5 + .65 * t, sin(a))), L * .5))], [.0022, .0008], "#9DB777", 4, "painted", keep=True)
     with k.at(.150, 0, .085, ry=-.55):   # the watering can
         E = "#7D97A0"; k.turned([(.036, 0), (.038, .003), (.036, .052), (.030, .064), (.031, .067), (.026, .067), (.026, .058)], E, seg=20, finish="satin"); k.tube(curve([(.030, .016, 0), (.056, .040, 0), (.076, .074, 0)], 4), [.0070, .0052, .0044], E, 8, keep=True)
         with k.at(.076, .074, 0, rz=-.75): k.lathe([(.0045, 0), (.0125, .010), (.0125, .013), (0, .0145)], E, 12, cap=False)
         k.tube(curve([(-.032, .018, 0), (-.060, .040, 0), (-.052, .078, 0), (-.018, .092, 0), (.020, .066, 0)], 4), .0036, E, 6, keep=True)
+
+# ---------- the bedroom ----------
+def my_frame(k, x, y, w, h, name, color, fw=.018, mat=.014, surf="timber", t=.016):
+    """A small framed picture with a moulded frame (k.on a wall; x, y: middle)."""
+    with k.at(x, y, 0): my_mould(k, rect(w, h), [(0, 0), (0, t * .8), (.003, t), (fw * .55, t * .92), (fw * .75, t * .62), (fw, t * .45)], color, surf); iw, ih = w - 2 * fw + .004, h - 2 * fw + .004; mat and k.pic(0, -ih / 2, iw, ih, "paperwhite", t * .40); k.pic(0, -ih / 2 + mat, iw - 2 * mat, ih - 2 * mat, name, t * .46)
+
+@shell("schlafzimmer")
+def schlafzimmer(k):
+    """A quiet room to the garden: rose curtains, tulips on the sill, three little prints over the bedside table."""
+    with k.on("+z", -1):
+        k.wallface(-1.2, 1.2); k.skirting(-1.2, 1.2)
+        my_frame(k, .500, 1.080, .160, .205, "pic0", "#C39B69"); my_frame(k, .700, 1.135, .160, .205, "pic1", "#EDE6D8", surf="painted"); my_frame(k, .900, 1.080, .160, .205, "pic2", "#C39B69")
+    with k.on("+x", -1.2):   # x along the wall = minus z of the room
+        X, Y, W, H = -.35, .86, .50, .42; k.wallface(-1, 1, [(X, Y, W, H)]); k.skirting(-1, 1); k.window(X, Y, W, H); G = "#B98D8E"
+        k.rod(X - .365, X + .365, 1.150, .050, color="#8A5F40", r=.0075, rings=12)
+        k.curtain(X - .350, X - .175, .515, 1.142, G, .050, folds=6, amp=.016, tie=.76, side=-1, seed=4); k.curtain(X + .175, X + .350, .515, 1.142, G, .050, folds=6, amp=.016, tie=.76, side=1, seed=9)
+        with k.having(finish="satin"):   # the radiator under the window
+            E = "#EBE6DB"
+            for i in range(11): x = X - .20 + i * .040; k.softbox(.030, .33, .036, E, x, .085, .034, r=.012, puff=.001, surf="painted", n=1, cs=1, hide="-z")
+            for y in (.115, .380): k.tube([(X - .22, y, .032), (X + .22, y, .032)], .0095, E, 8)
+            k.tube([(X + .215, .118, .032), (X + .255, .118, .032), (X + .260, .10, .032), (X + .260, 0, .032)], .0055, E, 7); k.box(.020, .026, .022, "#F3F0E8", X + .254, .106, .034, b=.004)
+        with k.at(X + .150, Y - H / 2 + .006, .008):   # tulips on the sill
+            k.turned([(.014, 0), (.019, .004), (.024, .030), (.019, .050), (.013, .060), (.016, .066), (.014, .065), (.011, .058)], "#D9CDB4", seg=16)
+            for i in range(6): a = i * 2.4; k.spray((0, .058, 0), (cos(a) * .42, 1.0, abs(sin(a)) * .30), .105 + .018 * (i % 3), "tulip", bend=.25, wd=.80, ao=(.6, 1), segs=2)
+        k.book(X - .150, Y - H / 2 + .006, .020, .012, .095, .070, 9, lie=True, ry=.25)
+        for y, sock in ((.55, 0), (.13, 1)):   # light switch and socket
+            k.plaque(-.90, y, .040, .040, .005, "#F4F1E8", b=.002, wob=0); k.disc_(.0145, "#E9E5DA", -.90, y, .0045, 16, t=.002) if sock else k.plaque(-.90, y, .026, .026, .003, "#FBF9F3", z=.0045, b=.002, wob=0)
+            if sock: [k.ball(.0022, "#3A3733", -.90 + s * .0055, y, .0065, seg=6) for s in (-1, 1)]
+        k.board(.170, .028, .010, "#C39B69", -.875, .752, .006, b=.004)   # hooks with a straw hat
+        for q in (-.052, .052): k.tube(curve([(-.875 + q, .765, .010), (-.875 + q, .757, .030), (-.875 + q, .772, .040)], 3), .0032, BRASS, 6, keep=True); k.ball(.0052, BRASS, -.875 + q, .775, .041, seg=7)
+        with k.at(-.823, .725, .030, rx=pi / 2 - .16):
+            k.lathe([(.098, .000), (.094, .004), (.058, .010), (.050, .016), (.047, .042), (.034, .054), (0, .057)], "#D2B27A", 26, surf="wicker", cap=False, rough=.06); k.lathe([(.0525, .012), (.0505, .028)], "#6F4038", 26, surf="linen", cap=False)
+    k.wallcaps(); k.light(-.05, 1.30, .10, .9, "#FFD9A8", "room")
+
+def my_bedpillow(k, x, y, z, ry, w=.375, h=.310, rx=-1.02, color=IVORY, cord="#8FA3BC", t=.125, dent=.55): k.pillow(w, h, color, x, y, z, t=t, n=9, surf="jersey", ry=ry, rx=rx, piping=cord, chop=dent, ears=.06)
+def my_slipper(k, x, z, ry, color="#8B8F92", inner="#E4D9C4"):
+    with k.at(x, 0, z, ry):
+        O = [(-.018, .060), (0, .068), (.018, .060), (.026, .036), (.023, 0), (.019, -.030), (.012, -.056), (0, -.062), (-.012, -.056), (-.019, -.030), (-.022, 0), (-.025, .036)]; my_top(k, O, .010, "#5B4A3C", 0, b=.003, surf="linen"); my_top(k, [(a * .86, b * .92) for a, b in O], .004, inner, .010, b=.001, surf="wool")
+        P = []
+        for i in range(6): t = i / 5; zz = .066 - .070 * t; hw = (.0265 * math.sqrt(max(0, 1 - ((zz - .022) / .052) ** 2)) + .004) if zz > .022 else .0265; hh = .008 + .024 * sin(pi / 2 * min(1, t * 1.25)); P.append([(sin(a) * hw, .008 + cos(a) * hh, zz) for a in (-pi / 2 + pi * j / 8 for j in range(9))])
+        k.sheet_(P, color, "wool", angle=80, two=True, flip=True); k.cord(P[-1], .0030, tone(color, .8), "linen", 5, closed=False)
+
+def my_bedding(k, y, fall, color, back, nx=34, z0=-.245, z1=.590, pads=(4, 4), hem=.012, stiff=.8, quilt=1.0, surf="jersey", band=.13):
+    """Filled cover with its upper edge folded back. Returns the faces of the cover."""
+    d = z1 - z0; a, b, Q = my_duvet(k, .92 + 2 * fall, d, 0, y, (z0 + z1) / 2, color, pads, .048, nx=nx, hem=hem, stiff=stiff, quilt=quilt, surf=surf); c, e = my_firm(k, a, b); f = len(k.polys); R = k.drape(.945 + 2 * fall, band, 0, y + .085, z0 + band * .42, back, surf="jersey", nx=nx, hem=0, stiff=.8, keep=.005); del k.polys[c:e]; k.cord(R[0], .0075, tone(back, .95), "linen", 5, closed=False); return a, len(k.polys)
+
+@piece("bett", "schlafzimmer", at=(.12, 0, -.35, 0))
+def bett(k):
+    """A plain bed of beech with a bow in its back; blue covers, grandmother's patchwork across the feet, slippers beside it."""
+    W = "#C99F6C"; cap = [(.021, 0), (.0275, .004), (.0275, .010), (.014, .017), (.0125, .021), (.021, .031), (.0215, .040), (.013, .050), (0, .053)]
+    for s in (-1, 1):
+        k.box(.046, .520, .044, W, s * .487, 0, -.618, b=.008, surf="timber", vert=True, wob=0); k.lathe(cap, W, 16, s * .487, .519, -.618, "timber", cap=False); k.box(.046, .245, .044, W, s * .487, 0, .628, b=.008, surf="timber", vert=True, wob=0); k.lathe(cap, W, 16, s * .487, .244, .628, "timber", cap=False)
+        k.board(.024, .130, 1.22, W, s * .478, .085, .005, b=.005)
+    bow = lambda x, y0, h: y0 + h * (1 - (abs(x) / .47) ** 2.2); xs = [-.466 + .932 * i / 16 for i in range(17)]
+    my_sweep(k, [(x, bow(x, .468, .100), -.618) for x in xs], rr(.030, .052, .008), W, up=(0, 1, 0), wear=.6); k.board(.93, .046, .024, W, 0, .285, -.618, b=.005)
+    for i in range(9): x = -.400 + i * .100; h = bow(x, .445, .100) - .322; k.box(.052, h, .014, W, x, .326, -.618, b=.004, surf="timber", vert=True, wob=0, hide="-z")
+    my_sweep(k, [(x, bow(x, .222, .040), .628) for x in xs], rr(.030, .046, .008), W, up=(0, 1, 0), wear=.6); k.board(.93, .150, .018, W, 0, .072, .628, b=.004)
+    k.softbox(.925, .115, 1.225, "#ECE6D9", 0, .190, .005, r=.028, puff=.006, surf="jersey", n=2, cs=2, hide="-y")
+    for s in (-1, 1): my_bedpillow(k, s * .222, .318, -.318 + .012 * s, -s * .05)
+    a, b = my_bedding(k, .305, .115, "#7389AC", "#E6E3DC"); c, e = my_firm(k, a, b); k.drape(1.165, .270, .004, .415, .425, "#FFFFFF", pic="patchwork", repeat=4, nx=32, stiff=1.1, hem=.0060, keep=.007, ry=.015); del k.polys[c:e]
+    my_slipper(k, .600, .330, .18); my_slipper(k, .672, .300, -.10)
+
+def my_bundle(k, x, z, y0, y1, tie, color, R=.043, n=24, m=9, seed=0, band=GOLD):
+    """A bed curtain gathered round its post: a column of deep folds, narrow where the cord holds it."""
+    P = []; U = []
+    for i in range(m + 1):
+        v = i / m; y = y0 + (y1 - y0) * (v if v < .5 else v); t = (y - tie) / (y1 - tie) if y > tie else (tie - y) / (tie - y0) * .62; r = .0235 + (R - .0235) * smooth(min(1, t * 1.7)) ** .8; row = []
+        for j in range(n): a = 2 * pi * j / n; f = cos(a * 6 + .9 * sin(v * 3 + seed) + seed) * (.7 + .3 * rnd(round(((j * 6 / n) % 6)) + seed * 7)); q = r * (1 + .24 * f * min(1, .35 + t)); row.append((x + sin(a) * q, y, z + cos(a) * q))
+        P.append(row)
+    loop(k, P, color, "linen", lambda i, j: (j / n * .5, (y1 - y0) * i / m), 80); k.ring(x, tie, z, .0265, .0060, band, seg=14, tube=5, surf="linen"); a = .6 + seed; p = (x + sin(a) * .030, tie, z + cos(a) * .030); k.tube([p, add(p, (sin(a) * .008, -.022, cos(a) * .008))], .0024, band, 4, "linen", keep=True); k.tube([add(p, (sin(a) * .008, -.020, cos(a) * .008)), add(p, (sin(a) * .010, -.034, cos(a) * .010)), add(p, (sin(a) * .010, -.066, cos(a) * .010))], [.0055, .0070, .0095], band, 8, "wool", keep=True)
+def my_valance(k, x0, x1, y, h, color, band, n, z=.0):
+    """A strip with bows along its lower edge and a gold border (use k.on or k.at: it faces +z)."""
+    c = n * 6; low = lambda u: h * (.70 + .30 * abs(sin(pi * u * n)) ** .7); zz = lambda u, v: z + (.0035 + .0065 * v) * sin(u * n * 2 * pi * 2 + sin(u * 9)); at = lambda u, v, e=0: (x0 + (x1 - x0) * u, y - (low(u) - e) * v - (e if v == 1 and False else 0), zz(u, v)); us = [i / c for i in range(c + 1)]
+    k.sheet_([[at(u, 1, .012) for u in us], [at(u, .5) for u in us], [at(u, 0) for u in us]], color, "linen", two=True, angle=80); k.sheet_([[at(u, 1) for u in us], [add(at(u, 1, .012), (0, 0, .0016)) for u in us]], band, "wool", two=True, angle=80)
+
+@piece("himmelbett", "schlafzimmer", at=(.12, 0, -.35, 0))
+def himmelbett(k):
+    """The dearest piece: mahogany posts turned by hand, a sky of gathered linen, buttoned velvet and gold cord."""
+    W, V, L = "#643D2C", "#9A5560", "#E9E0CE"; X, Z = .490, .630
+    post = [(.021, .272), (.0275, .280), (.0275, .289), (.0165, .299), (.0140, .312), (.0215, .345), (.0265, .385), (.0235, .425), (.0145, .458), (.0205, .468), (.0205, .478), (.0150, .488), (.0145, .700), (.0125, 1.060), (.0175, 1.070), (.0175, 1.080), (.0120, 1.090), (.0215, 1.130), (.0170, 1.170), (.0215, 1.182)]; fin = [(.019, 0), (.0235, .005), (.0150, .013), (.0125, .019), (.0225, .034), (.0245, .046), (.0170, .060), (0, .072)]
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            zz = sz * Z - (0 if sz > 0 else -.012); sg = 12 if sz > 0 else 9; k.lathe([(.017, 0), (.028, .010), (.029, .024), (.018, .036)], W, sg, sx * X, 0, zz, "timber", cap=False); k.box(.054, .238, .052, W, sx * X, .034, zz, b=.007, surf="timber", vert=True, wob=0); k.lathe(post if sz > 0 else [q for i, q in enumerate(post) if i not in (1, 3, 9, 14, 18)], W, sg, sx * X, 0, zz, "timber", cap=False); k.box(.046, .066, .044, W, sx * X, 1.178, zz, b=.006, surf="timber", vert=True, wob=0); k.lathe(fin, GOLD, sg, sx * X, 1.262, zz, "metal", cap=False)
+            for y in (.285, .473) if sz > 0 else (): k.ring(sx * X, y, zz, .0265 if y < .4 else .0195, .0030, GOLD, seg=12, tube=3)
+    with k.having(finish="varnish"):
+        for s in (-1, 1): k.board(.026, .135, 1.21, W, s * .480, .080, .005, b=.006); k.board(.026, .044, 1.20, W, s * X, 1.190, .005, b=.006); k.board(.044, .012, 1.29, W, s * X, 1.234, .003, b=.005)
+        for z, h in ((Z, 1), (-.618, 0)): k.board(.94, .044, .026, W, 0, 1.190, z, b=.006); k.board(1.03, .012, .044, W, 0, 1.246, z, b=.005)
+        k.board(.93, .165, .022, W, 0, .070, Z, b=.004); my_sweep(k, [(x, .243 + .026 * cos(x / .47 * pi / 2) ** 2, Z) for x in (-.466 + .932 * i / 12 for i in range(13))], rr(.036, .030, .009), W, up=(0, 1, 0), wear=.5)
+        with k.at(0, .152, Z + .011): my_mould(k, rect(.80, .110), [(0, 0), (0, .004), (.004, .007), (.010, .006), (.014, .001)], W); k.plaque(0, 0, .30, .060, .004, tone(W, 1.12), b=.003, surf="timber", wob=0); k.ball(.0125, GOLD, 0, 0, .004, sz=.5, seg=12)
+        top = lambda x: .565 + .085 * cos(x / .47 * pi / 2) ** 1.2; k.board(.93, .30, .020, W, 0, .26, -.630, b=0, hide="-z-y"); my_sweep(k, [(x, top(x), -.612) for x in (-.468 + .936 * i / 16 for i in range(17))], rr(.044, .036, .010), W, up=(0, 1, 0), wear=.5)
+        k.ball(.026, GOLD, 0, .672, -.608, sy=.85, sz=.55, seg=12); [my_limb(k, [(s * .020, .668, -.606), (s * .055, .676, -.606), (s * .085, .660, -.606)], [.009, .007, .003], GOLD, "metal", 6, 2) for s in (-1, 1)]
+    with k.at(0, 0, -.622): my_tuft(k, lambda x: top(x) - .330, .900, V, 10, 4, .315, .028, 3)
+    k.softbox(.925, .115, 1.215, "#ECE6D9", 0, .190, .002, r=.028, puff=.006, surf="jersey", n=2, cs=1, hide="-y")
+    for s in (-1, 1): my_bedpillow(k, s * .222, .318, -.330 + .010 * s, -s * .06, cord=GOLD)
+    a, b = my_bedding(k, .305, .200, V, L, nx=32, pads=(5, 5), hem=.0065, stiff=.7, z1=.592)
+    k.pillow(.225, .215, "#C2A05E", .030, .372, -.180, t=.105, n=8, surf="jersey", rx=-.62, ry=-.10, tassel="#8E4A55")
+    seg = 21; bays = 3; P = []   # the sky: linen gathered over three laths
+    for i in range(bays * 4 + 1): v = i / (bays * 4); f = abs(sin(pi * v * bays)); P.append([(-.478 + .956 * j / seg, 1.244 - .040 * f ** .8 - .010 * f * (1 - abs(2 * j / seg - 1)) + (.0045 + .0035 * f) * sin(j * pi / 1.5 + .8 * sin(v * 6)), .600 - 1.200 * v) for j in range(seg + 1)])
+    k.sheet_(P, L, "linen", angle=80, two=True)
+    for v in (1 / 3, 2 / 3): k.board(.95, .010, .024, W, 0, 1.243, .600 - 1.200 * v, b=.003)
+    with k.at(0, 0, Z + .020): my_valance(k, -.465, .465, 1.196, .098, L, GOLD, 6)
+    with k.on("+x", X + .018): my_valance(k, -.600, .590, 1.196, .098, L, GOLD, 8)
+    with k.on("+x", -X + .016): my_valance(k, -.600, .590, 1.196, .098, L, GOLD, 8)
+    for sx in (-1, 1): my_bundle(k, sx * X, Z - .004, .100, 1.185, .660, L, seed=1 + sx); my_bundle(k, sx * X, -.596, .100, 1.185, .660, L, R=.040, n=13, m=6, seed=4 + sx)
+
+@piece("nachttisch", "schlafzimmer", at=(.86, 0, -.84, 0))
+def nachttisch(k):
+    """The little table for the night: lamp, alarm clock, a book with the glasses on it, and the drawer never quite shut."""
+    C = "#C99F6C"; W, D = .320, .280
+    for sx in (-1, 1):
+        for sz in (-1, 1): k.box(.026, .345, .026, C, sx * (W / 2 - .013), 0, sz * (D / 2 - .013), b=.005, surf="timber", vert=True, wob=0)
+    my_top(k, k.outline(W + .034, D + .030, .018, 4), .020, C, .350, b=.007, rings=2)
+    for s in (-1, 1): k.board(.012, .135, D - .050, C, s * (W / 2 - .012), .208, 0, b=.002)
+    k.board(W - .05, .135, .012, C, 0, .208, -D / 2 + .012, b=0); k.board(W - .050, .012, .016, C, 0, .205, D / 2 - .012, b=.002); k.board(W - .050, .010, .016, C, 0, .338, D / 2 - .012, b=.002)
+    k.box(W - .060, .010, D - .03, "#3E2C20", 0, .216, -.006, b=0, surf="timber")
+    with k.at(0, .277, D / 2 + .010): k.panel(0, 0, W - .056, .112, tone(C, 1.05), .016, kind="raised", surf="timber", rail=.020, knob=("cup", BRASS)); [k.box(.006, .080, .040, tone(C, .85), s * (W / 2 - .040), -.042, -.020, b=0, surf="timber") for s in (-1, 1)]
+    my_top(k, k.outline(W - .022, D - .022, .006, 2), .014, C, .070, b=.004, rings=1); x = -.115
+    for i, (t, c) in enumerate(((.026, 13), (.020, 5), (.030, 9), (.022, 2), (.018, 17))): k.book(x + t / 2, .084, .105, t, .105 - .012 * rnd(i + 2), .140, c); x += t + .001
+    k.book(x + .034, .0865, .102, .020, .098, .135, 0, rz=.42); t = .3705
+    with k.at(-.080, t, -.040):   # the lamp
+        k.turned([(.030, 0), (.034, .004), (.030, .010), (.018, .016), (.024, .030), (.036, .055), (.036, .075), (.024, .098), (.012, .108), (.010, .116)], "#5F7E94", seg=24); k.ring(0, .012, 0, .0290, .0026, BRASS, seg=18, tube=4); k.tube([(0, .114, 0), (0, .150, 0)], .0050, BRASS, 8); k.ring(0, .117, 0, .0098, .0030, BRASS, seg=12, tube=4)
+        my_pleats(k, 0, .134, 0, .078, .046, .104, "#F0E2C4", 24, .0045)
+        with k.having(finish="bulb"): k.ball(.017, "#FFF0CC", 0, .176, 0, sy=1.2, seg=8)
+        k.light(0, .190, 0, .5)
+    with k.at(.085, t, .026, ry=-.20):   # the alarm clock
+        R = "#A8443A"; k.turned([(.0305, -.016), (.0355, -.013), (.0355, .013), (.0320, .017)], R, 0, 0, 0) if False else None
+        with k.at(0, .047, 0, rx=pi / 2): k.turned([(0, -.018), (.030, -.018), (.0365, -.012), (.0365, .012), (.0335, .017), (.0315, .0165)], R, seg=26, finish="varnish"); k.ring(0, .0165, 0, .0335, .0026, CHROME, seg=26, tube=5); k.disc(.0325, "#FFFFFF", 0, .0150, 0, 26, pic="alarm")
+        with k.at(0, .047, .0172): k.box(.0030, .017, .0008, "#2B2927", 0, 0, 0, b=0, rz=-.95); k.box(.0022, .0245, .0008, "#2B2927", 0, 0, .0008, b=0, rz=.55); k.ball(.0028, "#2B2927", 0, 0, .001, sz=.5, seg=8)
+        for s in (-1, 1):
+            with k.at(s * .021, .080, 0, rz=-s * .52): k.lathe([(.0165, .002), (.0155, .010), (.0090, .016), (0, .018)], BRASS, 14, surf="metal", cap=False); k.tube([(0, -.004, 0), (0, .004, 0)], .0024, BRASS, 5); k.ball(.0028, BRASS, 0, .019, 0, seg=6)
+            k.tube([(s * .020, .020, .004), (s * .030, 0, .008)], [.0050, .0032], BRASS, 7, keep=True)
+        k.tube(curve([(-.024, .098, 0), (-.012, .113, 0), (.012, .113, 0), (.024, .098, 0)], 3), .0020, BRASS, 5, keep=True); k.tube([(0, .082, 0), (0, .097, 0)], .0022, BRASS, 5); k.ball(.0050, BRASS, 0, .098, 0, sx=1.4, seg=7)
+    k.book(.080, t, .124, .016, .092, .066, 16, lie=True, ry=.18) if False else None; k.book(.068, t, -.048, .020, .118, .085, 7, lie=True, ry=-.25); my_glasses(k, .064, t + .020, -.080, -.35)
+
+@piece("kleiderschrank", "schlafzimmer", at=(-.88, 0, -.83, 0))
+def kleiderschrank(k):
+    """A painted farmhouse wardrobe with flowers in its panels; a denim shirt airs at its side, the suitcase waits on top."""
+    C, P, G = "#6E857E", "#E6DCC6", "#4F645E"; W, D, z0 = .590, .320, -.005; zf = D / 2 + z0
+    for sx in (-1, 1):   # bracket feet
+        for sz in (-1, 1): k.lathe([(.020, 0), (.031, .012), (.031, .026), (.022, .040)], G, 14, sx * (W / 2 - .038), 0, z0 + sz * (D / 2 - .038), "painted")
+    k.box(W + .016, .050, D + .012, C, 0, .036, z0, b=.008, hide="-z-y"); k.box(W, 1.040, D, C, 0, .084, z0, b=.009, hide="-z-y", vert=True)
+    for o, y, h in ((.010, 1.098, .020), (.022, 1.116, .018), (.034, 1.132, .022)): k.box(min(.628, W + o * 2), h, D + o, C if o != .022 else P, 0, y, z0 + o / 2, b=.0065, hide="-z-y")
+    Xs = (-.140, .140)
+    with k.at(0, 0, zf):
+        for s, x in zip((-1, 1), Xs):
+            k.plaque(x, .602, .262, .950, .014, C, b=.005, wob=0)
+            for y, h in ((.785, .500), (.295, .260)):
+                with k.at(x, y, .014):
+                    my_mould(k, rect(.206, h), [(0, 0), (0, .0045), (.004, .0072), (.009, .0065), (.013, .0015), (.016, .0005)], P if True else C, "painted"); q = 1 if h > .4 else 1; k.pic(0, -h / 2 + .012, .182, h - .024, "floral", .0009, color="#F6EFE2", crop=(0, 0, .62, 1) if h > .4 else (.05, .30, .75, 1.0))
+            k.plaque(x, .1465, .206, .006, .0025, P, z=.014, b=.001, wob=0); k.plaque(x, .5325, .206, .008, .0030, P, z=.014, b=.001, wob=0)
+        k.plaque(.004, .602, .024, .950, .021, G, b=.005, wob=0)
+        with k.at(-.034, .560, .014): k.plaque(0, 0, .018, .044, .003, BRASS, b=.001, surf="metal", wob=0); k.tube([(0, 0, .002), (0, 0, .024)], .0030, BRASS, 6, keep=True); k.ring(0, .0, .030, .0085, .0020, BRASS, axis="z", seg=12, tube=4); k.tube([(0, -.008, .029), (.001, -.024, .024)], .0015, "#A8574C", 4, keep=True); k.tube([(.001, -.022, .024), (.001, -.030, .023), (.001, -.056, .021)], [.0040, .0055, .0075], "#A8574C", 8, "wool", keep=True)
+        k.knob(.040, .560, .014, BRASS, .0095)
+        for x in (-.278, .278): [k.tube([(x, y - .014, .008), (x, y + .014, .008)], .0045, BRASS, 7, keep=True) for y in (.22, .98)]
+    with k.on("+x", W / 2):   # its right side: a frame, and the shirt on a hanger
+        for y, h in ((.785, .500), (.295, .260)):
+            with k.at(-z0, y, 0): my_mould(k, rect(.250, h), [(0, 0), (0, .004), (.005, .007), (.011, .006), (.016, .0005)], tone(C, 1.12), "painted")
+        with k.at(-z0 - .010, 0, .012): my_shirt(k, .915)
+    t = 1.1545
+    with k.at(-.085, t, z0 - .008, ry=.10):   # the suitcase
+        L = "#7E5136"; k.softbox(.330, .118, .215, L, 0, 0, 0, r=.018, puff=.004, surf="leather", n=2, cs=2, hide="-y-z")
+        for yy in (.052, .066): k.box(.334, .0055, .219, tone(L, .72), 0, yy, 0, b=.002, surf="leather", hide="-z")
+        for s in (-1, 1): k.box(.024, .122, .221, "#A97A4E", s * .092, -.001, 0, b=.003, surf="leather", hide="-y-z"); k.box(.030, .020, .006, BRASS, s * .092, .068, .1095, b=.002, surf="metal"); k.box(.015, .009, .008, "#5B3A28", s * .092, .0735, .110, b=.001, surf="leather")
+        k.tube(curve([(-.038, .058, .110), (-.032, .074, .128), (.032, .074, .128), (.038, .058, .110)], 4), .0052, "#5B3A28", 7, "leather", keep=True)
+        for x, y, p, rz in ((-.142, .030, "label3", .16), (.140, .030, "label0", -.12)):
+            with k.at(x, y - .010, .1105, rz=rz): k.pic(0, -.016, .034, .034, p, 0)
+        with k.at(.018, .1215, .020, rx=-pi / 2, rz=.30): k.pic(0, -.030, .072, .060, "photo2", 0)
+    with k.at(.195, t, z0 + .010):   # the hat box
+        B = "#B98D8E"; k.lathe([(.082, 0), (.084, .003), (.084, .078)], "#E9DFCB", 28, surf="linen", cap=False); k.lathe([(.088, .062), (.089, .064), (.089, .086), (.085, .091), (0, .092)], B, 28, surf="linen", cap=False); k.lathe([(.0850, .022), (.0850, .040)], B, 28, surf="linen", cap=False)
+        k.tube(curve([(-.030, .092, .012), (-.012, .100, .004), (.012, .100, -.004), (.030, .092, -.012)], 4), .0034, "#EDE4D0", 6, "linen", keep=True)
+
+def my_shirt(k, y, color="#5F7690"):
+    """A shirt on a wooden hanger (on a wall; y: the hook)."""
+    k.tube(curve([(0, y - .046, .010), (0, y - .020, .010), (.006, y - .008, .010), (0, y + .002, .010), (-.008, y - .006, .010)], 4), .0021, CHROME, 6, keep=True); k.tube([(0, y + .006, -.012), (0, y + .004, .014)], .0038, BRASS, 7, keep=True); k.disc_(.011, BRASS, 0, y + .006, -.012, 12)
+    yo = y - .060; my_sweep(k, curve([(-.088, yo - .034, .010), (-.045, yo - .010, .010), (0, yo + .010, .010), (.045, yo - .010, .010), (.088, yo - .034, .010)], 3), rr(.012, .014, .004), "#B98A58", up=(0, 1, 0)); R, C, P = 9, 14, []; hem, L = yo - .335, .325
+    for i in range(R + 1):
+        v = i / R; row = []; hw = .090 + .006 * (1 - v) + .004 * sin(v * 5)
+        for j in range(C + 1): u = 2 * j / C - 1; f = sin(u * 7.5 + 1.4 * v) * .0060 * (1 - v * .75) + sin(u * 15 + 2) * .0022; yy = hem + L * v - .042 * abs(u) ** 1.2 * smooth((v - .62) / .38) + (.010 * (1 - u * u) - .006) * (1 - v) * -1; row.append((u * hw, yy, .012 + .026 * math.sqrt(max(0, 1 - u * u)) * (.75 + .25 * v) + f * math.sqrt(max(0, 1 - u ** 4))))
+        P.append(row)
+    k.sheet_(P, color, "jersey", angle=85, two=True)
+    for s in (-1, 1):
+        my_sweep(k, curve([(s * .080, yo - .036, .018), (s * .100, yo - .095, .018), (s * .108, yo - .180, .016), (s * .104, yo - .262, .018)], 3), rr(.040, .026, .012, 3), color, "jersey", up=(0, 0, 1), scale=lambda t: (1.05 - .35 * t + .05 * sin(t * 19), 1 - .2 * t + .10 * sin(t * 15 + s)), angle=85); my_sweep(k, [(s * .1045, yo - .250, .018), (s * .1035, yo - .272, .018)], rr(.034, .025, .011, 3), tone(color, 1.16), "jersey", up=(0, 0, 1), angle=85)
+        my_sweep(k, curve([(s * .004, yo - .036, .043), (s * .022, yo - .014, .038), (s * .026, yo + .010, .022)], 3), rr(.024, .0045, .002), tone(color, 1.10), "jersey", up=(s * .3, .2, 1), angle=60)
+    k.box(.014, .285, .0022, tone(color, 1.10), 0, yo - .330, .0405, b=0, surf="jersey", vert=True); [k.ball(.0033, "#E9E2D2", 0, yo - .070 - i * .052, .0432, sz=.5, seg=7) for i in range(5)]
+    k.box(.034, .038, .0030, tone(color, 1.06), .045, yo - .140, .0395, b=.001, surf="jersey", ry=.30)
+
+@piece("schreibtisch", "schlafzimmer", at=(-1.00, 0, .36, pi / 2))
+def schreibtisch(k):
+    """A writing desk of oak with cream drawers; somebody learns here. A blue ladder-back chair with a satchel on it."""
+    C, F, K = "#B1834F", "#E6DCC6", "#4B6A86"
+    my_top(k, k.outline(.760, .385, .028, 5), .024, C, .4315, b=.008, rings=3)
+    for z in (-1, 1): k.leg(-.330, z * .145, .432, C, .0185, lean=(-.016, z * .012))
+    k.board(.500, .044, .014, C, -.115, .386, -.150, b=.003); k.board(.500, .044, .014, C, -.115, .386, .150, b=.003); k.board(.014, .044, .290, C, -.330, .386, 0, b=.003)
+    with k.at(.245, 0, 0):   # the drawers
+        k.box(.226, .318, .340, C, 0, .116, 0, b=.006, surf="timber", vert=True, hide="-z", wob=0)
+        for sx in (-1, 1):
+            for sz in (-1, 1): k.leg(sx * .092, sz * .145, .118, C, .0165, lean=(sx * .008, sz * .008))
+        with k.at(0, 0, .170):
+            for y, h, o in ((.382, .078, 0), (.292, .094, .020), (.180, .122, 0)): k.panel(0, y, .210, h, F, .012, z=o, kind="slab", knob=("cup", BRASS)); o and k.box(.196, h - .014, o, tone(C, .8), 0, y - h / 2 + .007, 0, b=0, surf="timber")
+    t = .4560
+    with k.at(-.085, t, .020, ry=.05):   # the laptop
+        A = "#8E9399"; my_top(k, k.outline(.270, .185, .010, 3), .009, A, 0, b=.0025, surf="metal"); k.box(.232, .0012, .078, "#2C2E33", 0, .0085, -.026, b=0)
+        for r in range(4): [k.box(.0165, .0022, .0145, "#3E4147", -.1035 + c * .0188, .0092, -.056 + r * .0190, b=0, hide="-y") for c in range(12)]
+        k.box(.070, .0008, .038, tone(A, .86), 0, .0088, .050, b=0)
+        with k.at(0, .010, -.092, rx=-.30):
+            k.box(.270, .182, .007, A, 0, 0, -.004, b=.003, surf="metal"); k.box(.262, .174, .001, "#1F2125", 0, .004, 0, b=0)
+            with k.having(finish="screen", solid=False): k.pic(0, .010, .250, .160, "screen", .0012)
+        for s in (-1, 1): k.tube([(s * .08 - .02, .009, -.093), (s * .08 + .02, .009, -.093)], .0042, "#5C6066", 6, keep=True)
+    with k.at(.290, t, -.110):   # the lamp with two arms
+        Y = "#C49A42"; k.lathe([(.040, 0), (.042, .004), (.038, .010), (.012, .014), (.010, .020)], Y, 22, cap=False); a, b, c = (0, .018, 0), (-.055, .105, .010), (-.020, .205, .030)
+        for p, q in ((a, b), (b, c)): [k.tube([add(p, (0, 0, s * .0055)), add(q, (0, 0, s * .0055))], .0026, Y, 6, keep=True) for s in (-1, 1)]
+        for p in (a, b, c): k.ball(.0082, BRASS, *p, seg=8)
+        with k.at(-.040, .196, .050, rz=.42, rx=-.34):
+            with k.having(finish="satin"): k.lathe([(.043, -.030), (.041, -.022), (.026, .012), (.014, .026), (.012, .036), (0, .040)], Y, 22, cap=False)
+            with k.having(finish="lamp"): k.disc(.0400, "#F4E3BC", 0, -.0255, 0, 20, -1)
+        k.light(-.055, .160, .075, .45)
+    for i, (h, d, c, a) in enumerate(((.145, .105, 1, .10), (.135, .098, 10, -.12), (.120, .088, 11, .16))): k.book(.245, t + sum((.022, .018, .020)[:i]), .115 - i * .003, (.022, .018, .020)[i], h, d, c, lie=True, ry=a)
+    with k.at(-.310, t, -.115): k.turned([(.022, 0), (.0235, .002), (.0235, .056), (.0215, .056), (.021, .010), (0, .008)], "#B4694E", seg=18); [k.tube([(cos(a) * .008, .012, sin(a) * .008), (cos(a) * .019, .082 + .010 * rnd(i), sin(a) * .019)], .0027, c, 6, "timber", keep=True) for i, (a, c) in enumerate(((.3, "#C9A04E"), (1.7, "#8E4438"), (3.0, "#4F6E8E"), (4.4, "#5E7E5E"), (5.4, "#2F3238")))]
+    my_open_book(k, -.300, t, .085, .18, .052, .078, "#6B7F5E"); k.tube([(-.330, t + .0185, .070), (-.268, t + .0175, .102)], .0026, "#C9A04E", 6, "timber", keep=True)
+    with k.at(0, 0, .315, ry=pi - .22): my_chair(k, K)
+
+def my_chair(k, C):
+    """A ladder-back chair, painted blue and rubbed bare at the edges; its front is +z."""
+    for s in (-1, 1): k.tube([(s * .142, 0, .138), (s * .138, .135, .134), (s * .134, .262, .130)], [.0095, .0125, .0135], C, 10, keep=True); k.tube(curve([(s * .134, 0, -.150), (s * .128, .262, -.126), (s * .134, .440, -.140), (s * .140, .578, -.168)], 4), [.0100, .0135, .0125, .0100], C, 10, keep=True); k.ball(.0125, C, s * .140, .582, -.169, seg=9); k.tube([(s * .139, .120, .134), (s * .129, .120, -.134)], .0070, C, 7, keep=True); k.tube([(s * .136, .225, .130), (s * .127, .225, -.128)], .0080, C, 7, keep=True)
+    k.tube([(-.139, .095, .136), (.139, .095, .136)], .0072, C, 7, keep=True); k.tube([(-.127, .130, -.133), (.127, .130, -.133)], .0070, C, 7, keep=True)
+    my_top(k, k.outline(.300, .285, .030, 5, bow=.004), .020, C, .248, b=.007, surf="painted")
+    for y, h, z in ((.362, .040, -.133), (.452, .044, -.143), (.540, .050, -.158)): my_sweep(k, [(x, y + .010 * cos(x / .134 * pi / 2), z - .016 * cos(x / .134 * pi / 2)) for x in (-.132 + .264 * i / 8 for i in range(9))], rr(.011, h, .004), C, "painted", up=(0, 1, -.12), scale=lambda t: (1, .72 + .28 * sin(pi * t)), wear=.8)
+    k.cushion(.270, .030, .250, "#D8CDB4", 0, .268, .005, surf="linen", dent=.8, crown=.018, n=4, r=.030, cord="#A8574C")
+    with k.at(.045, .335, -.186, rx=-.10, rz=.05):   # the satchel hangs from the back
+        L = "#80522F"; k.softbox(.170, .125, .042, L, 0, .010, 0, r=.012, puff=.006, surf="leather", n=2, cs=1); k.softbox(.174, .086, .008, tone(L, 1.10), 0, .054, -.0245, r=.0035, puff=.003, surf="leather", n=2, cs=1)
+        for s in (-1, 1): k.box(.014, .100, .003, tone(L, .78), s * .045, .026, -.0305, b=.001, surf="leather", vert=True); k.box(.020, .015, .003, BRASS, s * .045, .044, -.0325, b=.001, surf="metal")
+        for s in (-1, 1): k.tube(curve([(s * .080, .128, 0), (s * .070, .190, .006), (s * .055, .238, .020)], 4), .0042, tone(L, .82), 5, "leather", keep=True)
+        k.tube([(-.055, .238, .020), (.055, .238, .020)], .0042, tone(L, .82), 5, "leather", keep=True)
+
+@piece("spiegel", "schlafzimmer", at=(-1.2, 0, -.28, pi / 2), flat=True)
+def spiegel(k):
+    """A bowed mirror in an old gilded frame; holiday snaps are stuck into its corner."""
+    O = [(x, y + .320) for x, y in arch(.340, .740, .150, 12)]; G = "#B8934E"
+    my_mould(k, O, [(0, 0), (0, .014), (.004, .020), (.012, .0235), (.019, .021), (.023, .014), (.029, .0125), (.033, .0150), (.037, .0125), (.041, .0060)], G, "metal", wear=.6)
+    m = mitre(O); I = [(p[0] - q[0] * .037, p[1] - q[1] * .037) for p, q in zip(O, m)]; X, Y, w, h = k.cell("white")[3] + k.cell("white")[1]
+    with k.having(finish="mirror", solid=False): k.poly([(a, b, .0075) for a, b in I], [((X + w) / 2, (Y + h) / 2)] * len(I), "#FFFFFF", "art", (0, 0, 1), ao=1)
+    with k.at(0, 1.045, .022):   # a small shell on top
+        for i in range(7): a = (i - 3) * .36; my_limb(k, [(0, .002, 0), (sin(a) * .018, .004 + cos(a) * .018, .003), (sin(a) * .036, .002 + cos(a) * .034, .001)], [.0035, .0062, .0050], G, "metal", 7, 2)
+        k.ball(.0095, G, 0, .001, .003, seg=9); [my_limb(k, [(s * .014, -.004, -.001), (s * .040, .000, -.001), (s * .066, -.014, -.003)], [.0060, .0065, .0030], G, "metal", 7, 3) for s in (-1, 1)]
+    for x, y, rz, p in ((.098, .392, -.14, "photo0"), (.082, .452, .20, "photo2")):
+        with k.at(x, y, .0165, rz=rz, rx=-.05): k.box(.070, .058, .0008, "#F2EDE0", 0, -.029, 0, b=0); k.pic(0, -.024, .060, .048, p, .0012)
+
+@piece("kuscheltier", "schlafzimmer", at=(.36, 0, -.25, .38), on=.38)
+def kuscheltier(k):
+    """A teddy that has been loved for years: a patch on its knee, one ear lower than the other, a red knitted scarf."""
+    C, B, D = "#A9794A", "#DCC29A", "#2A2320"
+    with k.at(0, .380, 0):
+        k.lathe([(.001, .000), (.038, .003), (.058, .018), (.066, .042), (.062, .070), (.050, .096), (.036, .114), (.020, .124), (.001, .127)], C, 20, surf="pile", cap=False, sz=.90, rough=.05)
+        with k.at(0, .056, .021): k.ball(.046, B, sy=1.08, sz=.88, seg=16, surf="pile", rough=.04)
+        with k.at(.003, .166, .006, rz=-.10, rx=.05):   # the head
+            k.ball(.058, C, sx=1.08, sy=.96, sz=.95, seg=18, surf="pile", rough=.05); k.ball(.0285, B, 0, -.012, .043, sx=1.12, sy=.86, sz=.95, seg=14, surf="pile"); k.ball(.0088, D, 0, .0045, .0690, sx=1.35, sy=.85, sz=.8, seg=10, surf="leather")
+            k.tube([(0, -.002, .0715), (0, -.013, .0705)], .0013, D, 4, keep=True); k.tube(curve([(-.011, -.018, .0660), (-.005, -.0205, .0690), (0, -.013, .0705), (.005, -.0205, .0690), (.011, -.018, .0660)], 3), .0013, D, 4, keep=True)
+            for s in (-1, 1):
+                with k.having(finish="varnish"): k.ball(.0070, D, s * .0225, .0120, .0485, seg=10)
+                k.ball(.0018, "#F4EFE4", s * .0225 + .0025, .0150, .0548, seg=5)
+                with k.at(s * .046, .040 - (.005 if s > 0 else 0), -.004, rz=-s * .55, ry=s * .30): k.ball(.0235, C, sz=.52, seg=12, surf="pile"); k.ball(.0155, B, 0, -.001, .0070, sz=.42, seg=10, surf="pile")
+        my_limb(k, [(-.050, .098, .006), (-.078, .070, .026), (-.074, .040, .056)], [.0205, .0190, .0215], C); my_limb(k, [(.050, .098, .004), (.082, .066, .014), (.086, .032, .036)], [.0205, .0190, .0215], C)
+        for s, a in ((-1, .10), (1, .22)):
+            foot = (s * (.052 + a * .10), .0275, .106); my_limb(k, [(s * .036, .026, .022), (s * .046, .025, .064), foot], [.0290, .0265, .0275], C, seg=13); k.ball(.0275, C, foot[0], foot[1] + .006, foot[2] + .004, sy=1.22, sz=.72, seg=13, surf="pile"); k.ball(.0190, B, foot[0], foot[1] + .008, foot[2] + .0195, sy=1.25, sz=.30, seg=11, surf="corduroy")
+        with k.at(-.047, .0495, .070, rx=-pi / 2 + .12, rz=.35): k.plaque(0, 0, .026, .026, .0025, "#6C86A0", b=.001, surf="tweed", wob=0)
+        for i in range(7): t = i / 6; yy = .022 + .070 * t; k.tube([(-.0035, yy, .0620 - .016 * (2 * t - 1) ** 2), (.0035, yy + .002, .0620 - .016 * (2 * t - 1) ** 2)], .0010, "#8A6238", 3, keep=True)
+        R = "#9A3D38"; k.tube([(sin(a) * .043, .1185 + .004 * sin(a * 2 + 1), cos(a) * .040 + .002) for a in (2 * pi * i / 18 for i in range(19))], .0125, R, 8, "wool", closed=True, keep=True); k.ball(.0145, R, .016, .114, .042, sy=1.1, seg=9, surf="wool")
+        for q, x1, ln in ((0, .010, .070), (1, .036, .058)): my_sweep(k, curve([(.016, .112, .046), (lerp((.016,), (x1,), .5)[0], .112 - ln * .5, .062), (x1, .112 - ln, .066 + .004 * q)], 3), rr(.025, .0065, .003), R, "wool", up=(0, .3, 1), angle=70, scale=lambda t: (.75 + .25 * t, 1))
