@@ -140,3 +140,179 @@ def noise(seed, amp=.06, k=1.0):
     r = random.Random(seed); T = [(V3(r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1)) * 1.6 * k, r.uniform(0, tau)) for _ in range(4)]; return lambda d: 1 + amp * sum(sin(float(np.dot(d, a)) + b) for a, b in T) / 2
 arch = lambda w, h, y=0, n=9, axis=2, e=1.0: [(V3(0, y + h * sin(pi * i / (n - 1)) ** e, -w * cos(pi * i / (n - 1))) if axis == 2 else V3(-w * cos(pi * i / (n - 1)), y + h * sin(pi * i / (n - 1)) ** e, 0)) for i in range(n)]
 circle = lambda r, y=0, n=16, sq=(1, 1): [V3(r * sq[0] * cos(tau * i / n), y, r * sq[1] * sin(tau * i / n)) for i in range(n + 1)]
+
+# ---------- how things are held ----------
+def hand(f, th): f = unit(V3(*f)); th = unit(V3(*th) - f * np.dot(V3(*th), f)); return dict(fing=f, back=np.cross(th, f))      # f: from the wrist to the knuckles, th: out of the fist at the thumb
+GRIP = { # how the fingers close: (fingers, tips, thumb), index finger, where the held thing lies in the hand (along the fingers, to the thumb, out of the palm)
+    "fist": ((.35, .80, .6), (.15, .95), (.32, 0, .125)), "neck": ((.2, .6, 1.2), (.2, .6), (.30, 0, .165)), "glass": ((.2, .4, 1.7), (.2, .4), (.28, 0, .235)), "flat": ((-.15, -.08, .1), (-.12, -.06), (.30, 0, .085)), "sheet": ((.10, .30, .9), (.08, .34), (.42, .03, .125)), "pen": ((.7, .6, .5), (.45, .75), (.36, .10, .13))}
+def reach(off, f, th, grip, pole=(.30, -.8, -.7), clav=(0, 0)): g = GRIP[grip]; return dict(at=SH + V3(*off), pole=pole, clav=clav, curl=g[0], index=g[1], **hand(f, th))
+def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at=at, pole=pole, wrist=(.10, 0, 0), curl=(.34, .40, .25))
+SHAFT = unit(V3(-.10, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
+def _over(t): # a long shaft over the shoulder: the hand in front, thumb along the shaft
+    return reach((.03, -.46 + s_(t), .56), np.cross((1, 0, .12), SHAFT), SHAFT, "fist", (.5, -1, -.2))
+_side = lambda t: reach((.52 + s_(t), -1.63, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.92 + s_(t), .66), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
+HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written for the left side, the right one is mirrored), the grip, how the thing is turned
+    "side": ("R", lambda t: (_side(t), None), "fist", None),
+    "front": ("LR", lambda t: (_front(t), _front(t)), "flat", None),
+    "one": ("R", lambda t: (_one(t), None), "fist", None),
+    "glass": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
+    "neck": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
+    "flat": ("R", lambda t: (reach((.0, -.84 + s_(t), .64), (-.22, .02, 1), (1, 0, .2), "flat", (.45, -.8, -.6)), None), "flat", None),
+    "sheet": ("R", lambda t: (reach((-.20, -.66 + s_(t), .72), (-.42, .62, .62), (.75, .55, .1), "sheet"), None), "sheet", None),
+    "shoulder": ("R", lambda t: (_over(t), None), "fist", np.column_stack([np.cross(SHAFT, unit(V3(0, .66, .74) - SHAFT * np.dot(V3(0, .66, .74), SHAFT))), SHAFT, unit(V3(0, .66, .74) - SHAFT * np.dot(V3(0, .66, .74), SHAFT))])),
+    "high": ("R", lambda t: (reach((-.10, -.52 + s_(t), .62), (-.40, .25, 1), (0, 1, 0), "fist"), None), "fist", None),
+}
+def pose(name, t=0.0, base=None):
+    r, l = HOLDS[name][1](t); z = (0, 0, 0); return dict(base or dict(footL=dict(at=z), footR=dict(at=z)), armR=r or loose(t), armL=l or loose(t))
+def seat(name, k, turn=None):
+    """meta["grip"]: where a thing sits on the hand bone, so that its point k.hand lies in the grip."""
+    arms, _, g, T = HOLDS[name]; T = turn if turn is not None else T if T is not None else np.eye(3); L, hp, _ = rig.solve(pose(name)); G, _ = rig.fk(L, hp); s = "R" if "R" in arms else "L"; x, y, z = GRIP[g][2]; c = AD * x + V3(0, 0, y) + PN * z; c = c * V3(-1, 1, 1) if s == "R" else c; r4 = lambda a: [round(float(v), 4) for v in a]
+    R = G["hand" + s].T @ T; h = np.array(k.hand, float) * CM; m = dict(bone="hand" + s, at=r4(c - R @ h), turn=r4(rig.quat(R)), pose="hold_" + name, arms=arms, hand=r4(h))
+    if k.hand2 is not None: m["hand2"] = r4(np.array(k.hand2) * CM); m["palm"] = r4(c); m["palm2"] = r4(c * V3(-1, 1, 1))
+    return m
+
+# ---------- from a Kit to what the app loads ----------
+def turned_out(k):
+    """Every closed piece faces outward (cloth coordinates go along)."""
+    old = [tuple(f) for f in k.f]; Mesh.orient(k); k.u = [u if u is None or f == g else u[::-1] for f, g, u in zip(old, k.f, k.u)]; return k
+def seen(k):
+    """Drops every face that nobody can see from outside: from a few places on it, all directions are blocked."""
+    t = k.bvh(); V = np.array(k.v); R = 3 * max(np.ptp(V, axis=0)); D = [V3(math.cos(i * 2.399963) * math.sqrt(1 - z * z), z, math.sin(i * 2.399963) * math.sqrt(1 - z * z)) for i in range(72) for z in [1 - 2 * (i + .5) / 72]]; keep = []
+    for j, f in enumerate(k.f):
+        P = V[list(f)]; c = P.mean(axis=0); n = np.cross(P[1] - P[0], P[2] - P[0]) if len(P) == 3 else np.cross(P[2] - P[0], P[3] - P[1]); l = np.linalg.norm(n)
+        if l < 1e-9: continue
+        n /= l; ok = False
+        for p in [c] + [c + (q - c) * .8 for q in P]:
+            for sg in (1, -1):
+                o = Vector(p + n * sg * .03)
+                if any(t.ray_cast(o, Vector(d), R)[0] is None for d in D if np.dot(d, n) * sg > .08): ok = True; break
+            if ok: break
+        if ok: keep.append(j)
+    k.f, k.a, k.u = [k.f[j] for j in keep], [k.a[j] for j in keep], [k.u[j] for j in keep]; return k
+def tidy(k):
+    used = sorted({i for f in k.f for i in f}); at = {j: i for i, j in enumerate(used)}; k.v = [k.v[i] for i in used]; k.w = [W(root=1)] * len(used); k.f = [tuple(at[i] for i in f) for f in k.f]; return k
+def cut(k):
+    """Quads to triangles over the shorter diagonal."""
+    F, A, U = [], [], []
+    for f, a, u in zip(k.f, k.a, k.u):
+        if len(f) == 4: p = [k.v[i] for i in f]; w = [(0, 1, 2), (0, 2, 3)] if np.linalg.norm(p[0] - p[2]) <= np.linalg.norm(p[1] - p[3]) + 1e-6 else [(0, 1, 3), (1, 2, 3)]
+        else: w = [(0, i, i + 1) for i in range(1, len(f) - 1)]
+        for t in w: F.append(tuple(f[i] for i in t)); A.append(a); U.append([u[i] for i in t] if u else None)
+    k.f, k.a, k.u = F, A, U; return k
+def edges(k, deg=50):
+    """Points on sharp edges are doubled, so that flat sides stay flat and round ones round."""
+    V = np.array(k.v); F = np.array(k.f); N = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12); lim = math.cos(math.radians(deg)); at = {}
+    for j, f in enumerate(k.f):
+        for i in f: at.setdefault(i, []).append(j)
+    f2 = [list(f) for f in k.f]
+    for v, fs in at.items():
+        if len(fs) < 2: continue
+        par = {j: j for j in fs}
+        def find(j):
+            while par[j] != j: j = par[j]
+            return j
+        for x in range(len(fs)):
+            for y in range(x):
+                a, b = fs[x], fs[y]
+                if len(set(k.f[a]) & set(k.f[b])) > 1 and N[a] @ N[b] > lim: par[find(a)] = find(b)
+        for g in sorted({find(j) for j in fs})[1:]:
+            i = len(k.v); k.v.append(k.v[v].copy()); k.w.append(k.w[v])
+            for j in fs:
+                if find(j) == g: f2[j][f2[j].index(v)] = i
+    k.f = [tuple(f) for f in f2]; return k
+def finish(k, q):
+    tidy(k); turned_out(k); seen(k); tidy(k); n = sum(len(f) - 2 for f in k.f); k.raw = n
+    if q > 1:
+        k.u = [None] * len(k.f)
+        if n > LIMIT[q]: m = reduce(k, LIMIT[q] - 4); k.v, k.w, k.f, k.a, k.u = list(m.v), list(m.w), list(m.f), list(m.a), [None] * len(m.f); tidy(k)
+    return edges(cut(k), 50 if q == 1 else 62)
+def paint(k, q):
+    """Gives every colour a slot whose usual colour comes close (then the thing looks right even without meta cols)."""
+    names = {}
+    for f, a in zip(k.f, k.a): names[a[0]] = names.get(a[0], 0) + 1
+    free, to = dict(POOL), {}
+    for n in sorted(names, key=lambda n: -names[n]): s = min(free, key=lambda s: np.linalg.norm(rgb(POOL[s]) - rgb(PAL[n][0]))); to[n] = s; del free[s]
+    k.a = [(to[a[0]], a[1], "") for a in k.a]; return dict(cols={to[n]: PAL[n][0] for n in names}, mats={to[n]: [PAL[n][1] if q == 1 else "plain", PAL[n][2], PAL[n][3]] for n in names})
+
+THINGS = {}
+def thing(id, hold, turn=None, up=0, other=None, **kw):
+    """Registers prop:<id>. up: 1 = always upright, however the arm moves; other: a second thing for the other hand."""
+    def deco(fn): THINGS[id] = (lambda q: fn(q, **kw), hold, turn, up, other); OWNER["prop:" + id] = "props_all"; PARTS["prop:" + id] = lambda B, q: part_of(B, id, q); return fn
+    return deco
+def make(id, q): return finish(THINGS[id][0](q), q)
+def part_of(B, id, q):
+    if q == 0: return None      # the app shows level 1 in the hand of the player too
+    fn, hold, turn, up, other = THINGS[id]; k = make(id, q); g = seat(hold, k, turn); meta = paint(k, q); g.update({"up": up} if up else {}, **({"with": other} if other else {})); V = np.array(k.v) * CM; k.v = list(V); B.bind = lambda P: (np.zeros((len(P), 4), int), np.tile([255, 0, 0, 0], (len(P), 1)))      # (nothing moves it but the hand)
+    meta["grip"] = g; meta["box"] = [round(float(x), 3) for x in (*V.min(axis=0), *V.max(axis=0))]
+    if len(k.f) > LIMIT[q]: print("   TOO MANY triangles:", id, q, len(k.f), flush=True)
+    return k, dict(corner=[u or [(0, 0)] * 3 for u in k.u], asis=True, aodist=.38, meta=meta)
+
+# ========================= CONTAINERS =========================
+def basket(k, r=13, h=12, high=20, liner=None):
+    """A round wicker basket: staves, a plaited rim, a handle of twisted cane with a bound grip. Contents lie at about y = h - 1."""
+    seg = k.n(24, 9, 7); wave = lambda a, rr, y: 1 + (.016 * math.cos(a * seg / 2) if k.q == 1 else 0)
+    k.lathe([(r * .62, 0), (r * .70, .6), (r * .86, h * .45), (r * .97, h * .92), (r, h)] if k.q == 1 else [(r * .62, 0), (r * .85, h * .45), (r, h)], seg, "wicker", wob=wave); k.lathe([(r * .94, h), (r * .82, h * .5), (r * .6, 1.2), (0, 1.0)] if k.q == 1 else [(r * .94, h), (0, h * .35)], seg, "wicker", .72); k.tex("cyl", 1)
+    k.rope(circle(r * .985, h + .2, k.n(28, 9, 7)), 1.25, "wicker2", n=k.n(29, 10, 8), turns=7); P = arch(r * .95, high, h - 1.5, 11, e=.8); k.rope(P, .75, "wicker2", n=17, turns=5)
+    top = [p for p in spline(P, 33)][12:21]; k.rod(top, 1.25, k.n(7, 4, 3), "reed", n=k.n(5, 3, 2), flat=.9); k.hand = top[4]; return k
+def tomato(q, s=1.0, seed=1):
+    k = Kit(q); r = 3.7 * s; f = noise(seed, .05); ribs = lambda d: f(d) * (1 + .05 * math.cos(5 * math.atan2(d[2], d[0])) * max(0, d[1])) * (1 - .16 * max(0, d[1]) ** 8)
+    k.ball((r, r * .84, r), k.n(10, 6, 5), k.n(6, 4, 3), "tomato", wob=ribs)
+    if q == 1:
+        for i in range(5): a = tau * i / 5 + seed; d = V3(cos(a), 0, sin(a)); k.leaf([V3(0, r * .74, 0), d * r * .42 + V3(0, r * .84, 0), d * r * .85 + V3(0, r * .62, 0)], 1.5 * s, "leaf", n=2, fold=.5)
+        k.rod([(0, r * .7, 0), (.3, r * 1.02, .1), (.7, r * 1.18, .1)], .3, 4, "leaf3", caps=(False, True))
+    elif q == 2: k.rod([(0, r * .7, 0), (.3, r * 1.1, .1)], .6, 3, "leaf")
+    return k
+
+# ========================= TOOLS =========================
+def shaft(k, L, r=1.45, slot="wood2", butt="red"):
+    """An ash handle: a little belly where the hands work, a rounded, dipped end."""
+    k.rod([(0, y, 0) for y in (7, 14, 38, 80, L)] if k.q < 3 else [(0, 7, 0), (0, L, 0)], lambda t: r * (1 + .10 * math.exp(-((t - .28) / .2) ** 2) - .12 * t), k.n(8, 5, 3), slot, caps=(False, False)).tex("cyl", 1); k.rod([(0, 1, 0), (0, 7, 0)], r * 1.09, k.n(8, 5, 3), butt, rnd=k.n(2, 0, 0), caps=(True, False)); return k
+@thing("hoe", "shoulder")
+def hoe(q):
+    k = shaft(Kit(q), 132); k.rod([(0, 122, 0), (0, 131, 0), (0, 137, 0)], lambda t: 2.0 - .5 * t, k.n(8, 5, 3), "iron", caps=(True, True)); k.rod([(0, 135, 0), (0, 142, -1), (0, 145, -5), (0, 143, -9)], lambda t: 1.1, k.n(6, 4, 3), "iron", n=k.n(7, 3, 2))
+    def blade(back): return lambda u, v: V3((u - .5) * lerp(9, 17, v ** .7), 145 - v * 17 - 1.2 * (2 * u - 1) ** 2, -9 - 3.0 * sin(v * 1.4) + (.45 if back else 0) * (1 - .8 * v) + .8 * (2 * u - 1) ** 2)
+    nu, nv = k.n(6, 2, 2), k.n(5, 2, 1); sl = lambda u, v: "steel" if v > .72 else "iron"; a = k.grid(blade(0), nu, nv, sl); b = k.grid(blade(1), nu, nv, sl)
+    for r0, r1 in ([(a[0], b[0]), (a[-1], b[-1])] + [([r[i] for r in a], [r[i] for r in b]) for i in (0, -1)]): [k.face((r0[i], r0[i + 1], r1[i + 1], r1[i]), "iron") for i in range(len(r0) - 1)]
+    k.hand, k.hand2 = V3(0, 36, 0), V3(0, 88, 0); return k
+
+# ========================= PAPER =========================
+@thing("brief", "sheet")
+def brief(q):
+    k = Kit(q); w, h = 21, 14.5; puff = lambda x, y: .5 * (1 - (2 * x / w) ** 4) * (1 - (2 * y / h) ** 4)
+    for s in (1, -1): k.grid(lambda u, v: V3((u - .5) * w, (v - .5) * h, s * (.12 + puff((u - .5) * w, (v - .5) * h))), k.n(8, 2, 1), k.n(6, 2, 1), "paper")
+    # the side with the address (towards the person): stamp, postmark, lines of writing
+    if q < 3: k.slab((-7.4, 3.9, -.62), (3.6, 4.4, .14), "white", 0); k.slab((-7.4, 3.9, -.68), (2.8, 3.6, .16), "blue", 0)
+    if q == 1:
+        k.lathe([(0, 0), (1.0, 0), (1.0, .05), (0, .05)], 8, "yellow"); n = 8 * 2 + 0; sun = len(k.v) - (8 * 2 + 2); [k.v.__setitem__(i, V3(-7.4 + k.v[i][0], 4.1 + k.v[i][2], -.80 - k.v[i][1])) for i in range(sun, len(k.v))]
+        for j in range(3): k.line([(-3.2 + .4 * x - .0, 4.8 - j * 1.3 + .35 * sin(x * 1.5), -.72) for x in range(-6, 9)], .28, "ink", up=V3(0, 0, -1))
+        for j, l in enumerate((9.5, 8, 6)): k.line([(6 - l * i / 12 , -.4 - j * 2.2 + .30 * sin(i * 2.3 + j), -.72) for i in range(13)], .42, "ink", up=V3(0, 0, -1))
+    elif q == 2: [k.slab((3 - j, -.6 - j * 2.4, -.62), (8 - j, .7, .1), "ink", 0) for j in range(2)]
+    # the back: the pointed flap and a red seal
+    tip = V3(0, -1.6, .95); A, B_, C = V3(-w / 2 + .2, h / 2, .16), V3(w / 2 - .2, h / 2, .16), tip; mid = V3(0, h / 2, .30); i = [k.vert(p, "root") for p in (A, mid, B_, tip, V3(-w / 4, 2.4, .72), V3(w / 4, 2.4, .72), V3(0, 2.6, .86))]; f = [(i[0], i[4], i[6], i[1]), (i[1], i[6], i[5], i[2]), (i[4], i[3], i[6]), (i[6], i[3], i[5])]
+    for x in f: k.face(x, "paper2" if q > 1 else "paper", .96)
+    if q == 1: d = V3(0, -.18, -.12); lo = [k.vert(k.v[j] + d, "root") for j in (i[0], i[4], i[3], i[5], i[2])]; hi = (i[0], i[4], i[3], i[5], i[2]); [k.face((hi[a], lo[a], lo[a + 1], hi[a + 1]), "paper2", .8) for a in range(4)]
+    k.lathe([(0, 0), (1.9, 0), (2.0, .3), (1.5, .55), (1.3, .42), (0, .40)] if q == 1 else [(1.9, 0), (1.6, .5), (0, .5)], k.n(14, 6, 4), "red", wob=lambda a, r, y: 1 + .05 * sin(a * 3) + .04 * sin(a * 5 + 1)); n = 0
+    seal = len(k.v) - ((14 * 4 + 2) if q == 1 else (k.n(14, 6, 4) * 2 + 1)); [k.v.__setitem__(j, V3(k.v[j][0], -1.4 + k.v[j][2], .92 + k.v[j][1])) for j in range(seal, len(k.v))]
+    k.hand = V3(-7.5, -5.6, 0); return k
+
+# ========================= CROPS =========================
+@thing("tomate", "side", up=1)
+def tomate(q):
+    k = basket(Kit(q))
+    for i, (p, r) in enumerate(dome(k.n(8, 7, 5), 8.2, 9.8, 4.2, 3)): k.put(tomato(q, r.uniform(.92, 1.12), i), p, rot(r.uniform(-28, 28), r.uniform(0, 360), r.uniform(-28, 28)))
+    return k
+
+# ========================= CUPS AND PLATES =========================
+def cup(q, what="coffee", foam=None, body="china", band="china2", r=4.1, h=6.2, saucer=True):
+    k = Kit(q); y0 = 1.0 if saucer else 0; n = k.n(14, 7, 5); bow = lambda t: r * (.56 + .44 * math.sin(min(1, t * 1.05) * pi / 2) ** .8)
+    k.lathe([(0, y0), (r * .55, y0), (r * .55, y0 + .5), (bow(.25), y0 + 1.0), (bow(.55), y0 + h * .5), (r * .985, y0 + h * .80), (r, y0 + h * .90, band), (r * 1.02, y0 + h, body), (r * .93, y0 + h, body), (r * .90, y0 + h * .82, body), (0, y0 + h * .82, foam or what)] if q == 1 else [(r * .5, y0), (r * .9, y0 + h * .45), (r, y0 + h, body), (r * .9, y0 + h * .85), (0, y0 + h * .85, foam or what)], n, body)
+    if q < 3: k.rod([(r * .93, y0 + h * .80, 0), (r * 1.5, y0 + h * .82, 0), (r * 1.62, y0 + h * .50, 0), (r * .98, y0 + h * .28, 0)], .48, k.n(5, 3), body, n=k.n(7, 4), flat=1.5, caps=(False, False))
+    if saucer: k.lathe([(0, .1), (r * .9, 0), (r * 1.1, .5), (r * 1.85, 1.35), (r * 1.88, 1.55), (r * 1.7, 1.45, band), (r * .9, .85, body), (0, .85)] if q == 1 else [(r * .9, 0), (r * 1.88, 1.5), (0, .9)], n + (2 if q == 1 else 0), body)
+    return k
+@thing("tray", "front", up=1)
+def tray(q):
+    k = Kit(q); n = k.n(28, 10, 8); sq = lambda a, r, y: (abs(cos(a)) ** 4 + abs(sin(a)) ** 4) ** -.25; oval = (1.0, .68)
+    k.lathe([(0, 0), (19.5, 0), (20.6, .8), (21.8, 3.2), (21.2, 3.5), (20.0, 1.4), (19.2, 1.0), (0, 1.0)] if q == 1 else [(0, 0), (19.5, 0), (21.8, 3.4), (19.5, .9), (0, .9)], n, "wood", sq=oval, wob=sq).tex("box", 0)
+    for s in (-1, 1): k.rod([(s * 21.0, 2.8, -4.5), (s * 22.6, 5.4, -3.6), (s * 23.2, 6.0, 0), (s * 22.6, 5.4, 3.6), (s * 21.0, 2.8, 4.5)], .62, k.n(6, 3, 3), "brass", n=k.n(9, 4, 3), caps=(False, False))
+    for x, z, a, w in ((-10.5, 4.5, 40, "coffee"), (10.5, 3.6, 150, "coffee"), (.3, -5.2, 250, "coffee")): k.put(cup(q, w, "crema" if x > 1 else None), (x, 1.0, z), rot(0, a), .86)
+    k.hand, k.hand2 = V3(-10.5, 0, -2), V3(10.5, 0, -2); return k

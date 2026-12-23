@@ -37,7 +37,7 @@ def tone(c, f):
 def mixc(a, b, t): return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02X}" for i in (1, 3, 5))
 def curve(pts, n=6):
     """A soft line through the given points (n steps between two)."""
-    q = [add(pts[0], sub(pts[0], pts[1]))] + list(pts) + [add(pts[-1], sub(pts[-1], pts[-2]))]; out = []
+    ext = lambda a, b: tuple(2 * u - v for u, v in zip(a, b)); q = [ext(pts[0], pts[1])] + list(pts) + [ext(pts[-1], pts[-2])]; out = []
     for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
         for i in range(n): t = i / n; out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in range(len(b))))
     return out + [tuple(pts[-1])]
