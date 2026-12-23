@@ -379,7 +379,7 @@ def unseen(m, B, far=.32):
     for sd in {side(a) for a in m.a}: t = Mesh(); t.v = m.v; t.f = [f for f, a in zip(m.f, m.a) if side(a) == sd and a[2] not in ("skirt", "under_")]; t.a = [("top", 1.0, "")] * len(t.f); occ[sd] = t.bvh() if t.f else None
     skin = B.tree(SKIN)[0]; keep = []
     for f, a in zip(m.f, m.a):
-        if a[0] == "skin" or a[2] in ("skirt", "under_") or not occ[side(a)] or all(abs(m.v[i][0]) < .16 and m.v[i][2] > .05 and up(2.9) < m.v[i][1] < up(4.35) for i in f): keep.append(True); continue      # (what lies under a button strip stays: under an open jacket figure.js pushes the strip in)
+        if a[0] == "skin" or a[2] in ("skirt", "under_") or not occ[side(a)]: keep.append(True); continue
         P = [m.v[i] for i in f]; c = np.mean(P, axis=0); n = np.cross(P[1] - P[0], P[2] - P[0]); n = unit(n) if np.linalg.norm(n) > 1e-12 else V3(0, 1, 0); D = sorted(RAYS, key=lambda d: -float(np.dot(d, n))); seen = False
         for p in [c] + [lerp(c, x, .82) for x in P]:
             for d in D:
@@ -551,6 +551,12 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if todo: m.orient()
     if q in (1, 2): crisp(m)
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
+    if q == 0:      # the lower edges of button strips and cables look a little forward, or figure.js leaves them where they are when it moves the rest under an open jacket
+        for i in {i for f, a in zip(m.f, m.a) if a[2] in ("torso", "under") and a[0] != "skin" for i in f}:
+            p = m.v[i]
+            if p[2] > .05 and abs(p[0]) < .36 and up(2.75) < p[1] < up(4.40):
+                b = B.near(p, SKIN)[1]; d = float(np.dot(N[i], b))
+                if -.35 < d < .42: N[i] = unit(N[i] - b * d) * .89 + b * .455
     if q < 2: unseen(m, B)
     m.a = [(a, t if t in (RIB, EVEN) else 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
     m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees: a quarter less to download
