@@ -1,11 +1,11 @@
 {
  "name": "people-build-props-all-d669c",
- "id": "1797998295",
+ "id": "1797998990",
  "exit": 0,
- "seconds": 142,
+ "seconds": 86,
  "files": [
+  "design/blender/people/out/people-props_all.bin",
   "design/blender/people/out/props_all.cache",
-  "design/blender/people/out/base.cache",
-  "design/blender/people/out/people-props_all.bin"
+  "design/blender/people/out/base.cache"
  ]
 }
