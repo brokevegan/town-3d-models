@@ -1,105 +1,105 @@
-  prop:hoe: 402 / 129 / 54 triangles, 0.2 s
-  prop:brief: 593 / 82 / 17 triangles, 0.2 s
-  prop:tomate: 1395 / 296 / 124 triangles, 0.9 s
-  prop:apfel: 1234 / 296 / 125 triangles, 1.0 s
-  prop:pflaume: 1300 / 296 / 125 triangles, 0.7 s
-  prop:kirsche: 1478 / 295 / 125 triangles, 0.7 s
-  prop:kartoffel: 804 / 294 / 129 triangles, 0.8 s
-  prop:karotte: 1389 / 296 / 125 triangles, 0.7 s
-  prop:salat: 1412 / 296 / 126 triangles, 0.9 s
-  prop:kohl: 1046 / 295 / 96 triangles, 0.9 s
-  prop:mais: 1382 / 296 / 126 triangles, 0.8 s
-  prop:kuerbis: 507 / 134 / 49 triangles, 0.3 s
-  prop:pilz: 1427 / 295 / 125 triangles, 0.8 s
-  prop:beere: 1287 / 296 / 125 triangles, 0.8 s
-  prop:erdbeere: 1436 / 296 / 126 triangles, 0.8 s
+  prop:hoe: 475 / 137 / 60 triangles, 0.2 s
+  prop:brief: 596 / 90 / 17 triangles, 0.2 s
+  prop:tomate: 1395 / 296 / 124 triangles, 0.8 s
+  prop:apfel: 1234 / 296 / 125 triangles, 0.9 s
+  prop:pflaume: 1300 / 296 / 125 triangles, 0.6 s
+  prop:kirsche: 1478 / 295 / 125 triangles, 0.6 s
+  prop:kartoffel: 1088 / 296 / 124 triangles, 0.7 s
+  prop:karotte: 1478 / 295 / 125 triangles, 0.7 s
+  prop:salat: 1412 / 296 / 126 triangles, 0.8 s
+  prop:kohl: 1046 / 295 / 96 triangles, 0.8 s
+  prop:mais: 1382 / 295 / 126 triangles, 0.7 s
+  prop:kuerbis: 869 / 190 / 49 triangles, 0.3 s
+  prop:pilz: 1427 / 295 / 125 triangles, 0.7 s
+  prop:beere: 1441 / 296 / 125 triangles, 0.9 s
+  prop:erdbeere: 1238 / 295 / 125 triangles, 0.8 s
   prop:ei: 1318 / 296 / 126 triangles, 0.8 s
   prop:weizen: 1227 / 168 / 104 triangles, 0.6 s
-  prop:hafer: 1269 / 132 / 104 triangles, 0.6 s
-  prop:sonnenblume: 1256 / 176 / 126 triangles, 0.5 s
-  prop:brot: 458 / 129 / 66 triangles, 0.3 s
-  prop:broetchen: 1148 / 296 / 125 triangles, 0.9 s
-  prop:brezel: 1483 / 295 / 125 triangles, 0.8 s
-  prop:hefezopf: 647 / 296 / 125 triangles, 1.6 s
-  prop:kuerbisbrot: 590 / 173 / 122 triangles, 0.3 s
-  prop:sonnenblumenbrot: 592 / 174 / 124 triangles, 0.3 s
-  prop:maisbrot: 488 / 151 / 96 triangles, 0.3 s
-  prop:vollkornbrot: 623 / 193 / 96 triangles, 0.3 s
-  prop:holzofenbrot: 550 / 213 / 109 triangles, 0.3 s
-  prop:haferkekse: 971 / 295 / 65 triangles, 0.5 s
-  prop:fladenbrot: 616 / 98 / 67 triangles, 0.2 s
-  prop:karottenkuchen: 996 / 199 / 123 triangles, 0.4 s
-  prop:erdbeerkuchen: 1429 / 151 / 107 triangles, 0.6 s
-  prop:kaesekuchen: 532 / 101 / 67 triangles, 0.2 s
-  prop:apfelkuchen: 1141 / 296 / 126 triangles, 0.9 s
-  prop:beerenkuchen: 1134 / 278 / 124 triangles, 0.8 s
-  prop:kirschtorte: 1152 / 271 / 125 triangles, 0.5 s
-  prop:eistorte: 911 / 244 / 125 triangles, 0.4 s
-  prop:kuchen: 762 / 139 / 105 triangles, 0.2 s
-  prop:pflaumenkuchen: 986 / 222 / 126 triangles, 0.6 s
-  prop:apfelstrudel: 770 / 294 / 126 triangles, 0.6 s
-  prop:kaffee: 553 / 172 / 50 triangles, 0.2 s
-  prop:milchkaffee: 603 / 146 / 74 triangles, 0.2 s
-  prop:kakao: 717 / 164 / 66 triangles, 0.3 s
-  prop:tee: 619 / 174 / 75 triangles, 0.2 s
-  prop:karottensaft: 422 / 122 / 81 triangles, 0.2 s
-  prop:tomatensaft: 446 / 112 / 76 triangles, 0.2 s
-  prop:apfelsaft: 441 / 100 / 72 triangles, 0.2 s
-  prop:apfelschorle: 495 / 124 / 83 triangles, 0.3 s
-  prop:limonade: 495 / 128 / 86 triangles, 0.3 s
+  prop:hafer: 1269 / 132 / 104 triangles, 0.5 s
+  prop:sonnenblume: 1256 / 230 / 125 triangles, 0.4 s
+  prop:brot: 858 / 281 / 100 triangles, 0.5 s
+  prop:broetchen: 1417 / 295 / 126 triangles, 1.2 s
+  prop:brezel: 1450 / 295 / 126 triangles, 0.8 s
+  prop:hefezopf: 892 / 296 / 126 triangles, 1.5 s
+  prop:kuerbisbrot: 1127 / 296 / 125 triangles, 0.5 s
+  prop:sonnenblumenbrot: 1328 / 296 / 126 triangles, 0.7 s
+  prop:maisbrot: 1027 / 295 / 126 triangles, 0.6 s
+  prop:vollkornbrot: 1029 / 296 / 126 triangles, 0.6 s
+  prop:holzofenbrot: 590 / 213 / 109 triangles, 0.3 s
+  prop:haferkekse: 1446 / 273 / 65 triangles, 0.8 s
+  prop:fladenbrot: 1008 / 236 / 82 triangles, 0.3 s
+  prop:karottenkuchen: 1162 / 199 / 123 triangles, 0.4 s
+  prop:erdbeerkuchen: 1497 / 151 / 107 triangles, 0.5 s
+  prop:kaesekuchen: 698 / 101 / 67 triangles, 0.2 s
+  prop:apfelkuchen: 1291 / 296 / 126 triangles, 1.0 s
+  prop:beerenkuchen: 1441 / 278 / 124 triangles, 0.8 s
+  prop:kirschtorte: 1318 / 271 / 125 triangles, 0.5 s
+  prop:eistorte: 1023 / 244 / 125 triangles, 0.4 s
+  prop:kuchen: 872 / 139 / 105 triangles, 0.2 s
+  prop:pflaumenkuchen: 986 / 222 / 126 triangles, 0.5 s
+  prop:apfelstrudel: 804 / 294 / 126 triangles, 0.6 s
+  prop:kaffee: 577 / 172 / 50 triangles, 0.2 s
+  prop:milchkaffee: 627 / 146 / 74 triangles, 0.2 s
+  prop:kakao: 787 / 155 / 66 triangles, 0.3 s
+  prop:tee: 643 / 174 / 75 triangles, 0.2 s
+  prop:karottensaft: 510 / 122 / 81 triangles, 0.2 s
+  prop:tomatensaft: 541 / 112 / 76 triangles, 0.2 s
+  prop:apfelsaft: 533 / 100 / 72 triangles, 0.2 s
+  prop:apfelschorle: 569 / 124 / 83 triangles, 0.4 s
+  prop:limonade: 587 / 128 / 86 triangles, 0.2 s
   prop:milchshake: 563 / 101 / 72 triangles, 0.3 s
   prop:eiskaffee: 548 / 151 / 83 triangles, 0.3 s
-  prop:eisbecher: 678 / 221 / 116 triangles, 0.6 s
-  prop:erdbeerbecher: 702 / 201 / 119 triangles, 0.5 s
-  prop:spaghettieis: 1048 / 271 / 104 triangles, 1.0 s
+  prop:eisbecher: 793 / 221 / 116 triangles, 0.5 s
+  prop:erdbeerbecher: 821 / 201 / 119 triangles, 0.5 s
+  prop:spaghettieis: 1416 / 285 / 103 triangles, 1.0 s
   prop:erdbeereis: 557 / 146 / 71 triangles, 0.3 s
-  prop:milch: 372 / 88 / 60 triangles, 0.1 s
-  prop:wasser: 458 / 104 / 60 triangles, 0.2 s
-  prop:sonnenblumenoel: 642 / 119 / 89 triangles, 0.3 s
+  prop:milch: 444 / 88 / 60 triangles, 0.1 s
+  prop:wasser: 526 / 104 / 60 triangles, 0.2 s
+  prop:sonnenblumenoel: 714 / 137 / 99 triangles, 0.2 s
   prop:sahne: 680 / 207 / 67 triangles, 0.2 s
-  prop:bratkartoffeln: 1280 / 295 / 107 triangles, 0.7 s
-  prop:kartoffelsalat: 1107 / 276 / 109 triangles, 0.6 s
-  prop:gemuesesuppe: 799 / 278 / 97 triangles, 0.5 s
+  prop:bratkartoffeln: 1390 / 295 / 107 triangles, 0.7 s
+  prop:kartoffelsalat: 1249 / 276 / 109 triangles, 0.6 s
+  prop:gemuesesuppe: 799 / 278 / 97 triangles, 0.4 s
   prop:pilzsuppe: 552 / 152 / 80 triangles, 0.2 s
-  prop:tomatensuppe: 581 / 105 / 55 triangles, 0.2 s
+  prop:tomatensuppe: 581 / 105 / 55 triangles, 0.3 s
   prop:kuerbissuppe: 498 / 146 / 64 triangles, 0.2 s
   prop:suppe: 969 / 259 / 127 triangles, 0.4 s
-  prop:grillmais: 680 / 207 / 117 triangles, 0.3 s
-  prop:kohlroulade: 1038 / 295 / 125 triangles, 0.5 s
-  prop:kartoffelpuffer: 909 / 200 / 124 triangles, 0.4 s
-  prop:kaesespaetzle: 1431 / 295 / 114 triangles, 1.3 s
-  prop:kuerbisauflauf: 787 / 184 / 84 triangles, 0.3 s
-  prop:tray: 1440 / 296 / 126 triangles, 0.5 s
+  prop:grillmais: 1112 / 207 / 117 triangles, 0.4 s
+  prop:kohlroulade: 1476 / 295 / 126 triangles, 0.6 s
+  prop:kartoffelpuffer: 1019 / 200 / 124 triangles, 0.4 s
+  prop:kaesespaetzle: 1478 / 295 / 114 triangles, 0.8 s
+  prop:kuerbisauflauf: 1436 / 295 / 124 triangles, 0.7 s
+  prop:tray: 1464 / 296 / 126 triangles, 0.5 s
   prop:tagesmenue: 1311 / 296 / 125 triangles, 0.6 s
-  prop:fruehstueck: 1398 / 296 / 125 triangles, 0.6 s
-  prop:kuchenteller: 611 / 216 / 122 triangles, 0.3 s
-  prop:salatteller: 1057 / 296 / 125 triangles, 0.5 s
-  prop:ruehrei: 922 / 295 / 126 triangles, 0.6 s
-  prop:pfannkuchen: 1143 / 295 / 126 triangles, 0.5 s
-  prop:waffel: 875 / 295 / 126 triangles, 0.5 s
+  prop:fruehstueck: 1422 / 296 / 125 triangles, 0.5 s
+  prop:kuchenteller: 721 / 216 / 122 triangles, 0.3 s
+  prop:salatteller: 1167 / 296 / 125 triangles, 0.5 s
+  prop:ruehrei: 1330 / 277 / 126 triangles, 0.6 s
+  prop:pfannkuchen: 1253 / 295 / 126 triangles, 0.5 s
+  prop:waffel: 1426 / 297 / 126 triangles, 1.2 s
   prop:gemueseburger: 883 / 283 / 126 triangles, 0.4 s
   prop:salatbroetchen: 1044 / 296 / 125 triangles, 0.5 s
-  prop:krautsalat: 1449 / 290 / 108 triangles, 1.1 s
+  prop:krautsalat: 1493 / 292 / 110 triangles, 0.7 s
   prop:muesli: 1384 / 295 / 125 triangles, 0.7 s
-  prop:mehl: 785 / 190 / 94 triangles, 0.3 s
-  prop:vollkornmehl: 785 / 190 / 94 triangles, 0.3 s
-  prop:maismehl: 610 / 230 / 119 triangles, 0.2 s
-  prop:haferflocken: 696 / 109 / 61 triangles, 0.3 s
-  prop:kaese: 530 / 172 / 88 triangles, 0.4 s
+  prop:mehl: 597 / 196 / 110 triangles, 0.2 s
+  prop:vollkornmehl: 689 / 196 / 110 triangles, 0.2 s
+  prop:maismehl: 610 / 231 / 119 triangles, 0.2 s
+  prop:haferflocken: 750 / 160 / 91 triangles, 0.2 s
+  prop:kaese: 570 / 172 / 88 triangles, 0.4 s
   prop:schafskaese: 896 / 296 / 122 triangles, 0.4 s
-  prop:eierkarton: 868 / 296 / 126 triangles, 0.8 s
-  prop:wolle: 1117 / 296 / 125 triangles, 0.9 s
-  prop:garn: 1353 / 295 / 126 triangles, 1.0 s
-  prop:holz: 283 / 95 / 95 triangles, 0.3 s
-  prop:brennholz: 741 / 260 / 125 triangles, 0.7 s
+  prop:eierkarton: 868 / 296 / 126 triangles, 0.7 s
+  prop:wolle: 1427 / 295 / 126 triangles, 1.6 s
+  prop:garn: 1353 / 295 / 126 triangles, 0.9 s
+  prop:holz: 1091 / 96 / 96 triangles, 0.3 s
+  prop:brennholz: 1379 / 260 / 124 triangles, 0.6 s
   prop:vogelhaus: 306 / 94 / 72 triangles, 0.2 s
-  prop:basket: 1490 / 295 / 126 triangles, 0.7 s
+  prop:basket: 1490 / 296 / 126 triangles, 0.7 s
   prop:wateringcan: 949 / 181 / 108 triangles, 0.3 s
-  prop:rake: 540 / 179 / 91 triangles, 0.3 s
-  prop:broom: 467 / 124 / 60 triangles, 0.2 s
+  prop:rake: 540 / 179 / 91 triangles, 0.2 s
+  prop:broom: 977 / 124 / 60 triangles, 0.3 s
   prop:hammer: 380 / 140 / 73 triangles, 0.2 s
-  prop:saw: 445 / 152 / 48 triangles, 0.2 s
-  prop:pencil: 64 / 51 / 40 triangles, 0.1 s
+  prop:saw: 419 / 136 / 60 triangles, 0.1 s
+  prop:pencil: 64 / 51 / 40 triangles, 0.0 s
   prop:brush: 310 / 127 / 53 triangles, 0.1 s
   prop:paintbucket_l: 624 / 153 / 94 triangles, 0.3 s
   prop:paintbucket: 624 / 153 / 94 triangles, 0.3 s
@@ -110,31 +110,31 @@
   prop:bowl_l: 452 / 103 / 79 triangles, 0.1 s
   prop:fishingrod: 656 / 142 / 84 triangles, 0.3 s
   prop:umbrella: 488 / 196 / 74 triangles, 0.2 s
-  prop:letter: 489 / 127 / 29 triangles, 0.3 s
+  prop:letter: 489 / 127 / 29 triangles, 0.2 s
   prop:zettel: 496 / 80 / 16 triangles, 0.2 s
   prop:noten: 880 / 170 / 20 triangles, 0.4 s
-  prop:schild: 278 / 118 / 64 triangles, 0.1 s
+  prop:schild: 332 / 122 / 66 triangles, 0.2 s
   prop:ticket: 270 / 90 / 22 triangles, 0.1 s
   prop:foto: 161 / 127 / 50 triangles, 0.1 s
   prop:postkarte: 249 / 90 / 39 triangles, 0.1 s
-  prop:handy: 383 / 165 / 53 triangles, 0.3 s
-  prop:phone: 383 / 165 / 53 triangles, 0.3 s
+  prop:handy: 431 / 165 / 53 triangles, 0.3 s
+  prop:phone: 431 / 165 / 53 triangles, 0.3 s
   prop:buch: 212 / 80 / 31 triangles, 0.1 s
   prop:book: 233 / 108 / 70 triangles, 0.2 s
-  prop:notebook: 348 / 176 / 22 triangles, 0.3 s
+  prop:notebook: 348 / 176 / 22 triangles, 0.2 s
   prop:paket: 126 / 70 / 58 triangles, 0.1 s
-  prop:parcel: 399 / 160 / 123 triangles, 0.3 s
+  prop:parcel: 421 / 162 / 123 triangles, 0.3 s
   prop:vase: 882 / 200 / 130 triangles, 0.3 s
   prop:lampe: 791 / 193 / 88 triangles, 0.3 s
-  prop:bild: 228 / 76 / 61 triangles, 0.2 s
+  prop:bild: 105 / 60 / 45 triangles, 0.1 s
   prop:tasche: 902 / 300 / 94 triangles, 0.4 s
   prop:hut: 859 / 139 / 88 triangles, 0.3 s
   prop:klingel: 587 / 162 / 77 triangles, 0.2 s
   prop:medizin: 641 / 196 / 123 triangles, 0.3 s
-  prop:breadbag: 1050 / 296 / 126 triangles, 0.7 s
+  prop:breadbag: 1050 / 296 / 126 triangles, 0.6 s
   prop:picknickkorb: 1014 / 295 / 125 triangles, 0.7 s
-written kB [1514, 0]
-time 74.3
+written kB [1660, 0]
+time 71.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
