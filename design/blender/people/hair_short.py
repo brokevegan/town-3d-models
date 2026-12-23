@@ -66,12 +66,22 @@ def full(B):
     if not hasattr(B, "full_"):
         mix, face, _ = FOLK["heavy"]; V = B.shaped(B.V, B.W, mix, face); F_ = [tuple(f) for f, z in zip(B.F, B.zone) if z in ("head", "neck")]; B.full_ = (BVHTree.FromPolygons([tuple(p) for p in V], F_), B.shaped([B.SC], [W(head=1)], mix)[0], mix, face)
     return B.full_
+def spots(n, q):
+    """Where on a face the distance to the skin is measured (weights of its corners). The large faces of the coarser levels are looked at closely, along both diagonals: a fold of the neck is narrower than they are."""
+    W_ = [[1 / n] * n] + [[.5 if j in (i, (i + 1) % n) else 0 for j in range(n)] for i in range(n)] + ([[.375, .375, .125, .125], [.125, .125, .375, .375]] if n == 4 else [])
+    if q:
+        for tr in ([(0, 1, 2), (0, 2, 3), (0, 1, 3), (1, 2, 3)] if n == 4 else [(0, 1, 2)] if n == 3 else []):
+            for i in range(5):
+                for j in range(5 - i):
+                    b = (i / 4, j / 4, 1 - (i + j) / 4)
+                    if max(b) < 1: W_.append([b[tr.index(k)] if k in tr else 0 for k in range(n)])
+    return [list(x) for x in dict.fromkeys(tuple(round(y, 4) for y in w) for w in W_)]
 def keep_out(H, edge, K):
     """Between the points of the volume its faces lie deeper than its true shape: where the skin of the plain or of the heavy body would come through, the points around move out."""
     B, q = H.B, H.q; gap = (.004, .005, .012, .020)[q]; tree, mid, mix, face = full(B); X = []
     for fa in H.m.f:
         n = len(fa); low = [i in edge for i in fa]
-        for w in [[1 / n] * n] + [[.5 if j in (i, (i + 1) % n) else 0 for j in range(n)] for i in range(n)] + ([[.375, .375, .125, .125], [.125, .125, .375, .375]] if n == 4 else []):
+        for w in spots(n, q):
             e = sum(a for a, l in zip(w, low) if l)
             if e <= .55: X.append((fa, w, low, 1 - .8 * e))      # the edge itself lies on the skin
     for k in range(6):
@@ -600,10 +610,11 @@ if __name__ == "__main__":
                     V = B.shaped(m.v, m.w, mix, face); K = B.shaped(B.V, B.W, mix, face); c = B.shaped([B.SC], [W(head=1)], mix)[0]; hair_ = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(f) for f in m.f]); vol_ = [V[i] for k in F_ for i in m.f[k]]; worst = (0, "")
                     for f, z, r_ in zip(B.F, B.zone, B.reg):
                         if z not in ("head", "neck") or r_ == "ear": continue
-                        p = np.mean([K[i] for i in f], axis=0); o = unit(p - c); far = hair_.ray_cast(tuple(p + o * .4), tuple(-o), .8); t_, ph_, _r = B.where(np.mean([B.V[i] for i in f], axis=0))
-                        if far[0] is None: continue
-                        d = far[3] - .4
-                        if 0 < d < .06 and ph_ < H_edge(B, s_, q, t_) - .10 and d > worst[0]: worst = (d, "t %.1f ph %.2f" % (t_, ph_))
+                        for wt in [[1 / len(f)] * len(f)] + [[float(j == i) for j in range(len(f))] for i in range(len(f))] + [[.5 if j in (i, (i + 1) % len(f)) else 0 for j in range(len(f))] for i in range(len(f))]:
+                            p = sum(a_ * K[i] for a_, i in zip(wt, f)); o = unit(p - c); far = hair_.ray_cast(tuple(p + o * .4), tuple(-o), .8)
+                            if far[0] is None or not 0 < far[3] - .4 < .06 or far[3] - .4 <= worst[0]: continue
+                            t_, ph_, _r = B.where(sum(a_ * B.V[i] for a_, i in zip(wt, f)))
+                            if ph_ < H_edge(B, s_, q, t_) - .10: worst = (far[3] - .4, "t %.1f ph %.2f" % (t_, ph_))
                     row.append(f"{w_} {worst[0]:.3f} {worst[1]}")
                 print(" ", s_, q, " | ".join(row), flush=True)
         sys.exit(0)
