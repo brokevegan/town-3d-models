@@ -1,8 +1,8 @@
 {
  "name": "town-build-schafweide-obstgart-31b57",
- "id": "1797993131",
+ "id": "1797998854",
  "exit": 0,
- "seconds": 10,
+ "seconds": 17,
  "files": [
   "design/blender/town/heads/schafweide.json",
   "design/blender/town/heads/obstgarten.json",
