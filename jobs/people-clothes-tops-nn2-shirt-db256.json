@@ -1,0 +1,15 @@
+{
+ "id": "1798045845",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "nn2",
+  "shirt,shirt_rolled,shirt_open,polo,blouse,peter",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=1",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers"
+ ]
+}
