@@ -1,0 +1,16 @@
+{
+ "id": "1798046530",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "see=dress",
+  "name=sit",
+  "pose=sit@.5",
+  "mullet+jacket:puffer",
+  "bob+jacket:blazer",
+  "bluntbob+jacket:raincoat",
+  "curtain+jacket:fleece",
+  "who=woman,heavy",
+  "turn=60,180",
+  "near=bust"
+ ]
+}
