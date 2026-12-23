@@ -65,6 +65,6 @@ def coat(var, v):
     else: m = half(.44 - n - .12 * ss(.75, .55, y), .045); m = m * np.clip(1 - hd - ear, 0, 1) + ear + .9 * hd * blob(ax, H(.150, .03, .110), (.05, .06, .06), .4); m = m * ss(.45, .55, y) * (1 - ss(1.02, 1.12, z) * (1 - hd) * (1 - ear)) * (1 - ss(-.86, -.875, z) * ss(.80, .72, y))
     m = m * (1 - np.clip(1.6 * v.r("udder"), 0, 1)); return np.stack([m, 0 * y, dirt * (1 - m), 0 * y], 1)
 def locks():
-    line = [(0, .72, -.893), (0, .62, -.890), (0, .52, -.886), (0, .42, -.880)]; r = [.024, .028, .024, .010]; o = brush(line, r, lambda k: "tail3", lambda k, ph: .20, lambda k: .075, "tail", rows=5, around=3, span=(.3, 2.8), lift=.30, core=.6, seed=7) + brush(line, r, lambda k: "tail3", lambda k, ph: .24, lambda k: .13, "tail", rows=2, around=2, span=(.6, 2.6), lift=.30, core=.5, lv=(1,), seed=8)
+    line = [(0, .72, -.893), (0, .62, -.890), (0, .52, -.886), (0, .42, -.880)]; r = [.024, .028, .024, .010]; o = brush(line, r, lambda k: "tail3", lambda k, ph: .20, lambda k: .075, "tail", rows=5, around=3, span=(.3, 2.8), lift=.30, core=.6, seed=7) + brush(line, r, lambda k: "tail3", lambda k, ph: .24, lambda k: .13, "tail", rows=2, around=2, span=(.6, 2.6), lift=.30, core=.5, lv=(1,), seed=8, cast=True)
     for x, y in ((.0, 0), (.035, .0)): o.append(dict(pts=[H(-.02, .095, x), H(.03, .105, x * 1.1), H(.085, .088, x * 1.2)], w=(.09, .10, .07), side=(1, 0, 0), card="poll", both=x > 0, n=H.d(.3, .95), round=.35, **{"from": H(.0, .08, x)}))
     return o

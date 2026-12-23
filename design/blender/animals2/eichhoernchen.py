@@ -62,6 +62,6 @@ def coat(var, v):
 def locks():
     bn = lambda k: "tail1" if k < 2.2 else "tail2" if k < 4.2 else "tail3"; LEN = lambda k, ph: (.030 + .020 * math.sin(math.pi * min(k / 7.4, 1)) ** .8) * (.80 + .20 * math.cos(ph)); WID = lambda k: .021 + .010 * math.sin(math.pi * min(k / 7, 1)) # fullest in the middle
     o = brush(TAIL, TR, bn, LEN, WID, "brush", rows=12, around=4, span=(.75, 6.55), lift=.66, core=.62, seed=5) + tip(TAIL[-1], (0, -.35, 1), .034, .026, "brush", "tail3", (0,), TAIL[-2], 3)
-    o += brush(TAIL, TR, bn, lambda k, ph: LEN(k, ph) * 1.35, lambda k: WID(k) * 1.75, "brush", rows=6, around=2, span=(1.0, 6.2), lift=.60, core=.55, lv=(1,), seed=6) + tip(TAIL[-1], (0, -.35, 1), .034, .034, "brush", "tail3", (1,), TAIL[-2], 1)
+    o += brush(TAIL, TR, bn, lambda k, ph: LEN(k, ph) * 1.35, lambda k: WID(k) * 1.75, "brush", rows=6, around=2, span=(1.0, 6.2), lift=.60, core=.55, lv=(1,), seed=6, cast=True) + tip(TAIL[-1], (0, -.35, 1), .034, .034, "brush", "tail3", (1,), TAIL[-2], 1)
     for r, w, l in ((0, .0095, 1.0), (.35, .0080, .82)): o.append(dict(pts=[H(.003 - .003 * r, .029, .0135), H(-.002 - .004 * r, .029 + .015 * l, .0155), H(-.009 - .006 * r, .029 + .027 * l, .0160 + .003 * r)], w=(w, w * 1.1, w * .7), side=H.d(-.5 + r * 2, 0, 1), card="tuft", bone="earL", lod=1 if r == 0 else 0, n=(.5, .3, .6), round=.5, **{"from": H(.004, .030, .0130)}))
     return o

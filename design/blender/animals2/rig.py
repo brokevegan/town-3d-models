@@ -41,7 +41,8 @@ def fur(px, w=0.0045, l=0.03, amp=0.0011, tl=None, tw=None, sp=None, tamp=0.0016
     """Fur: strands plus overlapping clumps. tl/tw/sp: length, width and spacing of the clumps per texel. → height, shade, clump tips"""
     st = skin.strands(px.p, px.flow, w, l, seed); st2 = skin.strands(px.p, px.flow, w * 2.7, l * 1.8, seed + 5, 3); h = 1.35 * amp * (st * 0.7 + st2 * 0.8); s = 0.64 + 0.44 * st + 0.20 * (st2 - 0.5); tip = np.zeros(len(px.p), F)
     if tl is not None:
-        n = len(px.p); tl, tw, sp = [np.broadcast_to(np.asarray(a, F), (n,)) for a in (tl, tw, sp)]; ro = skin.scatter(px.p, sp, seed); A, B, I_ = skin.shingles(px.p, px.n, px.p[ro], px.n[ro], px.flow[ro], tl[ro], tw[ro], "tuft", seed); on = I_ >= 0; m = np.ones(n, F) if tmask is None else tmask; rnd = np.random.default_rng(seed + 9).random(len(ro)).astype(F); r = np.where(on, rnd[np.maximum(I_, 0)], 0.5)
+        n = len(px.p); tl, tw, sp = [np.broadcast_to(np.asarray(a, F), (n,)) for a in (tl, tw, sp)]; ro = skin.scatter(px.p, sp, seed); A, B, I_ = skin.shingles(px.p, px.n, px.p[ro], px.n[ro], px.flow[ro], tl[ro], tw[ro], "tuft", seed); on = I_ >= 0; m = (np.ones(n, F) if tmask is None else tmask) * (.35 + .65 * ss(0, 1.6, np.abs(px.x) / tw)); # both halves mirror each other: locks right on the middle line would join to rings
+        rnd = np.random.default_rng(seed + 9).random(len(ro)).astype(F); r = np.where(on, rnd[np.maximum(I_, 0)], 0.5)
         h = h + m * tamp * np.where(on, A * 1.0 + (1 - B * B) * 0.9, 0); s = s + m * np.where(on, 0.09 * (A - 0.35) + 0.05 * (1 - B * B) - 0.03 + (r - 0.5) * 0.09, -0.05); tip = np.where(on, A, 0); px.tufts = len(ro)
     return h, s, tip
 def blob(P, c, r, soft=0.35, wob=0.0, freq=20.0, seed=0):
@@ -77,7 +78,7 @@ def feathers(px, L, Wd, sp=.42, seed=2, amp=.0009, barb=1.0, w=None):
 def wing(s, base, tip, w, thick, curve, cup, bones, split, reg="wing", k=.004, side=(0, 1, .12)):
     """A folded wing as its own closed skin, lying on the body."""
     s.add(leaf(base, tip, side, w, thick, cup=cup, curve=curve, wmid=.34, base_w=.52, point=1.25), along((0, 0, -1), [(bones[0], -9), (bones[1], split)], .02), k, reg, V(*tip) - V(*base))
-def brush(pts, radii, bones, L, W, card, rows=9, around=4, span=None, lift=.6, droop=(0, 0, 0), core=.7, lv=(0,), seed=3, solid=0, n_out=.85, close=.35):
+def brush(pts, radii, bones, L, W, card, rows=9, around=4, span=None, lift=.6, droop=(0, 0, 0), core=.7, lv=(0,), seed=3, solid=0, n_out=.85, close=.35, cast=False):
     """A bushy tail: overlapping rows of locks all round a line in the middle plane (x = 0), shorter and longer, more or less raised.
     L(k, phi), W(k): length and width of a lock; k: place along pts, phi: 0 on the back (outside of the bend) .. pi inside.
     bones(k) → name. close: how far the tips lean back along the line."""
@@ -88,7 +89,7 @@ def brush(pts, radii, bones, L, W, card, rows=9, around=4, span=None, lift=.6, d
         for j in range(around):
             ph = (j + .5 + (.22 if i % 2 else -.22) + rnd.uniform(-.14, .14)) / around * math.pi; k = min(max(k0 + rnd.uniform(-.35, .35) * (b - a) / rows, 0), n - .02); c = at(k); f = tan(k); f2 = tan(min(k + .7, n)); back = unit(np.cross(f, (1, 0, 0))); q = back * math.cos(ph) + V(1, 0, 0) * math.sin(ph); r = float(c[3]) * core
             l = L(k, ph) * rnd.uniform(.80, 1.18); w = W(k) * rnd.uniform(.85, 1.15); li = lift * rnd.uniform(.72, 1.25); d0 = f * math.cos(li) + q * math.sin(li); g = V(*droop); p0 = c[:3] + q * r; d1 = unit(d0 + g * .6); p1 = p0 + d1 * l * .52; d2 = unit(d0 * (1 - close) + f2 * close + g * 1.4); p2 = p1 + d2 * l * .50; side = unit(-back * math.sin(ph) + V(1, 0, 0) * math.cos(ph) + f * rnd.uniform(-.12, .12))
-            o.append(dict(pts=[p0, p1, p2], w=(w * .80, w, w * .72), side=side, card=card, bone=bones(k), lv=lv, solid=solid, n=unit(q * n_out + f * .15), round=.60, **{"from": c[:3] + q * float(c[3]) + V(.001, 0, 0)}))
+            o.append(dict(pts=[p0, p1, p2], w=(w * .80, w, w * .72), side=side, card=card, bone=bones(k), lv=lv, solid=solid, n=unit(q * n_out + f * .15), round=.60, cast=cast, **{"from": c[:3] + q * float(c[3]) + V(.001, 0, 0)}))
     return o
 def tip(p, d, length, width, card, bone, lv, frm, n=3, spread=.35):
     """The last tuft: locks that fan out round the direction d."""

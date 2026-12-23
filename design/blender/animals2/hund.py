@@ -108,4 +108,5 @@ def locks():
     """The feathered tail: long hair hanging below, short hair lying on top."""
     bn = lambda k: "tail1" if k < 1.2 else "tail2" if k < 2.5 else "tail3"; LEN = lambda k, ph: (.052 + .062 * (.5 + .5 * math.cos(ph)) ** 1.3) * (.70 + .45 * math.sin(math.pi * min(k / 4.6, 1))); WID = lambda k: .040 + .012 * math.sin(math.pi * k / 4)
     o = brush(TAIL, TR, bn, LEN, WID, "tail", rows=9, around=4, span=(.55, 3.75), lift=.42, droop=(0, -.42, 0), core=.70, seed=4) + tip(TAIL[-1], (0, -.12, -1), .075, .042, "tail", "tail3", (0,), (.004, .400, -.590), 3, .22)
-    return o + brush(TAIL, TR, bn, lambda k, ph: LEN(k, ph) * 1.25, lambda k: WID(k) * 1.9, "tail", rows=5, around=2, span=(.8, 3.6), lift=.38, droop=(0, -.40, 0), core=.6, lv=(1,), seed=9) + tip(TAIL[-1], (0, -.12, -1), .075, .055, "tail", "tail3", (1,), (.004, .400, -.590), 1, .2)
+    o += brush(TAIL, TR, bn, lambda k, ph: LEN(k, ph) * 1.7, lambda k: WID(k) * 2.4, "tail", rows=3, around=1, span=(.9, 3.5), lift=.30, droop=(0, -.42, 0), core=.4, lv=(2,), seed=10, cast=True)
+    return o + brush(TAIL, TR, bn, lambda k, ph: LEN(k, ph) * 1.25, lambda k: WID(k) * 1.9, "tail", rows=5, around=2, span=(.8, 3.6), lift=.38, droop=(0, -.40, 0), core=.6, lv=(1,), seed=9, cast=True) + tip(TAIL[-1], (0, -.12, -1), .075, .055, "tail", "tail3", (1,), (.004, .400, -.590), 1, .2)

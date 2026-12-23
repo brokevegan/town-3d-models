@@ -94,6 +94,19 @@ It builds what it needs by itself, tries every hat, glasses and hairstyle on 108
 Hips lead, chest and head follow a little later. Loops must close: the build prints the step at the seam (under 2 degrees for quiet clips)
 and by how much legs are too short (must be 0). Walking clips give `v`, the speed at which the feet do not slide.
 
+**Calm walking (a wish of the user, fixed rule).** One full cycle is two steps. Go further with a longer, softer stride, not with more steps:
+
+| clip | steps a second | one cycle |
+|---|---|---|
+| `walk` | 1.7 to 1.9 | 1.05 to 1.18 s |
+| `walk_calm` | 1.4 to 1.5 | 1.33 to 1.43 s |
+| `walk_bouncy` | at most 2.0 | at least 1.0 s |
+| hurry | at most 2.4 | at least 0.84 s |
+| `run` | at most 2.9 | at least 0.69 s |
+
+The arms swing in the same calm rhythm; head and body do not bob quickly. figure.js never plays a walk faster than 2.1 steps a second:
+who has to get ahead faster takes longer strides, and after that runs.
+
 ## Budgets (triangles at level 0 / 1 / 2 / 3)
 
 | part | 0 | 1 | 2 | 3 |

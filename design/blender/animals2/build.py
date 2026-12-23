@@ -103,11 +103,11 @@ def main():
         v.lod = lv; fe = kind.feat(v).astype(np.uint8); CC = UU.copy()
         ex = []
         if lv < 2: ex += eyes(kind, solids, lv, patch)
-        ex += cards(kind, solids, lv, near)
+        ex += sorted(cards(kind, solids, lv, near), key=lambda e: not e["cast"]) # those that throw a shadow first
         for e in ex:
             TT = np.concatenate([TT, e["T"] + len(PP)]); PP = np.concatenate([PP, e["P"]]); NN = np.concatenate([NN, e["N"]]); UU = np.concatenate([UU, e["U"]]); w = np.concatenate([w, e["W"]]); fe = np.concatenate([fe, np.full(len(e["P"]), e["fe"], np.uint8)]); CC = np.concatenate([CC, e["C"]])
         j4 = np.argsort(-w, 1)[:, :4]; w4 = np.take_along_axis(w, j4, 1); w4 = np.where(w4 < 0.02, 0, w4); w4 /= w4.sum(1, keepdims=True); wi = np.round(w4 * 255).astype(int); wi[:, 0] += 255 - wi.sum(1)
-        lods.append(dict(cards=np.array(sum(len(e["T"]) for e in ex if e["fe"] != 0)), P=PP, N=NN, U=UU, T=TT.astype(np.int32), J=j4.astype(np.uint8), W=wi.astype(np.uint8), fe=fe, C=CC.astype(F))); say("level", lv, len(TT), "triangles", len(PP), "vertices")
+        lods.append(dict(cards=np.array(sum(len(e["T"]) for e in ex if e["fe"] != 0 and not e["cast"])), P=PP, N=NN, U=UU, T=TT.astype(np.int32), J=j4.astype(np.uint8), W=wi.astype(np.uint8), fe=fe, C=CC.astype(F))); say("level", lv, len(TT), "triangles", len(PP), "vertices")
     # ----- save and look -----
     G = getattr(kind, "GROUND", 0.0) # some kinds are drawn with their feet a little above 0
     for l in lods: l["P"] = (l["P"] - np.array([0, G, 0], F)) * getattr(kind, "UNIT", 1.0)
@@ -179,7 +179,7 @@ def cards(kind, solids, lv, near):
     """Locks and feathers. kind.locks() → dicts: pts (curve), w (widths), side (along the width), card (which picture), both (mirror it),
     lod (the last level that has it) or lv (exactly these levels), n (normal, one or per point), round (the normal turns to the sides, as
     if the lock were a roll), fold (a feather: its middle is raised by this share of its width), two (own normals for the back),
-    from (where it grows: that place gives its coat and its bones), bone."""
+    from (where it grows: that place gives its coat and its bones), bone, cast (part of the shadow, as a full strip)."""
     out = []; bi = {b[0]: i for i, b in enumerate(kind.BONES)}; P0, T0, U0, I0 = near; L_ = [c for c in (kind.locks() if hasattr(kind, "locks") else []) if (lv in c["lv"] if "lv" in c else lv <= c.get("lod", 0))]
     if not L_: return out
     root = np.array([c.get("from", c["pts"][0]) for c in L_], F); root[:, 0] = np.abs(root[:, 0]); c3 = P0[T0].mean(1); aim = norm(root - np.array([0, 1, 0], F) * 0 + 1e-9); tn = norm(np.cross(P0[T0[:, 1]] - P0[T0[:, 0]], P0[T0[:, 2]] - P0[T0[:, 0]])); ti = np.array([((c3 - r) ** 2).sum(1).argmin() for r in root]); cu = U0[ti].mean(1)
@@ -195,7 +195,7 @@ def cards(kind, solids, lv, near):
             q = Pts(kind, np.repeat(np.asarray(c.get("from", c["pts"][0]), F)[None], 1, 0), N[:1].astype(F), np.full(1, c.get("solid", 0)), solids); w = np.repeat(q.W, len(P), 0)
             if "bone" in c: w[:] = 0; w[:, bi[c["bone"]]] = 1
             if side < 0: P, N, T = P * [-1, 1, 1], N * [-1, 1, 1], T[:, ::-1]; w = w[:, kind.MIRROR]
-            out.append(dict(P=P.astype(F), N=N.astype(F), U=U.astype(F), C=np.repeat(uv0[None], len(P), 0).astype(F), T=T, W=w, fe=1))
+            out.append(dict(P=P.astype(F), N=N.astype(F), U=U.astype(F), C=np.repeat(uv0[None], len(P), 0).astype(F), T=T, W=w, fe=1, cast=bool(c.get("cast", c.get("two", False)))))
     return out
 
 VIEWS = dict(side=(90, 4), front=(0, 6), back=(180, 12), q=(38, 14), bq=(215, 22), top=(90, 80), under=(60, -35), head=(90, 2), headf=(0, 4), headq=(40, 12), headt=(20, 45), foot=(60, 20), lod1=(38, 14), lod2=(38, 14))

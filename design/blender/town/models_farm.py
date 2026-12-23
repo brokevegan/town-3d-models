@@ -245,6 +245,9 @@ def dach(k, L, W, y, rise, color, z=0, x=0, ry=0, over=.12, ends=.11, cut=0, run
                         k.ridgetiles(add(a, (0, u, 0)), add(Q, (0, u, 0)), color, .032)
                         if k.near: k.ball(.030, color, a[0] + .002, a[1] + u, a[2], seg=7, surf="plaster")
                     if barge: lite(k, (lx + .012, yc - o * s2 - .030, -zc - .02), (lx + .012, yc - o * s2 - .030, zc + .02), .022, .060, barge, bs, up=(0, 1, 0), keep=True)
+        if surf == "shingle":   # two boards nailed over the ridge
+            for f in (-1, 1): k.bar((-rx - .004, rise + thick * .95 - .034 * rise / math.hypot(hw, rise), f * .034 * hw / math.hypot(hw, rise)), (rx + .004, rise + thick * .95 - .034 * rise / math.hypot(hw, rise), f * .034 * hw / math.hypot(hw, rise)), .078, .014, color + "*.82", "timber", norm((0, hw, f * rise)), 0, .001 if k.near else 0, .2, "", "flat", True)
+            return
         k.ridgetiles((-rx - .004, rise + thick * .8, 0), (rx + .004, rise + thick * .8, 0), color)
         if k.near and not cut: [k.ball(.038, color, q * (rx + .004), rise + thick * .8 - .002, 0, sx=.6, seg=8, surf="plaster") for q in (-1, 1)]
 def gaube(k, x, y, z, w, h, d, wall, roof, look=0, face=0, rise=None, trim=None, frame="#E9E3D4", surf="plaster", **o):
@@ -592,8 +595,9 @@ def mesh_fence(k, a, b, h=.60, y=.03, posts=2, color=OAK2, top=True, seed=1, pic
     """Wire netting between thin posts, from a to b (x, z)."""
     L = math.dist(a, b); ry = -math.atan2(b[1] - a[1], b[0] - a[0]); r = random.Random(seed)
     with k.at(a[0], 0, a[1], ry=ry):
-        k.block(0, L, -.02, .02); n = max(1, posts - 1); m = max(1, round(L / .40)) if not k.far else 1
-        for i in range(m): k.pic(L * (i + .5) / m, y, L / m, h - y, pic, .0, "#8D918C", "cut", (0, 0, 1, 1), two=True, n=(0, 0, 1))
+        k.block(0, L, -.02, .02); n = max(1, posts - 1); m = max(1, round(L / (.20, .30, .6)[k.lod])); v = (3, 2, 1)[k.lod]
+        for i in range(m):
+            for j in range(v): k.pic(L * (i + .5) / m, y + (h - y) * j / v, L / m, (h - y) / v, pic, .0, "#8D918C", "cut", (0, 0, 1, 1), two=True, n=(0, 0, 1))
         for i in range(posts): xx = L * i / n; k.tube([(xx, -.02, 0), (xx + r.uniform(-.008, .008), h * r.uniform(1.0, 1.05), r.uniform(-.008, .008))], [.0165, .0145], tone(color, r, .85, 1.1), 7, "timber", keep=True)
         if top: lite(k, (-.02, h - .010, .0), (L + .02, h - .004 + r.uniform(-.008, .008), .0), .022, .022, color, up=(0, 1, 0), keep=True)
 def eggs(k, x, y, z, n=6, r=.0155, seed=1, w=.10, d=.08):
@@ -1009,7 +1013,7 @@ def huehnerstall(k):
             for s in (-1, 1): strut(k, (-.215 + s * .10, .0, .30), (-.215 + s * .10, F + .02, .04), .020, .050, OAK2)
             for s in (-1, 1): k.bar((.225, .012, .43), (.235, F + .050, .02), .135, .016, "#9A866C", "planks", (0, 1, .5), 0, 0, 9, "", False, True) if s > 0 else None
             for i in range(8 if k.near else 0): t = (i + .8) / 8.6; k.box(.125, .012, .014, OAK2, .235 - .01 * (1 - t), .024 + (F + .038) * t, .43 - .41 * t, b=0, surf="timber", rx=-.6)
-            k.walllamp(-.375 + .03, F + .40, .75) if False else None; k.sign("huehner", 0, H + .085, .44, .034) if have("sign:huehner") else None
+            k.walllamp(-.375 + .03, F + .40, .75) if False else None; k.sign("huehner", -.02, H + .100, .44, -.004); [strut(k, (-.02 + s * .15, H + .13, -.004), (-.02 + s * .15, H + .13, -.115), .018, .018, OAK2) for s in (-1, 1)]
         with low(k) if k.lod else nullcontext(), k.on("-z", d): boarding(k, -w, w, F, H, "wall", (), .070, (), .009, 6, (.82, 1.04))
         for face, s in (("+x", 1), ("-x", -1)):
             with k.on(face, w):
@@ -1029,7 +1033,7 @@ def huehnerstall(k):
     mesh_fence(k, (x0, z1), (G[0], z1), h, posts=2, seed=1); mesh_fence(k, (G[1], z1), (x1, z1), h, posts=3, seed=2); mesh_fence(k, (x1, z1), (x1, z0), h, posts=4, seed=3); mesh_fence(k, (x1, z0), (X + w + .02, z0), h, posts=3, seed=4); mesh_fence(k, (x0, z1), (x0, Z + d + .0), h, posts=4, seed=5)
     k.block(*G, z1 - .02, z1 + .02)
     if not k.far:   # the gate to the run: a frame with a diagonal
-        a, b = G[0] + .022, G[1] - .022; [strut(k, (x, .04, z1), (x, h - .02, z1), .028, .024, "#A08B6E", (0, 0, 1), True) for x in (a, b)]; [strut(k, (a, y, z1), (b, y, z1), .028, .024, "#A08B6E", (0, 0, 1), True) for y in (.055, h - .03)]; strut(k, (a, .06, z1), (b, h - .04, z1), .022, .018, "#A08B6E", (0, 0, 1)); k.pic((a + b) / 2, .05, b - a, h - .08, "wire", z1 - .008, "#8D918C", "cut", two=True, n=(0, 0, 1)); k.box(.034, .012, .012, IRON, b - .01, .34, z1 + .016, b=0)
+        a, b = G[0] + .022, G[1] - .022; [strut(k, (x, .04, z1), (x, h - .02, z1), .028, .024, "#A08B6E", (0, 0, 1), True) for x in (a, b)]; [strut(k, (a, y, z1), (b, y, z1), .028, .024, "#A08B6E", (0, 0, 1), True) for y in (.055, h - .03)]; strut(k, (a, .06, z1), (b, h - .04, z1), .022, .018, "#A08B6E", (0, 0, 1)); [k.pic(a + (b - a) * (i + .5) / 2, .05 + (h - .08) * j / 3, (b - a) / 2, (h - .08) / 3, "wire", z1 - .008, "#8D918C", "cut", two=True, n=(0, 0, 1)) for i in range(2) for j in range(3)]; k.box(.034, .012, .012, IRON, b - .01, .34, z1 + .016, b=0)
         lite(k, (G[0] - .02, h + .10, z1), (G[1] + .02, h + .10, z1), .030, .030, OAK2, keep=True); [k.tube([(x, 0, z1), (x, h + .10, z1)], .0165, OAK2, 7, "timber", keep=True) for x in G]
     feeder(k, .30, .50); k.lathe([(.060, 0), (.062, .020), (.052, .020), (.052, .012), (.040, .014), (.040, .085), (.020, .115), (0, .118)], "#7FA0A8", 12, .555, .008, .665, surf="metal", cap=False)
     if not k.far:   # a perch, an old stump, a dust bath
@@ -1038,13 +1042,13 @@ def huehnerstall(k):
     straws(k, .10, .30, .34, 42, 2); straws(k, .60, .20, .28, 24, 5); k.anchor("tier", .30, 0, .28, name="huehner", r=.42)
     # ---- in front, by the path
     with k.level(1, 1): k.crate(-.66, 0, .42, None, .24, .17, .13, .2); basket(k, -.66, .42, .070, .060, .5, y=.13); eggs(k, -.66, .165, .42, 6, .017, 2, .085, .075)
-    bale(k, -.66, 0, .12, .22, .125, .14, .12, HAY, 4); fork(k, (-.80, .01, .20), (-.905, .50, .02)); bucket(k, -.46, .115, fill="#E3C076*1.1")
+    bale(k, -.885, 0, .23, .125, .125, .21, .12, HAY, 4); fork(k, (-.93, .01, .37), (-.955, .50, .20)); bucket(k, -.46, .115, fill="#E3C076*1.1")
     with k.level(2):   # the egg stall
         with k.at(-.655, 0, .60, ry=.10):
             k.block(-.24, .24, -.12, .16); w2 = .44
             for sx in (-1, 1): k.box(.034, .70, .034, OAK2, sx * (w2 / 2 - .01), 0, -.09, b=.004 if k.near else 0, surf="timber", vert=True, keep=True); k.box(.034, .60, .034, OAK2, sx * (w2 / 2 - .01), 0, .10, b=.004 if k.near else 0, surf="timber", vert=True, keep=True)
             slab(k, w2 + .04, .024, .25, "#B39873", 0, .315, .01, "planks", keep=True); slab(k, w2 - .02, .018, .17, "#A58B68", 0, .10, .0, "planks"); k._flat(0, .21, w2 - .03, .19, .0, "wall", "planks", -.085, 0, True); k._flat(0, .47, w2 - .05, .28, .0, "#B39873", "planks", -.090, 0, True)
-            k.slope((-w2 / 2 - .06, .585, .185), (w2 / 2 + .06, .585, .185), (w2 / 2 + .06, .735, -.145), (-w2 / 2 - .06, .735, -.145), "roof", .016, "shingle"); plank_board(k, "eier", 0, .605 - .055, .42, .125, .014)
+            k.slope((-w2 / 2 - .06, .585, .185), (w2 / 2 + .06, .585, .185), (w2 / 2 + .06, .735, -.145), (-w2 / 2 - .06, .735, -.145), "roof", .016, "shingle"); plank_board(k, "eier", 0, .512, .40, .118, .014)
             if not k.far:
                 for i, (x, z, r_) in enumerate(((-.135, .0, .060), (.0, .015, .058))): basket(k, x, z, r_, .048, .3 * i, False, y=.340); eggs(k, x, .362, z, 6, .0165, i + 3, .075, .070)
                 for j in range(3): k.box(.085, .026, .058, ("#A9B0A6", "#B5A99A", "#A9B0A6")[j], .140, .340 + .027 * j, .01 + .004 * j, b=.004 if k.near else 0, surf="plaster", ry=.05 * j)      # boxes of six
@@ -1059,11 +1063,11 @@ def huehnerstall(k):
             for f in (1, -1):
                 with k.at(ry=0 if f > 0 else PI):
                     with k.at(0, 0, L / 2 - .035):
-                        boarding(k, -hw + .02, hw - .02, y, tp, "wall", [hatch(k, 0, y + .04, .15, .20, "door", hay=False, leaves=(0, 1))] if f > 0 else (), .062, (0,), .008, 5 + f, (.86, 1.10)); [k.bar((s * hw, y - .01, .012), (0, y + hh - .01, .012), .034, .016, tr, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True) for s in (-1, 1)]; T_((-hw + .02, y + .01), (hw - .02, y + .01), w=.026, t=.018, color=tr)
+                        boarding(k, -hw + .02, hw - .02, y, tp, "wall", [hatch(k, 0, y + .04, .15, .20, "door", hay=False, leaves=(0, 0))] if f > 0 else (), .062, (0,), .008, 5 + f, (.86, 1.10)); [k.bar((s * hw, y - .01, .012), (0, y + hh - .01, .012), .034, .016, tr, "painted", (0, 0, 1), 0, 0, 9, "-z", False, True) for s in (-1, 1)]; T_((-hw + .02, y + .01), (hw - .02, y + .01), w=.026, t=.018, color=tr)
                         if f > 0: k.pic(0, y + .30, .10, .10, "heart", .013, "#FFFFFF") if False else None; k.bar((0, .012, .30), (0, y + .035, .0), .12, .014, "#9A866C", "planks", (0, 1, .4), 0, 0, 9, "", False, True)
         mesh_fence(k, (.29, z0), (.29, -.52), .40, posts=2, top=False, seed=8) if False else None
     k.anchor("queue", -.62, 0, .93, PI)
-    shrub(k, -.93, -.86, .30, .36, "shrub", 14, seed=3); k.plant("sunflower", -.92, 0, -.12, .26, .66, n=2) if not k.far else None; k.plant("sunflower", -.945, 0, .02, .22, .54, n=2) if not k.far else None
+    shrub(k, -.93, -.86, .30, .36, "shrub", 14, seed=3); k.plant("sunflower", -.93, 0, -.10, .24, .62, n=2) if not k.far else None
     k.tufts([(-.32, .92), (.44, .93), (.95, .60), (.95, .15), (-.9, .92), (.10, -.24), (-.15, -.80), (-.80, -.10), (.90, -.90), (.70, .94), (-.52, -.80)]); salvia(k, [(.95, .93), (-.38, .95), (.02, -.70), (.95, -.35), (.25, -.92)])
 
 # ---------- the cows ----------
@@ -1084,6 +1088,7 @@ def kuhweide(k):
     rails(k, [(.30, .90), (1.40, .90), (1.40, -.90), (-1.40, -.90), (-1.40, .90), (-.30, .90)], .36, GREY, 2, .56, 5)
     k.patch([(-.30, 1.0), (.30, 1.0), (.24, .52), (-.24, .52)], "gravel", .008, wobble=.03); k.patch([(X - w + .02, Z + d + .20), (X + w + .04, Z + d + .20), (X + w, Z - d), (X - w, Z - d)], "soil", .010, "#DCC7A4")
     fieldgate(k, -.30, .90, .56, .31, -2.05)
+    with k.at(.585, 0, .937): k.sign("kuh", 0, .235, .46, .0)
     with k.at(X, 0, Z):
         k.block(-w, w, -d - .02, -d + .16); k.block(-w - .02, -w + .03, -d, d); k.block(w - .03, w + .02, -d, d)
         # a low wall of field stone, posts on it, boards between them
@@ -1104,12 +1109,12 @@ def kuhweide(k):
         n = 9 if k.near else 3   # hay stored on the beams under the roof, hanging over the front
         r = random.Random(4); Q = [(-w + .06 + (W - .12) * i / n, r.uniform(-.018, .03), r.uniform(-.02, .03)) for i in range(n + 1)]
         for (a, ya, za), (b, yb, zb) in zip(Q, Q[1:]):
-            k.poly([(a, H + .055 - ya, d - .10 + za), (b, H + .055 - yb, d - .10 + zb), (b, H + .20, d - .13 + zb), (a, H + .20, d - .13 + za)], [(a, 0), (b, 0), (b, .2), (a, .2)], HAY, "straw", (0, .2, 1), ao=[.8, .8, .9, .9]); k.poly([(a, H + .20, d - .13 + za), (b, H + .20, d - .13 + zb), (b, H + .36, d - .30), (a, H + .36, d - .30)], [(a, 0), (b, 0), (b, .2), (a, .2)], HAY, "straw", (0, .7, .7), ao=[.8, .8, .4, .4])
+            k.poly([(a, H + .055 - ya, d - .10 + za), (b, H + .055 - yb, d - .10 + zb), (b, H + .20, d - .19 + zb), (a, H + .20, d - .19 + za)], [(a, 0), (b, 0), (b, .2), (a, .2)], HAY, "straw", (0, .2, 1), ao=[.8, .8, .9, .9]); k.poly([(a, H + .20, d - .19 + za), (b, H + .20, d - .19 + zb), (b, H + .32, d - .33), (a, H + .32, d - .33)], [(a, 0), (b, 0), (b, .2), (a, .2)], HAY, "straw", (0, .7, .7), ao=[.8, .8, .4, .4])
         k.poly([(-w, H + .05, d - .1), (w, H + .05, d - .1), (w, H + .05, -d), (-w, H + .05, -d)], [(0, 0), (1, 0), (1, .8), (0, .8)], "#8A7660", "planks", (0, -1, 0), ao=.35)
         # the rack: rungs lean out from the back wall, hay behind them
         for i in range(12 if k.near else 5 if not k.far else 0): x = -w + .10 + (W - .20) * i / (11 if k.near else 4); k.tube([(x, .30, -d + .10), (x, .60, -d + .24)], .0085, OAK2, 5, "timber")
         for y, z in ((.30, -d + .10), (.60, -d + .24)): lite(k, (-w + .06, y, z), (w - .06, y, z), .030, .030, OAK2, keep=not k.far)
-        hayheap(k, 0, .42, -d + .10, W * .40, .19, 6, sz=.24); straws(k, 0, .05, .42, 50, 3, .016); hayheap(k, .28, .010, .02, .13, .045, 8)
+        hayheap(k, 0, .40, -d + .155, W * .40, .19, 6, sz=.21); straws(k, 0, .05, .42, 50, 3, .016); hayheap(k, .28, .010, .02, .13, .045, 8)
         dach(k, W, D, H, rise, "roof", over=.12, ends=.085, barge=OAK2, rafters=OAK2, gap=.24, sag=.030, gutter=False, backlow=k.lod > 0)
         lampx = -w + .11
         if not k.far: k.tube([(0, H - .03, d + .045), (0, H + .01, d + .03)], .004, IRON, 4); k.lantern(0, H - .155, d + .045, .70)
@@ -1119,7 +1124,7 @@ def kuhweide(k):
         k.block(-.22, .22, -.09, .09); slab(k, .44, .026, .17, "#A28E74", 0, .150, 0, "planks", keep=True); [slab(k, .030, .15, .14, OAK2, s * .17, 0, 0, "timber", hide="+y-y", keep=not k.far) for s in (-1, 1)]; churn(k, -.125, .005, .176); churn(k, .0, -.01, .176, 1.06); churn(k, .135, .012, .176, .92)
     k.anchor("work", -.80, 0, .40); bucket(k, -.505, .60, ry=.6)
     trough(k, .62, -.735, .52, .17, .135, .03); pump(k, .62, -.855, 0, .42); salt(k, 1.27, .66)
-    treelet(k, 1.10, -.64, 1.95, .56, 7, ("beech0", "oak"), 62, .30, None, .050, .46)
+    treelet(k, 1.10, -.64, 2.05, .58, 7, ("beech0", "linden"), 150, .245, None, .052, .46)
     # ---- level 2: the milk room
     with k.level(2):
         xm, zm, mw, md, mh, mr = .04, -.55, .52, .60, .80, .36; k.block(xm - mw / 2 - .02, xm + mw / 2 + .02, zm - md / 2 - .02, zm + md / 2 + .02); win = dict(frame="#E3DCCB", trim=SAND, bars=(2, 1), depth=.05)
@@ -1249,3 +1254,190 @@ def obstgarten(k):
     k.bench(-.40, .43, .10, .46) if False else None
     k.anchor("queue", 0, 0, .74, PI); k.anchor("work", .22, 0, -.10, PI); k.anchor("work", -.40, 0, .28); k.anchor("work", .45, 0, .02)
     k.tufts([(-.62, .04), (-.50, -.62), (.12, -.70), (.70, -.46), (.66, .20), (-.90, -.20), (.90, -.76), (-.20, -.86), (.36, -.84), (.90, .50), (-.88, .84), (.86, .84), (-.30, .74), (.34, .82), (-.88, -.84), (.22, .48)]); salvia(k, [(-.30, -.10), (.36, -.12), (-.42, -.84), (.32, -.60), (-.88, -.45), (.86, -.30), (-.16, .62), (.20, .70), (-.34, -.62)], ("daisy", "daisy", "poppy", "lavender"), .12)
+
+# ---------- the forester ----------
+def axe(k, p, q, color="#A8845A"):
+    """An axe from its head p to the end of its handle q."""
+    if k.far: return
+    k.tube([p, lerp(p, q, .5), q], [.007, .0065, .0085], color, 6, "timber"); d = norm(sub(q, p)); s = norm(cross(d, (0, 0, 1))); n = norm(cross(s, d)); a = add(p, mul(d, .006)); f = lambda u, v, w: add(add(add(a, mul(s, u)), mul(d, v)), mul(n, w))
+    for w in (1, -1): k.poly([f(.020, -.012, .008 * w), f(-.045, -.026, .001 * w), f(-.045, .030, .001 * w), f(.020, .014, .008 * w)], [(0, 0), (.1, 0), (.1, .05), (0, .05)], "#7F8486", "metal", mul(n, w))
+def stub(k, x, z, h=.16, r=.10, seed=1):
+    """A chopping block: bark all round, year rings on top, cuts from the axe."""
+    k.block(x - r, x + r, z - r, z + r); k.lathe([(r * 1.18, -.01), (r * 1.03, .025), (r * .98, h * .6), (r, h)], "#E2D3BF", 13, x, 0, z, surf="bark", cap=False, keep=True, rough=.05); k.disc(r * .98, "#CDAE84", x, h, z, 13, surf="timber", up=1); k.lathe([(r * .5, 0), (r * .52, 0)], "#A9845C", 12, x, h + .001, z, surf="timber", cap=False) if k.near else None
+def balcony_rail(k, x0, x1, y, z, h=.17, color=OAK2):
+    """Boards with a cut-out waist between two rails."""
+    for yy in (y + .02, y + h): lite(k, (x0, yy, z), (x1, yy, z), .026, .030, color, up=(0, 1, 0), keep=True)
+    if k.far: k._flat((x0 + x1) / 2, y + h / 2, x1 - x0, h, z, color, "planks", 0, 0, False); return
+    n = round((x1 - x0) / (.062 if k.near else .12))
+    for i in range(n):
+        x = x0 + (x1 - x0) * (i + .5) / n; w = (x1 - x0) / n * .43; P = [(-w, 0), (w, 0), (w * .45, h * .32), (w, h * .62), (w, h), (-w, h), (-w, h * .62), (-w * .45, h * .32)] if k.near else [(-w, 0), (w, 0), (w, h), (-w, h)]; c = tone(color, k.R, 1.05, 1.4); k.poly([(x + a, y + .02 + b * .92, z + .006) for a, b in P], [(b / .8, a / .8 + i * .3) for a, b in P], c, "timber", (0, 0, 1), two=True)
+@asset("foersterhaus", 2, 2, "farm", seed=47, colors=dict(wall="#96704E", roof="#6C6459", door="#4F6B4A"))
+def foersterhaus(k):
+    """A log house at the edge of the wood: round logs with crossed corners, a boarded gable over the porch, a chimney of field stones, fire
+    wood under the eaves. Level 2: the wood store and the saw-horse place. Level 3: the bird houses on their pole and the work bench."""
+    calm(k); T_ = lambda *a, **o: tim(k, *a, **o); X, Z, W, D, P, H, rise = -.12, -.37, 1.10, .80, .13, .93, .86; w, d = W / 2, D / 2; PO = .33; zf = Z + d; win = dict(frame="#E0D6C0", bars=(2, 2), sill=OAK2, depth=.05); k.block(X - w - .05, X + w + .05, Z - d - .05, zf + .03)
+    k.patch([(-.36, .99), (.02, .99), (.02, zf + PO + .06), (-.38, zf + PO + .06)], "paving", .014, wobble=.03)
+    with k.at(X, 0, Z):
+        for face, o, a in (("+z", d, w), ("+x", w, d), ("-z", d, w), ("-x", w, d)):
+            with k.on(face, o + .010): k.wall(-a - .01, a + .01, 0, P + .01, BRICK, surf="stonewall", corners=0)
+        with k.on("+z", d): logs(k, -w, w, P, H, [k.door(-.22, P + .005, .30, .73, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, .25, P + .31, .27, .31, 4, box="red", shutters="door", leaf="heart", **win)], "wall", seed=1)
+        for face, hs in (("+x", [fen(k, .16, P + .31, .24, .29, 6, **win)]), ("-x", [fen(k, -.20, P + .31, .22, .28, 0, **win)])):
+            with k.on(face, w): logs(k, -d, d, P + .012, H, hs, "wall", seed=3 + len(face))
+        with low(k) if k.lod else nullcontext(), k.on("-z", d): logs(k, -w, w, P, H, [fen(k, .10, P + .31, .24, .29, 2, **win)], "wall", seed=5)
+        # the gables: upright boards; in front a small balcony window with heart shutters and the name on the beam of the porch
+        rk = lambda x: H + rise * (1 - abs(x) / w) - .008
+        with k.on("+z", d + .008):
+            boarding(k, -w, w, H - .01, rk, "wall*1.12", [fen(k, 0, H + .20, .23, .29, 7, frame="#E0D6C0", bars=(2, 2), sill=OAK2, depth=.04)], .076, (0,), .010, 4, (.82, 1.12)); T_((-w, H + .005), (w, H + .005), w=.060, t=.034)
+            for s in (-1, 1): T_((s * .135, H + .19), (s * .135, H + .50), w=.030, t=.020); (k.shutter(s * .160, H + .195, s * .115, .295, "door", "heart") if not k.far else None)
+            T_((-.17, H + .50), (.17, H + .50), w=.034, t=.026)
+            if k.near: k.poly([(math.cos(2 * PI * i / 9) * .030, H + .635 + math.sin(2 * PI * i / 9) * .030, .018) for i in range(9)], [(math.cos(i) * .02, math.sin(i) * .02) for i in range(9)], "#1F1814", "timber", (0, 0, 1), ao=.5)
+        with low(k) if k.lod else nullcontext(), k.on("-z", d + .008): boarding(k, -w, w, H - .01, rk, "wall*1.05", [fen(k, 0, H + .20, .22, .26, 5, frame="#E0D6C0", sill=OAK2, bars=(2, 1), depth=.04)], .086, (0,), .010, 8, (.82, 1.08))
+        # ---- the porch: a deck on stones, two posts of peeled trunks with braces, the big roof runs over it
+        yd = P + .0; z1 = d + PO; k.poly([(-w + .04, yd, z1), (w - .04, yd, z1), (w - .04, yd, d - .02), (-w + .04, yd, d - .02)], [(0, 0), (1.3, 0), (1.3, .45), (0, .45)], "#9C8468", "planks", (0, 1, 0)); k.bar((-w + .02, yd - .025, z1 - .012), (w - .02, yd - .025, z1 - .012), .050, .036, OAK2, "timber", (0, 0, 1), .005 if k.near else 0, .002 if k.near else 0, .25, "", "flat", True)
+        for s in (-1, 0, 1): k.rock(s * (w - .09), 0, z1 - .05, .14, .12, .12, seed=s + 6, sub_=3) if not k.far else None
+        slab(k, .40, .060, .14, "#FFFFFF", -.22, 0, z1 + .055, "ashlar", hide="-y", b=.012 if k.near else 0, keep=True)
+        for s in (-1, 1):
+            k.tube([(s * (w - .05), yd - .01, z1 - .045), (s * (w - .052), .52, z1 - .043), (s * (w - .05), H + .035, z1 - .045)], [.034, .030, .029], "#B08D66", 9, "timber", keep=True); k.block(X * 0 + s * (w - .05) - .035, s * (w - .05) + .035, z1 - .08, z1 - .01)
+            k.tube([(s * (w - .052), H - .19, z1 - .045), (s * (w - .20), H + .02, z1 - .045)], .019, "#B08D66", 7, "timber", keep=k.near); k.tube([(s * (w - .05), H + .045, d - .02), (s * (w - .05), H + .045, z1 + .07)], .032, "#A17E58", 8, "timber", keep=True)
+        k.tube([(-w - .03, H + .050, z1 - .045), (w + .03, H + .046, z1 - .045)], .034, "#A17E58", 9, "timber", keep=True); k.sign("foerster", 0, H + .155, .56, z1 - .035); T_((0, 0), (0, 0.001)) if False else None
+        for s in (-1, 1): k.tube([(s * .30, H + .05, z1 - .045), (s * .30, H + rise * (1 - .30 / w) - .02, z1 - .045)], .020, "#A17E58", 7, "timber", keep=k.near)
+        k.tube([(-.20, H + rise * .62, z1 - .045), (.20, H + rise * .62, z1 - .045)], .020, "#A17E58", 7, "timber", keep=k.near)
+        k.tube([(0, H + rise - .055, d - .02), (0, H + rise - .055, z1 + .06)], .030, "#A17E58", 8, "timber", keep=True)
+        for s in (-1, 1):   # the rail of the porch, open at the step
+            a, b = sorted((s * (w - .08), s * (.0 if s > 0 else -.40) if s < 0 else .02)); balcony_rail(k, a, b, yd + .015, z1 - .045) if b - a > .1 else None
+        # the bench under the window, the lantern, a broom, boots
+        slab(k, .36, .024, .11, "#8C6A48", .25, yd + .135, d + .115, "timber", keep=not k.far); [slab(k, .030, .135, .10, OAK2, .25 + q * .14, yd, d + .115, "timber", hide="+y-y") for q in (-1, 1)]
+        if not k.far:
+            k.lantern(-.02, H - .19, d + .075, .72); k.tube([(-.02, H - .02, d + .02), (-.02, H - .02, d + .075), (-.02, H - .045, d + .075)], .005, IRON, 5); k.anchor("light", -.02, H - .13, d + .08)
+            k.tube([(-.475, yd, d + .065), (-.462, yd + .50, d + .040)], .008, "#A8845A", 6, "timber"); k.lathe([(.030, 0), (.026, .055), (.010, .085)], "#D8BE7E", 9, -.477, yd, d + .067, surf="straw", cap=False)
+            for q in (0, .055): k.box(.036, .070, .036, "#4A5A44", .035 + q, yd, d + .070, b=.006 if k.near else 0, surf="painted"); k.box(.036, .024, .070, "#4A5A44", .035 + q, yd, d + .088, b=.006 if k.near else 0, surf="painted")
+        with k.at(0, 0, .5 * (PO - .02)): dach(k, D + PO - .02, W, H + .02, rise, "roof", ry=PI / 2, over=.135, ends=.105, barge=OAK2, rafters=OAK, gap=.22, sag=.030, surf="shingle", thick=.020, gutter=False, backlow=k.lod > 0)
+        # ---- the chimney of field stones, outside on the left
+        for ww, dd, y0, y1 in ((.24, .30, 0, .62), (.19, .22, .62, 1.62)): quader(k, ww, y1 - y0, dd, -w - .035 - ww / 2 + .06, y0, -.10, "stonewall")
+        k.poly([(-w - .215, .62, .05), (-w - .165, .72, .01), (-w - .165, .72, -.21), (-w - .215, .62, -.25)], [(0, 0), (0, .1), (.3, .1), (.3, 0)], "#FFFFFF", "stonewall", (-1, .6, 0)) if not k.far else None; quader(k, .235, .045, .265, -w - .070, 1.62, -.10, "ashlar"); k.lathe([(.050, 0), (.043, .10), (.050, .11)], CLAY, 9, -w - .070, 1.665, -.10, surf="plaster", cap=False, keep=not k.far); k.anchor("smoke", -w - .070, 1.80, -.10)
+        # ---- firewood under the eaves on the right
+        with k.on("+x", w + .02):
+            a, b = -.34, .30; [k.box(.034, .56, .034, OAK2, q, 0, .165, b=0, surf="timber", vert=True, keep=not k.far) for q in (a, b)]; k.box(b - a, .024, .15, OAK2, (a + b) / 2, .02, .09, b=0, surf="timber"); woodpile(k, a + .02, b - .02, .044, .38, .165, 7); holzseiten(k, a + .02, b - .02, .044, .365, .16); k.block(a, b, 0, .19)
+    k.block(X - w - .20, X - w, Z - .26, Z + .06)
+    # ---- the yard
+    stub(k, .69, .43, .155, .092); axe(k, (.700, .163, .425), (.835, .345, .395)); [k.bar((.55 + q * .06, .022, .60 + (q % 2) * .05), (.66 + q * .04, .024, .66 + (q % 2) * .06), .042, .036, ("#C9A67A", "#B88F62", "#D2B793")[q % 3], "timber", (0, 1, .4 * q), 0, 0, 9, "", "flat") for q in range(4)] if not k.far else None
+    q_ = random.Random(3); [k.box(.022, .005, .012, "#D9BC90", .69 + q_.uniform(-.20, .20), .004, .47 + q_.uniform(-.14, .20), b=0, surf="timber", ry=q_.uniform(0, 3)) for _ in range(12 if k.near else 0)]
+    firlet(k, -.90, -.86, 1.35, .30, 2, 10); firlet(k, .60, -.90, 1.10, .26, 5, 9); firlet(k, .885, -.72, .78, .20, 7, 7)
+    for x, z, s, c in ((-.80, -.55, 1.2, "#8E5B3A"), (-.75, -.60, .9, "#96643F"), (-.84, -.50, .7, "#8E5B3A"), (.86, -.42, 1.1, "#A34432"), (.92, -.47, .8, "#A34432")): shroom(k, x, z, s, c)
+    [k.plant("fern", x, 0, z, s, s * .85, n=4, lean=.35) for x, z, s in ((-.88, -.20, .26), (-.86, .05, .22), (.93, -.30, .24), (.52, .02, .22))] if not k.far else None
+    # ---- level 1: the saw horse by the path; from level 2 it stands before the wood store
+    def sawhorse(k):
+        for s in (-1, 1): [strut(k, (s * .11, 0, q * .085), (s * .11, .225, -q * .050), .026, .026, OAK2, keep=not k.far) for q in (-1, 1)]
+        for q in (-1, 1): lite(k, (-.11, .055, q * .066), (.11, .055, q * .066), .020, .024, OAK2)
+        k.tube([(-.23, .172, .0), (.22, .176, .0)], [.043, .040], "#D8C6AE", 9, "bark", keep=True); [k.disc(.0415, "#D2B793", 0, 0, 0, 9, surf="timber") if False else None for _ in ()]
+        for s, x in ((-1, -.2305), (1, .2205)): k.poly([(x, .174 + math.sin(2 * PI * i / 9) * .042, math.cos(2 * PI * i / 9) * .042) for i in range(9)], [(math.cos(i * .7) * .05, math.sin(i * .7) * .02) for i in range(9)], "#D2B793", "timber", (s, 0, 0))
+        k.tube([(.06, .216, -.12), (.06, .30, -.10), (.06, .30, .10), (.06, .216, .12)], .006, "#A5533E", 5) if k.near else None; k.bar((.06, .214, -.125), (.06, .214, .125), .016, .002, "#8E9496", "metal", (0, 1, 0), 0, 0, 9, "", "flat")
+    with k.level(1, 1), k.at(-.72, 0, .58, ry=.5): k.block(-.23, .23, -.09, .09); sawhorse(k)
+    with k.level(2):
+        with k.at(-.70, 0, .47, ry=.08):   # the store: four posts, a shingled roof, logs to the top
+            x0, x1 = -.215, .215; k.block(x0, x1, -.13, .13)
+            for x in (x0 + .015, x1 - .015):
+                for z, h in ((-.12, .74), (.12, .62)): k.box(.034, h, .034, OAK2, x, 0, z, b=.004 if k.near else 0, surf="timber", vert=True, keep=True)
+            k.slope((x0 - .06, .60, .205), (x1 + .06, .60, .205), (x1 + .06, .785, -.185), (x0 - .06, .785, -.185), "roof", .016, "shingle"); lite(k, (x0 - .02, .615, .12), (x1 + .02, .615, .12), .030, .034, OAK2, keep=True); k.box(x1 - x0, .022, .24, OAK2, 0, .03, 0, b=0, surf="timber")
+            with k.on("+z", .0): woodpile(k, x0 + .035, x1 - .035, .052, .44, .095, 9)
+            with k.on("+z", -.10): holzseiten(k, x0 + .035, x1 - .035, .052, .43, .19)
+        with k.at(.78, 0, .80, ry=.35): k.block(-.16, .16, -.07, .07); sawhorse(k) if False else None
+        # bundles of firewood, tied, ready to be fetched
+        for i, (x, y, z, ry) in enumerate(((.60, .055, .84, .25), (.74, .055, .80, .15), (.67, .150, .82, .2))):
+            with k.at(x, y, z, ry=ry):
+                for j in range(7 if k.near else 1): a = j * 2 * PI / 6; o = (.036 * math.sin(a), .036 * math.cos(a)) if j < 6 else (0, 0); r = .021 if k.near else .052; k.tube([(o[0], o[1], -.095), (o[0], o[1], .095)], r, ("#D8C6AE", "#C9A67A", "#CDB79A")[j % 3], 6 if k.near else 7, "bark" if j % 2 or not k.near else "timber", keep=not k.far); [k.poly([(o[0] + math.sin(b) * r, o[1] + math.cos(b) * r, z_) for b in (2 * PI * t / 6 for t in range(6))], [(math.sin(t) * .02, math.cos(t) * .02) for t in range(6)], "#D2B793", "timber", (0, 0, s_)) for z_, s_ in ((.0955, 1), (-.0955, -1))]
+                if k.near: [k.lathe([(.0600, z_), (.0600, z_ + .010)], "#B0905C", 10, 0, 0, 0, surf="straw", cap=False) if False else k.tube([(math.sin(b) * .0585, math.cos(b) * .0585, z_) for b in (2 * PI * t / 10 for t in range(11))], .0045, "#B0905C", 4, "straw", keep=True) for z_ in (-.045, .045)]
+        k.block(.52, .82, .70, .92); k.anchor("shelf", .67, .20, .82)
+    with k.level(3):   # bird houses: a pole with three of them, a bench with the next one
+        k.tube([(.885, -.02, .14), (.880, .70, .145), (.887, 1.32, .14)], [.026, .023, .020], "#B99B76", 8, "timber", keep=True); k.block(.85, .92, .10, .18)
+        for y, ry, wl, rf in ((1.02, .1, "#8FA08C", "#6E4A3C"), (.80, 1.5, "#C2A06C", "#5E6E74"), (.62, -.9, "#A65F48", "#6C6459")): birdhouse(k, .885 + math.sin(ry) * .062, y, .14 + math.cos(ry) * .062, ry, 1.05, wl, rf)
+        birdhouse(k, .887, 1.31, .14, .2, 1.35, "#D8C9A8", "#5F6F5C"); k.box(.60, .044, .17, "#A98B66", .0, 0, 0, b=0) if False else None
+        with k.at(.62, 0, .135, ry=PI / 2 + .1):
+            pass
+        with k.at(.30, 0, .72, ry=-.12):
+            k.block(-.19, .19, -.09, .09); slab(k, .36, .034, .16, "#A98B66", 0, .262, 0, "timber", keep=True); [strut(k, (s * .15, 0, q * .06), (s * .14, .262, q * .05), .030, .030, OAK2, keep=not k.far) for s in (-1, 1) for q in (-1, 1)]; slab(k, .30, .018, .11, OAK2, 0, .085, 0, "timber"); birdhouse(k, -.085, .296, 0, .25, 1.15, "#C9A67A", "#C9A67A"); birdhouse(k, .035, .296, -.02, -.2, .95, "#8FA08C", "#6E4A3C")
+            if k.near: k.tube([(.09, .304, .045), (.155, .306, .015)], .007, "#A8845A", 5, "timber"); k.box(.016, .020, .045, IRON, .092, .297, .044, b=0, surf="metal", ry=.4); [k.bar((.10, .302 + .012 * i, -.055), (.175, .302 + .012 * i, -.045), .040, .010, "#D2B793", "timber", (0, 1, 0), 0, 0, 9, "", "flat") for i in range(3)]; birdhouse(k, .10, .103, 0, 0, .9, "#A65F48", "#6C6459")
+        k.anchor("shelf", .30, .32, .72); k.anchor("work", .30, 0, .90, PI)
+    k.anchor("queue", -.17, 0, .90, PI); k.anchor("work", .52, 0, .36, PI / 2)
+    k.tufts([(-.93, .30), (-.50, .92), (.50, .94), (.93, .62), (.44, .20), (-.62, -.90), (.20, -.92), (-.95, .72), (.93, .92), (.05, .60), (-.92, -.35)]); salvia(k, [(-.42, .70), (.92, .34), (-.92, .92), (.30, -.88)], ("daisy", "poppy"), .11)
+
+# ---------- the pond ----------
+@asset("teich", 2, 2, "farm", seed=53, colors=dict(wall="#8A7157", roof="#6F655A", door="#5D7A72"))
+def teich(k):
+    """A village pond: an uneven shore of mud, stones and grass, reeds and bulrushes at the back, water lilies, a landing stage with a rowing
+    boat, a duck house on stilts. The water is a node of its own ("wasser"). The ducks belong to the animals: the middle stays free."""
+    calm(k); sh = lambda a: .735 * (1 + .060 * math.sin(2 * a + 1) + .045 * math.sin(3 * a + 2.2) + .022 * math.sin(5 * a + .6)); N = (44, 22, 12)[k.lod]; q = random.Random(3); hy = lambda a: .034 + .014 * math.sin(4 * a + 1) + .010 * math.sin(7 * a)
+    rings = [(lambda a: (min(1.0, sh(a) + .215), -.012)), (lambda a: (min(.975, sh(a) + .115), hy(a))), (lambda a: (sh(a) + .045, hy(a) * .92)), (lambda a: (sh(a) - .035, -.004))]; P = lambda f, a: (math.sin(a) * f(a)[0], f(a)[1], math.cos(a) * f(a)[0]); S = LAYERS["soil"]["size"]
+    for i in range(N):
+        a, b = 2 * PI * i / N, 2 * PI * (i + 1) / N
+        for j, (f, g) in enumerate(zip(rings, rings[1:])):
+            sf, c = (("grass", "#FFFFFF"), ("grass", "#FFFFFF"), ("soil", "#C9B08C"))[j]; Z_ = LAYERS[sf]["size"]; p = [P(f, a), P(f, b), P(g, b), P(g, a)]; nn = [norm((math.sin(t) * o, 1, math.cos(t) * o)) for t, o in ((a, (.35, .1, -.5)[j]), (b, (.35, .1, -.5)[j]), (b, (.1, -.3, -.6)[j]), (a, (.1, -.3, -.6)[j]))]; k.poly(p, [(v[0] / Z_, -v[2] / Z_) for v in p], c, sf, nn)
+    W = .017   # the level of the water
+    for x0, x1, z0, z1 in ((-.60, .60, -.44, .44), (-.44, .44, -.62, .62)): k.block(x0, x1, z0, z1)
+    with k.part("wasser", (0, W, 0)), k.having(finish="glass", dirt=0, moss=0):
+        f = (1.0, .82, .55, .25) if k.near else (1.0, .6) if not k.far else (1.0,); ao = (.95, .80, .62, .52); n = N if not k.far else 10; R_ = lambda a, t: (math.sin(a) * sh(a) * .985 * t, W, math.cos(a) * sh(a) * .985 * t)
+        for i in range(n):
+            a, b = 2 * PI * i / n, 2 * PI * (i + 1) / n
+            for j in range(len(f)):
+                t0 = f[j]; p = [R_(a, t0), R_(b, t0)] + ([R_(b, f[j + 1]), R_(a, f[j + 1])] if j + 1 < len(f) else [(0, W, 0)]); A = [ao[j]] * 2 + ([ao[j + 1]] * 2 if j + 1 < len(f) else [.5]); k.poly(p, [(v[0] / 1.1, -v[2] / 1.1) for v in p], "#4F6B66", "painted", (0, 1, 0), ao=A)
+    # ---- stones on the shore, a few boulders
+    if not k.far:
+        for i in range(24 if k.near else 13):
+            a = 2 * PI * i / (24 if k.near else 13) + q.uniform(-.10, .10)
+            if -.05 < math.sin(a) < .62 and math.cos(a) > 0: continue      # the landing stage
+            o = q.uniform(-.045, .055); x, z = math.sin(a) * (sh(a) + o), math.cos(a) * (sh(a) + o); s = q.uniform(.075, .150)
+            with k.at(x, q.uniform(-.012, .012), z, ry=q.uniform(0, 3), rx=q.uniform(-.12, .12)): stone(k, s, s * q.uniform(.34, .62), s * q.uniform(.6, .9), q)
+        for x, z, w, h, d, s in ((-.70, .47, .22, .17, .17, 1), (-.575, .625, .14, .10, .12, 2), (.84, -.30, .20, .15, .18, 3), (.20, -.845, .18, .12, .15, 4)): k.rock(x, 0, z, w, h, d, seed=s, sub_=5 if k.near else 3)
+    # ---- reeds and bulrushes at the back, a willow on the left
+    beds = ((-.44, -.52, 9, .13), (-.08, -.68, 8, .12), (.34, -.60, 9, .13), (.66, -.18, 5, .08), (-.66, -.12, 5, .08)); w_ = .22
+    for i, (x, z, n, r) in enumerate(beds):
+        for j in range(max(1, round(n * (1, .5, .2)[k.lod]))): a = j * 2.4; t = r * math.sqrt((j + .5) / n); hh = q.uniform(.40, .62) * (1 if i < 3 else .78); k.plant("reed", x + math.sin(a) * t, 0, z + math.cos(a) * t * .8, hh * .42 * (1, 1.3, 2.2)[k.lod], hh, n=2, lean=.12)
+        for j in range((n // 2) if k.near else 0):
+            a, t = q.uniform(0, 6.28), r * q.uniform(.4, 1.1); x_, z_ = x + math.sin(a) * t, z + math.cos(a) * t; hh = q.uniform(.44, .62) * (1 if i < 3 else .8); lx, lz = q.uniform(-.05, .05), q.uniform(-.05, .05); k.tube([(x_, 0, z_), (x_ + lx, hh, z_ + lz)], .0042, "#7D8C4E", 4, "timber", keep=True); u = (x_ + lx * .82, hh * .82, z_ + lz * .82); v = (x_ + lx * .97, hh * .97, z_ + lz * .97); k.tube([u, v], .0125, "#6A4830", 6, "straw", keep=True)
+    crown = treelet(k, -.80, -.80, 1.62, .46, 6, ("birch", "birch"), 84, .24, None, .046, .44, (.92, 1.22), flat=.74)
+    for i in range((46, 18, 7)[k.lod]):   # the long hanging twigs
+        a = i * 2.39996; e, R = crown[i % len(crown)]; p = add(e, (math.sin(a) * R * .95, -R * .25, math.cos(a) * R * .95)); l = q.uniform(.34, .60); k.spray(p, norm((math.sin(a) * .20, -1, math.cos(a) * .20)), l * (1, 1.1, 1.3)[k.lod], "birch", q.uniform(-.6, .6), .08, (.62, .95, 1.5)[k.lod], (e[0], e[1] - .1, e[2]), (.55, 1), f"leaf*{round(q.uniform(.92, 1.22), 2)}", (.2, .9), soft=.5)
+    # ---- water lilies
+    def pad(x, z, r, ry, c):
+        n = 9 if k.near else 6; p = [(x, W + .004, z)] + [(x + math.sin(ry + .28 + (2 * PI - .56) * i / (n - 1)) * r, W + .0055 + .0025 * math.sin(i * 1.9), z + math.cos(ry + .28 + (2 * PI - .56) * i / (n - 1)) * r) for i in range(n)]
+        for a, b in zip(p[1:], p[2:]): k.poly([p[0], a, b], [(.5, .5), (.6, .5), (.6, .6)] if False else [((v[0] - x) * 1.2, (v[2] - z) * 1.2) for v in (p[0], a, b)], c, "leafskin" if False else "plaster", (0, 1, 0), wear=0)
+    def lily(x, z, s, c):
+        for n, r, y, up in ((8, .044, .006, .35), (7, .030, .013, .9)):
+            for i in range(n): a = 2 * PI * i / n + (n == 7) * .4; d = (math.sin(a), 0, math.cos(a)); e = (d[2], 0, -d[0]); m = add((x, W + y * s, z), mul(add(d, (0, up * .5, 0)), r * .55 * s)); t = add((x, W + y * s, z), mul(add(d, (0, up, 0)), r * s)); k.poly([(x, W + y * s, z), sub(m, mul(e, .010 * s)), t, add(m, mul(e, .010 * s))], [(0, 0), (.02, .02), (0, .05), (-.02, .02)], c, "plaster", (d[0] * -.2, 1, d[2] * -.2), two=True)
+        k.ball(.009 * s, "#D9A93A", x, W + .016 * s, z, seg=6)
+    if not k.far:
+        for x, z, r in ((-.42, .20, .062), (-.31, .27, .055), (-.36, .10, .050), (-.50, .30, .052), (-.27, .38, .045), (-.22, .20, .048), (.40, -.30, .058), (.50, -.20, .050), (.32, -.22, .046), (.47, -.36, .044)): pad(x, z, r, q.uniform(0, 6), tone("#5F7F46", q, .82, 1.15))
+        if k.near: lily(-.335, .185, 1.0, "#F0E3E0"); lily(-.46, .245, .8, "#E2B3B8"); lily(.425, -.215, .95, "#F0E3E0")
+    # ---- the landing stage and the boat
+    with k.at(.30, 0, .66, ry=.16):
+        L, w = .60, .25; y = .100; n = 11 if k.near else 1
+        for i in range(n): z = L / 2 - L * (i + .5) / n; e = q.uniform(-.012, .012) if k.near else 0; k.box(w + e, .016, L / n - (.006 if k.near else 0), tone("#9C8A74", q, .84, 1.12) if k.near else "#9C8A74", e / 2, y, z, b=0, surf="timber" if k.near else "planks", ry=q.uniform(-.02, .02) if k.near else 0, keep=True)
+        for s in (-1, 1): lite(k, (s * .085, y - .014, L / 2 - .01), (s * .085, y - .014, -L / 2 + .01), .030, .028, OAK2, up=(0, 1, 0), keep=True); [k.tube([(s * (w / 2 - .005), -.02, z), (s * (w / 2 - .005), y + (.13 if z < -.2 else .02), z)], .017, "#7B6A56", 7, "timber", keep=not k.far) for z in (-L / 2 + .03, 0, L / 2 - .05)]
+        k.tube([(w / 2 - .005, y + .085, -L / 2 + .03), (w / 2 + .005, y + .090, -L / 2 + .03)], .021, "#C8B48C", 7, "straw") if k.near else None; bucket(k, -.07, .16, y + .016) if k.near else None
+    with k.at(.565, 0, .235, ry=-.62):
+        k.block(-.26, .26, -.11, .11); n = 9 if k.near else 5 if not k.far else 3; hw = lambda t: .108 * (1 - abs(2 * t - .92) ** 2.6 * (.92 if t > .46 else .50)); kl = lambda t: W + .006 + .035 * abs(2 * t - 1) ** 3; gy = lambda t: W + .074 + .034 * abs(2 * t - .9) ** 2; ZZ = lambda t: -.26 + .52 * t; cc = "#5F7F88"
+        sec = lambda t, f=1.0: [(-hw(t) * f, gy(t), ZZ(t)), (-hw(t) * .80 * f, W + .030 + (kl(t) - W), ZZ(t)), (0, kl(t), ZZ(t)), (hw(t) * .80 * f, W + .030 + (kl(t) - W), ZZ(t)), (hw(t) * f, gy(t), ZZ(t))]
+        with k.at(ry=PI / 2):
+            for i in range(n):
+                A, B = sec(i / n), sec((i + 1) / n)
+                for j in range(4):
+                    p = [A[j], B[j], B[j + 1], A[j + 1]]; u = [(v[2] / .8, j * .08 + .08 * (e > 1)) for e, v in enumerate(p)]; c = norm(cross(sub(p[1], p[0]), sub(p[3], p[0]))); out = (sum(v[0] for v in p), -.3, 0); c = c if dot(c, out) > 0 else mul(c, -1); k.poly(p, u, cc if j in (0, 3) else cc + "*.8", "planks", c); k.poly([add(v, mul(c, -.007)) for v in p], u, "#A58B68", "planks", mul(c, -1), ao=.7)
+                for j in (0, 4): k.bar(add(A[j], (0, .002, 0)), add(B[j], (0, .002, 0)), .014, .012, "#D9CDB4", "painted", (0, 1, 0), 0, 0, 9, "", False, True) if not k.far else None
+            t = 1; e = sec(0); k.poly(e, [(v[0], v[1]) for v in e], cc, "planks", (0, 0, -1), two=True)
+            if not k.far:
+                for t in (.24, .56): k.box(hw(t) * 1.86, .012, .055, "#A58B68", 0, gy(t) - .020, ZZ(t), b=0, surf="timber")
+                for s in (-1, 1): k.tube([(s * .035, gy(.3) - .004, -.20), (s * .05, gy(.8) + .006, .20)], .0065, "#B0946C", 5, "timber"); k.bar((s * .032, gy(.2) - .004, -.255), (s * .035, gy(.3) - .004, -.17), .034, .006, "#B0946C", "timber", (0, 1, 0), 0, 0, 9, "", "flat")
+    if k.near: ropeline(k, (.425, .185, .375), (.455, .10, .305), .02, .0045)
+    # ---- the duck house on its stilts, with a ramp down to the water
+    with k.at(-.10, 0, -.36, ry=.35):
+        y = .115; k.block(-.12, .12, -.11, .13); [k.tube([(s * .085, -.02, t * .07), (s * .082, y, t * .068)], .013, "#7B6A56", 6, "timber", keep=not k.far) for s in (-1, 1) for t in (-1, 1)]; slab(k, .25, .016, .24, "#A08C72", 0, y, .015, "planks", keep=True); h, r = .115, .075; b0 = y + .016
+        with k.on("+z", .075): boarding(k, -.090, .090, b0, lambda x: b0 + h + r * (1 - abs(x) / .090), "wall", [hatch(k, 0, b0 + .006, .070, .095, "door", hay=False, leaves=(0, 0))], .046, (0,), .006, 3); k.poly([(math.cos(2 * PI * i / 8) * .012, b0 + h + .028 + math.sin(2 * PI * i / 8) * .012, .012) for i in range(8)], [(0, 0), (.01, 0), (.02, .01), (.02, .02), (.01, .03), (0, .03), (-.01, .02), (-.01, .01)], "#1F1814", "timber", (0, 0, 1), ao=.5) if k.near else None
+        with k.on("-z", .075): boarding(k, -.090, .090, b0, lambda x: b0 + h + r * (1 - abs(x) / .090), "wall", (), .05, (0,), .006, 4)
+        for face in ("+x", "-x"):
+            with k.on(face, .090): boarding(k, -.075, .075, b0, b0 + h, "wall", (), .05, (), .006, 5)
+        with k.at(0, 0, 0): dach(k, .15, .18, b0 + h, r, "roof", ry=PI / 2, over=.030, ends=.028, barge=None, rafters=None, sag=0, surf="shingle", thick=.012, gutter=False, backlow=k.lod > 0)
+        k.bar((0, W - .01, .285), (0, y + .012, .130), .070, .010, "#A08C72", "planks", (0, 1, .5), 0, 0, 9, "", False, True)
+    k.bench(-.80, .80, 2.55, .44) if False else None
+    # ---- the meadow around it
+    pts = [(math.sin(a) * (sh(a) + o), math.cos(a) * (sh(a) + o)) for a, o in ((.95, .13), (1.35, .12), (1.8, .12), (2.35, .15), (2.75, .12), (3.3, .13), (4.3, .13), (4.75, .15), (5.25, .15), (5.75, .14), (6.1, .12))]; k.tufts(pts, h=.13); k.tufts([(.92, .90), (-.92, .86), (.90, -.88), (-.93, .40), (.95, .30), (.10, .93), (-.32, .92)]); salvia(k, [(-.86, .62), (.93, -.62), (.78, .78), (-.20, .90), (.88, .55)], ("daisy", "poppy", "daisy"), .13); shrub(k, .84, -.82, .30, .34, "shrub", 14, seed=5); k.plant("fern", -.62, 0, -.84, .22, .20, n=4, lean=.35) if not k.far else None
+    k.anchor("tier", 0, W, .10, 0, name="enten", r=.30); k.anchor("read", .30, 0, .93, PI) if False else None
