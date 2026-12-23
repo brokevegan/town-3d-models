@@ -340,4 +340,17 @@ def slippers(B, q, id):
     if not q: s.seam([(pi - .85, .10), (pi - .62, .46), (pi, .60), (pi + .62, .46), (pi + .85, .10)], .005, "shoes2", 1.0)
     f_ = lambda z: s.lift(z) + .050
     return s.done(s.tuck(bare(B, f_, .88, (340, 110), q, keep=lambda c: c[2] < .30), f_)), dict(mats={"shoes": ["wool", .95], "shoes2": ["wool", .95], "cream": ["fleece", .97], "sole": ["plain", .8]})
-if __name__ == "__main__": print("use headgear_all.py look")
+def cuffs(B, ids, levels=(0, 1, 2, 3), Y=(.24, .30, .36, .45, .60, .80, 1.0, 1.15)):
+    """How wide trousers are round the left leg (from the middle of the leg): front, outer side, back, inner side at real heights. For boots that are worn over them."""
+    for id in ids:
+        for q in levels:
+            m = PARTS[id](B, q)[0]; t = m.bvh(); row = []
+            for y in Y:
+                c = np.mean(np.array(B.leg(max(y, .28), 0, 16)), axis=0); c = V3(c[0], y, c[2]); R = []
+                for a in (0, .5, 1, 1.5): d = V3(math.sin(a * pi), 0, math.cos(a * pi)); h = t.ray_cast(Vector(c + d * .8), Vector(-d), .8); R.append(.8 - h[3] if h[0] is not None else 0)
+                row.append(f"{y:.2f}: " + " ".join(f"{r:.3f}" for r in R))
+            print(f"{id:16s} L{q} lowest {min(p[1] for p in m.v):.2f} | " + " | ".join(row), flush=True)
+if __name__ == "__main__":
+    import base, importlib; a = sys.argv[sys.argv.index("--") + 1:]
+    if a[:1] == ["cuffs"]: importlib.import_module("clothes_bottoms"); cuffs(base.load(), [n for n in PARTS if n.startswith("bottom:")] if len(a) < 2 else a[1].split(","))
+    else: print("use headgear_all.py look")
