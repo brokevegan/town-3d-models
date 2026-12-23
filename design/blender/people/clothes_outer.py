@@ -117,8 +117,7 @@ class Shell:
         for i, p in enumerate(s.m.v):
             y = dn(p[1])
             if 2.8 < y < 4.8 and not on_arm(p):
-                a, n, d, _ = s.B.near(p); b, f = (smooth(.04, -.16, p[2]) if y < 4.0 else smooth(-.10, -.24, p[2])), smooth(.10, .24, p[2]); b *= 1 - f; g = b * float(BACK(y)[0]) + f * float(FRONT(y)[0]) + (s.room + (0, .020 + .060 * smooth(3.7, 3.35, y), .026, .030)[s.q]) * (b + f)
-                if s.q == 1 and y < 3.7: g = max(g, .110 + .050 * smooth(3.7, 3.35, y)) # the tops have few, large triangles there
+                a, n, d, _ = s.B.near(p); b, f = (smooth(.04, -.16, p[2]) if y < 4.0 else smooth(-.10, -.24, p[2])), smooth(.10, .24, p[2]); b *= 1 - f; g = b * float(BACK(y)[0]) + f * float(FRONT(y)[0]) + (s.room + (0, .020 + .016 * smooth(3.5, 3.2, y), .026, .030)[s.q]) * (b + f)
                 if d < g: s.m.v[i] = a + n * g
     def pit(s):
         """Levels 0, 1: in front of the armpit two layers bridge the same crease; the jacket has to lie in front there. Levels 2, 3: a shirt bulges beside the chest, a vest goes round it."""
@@ -145,14 +144,14 @@ class Shell:
         for k, f in enumerate(s.m.f):
             if E & set(f): s.m.a[k] = (slot, tone, s.m.a[k][2])
     def behind(s, front, y0=3.0):
-        """From afar the top under a closed jacket is left out (covers "torso"), so nothing of it can come through; this is the piece of it that is seen in the opening, in the colour of the top."""
-        if s.q < 2 or not front: return
+        """Levels 1 to 3 have large triangles: the top under a jacket with sleeves is left out (covers "torso"), so nothing of it can come through; this is the piece of it that is seen in the opening, in the colour of the top."""
+        if s.q < 1 or not front: return
         R = []
-        for y in (y0, 3.6, 4.3, 4.72, 4.85)[:: 1 if s.q == 2 else 2]:
+        for y in (y0, 3.5, 3.9, 4.3, 4.62, 4.85) if s.q == 1 else (y0, 3.6, 4.3, 4.72, 4.85)[:: 1 if s.q == 2 else 2]:
             g = front(y); g = g if isinstance(g, tuple) else (g, -g)
             shut = abs(g[0] - g[1]) < .012; a, b = (.03, -.03) if shut else (g[0] + .11, g[1] - .11)
             if shut: R = R if any(r is not None for r in R) and R[-1] is not None and len(R) > 1 else []
-            T = (a, (a + b) / 2, b); o = float(FLOOR(y)[0]) - (.045 if shut else .012)
+            T = (a, lerp(a, b, .34), lerp(a, b, .66), b) if s.q == 1 else (a, (a + b) / 2, b); o = float(FLOOR(y)[0]) - (.045 if shut else .012)
             R.append([s.at(math.asin(max(-.9, min(.9, x / .45))), y, o) if y < 4.8 else s.B.neck(math.asin(max(-.9, min(.9, x / .30))), .03, .034) for x in T])
         if len(R) > 1: s.grid(R, "top")
     def hem(s, thick=.018, depth=.06, collar=True): s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None
@@ -290,7 +289,7 @@ COVER = dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"], co
 VEST = dict(hide=["chest", "belly", "hips"], covers=["waist", "under"])
 
 def opts(sheet=None, mats=None, cover=COVER, q=0, **k):
-    if q > 1 and cover is COVER: cover = {**cover, "covers": cover["covers"] + ["torso"]}
+    if q > 0 and cover is COVER: cover = {**cover, "covers": cover["covers"] + ["torso"]}
     return dict(uv=cloth_uv, sheet=sheet, meta={**cover, **k, **({"mats": mats} if mats else {})})
 def bend(*pts):
     """Straight pieces with soft corners: (height, value) from below to above."""
@@ -301,7 +300,7 @@ def fill(K, step, real):
     return out
 def RY(q, hem, keep=(), far=(), far3=()):
     """Heights of the rows of a trunk: the hem, the armhole, what a cut needs (keep; from afar only `far`), and evenly filled in between."""
-    K = {hem, 4.30, *(keep if q < 2 else far if q == 2 else far3)}; K |= {3.34} if q == 1 and hem < 3.2 and not any(3.2 < k < 3.5 for k in K) else set(); g = (.33, .54, .95, 1.6)[q]; c = min([k for k in K if k >= HIP]); a = fill([k for k in K if k < c] + [c], g * 1.45, up)[:-1] + fill([k for k in K if k >= c], g, up); return a + [4.52, 4.72]
+    K = {hem, 4.30, *(keep if q < 2 else far if q == 2 else far3)}; g = (.33, .54, .95, 1.6)[q]; c = min([k for k in K if k >= HIP]); a = fill([k for k in K if k < c] + [c], g * 1.45, up)[:-1] + fill([k for k in K if k >= c], g, up); return a + [4.52, 4.72]
 def rows_(q, hem, off, keep=(), far=(), far3=()): return [(y, off(y) if not hasattr(off, "both") else (lambda t, y=y: off.both(t, y))) for y in RY(q, hem, keep, far, far3)]
 class both:
     """A distance that depends on direction and height."""
@@ -369,7 +368,7 @@ def denim(B, q):
     s.collar(.70, (-.02, .105), (.082, .068), (.150, .205), n=(18, 12, 8, 6)[q], tipdir=(1, -.52, .10), tone=1.06)
     if q < 2:
         for sd in "LR": P, N, _ = s.chain(sd, 2.9, 4.86); s.strip(P[::n4(q, 2, 1)], N[::n4(q, 2, 1)], .085, .012, tone=1.10, shift=.45 if sd == "L" else -.45)
-        buttons(s, (4.42, 4.08, 3.74, 3.40, 3.05) if q == 0 else (4.3, 3.7), .045, .022, "metal", .028)
+        buttons(s, (4.42, 4.08, 3.74, 3.40, 3.05) if q == 0 else (3.9,), .045, .022, "metal", .028)
         for g in (1, -1):
             s.patch(g * .60, 4.00, .25, .24, h=.012, n=n4(q, (3, 2), (1, 1)), shape=lambda a, b: (a * (1 - .16 * (b < -.5)), b - .22 * (1 - abs(a)) * (b < -.9))); s.patch(g * .60, 4.155, .275, .105, tone=1.10, h=.024, n=n4(q, (4, 1), (2, 1)), shape=lambda a, b: (a, b - .55 * (1 - abs(a)) * (b < 0)))
     if q == 0:
@@ -596,7 +595,7 @@ def robe(B, q):
     s = Shell(B, q, rows_(q, 1.08, d, (3.42, 3.62), (3.62,)), lambda y: bend((1.0, .10), (2.2, .03), (2.7, .006))(y) if y < 2.7 else 0 if y < 3.68 else bend((3.68, .008), (4.30, .12), (4.72, .18), (4.95, .19))(y), [(-.03, .088), (.055, .078)], arms_(q, a, 1.84, keep=(1.54, 1.575), far=(1.5,)), drape=1.0, flare=lambda t: .085, wave=(.050, 6, 1.0))
     s.paint(lambda ar, t, y: ("jacket2", 1.0) if ar and y > 1.565 else None); s.hem(.028, .05, collar=False)
     P, N = s.rim(3.62, n4(q, 1, 1, 2)); w = lambda v: .085 + .21 * math.sin(pi * v) ** .55 - .05 * gauss(v - .5, .10); s.strip(P, N, w, .040, "jacket2", sec=s.ROLL if q == 0 else s.FLAT, shift=.44, lay=q < 2, soft=(4, 2, 1, 1)[q])
-    if q < 2: s.line([(.02, y) for y in (3.50, 3.1, 2.7)], .026, .012, tone=.74, n=n4(q, 6, 3))
+    if q == 0: s.line([(.02, y) for y in (3.50, 3.1, 2.7)], .026, .012, tone=.74, n=n4(q, 6, 3))
     if q == 3: return s.m, opts(q=q, sheet=jsheet(), mats={"jacket": ["fleece", .96], "jacket2": ["fleece", .96]})
     s.belt(3.60, n4(q, .125, .125, .15), .026, "jacket2", .96, (20, 12, 8, 6)[q], sec=s.SOFT if q == 0 else s.FLAT); p, n = s.on(.10, 3.60, .020)
     if q < 3: s.bow(p, n, .15, (.62, .54), .095, "jacket2", 1.0, loops=False)
@@ -850,7 +849,8 @@ def without(m, skip):
 def look(B, name, want, opt):
     """A sheet: one row per part (a+b = worn together), one column per person, moment and direction."""
     import bpy; from mathutils import Matrix
-    ALL = family(); made = {}; q = int(opt.get("q", 0)); lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c); lum = lambda c: float(np.dot(c, (.3, .59, .11)))
+    ALL = family(); made = {}; q = int(opt.get("q", 0)); foot = lambda c: B.neck(math.atan2(c[0], c[2] + .01), -.045)[1]; B.zone = [("neck" if c[1] > foot(c) else "collar") if z in ("neck", "collar") and abs(c[0]) < .5 else z for z, c in zip(B.zone, B.C)] # as build.py cuts the neck
+    lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c); lum = lambda c: float(np.dot(c, (.3, .59, .11)))
     def part_(n, q=q):
         if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
         return made[(n, q)]
