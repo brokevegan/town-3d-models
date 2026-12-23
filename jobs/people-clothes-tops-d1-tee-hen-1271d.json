@@ -1,0 +1,13 @@
+{
+ "id": "1798014971",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "d1",
+  "tee,henley,polo,tank,jersey,raglan,sweater,cable",
+  "who=woman,heavy",
+  "turn=20,150",
+  "zoom=.72",
+  "lift=.10",
+  "size=1.15"
+ ]
+}
