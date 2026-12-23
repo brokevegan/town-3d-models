@@ -1,0 +1,14 @@
+  busch            triangles near/middle/far [[618, 198, 70]]  near 9 KB, rest 5 KB, height 0.758, 0 s
+  feld-karotte     triangles near/middle/far [[948, 232, 2], [1392, 266, 36], [1616, 348, 38], [3430, 658, 112]]  near 34 KB, rest 13 KB, height 0.411, 0 s
+  feld-salat       triangles near/middle/far [[854, 216, 2], [1842, 748, 118], [3754, 1212, 118], [4002, 1278, 128]]  near 60 KB, rest 32 KB, height 0.301, 1 s
+  feld-kohl        triangles near/middle/far [[860, 216, 2], [1648, 648, 98], [2224, 936, 98], [3912, 1210, 108]]  near 45 KB, rest 27 KB, height 0.303, 1 s
+  feld-kartoffel   triangles near/middle/far [[1124, 288, 2], [936, 216, 22], [1152, 264, 22], [2740, 664, 32]]  near 32 KB, rest 12 KB, height 0.409, 0 s
+  feld-tomate      triangles near/middle/far [[1358, 336, 2], [1512, 392, 42], [2712, 392, 42], [3436, 556, 52]]  near 35 KB, rest 10 KB, height 0.757, 1 s
+  feld-erdbeere    triangles near/middle/far [[978, 240, 2], [1114, 298, 32], [1858, 360, 32], [4080, 828, 30]]  near 38 KB, rest 11 KB, height 0.299, 1 s
+  feld-mais        triangles near/middle/far [[944, 192, 2], [2098, 468, 42], [2058, 284, 30], [4009, 430, 42]]  near 46 KB, rest 10 KB, height 1.168, 1 s
+  feld-sonnenblume triangles near/middle/far [[858, 216, 2], [1774, 576, 70], [3686, 1308, 62], [3320, 1042, 122]]  near 48 KB, rest 24 KB, height 1.01, 1 s
+  feld-kuerbis     triangles near/middle/far [[1120, 274, 2], [1192, 292, 92], [3899, 1091, 184], [4639, 1391, 345]]  near 65 KB, rest 33 KB, height 0.299, 1 s
+index: 43 models, 104 KB; middle and far 176 KB, near 410 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
