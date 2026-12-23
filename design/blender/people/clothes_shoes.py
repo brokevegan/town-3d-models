@@ -173,7 +173,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
-        if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.018 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
+        if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16))
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
@@ -186,9 +186,28 @@ def under(B, q, m, gap=None, free=False, least=.006):
             r = room - .035 if free else max(room, .008)      # (trousers from very far have few corners and do not follow the calf)
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
-            if not free and q < 2: lo = [least, .002][q]; r = max(room, [.013, .006][q]); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
+            if not free and q < 2: lo = [least, .002][q]; r = max(room, [.013, .008][q]); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
+def belt(m, y):
+    """One more ring of points round the shaft at the height y, on the faces as they are: with few triangles a tall shaft has none between ankle and rim,
+    does not follow the calf, and the app (it looks at points only) does not notice that it stands under a trouser leg."""
+    new, F, A = {}, [], []
+    def at(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in new: t = (y - m.v[k[0]][1]) / (m.v[k[1]][1] - m.v[k[0]][1]); new[k] = m.vert(lerp(m.v[k[0]], m.v[k[1]], t), lerp(m.w[k[0]], m.w[k[1]], t))
+        return new[k]
+    for f, a in zip(m.f, m.a):
+        s = [m.v[i][1] - y for i in f]
+        if a[0] == "skin" or min(s) > -.03 or max(s) < .03: F.append(f); A.append(a); continue
+        hi, lo = [], []
+        for k, i in enumerate(f):
+            j = f[(k + 1) % len(f)]; (hi if s[k] > 0 else lo).append(i)
+            if (s[k] > 0) != (s[(k + 1) % len(f)] > 0): c = at(i, j); hi.append(c); lo.append(c)
+        for g in (hi, lo):
+            if len(g) == 4 and np.linalg.norm(m.v[g[0]] - m.v[g[2]]) > np.linalg.norm(m.v[g[1]] - m.v[g[3]]): g = g[1:] + g[:1]
+            for k in range(1, len(g) - 1): F.append((g[0], g[k], g[k + 1])); A.append(a)
+    m.f, m.a = F, A; return m
 def poke(B, q, m):
     """How far a shoe comes through slim jeans or smart trousers of the same level (above the hem): (points, worst)."""
     tr = trouser_legs(B, q); n, x = 0, 0
@@ -225,7 +244,14 @@ def shoe(*names):
                 if q > 1:      # from afar the skin stays well inside the shoe
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
-                if q: m = orient(slim(seen(m), b)).add(x)
+                if q:
+                    full, tall, n_ = m, q == 1 and max(p[1] for p in m.v) > .95, b
+                    while True:      # (the ring costs some triangles, the rest makes room for it)
+                        m = orient(slim(seen(full), n_))
+                        if tall: belt(m, .72)
+                        if count(m) <= b: break
+                        n_ -= count(m) - b
+                    m.add(x)
                 if q > 1:
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
