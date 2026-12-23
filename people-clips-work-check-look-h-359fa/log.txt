@@ -1,0 +1,23 @@
+people ready 25.6
+  made hammer 26.0
+  made sweep 29.6
+  made pick_up 29.8
+hammer: 2.0 s, legs too short 0.000, seam 3.9 (inside 130.6) degrees, quickest armR 3134 degrees a second at 0.25
+   arm L: forearm turned 45, wrist bent 63, sideways 26, too short by 0.13
+   arm R: forearm turned 109, wrist bent 99, sideways 65, too short by 0.00
+   man: lowest -0.016, arm 0.18 in the body (0.00 R y3.9 z0.2), thing 0.11 in the body (0.50 y3.3 z0.1), thing lowest 3.21
+sweep: 1.6 s, legs too short 0.000, seam 7.7 (inside 159.2) degrees, quickest foreR 3821 degrees a second at 0.31
+   arm L: forearm turned 104, wrist bent 54, sideways 49, too short by 0.00
+   arm R: forearm turned 180, wrist bent 71, sideways 34, too short by 0.00
+   man: lowest -0.014, arm 0.27 in the body (0.00 L y4.8 z0.2), thing 0.09 in the body (0.62 y5.0 z0.8), thing lowest 0.00, second hand 0.15 beside the shaft
+pick_up: 1.6 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreL 1096 degrees a second at 0.19
+   arm L: forearm turned 61, wrist bent 25, sideways 8, too short by 0.00
+   arm R: forearm turned 55, wrist bent 51, sideways 32, too short by 0.49
+   man: lowest -0.056, arm 0.28 in the body (0.43 L y1.9 z0.6)
+checked 31.4
+00:53.799  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-a1.jpg'
+picture work-a1.jpg 1200 877
+time 48.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
