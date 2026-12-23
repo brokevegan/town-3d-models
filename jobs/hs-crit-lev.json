@@ -1,15 +1,14 @@
 {
- "id": "1798045106",
+ "id": "1798045367",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "out=ch",
+  "out=cj",
   "page=60",
   "see=levels",
   "cols=12",
   "hair=red,blond,brown",
-  "who=heavy,old",
+  "who=heavy",
   "buzz",
-  "perm",
   "fade",
   "short",
   "quiff",
@@ -17,6 +16,7 @@
   "side",
   "spiky",
   "crop",
-  "pixie"
+  "pixie",
+  "receding"
  ]
 }
