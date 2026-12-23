@@ -1,0 +1,31 @@
+  shoes:boots level 1: 994 triangles, budget 840
+shoes:boots  2990/840/260/168    L0:sole 24f 0.45 at 0.38,0.05,0.26  L0:shoes 24f 0.37 at 0.24,0.64,-0.00  L0:sole 24f 0.45 at -0.38,0.05,0.26  L0:shoes 24f 0.37 at -0.24,0.64,-0.00  L2:sole 6f 1.00 at 0.37,0.04,-0.14  L2:sole 6f 0.43 at -0.37,0.04,-0.14
+hat:beanie  864/374/169/90    L1:hat 88f 0.43 at 0.00,5.71,0.02  L2:hat 52f 0.37 at 0.00,5.96,-0.00  L2:hat 39f 0.53 at -0.00,5.73,0.02  L3:hat 32f 0.57 at -0.01,5.73,0.03
+hat:bobble  1152/498/180/90    L0:cream 32f 0.40 at -0.00,5.91,-0.01  L1:hat 88f 0.41 at 0.00,5.71,0.02  L2:hat 43f 0.47 at 0.00,5.93,-0.03  L2:hat 38f 0.41 at -0.02,5.73,0.02  L3:hat 27f 0.43 at -0.01,5.74,0.05  L3:cream 16f 0.37 at 0.00,6.25,-0.03
+hat:bucket  1136/340/180/89    L2:hat 49f 0.45 at -0.00,5.94,-0.02  L2:hat 41f 0.42 at -0.00,5.65,0.04  L2:hat 18f 0.83 at -0.00,5.73,0.02  L3:hat 21f 0.39 at -0.01,5.93,0.01  L3:hat 12f 0.57 at 0.00,5.73,0.01
+hat:toque  859/391/180/89    L2:hat 18f 0.43 at -0.00,5.73,0.03  L3:hat 62f 0.43 at -0.04,6.08,-0.05  L3:hat 13f 0.61 at 0.01,5.75,0.08
+hat:baker  703/391/179/90    L2:hat 108f 0.52 at 0.00,5.88,-0.01  L3:hat 64f 0.42 at 0.00,5.88,0.00
+hat:hardhat  1066/396/180/89    L0:dark 60f 0.38 at 0.00,5.72,0.03  L2:hat 21f 0.40 at -0.00,6.01,-0.06  L3:dark 10f 0.45 at 0.01,5.74,0.04
+hat:headwrap  1170/441/180/89    L0:hat 90f 0.36 at -0.00,5.97,0.00  L0:hat 120f 0.46 at -0.01,5.88,0.00  L1:hat 42f 0.44 at -0.00,5.99,0.00  L1:hat 42f 0.44 at -0.01,5.88,0.00  L1:hat 42f 0.41 at 0.00,5.80,0.01  L1:hat 24f 0.41 at 0.00,5.98,0.40
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 883, in <module>
+    if a[0] == "check": check(B, rest[0].split(","))
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 786, in check
+    m, kw = ALL[id](B, q); T_.append(count(m)); t = m.bvh()
+            ~~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 87, in go
+    _BODY[0] = B; FAR[0] = q > 1; m, o = fn(B, min(q, 1), n); FAR[0] = False; o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); SEATS["hat:" + n] = line; b = BUDGET["hat"][q]
+                                         ~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 531, in hijab
+    over(B, q, m, [.018, .024][q]); above(B, q, m, [.012, .016][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .034 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.75)
+                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 742, in above
+    for i in m.f[h[2]]:
+             ~~~^^^^^^
+IndexError: list index out of range
+
+Error: script failed, file: 'design/blender/people/headgear_all.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
