@@ -35,7 +35,18 @@ def hairline(front=.778, temple=.695, burn=.40, ear=.625, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
     f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.15, burn + .005), (1.18, burn + .04), (1.22, lerp(burn, ear, .75)), (1.27, ear), (1.60, ear), (1.78, ear - .05), (1.90, .50), (2.0, .39), (2.12, .29), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:
-    def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
+    def __init__(s, B, q, seed=1):
+        if "nape" not in B._h:      # the map of the head is measured from outside; near the nape the shoulders are in the way, so there it is measured from inside
+            R = B._map().copy(); np_, nt = R.shape[0] - 1, R.shape[1]; T = B.tree(("head", "neck"))[0]
+            for j in range(np_ + 1):
+                p = pi * .92 * j / np_
+                if p < 1.75: continue
+                for i in range(nt):
+                    t = 2 * pi * i / nt
+                    if abs(wrap(t)) < 1.7: continue
+                    h = T.ray_cast(Vector(B.SC), Vector(V3(math.sin(p) * math.sin(t), math.cos(p), math.sin(p) * math.cos(t))), 1.2); R[j, i] = min(R[j, i], h[3]) if h[0] is not None else R[j - 1, i]
+            B._h["map"] = R; B._h["nape"] = 1
+        s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
     def _strip(s, kind): k = [n for n in sheets.STRIPS if n.rstrip("0123456789") == kind]; return sheets.STRIPS[k[int(s.r.integers(len(k)))]]
     vol = None      # how far the closed volume stands off the skin: vol(t, ph)
     def cap(s, line, lift=.034, round_=.42, kind="straight", tone=.82, body=None):
@@ -111,7 +122,7 @@ class Hair:
     def edge(s, line, way, a=1.0, n=26, long=.24, width=.080, kind="short", tone=.92, lift=(.002, .008, -.004)):
         """Locks that grow out of the hairline and are combed away from it, so that it never ends in a hard edge. way(t): direction the hair is combed in."""
         n = max(6, int(n * (1, .5, .4, .4)[s.q]))
-        for i in range(n): t = lerp(-a, a, (i + s.r.uniform(.3, .7)) / n); s.card(s.lay((t, line(t) + s.r.uniform(-.010, .014)), way(t), long * s.r.uniform(.85, 1.15), lift, 6, stop=lambda t: line(t) + .02), lambda k: width * lerp(.9, .55, smooth(.4, 1, k)), kind, tone * s.r.uniform(.94, 1.05))
+        for i in range(n): t = lerp(-a, a, (i + s.r.uniform(.3, .7)) / n); w_ = np.array(way(t), float); s.card(s.lay((t, line(t) + s.r.uniform(-.006, .010) + width * .55 * math.hypot(w_[0], w_[2]) / np.linalg.norm(w_)), way(t), long * s.r.uniform(.85, 1.15), lift, 6, stop=lambda t: line(t) + .02), lambda k: width * lerp(.9, .55, smooth(.4, 1, k)), kind, tone * s.r.uniform(.94, 1.05))
     def card(s, P, width, kind="straight", tone=1.0, reg="", bone=None, tip=1.0, face=None, fine=True):
         """Lays a card along points P. width: a number or a function of 0 root … 1 tip. face: direction its flat side looks (default: away from the head). fine=False: a lower layer that is hardly seen (a third of the triangles)."""
         n = max(3, [min(len(P), 9) if fine else min(len(P), 5), 5, 4, 3][s.q]); Q = spline(P, n) if len(P) < 15 or s.q > 1 else spline(P[:11], (9 if fine else 5, 4)[s.q])[:-1] + spline(P[10:], (6 if fine else 4, 3)[s.q]); n = len(Q); B = s.B; s.pts += Q; w = F(width); a, b = s._strip(kind); fr = []; side0 = None
@@ -176,7 +187,7 @@ def shoulder(H, q):
             for i in range(c):
                 k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); root = H.parting(px * (1 - smooth(.45, .85, k)) + sd * .004, lerp(.262, -.17, k ** .9)); t1 = sd * lerp(1.00, 3.22, k ** .85)
                 P = H.over(root, (t1, .50), lift, sway=sd * .10 * (1 - k)); a = abs(t1); H.card(H.drop(P, end(min(a, 3.1)) + r.uniform(-.05, .03), .050 + lift, close=.45, curl=.035), wd(w), tone=tn * r.uniform(.93, 1.05), fine=fine)
-    H.edge(ln, lambda t: (lerp(.85, .25, smooth(.5, .85, abs(t))) * (1 if math.sin(t) * .6 > px * .9 else -1), lerp(.30, -.25, smooth(.45, .90, abs(t))), lerp(-.1, -1, smooth(.45, .85, abs(t)))), a=.92, n=30)
+    H.edge(ln, lambda t: (lerp(.85, .25, smooth(.5, .85, abs(t))) * (1 if math.sin(t) * .6 > px * .9 else -1), lerp(.30, -.25, smooth(.45, .90, abs(t))), lerp(-.1, -1, smooth(.45, .85, abs(t)))), a=.74, n=26)
 
 @style("side")
 def side(H, q):
@@ -194,4 +205,4 @@ def side(H, q):
             k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); z = lerp(.255, -.300, k); fr = 1 - smooth(0, .55, k)
             H.card(H.over(H.parting(px - .004, z), (-lerp(.96, 2.7, k), lerp(.68, .56, k) + r.uniform(-.03, .03)), lift, sway=.12 * fr, sink=.016), w(.130), "short", tn * r.uniform(.95, 1.04))
         for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .006, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .7, sink=.016), w(.120), "short", tn * r.uniform(.94, 1.02))
-    H.edge(ln, lambda t: (-.9 if math.sin(t) * .6 < px else .9, .28, .05) if abs(t) < .62 else (0, -.40, -.90), a=.93, n=30)
+    H.edge(ln, lambda t: (-.9 if math.sin(t) * .6 < px else .9, .28, .05) if abs(t) < .62 else (0, -.40, -.90), a=.80, n=26)

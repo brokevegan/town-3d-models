@@ -171,7 +171,8 @@ def pickets(k, a, b, h=.33, color="#A2978A", gap=.084, posts=(1, 1), w=.047, see
     r = random.Random(seed); L = math.dist(a, b); ry = -math.atan2(b[1] - a[1], b[0] - a[0]); n = max(2, round(L / (gap * (1, 1, 1.9)[k.lod]))); w = w * (1, 1.06, 1.7)[k.lod]; S = .7
     with k.at(a[0], 0, a[1], ry=ry):
         k.block(0, L, -.03, .03)
-        for y in (.085, h * .70): lite(k, (0, y, -.014), (L, y, -.014), .016, .028, color + "*.86" if color[0] != "#" else color, "timber", (0, 1, 0), keep=not k.far or y > .1)
+        if k.far: k.poly([(0, h * .66, -.014), (L, h * .66, -.014), (L, h * .74, -.014), (0, h * .74, -.014)], [(0, 0), (L, 0), (L, .03), (0, .03)], color, "timber", (0, 0, 1), two=True)
+        for y in (.085, h * .70) if not k.far else (): lite(k, (0, y, -.014), (L, y, -.014), .016, .028, color + "*.86" if color[0] != "#" else color, "timber", (0, 1, 0), keep=True)
         for i in range(n):
             x = L * (i + .5) / n; hh = h * r.uniform(.94, 1.05); ww = w * r.uniform(.86, 1.12); t = .012; o = r.random() * 9; F = [(-ww / 2, .02), (ww / 2, .02), (ww / 2, hh - ww * .5), (0, hh), (-ww / 2, hh - ww * .5)]; tn = f"{color}*{round(r.uniform(.82, 1.12), 2)}"
             with k.at(x, 0, 0, rz=r.uniform(-.03, .03)):
@@ -432,7 +433,7 @@ def wheel(k, x, y, z, r, w=.034, spokes=8, color="#7C5A3C", iron=True, ry=0, rz=
     """A wooden cartwheel with an iron tyre; its axle points along z."""
     with k.at(x, y, z, ry=ry, rx=lean, rz=rz):
         if k.far: k.pic(0, -r, 2 * r, 2 * r, "wheel", 0, "#6A5138", "cut", two=True, n=(0, 0, 1)); return
-        n = 16 if k.near else 9; ring = lambda r0, r1, w0, w1, c, sf: [k.poly([(math.cos(a) * ra, math.sin(a) * ra, za) for a, ra, za in q], [(a * r / .7, (ra + za) / .7) for a, ra, za in q], c, sf, nn) for i in range(n) for a0, a1 in ((2 * PI * i / n, 2 * PI * (i + 1) / n),) for am in ((a0 + a1) / 2,) for q, nn in (([(a0, r0, w1), (a0, r1, w1), (a1, r1, w1), (a1, r0, w1)], (0, 0, 1)), ([(a1, r0, w0), (a1, r1, w0), (a0, r1, w0), (a0, r0, w0)], (0, 0, -1)), ([(a0, r1, w1), (a0, r1, w0), (a1, r1, w0), (a1, r1, w1)], [(math.cos(a0), math.sin(a0), 0), (math.cos(a0), math.sin(a0), 0), (math.cos(a1), math.sin(a1), 0), (math.cos(a1), math.sin(a1), 0)]), ([(a0, r0, w0), (a0, r0, w1), (a1, r0, w1), (a1, r0, w0)], (-math.cos(am), -math.sin(am), 0)))]
+        n = (16 if r > .1 else 12) if k.near else 9; ring = lambda r0, r1, w0, w1, c, sf: [k.poly([(math.cos(a) * ra, math.sin(a) * ra, za) for a, ra, za in q], [(a * r / .7, (ra + za) / .7) for a, ra, za in q], c, sf, nn) for i in range(n) for a0, a1 in ((2 * PI * i / n, 2 * PI * (i + 1) / n),) for am in ((a0 + a1) / 2,) for q, nn in (([(a0, r0, w1), (a0, r1, w1), (a1, r1, w1), (a1, r0, w1)], (0, 0, 1)), ([(a1, r0, w0), (a1, r1, w0), (a0, r1, w0), (a0, r0, w0)], (0, 0, -1)), ([(a0, r1, w1), (a0, r1, w0), (a1, r1, w0), (a1, r1, w1)], [(math.cos(a0), math.sin(a0), 0), (math.cos(a0), math.sin(a0), 0), (math.cos(a1), math.sin(a1), 0), (math.cos(a1), math.sin(a1), 0)]), ([(a0, r0, w0), (a0, r0, w1), (a1, r0, w1), (a1, r0, w0)], (-math.cos(am), -math.sin(am), 0)))]
         if not k.near:
             k.pic(0, -r, 2 * r, 2 * r, "wheel", 0, color, "cut", two=True, n=(0, 0, 1))
             for i in range(n): a0, a1 = 2 * PI * i / n, 2 * PI * (i + 1) / n; k.poly([(math.cos(a) * r, math.sin(a) * r, q * w * .5) for a, q in ((a0, 1), (a0, -1), (a1, -1), (a1, 1))], [(a * r / .7, q * w / .7) for a, q in ((a0, 1), (a0, 0), (a1, 0), (a1, 1))], color + "*.8", "timber", [(math.cos(a), math.sin(a), 0) for a in (a0, a0, a1, a1)])
@@ -1288,7 +1289,7 @@ def kuhweide(k):
                 for i, x in enumerate((-.145, -.05, .05, .145)): cheese(k, x, .583, -.075, .042, .030 + .006 * (i % 2), ("#E0BB6A", "#C98A3C", "#E9D9A8", "#D9A94E")[i])
         trough_x = 0; k.anchor("shelf", .535, .38, -.42); k.anchor("work", .535, 0, -.20, PI)
     k.anchor("queue", 0, 0, .80, PI); k.anchor("tier", .62, 0, .28, name="kuehe", r=.46)
-    k.tufts([(1.30, -.80), (1.33, .20), (-1.33, .30), (-1.30, .82), (.45, .84), (.95, .83), (-.40, .84), (.95, -.82), (.35, -.82), (-1.34, -.02), (1.05, -.48), (.20, .30), (.85, .45), (-.35, .25), (1.18, .12), (-.10, -.12), (.36, .60)]); salvia(k, [(.50, .55), (1.05, .30), (-1.15, .35), (1.2, -.2), (-.55, .82), (.80, .78), (.15, .02)], ("daisy", "daisy", "poppy"), .11)
+    k.tufts([(1.30, -.80), (1.33, .20), (-1.33, .30), (-1.30, .82), (.45, .84), (.95, .83), (-.40, .84), (.95, -.82), (.35, -.82), (-1.34, -.02), (1.05, -.48), (.20, .30), (.85, .45), (-.35, .25), (1.18, .12), (-.27, -.16), (.36, .60)]); salvia(k, [(.50, .55), (1.05, .30), (-1.15, .35), (1.2, -.2), (-.55, .82), (.80, .78), (.26, .04)], ("daisy", "daisy", "poppy"), .11)
 
 # ---------- the sheep ----------
 def cart_of_the_shepherd(k, x, z, ry=0, wall="#7F9088", roof="#8E9290"):
