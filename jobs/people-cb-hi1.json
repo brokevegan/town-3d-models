@@ -1,0 +1,14 @@
+{
+ "id": "1798047527",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "ca4",
+  "jeans,trousers,cargo,overalls",
+  "who=woman,old",
+  "turn=180,215,270",
+  "near=hips",
+  "q=0",
+  "with=top:shirt+shoes:sneakers"
+ ]
+}
