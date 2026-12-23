@@ -1,0 +1,7 @@
+people ready 15.7
+00:48.728  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-c-v1.jpg'
+picture work-c-v1.jpg 1592 1521
+look done 43.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
