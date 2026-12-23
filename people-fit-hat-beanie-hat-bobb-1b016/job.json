@@ -1,0 +1,10 @@
+{
+ "name": "people-fit-hat-beanie-hat-bobb-1b016",
+ "id": "1798035926",
+ "exit": 0,
+ "seconds": 288,
+ "files": [
+  "design/blender/people/out/fit.json",
+  "design/blender/people/out/base.cache"
+ ]
+}
