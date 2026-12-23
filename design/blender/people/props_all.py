@@ -529,7 +529,7 @@ def sunflower(q, i=0, r=8.0):
     for ring in range(k.n(2, 1, 1)):
         for j in range(n): a = tau * (j + .5 * ring) / n; d = V3(cos(a), 0, sin(a)); l = r * (1 - .10 * ring) * (1 + .06 * sin(j * 2.7)); k.leaf([d * 2.8 + V3(0, .3 + .3 * ring, 0), d * l * .72 + V3(0, 1.0 + .7 * ring, 0), d * l + V3(0, .1 + 1.1 * ring, 0)], r * k.n(.36, .55, .7), "petal2" if ring == 0 and q == 1 else "petal", n=k.n(3, 1, 1), fold=.18)
     return k
-@thing("sonnenblume", "one")
+@thing("sonnenblume", "neck")
 def sonnenblume(q):
     k = Kit(q); H = [((-6.5, 27, 4.5), (-.35, .55, .85)), ((6.0, 31, 1.0), (.42, .62, .72)), ((.5, 21, 8.5), (.02, .35, 1.0))]
     for i, (p, d) in enumerate(H): d = unit(V3(*d)); p = V3(*p); k.put(sunflower(q, i), p, dirs(d) @ rot(0, i * 31), 1.12); k.rod([V3((i - 1) * .9, -20, .4 * i), V3((i - 1) * .45, 0, .3 * i), p * V3(.4, .55, .4), p - d * .5], .62, k.n(5, 3, 3), "leaf", n=k.n(6, 3, 3), caps=(True, False))
@@ -1158,7 +1158,7 @@ def mixing_bowl(q):
 @thing("spoon", "stir", turn=rot(-6, 0, -7), other="bowl_l")
 def spoon(q):
     k = Kit(q); k.rod([(0, 5.6, 0), (0, 14, 0), (0, 33, 0)], lambda t: .85 + .20 * t, k.n(7, 5, 3), "wood2", rnd=k.n(1, 0, 0)); B = lambda sg: (lambda u, v: V3((2 * u - 1) * 2.9 * sin(pi * min(1, .10 + v * .84)) ** .7, 7.4 * v - .6, sg * (.95 if sg > 0 else .10) * (1 - (2 * u - 1) ** 2) - .35 * (1 - (2 * u - 1) ** 2) * (sg < 0) + (.4 if sg < 0 else 0) * 0))
-    k.grid(B(1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2"); k.grid(B(-1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2", .92); k.tex("box", 1); k.hand, k.hand2 = V3(0, 15.5, 0), V3(0, 25, 0); return k
+    k.grid(B(1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2"); k.grid(B(-1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2", .92); k.tex("box", 1); k.hand, k.hand2 = V3(0, 11, 0), V3(0, 21, 0); return k
 @thing("bowl", "narrow", up=1)
 def bowl_(q): k = mixing_bowl(q); k.hand, k.hand2 = V3(-6.0, 0, -2), V3(6.0, 0, -2); return k
 @thing("bowl_l", "stir", up=1, side="L")
@@ -1170,9 +1170,9 @@ def fishingrod(q):
     k.line([(0, 164, 1.6), (0, 140, -5.5), (0, 118, -7.2)], .16 if q == 1 else .3, "white", up=V3(1, 0, 0), n=k.n(6, 3, 2)); k.put(Kit(q).lathe([(0, -4.4), (.3, -4.2, "white"), (.35, -2, "white"), (1.7, -.4, "white"), (1.9, .4, "red"), (1.3, 1.8, "red"), (.3, 2.4, "red"), (.25, 5.0, "red"), (0, 5.1, "red")] if q == 1 else [(0, -4), (1.8, 0, "white"), (0, 4, "red")], k.n(9, 6, 4), "white"), (0, 113, -7.2)); k.hand, k.hand2 = V3(0, 13, 0), V3(0, 34, 0); return k
 @thing("umbrella", "umbrella", turn=rot(-8, 0, -5))
 def umbrella(q):
-    k = Kit(q); k.rod([(0, 3.4, 3.2), (0, .8, 2.6), (0, .2, .6), (0, 1.6, -.0), (0, 5, 0), (0, 14, 0)], 1.25, k.n(8, 5, 4), "wood", n=k.n(12, 6, 5)); k.rod([(0, 14, 0), (0, 92, 0)], .55, k.n(6, 4, 3), "steel"); k.rod([(0, 91.6, 0), (0, 97, 0)], lambda t: .7 - .4 * t, k.n(5, 4, 3), "wood"); S = 8; m = k.n(2, 1, 1); nu, nv, R_ = S * m, k.n(5, 3, 2), 50
-    def P(u, v, d=0): a = tau * u; e = abs(((u * S) % 1) - .5) * 2; sag = 1 - .055 * (1 - e ** 2) * v if m > 1 else 1; b = v * 1.18; return V3(cos(a) * R_ * sin(b) / sin(1.18) * sag, 92 - (R_ * .52) * (1 - cos(b)) / (1 - cos(1.18)) * 1.0 - d + .8 * (1 - e ** 2) * v ** 3 * (m > 1), sin(a) * R_ * sin(b) / sin(1.18) * sag)
-    k.grid(lambda u, v: P(u, v), nu, nv, lambda u, v: "napkin" if int(u * S) % 2 else "napkin2", wrap=True, poles=(True, False)); q == 1 and [k.line([P(i / S, v, .5) for v in (.04, .4, .7, 1)], .5, "steel", up=V3(-sin(tau * i / S), 0, cos(tau * i / S))) for i in range(S)]; q < 3 and [k.rod([P(i / S, 1), P(i / S, 1.05)], .45, 3, "steel") for i in range(S)]; q < 3 and [k.line([V3(0, 66, 0), P(i / S, .5, .6)], .45, "steel", up=V3(-sin(tau * i / S), 0, cos(tau * i / S))) for i in range(S)]; k.hand = V3(0, 9.5, 0); return k
+    k = Kit(q); k.rod([(0, 3.4, 3.2), (0, .8, 2.6), (0, .2, .6), (0, 1.6, -.0), (0, 5, 0), (0, 14, 0)], 1.25, k.n(8, 5, 4), "wood", n=k.n(12, 6, 5)); k.rod([(0, 14, 0), (0, 102, 0)], .55, k.n(6, 4, 3), "steel"); k.rod([(0, 101.6, 0), (0, 107, 0)], lambda t: .7 - .4 * t, k.n(5, 4, 3), "wood"); S = 8; m = k.n(2, 1, 1); nu, nv, R_ = S * m, k.n(5, 3, 2), 50
+    def P(u, v, d=0): a = tau * u; e = abs(((u * S) % 1) - .5) * 2; sag = 1 - .055 * (1 - e ** 2) * v if m > 1 else 1; b = v * 1.18; return V3(cos(a) * R_ * sin(b) / sin(1.18) * sag, 102 - (R_ * .52) * (1 - cos(b)) / (1 - cos(1.18)) * 1.0 - d + .8 * (1 - e ** 2) * v ** 3 * (m > 1), sin(a) * R_ * sin(b) / sin(1.18) * sag)
+    k.grid(lambda u, v: P(u, v), nu, nv, lambda u, v: "napkin" if int(u * S) % 2 else "napkin2", wrap=True, poles=(True, False)); q == 1 and [k.line([P(i / S, v, .5) for v in (.04, .4, .7, 1)], .5, "steel", up=V3(-sin(tau * i / S), 0, cos(tau * i / S))) for i in range(S)]; q < 3 and [k.rod([P(i / S, 1), P(i / S, 1.05)], .45, 3, "steel") for i in range(S)]; q < 3 and [k.line([V3(0, 76, 0), P(i / S, .5, .6)], .45, "steel", up=V3(-sin(tau * i / S), 0, cos(tau * i / S))) for i in range(S)]; k.hand = V3(0, 9.5, 0); return k
 
 # ========================= PAPER, continued =========================
 BACK = rot(0, 180)
