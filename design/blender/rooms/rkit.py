@@ -25,7 +25,8 @@ kit.NODARK.add("glass")
 #   iron, chrome, brass   metals (come by themselves with the metal colours)                     water
 DEFAULT = dict(painted="satin", timber="satin", metal="chrome", plaster="dull", linen="cloth", wool="cloth", corduroy="cloth", tweed="cloth", jersey="cloth", leather="varnish", pile="pile", walltile="china", wicker="satin", paper="dull", stone="varnish", clay="dull", art="dull", cut="cloth", leaf="dull", glass="glass", grass="dull", soil="dull")
 CLOTH = {"linen", "wool", "corduroy", "tweed", "jersey", "pile"}
-ALIAS = dict(planks="timber", ashlar="stone", stonewall="stone", paving="stone", soil="clay", straw="wicker", bark="timber")
+ALIAS = dict(planks="timber", ashlar="stone", stonewall="stone", paving="stone", soil="clay", straw="wicker", bark="timber", rock="stone", brick="clay")
+OUTSIDE = dict(rock="ashlar", stone="ashlar", clay="plaster", leather="painted", jersey="linen", corduroy="linen", tweed="wool", pile="wool", brick="rooftile", paper="painted", walltile="painted")   # in the garden set
 OAK, WALNUT, PINE, BEECH, DARKOAK, CREAM, SOIL = "#B98E5C", "#7A5236", "#D3AC74", "#D8B58A", "#5E4330", "#EDE4D0", "#4A372A"
 
 def use(name):
@@ -45,7 +46,8 @@ def curve(pts, n=6):
 class Room(kit.Kit):
     def __init__(k, seed=1, inside=True): super().__init__(0, seed); k.tone = 1.0; k.flat = 0; k.inside = inside; k.lights = []
     def poly(k, pts, uv, color, surf="plaster", n=None, ao=None, two=False, wear=0, wind=None):
-        if k.inside: surf = ALIAS.get(surf, surf)
+        surf = surf if surf in kit.LAYERS else (ALIAS if k.inside else OUTSIDE).get(surf, surf)
+        if surf not in kit.LAYERS and surf not in ("art", "cut", "leaf", "glass"): raise ValueError(f"there is no surface {surf!r} here; there are: {', '.join(kit.LAYERS)}, art, cut, leaf, glass")
         of = k.finish; k.finish = of if of is not None else DEFAULT.get(surf, "satin"); k.moss, k.dirt = k.tone, k.flat + (4 if two else 0); super().poly(pts, uv, color, surf, n, ao, False, wear, wind); k.finish = of   # two: seen from both sides (drawn by the app, costs nothing here)
     def light(k, x, y, z, power=1.0, color="#FFC98A", kind="lamp"):
         """A lamp that is on in the evening: where its light starts. power 1 = a floor lamp."""
@@ -317,6 +319,12 @@ class Room(kit.Kit):
     def pane_(k, x, y, w, h, z=0, color="#DDE8E6", finish="glass"):
         """A sheet of clear glass on a face."""
         with k.having(solid=False, finish=finish): k.poly([(x - w / 2, y - h / 2, z), (x + w / 2, y - h / 2, z), (x + w / 2, y + h / 2, z), (x - w / 2, y + h / 2, z)], [(0, 0), (1, 0), (1, 1), (0, 1)], color, "glass", (0, 0, 1), ao=1)
+    def lantern(k, x, y, z, s=1, power=.5):
+        """A small iron lantern that glows in the evening, about .17 tall at s = 1 (k.walllamp hangs one on a bracket)."""
+        for i in range(6): a = math.pi * i / 3; c, q = math.sin(a), math.cos(a); k.tube([(x + c * .027 * s, y + .01 * s, z + q * .027 * s), (x + c * .043 * s, y + .102 * s, z + q * .043 * s)], .0032 * s, IRON, 4)
+        with k.having(finish="lamp"): k.lathe([(.022 * s, .012 * s), (.036 * s, .098 * s)], "#F6E3B8", 6, x, y, z, smooth=False, cap=False)
+        for p in ([(.012, -.012), (.020, -.004), (.034, 0), (.030, .012)], [(.040, .098), (.058, .102), (.048, .116), (.022, .138), (.012, .152), (.014, .160), (0, .166)]): k.lathe([(a * s, b * s) for a, b in p], IRON, 6, x, y, z, smooth=False)
+        k.light(x, y + .06 * s, z + .05, power)
     def glassware(k, prof, x, y, z, color="#DDE8E6", seg=16):
         """Something blown from glass (a drinking glass, a vase, a lamp glass): prof as in turned."""
         with k.having(solid=False, finish="glass", ao=1): k.lathe(prof, color, seg, x, y, z, "glass", cap=False)

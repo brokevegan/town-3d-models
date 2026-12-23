@@ -8,8 +8,7 @@ def p3(k):
     def back(f):
         with k.on("+z", -1): f()
     T_ = tryit
-    T_("wall", lambda: back(lambda: k.wall(-1.2, 1.2, 0, 1.2, "#EFE3C8", [(-.6, .76, .30, .34), (.12, .42, .36, .84), (.85, .76, .30, .34)], ground=False)))
-    T_("wallface", lambda: back(lambda: k.wallface(-1.2, -1.0, y1=.2, color="#EFE3C8")))
+    T_("wallface holes", lambda: back(lambda: k.wallface(-1.2, 1.2, [(-.6, .76, .30, .34)], y1=1.2)))
     T_("window", lambda: back(lambda: k.window(-.6, .76, .30, .34, view="white")))
     T_("win", lambda: back(lambda: k.win(.85, .76, .30, .34, shutters="#6F8F7A", trim="#E9E0CC")))
     T_("door", lambda: back(lambda: k.door(.12, 0, .36, .84, "#556B5F", glass=True, lamp=False, number=None)))
