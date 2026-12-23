@@ -2,10 +2,19 @@
   skin 1 2137
   skin 2 762
   skin 3 268
-  far head 2 583
-  far head 3 168
-written kB [453, 92] face sets 80 triangles [6818, 3578]
-time 22.9
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 83, in <module>
+    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
+    ~~~~~~~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 57, in build_body
+    ln = head.lines(); import hair; hl = hair.hairline(); hp = [head.canon((B.on_head(t, hl(t)) - head.O) / base.HEAD_K) for t in np.linspace(-1.2, 1.2, 65)]; fx["hair"] = r4([v for v in hp if abs(v[0]) < 88]); fx.update(lids=[r4(l) for l in ln["lids"]], lip=r4(ln["lip"]), line=r4(ln["line"])); gap = lambda k: float(np.ptp(N.lids[0][:, 1]) + (head.moves("eyes:" + k)[N.top_lid].mean(axis=0)[1] - head.moves("eyes:" + k)[N.bot_lid].mean(axis=0)[1] if "eyes:" + k in head.ALL else 0)); fx["open"] = {k: round(max(.4, gap(k) / gap("almond")), 3) for k in head.EYES}; fx["bridge"] = {k: round(float(head.moves("nose:" + k)[B.bridge][2]) * base.HEAD_K, 4) if "nose:" + k in head.ALL else 0 for k in head.NOSES}; pk.extra["face"] = fx
+                       ^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 19, in <module>
+    @style("side")
+     ^^^^^
+NameError: name 'style' is not defined. Did you mean: 'type'?
+
+Error: script failed, file: 'design/blender/people/build.py', exiting.
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
