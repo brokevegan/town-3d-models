@@ -1,8 +1,8 @@
 {
  "name": "people-build-body-ffb64",
- "id": "1797987643",
+ "id": "1797988631",
  "exit": 0,
- "seconds": 32,
+ "seconds": 23,
  "files": [
   "design/blender/people/out/people-body.bin",
   "design/blender/people/out/people-body-hi.bin",
