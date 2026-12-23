@@ -104,6 +104,10 @@ def main():
         PP = np.concatenate([p_, p_[mir] * [-1, 1, 1]]).astype(F); NN = np.concatenate([n_, n_[mir] * [-1, 1, 1]]).astype(F); UU = np.concatenate([u_, u_[mir]]); TT = np.concatenate([ix, mp[ix][:, ::-1]]); SV = np.concatenate([sv, sv[mir]])
         v = Pts(kind, PP, NN, SV, solids); w = v.W.copy(); right = PP[:, 0] < 0; sw = kind.MIRROR; w[right] = w[right][:, sw]
         v.lod = lv; fe = kind.feat(v).astype(np.uint8); CC = UU.copy()
+        if lv == 0: fe0, uv0 = fe.copy(), UU.copy()
+        else: # which part a point belongs to: as at the same place of the near level (the plain levels cut corners)
+            j = np.concatenate([((q[:, None] - uv0[None]) ** 2).sum(2).argmin(1) for q in np.array_split(UU, len(UU) // 200 + 1)]); fe = fe0[j]
+            for a_, b_ in getattr(kind, "FAR_FEAT", {}).items(): fe[fe == a_] = b_
         ex = []
         if lv < 2: ex += eyes(kind, solids, lv, patch)
         ex += sorted(cards(kind, solids, lv, near), key=lambda e: not e["cast"]) # those that throw a shadow first

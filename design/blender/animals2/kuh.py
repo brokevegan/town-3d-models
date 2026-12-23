@@ -6,7 +6,7 @@ J = dict(hips=(0, 1.12, -.52), spine=(0, 1.15, -.15), chest=(0, 1.12, .28), neck
          f1=(.19, .93, .64), f2=(.20, .74, .47), f3=(.165, .415, .525), f4=(.160, .075, .535), h1=(.16, 1.08, -.54), h2=(.235, .75, -.36), h3=(.185, .50, -.735), h4=(.175, .075, -.665))
 BONES = quad_bones(J); MIRROR = mirror_of(BONES); MARKS = dict(nose=H(.53, -.03), belly=(0, .55, 0), top=(0, 1.55, 1.12))
 REGS = ["body", "neck", "head", "nose", "ear", "horn", "udder", "tail", "fleg", "hleg", "hoof"]
-HEAD = (H(.24, -.03), .82); FOOT = ((.17, .3, .5), .9)
+FAR_FEAT = {5: 3}; HEAD = (H(.24, -.03), .82); FOOT = ((.17, .3, .5), .9)
 EYE = dict(pupil=(.66, .34), shape="slot", iris=.80, light=(.10, .36)); CARDS = dict(tail=(96, 224, "hair"), poll=(320, 128, "fringe"))
 GAIN = {"head": 1.45, "headu": 1.2, "earo": 1.0, "eari": 1.1, "horn": .9, "udder": .9, "fsole": .4, "hsole": .4, "fhoofi": .7, "hhoofi": .7, "flegi": .8, "hlegi": .8, "body": .92}
 
@@ -18,6 +18,7 @@ def solids():
     s.add(tube([(0, .86, .82), (0, .99, .97), (0, 1.13, 1.09)], [.12, .10, .06], flat=((1, 0, 0), .34)), along((0, .45, .9), [("chest", -9), ("neck1", 1.10), ("neck2", 1.33)], .07), .06, "neck", (0, -1, -.3)) # dewlap
     hoofed(s, J, dict(f=dict(up=(.115, .092), mid=(.078, .046), joint=.050, bone=.034, hoof=.050), h=dict(up=(.185, .125), mid=(.098, .050), joint=.050, bone=.036, hoof=.049, flat=.56)))
     s.add(tube([(.10, 1.17, -.700), (.150, .97, -.705), (.195, .76, -.655), (.188, .58, -.690)], [.100, .112, .086, .047], flat=((1, 0, 0), .75)), "h1L", .08, "body", (0, -1, -.15))
+    s.add(ell((.190, .800, -.575), (.058, .150, .115)), "h1L", .08, "body", (0, -1, -.15)) # the thigh runs into the lower leg without a dent
     s.add(ell((.055, .605, -.40), (.105, .115, .165)), "hips", .05, "udder", (0, -1, 0), soft=.012)
     for z in (-.32, -.47): s.add(cap((.068, .52, z), (.074, .445, z + .005), .019, .012), "hips", .014, "udder", soft=.006)
     s.add(tube([(0, 1.355, -.77), (0, 1.315, -.865), (0, 1.12, -.90), (0, .82, -.90), (0, .60, -.89), (0, .47, -.885)], [.050, .040, .027, .021, .030, .012]), along((0, -1, 0), [("tail1", -9), ("tail2", -1.06), ("tail3", -.74)], .06), .03, "tail", (0, -1, 0))
@@ -50,7 +51,7 @@ def paint(px):
     tag = ss(1.15, .9, np.maximum(np.abs(ax @ V(1, 0, 0) - .235) / .026, np.abs(px.y - 1.352) / .032)) * px.r("ear") * ss(-.3, -.6, px.n[:, 2]); return dict(h=h * (1 - tag), s=s * (1 - tag) + tag * .95, feat=np.maximum(f1, tag))
 def feat(v):
     """1 nose and lids, 2 hoof, 3 udder and ear, 4 horn, 5 ear tag, 6 lids"""
-    r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([near_eye(v, H(.158, .026, .099), .0345), r == n["hoof"], r == n["udder"], r == n["horn"], (r == n["ear"]) & (v.n[:, 2] < -.1) & (v.lod == 0) & (np.abs(np.abs(v.p[:, 0]) - .235) < .06), r == n["ear"], v.p[:, 1] < .2], [6, 2, 3, 4, 5, 3, 2], 1)
+    r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([near_eye(v, H(.158, .026, .099), .0345), r == n["hoof"], r == n["udder"], v.r("horn") > .08, (r == n["ear"]) & (v.n[:, 2] < -.1) & (v.lod == 0) & (np.abs(np.abs(v.p[:, 0]) - .235) < .06), r == n["ear"], v.p[:, 1] < .2], [6, 2, 3, 4, 5, 3, 2], 1)
 VARIANTS = {
     "schwarzbunt": dict(lid="#2A2423", c=["#ECE7DE", "#1D1A1B", "#1D1A1B", "#C9BCA8", "#1D1A1B"], f=["#3A2414", "#4A3638", "#4A4038", "#E3A595", "#D8C9A6", "#E9B21E", "#2A2020"], rag=.30, soft=.16, gloss=[.1, .32, .5, .7, .45, .5, .6]),
     "fleckvieh": dict(lid="#6E3F2A", c=["#EDE5D8", "#7C4830", "#7C4830", "#C8B196", "#6B3216"], f=["#3A2414", "#D79A88", "#5A4636", "#E5AB9A", "#DCCBA2", "#E9B21E", "#B98272"], rag=.30, soft=.17, gloss=[.1, .32, .5, .7, .45, .5, .6]),

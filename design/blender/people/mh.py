@@ -66,19 +66,26 @@ def joints(V):
 def align(a, b):
     """The smallest turn that brings direction a to b."""
     a, b = unit(a), unit(b); v = np.cross(a, b); c = float(np.dot(a, b)); K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K / (1 + c)
+# Our proportions, on everybody: longer and straighter legs, a shorter torso, shoulders that sit further in, a slightly fuller neck.
+# The two heights cancel out, so the neck and the head stay exactly where they were.
+LEG_K, TOR_K, KNEE_K, CHEST_K, CLAV_K, NECK_K = 1.06, .9070, .3, .975, .918, 1.05
 def posed(V, J2=None, hu=HU, bu=BU):
     """Arms straight at 45 degrees, legs upright, feet on the ground, head enlarged round its joint. J2: joints to fit exactly (default: this person's own)."""
     V = relax(V); D = data(); j = joints(V); n = D["body"]; low = V[:n, 1].min(); z0 = (j["hips"][2] + j["neck"][2]) / 2; T = {}   # bone -> (3x3, joint in dm, joint in body units)
     plain = lambda p: V3(p[0], p[1] - low, p[2] - z0) * bu + V3(0, 0, ZS); S = np.eye(3) * bu; X = {}
-    for b in ("root", "hips", "spine", "chest", "neck", "head"): X[b] = plain(j[b]) if b != "root" else V3(0, 0, 0); T[b] = (S if b != "head" else S * hu, j[b])
+    yl = plain(j["legL"])[1]; tor = lambda p, kx=1.0: (lambda q: V3(q[0] * kx, yl + (q[1] - yl) * TOR_K, q[2]))(plain(p)); K = {"hips": (1, TOR_K, 1), "spine": (1, TOR_K, 1), "chest": (CHEST_K, TOR_K, 1), "neck": (NECK_K, 1, NECK_K), "head": (hu, hu, hu)}
+    up_ = plain(j["head"])[1] - plain(j["neck"])[1]
+    for b in ("root", "hips", "spine", "chest", "neck", "head"): X[b] = tor(j[b]) if b != "root" else V3(0, 0, 0); T[b] = (S @ np.diag(K.get(b, (1, 1, 1))).astype(float), j[b])
+    X["head"][1] = X["neck"][1] + up_
     T["root"] = (S, V3(0, low, z0 - ZS / bu))
     for s, m in (("L", 1), ("R", -1)):
-        f = V3(m, 1, 1); X["clav" + s] = plain(j["clav" + s]); T["clav" + s] = (S, j["clav" + s]); X["arm" + s] = plain(j["arm" + s]); a = ARM_DIR * f
+        f = V3(m, 1, 1); Kc = S @ np.diag([CLAV_K, TOR_K, 1.0]); X["clav" + s] = tor(j["clav" + s], CHEST_K); T["clav" + s] = (Kc, j["clav" + s]); X["arm" + s] = X["clav" + s] + Kc @ (j["arm" + s] - j["clav" + s]); a = ARM_DIR * f
         for b, c in (("arm", "fore"), ("fore", "hand"), ("hand", "fing")): v = j[c + s] - j[b + s]; R = align(v, a); T[b + s] = (R * bu, j[b + s]); X[c + s] = X[b + s] + a * np.linalg.norm(v) * bu
         for b in ("thumb", "indx", "fing"): T[b + s] = (T["hand" + s][0], j[b + s]); X[b + s] = X["hand" + s] + T["hand" + s][0] @ (j[b + s] - j["hand" + s])
         for b, c in (("indx", "indt"), ("fing", "tip")): T[c + s] = (T["hand" + s][0], j[c + s]); X[c + s] = X["hand" + s] + T["hand" + s][0] @ (j[c + s] - j["hand" + s])
         X["leg" + s] = plain(j["leg" + s])
-        for b, c in (("leg", "shin"), ("shin", "foot")): v = j[c + s] - j[b + s]; w = V3(0, v[1], v[2]); w = w / np.linalg.norm(w) * np.linalg.norm(v); R = align(v, w); T[b + s] = (R * bu, j[b + s]); X[c + s] = X[b + s] + w * bu
+        d = j["foot" + s] - j["leg" + s]; Kl = np.diag([1.0, LEG_K, 1.0]) * bu      # the knee comes almost onto the line from hip to ankle
+        for b, c in (("leg", "shin"), ("shin", "foot")): v = j[c + s] - j[b + s]; z = d[2] / d[1] * v[1]; w = V3(0, v[1], z + (v[2] - z) * KNEE_K); w = w / np.linalg.norm(w) * np.linalg.norm(v); R = align(v, w); T[b + s] = (Kl @ R, j[b + s]); X[c + s] = X[b + s] + Kl @ w
         v = j["toe" + s] - j["foot" + s]; R = align(V3(v[0], 0, v[2]), V3(.10 * m, 0, 1)); T["foot" + s] = (R * bu, j["foot" + s]); X["toe" + s] = X["foot" + s] + R @ v * bu; T["toe" + s] = (R * bu, j["toe" + s])
     drop = min(X["footL"][1] + (T["footL"][0] @ (V[i] - j["footL"]))[1] for i in np.where(D["W"][:n, BI["footL"]] > .6)[0]); 
     for b in X: X[b] = X[b] - V3(0, drop if b != "root" else 0, 0)
@@ -99,7 +106,7 @@ def people():
     """{shape: (points in body units, joints)}; "mean" is halfway between the woman and the man, the others are what the app mixes in."""
     if _P: return _P
     pair = lambda *a, **k: (person("female", *a, tweak={**LOOK, **k}) + person("male", *a, tweak={**LOOK, **k})) / 2; J = {**globals()["J0"]}
-    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-scale-incr": .74, "eyes/l-eye-height2-incr": .20, "eyes/l-eye-corner2-up": .20, "head/head-fat-incr": 0, "cheek/l-cheek-volume-incr": .16, "chin/chin-width-decr": .38, "nose/nose-point-width-decr": .20}), "masc": person("male", tweak={**LOOK, "eyes/l-eye-scale-incr": .42, "eyes/l-eye-height2-incr": .12, "head/head-square": .12, "chin/chin-width-incr": .08, "chin/chin-prominent-incr": .15, "eyebrows/eyebrows-trans-forward": .20}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .80, "cheek/l-cheek-volume-incr": .55}), "elder": pair("old"), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
+    V = {"mean": pair(), "fem": person("female", tweak={**LOOK, "eyes/l-eye-scale-incr": .74, "eyes/l-eye-height2-incr": .20, "eyes/l-eye-corner2-up": .20, "head/head-fat-incr": 0, "cheek/l-cheek-volume-incr": .16, "chin/chin-width-decr": .38, "nose/nose-point-width-decr": .20}), "masc": person("male", tweak={**LOOK, "eyes/l-eye-scale-incr": .42, "eyes/l-eye-height2-incr": .12, "head/head-square": .12, "chin/chin-width-incr": .08, "chin/chin-prominent-incr": .15, "eyebrows/eyebrows-trans-forward": .20}), "kid": pair("child", **{"eyes/l-eye-scale-incr": .80, "cheek/l-cheek-volume-incr": .55}), "elder": pair("old", **{"mouth/mouth-scale-horiz-incr": .45}), "heavy": pair("young", "average", "max"), "slim": pair("young", "average", "min"), "strong": pair("young", "max", "average")}
     for k, v in V.items(): _P[k] = posed(v, J if k == "mean" else None, hu={"kid": 1.24}.get(k, HU))
     return _P
 from core import J as J0

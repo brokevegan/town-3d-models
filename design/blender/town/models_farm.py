@@ -483,12 +483,12 @@ def stones(k, pts, h=.20, t=.11, seed=1, cap=True, gaps=()):
         L = math.dist(a, b); n = max(1, round(L / (.16, .5, 1.2)[k.lod])); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); v = (-u[1], u[0]); k.block(min(a[0], b[0]) - t * .5, max(a[0], b[0]) + t * .5, min(a[1], b[1]) - t * .5, max(a[1], b[1]) + t * .5)
         H = lambda d: h * (1 + .13 * noise3((run + d) * 3.1, seed, 0, 2) + .06 * noise3((run + d) * 9, seed, 4, 5)); X = lambda d, o, y: (a[0] + u[0] * d + v[0] * o, y, a[1] + u[1] * d + v[1] * o); ends = (s == 0 or s - 1 in gaps, s == len(pts) - 2 or s + 1 in gaps)
         for i in range(n):
-            d0, d1 = L * i / n - (t * .3 if i == 0 and not ends[0] else 0), L * (i + 1) / n + (t * .3 if i == n - 1 and not ends[1] else 0)
+            d0, d1 = L * i / n, L * (i + 1) / n; e0, e1 = i == 0 and not ends[0], i == n - 1 and not ends[1]; M = lambda d, o: d + t * (o + .06) * ((e1 and d == d1) - (e0 and d == d0))      # mitred corners
             for sg in (1, -1):
                 lv = ((0, .52), (.45, .47), (1, .36)) if k.near else ((0, .52), (1, .38))
                 for (y0, o0), (y1, o1) in zip(lv, lv[1:]):
-                    B = lambda d, o, y: X(d, sg * t * (o + (.06 * noise3((run + d) * 7, y * 9, sg, 3) if k.near else 0)), -.02 if y == 0 else H(d) * y); q = [B(d0, o0, y0), B(d1, o0, y0), B(d1, o1, y1), B(d0, o1, y1)]; nn = (v[0] * sg, .18, v[1] * sg); w = [((run + d) / S + sg * .3, y * h / S) for d, y in ((d0, y0), (d1, y0), (d1, y1), (d0, y1))]; k.poly(q, w, "#FFFFFF", "stonewall", nn)
-            k.poly([X(d0, t * .38, H(d0)), X(d1, t * .38, H(d1)), X(d1, -t * .38, H(d1)), X(d0, -t * .38, H(d0))], [((run + d0) / S, 0), ((run + d1) / S, 0), ((run + d1) / S, t / S), ((run + d0) / S, t / S)], "#FFFFFF", "stonewall", (0, 1, 0))
+                    B = lambda d, o, y: X(M(d, o), sg * t * (o + (.06 * noise3((run + d) * 7, y * 9, sg, 3) if k.near else 0)), -.02 if y == 0 else H(d) * y); q = [B(d0, o0, y0), B(d1, o0, y0), B(d1, o1, y1), B(d0, o1, y1)]; nn = (v[0] * sg, .18, v[1] * sg); w = [((run + d) / S + sg * .3, y * h / S) for d, y in ((d0, y0), (d1, y0), (d1, y1), (d0, y1))]; k.poly(q, w, "#FFFFFF", "stonewall", nn)
+            k.poly([X(M(d0, .38), t * .38, H(d0)), X(M(d1, .38), t * .38, H(d1)), X(M(d1, .38), -t * .38, H(d1)), X(M(d0, .38), -t * .38, H(d0))], [((run + d0) / S, 0), ((run + d1) / S, 0), ((run + d1) / S, t / S), ((run + d0) / S, t / S)], "#FFFFFF", "stonewall", (0, 1, 0))
         for e, d, sg in ((ends[0], 0, -1), (ends[1], L, 1)):
             if e: k.poly([X(d, -t * .5, -.02), X(d, t * .5, -.02), X(d, t * .36, H(d)), X(d, -t * .36, H(d))], [(0, 0), (t / S, 0), (t / S, h / S), (0, h / S)], "#FFFFFF", "stonewall", (u[0] * sg, .1, u[1] * sg))
         if cap and not k.far:   # flat stones laid on top, no two alike

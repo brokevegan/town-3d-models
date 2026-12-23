@@ -39,7 +39,7 @@ class Body:
     def _out(s, o, d, regs, most, dflt):
         """How far the surface is from o along d, seen from inside, at most `most`."""
         h = s.tree(regs)[0].ray_cast(Vector(o), Vector(d), most); return h[3] if h[0] is not None else dflt
-    HOLE = .640   # x of the armhole
+    HOLE = SH[0] - .006   # x of the armhole
     def _radii(s, y, n, neck):
         o = V3(0, up(y), lerp(.03, -.05, smooth(4.6, 4.9, y))); R = []
         for i in range(n):
