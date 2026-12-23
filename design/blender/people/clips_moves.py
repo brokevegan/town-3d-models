@@ -324,7 +324,7 @@ def leaning(w):
         k = w(t)
         if k <= 0: return
         q = dict(o); x, _, z = o["hips"]; q["hips"] = (x, fit(x, z, o["hipsR"], o["footL"], o["footR"]) - o["_dip"], z); b = sin(pi * k)
-        for s in "LR": a = o["arm" + s]; o["arm" + s] = arm_goal(amix(arm(a["at"], a["pole"], a["fing"], a["back"], curl=a["curl"], index=a["index"], clav=a["clav"]), on_thigh(q, s, THIGH[s], .50 + .10 * b, .05 + .12 * b), k))
+        for s in "LR": a = o["arm" + s]; o["arm" + s] = arm_goal(amix(arm(a["at"], a["pole"], a["fing"], a["back"], curl=a["curl"], index=a["index"], clav=a["clav"]), on_thigh(q, s, THIGH[s], .50 + .26 * b, .05 + .20 * b), k))
     return f
 THIGH = dict(L=.62, R=.70)
 SITF = dict(footL=foot(-.05, .02, .16), footR=foot(-.02, .15, .24))
