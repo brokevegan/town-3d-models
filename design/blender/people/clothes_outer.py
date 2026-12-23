@@ -858,7 +858,7 @@ def shawl(B, q):
                 c = np.mean([sm.v[i] for i in K], axis=0); _, nn, d, _ = B.near(c, REG)
                 if d < e - (.035, .018, .035)[q]:
                     for i in K: sm.v[i] = sm.v[i] + nn * min(.03, e - (.035, .018, .035)[q] - d)
-    G = [[sm.v[i] for i in r_] for r_ in R]; w_ = lambda p: wmix(B.weights(p, REG), NW(p), smooth(4.75, 4.98, p[1])); s.grid(G, "neck", closed=True, w=lambda r_: [w_(p) for p in r_])
+    G = [[sm.v[i] for i in r_] for r_ in R]; w_ = lambda p: wmix(wmix(B.weights(p, ("torso", "neck")), B.weights(p, REG), smooth(.62, .90, abs(p[0]) / math.hypot(p[0], p[2] + .03))), NW(p), smooth(4.75, 4.98, p[1])); s.grid(G, "neck", closed=True, w=lambda r_: [w_(p) for p in r_])
     if q == 0:
         L = G[-1]
         for i in range(n):
