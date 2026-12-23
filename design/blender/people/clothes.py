@@ -47,7 +47,7 @@ def shirt(B, q):
     opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"] + ["collar"] * (q < 2), covers=["waist"]))
     if q > 1:      # from afar: a closed collar in one piece
         k = 10 if q == 2 else 6; R = []
-        for h, off in ((.0, .020), (.105, .030), (.110, .046), (.0, .070)): P = [B.neck(a, h - .10 * gauss(min(a, pi2 - a), .35) * (off > .06), off) for a in (pi2 * i / k for i in range(k))]; R.append(m.ring(P, wt(B, P)))
+        for h, off in ((.0, .020), (.105, .030), (.110, .046), (.0, .066)): P = [B.neck(a, h - (.10 * gauss(min(a, pi2 - a), .35) + .055 * smooth(.5, 1.2, min(a, pi2 - a))) * (off > .06), off) for a in (pi2 * i / k for i in range(k))]; R.append(m.ring(P, wt(B, P)))
         for a, b in zip(R[1:] if q == 3 else R, R[2:] if q == 3 else R[1:]): m.bridge(a, b, slot="top", reg="collar")
         return m, opt
     # collar: a stand round the neck and two leaves folded over it

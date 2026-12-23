@@ -48,6 +48,20 @@ def flat(P):
     for a, b in zip(P, P[1:] + P[:1]):
         for i in range(3): N[i] += (a[(i + 1) % 3] - m[(i + 1) % 3]) * (b[(i + 2) % 3] - m[(i + 2) % 3]) - (a[(i + 2) % 3] - m[(i + 2) % 3]) * (b[(i + 1) % 3] - m[(i + 1) % 3])
     l = math.sqrt(sum(v * v for v in N)) or 1; N = [v / l for v in N]; return [tuple(p[i] - sum((p[j] - m[j]) * N[j] for j in range(3)) * N[i] for i in range(3)) for p in P]
+def shown(polys):
+    """The goods in shop windows (made with solid=False, less than .17 in front of the picture of a shop room): the app lights them at night, or they would stand black before the bright room."""
+    panes = []
+    for q in polys:
+        if q[1] == "shops" and len(q[2]) > 3:
+            o, X, Y = q[2][0], kit.sub(q[2][1], q[2][0]), kit.sub(q[2][-1], q[2][0]); n = kit.norm(kit.cross(X, Y)); n = n if kit.dot(n, q[3][0]) > 0 else kit.mul(n, -1); panes.append((o, X, Y, n, kit.dot(X, X), kit.dot(Y, Y)))
+    def f(q):
+        if q[7] or q[1] in ("leaf", "cut", "shops", "windows"): return False
+        m = [sum(p[i] for p in q[2]) / len(q[2]) for i in range(3)]
+        for o, X, Y, n, xx, yy in panes:
+            d = kit.sub(m, o)
+            if 0 < kit.dot(d, n) < .17 and 0 < kit.dot(d, X) < xx and 0 < kit.dot(d, Y) < yy: return True
+        return False
+    return [q if not f(q) else (*q[:11], -1, *q[12:]) for q in polys]
 def rays(n): return [((r := math.sqrt((i + .5) / n)) * math.cos(i * 2.39996), r * math.sin(i * 2.39996), math.sqrt(1 - r * r)) for i in range(n)]
 def occlusion(tree, p, n, reach, R):
     nv = Vector(n); u = nv.cross(Vector((0, 1, 0)) if abs(n[1]) < .9 else Vector((1, 0, 0))).normalized(); v = nv.cross(u); o = Vector(p) + nv * .004; occ = 0
@@ -62,7 +76,7 @@ def occlusion(tree, p, n, reach, R):
     return occ / len(R)
 
 def bake(k, a, lod):
-    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; R = rays((30, 24, 20)[lod]); n3 = kit.noise3
+    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
     levels = sorted({n["lv"][0] for n in k.nodes.values()}); trees = {}
     for L in levels:
         vs, fs = [], []
@@ -89,8 +103,8 @@ def bake(k, a, lod):
             else:
                 x, y, z = p; ns = n3(x * 6, y * 6, z * 6, seed); dirt = max(0, 1 - y / .34) ** 1.6 * (.55 + .5 * ns) + (1 - A) * .30 + (.28 * max(0, n3(x * 17, y * 1.3, z * 17, 3)) if abs(n[1]) < .4 else 0); moss = 0
                 if surf in MOSSY: up = min(1, max(0, n[1] + .15)); patch = .5 + .5 * n3(x * 2.6, y * 2.6, z * 2.6, seed + 9); moss = MOSSY[surf] * (up * (.20 + .80 * patch) * .72 + max(0, 1 - y / .20) * patch * .55 + (1 - A) * .22 * patch)
-                b3 = (q16(dirt * di), q16(moss * mo), q16(wear[i]))
-                if surf in ("art", "windows", "shops"): b3 = (q16(dirt * di * .5), 0, 0)
+                b3 = (q16(dirt * di), q16(moss * mo) if mo >= 0 else 5, q16(wear[i]))   # 5: goods in a lit shop window
+                if surf in ("art", "windows", "shops"): b3 = (q16(dirt * di * .5), 0 if mo >= 0 else 5, 0)
             vert = (tuple(round(c * POS) for c in p), tuple(round(c * 127) for c in n), (round(t[0]), round(t[1])), s, round(max(0, min(1, A)) * 63) * 4, lay + 32 * fin, *b3); j = part["v"].get(vert)
             if j is None: j = part["v"][vert] = len(part["V"]); part["V"].append(vert)
             ids.append(j)

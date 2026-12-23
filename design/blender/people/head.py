@@ -211,11 +211,11 @@ def fewer(F, X, n, keep):
         for w in nbs(v) | {v}: push(w)
     return [f for f, a in zip(F, alive) if a]
 def triangles(level):
-    """(points, slot) of the net at level 0 (everything) or 1 (about 3600); the ghost row comes last."""
+    """(points, slot) of the net at level 0 (about 7000) or 1 (about 3600); the ghost row comes last."""
     T = [((f[0], f[i], f[i + 1]), s) for f, s in NET.faces for i in range(1, len(f) - 1)]
-    if level:
+    if 1:
         care = np.zeros(NET.n); care[list(set(NET.lipv) | set(NET.rim))] = 1
         for c in NET.eye_c: care = np.maximum(care, np.clip(1.6 - np.hypot(X0[:, 0] - c[0], X0[:, 1] - c[1]) / .085, 0, .9) * (X0[:, 2] > c[2] - .02))
-        nose = np.linalg.norm(X0 - (NET.tip - [0, .02, .05]), axis=1); care = np.maximum(care, np.clip(1.3 - nose / .12, 0, .5)); care[sorted(NET.ears)] = np.maximum(care[sorted(NET.ears)], .06); sk = fewer([f for f, s in T if s == "skin"], X0, 2350, lambda i: care[i]); mw = fewer([f for f, s in T if s == "maw"], X0, 420, lambda i: 0); T = [(f, "skin") for f in sk] + [(f, "maw") for f in mw] + [t for t in T if t[1] not in ("skin", "maw")]
+        nose = np.linalg.norm(X0 - (NET.tip - [0, .02, .05]), axis=1); care = np.maximum(care, np.clip(1.3 - nose / .12, 0, .5)); care[sorted(NET.ears)] = np.maximum(care[sorted(NET.ears)], .06); sk = fewer([f for f, s in T if s == "skin"], X0, 2350 if level else 5450, lambda i: care[i]); mw = fewer([f for f, s in T if s == "maw"], X0, 420 if level else 560, lambda i: 0); T = [(f, "skin") for f in sk] + [(f, "maw") for f in mw] + [t for t in T if t[1] not in ("skin", "maw")]
     return [t for t in T if t[1] != "ghost"], [t for t in T if t[1] == "ghost"]
 

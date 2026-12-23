@@ -43,7 +43,7 @@ def baeckerei(k):
     with k.on("-x", bw / 2, Z):
         k.wall(-bd / 2, bd / 2, .10, H, wall, [k.win(-.24, .46, .26, .38, shutters=green, trim=cream), k.win(.24, .46, .26, .38, trim=cream), k.win(0, H + .20, .22, .30, trim=cream, arch=.10)], gable=(0, H + rise, bd / 2), ground=False); k.timber((-bd / 2, H + .01), (bd / 2, H + .01), wood, .062, .020)
         for s in (-1, 1): k.quoins(s * bd / 2, .13, H - .03, side=s)
-        k.bracketsign("schild", bd / 2 - .13, 1.10, lambda k: pretzel(k, 0, 0, 0, .125, .022, tube=32, seg=6)); k.bare(.02, .32, .22, .15, "brick", 5); k.bare(-.48, 1.12, .12, .18, "brick", 8)
+        k.bracketsign("schild", bd / 2 - .13, 1.10, lambda k: pretzel(k, 0, 0, 0, .125, .022, tube=32, seg=6), picture="baeckerei"); k.bare(.02, .32, .22, .15, "brick", 5); k.bare(-.48, 1.12, .12, .18, "brick", 8)
     with k.on("-z", -(Z - bd / 2)):
         k.wall(-bw / 2, bw / 2, .10, H, wall, [k.win(-.42, .46, .26, .36, trim=cream), k.win(.42, .46, .26, .36, trim=cream), k.door(0, .06, .32, .72, "#6B3F26", trim=cream, step=1, lamp=False, glass=False, name=None, kind="board")], ground=False)
         for s in (-1, 1): k.quoins(s * bw / 2, .13, H - .03, side=s)
@@ -62,7 +62,7 @@ def baeckerei(k):
     k.pot(-.70, f + .14, "tulip", 1.05); k.pot(-.17, f + .14, "daisy", .95)
     with k.at(.80, 0, .62, ry=-.5):   # price board
         for s in (-1, 1):
-            with k.at(0, .015, s * .055, rx=-s * .17, ry=0 if s > 0 else math.pi): k.box(.20, .34, .016, wood, surf="timber", b=.005, wob=0); k.pic(0, .03, .165, .28, "menu", .0125)
+            with k.at(0, .015, s * .055, rx=-.17, ry=0 if s > 0 else math.pi): k.box(.20, .34, .016, wood, surf="timber", b=.005, wob=0); k.pic(0, .03, .165, .28, "menu", .0125)
     k.bench(-.87, -.16, -math.pi / 2); k.anchor("queue", -.44, 0, f + .55, math.pi); k.anchor("work", .27, 0, f - .28)
     k.seam(bw + .04, bd + .04, 0, Z, skip=[(-.70, -.20, f - .1, f + .3), (.0, .7, f - .1, f + .3)]); k.tufts([(-.93, .55), (-.95, -.4), (.94, .30), (-.55, -.92), (.45, -.93), (.93, -.5), (.90, .93), (-.30, .94)])
     with k.level(2):    # a second awning and a bread table

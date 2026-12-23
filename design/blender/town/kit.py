@@ -66,6 +66,17 @@ class Kit:
     def having(k, **o):
         """Set moss, dirt (0..2), finish, ao or solid for everything inside the block."""
         old = {q: getattr(k, q) for q in o}; [setattr(k, q, v) for q, v in o.items()]; yield; [setattr(k, q, v) for q, v in old.items()]
+    @contextmanager
+    def glazed(k, finish="varnish", only=("painted",)):
+        """China, glazed tiles, enamel, tin and fine cloth show no brush marks: inside, everything with one of the surfaces in `only` is plain."""
+        old, real = k.__dict__.get("poly"), k.poly; x, y, w, h = layout.B["white"]; spot = (x + w / 2, y + h / 2)
+        def poly(pts, uv, color, surf="plaster", *a, **o): f = surf in only; real(pts, [spot] * len(pts) if f else uv, color, "art" if f else surf, *a, **o)
+        k.poly = poly
+        try:
+            with k.having(finish=finish): yield
+        finally:
+            if old: k.poly = old
+            else: del k.poly
     def anchor(k, kind, x, y, z, ry=0, **more):
         p = k.m.p((x, y, z)); f = k.m.d((math.sin(ry), 0, math.cos(ry)))
         k.anchors.setdefault(kind, []).append(dict(p=[round(v, 3) for v in p], ry=round(math.atan2(f[0], f[2]), 3), lv=k.lv[0], **more))
@@ -637,9 +648,14 @@ class Kit:
         if not k.far:
             for s in (-1, 1): k.plaque(x, y + s * Y, w + f, f, t, "#5B4030", z=z - .004, surf="timber", b=.005); k.plaque(x + s * X, y, f, h - f, t, "#5B4030", z=z - .004, surf="timber", b=.005, slim=True)
         k.anchor("sign", x, y, z + t, w=w, h=h, name=name)
-    def bracketsign(k, name, x, y, make, w=.20, h=.20):
-        """A forged arm sticking out of the wall with a board that swings (its own node); make(k) draws the emblem on it, facing +x."""
-        if k.far: k.box(.014, h, w, "#E9DCC0", x, y - h - .03, .12 + w / 2, keep=True); return
+    def bracketsign(k, name, x, y, make, w=.20, h=.20, picture=None):
+        """A forged arm sticking out of the wall with a board that swings (its own node); make(k) draws the emblem on it, facing +x.
+        picture: the name of a painted sign ("baeckerei"), whose emblem is shown far away."""
+        if k.far:
+            k.box(.014, h, w, "#E9DCC0", x, y - h - .03, .12 + w / 2, keep=True)
+            for sg in (1, -1) if picture else ():
+                with k.at(x + sg * .0085, y - .03 - h / 2, .12 + w / 2, ry=sg * math.pi / 2): k.pic(0, .014 - h / 2, w - .028, h - .028, "sign:" + picture, 0, crop=(.060, .12, .250, .88))
+            return
         with k.having(solid=False):
             k.plaque(x, y, .034, .12, .008, IRON); k.tube([(x, y + .02, .0), (x, y + .02, .16), (x, y + .02, .33)], .0062, IRON, 6); k.ball(.012, GOLD, x, y + .02, .338, seg=8)
             sp = lambda cy, cz, r0, r1, a0, a1, n=11: [(x, y + cy + math.sin(a0 + (a1 - a0) * i / n) * (r0 + (r1 - r0) * i / n), cz + math.cos(a0 + (a1 - a0) * i / n) * (r0 + (r1 - r0) * i / n)) for i in range(n + 1)]

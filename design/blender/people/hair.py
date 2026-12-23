@@ -154,14 +154,14 @@ def shoulder(H, q):
 @style("side")
 def side(H, q):
     """Example of short hair: sides and back in short rows, the top combed over from a parting."""
-    r = H.r; ln = hairline(burn=.40, back=.13); H.under(ln, lift=.018, tone=.80); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.55, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .7, smooth(.7, 1, t)))
+    r = H.r; ln = hairline(burn=.48, back=.13); H.under(ln, lift=.018, tone=.80); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.55, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .7, smooth(.7, 1, t)))
     for y, c in ((.20, 13), (.27, 16), (.34, 18), (.42, 20), (.50, 24), (.58, 26), (.66, 26), (.73, 24)):
         for i in range(int(c * m)):
             t = pi + lerp(-2.10, 2.10, (i + r.uniform(.2, .8)) / int(c * m)); a = abs(wrap(t))
             if y + .05 < ln(t): continue
             H.card(H.lay((t, y + .06 + r.uniform(-.015, .015)), (math.sin(t) * .2, -1, -.55 * smooth(2.4, 1.6, a)), r.uniform(.15, .20), (.006, lerp(.014, .034, y)), 5, stop=ln), w(.120), "short", lerp(.80, .98, y / .75) * r.uniform(.95, 1.04))
     for sg in (1, -1):      # sideburns in front of the ears
-        for i in range(int(9 * m)): k = (i + r.uniform(.2, .8)) / int(9 * m); t = sg * lerp(1.00, 1.19, k); y0 = r.uniform(.62, .68); H.card(H.lay((t, y0), (sg * .10, -1, 0), (y0 - lerp(.50, .43, k)) * .81 + r.uniform(-.02, .02), (.010, .012), 4, stop=lambda a: .41), w(.075), "short", r.uniform(.82, .95))
+        for i in range(int(9 * m)): k = (i + r.uniform(.2, .8)) / int(9 * m); t = sg * lerp(1.00, 1.19, k); y0 = r.uniform(.62, .68); H.card(H.lay((t, y0), (sg * .10, -1, 0), (y0 - lerp(.55, .49, k)) * .81 + r.uniform(-.02, .02), (.010, .012), 4, stop=lambda a: .41), w(.075), "short", r.uniform(.82, .95))
     c = int([15, 9, 7, 5][q])
     for lift, tn, sh in ((.030, .90, 0), (.044, 1.0, .5), (.056, 1.07, .25)):
         for i in range(c):

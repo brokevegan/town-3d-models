@@ -82,7 +82,11 @@ Never type a point number or a measured position. Body shapes, face shapes and a
 Hats sit `HAT` off the skull and carry `limit=limit_of(B, inner)`: the app presses any hairstyle into the hat. Glasses rest on
 `bridge` and end at `earL`, with `meta=dict(nose=1)`. After every change run the check; it must report no failure:
 
-    python design/blender/run.py design/blender/people/fit.py hat:beanie glasses:round
+    python design/blender/any.py --online design/blender/people/fit.py
+
+It builds what it needs by itself, tries every hat, glasses and hairstyle on 108 heads and prints a "why" line for each fault.
+`spectacles(..., lens="slot")` adds tinted lenses (sunglasses); clear lenses are left out, they only cost time.
+`Hair.clear()` keeps cards out of the skin; use it for sideburns and short hair.
 
 ## Clips (examples in clips.py)
 

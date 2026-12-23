@@ -105,7 +105,7 @@ def m_planks():
     n = 12; row = np.floor(yy * n).astype(np.int32); f = yy * n - row; r = np.random.default_rng(71); late, p, l, w = wood(5, 2, 72, 30, 8); sh = (r.random(n) * N).astype(int); roll = lambda a: np.stack([np.roll(a[j], sh[row[j, 0]]) for j in range(N)]); late, l, w = roll(late), roll(l), roll(w)
     tone, cup, lift = r.random(n).astype(f32)[row], r.random(n).astype(f32)[row] - .5, r.random(n).astype(f32)[row]; e = np.minimum(f, 1 - f) / n + (n2(8, 60, 73, 3) - .5) * .0022; joint = np.ones((N, N), f32); half = np.zeros((N, N), bool); js = r.random(n)
     for k in range(n): m = row == k; joint = np.where(m, np.abs((xx - js[k] + .5) % 1 - .5), joint); half = np.where(m, (xx - js[k]) % 1 > .5, half)
-    e = np.minimum(e, joint); on = e > .0016; s = 1 - np.exp(-np.maximum(e - .0016, 0) / .0030); tone = np.where(half, (tone * 1.7 + .3) % 1, tone); H = np.where(on, (.0085 + lift * .0030 + cup * .004 * (f - .5) * 2 + (l - .5) * .0032 + (p - .5) * .0016 - late * .0009) * s, 0)
+    e = np.minimum(e, joint * 2.4); on = e > .0016; s = 1 - np.exp(-np.maximum(e - .0016, 0) / .0030); tone = np.where(half, (tone * 1.7 + .3) % 1, tone); H = np.where(on, (.0085 + lift * .0030 + cup * .004 * (f - .5) * 2 + (l - .5) * .0032 + (p - .5) * .0016 - late * .0009) * s, 0)
     c = tint("#B7A78F", .80 + (tone - .5) * .26 + (l - .5) * .34 + (p - .5) * .26 - late * .12); c = over(c, "#8E8B86", sm(.42, .75, n2(9, 4, 75, 4)) * .55)
     for k in range(n):   # a knot on most boards, two nails at each joint
         ky = (k + .3 + r.random() * .4) / n; d = np.hypot(((xx - r.random() + .5) % 1 - .5) / 1.9, yy - ky); c = over(c, "#4E3B2A", np.exp(-(d / .0065) ** 2) * .85 + .35 * np.exp(-((d - .011) / .0025) ** 2)); H -= np.exp(-(d / .006) ** 2) * .0012
