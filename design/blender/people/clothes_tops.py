@@ -277,7 +277,7 @@ def collar(m, B, q, gap=.09, stand=.118, fall=.114, tip=.125, at=.30, wide=.26, 
     """A shirt collar: a stand round the neck and two leaves folded over it. tip: how long the points are; at, wide: where and how broad; spread: how far the leaves lean outwards."""
     ends_at(m, B, q); n = n or (22 if q == 0 else 12); fr = lambda a: min(a, TAU - a); A = [lerp(gap, TAU - gap, i / n) for i in range(n + 1)]; s_ = 1 if q == 0 else .3; pt = lambda a: tip * gauss(fr(a) - at, wide); side = lambda a: gauss(fr(a) - 1.55, .55); R = []
     rows = [(-.060, .010, 0), (.05, .024, 0), (stand, .030, 0), (stand + .012, .042, 0), (stand - .002, .053, 0), (stand - .52 * fall, .062, .35), (stand - fall, .066, 1), (stand - fall + .006, .050, 1)] if q == 0 else [(-.060, .010, 0), (stand + .010, .034, 0), (stand - .002, .053, 0), (stand - fall, .066, 1)]
-    rad = lambda p: math.hypot(p[0], p[2] + .01); foot = [rad(B.neck(a, .05, .024)) + .035 for a in A]
+    rad = lambda p: math.hypot(p[0], p[2] + .01); foot = [rad(B.neck(a, .05, .024)) + .16 for a in A]
     for j, (h, o, k) in enumerate(rows):
         P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - pt(a) * k + .034 * side(a) * k * s_, o + flare * k + spread * k * gauss(fr(a) - at, .5) - .020 * side(a) * (k > 0) * s_) for a in A]
         if j == 0: P = [p if rad(p) < f else V3(p[0] * f / rad(p), p[1], (p[2] + .01) * f / rad(p) - .01) for p, f in zip(P, foot)]      # below the foot of the neck the body's radius jumps out to the shoulder; the hidden foot of the collar must not follow it through the cloth
