@@ -697,6 +697,24 @@ if __name__ == "__main__":
                     d = Vector((math.sin(t), 0, math.cos(t))); far = Vector((0, CHIN + y, AX)) + d * 3; h = T_.ray_cast(far, -d); r_ = 3 - h[3] if h[0] is not None else 0; row.append("%5.2f" % (r_ - H.around(t, y)) if r_ > .05 else "  -  ")
                 print("  %5.2f" % y, " ".join(row))
         sys.exit(0)
+    if ids[:1] == ["gap"]:      # how far the closed surfaces stand off the skull, before and after lifting: gap STYLE q
+        import base; B = base.load(); q = int(ids[2]); keep_ = {k_: getattr(Long, k_) for k_ in ("cover", "settle", "clear")}
+        def tell(H, tag):
+            holds(B, H.m.v, H.hold); V0, W0 = np.array(H.m.v), np.array(H.m.w)
+            for name, (mix, sk, sh, hu) in (("rest", bodies(B)[0]), ("woman", bodies(B)[1]), ("heavy", bodies(B)[3])):
+                V = rest(B)(V0, W0, *mix) if mix[0] else V0; low = []
+                for n_, (f, d_) in enumerate(H.skin):
+                    for tri in ((0, 1, 2), (0, 2, 3), (0, 1, 3), (1, 2, 3)):
+                        for u_ in ((1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6)):
+                            p = sum(x * V[f[i]] for x, i in zip(u_, tri))
+                            if p[1] - CHIN > -.1: low.append((-lack(sk, p, 0, H.out(p), .4), n_, tuple(np.round(p - V3(0, CHIN, 0), 2)), tuple(round(float(d_[i]), 2) for i in f), tuple(round(float(np.linalg.norm(V0[i] - H.was[i])), 3) for i in f)))
+                low.sort(); print(tag, name, len(H.skin), "faces;", " ".join("%.3f#%d@%s k%s moved%s" % x for x in low[:1] + [y for y in low[1:40] if y[1] != low[0][1]][:3]))
+        for k_ in keep_:
+            def go(H, *a, k_=k_):
+                if k_ == "cover": H.was = [np.array(p) for p in H.m.v]; tell(H, "before")
+                keep_[k_](H, *a); tell(H, "after " + k_)
+            setattr(Long, k_, go)
+        PARTS["style:" + ids[1]](B, q); sys.exit(0)
     if ids[:1] == ["prof"]:      # half width / depth behind of the shaped hair at each height, under different conditions: prof STYLE
         import base, collections; B = base.load()
         def show(tag):
