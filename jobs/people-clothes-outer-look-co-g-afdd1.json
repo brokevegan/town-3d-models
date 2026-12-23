@@ -1,0 +1,12 @@
+{
+ "id": "1798052932",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-g2",
+  "jacket:coat+top:hoodie,jacket:blazer+top:tee,jacket:cardigan+top:dress,jacket:puffer+top:sweater,jacket:blazer+neck:tie,neck:tie",
+  "views=woman/20/idle@0,heavy/340/walk@0.1,man/0/seat@0",
+  "near=torso",
+  "px=.6"
+ ]
+}
