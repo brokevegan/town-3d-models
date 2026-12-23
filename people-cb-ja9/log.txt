@@ -1,0 +1,71 @@
+body 23.0
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+bottom:overalls jacket:cardigan 0 2046
+   armpit: still 3 faces turn over
+01:53.174  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:55.260  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:58.489  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:00.577  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:overalls jacket:cardigan 1 564
+02:18.824  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:20.895  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:23.820  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:25.920  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:overalls jacket:denim 0 2046
+02:30.177  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:32.259  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:35.529  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:37.638  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:overalls jacket:denim 1 564
+02:40.812  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:43.024  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:45.981  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:48.068  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:pinafore jacket:denim 0 1788
+02:52.575  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:54.639  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:57.847  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:59.916  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:pinafore jacket:denim 1 548
+03:03.249  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:05.273  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:08.130  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:10.179  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:pinafore jacket:cardigan 0 1788
+03:13.330  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:15.389  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:18.586  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:20.672  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:pinafore jacket:cardigan 1 548
+03:23.536  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:25.588  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:28.438  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:30.489  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:skirt jacket:denim 0 1232
+03:34.081  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:36.130  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:39.305  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:41.469  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:skirt jacket:denim 1 464
+03:44.438  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:46.473  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:49.356  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:51.415  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:trousers jacket:blazer 0 1578
+03:55.886  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+03:57.921  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+04:01.062  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+04:03.119  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:trousers jacket:blazer 1 600
+04:06.386  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+04:08.407  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+04:11.269  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+04:13.305  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+picture view-bo-ch6 (6720, 1040, 4)
+time 249.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
