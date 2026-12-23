@@ -1,0 +1,12 @@
+{
+ "id": "1798020262",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "t1",
+  "long,braid",
+  "who=woman",
+  "turn=30,180",
+  "w=300"
+ ]
+}
