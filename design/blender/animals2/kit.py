@@ -70,8 +70,13 @@ def loft(rows, o=(0, 0, 0), fwd=(0, 0, 1), up=(0, 1, 0), ends=(0.02, 0.02)):
 def tube(pts, radii, n=None, flat=None):
     """A soft curved tube through points (neck, tail); flat like cap()."""
     pts = np.array(pts, dtype=F); T = Table([(i, *p, r) for i, (p, r) in enumerate(zip(pts, radii))]); m = n or (len(pts) - 1) * 4
-    Q = T(np.linspace(0, len(pts) - 1, m + 1)); C = [cap(Q[i, :3], Q[i + 1, :3], Q[i, 3], Q[i + 1, 3], flat) for i in range(m)]
-    def fn(P): return np.minimum.reduce([c(P) for c in C])
+    N = len(pts) - 1; Q = T(np.linspace(0, N, m + 1)); fd = unit(flat[0]) if flat else V(1, 0, 0); ff = float(flat[1]) if flat else 1.0; fd2 = fd * (1 / ff - 1); fg = fd * (1 / ff ** 2 - 1)
+    def fn(P):
+        best = np.full(len(P), 1e9, F); at = np.zeros(len(P), F) # the nearest place on the line: first on a chain of straight pieces ...
+        for i in range(m):
+            a, ba = Q[i, :3], Q[i + 1, :3] - Q[i, :3]; q = P - a; t = np.clip(q @ ba / max(float(ba @ ba), 1e-12), 0, 1); q = q - t[:, None] * ba; q = q + (q @ fd)[:, None] * fd2; d = np.sqrt((q * q).sum(1)) - (Q[i, 3] + (Q[i + 1, 3] - Q[i, 3]) * t); w = d < best; best[w] = d[w]; at[w] = (i + t[w]) * N / m
+        for _ in range(3): c = T(at); tn = (T(np.minimum(at + .02, N)) - T(np.maximum(at - .02, 0)))[:, :3] / np.maximum(np.minimum(at + .02, N) - np.maximum(at - .02, 0), 1e-6)[:, None]; at = np.clip(at + np.clip(((P - c[:, :3]) * tn).sum(1) / np.maximum((tn * tn).sum(1), 1e-12), -.3, .3) * .8, 0, N) # ... then on the curve itself, or every joint of the chain would show as a ring
+        c = T(at); q = P - c[:, :3]; x = q @ fd; e = q + x[:, None] * fd2; k = np.sqrt((e * e).sum(1)); g = q + x[:, None] * fg; gl = np.sqrt((g * g).sum(1)); return ((k - c[:, 3]) * np.where(gl > 1e-7, k / np.maximum(gl, 1e-7), min(1.0, ff))).astype(F)
     fn.curve = Q; mid = Q[:, :3].mean(0); fn.bb = (mid, float(np.linalg.norm(Q[:, :3] - mid, axis=1).max() + Q[:, 3].max() * (flat[1] if flat and flat[1] > 1 else 1))); return fn
 def leaf(base, tip, side, w, thick, cup=0.0, curve=0.0, wmid=0.45, base_w=0.45, point=1.0):
     """An ear or a wing: a curved, cupped sheet from base to tip. side: the direction of its width; +cup hollows the face."""
