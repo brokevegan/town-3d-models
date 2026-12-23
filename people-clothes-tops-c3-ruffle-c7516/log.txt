@@ -1,45 +1,45 @@
-00:30.161  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:31.576  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:34.438  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:35.865  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:26.743  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:28.440  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:31.440  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:33.143  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
 top:ruffle triangles 2694
-00:38.283  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:39.698  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:41.810  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:43.237  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:35.799  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:37.483  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:39.861  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:41.562  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
 top:peter triangles 2684
-00:45.870  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:47.274  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:49.419  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:50.847  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:44.392  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:46.082  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:48.481  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:50.190  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
 top:chef triangles 3412
-00:53.437  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:54.843  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:56.955  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
-00:58.384  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:52.994  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:54.673  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:57.047  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:58.741  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
 top:scrubs triangles 2334
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 732, in <module>
-    else: me.look(B_, a[0], want, opt)
-          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 713, in look
-    ci = 0; tint = TINT[(ri + int(opt.get("tint", 0))) % len(TINT)] if "top" not in opt else "#" + opt["top"]; ps = [n] + [x for x in extra if not (x.startswith("bottom") and n in ("top:dress", "top:sundress"))]; hide = set(); [hide.update(get(x)[1].get("meta", {}).get("hide", ())) for x in ps]
-                                                                                                                                                                                                                                                ~~~^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 687, in get
-    if (n, lv) not in made: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv)
-                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 629, in wrap
-    if q < 2: P = soften(necklace(m, 40 if q == 0 else 18), 1, fix=(0,)); bind(m, B, P, [(-.060, .002), (-.054, .014), (.004, .016), (.010, .004), (.002, -.012)] if q == 0 else [(-.055, .004), (.004, .016), (.006, -.010)], tone=1.03); t = m.bvh(); strip(m, B, t, spline([V3(.05, pit(B) - .34, 0), V3(.20, up(4.0), 0), V3(.36, up(3.70), 0), V3(.44, up(3.56), 0)], 9 if q == 0 else 4), .055, h=.012, tone=1.03)
-                                                                                                                                                                                                                                                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 198, in strip
-    A, N = hits(tree, P, z, off); return ribbon(m, A, N, w, slot, reg, h, tone, wt(B, A))
-           ~~~~^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 190, in hits
-    for x, y in P:
-        ^^^^
-ValueError: too many values to unpack (expected 2)
-
-Error: script failed, file: 'design/blender/people/clothes_tops.py', exiting.
+01:01.665  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:03.350  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:05.742  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:07.448  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:wrap triangles 3073
+01:10.100  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:11.817  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:14.184  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:15.894  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:dress triangles 2416
+01:18.513  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:20.212  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:22.567  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:24.281  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:sundress triangles 2274
+01:27.381  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:29.080  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:31.475  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:33.181  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:tunic triangles 3254
+picture (3840, 1200, 4)
+time 90.0
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
