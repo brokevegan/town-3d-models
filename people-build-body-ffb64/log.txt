@@ -1,12 +1,12 @@
-  skin 0 4502
-  skin 1 2138
-  skin 2 758
-  skin 3 265
+  skin 0 4505
+  skin 1 2137
+  skin 2 762
+  skin 3 268
   back seam 12 points twice
   far head 2 506
   far head 3 156
 written kB [451, 92] face sets 80 triangles [6818, 3578]
-time 27.4
+time 29.0
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
