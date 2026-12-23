@@ -138,6 +138,7 @@ def sides(H, ln, ys, n, long=.27, w=.125, h=.012, a0=1.0, lift=(-.010, .004, .01
 
 # ---------- the styles ----------
 VARY = (1.26, .84, 1.10, .68, 1.18, .92)      # no two neighbours are equally wide: equal ones look like roof tiles or corduroy
+TRESS = curve(.30, .92, 1.0, .88, .54, .10)      # starts narrow, so that no blunt root shows
 ROPE = curve(.50, .92, 1.0, 1.0, .92, .60)
 def drift(u, a=0.0):
     """A slow wave over the head (-1.6 … 1.6): neighbours lean the same way, so that they flow together into tufts."""
@@ -156,7 +157,7 @@ def tress(H, ln, rows, a0=1.02, bend=.28, spin=0.0, h=.020, lift=(-.012, .010, .
         for i in range(m):
             t = pi + lerp(-(pi - a0), pi - a0, (i + .25 + .5 * (j % 2) + r.uniform(-.13, .13)) / m); y_ = y + r.uniform(-.03, .03); g = VARY[(i * 5 + j * 2) % 6]
             if y_ < ln(t) + .05: continue
-            lock(H, stream(H, (t, y_), way, long * r.uniform(.82, 1.18), lambda k, u_=r.uniform(-.003, .008) + (1 - g) * .012: lf(k) + u_ * k, 8, stop=lambda t: ln(t) + lerp(.012, -over_, smooth(2.15, 2.6, abs(wrap(t))))), w * g * fat(H, (1, 1.35)), h, shape or LEAF, kind, (.96, 1.03, .99, 1.05, .94, 1.01)[(i * 5 + j) % 6], n=7, stand=stand)
+            lock(H, stream(H, (t, y_), way, long * r.uniform(.82, 1.18), lambda k, u_=r.uniform(-.003, .008) + (1 - g) * .012: lf(k) + u_ * k, 8, stop=lambda t: ln(t) + lerp(.012, -over_, smooth(2.15, 2.6, abs(wrap(t))))), w * g * fat(H, (1, 1.35)), h, shape or TRESS, kind, (.96, 1.03, .99, 1.05, .94, 1.01)[(i * 5 + j) % 6], n=7, stand=stand)
 def ringlet(H, root, way, long, w, amp=.026, turns=1.0, lift=(-.014, .016, .024, .016, -.020), h=None, n=9, hand=1, a0=0.0, tone=1.0, kind="wavy", stop=None, rise=.5, stand=.12, mid=False):
     """A thick round curl that winds along the head and rolls in at its end. mid: root is its middle, not its beginning."""
     if mid: u = H._u(root); d = np.array(way(u, 0), float); d = unit(d - u * np.dot(d, u)); root = on(H, unit(u - d * long / 2 / .42), 0.0)
@@ -167,13 +168,13 @@ def turned(d, u, a): return d + np.cross(u, d) * a
 def nape_room(t, ph, k=.012):
     """A little more height where the back of the head bends in to the neck: skin must not come through there on any head."""
     return k * smooth(2.0, 2.6, abs(wrap(t))) * smooth(1.55, 2.0, ph)
-def stubble(H, n, inside, way, long=.085, w=.075, seed=17, tone=(.86, 1.14), lift=.008):
+def stubble(H, n, inside, way, long=.085, w=.075, seed=17, tone=(.84, 1.16), lift=.016):
     """Clipped hair: small flat tufts, one triangle each, that end in single hairs and lean a little differently. They break the smooth light of the volume, which otherwise looks like a rubber cap."""
     if H.q > 1: return
     r = np.random.default_rng(seed); n = (n, n // 3)[H.q]; k_ = (1, 1.7)[H.q]
     for t, y, ph in scatter(H, n, inside, seed, 5):
         u = drc(t, ph); d = np.array(way(u, 0), float); d = unit(d - u * np.dot(d, u)); d = unit(d + np.cross(u, d) * r.uniform(-.28, .28)); s = np.cross(d, u); R = .36; a, b = H._strip("short"); x0 = r.uniform(0, .45); ua_, ub_ = lerp(a, b, x0 + .02), lerp(a, b, x0 + .53); tn = r.uniform(*tone); N = unit(u + s * r.uniform(-.30, .30) + d * r.uniform(-.25, .10)); hw = w * k_ * r.uniform(.8, 1.2) / 2 / R
-        I = [H._v(on(H, unit(u + s * hw), .001), H.B, n=unit(N + s * .25)), H._v(on(H, unit(u - s * hw), .001), H.B, n=unit(N - s * .25)), H._v(on(H, unit(u + d * long * k_ * r.uniform(.8, 1.25) / R), lift), H.B, n=N)]
+        I = [H._v(on(H, unit(u + s * hw), .0065), H.B, n=unit(N + s * .25)), H._v(on(H, unit(u - s * hw), .0065), H.B, n=unit(N - s * .25)), H._v(on(H, unit(u + d * long * k_ * r.uniform(.8, 1.25) / R), lift), H.B, n=N)]
         H.m.face(tuple(I), slot="hair", tone=tn); H.uv.append([(ua_, .42), (ub_, .42), ((ua_ + ub_) / 2, .99)])
 def egg(H, rx, ry, rb, rf, least=.016):
     """A height that rounds the head off to an egg of half widths rx (side), ry (up), rb (back), rf (front): the skull alone looks boxy."""
@@ -229,14 +230,14 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, an uneven hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); rd = egg(H, .306, .368, .356, .412, .007); shell(H, ln, lambda t, ph: rd(t, ph) + nape_room(t, ph, .016) + .006 * smooth(1.60, 2.10, ph), round_=.12, tone=.90, kind="short", n=((5, 6, 4, 4, 8), (4, 6, 4, 4, 6), None, None)[H.q], rows=(10, 7, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.24, .60), thin=2, jag=.007); speckle(H, 9, .95, 1.03)
+    ln = hairline(burn=.46, ear=.65, back=.16); rd = egg(H, .306, .368, .356, .412, .007); shell(H, ln, lambda t, ph: rd(t, ph) + nape_room(t, ph, .016) + .006 * smooth(1.60, 2.10, ph), round_=lambda t: lerp(.12, .42, smooth(2.1, 2.6, abs(t))), tone=.90, kind="short", n=((5, 6, 4, 4, 8), (4, 6, 4, 4, 6), None, None)[H.q], rows=(10, 7, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.24, .60), thin=2, jag=.007); speckle(H, 9, .95, 1.03)
     stubble(H, 170, lambda t, y, ph: y > ln(t) + .035 and ph > .12, whorl(drc(pi - .3, .42), .35, .15))
 
 @cut("fade", seed=7)
 def fade(H):
     """Small curls on top, the sides clipped shorter and shorter until the skin shows."""
-    r = H.r; far = H.q > 1; ln = hairline(burn=.50, ear=.67, back=.24) if not far else hairline(burn=.60, ear=.72, back=.34); bd = BD(1.40, .96, .5, .95); bump = lambda t, ph: .050 * (grain(t, ph) - .5) if far else .010 * math.sin(9 * t) * math.sin(11 * ph); top = egg(H, .305, .420, .385, .462, .012)
-    shell(H, ln, capped(lambda t, ph: top(t, ph) + (.026 if far else .004) + bump(t, ph), lambda t, ph: .006 + nape_room(t, ph, .010) + .003 * smooth(1.75, 2.15, ph), bd, .09), round_=.14, tone=.88, kind="short", n=((5, 6, 4, 4, 8), (4, 5, 4, 3, 5), (3, 2, 2, 1, 2), None)[H.q], rows=(10, 7, 6, 4)[H.q], edge=.99, us=.72, slot_v=(.25, .60), thin=(4, 3, 0, 0)[H.q], jag=.008 if not far else 0)
+    r = H.r; far = H.q > 1; ln = hairline(burn=.50, ear=.67, back=.20) if not far else hairline(burn=.60, ear=.72, back=.34); bd = BD(1.40, .96, .5, .95); bump = lambda t, ph: .050 * (grain(t, ph) - .5) if far else .010 * math.sin(9 * t) * math.sin(11 * ph); top = egg(H, .305, .420, .385, .462, .012)
+    shell(H, ln, capped(lambda t, ph: top(t, ph) + (.026 if far else .004) + bump(t, ph), lambda t, ph: .006 + nape_room(t, ph, .010) + .003 * smooth(1.75, 2.15, ph), bd, .09), round_=lambda t: lerp(.14, .42, smooth(2.1, 2.6, abs(t))), tone=.88, kind="short", n=((5, 6, 4, 4, 8), (4, 5, 4, 3, 5), (3, 2, 2, 1, 2), None)[H.q], rows=(10, 7, 6, 4)[H.q], edge=.99, us=.72, slot_v=(.25, .60), thin=(4, 3, 0, 0)[H.q], jag=.008 if not far else 0)
     if far: speckle(H, 1.0, .84, 1.16); return
     stubble(H, 80, lambda t, y, ph: ph > bd(abs(t)) and y > ln(t) + .07, DOWN, .075, .080)
     c = drc(pi, .25); fl = whorl(c, .2); m = (9, 6)[H.q]; R_ = [(t, y, r.uniform(-1.6, 1.6)) for t, y, ph in scatter(H, (50, 24)[H.q], lambda t, y, ph: ph < bd(abs(t)) - .01 and y > ln(t) + (.06 if abs(t) < .8 else .015), 11)] + [(lerp(-.86, .86, (i + .5) / m), ln(lerp(-.86, .86, (i + .5) / m)) + .012, (.9, -1.1, 1.3)[i % 3]) for i in range(m)]
@@ -329,7 +330,7 @@ def front_edge(H, ln, way, n=9, long=.24, w=.10, a=.80, lift=(-.004, .012, .012,
 def curtain(H):
     """Parted in the middle; two curtains swing away from the forehead, over the temples and the ears, and flick out at the ends."""
     r = H.r; ln = hairline(ear=.40, burn=.34, back=.06); H.meta["noears"] = 1; f = fat(H, (1, 1.35, 1.8, 2.5)); eg = egg(H, .352, .428, .420, .462, .030); X = lambda t, ph: math.sin(ph) * math.sin(t) * .345
-    shell(H, ln, lambda t, ph: eg(t, ph) - (eg(t, ph) - .010) * .8 * gauss(X(t, ph), .030) * smooth(-.35, 0, math.cos(t) * math.sin(ph)), round_=.36)
+    brow = toward((.55, 1.0), .30, .022); shell(H, ln, lambda t, ph: eg(t, ph) + brow(abs(t), ph) - (eg(t, ph) - .010) * .8 * gauss(X(t, ph), .030) * smooth(-.35, 0, math.cos(t) * math.sin(ph)), round_=.36)
     parted(H, 0, .245, -.17, lambda t: lerp(.300, .160, smooth(1.2, 2.5, abs(t))), .66, .52, ((.004, .95, 0, .205, 8), (.016, 1.03, .5, .130, 6)), f, t0=1.18, t1=2.9, sway=.18, rise=.022, shape=LEAF, hk=dict(bulge=.024, tuck=-.012, gap=.040)); behind(H, .14, f, hk=dict(bulge=.02, tuck=-.012, gap=.040))
     for j, (d, w, tn) in enumerate(((0, .125, .97), (.016, .105, 1.03), (.028, .085, 1.0), (.012, .080, .96))):      # the two curtains of the forehead
         if j > (3, 2, 1, 0)[H.q]: continue
@@ -354,14 +355,14 @@ def bangs(H):
 @cut("undercut", seed=12)
 def undercut(H):
     """Shaved at the sides and the back up to a sharp line; the long top falls over to one side."""
-    r = H.r; ln = hairline(burn=.48, ear=.655, back=.17); bd = BD(1.32, .86, .35, .85); f = fat(H, (1, 1.35, 1.6, 2.1)); eg = egg(H, .310, .428, .392, .468, .012); fall_ = toward((-.95, .72), .42, .046)
-    shell(H, ln, capped(lambda t, ph: eg(t, ph) + fall_(t, ph), lambda t, ph: .008 + nape_room(t, ph), bd, .06), round_=.14, tone=.84, kind="short", n=((5, 6, 5, 4, 7), (4, 5, 3, 3, 5), None, None)[H.q], rows=(9, 6, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.25, .60), thin=(2, 1, 0, 0)[H.q], jag=.006)
+    r = H.r; ln = hairline(burn=.48, ear=.655, back=.17); bd = BD(1.32, .86, .35, .85); f = fat(H, (1, 1.35, 1.6, 2.1)); eg = egg(H, .310, .428, .392, .468, .012); fall_ = toward((-.95, .72), .42, .052)
+    shell(H, ln, capped(lambda t, ph: eg(t, ph) + fall_(t, ph), lambda t, ph: .008 + nape_room(t, ph), bd, .06), round_=lambda t: lerp(.14, .40, smooth(2.1, 2.6, abs(t))), tone=.84, kind="short", n=((5, 6, 5, 4, 7), (4, 5, 3, 3, 5), None, None)[H.q], rows=(9, 6, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.25, .60), thin=(2, 1, 0, 0)[H.q], jag=.006)
     stubble(H, 75, lambda t, y, ph: ph > bd(abs(t)) + .04 and y > ln(t) + .05, DOWN, .080, .080)
     c = cnt(H, 9, (1, .7, .6, .5))
     for i in range(c):      # from the left edge over the top, hanging over the right side
         k = (i + .5) / c; g = VARY[(i * 5) % 6]; z = lerp(.250, -.215, k); fr = 1 - smooth(0, .55, k); P = arc(H, tuple(H.parting(lerp(.205, .165, abs(2 * k - 1) ** 2), z)), (-lerp(1.02, 2.62, k), lerp(.60, .56, k) + r.uniform(-.05, .03)), curve(-.024, .008 + .012 * fr, .020 + .014 * fr, .030 + (1 - g) * .02, .040, .044), sway=.24 * fr - .03); lock(H, P, .225 * f * lerp(1, g, .75), curve(.006, .016, .022, .022, .016), curve(.80, 1.0, 1.05, .95, .66, .12), tone=(.97, 1.02, 1.0, 1.04)[i % 4], cols=5, n=9, stand=.35)
     if H.q < 2:
-        for k, l in ((.06, .046), (.24, .054), (.44, .050))[::1 if H.q == 0 else 2]: fr = 1 - k; lock(H, arc(H, tuple(H.parting(.130, lerp(.250, -.215, k))), (-lerp(.86, 2.5, k), .66 + r.uniform(-.06, .05)), curve(.0, l * .75, l, l - .004, .050), sway=.28 * fr), .085 * f, .018, SPIKE, tone=1.07, n=7, stand=.6)
+        for k, l in ((.06, .046), (.24, .054), (.44, .050))[::1 if H.q == 0 else 2]: fr = 1 - k; lock(H, arc(H, tuple(H.parting(.130, lerp(.250, -.215, k))), (-lerp(.86, 2.5, k), .66 + r.uniform(-.06, .05)), curve(-.022, l * .6, l * .9, l - .008, .044), sway=.28 * fr), .085 * f, .018, SPIKE, tone=1.07, n=7, stand=.6)
 
 @cut("mullet", seed=13)
 def mullet(H):
@@ -419,7 +420,7 @@ def pixie(H):
         for i in range(c):
             t = pi + lerp(-2.15, 2.15, (i + r.uniform(.25, .75)) / c); g = VARY[(i * 5 + int(y * 10)) % 6] if H.q < 2 else 1
             if y < ln(t) + .06: continue
-            lock(H, stream(H, (t, y + r.uniform(-.03, .03)), lambda u, k: fl(u, k) + V3(-u[0] * .45 * smooth(0, -.5, u[1]), -.6, -.5 * smooth(-.3, .4, u[2])) + east(u) * .22 * drift(u, 2), l * r.uniform(.85, 1.2), curve(-.012, .010, .016 + (1 - g) * .012, .020, .022 + r.uniform(0, .016)), 7, stop=lambda t: ln(t) - .03), .155 * f * g, .024, LEAF if y > .5 else SPIKE, "straight", r.uniform(.95, 1.04), n=7 if H.q < 1 else 6, stand=.42)
+            lock(H, stream(H, (t, y + r.uniform(-.03, .03)), lambda u, k: fl(u, k) + V3(-u[0] * .45 * smooth(0, -.5, u[1]), -.6, -.5 * smooth(-.3, .4, u[2])) + east(u) * .22 * drift(u, 2), l * r.uniform(.85, 1.2), curve(-.022, .010, .016 + (1 - g) * .012, .020, .022 + r.uniform(0, .016)), 7, stop=lambda t: ln(t) - .03), .155 * f * g, .022, TRESS if y > .5 else SPIKE, "straight", r.uniform(.95, 1.04), n=7 if H.q < 1 else 6, stand=.42)
     c = cnt(H, 10, (1, .7, .55, .4))
     for i in range(c):      # the fringe: from the side parting over the forehead, every lock ends somewhere else
         k = (i + .5) / c; j = r.uniform(-.045, .045); g = (i % 2) * .010; lock(H, track(H, [(lerp(1.10, .15, k), lerp(.92, .995, k), .022), (lerp(.80, -.20, k), lerp(.895, .980, k), .050 + g), (lerp(.36, -.62, k), lerp(.83, .90, k), .062 + g), (lerp(-.06, -.92, k), lerp(.74, .77, k) + j * .5, .056 + g), (lerp(-.38, -1.08, k), lerp(.655, .64, k) + j, .046 + g), (lerp(-.60, -1.22, k), lerp(.575, .53, k) + j * 1.5, .040 + g)]), .140 * f * VARY[(i * 5) % 6], .020, curve(.40, .92, 1, .85, .48, .05), "straight", (1.04, .96, 1.0)[i % 3], n=9, stand=.45)
@@ -431,7 +432,7 @@ def pixie(H):
 def bob(H):
     """To the jaw, a little longer in front, parted at the side and swept over the forehead, round at the back, the ends turned in."""
     r = H.r; ln = hairline(); lo = hairline(burn=.12, ear=.10, back=.02); H.meta["noears"] = 1; px = .13; f = fat(H, (1, 1.4, 1.9, 2.7)); eg = egg(H, .360, .432, .440, .470, .030); X = lambda t, ph: math.sin(ph) * math.sin(t) * .345
-    shell(H, ln, lambda t, ph: eg(t, ph) - (eg(t, ph) - .010) * .75 * gauss(X(t, ph) - px, .032) * smooth(-.4, 0, math.cos(t) * math.sin(ph)), body=lambda t: lerp(ln(t), lo(t), smooth(.80, 1.05, abs(t))), round_=.36)
+    brow = toward((-.45, 1.0), .34, .026); shell(H, ln, lambda t, ph: eg(t, ph) + brow(t, ph) - (eg(t, ph) - .010) * .75 * gauss(X(t, ph) - px, .032) * smooth(-.4, 0, math.cos(t) * math.sin(ph)), body=lambda t: lerp(ln(t), lo(t), smooth(.80, 1.05, abs(t))), round_=.36)
     end = lambda t: lerp(-.030, .110, smooth(1.2, 2.7, abs(wrap(t)))); fr = table([(-.40, 1.02), (-.10, 1.00), (.10, 1.04), (.30, 1.04), (.46, .97), (.7, .90)]); hk = dict(bulge=.030, tuck=.085, gap=.050, close=.55); mantle(H, lambda t: end(t) + .015, fr, bulge=.018, tuck=.085, gap=.038, close=.55)
     parted(H, px, .235, -.17, end, .62, .52, ((.004, .96, 0, .205, 8), (.016, 1.03, .5, .125, 6)), f, t0=1.20, t1=2.9, hk=hk, v=(.05, .80)); behind(H, .100, f, hk=hk, v=(.05, .80), w=.19); w = curve(.50, .92, 1.05, 1.0, .82, .28)
     for j, (d, wd_, tn) in enumerate(((0, .150, .98), (.007, .120, 1.02), (.013, .100, 1.0), (.005, .085, .97))):      # from the parting over the forehead to both temples
@@ -459,8 +460,8 @@ def perm(H):
     shell(H, ln, lambda t, ph: eg(t, ph) * (1.05 if far else .92) * lerp(1, .30, smooth(1.85, 2.35, ph)) + (.030 if far else 0) * smooth(2.2, 1.7, ph) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 3, 2, 2, 3), (2, 1, 1, 1, 2))[H.q], rows=(6, 5, 6, 4)[H.q])
     if far: speckle(H, 2.2, .82, 1.16); return
     fl = whorl(drc(pi, .35), .15)
-    for i, (t, y, ph) in enumerate(scatter(H, (84, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .05, .25) and ph < 2.2, 21)):
-        a = r.uniform(-pi, pi) if ph < 1.7 else r.uniform(-.8, .8); ringlet(H, (t, y), lambda u, k: unit(fl(u, k)) * math.cos(a) + np.cross(u, unit(fl(u, k))) * math.sin(a), .165 * r.uniform(.85, 1.2) * (1, 1.35)[H.q] * smooth(3.0, 1.9, ph), .108 * (1, 1.45)[H.q] * r.uniform(.85, 1.15) * smooth(3.2, 1.9, ph), .020 * (1, 1.3)[H.q], 1.0, (-.020, .014, .026, .016, -.022), .044, 7 if H.q == 0 else 9, 1 if i % 2 else -1, r.uniform(0, 6.3), r.uniform(.93, 1.07), stop=lambda t: ln(t) - .05, mid=True)
+    for i, (t, y, ph) in enumerate(scatter(H, (78, 32)[H.q], lambda t, y, ph: y > max(ln(t) + .05, .36) and ph < 2.0, 21) + [(pi + x * (1.0 if j else .75), (.33, .22)[j] + r.uniform(-.02, .02), 1.8) for j in (0, 1) for x in np.linspace(-1, 1, (7, 4)[H.q] - j)]):
+        a = r.uniform(-pi, pi) if ph < 1.7 else r.uniform(-.8, .8); ringlet(H, (t, y), lambda u, k: unit(fl(u, k)) * math.cos(a) + np.cross(u, unit(fl(u, k))) * math.sin(a), .165 * r.uniform(.85, 1.2) * (1, 1.35)[H.q] * smooth(3.0, 1.7, ph), .108 * (1, 1.45)[H.q] * r.uniform(.85, 1.15) * smooth(3.2, 1.9, ph), .020 * (1, 1.3)[H.q], 1.0, (-.020, .014, .026, .016, -.022), .044, 7 if H.q == 0 else 9, 1 if i % 2 else -1, r.uniform(0, 6.3), r.uniform(.93, 1.07), stop=lambda t: ln(t) - .05, mid=True)
 
 def track(H, pts, n=14):
     """A line through chosen places (t, y, how far off the skin), never under the volume."""

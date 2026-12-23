@@ -93,9 +93,9 @@ def bodies(B):
         ids = [i for i, x in enumerate(B.reg) if x in ("head", "neck")]; tr = lambda V, F_: BVHTree.FromPolygons([Vector(p) for p in V], [tuple(int(i) for i in f) for f in F_]); keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; B.skins_ = []; HV, HW, HF = hull(B, m)
         for mix, face in BODIES: face = face if face in B.heads else None; B.skins_.append(((mix, face), tr(rest(B)(B.V, B.W, mix, face), [B.F[i] for i in ids]), tr(rest(B)(np.array(m.v), np.array(m.w), mix, face), keep), tr(rest(B)(HV, HW, mix, face), HF)))
     return B.skins_
-def lack(tree, p, need, way):
+def lack(tree, p, need, way, far=.16):
     """What is missing until p lies `need` outside the head: a ray outwards tells whether it is inside (the folds of the flattened ears have no reliable normals)."""
-    h = tree.ray_cast(Vector(p), Vector(way), .16)
+    h = tree.ray_cast(Vector(p), Vector(way), far)
     if h[0] is not None: return h[3] + need
     q, _, _, d = tree.find_nearest(Vector(p), max(need, 1e-4)); return need - d if q is not None else 0
 def over(tree, p, need, reach=.08):
@@ -161,7 +161,7 @@ class Long(Hair):
         if not s.skin: return
         ids = sorted({i for f, _ in s.skin for i in f}); at = {j: i for i, j in enumerate(ids)}; need = dict(x for _, d in s.skin for x in d.items()); T = np.array([[at[i] for i in t] for f, _ in s.skin for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]), (f[0], f[1], f[3]), (f[1], f[2], f[3])) if len(set(t)) == 3]); K = np.array([need[i] for i in ids]); P = P0 = np.array([s.m.v[i] for i in ids]); W_ = np.array([s.m.w[i] for i in ids]); least, cloth = ((.007, .030), (.012, .035), (.016, .050), (.018, .055))[s.q]
         A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [rest(s.B)(P, W_, *mix) - P if mix[0] else 0 for mix, _, _, _ in bodies(s.B)]; KN = K[T] @ A.T
-        for _ in range((4, 9, 10, 10)[s.q]):
+        for _ in range(((4, 9, 10, 10) if s.loose else (4, 4, 6, 10))[s.q]):
             U = np.zeros_like(P); best = np.zeros(len(P)); O = [s.out(p) for p in P]      # each corner is lifted straight up: the halves beside a parting must not move apart
             for (mix, sk, sh, hu), d in zip(bodies(s.B), D):
                 Q = np.einsum("tcx,ac->tax", (P + d)[T], A)
@@ -170,7 +170,7 @@ class Long(Hair):
                     for a in range(len(A)):
                         p = Q[t, a]; y = p[1] - CHIN
                         for on_skin in (True, False):
-                            if on_skin and y > -.12: w = s.out(p); l = lack(sk, p, least * KN[t, a], w) * min(1, KN[t, a] * 1.5)
+                            if on_skin and y > -.12: w = s.out(p); l = lack(sk, p, least * KN[t, a], w, .16 if s.q < 2 else .30) * min(1, KN[t, a] * 1.5)
                             elif not on_skin and y < (.20 if hg else .08): l, w = over(hu, p, cloth * .5 * smooth(.20, -.04, y), .14) if hg else over(sh, p, cloth * smooth(.08, -.08, y))
                             else: continue
                             if l <= .0005: continue
@@ -179,7 +179,7 @@ class Long(Hair):
                                 i = T[t][c]; z = l * min(b[c], 1.0) * (1 if s.q < 2 else min(1, max(.2, K[i] * 1.5)))
                                 if b[c] and z > best[i] and K[i] > .02: best[i] = z; U[i] = O[i] * z / max(.6, float(O[i] @ w)) if on_skin else w * z
             if best.max() < .001: break
-            P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, (.04, .10, .12, .16)[s.q] / np.maximum(l_, 1e-9))
+            P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, ((.04, .10, .12, .16) if s.loose else (.04, .05, .08, .15))[s.q] / np.maximum(l_, 1e-9))
         for i, j in enumerate(ids): s.m.v[j] = P[i]
     def settle(s):
         """The outermost tips bend down on to the shoulder; lifted like the rest they would stand off as stiff corners."""
