@@ -347,6 +347,12 @@ class Kit:
                         if i in (N // 2 - 1, N - 1): tri += cuts(C[i + 1], o)
                         k.poly([(p[0], p[1], 0) for p in tri], [tc(*p) for p in tri], color, surf, (0, 0, 1)); a, b = C[i], C[i + 1]; sides.append((a, b, norm((cx - (a[0] + b[0]) / 2, -(a[1] + b[1]) / 2 + Y1 - ar, 0))))
                 else: sides.append(((X0, Y1), (X1, Y1), (0, -1, 0)))
+                if h.get("joint", True):   # a dark strip behind the edge of the frame: where wall and frame bend apart, you see a shadow and not the sky
+                    for a, b, n in sides + ([((X0, Y0), (X1, Y0), (0, 1, 0))] if h.get("open_bottom") else []):
+                        u = ((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)); r = .03 if len(sides) < 6 or abs(n[0]) == 1 or abs(n[1]) == 1 else .012
+                        P = [(a[0] - n[0] * .03 - u[0] * r, a[1] - n[1] * .03 - u[1] * r), (b[0] - n[0] * .03 + u[0] * r, b[1] - n[1] * .03 + u[1] * r), (b[0] + n[0] * .010, b[1] + n[1] * .010), (a[0] + n[0] * .010, a[1] + n[1] * .010)]
+                        if (P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[1][1] - P[0][1]) * (P[2][0] - P[0][0]) < 0: P = P[::-1]
+                        k.poly([(p[0], p[1], -dp - .002) for p in P], [tc(*p) for p in P], "#40372E", "plaster", (0, 0, 1))
                 for a, b, n in [(p, q, n) for a, b, n in sides for L in [[a] + (cuts(a, b) if min(abs(a[0] - b[0]), abs(a[1] - b[1])) < 1e-6 else []) + [b]] for p, q in zip(L, L[1:])]:
                     l = math.dist(a, b); k.poly([(a[0], a[1], -e), (a[0], a[1], -dp), (b[0], b[1], -dp), (b[0], b[1], -e)], [(0, a[1] / Sr), (dp / Sr, a[1] / Sr), (dp / Sr, b[1] / Sr + (l / Sr if n[1] else 0)), (0, b[1] / Sr + (l / Sr if n[1] else 0))], rc, rs, n)
                     if e:   # the rounded edge of the opening

@@ -1,7 +1,9 @@
-"""Draws the sheet of flowers, leaves and twigs for js/town/nature.js: 512 x 512, 4 x 4 pictures of 128, with a clear background.
+"""Draws the sheet of flowers, leaves and twigs for js/town/nature.js: 512 x 640, 4 x 5 pictures of 128, with a clear background.
   python design/blender/nature/sheet.py        (needs only Pillow, not Blender)
-Order (nature.js, PLANTS): 0 daisy 1 buttercup 2 clover blossom 3 dandelion / 4 cornflower 5 poppy 6 clover leaf 7 grass ear
-  8 beech leaf 9 oak leaf 10 birch leaf 11 maple leaf / 12 twig 13 fir cone 14 plantain 15 stem.  Flowers are seen from above, 2, 7, 13 from the side."""
+Order (nature.js, PLANTS): 0 daisy 1 buttercup 2 clover blossom 3 dandelion / 4 cornflower 5 poppy 6 clover leaf 7 foxtail grass
+  8 beech leaf 9 oak leaf 10 birch leaf 11 maple leaf / 12 twig 13 fir cone 14 plantain 15 stem /
+  16 meadow grass with a loose head 17 cocksfoot 18 yarrow 19 (empty).  Flowers are seen from above, 2, 7, 13, 16, 17 from the side; the three
+  grasses are whole stalks, twice as tall as wide on the meadow."""
 import math, os, random
 from PIL import Image, ImageDraw, ImageFilter
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "js", "town", "assets", "nature-f.webp"))
@@ -57,10 +59,38 @@ def clover():
     for i in range(3):
         a = i * 2.0944 - math.pi / 2; x, y = B / 2 + math.cos(a) * 40, B / 2 + math.sin(a) * 40; shape(d, petal(x, y, a, 440, .47, .60, .09, 40), hx("#4C6E2C")); shape(d, petal(x, y, a, 418, .44, .60, .09, 40), hx("#658B3C")); q = petal(x, y, a, 300, .33, .62, 0, 30); d.line(q[4:-4], fill=hx("#A9C084") + (255,), width=26, joint="curve"); d.line([(x, y), (x + math.cos(a) * 380, y + math.sin(a) * 380)], fill=hx("#527632") + (255,), width=10)
     return im
+def stalk(d, bend, w=22, top=70):
+    """A thin stalk that leans over at the top; returns where it is at height y and which way it points."""
+    X = lambda y: 512 + bend * (1 - (y - top) / (1024 - top)) ** 2.2; pts = [(X(y), y) for y in range(top, 1025, 12)]; d.line(pts, fill=hx("#A3AA6E") + (255,), width=w, joint="curve"); d.line([(x - w * .2, y) for x, y in pts], fill=hx("#C9CB93") + (255,), width=max(6, w // 3), joint="curve")
+    return X, lambda y: math.atan2(-24, X(y - 12) - X(y + 12))
+SEED = ("#B7AE7C", "#A39B69", "#C9C090", "#9A9A6A", "#AE9C86")
 def ear():
-    im, d = new(); d.line([(512, 1010), (512, 60)], fill=hx("#8E8F52") + (255,), width=26)
-    for i in range(54):   # a slim, nodding spike
-        t = i / 54; y = 60 + t * 640; s = 1 if i % 2 else -1; w = 90 * math.sin(math.pi * (.12 + .82 * t)) ** .7; a = -math.pi / 2 + s * R.uniform(.25, .6); shape(d, petal(512 + s * w * R.uniform(.1, .6), y + 90, a, 150, .20, .45), mul(hx(R.choice(("#A3965A", "#8F8A4C", "#B0A268", "#7F8046"))), R.uniform(.86, 1.08)))
+    """Foxtail: a soft, slim brush."""
+    im, d = new(); X, A = stalk(d, 120, 24, 90)
+    for i in range(210): t = i / 210; y = 90 + t * 420; w = 58 * math.sin(math.pi * (.10 + .84 * t)) ** .6; s = R.uniform(-1, 1); a = A(y) + s * .85; x = X(y) + s * w * .6; shape(d, petal(x, y + 26, a, R.uniform(58, 92), .13, .45), mul(hx(R.choice(SEED)), R.uniform(.84, 1.12)))
+    return im
+def panicle():
+    """Meadow grass: thin branches in whorls with small seeds, light and open."""
+    im, d = new(); X, A = stalk(d, 150, 20, 60)
+    for q in range(9):
+        y = 90 + q * 52; L = 60 + 250 * (q / 8) ** .8
+        for s in (-1, 1, -.55, .6):
+            a = A(y) + s * R.uniform(.75, 1.15); l = L * R.uniform(.7, 1.05); x0, y0 = X(y), y + R.uniform(-14, 14); x1, y1 = x0 + math.cos(a) * l, y0 + math.sin(a) * l * .8 + l * .10; d.line([(x0, y0), (x1, y1)], fill=hx("#B4B482") + (255,), width=11)
+            for k in range(int(3 + l / 42)): u = R.uniform(.35, 1.02); px, py = x0 + (x1 - x0) * u + R.uniform(-16, 16), y0 + (y1 - y0) * u + R.uniform(-14, 14); shape(d, petal(px, py + 18, a * .5 - .78 + R.uniform(-.4, .4), R.uniform(44, 62), .24, .45), mul(hx(R.choice(SEED)), R.uniform(.86, 1.12)))
+    return im
+def cocksfoot():
+    """A few dense tufts, most of them to one side."""
+    im, d = new(); X, A = stalk(d, -90, 24, 110)
+    for y, s, L in ((120, 0, 0), (190, .5, 60), (270, -.4, 46), (350, .9, 130), (470, 1.0, 210)):
+        x0 = X(y); a = A(y) + s; x1, y1 = x0 + math.cos(a) * L, y + math.sin(a) * L * .6; d.line([(x0, y + 20), (x1, y1)], fill=hx("#AEB27C") + (255,), width=14)
+        for k in range(26): b = -math.pi / 2 + R.uniform(-.9, .9); shape(d, petal(x1 + R.uniform(-34, 34), y1 + R.uniform(-30, 44), b, R.uniform(52, 84), .17, .45), mul(hx(R.choice(SEED)), R.uniform(.82, 1.12)))
+    return im
+def yarrow():
+    im, d = new()
+    for i in range(46):
+        q = 400 * math.sqrt((i + .5) / 46) * R.uniform(.86, 1.05); a = i * 2.39996; x, y = B / 2 + math.cos(a) * q, B / 2 + math.sin(a) * q; k = R.uniform(.82, 1.0)
+        for j in range(5): b = j * 1.2566 + a; r = 27; px, py = x + math.cos(b) * 30, y + math.sin(b) * 30; d.ellipse([px - r, py - r, px + r, py + r], fill=mul(hx("#EFEDE2"), k) + (255,))
+        d.ellipse([x - 17, y - 17, x + 17, y + 17], fill=mul(hx("#CFC27A"), k) + (255,))
     return im
 def leaf(out, c1, c2, vein, stalk=120, veins=7, spread=.75):
     im, d = new(); pts = [(B / 2 + x * 860, 930 - stalk - y * (900 - stalk)) for x, y in out]; shape(d, pts, hx(c1)); m = Image.new("L", (B, B), 0); ImageDraw.Draw(m).polygon(pts, fill=255); lay = Image.new("RGBA", (B, B), hx(c1) + (255,)); g = ImageDraw.Draw(lay)
@@ -100,10 +130,10 @@ def stem():
     im, d = new(); d.polygon([(480, 0), (544, 0), (556, 1024), (468, 1024)], fill=hx("#6C8440") + (255,)); d.polygon([(480, 0), (506, 0), (500, 1024), (468, 1024)], fill=hx("#829A50") + (255,))
     for y, s, L in ((640, 1, 330), (760, -1, 360), (420, -1, 230)): a = -math.pi / 2 + s * .75; shape(d, petal(512, y, a, L, .11, .5), hx("#5C7636")); shape(d, petal(512, y, a, L * .95, .085, .5), hx("#71903F"))
     return im
-made = [daisy(), buttercup(), blossom(), dandelion(), cornflower(), poppy(), clover(), ear(), leaf(beech, "#93602F", "#B98443", "#6B4423"), leaf(oak, "#7E5228", "#A6743A", "#5B3A1E", veins=6), leaf(birch, "#C09A3C", "#D9BC5C", "#8D6C2A", 170, 6), leaf(star(), "#B8622A", "#D49038", "#7E3F1C", 60, 3, 1.1), twig(), cone(), plantain(), stem()]
-sheet = Image.new("RGBA", (4 * Z, 4 * Z))
+made = [daisy(), buttercup(), blossom(), dandelion(), cornflower(), poppy(), clover(), ear(), leaf(beech, "#93602F", "#B98443", "#6B4423"), leaf(oak, "#7E5228", "#A6743A", "#5B3A1E", veins=6), leaf(birch, "#C09A3C", "#D9BC5C", "#8D6C2A", 170, 6), leaf(star(), "#B8622A", "#D49038", "#7E3F1C", 60, 3, 1.1), twig(), cone(), plantain(), stem(), panicle(), cocksfoot(), yarrow()]
+sheet = Image.new("RGBA", (4 * Z, 5 * Z))
 for i, im in enumerate(made):
     a = im.getchannel("A"); small = a.resize((Z, Z), Image.LANCZOS); w = a.resize((1, 1), Image.BOX).getpixel((0, 0)) / 255; flat = Image.new("RGB", (B, B)); flat.paste(im.convert("RGB"), (0, 0), a); m = flat.resize((1, 1), Image.BOX).getpixel((0, 0)); mean = tuple(min(255, int(v / max(w, .01))) for v in m)
     bg = Image.new("RGB", (B, B), mean); bg.paste(im.convert("RGB"), (0, 0), a); near = bg.filter(ImageFilter.GaussianBlur(24)); near.paste(im.convert("RGB"), (0, 0), a); tile = near.resize((Z, Z), Image.LANCZOS).convert("RGBA")
-    edge = Image.new("L", (Z, Z), 0); edge.paste(small.crop((2, 2 if i != 15 else 0, Z - 2, Z - 2 if i not in (7, 15) else Z)), (2, 2 if i != 15 else 0)); tile.putalpha(edge); sheet.paste(tile, (i % 4 * Z, i // 4 * Z))
+    edge = Image.new("L", (Z, Z), 0); edge.paste(small.crop((2, 2 if i != 15 else 0, Z - 2, Z - 2 if i not in (7, 15, 16, 17) else Z)), (2, 2 if i != 15 else 0)); tile.putalpha(edge); sheet.paste(tile, (i % 4 * Z, i // 4 * Z))
 sheet.save(OUT, quality=86, method=6, exact=True); print("saved", OUT, os.path.getsize(OUT) // 1024, "KB")

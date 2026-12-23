@@ -31,7 +31,7 @@ def schule(k):
     big = dict(frame="#E6E0D2", trim=SAND, bars=(3, 3), arch=.10)
     with k.on("+z", f):
         for s in (-1, 1):
-            a, b = sorted((s * pw / 2, s * bw / 2)); k.wall(a, b, .12, H, B, [k.win(s * .82, .38, .50, .58, "shop:klasse", **big)], surf="brick", ground=False); k.quoins(s * bw / 2, .16, H - .02, side=s)
+            a, b = sorted((s * (pw / 2 - .05), s * bw / 2)); k.wall(a, b, .12, H, B, [k.win(s * .765, .38, .46, .58, "shop:klasse", **big)], surf="brick", ground=False, corners=(0, .016) if s > 0 else (.016, 0)); k.quoins(s * bw / 2, .16, H - .02, side=s, w=.11)   # runs on behind the entrance bay: no gap in the corner
             k.box(.70, .040, .030, SAND, s * .815, .165, .008, surf="ashlar", hide="-z"); k.box(.70, .050, .044, SAND, s * .815, H - .055, .014, surf="ashlar", hide="-z")
     with k.on("+z", pf):   # the entrance: steps, a double door under an arch, the name, the clock
         k.wall(-pw / 2, pw / 2, .12, PH, B, [k.door(0, .13, .46, .74, "door", arch=.12, trim=SAND, frame="#4A3A2C", step=3, lamp=False, number=None)], surf="brick", gable=(0, PH + pr, pw / 2), ground=False)
@@ -44,7 +44,7 @@ def schule(k):
         with k.on(face, bw / 2, -s * Z):
             k.wall(-bd / 2, bd / 2, .12, H, B, [k.win(-.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)), k.win(.26, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)), k.win(0, H + .16, .24, .30, frame="#E6E0D2", trim=SAND, bars=(2, 2), arch=.10)], surf="brick", gable=(0, H + rise, bd / 2), ground=False)
             k.box(bd + .01, .044, .034, SAND, 0, H - .02, .010, surf="ashlar", hide="-z")
-            k.quoins(s * bd / 2, .16, H - .03, side=s)
+            k.quoins(s * bd / 2, .16, H - .03, side=s, w=.11)
     with k.on("-z", -(Z - bd / 2)):
         k.wall(-bw / 2, bw / 2, .12, H, B, [k.win(x, .40, .30, .54, frame="#E6E0D2", trim=SAND, bars=(2, 2)) for x in (-.62, .82)] + [k.door(.28, .06, .32, .72, "door", trim=SAND, step=1, lamp=False, glass=False, name=None, kind="board")], surf="brick", ground=False)
     k.gable(bw, bd, H, rise, SLATE, z=Z, barge="#D8CFBC", over=.12, ends=.08, surf="shingle", rafters="#6A5240", rafter_gap=.27, pipes=[(-bw / 2 + .035, -H + .02), (bw / 2 - .035, -H + .02)])
