@@ -1,0 +1,6 @@
+  markt            triangles near/middle/far [[20032, 4049, 601]]  near 130 KB, rest 44 KB, height 1.478, 3 s
+  spielplatz       triangles near/middle/far [[15736, 3081, 934]]  near 117 KB, rest 44 KB, height 2.344, 2 s
+index: 31 models, 75 KB; middle and far 88 KB, near 247 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
