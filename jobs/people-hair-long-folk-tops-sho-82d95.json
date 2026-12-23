@@ -1,0 +1,14 @@
+{
+ "id": "1798038810",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "tops",
+  "shoulder+top:hoodie,long+top:hoodie,wavy+top:turtle,long+top:shirt,sweptlong+top:sweater,braids+top:hoodie,bunlow+top:hoodie,pigtails+top:turtle",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "w=230",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
