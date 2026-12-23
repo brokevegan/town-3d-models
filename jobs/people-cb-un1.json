@@ -1,0 +1,9 @@
+{
+ "id": "1798051257",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "under",
+  "overalls,pinafore",
+  "q=0,1,2,3"
+ ]
+}

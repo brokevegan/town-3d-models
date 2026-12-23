@@ -223,7 +223,7 @@ def seat_pockets(m, on, q, us, vs, h=.011, tone=1.05, tip=.03, flap=None):
     if not flap and q: return
     o2, old = above(m, m.U, on)
     for sg in (1, -1):
-        if flap: patch(m, grid(lambda u, y: o2.trunk(y - (.02 if y < vs[0] and u == us[1] else 0), -pi / 2 + sg * u), (us[0] - .035, us[1], us[-1] + .035), (vs[0] + .03, vs[0] - flap)), lambda v, u: h * lerp(.7, 1.3, v), tone=tone * 1.05)
+        if flap: patch(m, grid(lambda u, y: o2.trunk(y - (.02 if y < vs[0] and u == us[1] else 0), -pi / 2 + sg * u), (us[0] - .035, us[1], us[-1] + .035), (vs[0] + .03, vs[0] - flap)), lambda v, u: h * lerp(.9, 1.7, v), tone=tone * 1.05)
         else: strip(m, [o2.trunk(vs[0] - .045, -pi / 2 + sg * u) for u in us], .012, tone=tone * .78, h=.0045)
     done(m, o2, old)
 def loops(m, on, A, y0=3.350, y1=3.462, w=.040, h=.016, slot="bottom"):
@@ -501,7 +501,7 @@ def cargo(B, q):
         if q == 0:
             for sg in (1, -1): strip(m, [on.leg(sg, 2.10, pi / 2 + u) for u in np.linspace(-.79, .79, 5)], .022, "bottom", .86, LEG_(sg), .006)
             front_pockets(m, on, ((3.34, .70), (3.20, .80), (3.07, 1.02), (3.02, 1.32)), .030, 1.10); fly(m, on); loops(m, on, [rad(d) for d in (55, 125, 180, 235, 305, 0)], w=.05); waist_button(m, on, slot="metal")
-        if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.18, 3.07, 2.90), tip=0, flap=.075); split_waist(m)
+        if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.18, 3.07, 2.90), tip=0, flap=.055); split_waist(m)
     m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["canvas", .9], "bottom2": ["canvas", .9]}, on=on)
 
 @part("bottom:leggings")
@@ -790,6 +790,21 @@ def hems(B, opt):
                 d = V3(math.cos(rad(a)), 0, math.sin(rad(a))); o = U.MID(y) + d * 1.2; r = []
                 for t in TT: h = t.ray_cast(Vector(o), Vector(-d), 1.2); r.append(1.2 - h[3] if h[0] is not None else 0)
                 print(q, y, f"{a:4d} body {U.trunk(y, a * math.pi / 180, .9):.3f} |", *[f"{x:.3f}" if x else "  -  " for x in r], flush=True)
+def under(B, want, opt):
+    """Do the real tops come through a bib? Every corner of every top is looked at from outside, in every pose."""
+    who = opt.get("who", "woman,heavy,child").split(","); poses = opt.get("pose", "idle,walk@.1,walk@.35,walk@.6,run@.1,run@.5,sit").split(",")
+    for n in want:
+        for q in [int(x) for x in opt.get("q", "0,1").split(",")]:
+            m, _ = PARTS[full(n)](B, q); F_ = [list(f) for f, _ in m.tris()]; real_tops(B, q); X = {t: _TOPS["file"]["top:" + t](B, q)[0] for t in (opt["tops"].split(",") if "tops" in opt else BIB_TOPS)}; bad = {}; MV = np.array(m.v)
+            for w in who:
+                for spec in poses:
+                    V = posed(B, m.v, m.w, WHO[w][0], spec); t = BVHTree.FromPolygons([Vector(p) for p in V], F_)
+                    for tn, x in X.items():
+                        ids = sorted({i for f, a in zip(x.f, x.a) if a[2][:3] != "arm" and a[2] != "collar" for i in f if dn(x.v[i][1]) < 3.4 or abs(x.v[i][0]) < .3 and dn(x.v[i][1]) < 3.8}); P, Wt = [x.v[i] for i in ids], [x.w[i] for i in ids]; Q, C = posed(B, P, Wt, WHO[w][0], spec), posed(B, [V3(p[0] * .4, p[1], .03) for p in P], Wt, WHO[w][0], spec)
+                        for p, wt_, a, c in zip(P, Wt, Q, C):
+                            L = np.linalg.norm(a - c); d = (a - c) / max(L, 1e-6); h = t.ray_cast(Vector(c), Vector(d), L)
+                            if h[0] is not None and L - h[3] > bad.get((tn, spec.split("@")[0]), (0,))[0]: k = int(np.argmin(np.linalg.norm(MV - p, axis=1))); say = lambda ww: " ".join(f"{BONES[b]}{ww[b]:.2f}" for b in np.argsort(-ww)[:4] if ww[b] > .02); bad[(tn, spec.split("@")[0])] = (round(float(L - h[3]), 3), w + " " + spec, [round(float(z), 2) for z in (p[0], dn(p[1]), p[2])], say(wt_), "bottom:", [round(float(z), 2) for z in (MV[k][0], dn(MV[k][1]), MV[k][2])], say(m.w[k]))
+            print(n, q, *[f"\n   {a[0]} {a[1]} {b}" for a, b in sorted(bad.items(), key=lambda z: -z[1][0]) if b[0] > .004][:int(opt.get("most", 14))], flush=True)
 def measure(B):
     U = body_of(B); f = lambda x: round(float(x), 3)
     for y in (2.7, 2.4, 2.0, 1.8, 1.64, 1.4, 1.1, .8, .5, .35): print("leg", y, "real", f(up(y)), "axis z", f(U.axis(y)[2]), "out/front/in/back", [f(U.leg(y, a)) for a in (0, pi / 2, pi, 3 * pi / 2)])
@@ -805,5 +820,6 @@ if __name__ == "__main__":
     if a[0] == "gaps": me.gaps(B, names(rest[0]))
     if a[0] == "measure": me.measure(B)
     if a[0] == "hems": me.hems(B, opt)
+    if a[0] == "under": me.under(B, names(rest[0]), opt)
     if a[0] == "profile": me.profile(B, names(rest[0]), opt)
     print("time", round(time.time() - t0, 1))
