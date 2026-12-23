@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-v1-puff-a1138",
+ "id": "1798045375",
+ "exit": 0,
+ "seconds": 53,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/coils-v1.jpg"
+ ]
+}
