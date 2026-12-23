@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-ee3-all-wh-8d070",
+ "id": "1798043447",
+ "exit": 0,
+ "seconds": 250,
+ "files": [
+  "design/blender/people/out/tops-ee3.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
