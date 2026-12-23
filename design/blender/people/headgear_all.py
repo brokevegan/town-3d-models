@@ -790,9 +790,9 @@ def above(B, q, m, gap, low=4.35, it=7, most=.080):
             for p, n in L:      # the nearest place of the scarf, measured straight away from the scarf; beside its hem nothing is moved
                 h = t.find_nearest(Vector(p), .09)
                 if h[0] is None: continue
-                a, d = np.array(h[0]), np.array(h[1]); d = d if np.dot(d, n) >= 0 else -d; k = float(np.dot(a - p, d))
-                if k >= gap or abs(k) < .75 * h[3] and h[3] > .004: continue
-                x = min(gap - k, .04)
+                a, d = np.array(h[0]), np.array(h[1]); d = d if np.dot(d, n) >= 0 else -d; k = float(np.dot(a - p, d)); g = gap + .015 * smooth(.28, .42, abs(p[0]))      # more room on the shoulders: they rise when the arms swing
+                if k >= g or abs(k) < .75 * h[3] and h[3] > .004: continue
+                x = min(g - k, .04)
                 for i in TR[h[2]]:
                     if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = d * x
         if not D: break
