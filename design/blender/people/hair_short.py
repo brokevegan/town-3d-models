@@ -191,7 +191,7 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, a clean hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .007 + (.006 + .007 * smooth(2.5, 3.0, abs(t))) * smooth(1.70, 2.10, ph), round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
+    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .007 + (.006 + .007 * smooth(2.5, 3.0, abs(t))) * smooth(1.70, 2.10, ph), round_=.16, tone=.90, kind="short", n=((8, 8, 5, 5, 9), (4, 7, 5, 4, 6), None, None)[H.q], rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
 
 @cut("fade", seed=7)
 def fade(H):
@@ -413,7 +413,7 @@ def perm(H):
     r = H.r; ln = hairline(burn=.30, ear=.28, back=.08); H.meta["noears"] = 1; eg = egg(H, .378, .430, .438, .470, .030); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: .012 * math.sin(6 * t) * math.sin(7 * ph) * smooth(2.2, 1.6, ph)
     shell(H, ln, lambda t, ph: eg(t, ph) * .92 * lerp(1, .30, smooth(1.85, 2.35, ph)) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, None, None)[H.q], rows=(6, 5, 4, 3)[H.q])
     if far:      # from far the curls are soft lumps, each with its own light
-        for t, y, ph in scatter(H, (16, 9)[H.q - 2], lambda t, y, ph: y > max(ln(t) + .06, .34) and ph < 1.95, 21): a = r.uniform(0, 6.3); lock(H, stream(H, (t, y), lambda u, k: V3(math.cos(a), math.sin(a), math.cos(2 * a)), (.19, .26)[H.q - 2], curve(-.020, .030, .030, -.020), 6), (.18, .25)[H.q - 2], .060, curve(.45, 1, 1, .45), "wavy", r.uniform(.84, 1.12), n=8, stand=.0)
+        for t, y, ph in scatter(H, (16, 8)[H.q - 2], lambda t, y, ph: y > max(ln(t) + .06, .34) and ph < 1.95, 21): a = r.uniform(0, 6.3); lock(H, stream(H, (t, y), lambda u, k: V3(math.cos(a), math.sin(a), math.cos(2 * a)), (.19, .26)[H.q - 2], curve(-.020, .030, .030, -.020), 6), (.18, .25)[H.q - 2], .060, curve(.45, 1, 1, .45), "wavy", r.uniform(.84, 1.12), n=8, stand=.0, point=False)
         return
     for t, y, ph in scatter(H, (62, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .02, .30) and ph < 2.05, 21):      # every curl is a small shell: wide outside, narrow where it rolls in, so its inner side never crosses itself
         lock(H, curl(H, (t, y), .084 * f * r.uniform(.88, 1.1), 1.12, r.uniform(0, 6.3), (-.014, .026, .044, .046), 11, 1 if r.random() < .5 else -1), .100 * f, .046, curve(.22, .80, 1, .84, .55, .20), "wavy", r.uniform(.94, 1.06), n=9, stand=.30, v=(.1, .6), tilt=1.0)
@@ -482,10 +482,10 @@ def look(cells, path, w=330, h=360, cols=6, B=None, fov=20):
     X = lambda p: (p[0], -p[2], p[1]); made, bodies, info, capes = {}, {}, {}, {}; M0 = B.as_mesh(); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "forearmB", "hand", "thighA", "thighB", "shinA", "shinB", "foot")
     def body(who):
         if who not in bodies:
-            mix, face, col = FOLK[who]; V = B.shaped(M0.v, M0.w, mix, face); keep = [i for i, z in enumerate(B.zone) if z in ("head", "neck", "collar")]; me = bpy.data.meshes.new(who); me.from_pydata([X(p) for p in V], [], [list(M0.f[i]) for i in keep]); ob = bpy.data.objects.new(who, me); bpy.context.collection.objects.link(ob)
+            mix, face, col = FOLK[who]; V = B.shaped(M0.v, M0.w, mix, face); keep = [i for i, z in enumerate(B.zone) if z in ("head", "neck") or z == "collar" and B.C[i][1] > 4.93]; me = bpy.data.meshes.new(who); me.from_pydata([X(p) for p in V], [], [list(M0.f[i]) for i in keep]); ob = bpy.data.objects.new(who, me); bpy.context.collection.objects.link(ob)
             for n, c in (("skin", col), ("suit", (.10, .16, .30)), ("eye", (.10, .07, .05))): me.materials.append(mat(who + n, c, None))
             for i, p in zip(keep, me.polygons): p.use_smooth = True; p.material_index = 1 if B.zone[i] in SUIT else 2 if B.slot and all(B.slot[j] != "skin" for j in M0.f[i]) else 0
-            z0 = np.mean([p[2] for p, w in zip(M0.v, M0.w) if w[BI["neck"]] > .5]); ring_ = [(5.03, .20, .20), (4.97, .29, .27), (4.86, .50, .35), (4.72, .72, .43), (4.50, .86, .52), (4.10, .97, .64), (3.40, 1.10, .80), (2.60, 1.22, .92)]; C = [V3(math.sin(2 * pi * i / 40) * a, y, z0 + math.cos(2 * pi * i / 40) * b) for y, a, b in ring_ for i in range(40)]      # a hairdresser's cape hides the body: only the head matters here
+            z0 = np.mean([p[2] for p, w in zip(M0.v, M0.w) if w[BI["neck"]] > .5]); ring_ = [(5.05, .21, .21), (4.98, .34, .32), (4.87, .58, .42), (4.72, .78, .50), (4.50, .89, .56), (4.10, .97, .64), (3.40, 1.10, .80), (2.60, 1.22, .92)]; C = [V3(math.sin(2 * pi * i / 40) * a, y, z0 + math.cos(2 * pi * i / 40) * b) for y, a, b in ring_ for i in range(40)]      # a hairdresser's cape hides the body: only the head matters here
             C = B.shaped(C, [W(chest=1)] * len(C), mix); cm = bpy.data.meshes.new(who + "cape"); cm.from_pydata([X(p) for p in C], [], [[k * 40 + i, k * 40 + (i + 1) % 40, k * 40 + 40 + (i + 1) % 40, k * 40 + 40 + i] for k in range(len(ring_) - 1) for i in range(40)]); cm.materials.append(me.materials[1]); [setattr(p, "use_smooth", True) for p in cm.polygons]; co_ = bpy.data.objects.new(who + "cape", cm); bpy.context.collection.objects.link(co_); capes[who] = co_
             bodies[who] = ob
         return bodies[who]
