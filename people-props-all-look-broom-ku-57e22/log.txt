@@ -1,0 +1,15 @@
+broom triangles 934  uncut 942 points 1026 colours 4 size cm [ 36.  147.4   8.9]
+kuerbis triangles 869  uncut 952 points 592 colours 4 size cm [29.8 23.5 29.4]
+brezel triangles 276482 TOO MANY uncut 281130 points 140935 colours 8 size cm [28.6 17.9 28.5]
+erdbeerkuchen triangles 1497  uncut 1576 points 1371 colours 6 size cm [32.2 10.5 32. ]
+beerenkuchen triangles 1441  uncut 1734 points 1086 colours 11 size cm [32.2  9.5 32. ]
+tray triangles 1577 TOO MANY uncut 1665 points 1311 colours 6 size cm [47.5  7.2 29.6]
+kaesespaetzle triangles 1489  uncut 1694 points 1996 colours 8 size cm [26.1  8.4 18.9]
+krautsalat triangles 1473  uncut 1602 points 1842 colours 9 size cm [18.4 10.5 18.4]
+kaffee triangles 577  uncut 593 points 499 colours 6 size cm [18.9  8.8 18.9]
+broetchen triangles 275638 TOO MANY uncut 281370 points 139978 colours 9 size cm [29.6 17.7 29.4]
+02:00.580  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/critic-7.jpg'
+picture design/blender/people/out/critic-7.jpg
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
