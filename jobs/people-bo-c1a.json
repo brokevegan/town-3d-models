@@ -1,0 +1,9 @@
+{
+ "id": "1798016554",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "check",
+  "all",
+  "pose=idle,sit,walk@.05,walk@.3,walk@.55,walk@.8,run@.1,run@.35,run@.6,run@.85"
+ ]
+}
