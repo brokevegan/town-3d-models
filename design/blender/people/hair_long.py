@@ -197,16 +197,16 @@ class Long(Hair):
         V = {i: s.m.v[i] for i in s.inner}; super().clear(least)
         for i, p in V.items(): s.m.v[i] = p
     # ---------- laying hair on a flow
-    def sheet(s, F, A, rows, d=-.010, end=1.0, v0=0.0, tone=.92, reg="under", kind="straight", wt=None, edge=0.0, uv=(.41, .70), slot="hair", inside=False, cover=True, rim=.25, last=None):
-        """The closed surface. A: which guides; rows: how many; d: height over the flow (number or f(v)); edge: its open sides are rolled in by this much."""
+    def sheet(s, F, A, rows, d=-.010, end=1.0, v0=0.0, tone=.92, reg="under", kind="straight", wt=None, edge=0.0, uv=(.41, .70), slot="hair", inside=False, cover=True, rim=.25, last=None, puff=0.0, jag=0.0):
+        """The closed surface. A: which guides; rows: how many; d: height over the flow (number or f(v)); edge: its open sides are rolled in by this much; puff: height at the parting; jag: how unevenly the ends are cut."""
         fd = d if callable(d) else (lambda v: d); a, b = s._strip(kind); a, b = lerp(a, b, .27), lerp(a, b, .73); V = F.steps(rows, v0, end); I = []; A = list(A); cols = [(x, 0) for x in A]
         if edge: cols = [(A[0], 1)] + cols + [(A[-1], -1)]
         for i, (x, e) in enumerate(cols):
-            col = []
+            col = []; near = i in (0, 1, len(cols) - 2, len(cols) - 1) or any(x in (c, c + 1) for c in F.cut); cut_ = 1 - jag * (1.15 if near else (0, .75, .3, 1, .5)[i % 5])
             for v in V:
-                p, n = F.at(x, v); o = p; d_ = fd(v)
+                v = v * lerp(1, cut_, smooth(.45, .9, v)); p, n = F.at(x, v); o = p; d_ = fd(v)
                 if e: p2, _ = F.at(x + e * .6, v); sd = unit(p2 - p) if np.linalg.norm(p2 - p) > 1e-4 else V3(0, 0, 0); k = smooth(0, .12, v); p = p + sd * edge * .30 * k; d_ = lerp(d_, d_ - edge, k); n = unit(n * .2 - sd)
-                if v < .001 and F.root[min(int(round(x)), F.n - 1)] > .3: p = p - unit(F.at(x, .06)[0] - p) * (.008, .010, .012, .014)[s.q] + n * ((0, 0, .016, .020)[s.q] if 0 < x < F.n - 1 else 0)
+                if v < .001 and F.root[min(int(round(x)), F.n - 1)] > .3: p = p - unit(F.at(x, .06)[0] - p) * (.008, .010, .012, .014)[s.q] + n * (puff if 0 < x < F.n - 1 else 0)
                 col.append(s.pt(p + n * d_ if not e else p + F.at(x, v)[1] * d_, -n if inside else n, wt, o))
             I.append(col); s.inner += col if inside else []; s.hung |= set(col) if s.loose and F.G[min(int(round(x)), F.n - 1), -1, 1] < CHIN - .04 else set()
         n = len(cols)
@@ -238,6 +238,7 @@ class Long(Hair):
     def lock(s, F_, a, v0, v1, w, lift=(0, .016, .012), lean=0.0, rows=8, wave=None, h=.23, tone=None, shape=(.45, 1, .92, .55), far=False, **k):
         """A lock on a flow, from height v0 to v1 (over 1: longer than the sheet) at guide a. lean: how many guides it drifts to the side; wave(r) -> (sideways, off the head)."""
         if s.q > 1 and not far: return
+        if s.q == 1 and v0 < .5: lift, h = [lift[0]] + [z + .006 for z in lift[1:]], h * .78
         a, lean = F_.keep(a, lean); k.setdefault("calm", 1.0 if v0 > .12 or k.get("root") else .22)
         n = max(4, int(rows * .82 + .5)) if s.q == 0 else max(4, int(rows * .5 + .5)); C, N, on = [], [], []; V = F_.steps(n, v0, v1, a)
         for i in range(n): r = (V[i] - v0) / (v1 - v0); p, nn = F_.at(a + lean * smooth(0, 1, r), V[i]); on.append(p); C.append(p + nn * float(np.interp(r, np.linspace(0, 1, len(lift)), lift))); N.append(nn)
@@ -296,9 +297,9 @@ class Long(Hair):
             for c in slit if q else (): L = {x for x in L if x in (0, n - 1, 2 * n - 2) or min(abs(x - c), abs(x - c - 1)) > 1} | {c, c + 1}
             return sorted(L)
         F_ = Flow(G1, s.out); F_.cut = slit; s.wide = float(np.mean([next((j for j in range(M) if g[j][1] < CHIN + .02), M) for g in G])) / M; s.comb = comb; return s.lie(F_, root=.4)
-    def body(s, F_, rows=(11, 7, 7, 4), edge=.045, tone=.92, lining=None, kind="straight", **k):
+    def body(s, F_, rows=(11, 7, 7, 4), edge=.045, tone=.92, lining=None, kind="straight", jag=.09, **k):
         """The closed surface of hair that hangs: comb columns, front edges rolled in, the slit of the parting closed. lining: from which height on the inside is dark."""
-        q = s.q; A = s.comb(q); h = s.wide; I = s.sheet(F_, A, rows[q], d=(lambda v: lerp(-.002, -.016, smooth(.22, .42, v)), lambda v: lerp(-.002, -.016, smooth(.22, .42, v)), lambda v: lerp(.012, .036, smooth(h - .1, h + .1, v)), lambda v: lerp(.016, .066, smooth(h - .1, h + .1, v)))[q], tone=tone, edge=edge, kind=kind, **k)
+        q = s.q; A = s.comb(q); h = s.wide; I = s.sheet(F_, A, rows[q], d=(lambda v: lerp(-.002, -.016, smooth(.22, .42, v)), lambda v: lerp(-.002, -.016, smooth(.22, .42, v)), lambda v: lerp(.012, .036, smooth(h - .1, h + .1, v)), lambda v: lerp(.016, .066, smooth(h - .1, h + .1, v)))[q], tone=tone, edge=edge, kind=kind, puff=(0, 0, .016, .020)[q], jag=jag if q < 2 else 0, **k)
         for j in range((len(I) - 1) // 2 if q < 3 else 0):      # a strip under the parting: no skin and no hole between the halves
             a_, b_, c_, d_ = I[j][0], I[j + 1][0], I[-2 - j][0], I[-1 - j][0]; f = [a_, b_, d_] if b_ == c_ else [a_, b_, c_, d_]; s._face(f, [(.5, .42), (.5, .44), (.5, .44), (.5, .42)][:len(f)], "hair", tone * .9, "body")
         if lining is not None and q < 2: s.sheet(F_, A[1:-1:2] if q == 0 else A[1:-1], 6 if q == 0 else 5, d=-.105, v0=lining + .10, end=max(lining + .22, min(.94, h + .10)), tone=.55, inside=True, reg="body")
@@ -337,7 +338,7 @@ class Long(Hair):
                 for i in range(M): x = i * e; j = min(int(x), M - 2); q = sl(unit(lerp(a[j], a[j + 1], x - j)), unit(lerp(b[j], b[j + 1], x - j)), c); L.append(q)
                 for i, q in enumerate(L):
                     r = i / (M - 1); q = unit(q - V3(0, sag[i_] * math.sin(pi * min(1, r / .45)) * (1 - smooth(0, .30, k)) * (r < .45), 0)); t, ph = tp_of(q); y = (B.SC[1] + math.cos(ph) * B.radius(t, ph) - CHIN) / CROWN
-                    if i and 1.12 < abs(t) < 2.3 and y < ln(t) + .03: ph = B.ph_of(t, ln(t) + .03 * smooth(0, .3, r))
+                    if i and 1.12 < abs(t) < (3.2 if whole else 2.3) and y < ln(t) + .03: ph = B.ph_of(t, ln(t) + .03 * smooth(0, .3, r))
                     s_ = r * full; rt = lerp(.034 if whole else lerp(.006, .020, smooth(0, .10, k)), vol(t, ph) * (.6 if whole else .85), smooth(.28, .60, k) * (smooth(1.0, .85, k) if whole else 1)); P.append(B.at_ph(t, ph, lerp(rt, vol(t, ph), smooth(0, .11, s_)) + bump[i_] * smooth(0, .05, s_) * smooth(.30, .10, s_) * (1 - smooth(.25, .75, k)) + up_ * smooth(.8, 1, r) ** 2))
                 G[sd].append(even(P, M))
         s.half = 0; s.wide = 9; out = lambda p: unit(p - B.SC)
@@ -456,14 +457,14 @@ def curtain(H, F_, plan, sides=(1, -1), bow=.030):
     for sd in sides:
         for i, (a, v0, v1, w, up_, b) in enumerate(plan if H.q == 0 else plan[::2]):
             g = lambda r, b=b, sd=sd: (-sd * bow * b * (math.sin(pi * min(1, r / .42)) * smooth(0, .10, r) - 1.1 * smooth(.45, .75, r) * smooth(1.0, .80, r) + .9 * smooth(.82, 1, r)), 0)
-            H.lock(F_, a if sd > 0 else F_.n - 1 - a, v0, v1, w * (1 if H.q == 0 else 1.45), (.002, up_, up_ * .9, up_ * .8, .010), rows=13, wave=g, shape=(.70, 1, 1, .85, .50), h=.24, tone=1.0 + .03 * (i % 2), calm=.45)
+            H.lock(F_, a if sd > 0 else F_.n - 1 - a, v0, v1, w * (1 if H.q == 0 else 1.45), (.002, up_, up_ * .9, up_ * .8, .010), rows=13, wave=g, shape=(.70, 1, 1, .74, .30), h=.24, tone=1.0 + .03 * (i % 2), calm=.45)
 def long_front(sd, y, f=curve((-1.0, .46), (-.6, .54), (-.3, .74), (0, .96), (.2, 1.03), (.4, 1.02), (.6, .96), (.8, .90))): return f(y)
 def long_end(front=-.92, back=-1.02, side=.10): return lambda sd, g: lerp(front, back, smooth(.5, 1, g)) + side * gauss(g - LONG[0], .16)      # the strands next to the slit over the shoulder are a little shorter
 
 @look("shoulder")
 def shoulder(H, q):
     """To the shoulders, parted at the side, full, the ends just touch the shoulders and turn a little."""
-    H.meta["noears"] = 1; end = lambda sd, g: lerp(lerp(-.15, -.09, smooth(.08, .40, g)), -.19, smooth(.45, .72, g)); fr = curve((-.4, .92), (-.1, .98), (.15, 1.04), (.35, 1.04), (.55, .98), (.8, .90))
+    H.meta["noears"] = 1; end = lambda sd, g: lerp(lerp(-.15, -.08, smooth(.08, .40, g)), -.13, smooth(.45, .72, g)); fr = curve((-.4, .92), (-.1, .98), (.15, 1.04), (.35, 1.04), (.55, .98), (.8, .90))
     F_ = H.down(end, low_front(H, crowned(.082, .074, .026, .078)), lambda sd, y: fr(y), part=.34, t0=(1.0, .94), y1=(.50, .46), sag=(-.02, .03), bump=(.016, .034), body=.095, flare=.012, curl=-.014, close=.30); H.body(F_, rows=(11, 7, 8, 5), lining=.60, end=.95 if q < 2 else 1.0)
     layers(H, F_, [(13, (.26, .38), (.95, 1.04), .175, (-.004, .012, .010), .93, dict(rows=8, phase=.2, shape=(.45, 1, .95, .6))), (18, (0, .02), (.90, 1.06), .150, (-.004, .016, .017, .020), 1.0, dict(rows=11, shape=(.85, 1, .95, .55))), (8, (.02, .06), (.62, .84), .120, (-.004, .017, .024, .026), 1.04, dict(rows=9, phase=.35, side=(.08, .92), shape=(.6, 1, .9, .5)))]); curtain(H, F_, [(.3, .0, .74, .150, .034, 1.0), (1.5, .01, .90, .160, .038, .8), (2.9, .01, .80, .140, .036, .5)])
 
@@ -478,13 +479,13 @@ def wavy(H, q):
 @look("long")
 def long_(H, q):
     """Long and smooth, parted in the middle, over chest and back."""
-    H.meta["noears"] = 1; F_ = H.down(long_end(-.86, -1.12), low_front(H, crowned(.078, .070, .028, .070)), long_front, part=0, t0=(.98, .98), y1=(.50, .46), sag=(-.01, -.01), bump=(.026, .026), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(13, 8, 10, 6), lining=.42, end=.88 if q < 2 else 1.0)
+    H.meta["noears"] = 1; F_ = H.down(long_end(-.86, -1.12), low_front(H, crowned(.078, .070, .028, .070)), long_front, part=0, t0=(.98, .98), y1=(.50, .46), sag=(-.01, -.01), bump=(.026, .026), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(13, 8, 10, 6), lining=.42, end=.93 if q < 2 else 1.0)
     layers(H, F_, [(12, (.26, .38), (.95, 1.05), .170, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2, shape=(.45, 1, .85, .40))), (18, (0, .02), (.84, 1.02), .150, (-.004, .016, .015, .016), 1.0, dict(rows=13, lean=.3, shape=(.85, 1, .90, .40))), (5, (.02, .06), (.45, .72), .110, (-.004, .016, .020, .018), 1.04, dict(rows=9, phase=.4, side=(.10, .90), lean=.3, shape=(.6, 1, .9, .5)))]); curtain(H, F_, [(.3, .0, .56, .150, .032, 1.0), (1.6, .01, .74, .150, .034, .7)])
 
 @look("longbangs")
 def longbangs(H, q):
     """Long smooth hair with a thick fringe down to the brows, cut straight at the ends."""
-    H.meta["noears"] = 1; F_ = H.down(long_end(-.80, -.86, .0), crowned(.076, .070, .026, .070), lambda sd, y: long_front(sd, y) - .02, part=0, t0=(1.0, 1.0), y1=(.54, .48), sag=(0, 0), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(13, 8, 10, 6), lining=.42, end=.995)
+    H.meta["noears"] = 1; F_ = H.down(long_end(-.80, -.86, .0), crowned(.076, .070, .026, .070), lambda sd, y: long_front(sd, y) - .02, part=0, t0=(1.0, 1.0), y1=(.54, .48), sag=(0, 0), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(13, 8, 10, 6), lining=.42, end=.995, jag=0)
     layers(H, F_, [(11, (.26, .38), (.994, 1.004), .180, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2, shape=(.45, 1, 1, 1), tip=False)), (17, (0, .02), (.99, 1.0), .150, (-.004, .016, .015, .014), 1.0, dict(rows=13, lean=.3, shape=(.85, 1, 1, .95), tip=False))])
     B_ = H.fringe(.98, lambda t: lerp(.628, .46, smooth(.45, 1.0, abs(t))), back=.60, squeeze=.60, off=.040, lift=.016).sunk(.050, .16, root=.045); bangs(H, B_, 14, .140, v1=(.93, 1.03))
 
@@ -494,7 +495,7 @@ def sweptlong(H, q):
     ear = lambda t, ph: .050 * gauss(wrap(t) - 1.55, .55) * gauss(ph - 1.62, .55); v = low_front(H, crowned(.086, .040, .026, .046)); vol = lambda t, ph: v(t, ph) + ear(t, ph) + .012 * smooth(0, 1.2, math.sin(t) * ph)
     left, right = curve((-1.0, .46), (-.6, .54), (-.3, .74), (0, .94), (.2, 1.00), (.4, .96), (.6, .86), (.8, .80)), curve((-1.0, 2.6), (-.4, 2.45), (0, 2.25), (.2, 2.16), (.36, 2.10), (.50, 1.90), (.62, 1.40), (.8, 1.2))
     end = lambda sd, g: lerp(-.95, -.78, smooth(.5, 1, g)) + .08 * gauss(g - LONG[0], .14) if sd > 0 else lerp(-.45, -.78, smooth(0, .8, g)); turn = lambda sd, g, y: smooth(.15, -.75, y) * (.62 * (1 - .5 * (1 - g)) if sd < 0 else -.50 * smooth(.45, 1, g))
-    F_ = H.down(end, vol, lambda sd, y: left(y) if sd > 0 else right(y), part=-.52, t0=(.86, 1.22), y1=(.56, .48), sag=(.045, 0), bump=(.046, .010), split=(.34, .17, .60), cut=(1, 0), close=.40, M=36, turn=turn); H.body(F_, rows=(13, 8, 10, 6), lining=.42, end=.89 if q < 2 else 1.0)
+    F_ = H.down(end, vol, lambda sd, y: left(y) if sd > 0 else right(y), part=-.52, t0=(.86, 1.22), y1=(.56, .48), sag=(.045, 0), bump=(.046, .010), split=(.34, .17, .60), cut=(1, 0), close=.40, M=36, turn=turn); H.body(F_, rows=(13, 8, 10, 6), lining=.42, end=.94 if q < 2 else 1.0)
     layers(H, F_, [(11, (.26, .38), (.98, 1.05), .180, (-.004, .011, .010), .94, dict(rows=10, phase=.2, lean=.3)), (18, (0, .02), (.88, 1.03), .150, (-.004, .016, .015, .018), 1.0, dict(rows=13, lean=.4, shape=(.85, 1, .95, .55))), (5, (.02, .06), (.50, .75), .115, (-.004, .016, .020, .018), 1.04, dict(rows=9, phase=.4, side=(.06, .60), lean=.4, shape=(.6, 1, .9, .5)))]); curtain(H, F_, [(.4, .0, .60, .170, .036, 1.2), (2.0, .01, .78, .160, .038, .8)], sides=(1,))
 
 @look("longcurly")
@@ -505,16 +506,18 @@ def longcurly(H, q):
     if q > 1: return
     layers(H, W_, [(17, (0, .02), (.36, .54), .155, (-.004, .018, .024), .98, dict(rows=8, kind="wavy", shape=(.85, 1, .95, .5)))])
     C_ = F_.waved(.045, .014, 1.7, lambda i: i * 2.1, .45)
-    for n, v0, v1, R, pt, lf, tn in ((9, (.44, .56), (.96, 1.08), .092, .235, .006, .93), (9, (.16, .28), (.76, 1.0), .092, .235, .024, 1.0), (7, (.09, .18), (.46, .68), .082, .215, .032, 1.05)):
+    for n, v0, v1, R, pt, lf, tn in ((8, (.44, .56), (.96, 1.08), .092, .235, .006, .93), (8, (.16, .28), (.76, 1.0), .092, .235, .024, 1.0), (6, (.09, .18), (.46, .68), .082, .215, .032, 1.05)):
         n = n if q == 0 else n * 3 // 5; k = 1 if q == 0 else 1.22
         for i, a in enumerate(F_.spread(n, .7, .01, .99)): H.ringlet(C_, a + H.r.uniform(-.25, .25), H.r.uniform(*v0), H.r.uniform(*v1), R * k * H.r.uniform(.80, 1.18), pt * k * H.r.uniform(.88, 1.12), lf, lean=H.r.uniform(-1.6, 1.6), hand=H.r.choice((-1, 1)), phase=H.r.uniform(0, 1), tone=tn)
+    for sd in (1, -1):      # curls beside the face
+        for a, v0, v1, R in ((.35, .20, .74, .064), (1.7, .13, .92, .078)) if q == 0 else ((.8, .16, .90, .088),): H.ringlet(C_, a if sd > 0 else F_.n - 1 - a, v0, v1, R, .19 if q == 0 else .25, .026, lean=.5 * sd, hand=sd, phase=.3 * a, tone=1.03)
 
 @look("halfup")
 def halfup(H, q):
     """Long hair, the upper half pulled back into a small bun."""
-    H.meta["noears"] = 1; v = crowned(.046, .056, .018, .066); F_ = H.down(long_end(-.80, -.94), v, long_front, part=0, behind=.30, t0=(1.04, 1.04), y1=(.60, .48), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(11, 7, 9, 5), lining=.42, end=.89 if q < 2 else 1.0)
-    layers(H, F_, [(10, (.26, .40), (.98, 1.05), .180, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2)), (16, (.10, .18), (.90, 1.03), .150, (-.004, .015, .014), 1.0, dict(rows=11, lean=.3))])
-    T_ = H.gather((pi, .66), lambda t, ph: v(t, ph) + lerp(.030, .012, smooth(.45, 1.0, abs(math.sin(t) * math.sin(ph)) * 1.3)), ts=[1.0, .84, .68, .52, .36, .18, 0, -.18, -.36, -.52, -.68, -.84, -1.0], up_=.006, cut=.05); T_ = T_.sunk(.040 if q < 2 else .034, .24); H.sheet(T_, [0, 3, 6, 9, 12] if q == 3 else [0, 2, 4, 6, 8, 10, 12] if q else range(13), (9, 5, 5, 3)[q], d=(-.002, -.002, .022, .026)[q]); combed(H, T_, 19, .115, w1=.6); fringe_line(H, T_, 12)
+    H.meta["noears"] = 1; v = crowned(.046, .056, .018, .066); F_ = H.down(long_end(-.80, -.94), v, long_front, part=0, behind=.30, t0=(1.04, 1.04), y1=(.60, .48), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(11, 7, 9, 5), lining=.42, end=.94 if q < 2 else 1.0)
+    layers(H, F_, [(10, (.26, .40), (.98, 1.05), .180, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2)), (16, (.24, .32), (.90, 1.03), .150, (-.014, .013, .014), 1.0, dict(rows=11, lean=.3))])
+    T_ = H.gather((pi, .66), lambda t, ph: v(t, ph) + lerp(.036, .026, smooth(.45, 1.0, abs(math.sin(t) * math.sin(ph)) * 1.3)), ts=[1.0, .84, .68, .52, .36, .18, 0, -.18, -.36, -.52, -.68, -.84, -1.0], up_=.006, cut=.05); T_ = T_.sunk(.040 if q < 2 else .034, .24); H.sheet(T_, [0, 3, 6, 9, 12] if q == 3 else [0, 2, 4, 6, 8, 10, 12] if q else range(13), (9, 5, 5, 3)[q], d=(-.002, -.002, .022, .026)[q]); combed(H, T_, 19, .115, w1=.6); fringe_line(H, T_, 12)
     ax = dr(pi, .62); H.knob(H.B.at_ph(pi, .62, H.top + .046), ax, .138, tall=.82)
 def stray(H, F_, n, w=.036, out=.020, sides=(1, -1)):
     """Fine locks that lie along the front edges of a flow and leave it here and there, so that the edge is not a rim."""
@@ -558,14 +561,14 @@ taper = lambda R, a=.45, tip=.36, full=.34: (lambda v: R * float(np.interp(v, (0
 def pony(H, q):
     """A full tail at the middle of the back of the head, loose locks beside the face."""
     H.ln = uneven(hairline(burn=.50), p=2.8); B = H.B; to = (pi, 1.12); F_ = H.gather(to, pulled(.050, .034, .016), up_=.020, cut=.045); H.crown(F_, v0=.03); combed(H, F_, fine=14)
-    P = fall(H, B.at_ph(*to, H.top - .015), dr(pi, 1.25), .15, -.52, clear=.14, sway=.10); T_ = H.tail(P, taper(.158, .32, full=.42), flat=.72); w = H.swing(T_); H.bundle(T_, 20, .120, wt=w, ends=(.76, 1.12), lrows=12, rows=(13, 8, 7, 4), lift=(-.004, .012, .024)); H.band(B.at_ph(*to, H.top + .008), dr(pi, 1.18), .052, .019)
+    P = fall(H, B.at_ph(*to, H.top - .015), dr(pi, 1.25), .15, -.52, clear=.14, sway=.10); T_ = H.tail(P, taper(.158, .32 if q < 3 else .60, tip=.36 if q < 2 else .14, full=.42), flat=.72); w = H.swing(T_); H.bundle(T_, 20, .120, wt=w, ends=(.76, 1.12), lrows=12, rows=(13, 8, 7, 4), lift=(-.004, .012, .024)); H.band(B.at_ph(*to, H.top + .008), dr(pi, 1.18), .052, .019)
     for sd, z in ((1, 0), (-1, .04)): wisps(H, [[(sd * .52, .80, .020), (sd * .78, .70, .050), (sd * .98, .56, .048), (sd * 1.04, .38, .042), (sd * .98, .20 - z, .030)], [(sd * .75, .755, .015), (sd * .95, .62, .040), (sd * 1.08, .44, .040), (sd * 1.10, .30 + z, .032)]], .070, rows=8)
 
 @look("highpony")
 def highpony(H, q):
     """Pulled up tightly to a long tail that starts high at the crown."""
     H.ln = uneven(hairline(burn=.50), p=5.6); B = H.B; to = (pi, .62); F_ = H.gather(to, pulled(.036, .028, .006), up_=.040, cut=.045); H.crown(F_, v0=.03); combed(H, F_, 38, .098, fine=14)
-    ax = dr(pi, .60); P = fall(H, B.at_ph(*to, H.top - .01), ax, .235, -.46, clear=.15, rise=.015, sway=-.12, ess=.045); T_ = H.tail(P, taper(.158, .31, full=.40), flat=.72); w = H.swing(T_); H.bundle(T_, 20, .120, wt=w, reg="updo", ends=(.76, 1.10), lrows=13, rows=(15, 9, 7, 5), lift=(-.004, .012, .024)); H.band(B.at_ph(*to, H.top + .012), ax, .054, .024, reg="updo")
+    ax = dr(pi, .60); P = fall(H, B.at_ph(*to, H.top - .01), ax, .235, -.46, clear=.15, rise=.015, sway=-.12, ess=.045); T_ = H.tail(P, taper(.158, .31 if q < 3 else .55, tip=.36 if q < 2 else .14, full=.40), flat=.72); w = H.swing(T_); H.bundle(T_, 20, .120, wt=w, reg="updo", ends=(.76, 1.10), lrows=13, rows=(15, 9, 7, 5), lift=(-.004, .012, .024)); H.band(B.at_ph(*to, H.top + .012), ax, .054, .024, reg="updo")
     wisps(H, [[(.62, .775, .012), (.86, .68, .045), (1.02, .52, .042), (1.02, .36, .030)], [(-.66, .77, .012), (-.88, .67, .04), (-1.03, .50, .040), (-1.0, .32, .030)]], .045, rows=7)
 
 @look("bun")
@@ -641,10 +644,10 @@ def drape(H, sd, at, end, w, turn=((.06, 1.86), (-.06, 1.46), (-.18, 1.10), (-.3
 def braids(H, q):
     """Parted in the middle from the forehead to the nape, two braids over the shoulders."""
     H.ln = hairline(burn=.46); B = H.B; G_ = (2.08, .16)
-    for sd in (1, -1):      # the nape is combed sideways to the braids
-        N_ = H.gather((sd * G_[0], B.ph_of(sd * G_[0], G_[1])), pulled(.034, .030, 0), root=.004, ts=[sd * t for t in (2.02, 2.16, 2.34, 2.56, 2.84, 3.14)], up_=0, low=True); H.sheet(N_, range(0, 6, (1, 1, 1, 5)[q]), (5, 4, 3, 2)[q], d=(.000, .000, .006, .010)[q], v0=.0); combed(H, N_, 6, .10, rows=6)
-    for sd, F_ in H.parted(0, {s_: [(s_ * .82, .67), (s_ * 1.42, .69), (s_ * 1.92, .52), (s_ * G_[0], G_[1])] for s_ in (1, -1)}, low_front(H, pulled(.064, .050, .020)), sag=(.018, .018), bump=(.020, .020), whole=True, nape_=.045).items():
-        F_ = H.edged(F_, 1, .030, .16, both=(1, 0), late=.35); stray(H, F_, 6 if q == 0 else 1, sides=(1,), out=.020 * sd)
+    for sd in (1, -1) if q == 0 else ():      # the nape is combed sideways to the braids
+        N_ = H.gather((sd * G_[0], B.ph_of(sd * G_[0], G_[1])), pulled(.034, .030, 0), root=.004, ts=[sd * t for t in (2.02, 2.16, 2.34, 2.56, 2.84, 3.14)], up_=0, low=True); H.sheet(N_, range(6), 5, d=.0, v0=.0); combed(H, N_, 6, .10, rows=6)
+    for sd, F_ in H.parted(0, {s_: [(s_ * .82, .67), (s_ * 1.42, .69), (s_ * 1.92, .52), (s_ * G_[0], G_[1])] for s_ in (1, -1)}, low_front(H, pulled(.064, .050, .020)), sag=(.018, .018), bump=(.020, .020), whole=True, nape_=.045 if q == 0 else 0).items():
+        F_ = H.edged(F_, 1, .030, .16, both=(1, 0 if q == 0 else .8), late=.35); stray(H, F_, 6 if q == 0 else 1, sides=(1,), out=.020 * sd)
         H.sheet(F_, H.pick[q], (9, 6, 5, 4)[q], d=(-.002, -.002, .008, .012)[q], edge=.035 if q < 3 else 0, last=1); layers(H, F_, [(9, (.0, .03), (.94, 1.0), .150, (-.002, .014, .012, .006), .96, dict(fit=1, side=(0, .93), rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (6, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(fit=1, side=(0, .80), rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))]); drape(H, sd, G_, -.80, .148)
         wisps(H, [[(sd * .84, .70, .022), (sd * 1.02, .54, .046), (sd * 1.05, .36, .040), (sd * .98, .20, .032)]], .055, rows=7)
 
