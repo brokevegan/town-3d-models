@@ -1,0 +1,13 @@
+{
+ "id": "1798027847",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "hem",
+  "skirt+top:longsleeve,leggings+top:longsleeve,shorts+top:tee,skirt+top:blouse,trousers+top:shirt,pleated+top:peter",
+  "who=child,woman",
+  "turn=20,200",
+  "near=hips",
+  "size=1.6"
+ ]
+}
