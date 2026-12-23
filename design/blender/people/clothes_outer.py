@@ -32,7 +32,7 @@ def coat_w(B):
 
 FLOOR = table([(2.95, .098), (3.40, .096), (3.62, .092), (3.76, .082), (4.10, .060), (4.40, .050), (5.0, .044)])      # a tucked shirt falls over the waistband: a jacket has to clear it
 BACK = table([(2.8, .124), (3.1, .110), (3.3, .106), (3.55, .112), (3.75, .098), (4.1, .088), (4.4, .076), (4.65, .070), (4.8, .050)])         # room for a hoodie or a thick sweater under the jacket (`dist` measures it)
-FRONT = table([(2.8, .120), (3.1, .106), (3.3, .100), (3.55, .100), (3.75, .084), (3.95, .072), (4.4, .064), (4.65, .058), (4.8, .050)])
+FRONT = table([(2.8, .120), (3.1, .106), (3.3, .100), (3.55, .100), (3.75, .086), (3.95, .078), (4.2, .080), (4.45, .078), (4.65, .064), (4.8, .050)])
 def along(p): return da(float(np.dot(V3(abs(p[0]), p[1], p[2]) - SH, ARM_DIR)))
 def on_arm(p): return abs(p[0]) > SH[0] and along(p) > .16
 class Shell:
@@ -481,7 +481,7 @@ def armhole(x, up_=0.0, front=.0, low=0.0):
 def waistcoat(B, q):
     """A suit waistcoat: deep V, five buttons, two points in front, four small pockets, smooth back with a strap and buckle."""
     d = bend((3.0, .108), (3.30, .098), (3.62, .092), (4.08, .066), (4.52, .054), (4.72, .052))
-    s = Shell(B, q, rows_(q, 3.0, d, (), (3.50, 3.90)), lambda y: 0 if y < 4.02 else bend((4.02, .006), (4.30, .090), (4.72, .19), (4.95, .21))(y), [(-.055, .066), (-.035, .050)], None, drape=.6, shoulder=armhole(-.15, .0, .07, .03), shape=lambda p, t, y: p - V3(0, (.20 * gauss(abs(t) - .22, .20) - .05 * gauss(abs(t), .09)) * smooth(3.36, 3.0, y), 0), least=(.036, .042, .072, .086), room=-.010)
+    s = Shell(B, q, rows_(q, 3.0, d, (), (3.50, 3.90)), lambda y: 0 if y < 4.02 else bend((4.02, .006), (4.30, .090), (4.72, .19), (4.95, .21))(y), [(-.055, .066), (-.035, .050)], None, drape=.6, shoulder=armhole(-.15, .0, .07, .03), shape=lambda p, t, y: p - V3(0, (.20 * gauss(abs(t) - .22, .20) - .05 * gauss(abs(t), .09)) * smooth(3.36, 3.0, y), 0), least=(.036, .042, .072, .086), room=-.004)
     s.paint(lambda ar, t, y: ("jacket2", 1.0) if abs(t) > 1.62 or (y > 4.7 and abs(t) > 1.35) else None); s.hem(.016, .05, collar=False)
     if q < 2:
         s.line([(.03, y) for y in (4.0, 3.6, 3.14)], .020, .008, tone=.70, n=n4(q, 8, 3)); buttons(s, (3.94, 3.76, 3.58, 3.40, 3.22) if q == 0 else (3.85, 3.5, 3.2), .0, .024, "jacket2", .012)
