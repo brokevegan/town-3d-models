@@ -66,7 +66,7 @@ def f_stein():
 # ---------- surfaces that the model colours ----------
 def i_painted(): b = n2(5, 5, 101, 4); g = fine(102); o = n2(60, 60, 103, 2); return tint("#F4F2EE", .97 + (b - .5) * .05 + (g - .5) * .02), (o - .5) * .00022 + (b - .5) * .0004 + (g - .5) * .00003, .5 + (b - .5) * .2
 def i_timber():
-    late, pores, fib, fleck, slow = oak(105, 24, 2.6); t = (late - .28) * .6 + (fib - .5) * .62 + (slow - .5) * .4; C = tint("#E6D9C4", 1 - t * .32); C = over(C, "#9A7A55", np.clip(pores * .30 + late * .14, 0, .5)); return C, -late * .0003 - pores * .0006 + (fib - .5) * .0003, .5 + late * .1 + pores * .2
+    late, pores, fib, fleck, slow = oak(105, 26, 1.1); t = (late - .28) * .5 + (fib - .5) * .62 + (slow - .5) * .4; C = tint("#E6D9C4", 1 - t * .30); C = over(C, "#9A7A55", np.clip(pores * .30 + late * .10, 0, .5)); return C, -late * .0003 - pores * .0006 + (fib - .5) * .0003, .5 + late * .1 + pores * .2
 def i_metal(): a, b = n2(700, 6, 111, 2, .6), n2(160, 3, 112, 3); m = n2(5, 5, 113, 4); return tint("#ECEBEA", .96 + (a - .5) * .10 + (b - .5) * .06 + (m - .5) * .06), (a - .5) * .00016 + (b - .5) * .0001, .42 + (a - .5) * .2 + (m - .5) * .2
 def i_plaster(): o = n2(86, 86, 121, 3, .6); b = n2(6, 6, 122, 4); g = fine(123); return tint("#F2F0EC", .97 + (o - .5) * .05 + (b - .5) * .05 + (g - .5) * .02), (o - .5) * .0016 + (b - .5) * .0016 + (g - .5) * .0002, .9 + (o - .5) * .1
 def i_pile(): C, H = pile_(131, 52000, .012, .0040, ("#D9D6D1", "#C9C5BF", "#E9E6E2", "#DDD9D3")); return C, H * .34, one
