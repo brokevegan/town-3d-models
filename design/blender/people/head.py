@@ -97,7 +97,7 @@ class Net:
         lip = np.zeros(s.n); lip[s.lipv] = 1; lip[sorted(s.inner)] = 1; hard = lip > 0; nb = [np.array(sorted(s.nb[i])) if i in s.nb else np.array([i]) for i in range(s.n)]
         for _ in range(6): lip = np.maximum(lip * .5 + np.array([lip[j].mean() for j in nb]) * .5, hard * .8)
         k = [i for i in s.nb if .02 < y[i] < .30 and abs(x[i]) < .25 and z[i] > .12 and lip[i] < .05]; f = lambda x, y: np.column_stack([np.ones(len(x)), x * x, x ** 4, y, y * y, x * x * y]); a = np.linalg.lstsq(f(x[k], y[k]), z[k], rcond=None)[0]; g = f(np.clip(x, -.25, .25), np.clip(y, 0, .32)) @ a; h = y - s.mouth_y
-        D[:, 2] -= lip * np.maximum(0, z - g - .006) * .55; D[:, 0] -= x * .10 * lip * (np.abs(x) < .2); D[:, 1] -= h * .14 * lip      # lips
+        D[:, 2] -= lip * np.maximum(0, z - g - .003) * .80; D[:, 0] -= x * .10 * lip * (np.abs(x) < .2); D[:, 1] -= h * .14 * lip      # lips
         Y = X + D; m = np.exp(-((np.abs(x) - .035) / .035) ** 2 - ((y - .250) / .022) ** 2) * (z > .26) * (lip < .3) * sk
         for _ in range(6): A = np.array([Y[j].mean(axis=0) for j in nb]); Y += (A - Y) * (m * .5)[:, None]      # softer nostrils
         return Y - X
@@ -237,7 +237,7 @@ class Smile:
         """How far the edge of the lower lip goes down, from the middle to the corner."""
         i = np.array([i for i in NET.lipv if X0[i, 1] < s.y - .002]); u = np.abs(X0[i, 0]) / s.w; b = np.linspace(0, 1.05, 12); v = [np.median(-M[i[np.abs(u - c) < .09], 1]) if (np.abs(u - c) < .09).any() else 0 for c in b]; return b, np.array(v)
 FACE = Smile()
-LID = {"who:fem": 8, "who:masc": 10, "who:kid": 6, "who:elder": 11, "eyes:round": 5, "eyes:big": 6, "eyes:droopy": 11, "eyes:upturned": 9, "eyes:sleepy": 17, "eyes:narrow": 14, "eyes:monolid": 11, "eyes:hooded": 13, "eyes:lashes": 7, "eyes:wide": 5, "eyes:twinkle": 10, "eyes:deep": 9, "eyes:small": 9, "who:heavy": 9, "who:slim": 9, "who:strong": 9}
+LID = {"who:fem": 8, "who:masc": 10, "who:kid": 6, "who:elder": 11, "eyes:round": 5, "eyes:big": 6, "eyes:droopy": 11, "eyes:upturned": 9, "eyes:sleepy": 17, "eyes:narrow": 14, "eyes:monolid": 11, "eyes:hooded": 13, "eyes:lashes": 7, "eyes:wide": 5, "eyes:twinkle": 10, "eyes:deep": 9, "eyes:small": 9, "who:heavy": 9, "who:slim": 9, "who:strong": 9, "face:thin": 9, "face:wide": 9, "face:heart": 9, "face:long": 9}
 MOVES = {}
 def _lid_near():
     o = {}
