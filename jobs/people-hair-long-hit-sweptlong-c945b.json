@@ -1,0 +1,11 @@
+{
+ "id": "1798031580",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "hit",
+  "sweptlong",
+  "0",
+  "-.14,.18",
+  "0,.64"
+ ]
+}
