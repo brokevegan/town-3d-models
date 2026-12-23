@@ -1,0 +1,23 @@
+{
+ "id": "1797998841",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "worn",
+  "basket",
+  "fishingrod",
+  "saw",
+  "hammer",
+  "brush",
+  "spoon",
+  "notebook",
+  "umbrella",
+  "book",
+  "hut",
+  "lampe",
+  "kaffee",
+  "eisbecher",
+  "weizen",
+  "who=kid,woman,heavy",
+  "turns=-35,60,150"
+ ]
+}

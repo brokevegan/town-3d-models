@@ -1400,7 +1400,7 @@ def place(V, g, G, X, up=0):
     return p + (V - h) @ R.T
 def worn(a):
     """Every thing in the hands of five people, from the front and from behind."""
-    opt, ids = _args(a); Q = People(); clip, t = opt.get("clip", "idle"), float(opt.get("t", 0)); out, lab = Kit(), []; views = [float(x) for x in opt.get("turn", "-35,150").split(",")]; who = opt.get("who", "kid,woman,heavy,man,old").split(","); x = 0; n = len(who) * len(views)
+    opt, ids = _args(a); Q = People(); clip, t = opt.get("clip", "idle"), float(opt.get("t", 0)); out, lab = Kit(), []; views = [float(x) for x in opt.get("turns", "-35,150").split(",")]; who = opt.get("who", "kid,woman,heavy,man,old").split(","); x = 0; n = len(who) * len(views)
     for r, id in enumerate(ids):
         k = make(id, int(opt.get("l", 1)))
         for c, w in enumerate(who):
