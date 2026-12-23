@@ -1,0 +1,11 @@
+{
+ "id": "1798043812",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "critout-e",
+  "neck:scarf,neck:knitscarf,neck:neckerchief,neck:bowtie,neck:tie,neck:lanyard",
+  "near=torso",
+  "views=woman/25/idle@0,man/180/idle@0,heavy/90/idle@0,child/20/idle@0"
+ ]
+}
