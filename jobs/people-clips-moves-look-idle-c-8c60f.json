@@ -1,0 +1,21 @@
+{
+ "id": "1798043215",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "idle_calm,idle_shy,idle_proud,idle_playful,idle_cool,idle_dreamy",
+  "n=8",
+  "who=man",
+  "turn=180",
+  "px=170",
+  "out=c4",
+  "/",
+  "look",
+  "idle_calm,idle_playful,idle_cool,idle_dreamy,idle_shy",
+  "n=8",
+  "who=woman",
+  "turn=-35",
+  "px=170",
+  "out=c5"
+ ]
+}
