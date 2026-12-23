@@ -1,12 +1,12 @@
 {
  "name": "people-build-clothes-e5b0f",
- "id": "1797985690",
+ "id": "1797986471",
  "exit": 0,
- "seconds": 20,
+ "seconds": 40,
  "files": [
   "design/blender/people/out/people-clothes-hi.bin",
+  "design/blender/people/out/people-clothes.bin",
   "design/blender/people/out/base.cache",
-  "design/blender/people/out/clothes.cache",
-  "design/blender/people/out/people-clothes.bin"
+  "design/blender/people/out/clothes.cache"
  ]
 }
