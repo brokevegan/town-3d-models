@@ -1,0 +1,16 @@
+{
+ "name": "rooms-build-shell-garten-schau-05974",
+ "id": "1798015119",
+ "exit": 0,
+ "seconds": 13,
+ "files": [
+  "js/town/assets/rooms/haengematte.bin",
+  "js/town/assets/rooms/dusche.bin",
+  "js/town/assets/rooms/planschbecken.bin",
+  "js/town/assets/rooms/schaukel.bin",
+  "js/town/assets/rooms/vogelhaus.bin",
+  "js/town/assets/rooms/shell-garten.bin",
+  "js/town/assets/rooms/lieferrad.bin",
+  "js/town/assets/rooms/grill.bin"
+ ]
+}

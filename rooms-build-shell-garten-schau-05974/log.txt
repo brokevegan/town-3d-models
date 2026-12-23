@@ -1,0 +1,11 @@
+  shell-garten       11503 triangles, 15494 points, 3 parts, 252 colours, 85 KB, box [[-1.475, -0.105, -1.085], [1.275, 1.498, 1.049]], 0 + 1 s
+  schaukel           2042 triangles, 2048 points, 2 parts, 75 colours, 15 KB, box [[-1.166, -0.023, -0.196], [-0.32, 1.36, 0.624]], 0 + 0 s
+  haengematte        3664 triangles, 3318 points, 4 parts, 72 colours, 24 KB, box [[-1.181, -0.025, -0.908], [-0.6, 1.292, 0.472]], 0 + 0 s
+  vogelhaus          1962 triangles, 2361 points, 2 parts, 35 colours, 12 KB, box [[-0.88, 0.0, -0.767], [-0.694, 0.734, -0.593]], 0 + 0 s
+  lieferrad          6870 triangles, 6620 points, 3 parts, 33 colours, 33 KB, box [[-0.177, 0.0, -0.498], [0.141, 0.661, 0.56]], 0 + 1 s
+  grill              5280 triangles, 5585 points, 2 parts, 22 colours, 35 KB, box [[0.683, -0.001, -0.518], [1.154, 0.643, -0.056]], 0 + 0 s
+  planschbecken      5575 triangles, 3701 points, 2 parts, 21 colours, 18 KB, box [[-0.334, -0.0, 0.046], [0.374, 0.28, 0.713]], 0 + 0 s
+  dusche             4210 triangles, 3976 points, 3 parts, 15 colours, 21 KB, box [[0.57, 0.0, -1.0], [1.19, 1.155, -0.366]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
