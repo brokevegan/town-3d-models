@@ -98,14 +98,14 @@ class Shell:
             if r: r = r if isinstance(r, tuple) else (r, 1.0); s.m.a[k] = (r[0], r[1], s.m.a[k][2])
     def clear(s):
         """Large triangles cut corners: also the middles of faces and edges have to stay off the skin."""
-        m = s.m; gap = (0, None, .055, .060)[s.q]
+        m = s.m; gap = (lambda y: float(FLOOR(y)[0]) - .026) if s.q < 2 else (lambda y: .055 + .020 * smooth(3.7, 3.4, y))
         for _ in range(3 if s.q else 0):
             up_ = {}
             for f, a in zip(m.f, m.a):
                 if a[2][:3] == "arm" or a[0] == "top" or dn(min(m.v[i][1] for i in f)) < 3.0: continue
                 n = len(f)
                 for K in [f] + [(f[i], f[(i + 1) % n]) for i in range(n)] + ([(f[0], f[2]), (f[1], f[3])] if n == 4 else []):
-                    p = np.mean([m.v[i] for i in K], axis=0); q, nn, d, _ = s.B.near(p); e = (gap or float(FLOOR(dn(p[1]))[0]) - .026) - d
+                    p = np.mean([m.v[i] for i in K], axis=0); q, nn, d, _ = s.B.near(p); e = gap(dn(p[1])) - d
                     if e > .002:
                         for i in K: up_[i] = max(up_.get(i, (0,))[0], e), nn
             for i, (e, nn) in up_.items(): m.v[i] = m.v[i] + nn * min(e, .05)
@@ -127,7 +127,8 @@ class Shell:
         for y in (y0, 3.6, 4.3, 4.72, 4.85)[:: 1 if s.q == 2 else 2]:
             g = front(y); g = g if isinstance(g, tuple) else (g, -g)
             shut = abs(g[0] - g[1]) < .012; a, b = (.03, -.03) if shut else (g[0] + .11, g[1] - .11)
-            if shut: R = R if any(r is not None for r in R) and R[-1] is not None and len(R) > 1 else []; T = (a, (a + b) / 2, b); o = float(FLOOR(y)[0]) - (.045 if shut else .012)
+            if shut: R = R if any(r is not None for r in R) and R[-1] is not None and len(R) > 1 else []
+            T = (a, (a + b) / 2, b); o = float(FLOOR(y)[0]) - (.045 if shut else .012)
             R.append([s.at(math.asin(max(-.9, min(.9, x / .45))), y, o) if y < 4.8 else s.B.neck(math.asin(max(-.9, min(.9, x / .30))), .03, .034) for x in T])
         if len(R) > 1: s.grid(R, "top")
     def hem(s, thick=.018, depth=.06, collar=True): s.m.hem(thick, depth, keep=(lambda p: dn(p[1]) > 4.80) if collar else None) if s.q < 2 else None
@@ -174,7 +175,7 @@ class Shell:
         """A band along P (on the cloth, normals N). sec: its section. shift: moves it to its own side by a share of its width. lay: every point follows the cloth (wide bands). soft: rounds the corners of its outer edge."""
         n = len(P); G = []; X_ = [unit(np.cross(unit((P[(i + 1) % n] if closed or i < n - 1 else P[i]) - (P[i - 1] if closed or i else P[i])), N[i])) for i in range(n)]
         for _ in range(soft): X_ = [X_[0]] + [unit(X_[i - 1] + X_[i] + X_[i + 1]) for i in range(1, n - 1)] + [X_[-1]]
-        sec = sec if s.q < 2 else [sec[0], sec[len(sec) // 2 if len(sec) % 2 else 1], sec[-1]] if sec != s.FLAT else s.THIN
+        if s.q > 1: sec = ((-1, .7), (0, 1), (1, .7)); h = max(.026, h if not callable(h) else h(.5))
         for i in range(n):
             x = X_[i]; w_ = w(i / (n - 1)) if callable(w) else w; h_ = h(i / (n - 1)) if callable(h) else h; c = P[i] + x * shift * w_; row = []
             for u, v in sec:
@@ -499,7 +500,7 @@ def uniform(B, q):
     s = Shell(B, q, rows_(q, 2.52, d, (3.52, 3.68), (3.55,), (3.52, 3.70)), lambda y: 0 if y < 4.40 else bend((4.40, .008), (4.72, .10), (4.95, .125))(y), [(-.03, .080), (.012, .068)], arms_(q, a, 1.95, keep=(.13,)), drape=.6, flare=lambda t: .14 - .05 * math.cos(t), wave=(.020, 6, .5)); (s.paint(lambda ar, t, y: ("dark", 1.0) if not ar and 3.46 < y < 3.76 else None) if q == 3 else None); s.hem(.020, .06)
     for sd in "LR"[:2 * (q < 3)]: s.lapel(sd, 4.44, 4.88, (.335, up(4.56)), bulge=.02, n=(5, 4, 2, 2)[q], u=(0, .15, .5, 1) if q == 0 else (0, .4, 1), roll=.022)
     s.collar(.66, (-.02, .120), (.082, .068), (.125, .150), n=(20, 11, 8, 6)[q], tipdir=(1, -.18, .1))
-    if q < 3: s.belt(3.60, n4(q, .105, .105, .13), .022, "dark", 1.0, (26, 14, 8, 6)[q])
+    if q < 3: s.belt(3.60, n4(q, .105, .105, .12), .022, "dark", 1.0, (26, 14, 8, 6)[q])
 
     if q < 3:
         P, N = zip(*[s.on(.045, y) for y in np.linspace(2.56, 4.40, n4(q, 12, 6, 3))]); s.strip(list(P), list(N), .020, .008, tone=.72) if q < 2 else None
