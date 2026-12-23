@@ -1,5 +1,5 @@
 {
- "id": "1798013041",
+ "id": "1798013493",
  "script": "design/blender/people/hair_short.py",
  "args": [
   "short",
@@ -11,7 +11,7 @@
   "quiff",
   "spiky",
   "messy",
-  "page=54",
+  "page=27",
   "hair=brown,red,blond,black,brown,grey,brown,red,blond",
   "who=man",
   "out=a"
