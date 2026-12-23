@@ -459,7 +459,9 @@ def bigsandwich(k, x, y, z, s=1.0):
 def tiles(k, x0, x1, y0, y1, cols=("#4F7264", "#5A7D6E", "#46685B", "#648576"), w=.085, h=.062, z=.012):
     """Glazed wall tiles, each a little out of line; a rounded course on top."""
     if not k.near: k._flat((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, z, cols[0], "painted", 0, 0, False); k.box(x1 - x0, .026, .026, cols[2], (x0 + x1) / 2, y1 - .004, .012, b=0, hide="-z", keep=not k.far); return
-    nx, ny = max(1, round((x1 - x0) / w)), max(1, round((y1 - y0) / h)); w, h = (x1 - x0) / nx, (y1 - y0) / ny; g = .0022; k._flat((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, z - .004, "#B9B2A2", "plaster", 0, 0, False)
+    nx, ny = max(1, round((x1 - x0) / w)), max(1, round((y1 - y0) / h)); w, h = (x1 - x0) / nx, (y1 - y0) / ny; g = .0022
+    for i in range(4):   # the grout in fields, so that it bends with the wall and stays behind the tiles
+        for j in range(3): k._flat(x0 + (x1 - x0) * (i + .5) / 4, y0 + (y1 - y0) * (j + .5) / 3, (x1 - x0) / 4, (y1 - y0) / 3, z - .005, "#B9B2A2", "plaster", 0, 0, False)
     with k.having(finish="varnish"):
         for j in range(ny):
             for i in range(nx):

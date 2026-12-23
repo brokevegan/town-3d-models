@@ -176,9 +176,10 @@ def slide(a, n, f):
     """Largest or smallest value within n points, both ways."""
     for ax in (0, 1): q = np.pad(a, [(n, n) if i == ax else (0, 0) for i in (0, 1)], mode="edge"); a = f(np.lib.stride_tricks.sliding_window_view(q, 2 * n + 1, ax), -1)
     return a
-def small_things(d):
-    """1 where something small stands in front of the room (loaves, lamps, pots): one may look past it; 0 for walls, shelves and counters."""
-    return (slide(slide(d, 34, np.max), 34, np.min) - d > .07).astype(np.float32)
+def shell(d):
+    """The depth of the room itself, softened: small things (loaves, lamps, pots) count as painted on what is behind them. With their own depth
+    their edges would tear and flicker when you look in at an angle."""
+    d = slide(slide(d, 36, np.max), 36, np.min); return slide(slide(d, 4, np.mean), 3, np.mean)
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in layout.W:
@@ -188,7 +189,7 @@ def main():
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
             if not n.startswith(pre) or not os.path.exists(q + "-d.png"): continue
-            p = load(q + ".png")[..., :3]; p = p * .40 / max(.02, p.mean()); img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0] ** 2.2; e = np.pad(d, 1, mode="edge"); dep[y:y + h, x:x + w] = np.min([e[1 + i:1 + i + h, 1 + j:1 + j + w] for i in (-1, 0, 1) for j in (-1, 0, 1)], 0)[..., None]; dep[y:y + h, x:x + w, 1] = small_things(d)   # all rooms equally bright; near things are one point larger in the depth, so that their edges do not flicker
+            p = load(q + ".png")[..., :3]; p = p * .40 / max(.02, p.mean()); img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0] ** 2.2; dep[y:y + h, x:x + w] = shell(d)[..., None]   # all rooms equally bright
         save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=93)
 if __name__ == "__main__":
     try: main()
