@@ -95,7 +95,7 @@ class Hair:
         z = z + s.B.SC[2]; h = s.B.tree(("head",))[0].ray_cast(Vector((x, 9, z)), Vector((0, -1, 0))); return np.array(h[0]) if h[0] is not None else s.B.on_head(pi if z < 0 else 0, .92)
     def _u(s, a): return unit((s.B.on_head(*a) if len(a) == 2 else np.array(a, float)) - s.B.SC)
     def _on(s, u, d): t, ph = math.atan2(u[0], u[2]), math.acos(max(-1, min(1, u[1]))); return s.B.at_ph(t, ph, d + (s.vol(t, ph) if s.vol else 0))
-    def over(s, a, b, lift=.010, start=-.010, rise=.18, bulge=0.0, n=12, sway=0.0, sink=0.0):
+    def over(s, a, b, lift=.010, start=-.016, rise=.18, bulge=0.0, n=12, sway=0.0, sink=0.0):
         """The shortest way over the head from a to b; lift: how far off the skin at the end, bulge: more in the middle, sway: to the side, sink: how deep the tip dives back into the volume."""
         u, v = s._u(a), s._u(b); w = math.acos(max(-1, min(1, float(np.dot(u, v))))); P = []; sd = unit(np.cross(u, v)) if w > .02 else V3(0, 0, 0)
         for i in range(n + 1): k = i / n; q = (u * math.sin((1 - k) * w) + v * math.sin(k * w)) / math.sin(w) if w > .02 else u; q = unit(q + sd * sway * math.sin(k * pi)); P.append(s._on(q, lerp(start, lift, smooth(0, rise, k)) + bulge * math.sin(k * pi) - sink * smooth(.70, 1, k)))
@@ -198,12 +198,12 @@ def side(H, q):
     for y, c, l, w0 in ((.74, 18, .30, .115), (.62, 20, .30, .115), (.50, 20, .28, .115), (.39, 20, .26, .120), (.30, 19, .20, .120)):
         for i in range(int(c * m)):
             t = pi + lerp(-2.02, 2.02, (i + r.uniform(.25, .75)) / int(c * m)); a = abs(wrap(t)); y_ = y + r.uniform(-.03, .03)
-            if y_ < ln(t) + .06: continue
+            if y_ < ln(t) + .06 or (y > .55 and a < 2.45): continue      # further up the combed-over top lies there
             H.card(H.lay((t, y_), (math.sin(t) * .1 + .16, -1, -.55 * smooth(2.4, 1.6, a)), l * r.uniform(.9, 1.1), (-.010, .006, -.004), 6, stop=lambda t: ln(t) + .015), w(w0), "short", r.uniform(.90, 1.02))
     c = int([14, 8, 7, 5][q])
     for lift, tn, sh in ((.003, .94, 0), (.009, 1.02, .5)):
         for i in range(c):
             k = min(1, max(0, (i + sh + r.uniform(-.15, .15)) / c)); z = lerp(.255, -.300, k); fr = 1 - smooth(0, .55, k)
-            H.card(H.over(H.parting(px - .004, z), (-lerp(.96, 2.7, k), lerp(.68, .56, k) + r.uniform(-.03, .03)), lift, sway=.12 * fr, sink=.016), w(.130), "short", tn * r.uniform(.95, 1.04))
-        for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .006, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .7, sink=.016), w(.120), "short", tn * r.uniform(.94, 1.02))
+            H.card(H.over(H.parting(px - .004, z), (-lerp(.96, 2.7, k), lerp(.68, .56, k) + r.uniform(-.03, .03)), lift, sway=.12 * fr, sink=.003), w(.130), "short", tn * r.uniform(.95, 1.04))
+        for i in range(max(3, c - 5)): k = (i + sh + .3) / max(3, c - 5); H.card(H.over(H.parting(px + .006, lerp(.262, -.300, k)), (lerp(1.05, 2.6, k), .60 + r.uniform(-.03, .03)), lift * .7, sink=.003), w(.120), "short", tn * r.uniform(.94, 1.02))
     H.edge(ln, lambda t: (-.9 if math.sin(t) * .6 < px else .9, .28, .05) if abs(t) < .62 else (0, -.40, -.90), a=.80, n=22, long=.34, width=.112)
