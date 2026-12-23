@@ -1,0 +1,12 @@
+{
+ "id": "1798057561",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k3",
+  "tee,polo,henley,boat,jersey,raglan,wrap",
+  "views=child/25/walk@0.33,old/180/walk@0.33,man/60/sit,teen/200/sit",
+  "near=torso",
+  "size=1.1",
+  "hair=0"
+ ]
+}
