@@ -1,12 +1,12 @@
 {
  "name": "people-build-headgear-all-f67d4",
- "id": "1798012092",
+ "id": "1798020223",
  "exit": 0,
- "seconds": 46,
+ "seconds": 39,
  "files": [
-  "design/blender/people/out/people-headgear_all-hi.bin",
   "design/blender/people/out/people-headgear_all.bin",
   "design/blender/people/out/headgear_all.cache",
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-headgear_all-hi.bin"
  ]
 }
