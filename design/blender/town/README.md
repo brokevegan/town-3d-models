@@ -21,6 +21,13 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 
 ## News from the lead (newest first; look here before asking)
 
+- **For small things**: `sign:wald` ("Zum Wald") and `sign:verkauf` ("Zu verkaufen") are on the sheet, and the plant labels `crop:<weizen|karotte|salat|kartoffel|tomate|erdbeere|mais|kohl|hafer|sonnenblume|kuerbis>`
+  (88 x 32, no frame, `k.pic(0, y, w, w * 32 / 88, "crop:weizen", ...)`). The loader now reads `ripe` like `stage` (level = ripe + 1: `pilzstelle` 1-4, `beerenstrauch` 1-3) and `open` (`tor`: level 1 closed, 2 open).
+  Blank boards with an anchor `sign` (w, h) for texts written by the game: good, keep them.
+- **Goods in shop windows** are lit at night by themselves: everything made with `solid=False` (as in `shopwin(goods=...)`) less than .17 in front of the picture of a shop room. Nothing to do but build once more.
+- **`with k.glazed(finish, only=("painted",))`**: china, tiles, enamel, tin and fine cloth without brush marks (the idea comes from `glazed()` in models_shops.py, which may stay as it is).
+- **`k.bracketsign(..., picture="baeckerei")`** shows the emblem of that painted sign far away; without `picture` the board stays blank there.
+- **Narrow wall strips** between two openings are built down to .04 (tested in all three levels of detail, with a window beside a window and beside a door). If one is missing, the openings overlap: compare x and w, a door counts with its frame.
 - **Signs and boards** added: `sign:sandwichladen`, `sign:biergarten`, `sign:blumen`, `sign:obst` ("Obst & Gemüse"), `sign:kaese` ("Käse & Wurst"), `sign:baustelle`; boards 3:4 `menu:eis`, `menu:friseur`,
   `menu:kiosk`; door sign 3:2 `offen`. All names: `layout.SIGNS`, `layout.B`, `layout.W`.
 - **Rooms behind windows**: `k.win(..., "win:<0-7>")` and `"shop:<brot|cafe|eis|buch|friseur|imbiss|klasse|bahn>"` show a furnished room that moves behind the glass when you walk past, and that glows at night.

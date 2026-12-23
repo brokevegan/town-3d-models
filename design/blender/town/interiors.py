@@ -203,10 +203,14 @@ def shell(d):
     With their own depth their edges would tear and flicker when you look in at an angle. Edges stay sharp: the app needs to find them."""
     return d
 def main():
-    bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    bpy.context.scene.world = None; a = [q.replace("_", ":") for q in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else []
     for n in layout.W:
         if n in a or not a: render(n)    # "pack": only puts the finished pictures together again
+    for q in a:
+        if q != "pack" and q not in layout.W: sys.exit(f"there is no room {q}; rooms: {', '.join(layout.W)}")
     for f, pre in (("town-w", "win"), ("town-s", "shop")):
+        gone = [n for n in layout.W if n.startswith(pre) and not os.path.exists(os.path.join(DIR, n.replace(":", "_")) + "-d.png")]
+        if gone: print(f"{f} stays as it is, because these rooms are not rendered here: {', '.join(gone)} (without names all rooms are rendered)"); continue
         img = np.zeros((1024, 1024, 3), np.float32) + .1; dep = np.zeros((1024, 1024, 3), np.float32) + .5; cur = np.zeros((1024, 1024, 3), np.float32)
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
