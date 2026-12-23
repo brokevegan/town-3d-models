@@ -1,0 +1,16 @@
+people ready 26.8
+01:08.867  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-beard-long.jpg'
+picture moves-z-beard-long.jpg 780 3097
+time 66.0
+01:44.803  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-beard-wild.jpg'
+picture moves-z-beard-wild.jpg 780 3097
+time 102.0
+02:21.143  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-beard-braided.jpg'
+picture moves-z-beard-braided.jpg 780 3097
+time 138.3
+02:57.205  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-scarf.jpg'
+picture moves-z-scarf.jpg 780 3097
+time 174.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
