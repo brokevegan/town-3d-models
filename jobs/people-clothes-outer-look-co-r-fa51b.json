@@ -1,0 +1,11 @@
+{
+ "id": "1798044532",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-r4",
+  "jacket:labcoat,jacket:smock,jacket:hivis,jacket:robe",
+  "views=woman/25/idle@0,man/180/idle@0,heavy/215/walk@0.1",
+  "px=1.25"
+ ]
+}
