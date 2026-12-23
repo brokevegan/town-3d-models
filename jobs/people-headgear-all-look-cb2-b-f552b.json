@@ -1,0 +1,14 @@
+{
+ "id": "1798026885",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "cb2",
+  "bag:tote,bag:handbag,bag:briefcase,bag:basket",
+  "near=torso",
+  "who=woman@30/90/180,heavy@50,child@120",
+  "pose=idle@0",
+  "px=.85",
+  "with=top:shirt+bottom:jeans"
+ ]
+}
