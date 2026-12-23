@@ -611,7 +611,7 @@ def smock(B, q):
         f = min(t, TAU - t); u = V3(math.sin(t), 0, math.cos(t)); a0, b0 = B.neck(t, -.01, .058 + MORE[q]), B.neck(t, .035, .062 + MORE[q]); w_ = W_(f) * smooth(-.02, .30, f) ** .5; o = s.rest(b0 + u * w_ * .8 - V3(0, w_ * .55, 0), .016); G.append([a0, b0, s.rest((b0 + o) / 2 + V3(0, .02, 0), .024), o, s.rest(o, .001)] if q < 2 else [a0, b0, o])
     s.grid([list(r) for r in zip(*G)], "jacket", 1.08, w=s.nws)
     if q < 2:
-        Y_ = sorted((math.atan2(s.m.v[i][0], s.m.v[i][2] + .02), dn(s.m.v[i][1])) for i in range(len(s.y0)) if abs(s.y0[i] - 4.30) < .02 and not s.arm[i] and abs(s.m.v[i][0]) < .50); yk = lambda t: float(np.interp(wrap(t), [a_ for a_, _ in Y_], [b_ for _, b_ in Y_], period=TAU))
+        Y_ = sorted((math.atan2(s.m.v[i][0], s.m.v[i][2] + .02), dn(s.m.v[i][1])) for i in range(len(s.y0)) if abs(s.y0[i] - 4.30) < .055 and not s.arm[i] and abs(s.m.v[i][0]) < .60); yk = lambda t: float(np.interp(wrap(t), [a_ for a_, _ in Y_], [b_ for _, b_ in Y_], period=TAU))
         s.belt(yk, .034, .014, tone=.88, n=n4(q, 14, 7), t0=pi - 1.22, t1=pi + 1.22); s.belt(yk, .034, .014, tone=.88, n=n4(q, 11, 5), t0=-1.12, t1=1.12)
         for g in (1, -1): s.patch(g * .72, 2.86, .38, .36, h=.018, n=n4(q, (4, 3), (2, 1)), shape=soft, h2=lambda a_, b: .014 + .024 * (1 - a_ * a_) * (b > .3), tone=1.03)
     if q < 3:
