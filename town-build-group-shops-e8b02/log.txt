@@ -1,11 +1,11 @@
-  cafe             triangles near/middle/far [[17057, 3419, 707], [20085, 3955, 867], [24595, 5079, 1199]]  near 232 KB, rest 82 KB, height 3.061, 7 s
-  gasthaus         triangles near/middle/far [[20162, 3853, 654], [22260, 4397, 797], [25716, 5009, 971]]  near 217 KB, rest 71 KB, height 3.123, 6 s
-  sandwichladen    triangles near/middle/far [[15886, 3294, 701], [17072, 4006, 779], [19647, 4951, 891]]  near 166 KB, rest 65 KB, height 2.195, 4 s
-  eisdiele         triangles near/middle/far [[13594, 3735, 627], [16800, 4193, 777], [20650, 5393, 893]]  near 171 KB, rest 73 KB, height 2.939, 5 s
-  friseur          triangles near/middle/far [[19330, 3854, 647]]  near 152 KB, rest 50 KB, height 3.128, 4 s
-  markt            triangles near/middle/far [[19756, 3734, 601]]  near 129 KB, rest 43 KB, height 1.477, 4 s
-  spielplatz       triangles near/middle/far [[17282, 3021, 603]]  near 119 KB, rest 40 KB, height 2.344, 3 s
-index: 43 models, 104 KB; middle and far 423 KB, near 1186 KB
+  cafe             triangles near/middle/far [[17057, 3419, 707], [20085, 3955, 867], [24595, 5079, 1199]]  near 232 KB, rest 82 KB, height 3.061, 4 s
+  gasthaus         triangles near/middle/far [[20162, 3853, 654], [22260, 4397, 797], [25716, 5009, 971]]  near 217 KB, rest 71 KB, height 3.123, 4 s
+  sandwichladen    triangles near/middle/far [[15886, 3294, 701], [17072, 4006, 779], [19647, 4951, 891]]  near 166 KB, rest 65 KB, height 2.195, 3 s
+  eisdiele         triangles near/middle/far [[13594, 3735, 627], [16800, 4193, 777], [20650, 5393, 893]]  near 171 KB, rest 73 KB, height 2.939, 3 s
+  friseur          triangles near/middle/far [[19330, 3854, 647]]  near 152 KB, rest 50 KB, height 3.128, 3 s
+  markt            triangles near/middle/far [[19756, 3734, 601]]  near 129 KB, rest 43 KB, height 1.477, 3 s
+  spielplatz       triangles near/middle/far [[17282, 3021, 603]]  near 119 KB, rest 40 KB, height 2.344, 2 s
+index: 64 models, 124 KB; middle and far 423 KB, near 1186 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
