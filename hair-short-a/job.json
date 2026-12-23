@@ -1,10 +1,11 @@
 {
  "name": "hair-short-a",
- "id": "1798013041",
+ "id": "1798013493",
  "exit": 0,
- "seconds": 182,
+ "seconds": 187,
  "files": [
   "design/blender/people/out/hair_short_a_0.jpg",
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/hair_short_a_1.jpg"
  ]
 }
