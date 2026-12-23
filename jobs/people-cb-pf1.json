@@ -1,9 +1,16 @@
 {
- "id": "1798047809",
+ "id": "1798055391",
  "script": "design/blender/people/clothes_bottoms.py",
  "args": [
-  "profile",
-  "jeans,trousers,skirt,overalls",
-  "who=plain,heavy"
+  "look",
+  "pf1",
+  "pinafore+top:hoodie,pinafore+top:jersey,pinafore+top:tee,overalls+top:hoodie",
+  "who=old,heavy",
+  "turn=20,160",
+  "pose=idle,run@.35",
+  "near=torso",
+  "q=1",
+  "with=shoes:sneakers",
+  "spp=10"
  ]
 }
