@@ -1,0 +1,16 @@
+{
+ "id": "1798040022",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "cc2",
+  "polo,dress,peter,henley,blouse,chef,jersey,scrubs",
+  "who=tall,bigwoman",
+  "turn=25,200",
+  "q=0",
+  "near=body",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers",
+  "pose=walk:.3,sit"
+ ]
+}
