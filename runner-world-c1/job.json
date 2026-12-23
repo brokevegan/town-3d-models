@@ -1,0 +1,10 @@
+{
+ "name": "runner-world-c1",
+ "id": "1798026286",
+ "exit": 0,
+ "seconds": 14,
+ "files": [
+  "design/blender/runner/out/world-part.bin",
+  "design/blender/runner/out/world-part.json"
+ ]
+}
