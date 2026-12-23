@@ -156,21 +156,24 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
         m.face(g, slot="skin", reg="shoe")
     return slim(m, n[q]) if count(m) > n[q] else m
 _LEGS = {}
-def under(B, q, m, gap=.014, free=False, least=.036):
+def trouser_legs(B, q):
+    """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
+    if q not in _LEGS: import clothes_bottoms; _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers")]
+    return _LEGS[q]
+def under(B, q, m, gap=.014, free=False, least=.022):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
-    straight jeans of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
+    slim jeans or the smart trousers of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
     Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well.
-    Levels 0 and 1 keep .036 to the skin: figure.js itself tucks shoes under the trouser legs that are really worn, and presses skin in that is closer than .035.
+    Levels 0 and 1 keep `least` to the skin and a third of their thickness: figure.js itself tucks shoes under the trouser legs that are really worn, but only if most of the shoe lies under them already.
     free: the shoe hides the skin of the lower shin (zone "shinB"), so its shaft may go in as far as it has to (only from very far: the edge of that zone is ragged)."""
-    if q not in _LEGS: _LEGS[q] = jeans(B, q)[0].bvh()
-    t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
+    tr, sk = trouser_legs(B, q), B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
     for i, p in enumerate(m.v):
-        if not .27 < p[1] < 1.5: continue
+        if not .23 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
-        d = d / l; h = t.ray_cast(Vector(c), Vector(d), 1.0); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
-        if h[0] is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h[3] - gap - .007 * smooth(.85, 1.05, p[1]) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .27) / .06))
-    G = np.zeros((22, 16))
+        d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
+        if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - .007 * smooth(.85, 1.05, p[1]) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
+    G = np.zeros((23, 16))
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
             for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
@@ -182,18 +185,18 @@ def under(B, q, m, gap=.014, free=False, least=.036):
             r = room - .035 if free else max(room, .014, min(.020, room + .010))      # (trousers from very far have few corners and do not follow the calf)
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
-            if not free and q < 2: lo = least; r = max(room, lo + .55 * (top - lo)); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-        p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
+            if not free and q < 2: lo = least; r = max(room, lo + .32 * (top - lo)); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
+        p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
-    """How far a shoe comes through the straight jeans of the same level (above the hem): (points, worst)."""
-    under(B, q, Mesh()); t = _LEGS[q]; n, x = 0, 0
+    """How far a shoe comes through slim jeans or smart trousers of the same level (above the hem): (points, worst)."""
+    tr = trouser_legs(B, q); n, x = 0, 0
     for p in m.v:
         if p[0] < 0 or not .50 < p[1] < 1.5: continue
         c = np.mean(np.array(B.leg(p[1], 0, 16)), axis=0); d = V3(p[0] - c[0], 0, p[2] - c[2]); l = np.linalg.norm(d)
         if l < .02: continue
-        h = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d / l), 1.0)
-        if h[0] is not None and l > h[3]: n += 1; x = max(x, l - h[3])
+        h = min((y[3] for y in (t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d / l), .60) for t in tr) if y[0] is not None), default=None)
+        if h is not None and l > h: n += 1; x = max(x, l - h)
     return n, round(x, 3)
 def seen(m):
     """Without the faces that nobody can see from outside (skin and lining deep in the shoe): with few triangles they would come through the leather."""
