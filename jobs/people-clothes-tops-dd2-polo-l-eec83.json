@@ -1,0 +1,15 @@
+{
+ "id": "1798040337",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "dd2",
+  "polo,longsleeve,henley,scoop,boat,tank,turtle,sweater,blouse",
+  "who=man,bigwoman",
+  "turn=30",
+  "q=0",
+  "near=body",
+  "size=1",
+  "with=bottom:trousers",
+  "pose=walk:.3,sit"
+ ]
+}
