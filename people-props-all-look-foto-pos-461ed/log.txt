@@ -1,0 +1,15 @@
+foto triangles 50  uncut 54 points 78 colours 5 size cm [15.5 18.   1. ]
+postkarte triangles 39  uncut 41 points 67 colours 6 size cm [22.  15.   1.1]
+noten triangles 20  uncut 20 points 40 colours 2 size cm [21.  28.   1.2]
+letter triangles 29  uncut 29 points 59 colours 3 size cm [25.7 30.2  2.9]
+zettel triangles 16  uncut 16 points 28 colours 2 size cm [15.  20.   2.6]
+ticket triangles 22  uncut 22 points 38 colours 4 size cm [20.   9.4  0.5]
+bild triangles 69  uncut 71 points 127 colours 6 size cm [34.  26.   2.4]
+brief triangles 17  uncut 17 points 32 colours 2 size cm [25.  17.   1.6]
+weizen triangles 104  uncut 104 points 172 colours 3 size cm [20.8 50.9 20.3]
+hafer triangles 104  uncut 104 points 172 colours 3 size cm [26.  51.7 24.1]
+00:06.640  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-look2.jpg'
+picture design/blender/people/out/props-look2.jpg
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
