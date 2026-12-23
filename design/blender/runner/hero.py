@@ -34,7 +34,7 @@ def at(u):   # centre, tangent, side (in the plane of the pretzel, outwards), fr
     T = C[np.minimum(NC, i + 6)] - C[np.maximum(0, i - 6)]; T /= np.linalg.norm(T, axis=1, keepdims=True); Z = np.array([0, 0, 1.0]) - T * T[:, 2:3]; Z /= np.linalg.norm(Z, axis=1, keepdims=True); S = np.cross(T, Z); return c, T, S, Z
 def radius(u):
     """Thin arms, a thick belly, as a baker rolls it; the ends are rounded."""
-    x = np.abs(u - .5) * 2; r = R0 * (.86 + .62 * np.exp(-(x / .24) ** 2) + .10 * np.exp(-((x - .62) / .2) ** 2)); e = np.minimum(u, 1 - u) * LEN; return r * np.sqrt(np.clip(1 - (1 - np.clip(e / (R0 * .8), 0, 1)) ** 2, .0004, 1))
+    x = np.abs(u - .5) * 2; r = R0 * (.84 + .80 * np.exp(-(x / .25) ** 2) + .12 * np.exp(-((x - .62) / .2) ** 2)); e = np.minimum(u, 1 - u) * LEN; return r * np.sqrt(np.clip(1 - (1 - np.clip(e / (R0 * .8), 0, 1)) ** 2, .0004, 1))
 # v = 0: outside of the ring, .25: front (z+)? see ring(): angle a = 2 pi v; point = c + S cos a + Z sin a, S points out of the ring
 def split(U, V, big=1):
     """The place where the crust burst open while baking: on the belly, at the back. 1 inside, 0 outside, and the soft edge."""
@@ -46,7 +46,7 @@ def crust():
     h, w = 256, W; v, u = np.meshgrid((np.arange(h) + .5) / h, (np.arange(w) + .5) / w, indexing="ij"); u = u.astype(np.float32); v = v.astype(np.float32)
     big = fbm(h, w, 3, 24, 1, 4); mid = fbm(h, w, 8, 64, 2, 4); fine = fbm(h, w, 48, 384, 3, 3); streak = fbm(h, w, 40, 40, 4, 3)
     x = np.abs(u - .5) * 2; a = v * 2 * math.pi; face = np.abs(np.sin(a))    # 1 = front and back, 0 = inner and outer edge
-    t = .47 + .75 * (big - .5) + .45 * (mid - .5) + .18 * (streak - .5) + .13 * face * (1 - .5 * x) - .12 * np.exp(-((u % 1 - .125) / .05) ** 2)
+    t = .47 + .75 * (big - .5) + .45 * (mid - .5) + .18 * (streak - .5) + .13 * face * (1 - .5 * x) - .12 * np.exp(-((u % 1 - .125) / .05) ** 2) + .24 * (x - .46)   # the belly golden, the thin arms baked darker
     c0, c1, c2, c3 = (hexc(q) for q in ("#E2A04A", "#C67526", "#9C4C14", "#6E300C")); t = np.clip(t, 0, 1)[..., None]
     col = np.where(t < .33, mix(c0, c1, t / .33), np.where(t < .70, mix(c1, c2, (t - .33) / .37), mix(c2, c3, (t - .70) / .30)))
     H_ = .5 + .22 * (mid - .5) + .10 * (fine - .5) + .16 * (streak - .5)
@@ -59,7 +59,7 @@ def crust():
     s, env = split(u, v); s = s + .016 * (fbm(h, w, 20, 160, 41, 3) - .5) * 2 * (env > 0); ins = sm(-.004, .010, s) * (env > .02); rim = np.exp(-((s + .012) / .020) ** 2) * (env > .02); por = fbm(h, w, 40, 320, 42, 3); f2, i2, dx, dy = voronoi(h, w, 30, 240, 43, .95); pore = np.clip(1 - np.sqrt(dx * dx + dy * dy) / .42, 0, 1) * (np.random.default_rng(44).random(30 * 240)[i2] > .42)
     crumb = mix(hexc("#F6E2B4"), hexc("#E3B46C"), (np.clip(.55 * por + .55 * (1 - sm(.0, .05, s)), 0, 1))[..., None]); crumb = mix(crumb, hexc("#B9803C"), (pore * .55)[..., None]); col = mix(col, hexc("#E0A048"), (rim * .62)[..., None]); col = mix(col, crumb, ins[..., None]); H_ = mix(H_, .52 + .24 * (por - .5) - .20 * pore, ins) + .10 * rim
     # rosy cheeks left and right of the mouth, on the front of the belly
-    for cu in (.5 - .066, .5 + .066): d = ((u - cu) * LEN / 4.4) ** 2 + ((v - .235) * 2 * math.pi * 9 / 3.5) ** 2; col = mix(col, hexc("#F0725E"), (np.exp(-d * 1.3) * .60)[..., None])
+    for cu in (.5 - .055, .5 + .055): d = ((u - cu) * LEN / 4.6) ** 2 + ((v - .225) * 2 * math.pi * 10 / 3.7) ** 2; col = mix(col, hexc("#F26A5C"), (np.exp(-d * 1.2) * .72)[..., None])
     flour = sm(.60, .80, fbm(h, w, 10, 80, 61, 4)) * np.clip(-np.cos(a) * .6, 0, 1); col = mix(col, hexc("#F2DDB0"), (flour * .22)[..., None]); return np.clip(col, 0, 1), np.clip(H_, 0, 1), ins
 def tile(kind, n=256):
     a = fbm(n, n, 4, 4, 70, 4); b = fbm(n, n, 32, 32, 71, 3); y, x = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
@@ -157,21 +157,24 @@ def cap():
     r = np.random.default_rng(4)
     for i in range(13): a = i * 2.4; q = .95 * math.sqrt((i + .5) / 13); l = 7.4 + r.random() * 1.0; tube([(math.sin(a) * q, -6.2, math.cos(a) * q), (math.sin(a) * q * 1.5, -9.0, math.cos(a) * q * 1.5), (math.sin(a) * q * 1.75, -6.2 - l, math.cos(a) * q * 1.75)], [.42, .44, .30], 2, GOLD if i % 3 else "#D99A28", .4, nv=5)
 def face():
-    """Eyes (bone 3; pupils 4, 5; lids 6, 7; brows 8, 9; all relative to the middle of their eye) and the mouth (bone 14, on the belly)."""
+    """Eyes (bone 3; pupils 4, 5; lids 6, 7; brows 8, 9; all relative to the middle of their eye) and the mouth (bones 14 and 15, on the belly)."""
     for i, s in ((0, -1), (1, 1)): ball(8.4, 0, 0, 0, 20 + i, "#FBF6EC", .95, nu=12, nv=20)
     for i in (0, 1):
-        def ir(s, t): a = s * .60; b = 2 * math.pi * t; q = np.array((math.sin(a) * math.sin(b), math.sin(a) * math.cos(b), math.cos(a))); return q * (8.52 + .25 * math.cos(s * math.pi / 2)), cell("eye", .5 + .49 * s * math.sin(b), .5 - .49 * s * math.cos(b))
+        def ir(s, t): a = s * .74; b = 2 * math.pi * t; q = np.array((math.sin(a) * math.sin(b), math.sin(a) * math.cos(b), math.cos(a))); return q * (8.52 + .25 * math.cos(s * math.pi / 2)), cell("eye", .5 + .49 * s * math.sin(b), .5 - .49 * s * math.cos(b))
         p, n, uv, f = grid(5, 22, ir, True); n = p / np.linalg.norm(p, axis=1, keepdims=True); add(p, n, uv, [t[::-1] for t in f] if np.dot(np.cross(p[f[0][1]] - p[f[0][0]], p[f[0][2]] - p[f[0][0]]), n[f[0][0]]) < 0 else f, 4 + i, "#FFFFFF", 1.0)
         ball(9.05, 0, 0, 0, 6 + i, "#FFFFFF", .55, "dough", nu=9, nv=20, t0=0, t1=math.pi / 2)            # the lid: half a shell, turned back when open
         tube([(-5.8, -.8, 0), (-3, .6, .5), (0, 1.1, .7), (3, .7, .5), (5.6, -.5, 0)], [.7, 1.25, 1.4, 1.2, .55], 8 + i, "#4E2C14", .2, "felt", nv=8, rep=2)
-    # the smile, laid on the belly
-    def zs(x, y): u = .5 + x / LEN; c, T, S, Z = at(np.array([u])); r = float(radius(np.array([u]))[0]); return float(c[0][2]) + math.sqrt(max(.3, (r * 1.03) ** 2 - (y - float(c[0][1])) ** 2)) * .97
-    cy = 13.4
-    def lips(s, t): x = (2 * s - 1); top = 1.3 * x * x + .6; bot = -3.9 * (1 - abs(x) ** 2.4) + 1.9 * x * x - .1; y = top + (bot - top) * t; X = x * 6.8; return np.array((X, y, zs(X, cy + y) + .30 - 0)), cell("mouth", s, t)
-    p, n, uv, f = grid(16, 6, lips, flip=True); q = n[len(n) // 2]; 
+    # the mouth, laid on the belly. Bone 14: shut, a wide soft smile whose corners run out to the sides; bone 15: laughing, for the moments of joy
+    def zs(x, y): u = .5 + x / LEN; c, T, S, Z = at(np.array([u])); r = float(radius(np.array([u]))[0]); return float(c[0][2]) + math.sqrt(max(.3, (r * 1.02) ** 2 - (y - float(c[0][1])) ** 2)) * .97
+    w, cy, n = 9.4, 11.6, 25; curve_ = lambda q: 3.1 * sm(0, 1, abs(q)) ** 1.05
+    line = [(w * q, cy + curve_(q)) for q in np.linspace(-1, 1, n)]
+    tube([(x, y, zs(x, y) - .10) for x, y in line], [.24 + .58 * math.sin(math.pi * i / (n - 1)) ** .6 for i in range(n)], 14, "#4A1C0C", .55, "plain", nv=7)
+    for sg in (-1, 1): tube([(sg * (w + .5 + .45 * math.sin(math.pi * i / 6)), cy + 1.5 + 3.2 * i / 6, zs(sg * (w + .5), cy + 1.5 + 3.2 * i / 6) - .12) for i in range(7)], [.10 + .32 * math.sin(math.pi * i / 6) for i in range(7)], 14, "#7A3413", .4, "plain", nv=6)      # a small fold beside each corner
+    def lips(s, t): x = (2 * s - 1); top = .9 * x * x + 1.5; bot = -5.0 * (1 - abs(x) ** 2.2) + 2.4 * x * x; y = top + (bot - top) * t; X = x * 7.0; return np.array((X, y, zs(X, cy + 1.4 + y) + .28)), cell("mouth", s, t)
+    p, n, uv, f = grid(16, 6, lips, flip=True); q = n[len(n) // 2]; p = p + (0, cy + 1.4, 0)
     if q[2] < 0: n = -n; f = [t[::-1] for t in f]
-    add(p, n, uv, f, 14, "#FFFFFF", .35)
-    for t in (0, 1): tube([tuple(lips(i / 14, t)[0] + (0, 0, .05)) for i in range(15)], [.30 + .22 * math.sin(math.pi * i / 14) for i in range(15)], 14, "#7A3413", .5, "plain", nv=6)
+    add(p, n, uv, f, 15, "#FFFFFF", .35)
+    for t in (0, 1): tube([tuple(lips(i / 14, t)[0] + (0, cy + 1.4, .05)) for i in range(15)], [.30 + .22 * math.sin(math.pi * i / 14) for i in range(15)], 15, "#7A3413", .5, "plain", nv=6)
 def hand(bone, s, fist):
     """A small dough hand; wrist at the origin, fingers along -y, thumb towards s."""
     k = dict(mat="dough", col="#FFFFFF", gloss=.55)
@@ -209,7 +212,7 @@ def limbs():
         n, m = 12, 10; v = [(i / n, j / m, 0) for i in range(n + 1) for j in range(m + 1)]; f = []
         for i in range(n):
             for j in range(m): a0, b0, c0, d0 = i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1; f += [(a0, c0, b0), (a0, d0, c0)]
-        add([(x * 30, y * 30, 0) for x, y, _ in v], [(0, 0, 1)] * len(v), [cell("dough", y * .5, x * 1.0) for x, y, _ in v], f, b, "#E8C9A8", .5, .1)
+        add([(x * 30, y * 30, 0) for x, y, _ in v], [(0, 0, 1)] * len(v), [cell("dough", y * .5, x * 1.0) for x, y, _ in v], f, b, "#B57A4C", .5, .1)
 def salt(pp, nn, uv, ins):
     r = np.random.default_rng(12); g = 0; used = []
     for _ in range(6000):
