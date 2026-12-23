@@ -1,24 +1,7 @@
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 83, in <module>
-    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
-                                                                                           ~~~~~~~~~~~^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 23, in build_parts
-    r = fn(B, q)
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 25, in go
-    H = Hair(B, q if q < 2 else 0); fn(H, H.q); H.clear(); return H.done() if q < 2 else H.far(q)
-                                    ~~^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 169, in shoulder
-    H.cap(ln, lambda t, ph: lerp(.046, .034, smooth(.5, 1.5, ph)) - .010 * smooth(0, .5, math.sin(t) * ph) * smooth(1.6, .4, abs(wrap(t))), body=lambda t: lerp(ln(t), lo(t), smooth(.80, 1.05, abs(wrap(t)))))
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 48, in cap
-    E = np.array([find(t, line(t)) for t in A]); Eb = E if body is None else np.array([find(t, body(t)) for t in A]); edge = lambda t: float(np.interp(t % (2 * pi), A, E)); rise = lambda t: float(np.interp(t % (2 * pi), A, Eb))
-                  ~~~~^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 46, in find
-    if B.SC[1] + math.cos(ph) * B.radius(t, ph) <= CHIN + y * CROWN: return ph
-                                                              ^^^^^
-NameError: name 'CROWN' is not defined
-
-Error: script failed, file: 'design/blender/people/build.py', exiting.
+  style:shoulder: 5992 / 1464 / 340 / 108 triangles, 3.7 s
+  style:side: 4992 / 1172 / 340 / 108 triangles, 2.8 s
+written kB [68, 165]
+time 28.8
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
