@@ -1,0 +1,69 @@
+body 10.5
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+overalls 0 
+   turtle sit (0.187, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   sweater sit (0.184, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   cable sit (0.183, 'heavy sit', [-0.5, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   hoodie sit (0.181, 'heavy sit', [-0.51, 2.97, 0.31], 'legR0.92 hips0.08', 'bottom:', [-0.55, 2.96, 0.35], 'legR0.88 hips0.12') 
+   tee sit (0.107, 'heavy sit', [0.51, 3.0, 0.31], 'legL0.82 hips0.16', 'bottom:', [0.55, 2.96, 0.35], 'legL0.88 hips0.10') 
+   shirt_rolled sit (0.101, 'heavy sit', [-0.53, 3.05, 0.32], 'legR0.78 hips0.20', 'bottom:', [-0.57, 3.06, 0.33], 'legR0.75 hips0.22 spine0.04')
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+overalls 1 
+   jersey sit (0.175, 'man sit', [-0.55, 2.95, 0.38], 'legR0.94 hips0.06', 'bottom:', [-0.46, 2.96, 0.48], 'legR0.94 hips0.06') 
+   hoodie sit (0.148, 'old sit', [-0.28, 3.4, 0.49], 'spine0.61 hips0.29 chest0.06 legR0.04', 'bottom:', [-0.23, 3.52, 0.59], 'spine0.73 hips0.20 chest0.08') 
+   boat sit (0.144, 'man sit', [-0.54, 2.98, 0.37], 'legR0.94 hips0.06', 'bottom:', [-0.66, 2.96, 0.3], 'legR0.94 hips0.06') 
+   tee sit (0.125, 'man sit', [-0.54, 3.0, 0.37], 'legR0.92 hips0.08', 'bottom:', [-0.46, 2.96, 0.48], 'legR0.94 hips0.06') 
+   cable sit (0.121, 'old sit', [0.14, 3.27, 0.53], 'hips0.59 spine0.35 legL0.04', 'bottom:', [0.23, 3.15, 0.57], 'hips0.51 legL0.35 spine0.14') 
+   sweater sit (0.114, 'heavy sit', [0.25, 3.48, 0.47], 'spine0.69 hips0.22 chest0.08', 'bottom:', [0.22, 3.52, 0.58], 'spine0.73 hips0.20 chest0.08')
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+pinafore 0 
+   turtle run (0.297, 'heavy run@.35', [0.1, 2.96, 0.38], 'legL0.73 hips0.27', 'bottom:', [0.13, 3.05, 0.47], 'hips0.61 legL0.25 spine0.10 legR0.04') 
+   shirt_rolled sit (0.264, 'heavy sit', [-0.0, 3.08, 0.48], 'hips0.80 spine0.08 legL0.08 legR0.04', 'bottom:', [-0.03, 3.05, 0.49], 'hips0.78 spine0.08 legL0.08 legR0.06') 
+   cable sit (0.194, 'heavy sit', [-0.05, 3.31, 0.5], 'spine0.55 hips0.43', 'bottom:', [-0.04, 3.25, 0.54], 'hips0.59 spine0.37') 
+   hoodie sit (0.182, 'man sit', [0.51, 2.97, 0.31], 'legL0.92 hips0.08', 'bottom:', [0.53, 2.98, 0.38], 'legL0.82 hips0.16') 
+   turtle sit (0.18, 'man sit', [0.51, 2.97, 0.31], 'legL0.92 hips0.08', 'bottom:', [0.53, 2.98, 0.38], 'legL0.82 hips0.16') 
+   sweater sit (0.18, 'man sit', [0.51, 2.97, 0.31], 'legL0.92 hips0.08', 'bottom:', [0.53, 2.98, 0.38], 'legL0.82 hips0.16')
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+pinafore 1 
+   jersey run (0.437, 'heavy run@.35', [0.0, 2.95, 0.48], 'hips0.82 legL0.10 legR0.06', 'bottom:', [-0.04, 2.8, 0.52], 'hips0.82 legR0.08 legL0.08') 
+   shirt_rolled run (0.403, 'heavy run@.35', [0.0, 2.97, 0.45], 'hips0.82 legL0.08 legR0.06 spine0.04', 'bottom:', [-0.04, 3.1, 0.55], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   raglan run (0.393, 'heavy run@.35', [0.0, 2.97, 0.44], 'hips0.82 legL0.08 legR0.06 spine0.04', 'bottom:', [-0.04, 3.1, 0.55], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   cable run (0.392, 'heavy run@.35', [-0.0, 2.97, 0.44], 'hips0.82 legL0.10 legR0.06', 'bottom:', [-0.04, 3.1, 0.55], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   hoodie run (0.375, 'heavy run@.35', [-0.0, 2.97, 0.43], 'hips0.80 legL0.12 legR0.06', 'bottom:', [-0.04, 3.1, 0.55], 'hips0.78 spine0.12 legL0.06 legR0.04') 
+   turtle run (0.367, 'heavy run@.35', [-0.0, 2.96, 0.42], 'hips0.80 legL0.12 legR0.06', 'bottom:', [-0.04, 3.1, 0.55], 'hips0.78 spine0.12 legL0.06 legR0.04')
+time 215.3
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
