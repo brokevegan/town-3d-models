@@ -159,7 +159,7 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
 _LEGS = {}
 def trouser_legs(B, q):
     """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
-    if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers")]
+    if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers") + (("bottom:cargo",) if q > 1 else ())]
     return _LEGS[q]
 def under(B, q, m, gap=None, free=False, least=.006):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
@@ -167,7 +167,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
     Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well.
     Levels 0 and 1: the layers spread evenly between `least` and the room there is (smart trousers leave only .016 on the outer side of the calf).
     free: the shoe hides the skin of the lower shin (zone "shinB"), so its shaft may go in as far as it has to (only from very far: the edge of that zone is ragged)."""
-    gap = [.004, .006, .014, .014][q] if gap is None else gap; tr, sk = trouser_legs(B, q), B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
+    gap = [.004, .006, .008, .014][q] if gap is None else gap; tr, sk = trouser_legs(B, q), B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
     for i, p in enumerate(m.v):
         if not .23 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
@@ -183,7 +183,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
     for i, d, o, room, a, y in K:
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o
         if top > room:      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
-            r = room - .035 if free else max(room, .014, min(.020, room + .010))      # (trousers from very far have few corners and do not follow the calf)
+            r = room - .035 if free else max(room, .008)      # (trousers from very far have few corners and do not follow the calf)
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo = least; r = max(room, .013); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
@@ -229,8 +229,10 @@ def shoe(*names):
                 if q > 1:
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
-                free = "shinB" in meta.get("hide", ()); under(B, q, m, free=free)
-                if q and not free: k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .009, .012][q], into=.035) if k else None
+                free = "shinB" in meta.get("hide", ())
+                if q > 1 and not free:      # (nearer than that figure.js itself puts the skin under the shoes)
+                    k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .006, .012][q], into=.035) if k else None
+                under(B, q, m, free=free)
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
