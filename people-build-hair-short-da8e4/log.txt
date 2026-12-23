@@ -1,24 +1,24 @@
-  style:side: 1942 / 710 / 172 / 80 triangles, 1.1 s
-  style:short: 2218 / 850 / 220 / 122 triangles, 1.2 s
-  style:crop: 2074 / 620 / 238 / 146 triangles, 1.1 s
-  style:buzz: 1190 / 330 / 112 / 50 triangles, 0.4 s
-  style:fade: 2786 / 798 / 184 / 92 triangles, 1.2 s
-  style:slick: 1688 / 566 / 260 / 122 triangles, 0.8 s
-  style:quiff: 2198 / 722 / 192 / 92 triangles, 1.0 s
-  style:spiky: 2582 / 1020 / 208 / 122 triangles, 1.1 s
-  style:messy: 2334 / 682 / 274 / 146 triangles, 1.3 s
-  style:curtain: 2072 / 720 / 258 / 104 triangles, 1.2 s
-  style:bangs: 1712 / 624 / 292 / 146 triangles, 0.9 s
-  style:undercut: 2002 / 578 / 172 / 74 triangles, 0.7 s
-  style:mullet: 2540 / 846 / 360 / 206 triangles, 1.3 s
-  style:receding: 2064 / 754 / 184 / 86 triangles, 1.0 s
-  style:ring: 1374 / 424 / 138 / 50 triangles, 0.6 s
-  style:pixie: 2196 / 786 / 274 / 128 triangles, 1.2 s
-  style:bob: 2742 / 946 / 362 / 170 triangles, 1.6 s
-  style:bluntbob: 2442 / 902 / 472 / 210 triangles, 1.3 s
-  style:perm: 2538 / 630 / 214 / 104 triangles, 1.3 s
-written kB [356, 664]
-time 36.6
+  style:side: 1942 / 710 / 172 / 70 triangles, 1.0 s
+  style:short: 2218 / 850 / 220 / 106 triangles, 1.0 s
+  style:crop: 2074 / 620 / 238 / 106 triangles, 1.0 s
+  style:buzz: 1330 / 330 / 112 / 40 triangles, 0.3 s
+  style:fade: 2902 / 798 / 184 / 82 triangles, 1.0 s
+  style:slick: 1826 / 608 / 264 / 100 triangles, 0.8 s
+  style:quiff: 2198 / 722 / 192 / 82 triangles, 0.9 s
+  style:spiky: 2740 / 610 / 196 / 94 triangles, 0.9 s
+  style:messy: 2334 / 682 / 274 / 106 triangles, 1.1 s
+  style:curtain: 2072 / 720 / 258 / 82 triangles, 1.0 s
+  style:bangs: 1884 / 688 / 292 / 96 triangles, 0.9 s
+  style:undercut: 2002 / 578 / 172 / 64 triangles, 0.6 s
+  style:mullet: 2508 / 846 / 306 / 110 triangles, 1.1 s
+  style:receding: 2064 / 754 / 184 / 76 triangles, 0.8 s
+  style:ring: 1374 / 424 / 138 / 50 triangles, 0.5 s
+  style:pixie: 2232 / 806 / 274 / 94 triangles, 1.0 s
+  style:bob: 2722 / 1020 / 334 / 102 triangles, 1.3 s
+  style:bluntbob: 2602 / 922 / 332 / 108 triangles, 1.1 s
+  style:perm: 2518 / 610 / 214 / 88 triangles, 1.1 s
+written kB [320, 640]
+time 31.0
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
