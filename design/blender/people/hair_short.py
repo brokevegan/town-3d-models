@@ -63,9 +63,9 @@ def shell(H, line, lift, round_=.42, tone=.74, body=None, kind="straight", n=Non
 
 def full(B):
     """The skin of the heavy body, whose nape is the fullest of all: (tree of its head and neck, middle of its head, mix, face)."""
-    if not hasattr(B, "full_"):
-        mix, face, _ = FOLK["heavy"]; V = B.shaped(B.V, B.W, mix, face); F_ = [tuple(f) for f, z in zip(B.F, B.zone) if z in ("head", "neck")]; B.full_ = (BVHTree.FromPolygons([tuple(p) for p in V], F_), B.shaped([B.SC], [W(head=1)], mix)[0], mix, face)
-    return B.full_
+    if not hasattr(B, "short_full_"):
+        mix, face, _ = FOLK["heavy"]; V = B.shaped(B.V, B.W, mix, face); F_ = [tuple(f) for f, z in zip(B.F, B.zone) if z in ("head", "neck")]; B.short_full_ = (BVHTree.FromPolygons([tuple(p) for p in V], F_), B.shaped([B.SC], [W(head=1)], mix)[0], mix, face)
+    return B.short_full_
 def spots(n, q):
     """Where on a face the distance to the skin is measured (weights of its corners). The large faces of the coarser levels are looked at closely, along both diagonals: a fold of the neck is narrower than they are."""
     W_ = [[1 / n] * n] + [[.5 if j in (i, (i + 1) % n) else 0 for j in range(n)] for i in range(n)] + ([[.375, .375, .125, .125], [.125, .125, .375, .375]] if n == 4 else [])
@@ -97,14 +97,14 @@ def keep_out(H, edge, K):
 
 def skins(B):
     """The skin of the head and the neck of all six bodies of the pictures: points, middles of edges and of faces, without the ears."""
-    if not hasattr(B, "skins_"):
-        W_ = {}; B.skins_ = []
+    if not hasattr(B, "short_skins_"):
+        W_ = {}; B.short_skins_ = []
         for f, z, r_ in zip(B.F, B.zone, B.reg):
             if z in ("head", "neck") and r_ != "ear":
                 f = [int(i) for i in f]; W_[tuple(sorted(f))] = 1
                 for i in range(len(f)): W_[(f[i],)] = 1; W_[tuple(sorted((f[i], f[(i + 1) % len(f)])))] = 1
-        for mix, face, _ in FOLK.values(): V = B.shaped(B.V, B.W, mix, face); B.skins_.append((mix, face, B.shaped([B.SC], [W(head=1)], mix)[0], np.array([V[list(k)].mean(axis=0) for k in W_])))
-    return B.skins_
+        for mix, face, _ in FOLK.values(): V = B.shaped(B.V, B.W, mix, face); B.short_skins_.append((mix, face, B.shaped([B.SC], [W(head=1)], mix)[0], np.array([V[list(k)].mean(axis=0) for k in W_])))
+    return B.short_skins_
 def cover(H, edge):
     """The other way round than keep_out: wherever a point of the skin (a fold of the neck, a round temple) would show through the volume, on any body, the corners of the face above it move out."""
     B, m = H.B, H.m; F_ = [tuple(f) for f in m.f]
