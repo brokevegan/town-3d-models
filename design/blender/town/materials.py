@@ -191,7 +191,7 @@ def run(names):
     if not PAINTED and any(n in PHOTOS for n in names) and not os.path.isdir(PH): sys.exit("the photo sets (../src/ph) are not here")
     for name in names:
         if LAYERS[name].get("drawn"): continue
-        t0 = time.time(); got = None if PAINTED else photo(name); C, *planes = got or computed(name); save(os.path.join(TO, f"town-m-{name}.webp"), small(C, 1024), quality=LAYERS[name].get("mq", 74)); save(os.path.join(TO, f"town-r-{name}.webp"), np.repeat(grey4(planes, LAYERS[name].get("hi", 512))[..., None], 3, -1), quality=LAYERS[name].get("q", 62))
+        t0 = time.time(); got = None if PAINTED else photo(name); C, *planes = got or computed(name); save(os.path.join(TO, f"town-m-{name}.webp"), small(C, 1024), quality=LAYERS[name].get("mq", 68)); save(os.path.join(TO, f"town-r-{name}.webp"), np.repeat(grey4(planes, LAYERS[name].get("hi", 512))[..., None], 3, -1), quality=LAYERS[name].get("q", 56))
         print(f"ready: {name}, {'photo' if got else 'computed'}, mean colour {hexc_(C.mean((0, 1)))}, {time.time() - t0:.1f} s", flush=True); del C, planes, got; gc.collect()
     if not TRY: sheets()
 def sheets():

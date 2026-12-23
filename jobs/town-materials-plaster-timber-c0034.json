@@ -1,0 +1,15 @@
+{
+ "id": "1797984224",
+ "script": "design/blender/town/materials.py",
+ "args": [
+  "plaster",
+  "timber",
+  "planks",
+  "rooftile",
+  "shingle",
+  "stonewall",
+  "ashlar",
+  "brick",
+  "cobble"
+ ]
+}

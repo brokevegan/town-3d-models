@@ -8,10 +8,10 @@ cc0: words to find a downloaded photo set in design/blender/town/cc0/<name>/ (se
 PHOTOS = {
     "plaster": ("painted_plaster_wall", 0, 0, 1, 0, (1, 1, 1), 1, 1.7), "timber": ("rough_wood", 0, 0, 1, 1, (1, 1, 1), .8, 1), "stonewall": ("rustic_stone_wall_02", 0, 0, 1, 0, (1.12, 1.12, 1.12), .75, 1),
     "brick": ("red_brick_03", 0, 0, 1, 0, (1.42, 1.17, 1.02), .95, 1), "cobble": ("cobblestone_floor_04", 0, 0, 1, 0, (.95, .95, .95), .8, 1), "bark": ("bark_brown_02", 0, 0, 1, 0, (1.05, 1.05, 1.05), .7, 1),
-    "soil": ("brown_mud_02", 0, 0, 1, 0, (1.22, 1.02, .84), 1, 1.2), "gravel": ("ganges_river_pebbles", 0, 0, 1, 0, (1.20, 1.13, 1.0), .5, 1), "rock": ("mossy_rock", 0, 0, 1, 0, (1.1, 1.1, 1.1), .8, 1), "grass": ("leafy_grass", 0, 0, 1, 0, (1.05, 1.15, .85), 1, 1)}
+    "soil": ("brown_mud_02", 0, 0, 1, 0, (1.22, 1.02, .84), 1, 1.2), "gravel": ("ganges_river_pebbles", 0, 0, 1, 0, (1.20, 1.13, 1.0), .5, 1), "rock": ("mossy_rock", 0, 0, 1, 0, (1.1, 1.1, 1.1), .8, 1), "grass": ("leafy_grass", 0, 0, 1, 0, (.80, .98, .66), .8, 1)}
 LAYERS = {n: dict(i=i, size=s, **o) for i, (n, s, o) in enumerate([
-    ("plaster", 1.0, dict(tint=1)), ("timber", .70, dict(tint=1)), ("planks", .80, dict(tint=1, grid=(1, 12))), ("rooftile", 1.0, dict(tint=1, hi=1024, grid=(12, 12))),
-    ("shingle", 1.0, dict(tint=1, grid=(12, 10))), ("stonewall", 1.0, dict(hi=1024)), ("ashlar", 1.0, {}), ("brick", .50, dict(grid=(5, 12))),
-    ("cobble", 1.0, dict(hi=1024, grid=(14, 14))), ("paving", 1.0, {}), ("bark", .55, {}), ("painted", .60, dict(tint=1)),
+    ("plaster", 1.0, dict(tint=1)), ("timber", .70, dict(tint=1)), ("planks", .80, dict(tint=1, grid=(1, 12))), ("rooftile", 1.0, dict(tint=1, grid=(12, 12))),
+    ("shingle", 1.0, dict(tint=1, grid=(12, 10))), ("stonewall", 1.0, {}), ("ashlar", 1.0, {}), ("brick", .50, dict(grid=(5, 12))),
+    ("cobble", 1.0, dict(grid=(14, 14))), ("paving", 1.0, {}), ("bark", .55, {}), ("painted", .60, dict(tint=1)),
     ("metal", .50, dict(tint=1)), ("straw", .60, {}), ("grass", .75, {}), ("soil", 1.0, {}),
     ("gravel", .55, {}), ("rock", .90, {}), ("art", 1.0, dict(drawn=1)), ("windows", 1.0, dict(drawn=1)), ("shops", 1.0, dict(drawn=1))])}
