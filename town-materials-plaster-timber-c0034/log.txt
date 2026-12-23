@@ -1,0 +1,31 @@
+saved town-m-plaster.webp 1024 1024 94 KB
+saved town-r-plaster.webp 1024 1024 42 KB
+ready: plaster, photo, mean colour #BCBCBC, 0.7 s
+saved town-m-timber.webp 1024 1024 239 KB
+saved town-r-timber.webp 1024 1024 57 KB
+ready: timber, photo, mean colour #BBBBBB, 0.5 s
+saved town-m-planks.webp 1024 1024 44 KB
+saved town-r-planks.webp 1024 1024 51 KB
+ready: planks, computed, mean colour #7D7466, 15.3 s
+saved town-m-rooftile.webp 1024 1024 76 KB
+saved town-r-rooftile.webp 1024 1024 86 KB
+ready: rooftile, computed, mean colour #AC9D8F, 4.0 s
+saved town-m-shingle.webp 1024 1024 80 KB
+saved town-r-shingle.webp 1024 1024 76 KB
+ready: shingle, computed, mean colour #A49F97, 3.8 s
+saved town-m-stonewall.webp 1024 1024 111 KB
+saved town-r-stonewall.webp 1024 1024 127 KB
+ready: stonewall, photo, mean colour #93826D, 0.5 s
+saved town-m-ashlar.webp 1024 1024 122 KB
+saved town-r-ashlar.webp 1024 1024 115 KB
+ready: ashlar, computed, mean colour #C3B79B, 3.7 s
+saved town-m-brick.webp 1024 1024 243 KB
+saved town-r-brick.webp 1024 1024 78 KB
+ready: brick, photo, mean colour #95614D, 0.5 s
+saved town-m-cobble.webp 1024 1024 112 KB
+saved town-r-cobble.webp 1024 1024 124 KB
+ready: cobble, photo, mean colour #807762, 0.5 s
+small sheets not made (some surfaces are not here): run  materials.py sheets  where all are
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

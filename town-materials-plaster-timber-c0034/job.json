@@ -1,0 +1,26 @@
+{
+ "name": "town-materials-plaster-timber-c0034",
+ "id": "1797984224",
+ "exit": 0,
+ "seconds": 37,
+ "files": [
+  "js/town/assets/town-m-plaster.webp",
+  "js/town/assets/town-r-timber.webp",
+  "js/town/assets/town-r-ashlar.webp",
+  "js/town/assets/town-r-planks.webp",
+  "js/town/assets/town-m-planks.webp",
+  "js/town/assets/town-m-rooftile.webp",
+  "js/town/assets/town-r-brick.webp",
+  "js/town/assets/town-r-rooftile.webp",
+  "js/town/assets/town-m-brick.webp",
+  "js/town/assets/town-r-cobble.webp",
+  "js/town/assets/town-r-stonewall.webp",
+  "js/town/assets/town-r-plaster.webp",
+  "js/town/assets/town-r-shingle.webp",
+  "js/town/assets/town-m-timber.webp",
+  "js/town/assets/town-m-cobble.webp",
+  "js/town/assets/town-m-ashlar.webp",
+  "js/town/assets/town-m-stonewall.webp",
+  "js/town/assets/town-m-shingle.webp"
+ ]
+}
