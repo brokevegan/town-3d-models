@@ -1,0 +1,14 @@
+{
+ "id": "1798039755",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "f-levels",
+  "trousers+top:shirt,chinos+top:tee,shorts+top:tee,cargo+top:tee,leggings+top:longsleeve,joggers+top:hoodie,wide+top:blouse,culottes+top:blouse,skirt+top:blouse,longskirt+top:tee,pleated+top:shirt,overalls+top:tee,pinafore+top:sweater",
+  "q=0,1,2,3",
+  "who=woman",
+  "turn=30,195",
+  "near=body",
+  "size=.5"
+ ]
+}
