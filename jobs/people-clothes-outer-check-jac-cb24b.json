@@ -1,0 +1,10 @@
+{
+ "id": "1798048056",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "check",
+  "jacket:",
+  "under=top:hoodie,top:cable,top:sweater,top:turtle,top:tee,top:blouse",
+  "q=0,1"
+ ]
+}
