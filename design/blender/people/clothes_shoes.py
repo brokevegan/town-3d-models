@@ -9,6 +9,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
 from headgear_all import slim, count, BUDGET, leaf
+from math import pi
 TAU = 2 * pi
 TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .128), (.60, .156), (.73, .164), (.84, .150), (.92, .117), (.975, .064), (1, 0)],
        "almond": [(0, 0), (.015, .050), (.05, .087), (.13, .114), (.28, .108), (.44, .116), (.60, .146), (.73, .152), (.84, .132), (.92, .098), (.975, .052), (1, 0)],
