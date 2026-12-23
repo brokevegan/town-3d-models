@@ -1,0 +1,14 @@
+{
+ "id": "1798034997",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "hats",
+  "long+hat:beanie,wavy+hat:cap,longbangs+hat:straw,braids+hat:beanie,pony+hat:cap,sweptlong+glasses:round,longcurly+glasses:round",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "w=230",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
