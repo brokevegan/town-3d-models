@@ -1,15 +1,50 @@
-  fachwerk         triangles near/middle/far [[17998, 3676, 659]]  near 161 KB, rest 56 KB, height 3.171, 3 s
-  rathaus          triangles near/middle/far [[19987, 3960, 699]]  near 176 KB, rest 58 KB, height 4.619, 6 s
-  wohnhaus         triangles near/middle/far [[13632, 2484, 610]]  near 133 KB, rest 43 KB, height 2.14, 2 s
-  wohnhaus2        triangles near/middle/far [[15374, 2494, 659]]  near 139 KB, rest 42 KB, height 2.881, 2 s
-  altbau           triangles near/middle/far [[17142, 3941, 689]]  near 153 KB, rest 53 KB, height 4.104, 3 s
-  bungalow         triangles near/middle/far [[9292, 2456, 630]]  near 94 KB, rest 39 KB, height 1.82, 2 s
-  stadtvilla       triangles near/middle/far [[16398, 3474, 703]]  near 146 KB, rest 51 KB, height 3.049, 2 s
-  site             triangles near/middle/far [[12928, 3124, 661]]  near 113 KB, rest 41 KB, height 3.216, 2 s
-  site-3x2         triangles near/middle/far [[13552, 3380, 699]]  near 116 KB, rest 44 KB, height 3.215, 2 s
-  bahnhof          triangles near/middle/far [[16508, 3500, 649]]  near 144 KB, rest 51 KB, height 2.715, 3 s
-  buecherei        triangles near/middle/far [[14519, 2721, 695]]  near 133 KB, rest 44 KB, height 2.309, 2 s
-index: 64 models, 124 KB; middle and far 522 KB, near 1508 KB
+  detail 0: 286 of 8571 faces left out
+  detail 1: 77 of 1806 faces left out
+  detail 2: 15 of 339 faces left out
+  fachwerk         triangles near/middle/far [[17342, 3519, 629]]  near 159 KB, rest 55 KB, height 3.171, 3 s
+  detail 0: 585 of 9462 faces left out
+!! 4.62 high or wide: more than 4.35, so this model is stored in larger steps (6494 per unit)
+  detail 0: 585 of 9462 faces left out
+  detail 1: 51 of 1986 faces left out
+  detail 2: 6 of 333 faces left out
+  rathaus          triangles near/middle/far [[18548, 3844, 685]]  near 169 KB, rest 56 KB, height 4.619, 9 s
+  detail 0: 257 of 6627 faces left out
+  detail 1: 49 of 1246 faces left out
+  detail 2: 13 of 322 faces left out
+  wohnhaus         triangles near/middle/far [[13016, 2386, 584]]  near 130 KB, rest 42 KB, height 2.14, 3 s
+  detail 0: 167 of 7458 faces left out
+  detail 1: 26 of 1255 faces left out
+  detail 2: 16 of 337 faces left out
+  wohnhaus2        triangles near/middle/far [[15018, 2442, 627]]  near 138 KB, rest 41 KB, height 2.881, 3 s
+  detail 0: 437 of 8150 faces left out
+  detail 1: 32 of 2002 faces left out
+  detail 2: 10 of 352 faces left out
+  altbau           triangles near/middle/far [[16177, 3871, 667]]  near 149 KB, rest 53 KB, height 4.104, 4 s
+  detail 0: 194 of 4302 faces left out
+  detail 1: 34 of 1174 faces left out
+  detail 2: 11 of 285 faces left out
+  bungalow         triangles near/middle/far [[8586, 2346, 533]]  near 88 KB, rest 37 KB, height 1.82, 2 s
+  detail 0: 316 of 7881 faces left out
+  detail 1: 40 of 1760 faces left out
+  detail 2: 9 of 364 faces left out
+  stadtvilla       triangles near/middle/far [[15690, 3392, 685]]  near 144 KB, rest 50 KB, height 3.049, 3 s
+  detail 0: 2073 of 6155 faces left out
+  detail 1: 100 of 1554 faces left out
+  detail 2: 15 of 342 faces left out
+  site             triangles near/middle/far [[8667, 2917, 631]]  near 84 KB, rest 40 KB, height 3.216, 3 s
+  detail 0: 1634 of 6453 faces left out
+  detail 1: 122 of 1682 faces left out
+  detail 2: 16 of 361 faces left out
+  site-3x2         triangles near/middle/far [[10151, 3127, 667]]  near 95 KB, rest 43 KB, height 3.215, 3 s
+  detail 0: 392 of 7974 faces left out
+  detail 1: 48 of 1784 faces left out
+  detail 2: 14 of 314 faces left out
+  bahnhof          triangles near/middle/far [[15644, 3400, 621]]  near 140 KB, rest 50 KB, height 2.715, 4 s
+  detail 0: 327 of 7119 faces left out
+  detail 1: 36 of 1390 faces left out
+  detail 2: 18 of 354 faces left out
+  buecherei        triangles near/middle/far [[13823, 2656, 658]]  near 130 KB, rest 43 KB, height 2.309, 3 s
+index: 71 models, 166 KB; middle and far 508 KB, near 1425 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
