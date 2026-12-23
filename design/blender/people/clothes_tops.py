@@ -65,7 +65,18 @@ def thin(m, hem, sl, back=True):
         return .2 if back and rear(p) else .3 if belly(p) else 1.0 if p[1] < y0 or abs(p[0]) < .30 and p[1] > 4.55 else .75
     for fn, k in ((rear, .62 * back), (belly, .50)): cut_ += k * sum(len(f) - 2 for f in m.f if all(fn(m.v[i]) for i in f))
     rest = [f for f, a in zip(m.f, m.a) if a[2][:3] != "arm" and not all(rear(m.v[i]) for i in f) and not all(belly(m.v[i]) for i in f)]; cut_ += .20 * sum(len(f) - 2 for f in rest)
-    r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return room(m)
+    r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return fill(room(m))
+def fill(m, times=3):
+    """Cloth spans over the hollows of the back and under the chest: points that lie in a dent come out as far as their neighbours."""
+    B = shell.now[0]; E = {}; C = {}; low_, high_ = up(3.66), up(4.86)
+    for f in m.f:
+        for k in range(len(f)): a, b = f[k - 1], f[k]; E.setdefault(a, set()).add(b); E.setdefault(b, set()).add(a); C[frozenset((a, b))] = C.get(frozenset((a, b)), 0) + 1
+    edge = {i for e, c in C.items() if c == 1 for i in e}; go = [i for i in E if i not in edge and low_ < m.v[i][1] < high_ and abs(m.v[i][0]) < .56]; N = {i: B.near(m.v[i], SKIN)[1] for i in go}
+    for _ in range(times):
+        L = {i: float(np.dot(np.mean([m.v[j] for j in E[i]], axis=0) - m.v[i], N[i])) for i in go}
+        for i, k in L.items():
+            if k > .001: m.v[i] = m.v[i] + N[i] * min(k, .03)
+    return m
 def room(m, least=.012, arm=None, times=2):
     """No face of the cloth cuts through the skin between its points."""
     B = shell.now[0]
@@ -314,6 +325,7 @@ def unseen(m, B, far=.32):
         keep.append(seen)
     E = {}
     for i, f in enumerate(m.f): [E.setdefault(frozenset((f[k - 1], f[k])), []).append(i) for k in range(len(f))]
+    keep = [k or (abs(m.v[f[0]][0]) > .28 and m.v[f[0]][1] > up(4.40) and a[2] == "torso") for k, f, a in zip(keep, m.f, m.a)]
     keep = [k or any(keep[j] for x in range(len(f)) for j in E[frozenset((f[x - 1], f[x]))]) for k, f in zip(keep, m.f)]      # and the row next to it, so that no hole opens when a collar moves
     m.f, m.a = [f for f, k in zip(m.f, keep) if k], [a for a, k in zip(m.a, keep) if k]; return m
 def largest(m):
@@ -686,9 +698,9 @@ def mandarin(B, q):
     if q == 0: crumple(m, [(1.08, .20, .015, 5.5)], 2.6); wave(m, 2.85, .010, 4); rim(m, .015, keep=lambda p: dn(p[1]) > 4.6)
     else: lips(m, B, q)
     y = pit(B)
-    if q < 2: ends_at(m, B, q); g = .055; neckring(m, B, [(-.030, .022), (-.022, .032), (.10, .036), (.112, .030), (.100, .020), (.0, .018)] if q == 0 else [(-.030, .024), (.108, .034), (.03, .018)], 26 if q == 0 else 14, gap=g); placket(m, B, q, y - .01, low(m) + .01, .060, 0)
+    if q < 2: ends_at(m, B, q); g = .055; neckring(m, B, [(-.030, .022), (-.022, .032), (.10, .036), (.112, .030), (.100, .020), (.0, .018)] if q == 0 else [(-.030, .024), (.108, .034), (.03, .018)], 26 if q == 0 else 14, gap=g); placket(m, B, q, y - .01, up(3.24), .060, 0)
     else: far_collar(m, B, q, [(-.02, .034), (.105, .036)] + [(.03, .016)] * (q == 2))
-    if q < 2: buttons(m, B, np.linspace(y - .05, up(3.35), 7), 0, .021, q=q)
+    if q < 2: buttons(m, B, np.linspace(y - .05, up(3.31), 7), 0, .021, q=q)
     if q == 0: E = rims(m); tail(m, B, E["L"], [(-.110, -.012), (-.104, .022), (-.002, .020), (.004, -.004)], 16) if "L" in E else None; tail(m, B, E["R"], [(-.110, -.012), (-.104, .022), (-.002, .020), (.004, -.004)], 16) if "R" in E else None
     return done(m, TRUNK + LONG)
 @part("top:blouse")
