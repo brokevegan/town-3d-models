@@ -1,0 +1,39 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:794: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:798: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if k not in mats: mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; nt.links.new(at.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt
+00:25.631  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:26.741  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:27.952  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:30.557  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:31.663  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:32.933  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+neck:tie 126
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 859, in <module>
+    if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 812, in look
+    for n in ps: mt = part_(n)[1].get("meta", {}); hide |= set(mt.get("hide", ())); noears |= bool(mt.get("noears")); cov[n.split(":")[0]] = mt.get("covers", ())
+                      ~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 791, in part_
+    if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
+                                          ~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 682, in lanyard
+    for g in (1, -1): P = [p * V3(g, 1, 1) for p in spline(H_, n)]; N = [unit(V3(p[0], .25 if p[1] > up(4.72) else 0, p[2] + .05)) for p in P]; s.strip(P, N, .044 if q < 2 else .055, .008, "neck", wts=s.ws)
+                                                                                                                                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 157, in strip
+    s.over(G, [v > .1 for _, v in sec], N, .35 * min(.02, h if not callable(h) else h(.5)), closed)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 170, in over
+    p = lerp(lerp(a[j], b[j], u), lerp(a[k], b[k], u), v); c, m_ = s.near(p); e = p - c; h = np.dot(e, m_)
+                                                                   ~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 116, in near
+    def near(s, p): k = s.t.find_nearest(Vector(p)); return np.array(k[0]), s._n(k)
+                        ^^^
+AttributeError: 'Neck' object has no attribute 't'. Did you mean: 'at'?
+
+Error: script failed, file: 'design/blender/people/clothes_outer.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
