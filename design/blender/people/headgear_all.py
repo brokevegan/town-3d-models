@@ -82,7 +82,7 @@ def hat(*names):
                 _BODY[0] = B; m, o = fn(B, min(q, 1), n); o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); b = BUDGET["hat"][q]
                 if q < 2 and count(m) > b: print(f"  hat:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
-                if q: m = slim(m, b)
+                if q: m = orient(slim(m, b))
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, **soft), **meta), **o)
             PARTS["hat:" + n] = go; OWNER["hat:" + n] = fn.__module__
         return fn
@@ -442,7 +442,17 @@ class Drape:
         return [V3(q[0] * k, q[1], s.AX + (q[2] - s.AX) * k) for q, k in zip(Q, r / np.maximum(r0, 1e-6))]
     def wt(s, p): a = smooth(.02, -.30, p[1] - CHIN); return wmix(W(head=1), wmix(W(neck=1), W(chest=1), smooth(.35, 1, a)), a)
     def upper(s, m, off, rows, slot="hat", reg="", tone=1.0):
-        return [m.ring([(lambda ph, k: s.B.at_ph(t, ph * k, off(t, k)))(s.B.ph_of(t, s.y0(t)), k) for t in s.T], "head") for k in rows]
+        E = [s.B.ph_of(t, s.y0(t)) for t in s.T]      # near the crown the rows are circles, further down they follow the edge round the face
+        return [m.ring([s.B.at_ph(t, k * lerp(min(1.0, 1.7 * e), e, k), off(t, k)) for t, e in zip(s.T, E)], "head") for k in rows]
+    def soften(s, m, up_, L, it=4, away=.16):
+        """Behind the face the cloth runs from the head to the neck without a crease."""
+        G = [list(x) for x in up_[-3:]] + [list(x) for x in L[1:]]; n = len(s.T)
+        for _ in range(it):
+            N = {}
+            for k in range(1, len(G) - 1):
+                for i in range(n):
+                    if abs(tw(s.T[i])) > s.te + away: v = m.v; N[G[k][i]] = .5 * v[G[k][i]] + .125 * (v[G[k][i - 1]] + v[G[k][(i + 1) % n]] + v[G[k - 1][i]] + v[G[k + 1][i]])
+            for i, p in N.items(): m.v[i] = p
     def fall(s, start, end, off, rows, fold, bulge=.35):
         """Rows of points from `start` (a list, one per column) down to the shoulders: end(t) = how far out it ends, off = how far over the skin."""
         out = []
@@ -494,7 +504,7 @@ def hood(B, q, id):
     off = lambda t, k: .092 + .020 * gauss(k - 1, .25) * smooth(1.2, .2, ab(t)) + .070 * smooth(2.0, pi, ab(t)) * gauss(k - .62, .30) + .055 * smooth(1.3, 2.4, ab(t)) * smooth(.6, 1, k) + .012 * math.sin(6 * ab(t) + 9 * k) * smooth(.9, 1.6, ab(t)) * smooth(.4, .8, k)
     up_ = D.upper(m, off, [.16, .34, .52, .70, .86, 1.0] if not q else [.3, .65, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), lerp(.030, .092, 1 - D.oval(t))) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: .020 * math.sin(13 * k + 1.5 * math.cos(2 * t)) * smooth(0, .3, k) * smooth(1.0, .75, k) + .045 * math.sin(pi * k)
-    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.35, .7, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); inner = m.copy()
+    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.35, .7, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L); inner = m.copy()
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh()
     for h, g in ((-.012, .070), (.014, .062), (.022, .025), (.016, -.004), (-.006, -.010), (-.022, .020)) if not q else ((-.006, .06), (.018, .04), (.004, -.010), (-.020, .02)):
         r = []
@@ -572,7 +582,7 @@ def glasses(id, shape, sec, at=(.134, -.010), arm=(.0055, .012), tip=(.0065, .01
         s0 = sc(.6); w0 = s0[1] if isinstance(s0, tuple) else s0; out = max(L, key=lambda p: p[0] + .75 * p[1]); hx = max(ear[0] + .010, out[0] + w0 + .010); hinge = V3(hx, out[1] + .002, zz(hx) - .016)
         over = V3(ear[0] + .012, ear[1] - .020, ear[2] + .010); path = [hinge, lerp(hinge, over, .5) + V3(.005, .003, 0), over, over + V3(-.008, -.022, -.066), over + V3(-.022, -.092, -.106)]; P = spline(path, [11, 6, 4, 3][q])
         P = [p if p[2] > over[2] + .02 else (lambda a, b, d, f: a + b * max(d, arm[0] + .004))(*B.near(p, ("head",))) for p in P]; tube(P, lambda t: tuple(lerp(np.array(arm), np.array(tip), smooth(.62, .74, t)) + (.002 if q > 1 else 0)), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
-        E = spline([out + V3(-.004, 0, .002), lerp(out, hinge, .55) + V3(.006, .001, .004), hinge + V3(0, 0, .004), hinge + V3(0, 0, -.012)], 4 if q < 2 else 2); d0 = s0[2] if isinstance(s0, tuple) else max(s0, .005); tube(E, lambda t: (lerp(d0, arm[0], t) * 1.05, lerp(max(arm[1], w0 * .9), arm[1], t) * 1.05), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
+        E = spline([out + V3(-.004, 0, .002), lerp(out, hinge, .55) + V3(.006, .001, .004), hinge + V3(0, 0, .004), hinge + V3(0, 0, -.012)], [4, 3, 2, 2][q]); d0 = s0[2] if isinstance(s0, tuple) else max(s0, .005); tube(E, lambda t: (lerp(d0, arm[0], t) * 1.05, lerp(max(arm[1], w0 * .9), arm[1], t) * 1.05), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         m = m.both(); inn = min(L, key=lambda p: p[0] + abs(p[1] - cy - (.022 if not low else .010)) * .6); y1 = max(inn[1] + .006, br[1] + .002) if not low else inn[1] + .004; sm_ = [6, 4, 3, 3][q]
         Bk = spline([inn + V3(.004, 0, 0), V3(inn[0] * .45, y1 + .006, z0 + .003), V3(0, y1 + .009, z0 + .005), V3(-inn[0] * .45, y1 + .006, z0 + .003), inn * V3(-1, 1, 1) - V3(.004, 0, 0)], [9, 5, 3, 3][q]); th = sc(pi); r_ = (th[2] * .95, max(th[0], .008)) if isinstance(th, tuple) else (max(th, .005),) * 2; tube(Bk, lambda t: r_, sm_, m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         if bridge == "double" and q < 2: top = min(L, key=lambda p: abs(p[0] - .070) - 3 * (p[1] - cy)); tube(spline([top, V3(0, top[1] + .006, z0 + .004), top * V3(-1, 1, 1)], [7, 5, 3, 3][q]), lambda t: r_, sm_, m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
@@ -598,7 +608,7 @@ glasses("oval", sel(.098, .066, 2.15), .0062, mats=METAL, arm=(.0045, .0065), ti
 glasses("big", sel(.116, .102, 2.9, cut=.022), (.008, .011, .010), at=(.138, -.016), pads=False, arm=(.0060, .0110), tip=(.0065, .011))
 glasses("square", sel(.104, .072, 3.9, cut=.030, sweep=.006), top_heavy(.011, .011, .021, .012), pads=False, arm=(.0070, .0165), tip=(.0070, .0125))
 glasses("rimless", sel(.100, .062, 3.0, cut=.012), .0034, rim_slot="glass", mats={"frame": ["plain", .28, .8], "glass": ["plain", .05]}, arm=(.0040, .0055), tip=(.0060, .0095))
-glasses("sun", sel(.110, .078, 3.1, cut=.022, sweep=.012), top_heavy(.010, .012, .019, .012), pads=False, lens="black", mats={"black": ["plain", .06]}, arm=(.0070, .0160), tip=(.0070, .0125))
+glasses("sun", sel(.110, .078, 3.1, cut=.022, sweep=.012), top_heavy(.010, .012, .019, .012), pads=False, lens="black", n=(24, 12, 8, 6), mats={"black": ["plain", .06]}, arm=(.0070, .0160), tip=(.0070, .0125))
 glasses("aviator", pilot, .0060, at=(.136, -.004), bridge="double", lens="dark", n=(22, 12, 7, 6), mats={"frame": ["plain", .24, .9], "dark": ["plain", .06]}, arm=(.0045, .0065), tip=(.0065, .010))
 
 # ---------- pictures without the app ----------

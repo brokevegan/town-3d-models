@@ -23,7 +23,7 @@ def bag(*names):
                 m, meta = fn(B, min(q, 1), n); b = BUDGET["bag"][q]
                 if q < 2 and count(m) > b: print(f"  bag:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
-                if q: m = slim(m, b)
+                if q: m = orient(slim(m, b))
                 return m, dict(uv=lambda p, a, c: (p[0] * .8 + p[2] * .8, p[1]), noao=q > 1, meta=meta)
             PARTS["bag:" + n] = go; OWNER["bag:" + n] = fn.__module__; BAGS[n] = go
         return fn
@@ -106,7 +106,7 @@ def backpack(B, q, id):
             i = 11; frame_buckle(m, P[i], N[i], P[i + 1] - P[i], .080, tw_(P[i]), "black"); strap(m, [p + k * .006 for p, k in zip(P[2:11], N[2:11])], N[2:11], .080, .010, "bag", tw_, tone=.92, edge=.003)
             X_ = P[11]; d = V3(0, -1, 0); cord(m, [X_ + N[11] * .01, X_ + d * .10 + N[11] * .015, X_ + d * .20 + N[11] * .012], .010, tw_(X_), "bag2")
     if not q:
-        Pz, Nz = path_on(c, [(-.90, -.05), (-.90, .45), (-.70, .82), (0, .93), (.70, .82), (.90, .45), (.90, -.05)], 19, .003); cord(m, Pz, .011, w, "dark"); Pz, _ = path_on(pk, [(-.97, .60), (-.60, .66), (0, .68), (.60, .66), (.97, .60)], 13, .003); cord(m, Pz, .010, w, "dark"); p, k = pk.front(.62, .655, .008); tube([p, p - Y * .07 + k * .012], .010, 4, m=m, slot="metal", reg="torso", w=w)
+        Pz, Nz = path_on(c, [(-.90, -.05), (-.90, .45), (-.70, .82), (0, .93), (.70, .82), (.90, .45), (.90, -.05)], 17, .003); cord(m, Pz, .011, w, "dark"); Pz, _ = path_on(pk, [(-.97, .60), (-.60, .66), (0, .68), (.60, .66), (.97, .60)], 13, .003); cord(m, Pz, .010, w, "dark"); p, k = pk.front(.62, .655, .008); tube([p, p - Y * .07 + k * .012], .010, 4, m=m, slot="metal", reg="torso", w=w)
         p, k = pk.front(-.46, -.34, 0); clasp(m, p, k, Y, (.17, .12), w, "leather", .010); p2 = [c.P(pi / 2 + pi, .90), c.P(pi / 2 + pi, .985) + Y * .10, c.P(pi / 2 + pi, .985) + Y * .115 + Z * .07, c.c + Y * hy * .97 + Z * .06]; tube([mid + Y * hy * .93 - Z * .10 + X * -.09, mid + Y * (hy + .09) - Z * .10 + X * -.06, mid + Y * (hy + .09) - Z * .10 + X * .06, mid + Y * hy * .93 - Z * .10 + X * .09], (.020, .011), 6, m=m, slot="bag2", reg="torso", w=w)
         Ps, Ns = path_on(c, [(x, .36) for x in (-.66, -.33, 0, .33, .66)], 5, .012); strap(m, Ps, Ns, .058, .014, "bag2", w, edge=.004)
         for i in (0, 1, 2, 3, 4): strap(m, [Ps[i] + Y * .036 - Ns[i] * .008, Ps[i] + Y * .030 + Ns[i] * .008, Ps[i] - Y * .030 + Ns[i] * .008, Ps[i] - Y * .036 - Ns[i] * .008], [Ns[i]] * 4, .022, .006, "bag", w, edge=.002)

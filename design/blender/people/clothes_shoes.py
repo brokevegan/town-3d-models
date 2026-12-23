@@ -136,7 +136,7 @@ def shoe(*names):
                 m, meta = fn(B, min(q, 1), n); b = BUDGET["shoes"][q] // 2
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
                 m = orient(m)
-                if q: m = slim(m, b)
+                if q: m = orient(slim(m, b))
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
@@ -200,7 +200,7 @@ def ankleboots(B, q, id):
 @shoe("boots")
 def boots(B, q, id):
     """A leather boot up to the calf: welted sole, heel, strap with a buckle round the ankle, soft folds, loops to pull it on."""
-    s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.066, base=.040, n=[26, 16][q]); s.boxy = .104; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.78, .046), (1.00, .044)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
+    s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.066, base=.040, n=[25, 16][q]); s.boxy = .104; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.78, .046), (1.00, .044)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
     s.plate([(y, o + .004, *x) for y, o, *x in WELT] if not q else [(0, -.010), (.006, .004), (.006, .004), (.032, .008), (.040, -.012)]); s.heel(-.030, .93)
     rows = [0, .10, .24, .38, .38, .52, .68, .84, 1.0, 1.14, 1.32, 1.52, 1.72, 1.90, 1.90, 2.0] if not q else [0, .28, .55, .8, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.90 else "shoes", tone=lambda t, v: .90 if v < .38 and near_(t, pi) < 1.15 else 1.0, reg=leg_reg); s.rim(R[-1], reg="legL")
     if not q:
@@ -282,7 +282,7 @@ def clogs(B, q, id):
     if not q:
         for t in np.linspace(T[0] + .06, T[-1] - .06, 13): p, n = s.on(t, .050, .008); ball(p, (.0090, .0090, .0090), 4, 3, m=s.m, slot="gold", reg="shoe")
     f_ = lambda z: s.lift(z) + .092
-    return s.done(s.tuck(bare(B, f_, .88, (230, 100), q, keep=lambda c: c[2] < .30), f_)), dict(mats={"shoes": ["leather", .5], "shoes2": ["leather", .55], "wood": ["wood", .7], "gold": ["plain", .3, .8]})
+    return s.done(s.tuck(bare(B, f_, .88, (195, 100), q, keep=lambda c: c[2] < .30), f_)), dict(mats={"shoes": ["leather", .5], "shoes2": ["leather", .55], "wood": ["wood", .7], "gold": ["plain", .3, .8]})
 @shoe("slippers")
 def slippers(B, q, id):
     """A house shoe of felt with a fleecy edge and a soft footbed, open behind."""
