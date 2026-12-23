@@ -1,0 +1,10 @@
+{
+ "id": "1798049476",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-a1",
+  "tee,longsleeve,polo,henley,scoop,boat,tank,turtle,hoodie",
+  "views=woman/25/idle@0.1,woman/180/idle@0.1,heavy/-30/idle@0.1,man/212/idle@0.1,child/90/idle@0.1",
+  "size=1.3"
+ ]
+}

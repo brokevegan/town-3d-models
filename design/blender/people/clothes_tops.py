@@ -920,33 +920,103 @@ def tunic(B, q):
     return done(m, TRUNK + LONG)
 
 # ====================================================================== pictures ======================================================================
-WHO = {"woman": dict(fem=1), "man": dict(masc=1), "child": dict(kid=1, masc=.1), "girl": dict(kid=1, fem=.25), "heavy": dict(masc=1, heavy=.9), "old": dict(fem=1, elder=1), "slim": dict(fem=1, slim=.8), "bigwoman": dict(fem=1, heavy=.8)}
-SKINS = {"woman": ("#E9B48C", "#5A3520", "shoulder"), "man": ("#7A4A30", "#1C1412", "side"), "child": ("#F0C4A0", "#C08A48", "side"), "girl": ("#C98A62", "#3A1E16", "side"), "heavy": ("#E6B090", "#8A8078", "side"), "old": ("#EFCDB2", "#D8D4CC", "shoulder"), "slim": ("#C98A62", "#3A1E16", "side"), "bigwoman": ("#8A5A3C", "#1C1412", "side")}
+WHO = {"woman": dict(fem=1), "man": dict(masc=1), "child": dict(kid=1, masc=.1), "girl": dict(kid=1, fem=.25), "heavy": dict(masc=1, heavy=.9), "old": dict(fem=1, elder=1), "oldman": dict(masc=1, elder=1), "slim": dict(masc=1, slim=.8), "bigwoman": dict(fem=1, heavy=.8), "teen": dict(kid=.42, fem=.68)}
+SKINS = {"woman": ("#E9B48C", "#5A3520", "shoulder", "heart"), "man": ("#7A4A30", "#1C1412", "side", "square"), "child": ("#F0C4A0", "#C08A48", "side", "round"), "girl": ("#C98A62", "#3A1E16", "side", "round"), "heavy": ("#E6B090", "#8A8078", "side", "jowl"), "old": ("#EFCDB2", "#D8D4CC", "shoulder", "soft"), "oldman": ("#E9BE9C", "#C9C4BC", "side", "soft"), "slim": ("#C98A62", "#3A1E16", "side", "oval"), "bigwoman": ("#8A5A3C", "#1C1412", "shoulder", "round"), "teen": ("#C98A62", "#3A1E16", "shoulder", "round")}
 TINT = ["#6C5CD0", "#1F9C8C", "#E06A34", "#D2477C", "#4F7FC0", "#C8A23A", "#5C8F4A", "#B2483E", "#8A6FC4", "#E8E2D4"]
+def mask(name, size=(1280, 1440), box=(-1.6, 1.6, 1.5, 5.1)):
+    """A pattern of figure.js (GLSL_PAT) as a picture over the cloth coordinates."""
+    w, h = size; V, U = np.mgrid[0:h, 0:w] + .5; U = box[0] + U * (box[1] - box[0]) / w; V = box[2] + V * (box[3] - box[2]) / h; px = (box[1] - box[0]) / w; fr = lambda x: x - np.floor(x)
+    st = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); band = lambda x, duty, g: 1 - st(duty - 2 * px * g, duty + 2 * px * g, np.abs(fr(x) - .5) * 2); disc = lambda x, y, r: 1 - st(-px, px, np.hypot(x, y) - r)
+    polar = lambda x, y, n, a, b: 1 - st(-px, px, np.hypot(x, y) - lerp(a, b, .5 + .5 * np.cos(np.arctan2(y, x) * n)))
+    def cell(s_): gy = V / s_; gx = U / s_ + .5 * (np.floor(gy) % 2); return (fr(gx) - .5) * s_, (fr(gy) - .5) * s_
+    x, y = U, V - 4.22; one = (np.abs(U) < .16) & (np.abs(y) < .16)
+    if name == "stripes": return band(V / .15, .42, 1 / .15)
+    if name == "wide_stripes": return band(V / .34, .5, 1 / .34)
+    if name == "pinstripes": return band(U / .055, .16, 1 / .055)
+    if name == "checks": return .45 * band(U / .16, .5, 6) + .45 * band(V / .16, .5, 6)
+    if name == "dots": return disc(*cell(.115), .026)
+    if name == "flowers": c = cell(.17); return np.maximum(polar(*c, 5, .026, .052) - disc(*c, .014), 0)
+    if name == "stars": c = cell(.17); return polar(c[1], c[0], 5, .020, .050)
+    if name == "hearts": c = cell(.16); a, b = np.abs(c[0] / .05), c[1] / .05 + .15; return 1 - st(-px * 20, px * 20, np.hypot(a, b - .55 * np.sqrt(a)) - .8)
+    if name == "knit": r = np.floor(V / .11) % 3; a, b = fr(U / .11) - .5, fr(V / .11) - .5; d = np.where(r < .5, np.abs(a) + np.abs(b) - .34, np.where(r < 1.5, np.abs(b + np.abs(a) - .25) - .12, np.maximum(np.abs(b) - .2, np.abs(fr(a * 2) - .5) - .25))); return 1 - st(-px * 9, px * 9, d)
+    if name == "zigzag": return band(V / .15 + np.abs(fr(U / .13) - .5) * .9, .3, 7)
+    if name == "leaf": a, b = .8 * x - .6 * y, .6 * x + .8 * y; return one * (1 - st(-px, px, np.maximum(np.hypot(a - .07, b), np.hypot(a + .07, b)) - .125)) * (1 - band(a / .4 + .5, .02, 2.5))
+    if name == "paw": a = np.abs(x); return one * np.maximum.reduce([disc(x, y + .03, .05), disc(a - .026, y - .055, .022), disc(a - .066, y - .025, .021)])
+    if name == "note": return one * np.maximum.reduce([disc(x + .03, (y + .055) * 1.25, .036), ((np.abs(x) < .007) & (np.abs(y - .01) < .07)) * 1.0, ((np.abs(x - .03) < .036) & (np.abs(y - .06 + (x - .03) * .4) < .013)) * 1.0])
+    return one * np.maximum(disc(x, y, .046), polar(x, y, 10, .040, .095) - disc(x, y, .058))
+def pictures_():
+    """The weave tiles and the fold sheets of sheets.py as pictures for the preview: slope across, slope up, shade."""
+    import bpy, sheets as S_; out = {"micro": {}, "fold": {}}
+    def img(name, nx, ny, sh): n = nx.shape[0]; im = bpy.data.images.new(name, n, n, float_buffer=True); im.colorspace_settings.name = "Non-Color"; px = np.ones((n, n, 4), "f4"); px[..., 0], px[..., 1], px[..., 2] = nx[::-1] * .5 + .5, ny[::-1] * .5 + .5, sh[::-1]; im.pixels.foreach_set(px.ravel()); im.update(); return im
+    for k, (h, sh, a) in zip(MICRO, S_.micro()):
+        T = (*S_.slopes(h - h.mean(), 2.6 * a), np.clip(sh * np.ones_like(h), 0, 1.25) / 1.25)
+        if k in S_.PHOTO:
+            try: T = S_.photo(*S_.PHOTO[k])
+            except Exception as e: print("no photo", k, repr(e)[:120])
+        out["micro"][k] = img("m" + k, *T)
+    for k, c in zip(SHEETS, S_.folds()): c.h = S_.blur(c.h, 1.6, False); nx, ny = S_.slopes(c.h, c.n / (c.box[1] - c.box[0]), False)[0], S_.slopes(c.h, c.n / (c.box[3] - c.box[2]), False)[1]; px = c.n / (c.box[1] - c.box[0]); low = S_.blur(c.h, .10 * px, False); out["fold"][k] = img("f" + k, nx, ny, np.clip(1 + (c.h - low) * 9, .55, 1.12) / 1.25)
+    return out
 def look(B, name, ids, opt):
-    """A sheet: one row per garment (its id under it), one column per person, direction and pose. Bright green = a place without skin in the app (must never show)."""
+    """A sheet: one row per garment (its id under it), one column per person, moment and direction (views=woman/25/idle@0,heavy/180/sit or who=, turn=, pose=). The cloth is drawn as figure.js draws it: weave, folds, pattern=dots. Bright green = a place without skin in the app (must never show). per=2: two garments side by side."""
     import bpy, importlib, hair, rig, clips; from mathutils import Matrix
     lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c); lum = lambda h: float(np.dot(hx(h), (.3, .59, .11)))
     q, made = int(opt.get("q", 0)), {}
-    if opt.get("with"): import clothes_outer, clothes_bottoms
+    for x in opt.get("with", "").replace("+", " ").split():
+        try: x in PARTS or importlib.import_module({"jacket": "clothes_outer", "neck": "clothes_outer", "bottom": "clothes_bottoms", "bag": "clothes_bags"}[x.split(":")[0]]) if x != "bottom:jeans" and not x.startswith("shoes") else None
+        except Exception as e: print("not readable now:", x, repr(e)[:200])
     def get(n, lv=q):
-        if (n, lv) not in made: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv)
+        if (n, lv) not in made:
+            try: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv) or (Mesh(), {})
+            except Exception: import traceback; print("BROKEN", n, lv, " | ".join(traceback.format_exc().splitlines()[-5:]), flush=True); made[(n, lv)] = (Mesh(), {})
         return made[(n, lv)]
-    near = opt.get("near", "torso"); W_, H_, cy, hh = {"torso": (300, 380, .70, .62), "body": (230, 520, .53, 1.14), "neck": (380, 330, .87, .30), "dress": (300, 480, .58, .92)}[near]; k = float(opt.get("size", 1)); W_, H_ = int(W_ * k), int(H_ * k); who = opt.get("who", "woman,man").split(","); turns = [float(x) for x in opt.get("turn", "25,180").split(",")]; poses = opt.get("pose", "idle@0.1").split(","); hh *= float(opt.get("zoom", 1)); cy += float(opt.get("lift", 0))
-    sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 10)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 2; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#b4c4d2"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .8
-    sun = bpy.data.lights.new("s", "SUN"); sun.energy = 2.8; sun.angle = .06; sun.color = (1, .94, .86); so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; mats = {}
-    def mat(ro, me):
-        if (ro, me) not in mats: mt = bpy.data.materials.new("m"); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; nt.links.new(at.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[(ro, me)] = mt
-        return mats[(ro, me)]
-    def draw(P, m, cols, sf):
-        me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [list(f) for f in m.f]); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), "f4"); keys, li = {}, 0
+    near = opt.get("near", "torso"); W_, H_, cy, hh = {"torso": (300, 380, .70, .62), "body": (230, 520, .53, 1.14), "neck": (380, 330, .87, .30), "dress": (300, 480, .58, .92), "chest": (420, 420, .72, .42)}[near]; k = float(opt.get("size", 1)); W_, H_ = int(W_ * k), int(H_ * k); hh *= float(opt.get("zoom", 1)); cy += float(opt.get("lift", 0)); per = int(opt.get("per", 1))
+    views = [tuple(v.split("/")) for v in opt["views"].split(",")] if "views" in opt else [(w, t, p) for w in opt.get("who", "woman,man").split(",") for p in opt.get("pose", "idle@0.1").split(",") for t in opt.get("turn", "25,180").split(",")]; group = []
+    for w, t, p in views: (group[-1][2].append(float(t)) if group and group[-1][:2] == [w, p] else group.append([w, p, [float(t)]]))
+    sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 10)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 2; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#b4c4d2"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+    sun = bpy.data.lights.new("s", "SUN"); sun.energy = 2.9; sun.angle = .06; sun.color = (1, .94, .86); so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; mats = {}; PIC = pictures_() if opt.get("app", "1") == "1" else None; pat = {}
+    def patimg(n):
+        if n not in pat: M = mask(n); im = bpy.data.images.new("pat" + n, M.shape[1], M.shape[0], float_buffer=True); im.colorspace_settings.name = "Non-Color"; px = np.ones((*M.shape, 4), "f4"); px[..., :3] = M[..., None]; im.pixels.foreach_set(px.ravel()); im.update(); pat[n] = im
+        return pat[n]
+    def mat(ro, me, mic="plain", fold=None, pt=None):
+        """The surface as figure.js draws it: weave and folds bend the light and darken their hollows."""
+        k = (round(ro, 2), round(me, 2), mic, fold, pt)
+        if k in mats: return mats[k]
+        mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt; col = at.outputs[0]
+        if PIC:
+            N_ = nt.nodes.new; ln = nt.links.new; uv = N_("ShaderNodeUVMap").outputs[0]; slope = None
+            def mth(op, a, b=None):
+                n = N_("ShaderNodeVectorMath"); n.operation = op
+                for i, v in enumerate((a, b)):
+                    if v is None: continue
+                    if isinstance(v, tuple): n.inputs[i].default_value = v
+                    else: ln(v, n.inputs[i])
+                return n.outputs["Value"] if op == "DOT_PRODUCT" else n.outputs[0]
+            if pt: t = N_("ShaderNodeTexImage"); t.image = patimg(pt[0]); t.extension = "CLIP"; ln(mth("DIVIDE", mth("SUBTRACT", uv, (-1.6, 1.5, 0)), (3.2, 3.6, 1.0)), t.inputs[0]); mx = N_("ShaderNodeMix"); mx.data_type = "RGBA"; ln(t.outputs[0], mx.inputs[0]); ln(col, mx.inputs[6]); mx.inputs[7].default_value = (*lin(pt[1]), 1); col = mx.outputs[2]
+            for im, off, size, amp, dark in ((PIC["micro"].get(mic), (0, 0, 0), (MICRO_SIZE[MICRO.index(mic)],) * 2, 2.0, .85), (PIC["fold"].get(fold), (SHEET_BOX[fold][0], SHEET_BOX[fold][2], 0) if fold else 0, (SHEET_BOX[fold][1] - SHEET_BOX[fold][0], SHEET_BOX[fold][3] - SHEET_BOX[fold][2]) if fold else 0, 2.4, .75)):
+                if im is None: continue
+                t = N_("ShaderNodeTexImage"); t.image = im; ln(mth("DIVIDE", mth("SUBTRACT", uv, off), (*size, 1.0)), t.inputs[0]); sl = mth("MULTIPLY", mth("SUBTRACT", t.outputs[0], (.5, .5, 0)), (amp, amp, 0)); slope = sl if slope is None else mth("ADD", slope, sl)
+                sp = N_("ShaderNodeSeparateColor"); ln(t.outputs[0], sp.inputs[0]); mm = N_("ShaderNodeMath"); mm.operation = "MULTIPLY_ADD"; ln(sp.outputs[2], mm.inputs[0]); mm.inputs[1].default_value = 1.25 * dark; mm.inputs[2].default_value = 1 - dark; col = mth("MULTIPLY", col, mm.outputs[0])
+            d2 = mth("DOT_PRODUCT", slope, slope); a = N_("ShaderNodeMath"); a.operation = "MINIMUM"; ln(d2, a.inputs[0]); a.inputs[1].default_value = .95; b = N_("ShaderNodeMath"); b.operation = "SUBTRACT"; b.inputs[0].default_value = 1; ln(a.outputs[0], b.inputs[1]); c = N_("ShaderNodeMath"); c.operation = "SQRT"; ln(b.outputs[0], c.inputs[0]); cb = N_("ShaderNodeCombineXYZ"); ln(c.outputs[0], cb.inputs[2]); full = mth("ADD", mth("MULTIPLY", mth("ADD", slope, cb.outputs[0]), (.5, .5, .5)), (.5, .5, .5)); nm = N_("ShaderNodeNormalMap"); ln(full, nm.inputs["Color"]); ln(nm.outputs[0], bs.inputs["Normal"])
+        nt.links.new(col, bs.inputs["Base Color"]); return mt
+    plain_ = lambda: mats.setdefault("text", bpy.data.materials.new("text"))
+    def draw(P, m, cols, kw=None, pt=None):
+        kw = kw or {}; sf = kw.get("meta", {}).get("mats", {}); me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [list(f) for f in m.f]); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), "f4"); keys, li = {}, 0; uvf, sh_ = kw.get("uv"), kw.get("sheet"); uvl = me.uv_layers.new(name="u") if uvf and PIC else None; ub = np.zeros((len(me.loops), 2), "f4")
         for i, (f, a) in enumerate(zip(m.f, m.a)):
-            buf[li:li + len(f), :3] = lin(cols.get(a[0], "#ff00ff")) * a[1]; li += len(f); s = sf.get(a[0]) or SLOT[a[0]]; kk = (round(s[1], 2), s[2] if len(s) > 2 else SLOT[a[0]][2] if a[0] not in sf else 0)
+            if uvl: fc = np.mean([m.v[j] for j in f], axis=0); ub[li:li + len(f)] = [uvf(m.v[j], a, fc) for j in f]
+            buf[li:li + len(f), :3] = lin(cols.get(a[0], "#ff00ff")) * a[1]; li += len(f); z = sf.get(a[0]) or SLOT[a[0]]; kk = (z[1], z[2] if len(z) > 2 else SLOT[a[0]][2] if a[0] not in sf else 0, *((z[0], sh_(a) if callable(sh_) else sh_, pt if a[0] == "top" else None) if uvl else ()))
             if kk not in keys: keys[kk] = len(me.materials); me.materials.append(mat(*kk))
             me.polygons[i].material_index = keys[kk]
-        ca.data.foreach_set("color", buf.ravel()); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob); return ob
+        ca.data.foreach_set("color", buf.ravel()); (uvl.data.foreach_set("uv", ub.ravel()) if uvl else None); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob)
+        nn = kw.get("normals")
+        if nn is not None and opt.get("own", "1") == "1" and len(P) == len(nn) and getattr(m, "rest", None) is not None:      # the normals the file brings with it, turned with the cloth
+            u = Mesh(); u.v, u.f, u.a = m.rest, m.f, m.a; A0, A1 = np.array(u.normals()), None; u.v = list(P); A1 = np.array(u.normals()); D = np.asarray(nn) - A0; Z = A1 + D; Z /= np.maximum(np.linalg.norm(Z, axis=1), 1e-9)[:, None]; me.normals_split_custom_set_from_vertices([(z[0], -z[2], z[1]) for z in Z])
+        return ob
     def goals(spec):
         n, t = (spec.split("@") + ["0"])[:2]
+        if n not in clips.CLIPS and n not in ("sit", "reach"):
+            for m_ in ("clips_moves", "clips_work"):
+                try: importlib.import_module(m_)
+                except Exception as e: print("clips not loaded:", m_, repr(e)[:200])
         if n in clips.CLIPS: return clips.CLIPS[n]["fn"](float(t))
         if n == "sit": return dict(hips=(0, -1.42, -.30), footL=dict(at=(.02, 0, 1.12), yaw=.08, pole=(.05, 1, .6)), footR=dict(at=(.02, 0, 1.12), yaw=.08, pole=(.05, 1, .6)), armL=clips.hang(.45, .14, .85), armR=clips.hang(.45, .14, .85))
         return dict(clips.CLIPS["idle"]["fn"](0), armL=clips.hang(1.5, .5, .4), armR=clips.hang(.1, .1, 1.5))      # reach: one arm up, one bent
@@ -954,28 +1024,26 @@ def look(B, name, ids, opt):
         L, hp, e = rig.solve(goals(spec)); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
         for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
         P, Wt = np.asarray(P), np.asarray(Wt); out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
-    sheet = np.ones((H_ * len(ids), W_ * len(who) * len(turns) * len(poses), 4), "f4"); tmp = os.path.join(OUT, "_t.png"); os.makedirs(OUT, exist_ok=True); extra = [x for x in opt.get("with", "bottom:jeans").split("+") if x]
+    nr = -(-len(ids) // per); sheet = np.ones((H_ * nr, W_ * len(views) * per, 4), "f4"); tmp = os.path.join(OUT, "_t.png"); os.makedirs(OUT, exist_ok=True); extra = [x for x in opt.get("with", "bottom:jeans+shoes:sneakers").split("+") if x]; pats = [x for x in opt.get("pattern", "").split("+") if x]
     for ri, n in enumerate(ids):
-        try: get(n)
-        except Exception: import traceback; print("BROKEN", n, traceback.format_exc().splitlines()[-3:][0:3], flush=True); continue
-        ci = 0; tint = TINT[(ri + int(opt.get("tint", 0))) % len(TINT)] if "top" not in opt else "#" + opt["top"]; ps = [n] + [x for x in extra if not (x.startswith("bottom") and n in ("top:dress", "top:sundress"))]; hide = set(); [hide.update(get(x)[1].get("meta", {}).get("hide", ())) for x in ps]
-        for w in who:
-            skin, hc, sty = SKINS[w]; mix = WHO[w]; cols = dict(skin=skin, hair=hc, top=tint, top2=to(hx(tint) * .82) if lum(tint) > .72 else to(hx(tint) * .72 + .28), bottom="#46597A", bottom2="#36455F", button="#B9B2A4" if lum(tint) > .85 else "#EFE9DC", white="#FBF8F1", acc="#F2B33D", metal="#C9CDD6", gold="#E8B437", dark="#3A3340", black="#26232B", eye="#F4F0EA", cream="#F6EBD2", shoes="#F1EDE4", shoes2="#D8D2C6", sole="#EFE8DA", leather="#8C5A34", neck="#D94848", jacket="#4A5A48", jacket2="#6A7A68")
-            b = B.as_mesh(); Z_ = app_zone(B); b.f = [f for f, z in zip(B.F, Z_) if z not in hide]; b.a = [("skin", 1.0, "")] * len(b.f)
+        ci = (ri % per) * len(views); row = ri // per; tint = TINT[(ri + int(opt.get("tint", 0))) % len(TINT)] if "top" not in opt else "#" + opt["top"]; ps = [n] + [x for x in extra if not (x.startswith("bottom") and n in ("top:dress", "top:sundress"))]; hide = set(); [hide.update(get(x)[1].get("meta", {}).get("hide", ())) for x in ps]; pt = (pats[ri % len(pats)], "#" + opt.get("pc", "FBF3E2")) if pats else None
+        for w, spec, turns in group:
+            skin, hc, sty, face = SKINS[w]; mix = WHO[w]; cols = dict(skin=skin, hair=hc, top=tint, top2=to(hx(tint) * .82) if lum(tint) > .72 else to(hx(tint) * .72 + .28), bottom="#46597A", bottom2="#36455F", button="#B9B2A4" if lum(tint) > .85 else "#EFE9DC", white="#FBF8F1", acc="#F2B33D", metal="#C9CDD6", gold="#E8B437", dark="#3A3340", black="#26232B", eye="#F4F0EA", cream="#F6EBD2", shoes="#F1EDE4", shoes2="#D8D2C6", sole="#EFE8DA", leather="#8C5A34", neck="#D94848", jacket="#4A5A48", jacket2="#6A7A68", bag="#8C5A34", bag2="#6A4228")
+            b = B.as_mesh(); Z_ = app_zone(B); b.f = [f for f, z in zip(B.F, Z_) if z not in hide]
             if q: nn = B.as_mesh().orient().normals(); b.v = [p - nn[i] * (.030 if q == 1 else .040) if abs(p[0]) < .62 and 4.5 < p[1] < B.neck(math.atan2(p[0], p[2] + .01), 0)[1] else p for i, p in enumerate(b.v)]
             zn = [z for z in Z_ if z not in hide]; cols["lash"] = "#19E04A"
-            b.a = [("lash", 1, "") if z in ("chest", "belly", "hips", "collar") else ("bottom", 1, "") if z[:5] in ("thigh", "shinA") and not n.endswith("dress") else ("eye" if B.slot[f[0]] == "eye" else "skin", 1.0, "") for f, z in zip(b.f, zn)]
-            for spec in poses:
-                V_ = lambda P, Wt: posed(B.shaped(P, Wt, mix), Wt, mix, spec); obs = [draw(V_(b.v, b.w), b, cols, {})]
-                for x in ps + (["style:" + sty] if opt.get("hair", "1") == "1" else []):
-                    m, kw = get(x, 2 if x.startswith("style") else q); m = m.copy(); over_ = dict(bottom=("top", "jacket"), top=("jacket",)).get(x.split(":")[0], ()); gone = {c for y in ps if y.split(":")[0] in over_ for c in get(y)[1]["meta"].get("covers", ())}; keep = [i for i, t in enumerate(m.a) if t[2] not in gone and t[2][:3] not in gone]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]
-                    if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
-                    obs.append(draw(V_(m.v, m.w), m, cols, kw.get("meta", {}).get("mats", {})))
-                hd = V_(np.array([B.SC]), [W(head=1)])[0]; tall = hd[1] if spec.split("@")[0] != "sit" else hd[1] + 1.2; tgt = V3(hd[0] * .6, hd[1] - tall * (1 - cy), 0)
-                for tr in turns:
-                    r, el = math.radians(tr), math.radians(float(opt.get("up", 5))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * 14; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); M = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); co.matrix_world = M; h_ = tall * hh; cam.ortho_scale = h_ * max(1, W_ / H_); cu = bpy.data.curves.new("t", "FONT"); cu.body = n.split(":")[1] + (f"  {w}" if ci == 0 or len(who) > 1 else ""); cu.size = h_ * .045; tx = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(tx); tx.matrix_world = M @ Matrix.Translation((-h_ * W_ / H_ * .47, -h_ * .485, -2)); cu.materials.append(mat(1.0, 0)); so.rotation_euler = (math.radians(50), 0, math.radians(38) + r)
-                    sc.render.filepath = tmp; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(tmp); a = np.empty(W_ * H_ * 4, "f4"); im.pixels.foreach_get(a); bpy.data.images.remove(im); y0 = H_ * (len(ids) - 1 - ri); a = a.reshape(H_, W_, 4); a[:, 0] = a[0] = 1; sheet[y0:y0 + H_, ci * W_:(ci + 1) * W_] = a; ci += 1; bpy.data.objects.remove(tx); bpy.data.curves.remove(cu)
-                for o in obs: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+            b.a = [("lash", 1, "") if z in ("chest", "belly", "hips", "collar") else ("bottom", 1, "") if z[:5] in ("thigh", "shinA") and not n.endswith("dress") else ("black" if B.slot[f[0]] == "eye" and np.linalg.norm(np.array(B.V[list(f)].mean(axis=0))[:2] - (math.copysign(.126, B.V[f[0]][0]), 5.59)) < .030 else "eye" if B.slot[f[0]] == "eye" else "skin", 1.0, "") for f, z in zip(b.f, zn)]
+            shp = lambda P, Wt: B.shaped(P, Wt, mix, face); V_ = lambda P, Wt: posed(shp(P, Wt), Wt, mix, spec); obs = [draw(V_(b.v, b.w), b, cols)]
+            for x in ps + (["style:" + sty] if opt.get("hair", "1") == "1" else []):
+                m0, kw = get(x, 2 if x.startswith("style") else q); m = m0.copy(); m.rest = [np.array(v) for v in m.v]; over_ = dict(bottom=("top", "jacket"), top=("jacket",)).get(x.split(":")[0], ()); gone = {c for y in ps if y.split(":")[0] in over_ for c in get(y)[1].get("meta", {}).get("covers", ())}; keep = [i for i, t in enumerate(m.a) if t[2] not in gone and t[2][:3] not in gone]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]
+                if not m.f: continue
+                if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
+                obs.append(draw(V_(m.v, m.w), m, cols, kw, pt if x == n else None))
+            hd = V_(np.array([B.SC]), [W(head=1)])[0]; tall = hd[1] if spec.split("@")[0] != "sit" else hd[1] + 1.2; tgt = V3(hd[0] * .6, hd[1] - tall * (1 - cy), 0)
+            for tr in turns:
+                r, el = math.radians(tr), math.radians(float(opt.get("up", 6))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * 14; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); M = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); co.matrix_world = M; h_ = tall * hh; cam.ortho_scale = h_ * max(1, W_ / H_); cu = bpy.data.curves.new("t", "FONT"); cu.body = n.split(":")[1] + f"  {w}" + (f"  {pt[0]}" if pt else ""); cu.size = h_ * .045; tx = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(tx); tx.matrix_world = M @ Matrix.Translation((-h_ * W_ / H_ * .47, -h_ * .485, -2)); cu.materials.append(plain_()); so.rotation_euler = (math.radians(50), 0, math.radians(38) + r)
+                sc.render.filepath = tmp; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(tmp); a = np.empty(W_ * H_ * 4, "f4"); im.pixels.foreach_get(a); bpy.data.images.remove(im); y0 = H_ * (nr - 1 - row); a = a.reshape(H_, W_, 4); a[:, 0] = a[0] = 1; sheet[y0:y0 + H_, ci * W_:(ci + 1) * W_] = a; ci += 1; bpy.data.objects.remove(tx); bpy.data.curves.remove(cu)
+            for o in obs: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
         print(n, "triangles", sum(len(f) - 2 for f in get(n)[0].f), flush=True)
     os.remove(tmp); sheet[..., 3] = 1; im = bpy.data.images.new("o", sheet.shape[1], sheet.shape[0]); im.pixels.foreach_set(sheet.ravel()); im.filepath_raw = os.path.join(OUT, f"tops-{name}.jpg"); im.file_format = "JPEG"; im.save(filepath=os.path.join(OUT, f"tops-{name}.jpg"), quality=88); print("picture", sheet.shape)
 if __name__ == "__main__":
