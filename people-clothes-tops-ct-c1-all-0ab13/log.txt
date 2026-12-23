@@ -1,0 +1,60 @@
+   weld: 1 faces upside down, 1 left
+top:shirt 2136 / 598 / 306 / 190
+   armpit: still 3 faces turn over
+   weld: 2 faces upside down, 0 left
+top:tee 1782 / 476 / 218 / 162
+   weld: 2 faces upside down, 1 left
+   armpit: still 1 faces turn over
+top:longsleeve 1600 / 596 / 250 / 186
+   weld: 2 faces upside down, 1 left
+top:henley 1893 / 604 / 286 / 186
+   armpit: still 3 faces turn over
+top:scoop 1690 / 445 / 220 / 162
+top:boat 1586 / 516 / 292 / 186
+   armpit cover: most 0.05
+top:tank 1852 / 537 / 237 / 147
+   weld: 4 faces upside down, 2 left
+top:raglan 1588 / 580 / 262 / 190
+   armpit: still 2 faces turn over
+   weld: 2 faces upside down, 2 left
+top:jersey 2098 / 592 / 268 / 164
+   armpit: still 2 faces turn over
+top:polo 1852 / 543 / 226 / 186
+   weld: 1 faces upside down, 1 left
+top:turtle 1728 / 596 / 306 / 188
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+top:sweater 1878 / 594 / 304 / 188
+   weld: 2 faces upside down, 2 left
+top:cable 2640 / 716 / 310 / 190
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+top:hoodie 2262 / 592 / 310 / 190
+top:shirt_rolled 2042 / 598 / 304 / 186
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+top:shirt_open 2217 / 592 / 310 / 188
+top:mandarin 1915 / 595 / 290 / 186
+top:blouse 2349 / 597 / 304 / 188
+   weld: 2 faces upside down, 2 left
+top:ruffle 2436 / 593 / 288 / 162
+   weld: 1 faces upside down, 1 left
+top:peter 2244 / 574 / 306 / 190
+   weld: 1 faces upside down, 1 left
+   weld: 1 faces upside down, 1 left
+top:chef 2200 / 600 / 304 / 190
+   weld: 2 faces upside down, 2 left
+top:scrubs 1984 / 480 / 264 / 164
+   weld: 2 faces upside down, 2 left
+top:wrap 2333 / 662 / 310 / 188
+   weld: 2 faces upside down, 2 left
+top:dress 2593 / 643 / 284 / 194
+   armpit cover: most 0.05
+top:sundress 2653 / 850 / 350 / 198
+   weld: 2 faces upside down, 2 left
+top:tunic 1940 / 599 / 310 / 190
+time 134.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
