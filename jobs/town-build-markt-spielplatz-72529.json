@@ -1,0 +1,8 @@
+{
+ "id": "1797986172",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "markt",
+  "spielplatz"
+ ]
+}
