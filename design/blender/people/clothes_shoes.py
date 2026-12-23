@@ -74,7 +74,9 @@ class Shoe:
         if FAR[0]: b = m.ring([p + x * lip * 1.5 - V3(0, .012, 0) for p, x in zip(P, d)], None); m.bridge(ring_, b, slot=slot, reg=reg, tone=.6); return
         if reg == "legL": ring_ = m.ring(P, None)      # points of its own: the outer side then ends with level normals. (Tilted up, figure.js would take the skin just above the shaft for skin that comes through it, and dent it)
         a = m.ring([p + V3(0, up_, 0) + x * lip * .4 for p, x in zip(P, d)], None); b = m.ring([p + x * lip for p, x in zip(P, d)], None); e = m.ring([p + x * lip * 1.15 - V3(0, deep, 0) for p, x in zip(P, d)], None)
-        m.bridge(ring_, a, slot=slot, reg=reg); m.bridge(a, b, slot=slot, reg=reg, tone=.92); m.bridge(b, e, slot=inside, reg=reg, tone=dark)
+        m.bridge(ring_, a, slot=slot, reg=reg); m.bridge(a, b, slot=slot, reg=reg, tone=.92)
+        if reg != "legL": m.bridge(b, e, slot=inside, reg=reg, tone=dark); return
+        for i in range(len(b)): j = (i + 1) % len(b); m.face(m.ring([m.v[k] for k in (b[i], b[j], e[j], e[i])], None), slot=inside, reg=reg, tone=dark)      # (each piece of the lining has its own points: figure.js counts points to decide whether a shaft goes under the trouser leg)
     def plate(s, rings, slot="sole", tone=1.0, shape=None, cap=.7, top=None):
         """The sole: rings (height, how far out[, slot, tone]) from below to above. shape(th, k): extra offset (tread). top: slot of a closed upper side."""
         if FAR[0] and not callable(rings[0][0]): a, r = rings[1], rings[2:]; rings = [(0, *a[1:])] + ([a] if len(a) > 2 else []) + (r[1:] if r[0][:2] == a[:2] else r)      # from afar without the bevel below
@@ -161,6 +163,9 @@ def trouser_legs(B, q):
     """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
     if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers") + (("bottom:cargo",) if q > 1 else ())]
     return _LEGS[q]
+def leggings_at(B):
+    if "leggings" not in _LEGS: _LEGS["leggings"] = PARTS["bottom:leggings"](B, 0)[0].bvh()
+    return _LEGS["leggings"]
 def under(B, q, m, gap=None, free=False, least=.006):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     slim jeans or the smart trousers of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
@@ -175,7 +180,11 @@ def under(B, q, m, gap=None, free=False, least=.006):
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
-    G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH
+    G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide = {}
+    if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
+        lg = leggings_at(B)
+        for i, d, *_ in K: p = m.v[i]; l = float(np.dot(p - V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])), d)); h = lg.ray_cast(Vector(p + d * (1 - l)), Vector(-d), 1.0); wide[i] = _[0] - l + 1 - h[3] if h[0] is not None else .02
+        print("  leggings stand off", np.round(np.percentile(list(wide.values()), [5, 50, 90, 98]), 3))
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
             for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
@@ -188,7 +197,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-            if tall and q == 0: x = float(np.interp(o, [-.014, .024, max(top, .030)], [-.014, .006, max(room, .026)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
+            if tall and q == 0: x = float(np.interp(o, [-.014, .024, .050, max(top, .064)], [-.014, .004, max(.020, wide[i] + .006), max(room, .028, wide[i] + .014)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def belt(m, y):
