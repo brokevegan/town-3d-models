@@ -1,0 +1,15 @@
+{
+ "id": "1798014744",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "e1",
+  "style:side+earrings:stud,style:side+earrings:hoop,style:side+earrings:drop,style:side+earrings:pearl,style:side+earrings:tri,style:side+earrings:star",
+  "who=woman",
+  "turn=35,90",
+  "near=head",
+  "lift=-.12",
+  "zoom=.45",
+  "w=240"
+ ]
+}
