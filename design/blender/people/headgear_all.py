@@ -483,11 +483,11 @@ class Drape:
 @hat("hijab")
 def hijab(B, q, id):
     """A long scarf: smooth over the head, close round the face, drawn under the chin and thrown over the shoulder in soft folds."""
-    D = Drape(B, 1.02, .748, -.045, .36, n=(4, 10) if not q else (3, 6)); m = Mesh(); ab = lambda t: abs(tw(t)); nape = lambda t, k: .10 * smooth(1.5, 2.8, ab(t)) * smooth(.62, 1.0, k)
+    D = Drape(B, 1.02, .748, -.045, .36, n=(4, 10) if not q else (4, 7)); m = Mesh(); ab = lambda t: abs(tw(t)); nape = lambda t, k: .10 * smooth(1.5, 2.8, ab(t)) * smooth(.62, 1.0, k)
     off = lambda t, k: lerp(.034, lerp(.012, .024, smooth(.3, 1.0, ab(t))), smooth(.7, 1, k)) + nape(t, k) + .010 * math.sin(5 * ab(t) + 7 * k) * smooth(.9, 1.8, ab(t)) * smooth(.3, .7, k) + .012 * gauss(k - .86, .10) * smooth(1.2, .6, ab(t))
-    up_ = D.upper(m, off, [.16, .36, .56, .74, .88, 1.0] if not q else [.3, .65, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
+    up_ = D.upper(m, off, [.16, .36, .56, .74, .88, 1.0] if not q else [.22, .50, .76, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), .014) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: (.030 * math.sin(15.5 * k - 2.3 * math.sin(tw(t) * .5 + .35) * 1.6 + .6) * smooth(.10, .45, k) * smooth(1.05, .8, k) + .030 * smooth(0, .35, k)) * (.55 + .45 * math.cos(t * .8))
-    lo = D.fall(st, lambda t: .40 + .10 * abs(math.sin(t)) ** 2 + .035 * math.cos(t - .5), .065, [.14, .28, .42, .56, .70, .85, 1.0] if not q else [.3, .6, 1.0], wave, .42); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .050, 0) - V3(p[0], 0, p[2]) * .06 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.75); lift_off(B, m, [.022, .036][q], only=lambda p: p[1] < CHIN - .05 or p[1] < 5.7 and p[2] < .1)
+    lo = D.fall(st, lambda t: .40 + .10 * abs(math.sin(t)) ** 2 + .035 * math.cos(t - .5), .065, [.14, .28, .42, .56, .70, .85, 1.0] if not q else [.22, .45, .70, 1.0], wave, .42); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .050, 0) - V3(p[0], 0, p[2]) * .06 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.75); lift_off(B, m, .011); lift_off(B, m, [.022, .030][q], only=lambda p: p[1] < CHIN - .05 or p[1] < 5.7 and p[2] < .1)
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; k = len(P); r0, r1, r2 = (m.ring([(lambda a, n_, d, f: a + n_ * h + (p - B.SC) * V3(1, 1, 0) * g)(*B.near(p, ("head", "neck"))) for p in P], [m.w[i] for i in ed]) for h, g in ((.016, .026), (.016, -.010), (.002, .0)))
     [m.bridge(a, b, slot="hat", reg="cuff", tone=x) for a, b, x in ((r0, r1, 1.0), (r1, r2, .8))]
     # the end thrown from the right cheek under the chin to the left shoulder
@@ -500,11 +500,11 @@ def hijab(B, q, id):
 @hat("hood")
 def hood(B, q, id):
     """The hood of a jumper, worn up: wide and soft, a turned hem round the face with two cords, it comes together under the chin and lies round the neck."""
-    D = Drape(B, 1.06, .835, -.10, .34, n=(5, 9) if not q else (3, 6)); m = Mesh(); ab = lambda t: abs(tw(t))
+    D = Drape(B, 1.06, .835, -.10, .34, n=(5, 9) if not q else (4, 7)); m = Mesh(); ab = lambda t: abs(tw(t))
     off = lambda t, k: .092 + .020 * gauss(k - 1, .25) * smooth(1.2, .2, ab(t)) + .070 * smooth(2.0, pi, ab(t)) * gauss(k - .62, .30) + .055 * smooth(1.3, 2.4, ab(t)) * smooth(.6, 1, k) + .012 * math.sin(6 * ab(t) + 9 * k) * smooth(.9, 1.6, ab(t)) * smooth(.4, .8, k)
-    up_ = D.upper(m, off, [.16, .34, .52, .70, .86, 1.0] if not q else [.3, .65, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
+    up_ = D.upper(m, off, [.16, .34, .52, .70, .86, 1.0] if not q else [.22, .50, .76, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), lerp(.030, .092, 1 - D.oval(t))) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: .020 * math.sin(13 * k + 1.5 * math.cos(2 * t)) * smooth(0, .3, k) * smooth(1.0, .75, k) + .045 * math.sin(pi * k)
-    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.35, .7, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05)); inner = m.copy()
+    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.3, .62, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L); lift_off(B, m, .070, only=lambda p: p[1] > 5.55); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05)); inner = m.copy()
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh()
     for h, g in ((-.012, .070), (.014, .062), (.022, .025), (.016, -.004), (-.006, -.010), (-.022, .020)) if not q else ((-.006, .06), (.018, .04), (.004, -.010), (-.020, .02)):
         r = []
@@ -515,7 +515,7 @@ def hood(B, q, id):
         i = min(range(k), key=lambda i: abs(P[i][0] - s * .10) + 9 * (P[i][1] > 5.3)); a = P[i] + V3(0, -.03, .045); Q = [a]
         for y in (.10, .22, .34 + .03 * s): z = on_mesh_z(m, a[0] + s * .02, a[1] - y); Q.append(V3(a[0] + s * .02, a[1] - y, max(z + .012, .1)))
         P_ = spline(Q, [7, 4][q]); tube(P_, .0095, [5, 3][q], m=m, w=lambda p: D.wt(p), slot="white", reg="flat"); d = unit(P_[-1] - P_[-2]); tube([P_[-1], P_[-1] + d * .045], .013, [6, 3][q], m=m, w=lambda p: D.wt(p), slot="metal", reg="flat")
-    return m, dict(inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.07), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
+    return m, dict(inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.052), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
 def near_mesh(t, p, c):
     """Nearest point of a mesh, the normal there away from c, distance."""
     a, n, i, d = t.find_nearest(Vector(p)); a, n = np.array(a), np.array(n); return a, (n if np.dot(n, a - c) > 0 else -n), d, i
