@@ -1,8 +1,8 @@
 {
  "name": "rooms-build-probe1-probe2-sofa-70551",
- "id": "1797995553",
+ "id": "1797995939",
  "exit": 0,
- "seconds": 25,
+ "seconds": 15,
  "files": [
   "js/town/assets/rooms/sofa.bin",
   "js/town/assets/rooms/probe1.bin",
