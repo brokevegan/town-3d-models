@@ -15,6 +15,9 @@ TAU = 2 * pi
 BUDGET = {"hat": (1200, 550, 180, 90), "glasses": (1200, 400, 180, 140), "shoes": (3000, 840, 260, 170), "bag": (2000, 700, 260, 120)}
 tw = lambda t: (t + pi) % TAU - pi
 count = lambda m: sum(len(f) - 2 for f in m.f)
+def edge(front, side, back):
+    """Seat line of a hat: like the kit's edge(), but one even curve without a corner at the back of the head."""
+    a, b, c = ((front + back) / 2 + side) / 2, (front - back) / 2, ((front + back) / 2 - side) / 2; return lambda t: a + b * math.cos(t) + c * math.cos(2 * t)
 def weld(m, e=4):
     """Joins points at the same place (hard edges are made of double points), so that fewer triangles leave no gaps."""
     o = Mesh(); at, new = {}, []
@@ -31,15 +34,16 @@ def slim(m, n):
     m = weld(m); k = n
     while count(m) > n: r = reduce(m, k); k *= .93; m = r if count(r) <= n else m
     return m
-def press_map(B, inner, line, below=.022, grow=.30, gap=.010, nt=32, np_=20, most=2.3):
+def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, most=2.3, flat=.13, cap=.050):
     """How far from the middle of the skull hair may reach (figure.js `press`): inside the hat up to its cloth, at the rim close to
-    the skin, and under the rim it comes out thin and opens gently, so no hard ring of hair stands under the hat."""
+    the skin, and under the rim it comes out thin (for `flat` radians) and opens gently, so no hard ring of hair stands under the hat.
+    cap: hair under a hat is never thicker than this."""
     tr = inner.bvh(); R = np.zeros((np_, nt))
     for i in range(nt):
         a = TAU * i / nt; edge_ = B.ph_of(a, line(a))
         for j in range(np_):
-            ph = most * j / (np_ - 1); d = V3(math.sin(ph) * math.sin(a), math.cos(ph), math.sin(ph) * math.cos(a)); h = tr.ray_cast(Vector(B.SC + d * .15), Vector(d)); skin = B.radius(a, ph); out = skin + below + grow * max(0, ph - edge_)
-            R[j, i] = min(h[3] + .15 - gap, out if ph > edge_ else 9) if h[0] is not None else out if ph > edge_ - .1 else 9
+            ph = most * j / (np_ - 1); d = V3(math.sin(ph) * math.sin(a), math.cos(ph), math.sin(ph) * math.cos(a)); h = tr.ray_cast(Vector(B.SC + d * .15), Vector(d)); skin = B.radius(a, ph); out = skin + below + grow * max(0, ph - edge_ - flat)
+            R[j, i] = min(h[3] + .15 - gap, out if ph > edge_ - .04 else skin + cap) if h[0] is not None else out if ph > edge_ - .1 else 9
     return dict(t=nt, p=np_, max=most, r=[round(float(x), 3) for x in R.ravel()])
 def hat(*names):
     def deco(fn):
@@ -120,14 +124,14 @@ def pompom(m, c, r, q, slot="cream", seed=3):
 @hat("beanie", "bobble")
 def knitted(B, q, id):
     """A ribbed hat with a turned-up cuff that covers the tops of the ears; the bobble hat has a zigzag band and a pompom."""
-    ln = edge(.705, .560, .37); n = [36, 22][q]; T = round_(n); ear = lambda t: gauss(abs(tw(t)) - 1.62, .42); ro = rim_off(.012, .028); bob = id == "bobble"; high = .185
+    ln = edge(.705, .565, .42); n = [36, 22][q]; T = round_(n); ear = lambda t: gauss(abs(tw(t)) - 1.62, .42); ro = rim_off(.012, .028); bob = id == "bobble"; high = .185
     slack = lambda t, s: lerp(.066 if bob else .056, ro(t) + .008, smooth(.60, 1.0, s)) + .012 * ear(t) * smooth(.7, 1, s) + (.040 if bob else .070) * gauss(s - .34, .27) * (.55 - .45 * math.cos(t)) + (.010 * math.sin(t * 5 + 1.0) + .006 * math.sin(t * 9)) * gauss(s - .42, .22) - .016 * gauss(s, .12)
     m = Mesh(); cloth(m, B, T, ln, slack, [.12, .26, .42, .58, .72, .86, 1.0] if not q else [.2, .45, .72, 1.0]); inner = m.copy()
     prof = [(.25, .002), (-.004, .000), (-.016, .018), (.03, .036), (.45, .044), (.92, .038), (.98, .010)] if not q else [(.2, .002), (-.012, .008), (.05, .038), (.95, .038), (.98, .012)]
     R = [m.ring([B.on_head(t, ln(t) + high * k, ro(t) + .016 * ear(t) + d + .004 * math.sin(3 * t + 1) * (k > .3)) for t in T], "head") for k, d in prof]
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot="hat", reg="cuff", tone=.97)
     if bob:
-        z = [m.ring([B.at_ph(t, B.ph_of(t, ln(t)) * (s + (.020 if i % 2 else -.020)), slack(t, s) + .006) for i, t in enumerate(T)], "head") for s in (.55, .62)]; m.bridge(z[1], z[0], slot="cream", reg="", tone=1.0); pompom(m, B.at_ph(pi, .10, .150), .125, q)
+        z = [m.ring([B.at_ph(t, B.ph_of(t, ln(t)) * (s + (.020 if i % 2 else -.020)), slack(t, s) + .0045) for i, t in enumerate(T)], "head") for s in (.55, .615)]; m.bridge(z[1], z[0], slot="cream", reg="", tone=1.0); pompom(m, B.at_ph(pi, .10, .150), .125, q)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["rib", .94], "cream": ["fleece" if bob else "rib", .95]}))
 
 # ---------- caps with a peak ----------
@@ -138,7 +142,7 @@ def visor(m, S, t1, long, wide, drop, bend, nu, nv, slot="hat", under=None, thic
     """A peak: from the seat line between -t1 and t1 outwards; long, wide: how far it reaches, drop: how much it falls, bend: how much it is rolled round the face."""
     k = -1 if back else 1; t0 = pi if back else 0; c = S.on(t0); n = 2 * nu + 1; U = np.linspace(-1, 1, n)
     def P(u, v, h):
-        f = u * pi / 2 * .97; a = S.at(t0 + k * u * t1, 1, lift, -.004); o = c + S.X * wide * math.sin(f) * (1 - .10 * math.cos(f) ** 2) + S.F * k * (long - (long + abs(np.dot(a - c, S.F)) * .55) * (1 - math.cos(f) ** .62)) + S.U * (lift - drop - bend * math.sin(f) ** 2)
+        f = u * pi / 2 * .97; a = S.at(t0 + k * u * t1, 1, lift, -.004); o = c + S.X * wide * math.sin(f) * (1 - .10 * math.cos(f) ** 2) + S.F * k * (long - (long + abs(np.dot(a - c, S.F)) * .55) * (1 - math.cos(f) ** .62)) + S.U * (lift - (drop + bend * math.sin(f) ** 2) * (1 - abs(u) ** 5))
         p = a + (o - a) * v; return p + S.U * (h + .016 * math.sin(v * pi) * math.cos(f) + (.012 * (1 - v) if h < 0 else 0))
     V = np.linspace(0, 1, nv + 1); top = [m.ring([P(u, v, 0) for u in U], "head") for v in V]; e = m.ring([P(u, 1.012, -thick * .5) for u in U], "head"); bot = [m.ring([P(u, v, -thick) for u in U], "head") for v in ((1, .5, 0) if nv > 1 else (1, 0))]
     for i, (a, b) in enumerate(zip(top, top[1:])): m.bridge(b, a, closed=False, slot=slot, reg="flat", tone=(stitch or {}).get(i, 1.0))
@@ -199,13 +203,21 @@ def brimmed(m, S, T, wide, high, thick, slot="hat", rows=(0, .5, 1), under=.8, r
     """A brim: wide(t) outwards, high(t, x) over the seat line at x = 0 … 1 of its width."""
     up_ = [lambda t, x=x: (1, high(t, x), wide(t) * x - .010 * (x == 0), keep(x)) for x in rows]; lo = (1, 0) if len(rows) < 3 else (1, .5, 0); dn_ = [lambda t, x=x: (1, high(t, x) - thick, wide(t) * x, keep(x)) for x in lo]; e = lambda t: (1, high(t, 1) - thick / 2, wide(t) + thick * .5, keep(1)); k = len(rows) - 1
     return turn(m, S, T, up_ + [e] + dn_, slot=[slot] * k + [edge_slot or slot] * 2 + [slot] * (len(lo) - 1), reg=reg, tone=(tone or [1.0] * k) + [.92, .85] + [under] * (len(lo) - 1))
-def ribbon_round(m, S, T, h0, h1, r0, r1, d=.009, slot="hat2", tone=1.0):
-    """A band round the foot of a crown."""
-    return turn(m, S, T, [(r0, h0, d), (r1, h1, d), (r1, h1, d - .014)], slot=slot, reg="cuff", tone=[tone, tone * .8])
-def bow_flat(m, S, t, h, q, w=.036, slot="hat2"):
+def ribbon_round(m, S, T, on, h0, h1, d=.009, slot="hat2", tone=1.0):
+    """A band round the foot of a crown: it lies on the crown `on` itself, so that nothing shows through."""
+    tr = on.bvh(); R = [[], []]
+    for t in T:
+        for k, h in enumerate((h0, h1)):
+            for e in (0, 2e-3, -3e-3):
+                kp = 1 - smooth(0, .3, h); o, c = S.at(t + e, 2.6, h, 0, kp), S.at(t + e, 0, h, 0, kp); x = tr.ray_cast(Vector(o), Vector(unit(c - o)))
+                if x[0] is not None: break
+            R[k].append(np.array(x[0]) + unit(o - c) * d if x[0] is not None else S.at(t, 1, h, d + .02))
+    a, b, c = m.ring(R[0], "head"), m.ring(R[1], "head"), m.ring([p + unit(S.o - p) * .016 + S.U * .002 for p in R[1]], "head"); m.bridge(a, b, slot=slot, reg="cuff", tone=tone); m.bridge(b, c, slot=slot, reg="cuff", tone=tone * .8)
+def bow_flat(m, S, t, h, q, w=.036, slot="hat2", big=1.0):
     """The flat bow of a hat ribbon."""
     c = S.at(t, 1, h, .013); nn = c - S.o; nn = unit(nn - S.U * np.dot(nn, S.U)); x = np.cross(S.U, nn)
-    for a, b, w_ in ((-.055, .075, w),) + (((-.012, .016, w * 1.25),) if not q else ()):
+    w *= big
+    for a, b, w_ in ((-.055 * big, .075 * big, w),) + (((-.012 * big, .016 * big, w * 1.25),) if not q else ()):
         thin = w_ == w; P = [c + x * lerp(a, b, i / 3) - nn * .010 * (lerp(a, b, i / 3) / .07) ** 2 + nn * (0 if thin else .004) for i in range(4)]; k = lambda i: 1 + .25 * abs(i - 1.5) * thin; R = [m.ring([p - S.U * w_ * k(i), p - S.U * w_ * .95 * k(i) + nn * .010, p + S.U * w_ * .95 * k(i) + nn * .010, p + S.U * w_ * k(i)], "head") for i, p in enumerate(P)]; [m.bridge(u, v, closed=False, slot=slot, reg="cuff", tone=1.06) for u, v in zip(R, R[1:])]; m.face(R[0], slot=slot, reg="cuff"); m.face(R[-1], slot=slot, reg="cuff")
 def crown(m, S, T, prof, flat_from, close, B, least=.030):
     """The body of a hat: side below row flat_from, laid out flat above it; nowhere closer than `least` to the skull."""
@@ -213,39 +225,39 @@ def crown(m, S, T, prof, flat_from, close, B, least=.030):
 @hat("fedora")
 def felt(B, q, id):
     """A felt hat: crown with a crease from front to back and two dents at the front, ribbon with a flat bow, brim turned up at the back and down in front."""
-    ln = edge(.720, .622, .52); ro = rim_off(.014, .034); S = Seat(B, ln, ro); T = round_([30, 20][q]); m = Mesh(); H = .375
+    ln = edge(.718, .642, .575); ro = rim_off(.014, .034); S = Seat(B, ln, ro); T = round_([30, 20][q]); m = Mesh()
     dent = lambda t, h: -.150 * gauss(abs(tw(t)) - .62, .26) * smooth(.12, .30, h) * smooth(.44, .30, h)
     side = lambda r, h, k=0: (lambda t: (r + dent(t, h), h * (1 + .07 * math.cos(t)) - .055 * k * gauss(math.sin(t) * r, .20) * (.62 + .38 * math.cos(t)), 0, 1 - smooth(0, .3, h)))
     prof = [side(1, 0), side(.997, .12), side(.975, .20), side(.935, .27), side(.88, .325), side(.80, .362, .6), side(.64, .378, 1.2), side(.34, .373, 1.75)] if not q else [side(1, 0), side(.995, .12), side(.94, .26), side(.82, .355, .6), side(.45, .375, 1.6)]
-    inner = crown(m, S, T, prof, 4 if not q else 2, .262, B); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8); ribbon_round(m, S, T, .012, .104, 1.0, .997)
+    inner = crown(m, S, T, prof, 4 if not q else 2, .262, B); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8); ribbon_round(m, S, T, inner, -.004, .098)
     brimmed(m, S, T, lambda t: .185 + .012 * math.cos(2 * t), lambda t, x: x ** 1.4 * (.030 + .040 * abs(math.sin(t)) ** 2 - .085 * gauss(tw(t), .95) + .050 * gauss(tw(t - pi), .9)), .011, rows=(0, .5, 1) if not q else (0, 1), edge_slot="hat2"); bow_flat(m, S, 1.50, .056, q)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["suede", .94], "hat2": ["twill", .62], "dark": ["leather", .6]}))
 @hat("cowboy")
 def cowboy(B, q, id):
     """A western hat: tall crown with a crease on top and a long dent on each side, brim rolled up at the sides, leather band with a buckle."""
-    ln = edge(.728, .625, .53); ro = rim_off(.014, .034); S = Seat(B, ln, ro); T = round_([30, 20][q]); m = Mesh()
+    ln = edge(.722, .642, .575); ro = rim_off(.014, .034); S = Seat(B, ln, ro); T = round_([30, 20][q]); m = Mesh()
     dent = lambda t, h: -.150 * gauss(abs(tw(t)) - 1.02, .42) * smooth(.16, .34, h) * smooth(.52, .36, h)
-    side = lambda r, h, k=0: (lambda t: (r + dent(t, h), h * (1 + .10 * math.cos(t) + .04 * math.cos(2 * t)) - .080 * k * gauss(math.sin(t) * r, .22), 0, 1 - smooth(0, .3, h)))
+    side = lambda r, h, k=0: (lambda t: (r + dent(t, h), h * (1 + .10 * math.cos(t) + .04 * math.cos(2 * t)) - .066 * k * gauss(math.sin(t) * r, .22), 0, 1 - smooth(0, .3, h)))
     prof = [side(1, 0), side(.99, .12), side(.965, .21), side(.925, .30), side(.875, .375), side(.79, .425, .5), side(.62, .445, 1.1), side(.34, .440, 1.5)] if not q else [side(1, 0), side(.99, .12), side(.94, .27), side(.83, .405, .45), side(.45, .44, 1.4)]
-    inner = crown(m, S, T, prof, 4 if not q else 2, .325, B); ribbon_round(m, S, T, .012, .066, 1.0, .996, slot="leather"); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8)
-    brimmed(m, S, T, lambda t: .285 + .03 * math.cos(t) ** 2, lambda t, x: .200 * x ** 1.7 * abs(math.sin(t)) ** 2.4 - x * (.055 * gauss(tw(t), .75) + .030 * gauss(tw(t - pi), .7)), .013, rows=(0, .33, .68, 1) if not q else (0, .5, 1), edge_slot="hat2")
-    c = S.at(.85, 1, .039, .012); nn = c - S.o; nn = unit(nn - S.U * np.dot(nn, S.U)); x = np.cross(S.U, nn)
+    inner = crown(m, S, T, prof, 4 if not q else 2, .375, B); ribbon_round(m, S, T, inner, .0, .078, slot="leather"); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8)
+    brimmed(m, S, T, lambda t: .285 + .03 * math.cos(t) ** 2, lambda t, x: .200 * x ** 2.0 * abs(math.sin(t)) ** 2.4 - x * (.055 * gauss(tw(t), .75) + .030 * gauss(tw(t - pi), .7)), .013, rows=(0, .33, .68, 1) if not q else (0, .5, 1), edge_slot="hat2")
+    c = S.at(.85, 1, .046, .016); nn = c - S.o; nn = unit(nn - S.U * np.dot(nn, S.U)); x = np.cross(S.U, nn)
     if not q: tube([c + (x * a + S.U * b) * .034 + nn * .004 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], .0055, 4, m=m, w="head", slot="metal", reg="flat", caps=(False, False), up=nn); tube([c + x * -.030 + nn * .005, c + x * .036 + nn * .008], .004, 4, m=m, w="head", slot="metal", reg="flat", up=nn)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["suede", .92], "dark": ["leather", .6]}))
 @hat("sunhat")
 def sunhat(B, q, id):
     """A plaited straw hat with a round crown and a wide, gently waved brim, a ribbon with a bow whose ends hang over the brim at the back."""
-    ln = edge(.730, .625, .49); ro = rim_off(.014, .036); S = Seat(B, ln, ro); T = round_([32, 20][q]); m = Mesh(); side = lambda r, h: (lambda t: (r, h, 0, 1 - smooth(0, .3, h)))
+    ln = edge(.725, .642, .565); ro = rim_off(.014, .036); S = Seat(B, ln, ro); T = round_([32, 20][q]); m = Mesh(); side = lambda r, h: (lambda t: (r, h, 0, 1 - smooth(0, .3, h)))
     prof = [side(1, 0), side(1.0, .12), side(.985, .22), side(.93, .295), side(.80, .345), side(.55, .378), side(.26, .392)] if not q else [side(1, 0), side(.99, .17), side(.86, .325), side(.45, .385)]; inner = crown(m, S, T, prof, 3 if not q else 2, .396, B)
     wave = lambda t, x: -.075 * x ** 1.3 + x ** 2 * (.030 * math.sin(2 * t + .6) + .016 * math.sin(5 * t)) - .030 * x * gauss(tw(t - pi), .8); brimmed(m, S, T, lambda t: .37 + .02 * math.cos(t), wave, .010, rows=(0, .33, .66, 1) if not q else (0, .5, 1), keep=lambda x: 1 - .8 * x)
-    ribbon_round(m, S, T, .012, .080, 1.0, 1.0, slot="leather")
-    for a, h1, w_ in ((-.30, -.02, .034), (.26, -.045, .034)): P = [S.at(pi + a * k, 1, lerp(.046, .004, smooth(0, .4, k)) + (wave(pi, .33 * k * 1.2) + .012) * smooth(.3, .6, k), .014 + .20 * k ** 1.2, 1 - .4 * k) for k in np.linspace(0, 1, [6, 4][q])]; leaf(m, P, lambda t, w_=w_: w_ * (.55 + .45 * smooth(0, .5, t)), lambda t: .004, 4, slot="leather", up=S.U)
-    bow_flat(m, S, pi, .046, q, slot="leather")
+    ribbon_round(m, S, T, inner, -.004, .082, slot="leather")
+    for a, h1, w_ in ((-.34, -.02, .046), (.29, -.045, .046)): P = [S.at(pi + a * k, 1, lerp(.046, .006, smooth(0, .3, k)) + (wave(pi + a * k, .85 * k ** 1.2) + .014) * smooth(.15, .4, k), .016 + .30 * k ** 1.2, 1 - .4 * k) for k in np.linspace(0, 1, [6, 4][q])]; leaf(m, P, lambda t, w_=w_: w_ * (.55 + .45 * smooth(0, .5, t)), lambda t: .004, 4, slot="leather", up=S.U)
+    bow_flat(m, S, pi, .046, q, slot="leather", big=1.45)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["straw", .84], "leather": ["cotton", .7]}))
 @hat("bucket")
 def bucket(B, q, id):
     """A cotton hat with a sewn-in lid, eyelets at the sides and a sloping brim stitched in rows."""
-    ln = edge(.715, .612, .49); ro = rim_off(.013, .034); S = Seat(B, ln, ro); T = round_([32, 20][q]); m = Mesh(); wr = lambda t, h: .010 * math.sin(3 * t + 9 * h) * smooth(0, .15, h) * smooth(.36, .2, h); side = lambda r, h, d=0: (lambda t: (r + wr(t, h), h, d, 1 - smooth(0, .3, h)))
+    ln = edge(.708, .628, .550); ro = rim_off(.013, .034); S = Seat(B, ln, ro); T = round_([32, 20][q]); m = Mesh(); wr = lambda t, h: .010 * math.sin(3 * t + 9 * h) * smooth(0, .15, h) * smooth(.36, .2, h); side = lambda r, h, d=0: (lambda t: (r + wr(t, h), h, d, 1 - smooth(0, .3, h)))
     prof = [side(1.0, 0), side(.995, .10), side(.965, .20), side(.925, .298), side(.925, .306, .006), side(.90, .318, .004), side(.60, .350), side(.28, .364)] if not q else [side(1, 0), side(.97, .17), side(.915, .310), side(.5, .355)]
     k = len(prof) - 1; turn(m, S, T, prof, reg=["side"] * (4 if not q else 2) + ["top"] * 5, tone=[1, 1, 1, .8, .9] + [1] * 5 if not q else 1.0, close=(.368,)); B.lift(m, .028, ("head",)); inner = m.copy(); sweatband(m, B, round_(20), ln, ro)
     brimmed(m, S, T, lambda t: .165, lambda t, x: -.100 * x + .012 * x * math.sin(3 * t + 1), .012, rows=(0, .28, .52, .76, 1) if not q else (0, 1), keep=lambda x: 1 - .3 * x, tone=[1, .93, 1, .93] if not q else None)
@@ -256,7 +268,7 @@ def bucket(B, q, id):
 def beret(B, q, id):
     """A felted wool beret: narrow band, soft wide disc that lies on the skull and falls to one side, a little stalk."""
     ln = edge(.742, .640, .50); ro = rim_off(.013, .034); S = Seat(B, ln, ro); T = round_([34, 20][q]); m = Mesh(); a0 = -1.75; low = lambda t: .5 + .5 * math.cos(t - a0); fold = lambda t: math.sin(9 * t + 1) * .5 + math.sin(14 * t) * .5
-    row = lambda r, h, f=0, k=1.0: (lambda t: (1 + (r - 1) * (1 + .62 * k * (low(t) - .42)) + .016 * f * fold(t), h - .105 * k * low(t) * smooth(.8, 1.25, r) + .02 * k * (1 - low(t)), 0, 1 - .6 * smooth(0, .2, h)))
+    row = lambda r, h, f=0, k=1.0: (lambda t: (1 + (r - 1) * (1 + .62 * k * (low(t) - .42)) * (1 - .50 * gauss(tw(t), .9)) + .016 * f * fold(t), h - .105 * k * low(t) * smooth(.8, 1.25, r) + .02 * k * (1 - low(t)), 0, 1 - .6 * smooth(0, .2, h)))
     prof = [(1, 0, 0), (1, .030, .004), row(1.05, .044, 1, .4), row(1.24, .078, 1), row(1.34, .130, .5), row(1.27, .190), row(1.02, .265, 0, .7), row(.62, .335, 0, .3), row(.26, .372, 0, 0)] if not q else [(1, 0, 0), (1, .030, .004), row(1.26, .085, .8), row(1.29, .180), row(.85, .30, 0, .5), row(.4, .365, 0, 0)]
     turn(m, S, T, prof, reg=["cuff"] + ["top"] * 9, tone=[.8] + [1] * 9, close=(.374,)); B.lift(m, .024, ("head",)); inner = m.copy(); sweatband(m, B, round_(20), ln, ro, "dark"); c = S.at(0, 0, .37); c = c if B.where(c)[2] > .02 else c + S.U * .03; tube([c, c + S.U * .030 + S.X * .004, c + S.U * .052 + S.X * .012], lambda t: .010 - .003 * t, [6, 4][q], m=m, w="head", slot="hat", reg="flat")
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["wool", .95]}))
@@ -272,11 +284,16 @@ def kufi(B, q, id):
 @hat("toque", "baker")
 def kitchen(B, q, id):
     """A cook's hat: starched band, tall pleated top that sinks to one side; the baker's cap is the low one."""
-    tall = id == "toque"; ln = edge(.735, .622, .52); ro = rim_off(.013, .034); S = Seat(B, ln, ro); n = [36, 20][q]; T = round_(n); m = Mesh(); pl = lambda t, i=[0]: 1 if round(t / TAU * n) % 2 else -1
-    def row(r, h, p=0.0, lean=0.0, k=0.0): return lambda t: (r + p * pl(t) + k * (.6 * math.sin(3 * t + .8) + .4 * math.sin(5 * t)), h * (1 + (.16 * k / .05 * math.sin(2 * t + 2.2) if k else 0)) - lean * (.5 + .5 * math.cos(t - 2.3)), 0, 1 - smooth(0, .25, h))
-    if tall: prof = [(1, 0, .002), (1.012, .170, .010), (1.012, .176, .002), row(1.02, .200, .022), row(1.12, .275, .030, 0, .02), row(1.24, .390, .026, .02, .04), row(1.27, .490, .020, .05, .05), row(1.14, .570, .016, .06, .05), row(.80, .612, .010, .05, .03), row(.36, .612, .004, .03)] if not q else [(1, 0, .002), (1.012, .174, .008), row(1.14, .285, .028, 0, .02), row(1.27, .450, .02, .04, .05), row(1.08, .585, .016, .06, .05), row(.5, .61, 0, .04)]
-    else: prof = [(1, 0, .002), (1.006, .088, .008), (1.006, .094, .0), row(1.03, .108, .018), row(1.17, .160, .024), row(1.22, .215, .018), row(1.12, .268, .014), row(.78, .318, .010), row(.34, .350, .004)] if not q else [(1, 0, .002), (1.006, .091, .006), row(1.18, .165, .022), row(1.18, .240, .016), row(.7, .325, .008)]
-    turn(m, S, T, prof, reg=["cuff"] * 2 + ["side"] * 3 + ["top"] * 6 if not q else ["cuff"] + ["side"] * 2 + ["top"] * 4, tone=[1, .7, .88] + [1] * 8 if not q else 1.0, close=(.590 if tall else .356,)); B.lift(m, .026, ("head",)); inner = m.copy(); sweatband(m, B, round_(20), ln, ro)
+    tall = id == "toque"; ln = edge(.735, .625, .53); ro = rim_off(.013, .034); S = Seat(B, ln, ro); n = [39, 20][q]; T = round_(n); m = Mesh(); pl = (lambda t: -1.0 if round(t / TAU * n) % 3 == 0 else .4) if not q else (lambda t: 1 if round(t / TAU * n) % 2 else -1)
+    def row(r, h, p=0.0, lean=0.0, k=0.0): return lambda t: (r + p * pl(t) + k * (.6 * math.sin(3 * t + .8) + .4 * math.sin(5 * t)), h * (1 + k * math.sin(2 * t + 2.2)) - lean * (.5 + .5 * math.cos(t - 2.3)), 0, 1 - smooth(0, .25, h))
+    if tall: prof = [(1, 0, .002), (1.012, .170, .010), (1.012, .176, .002), row(1.02, .200, .030), row(1.13, .285, .050, 0, .01), row(1.24, .390, .052, .01, .03), row(1.25, .480, .046, .03, .04), row(1.10, .555, .036, .04, .04), row(.76, .592, .022, .04, .02), row(.34, .600, .008, .03)] if not q else [(1, 0, .002), (1.012, .174, .008), row(1.14, .285, .028, 0, .02), row(1.25, .450, .02, .03, .04), row(1.06, .565, .016, .05, .04), row(.5, .598, 0, .04)]
+    else: prof = [(1, 0, .002), (1.006, .088, .008), (1.006, .094, .0), row(1.04, .108, .026), row(1.17, .160, .042), row(1.21, .215, .036), row(1.10, .268, .028), row(.76, .318, .018), row(.34, .350, .006)] if not q else [(1, 0, .002), (1.006, .091, .006), row(1.18, .165, .022), row(1.18, .240, .016), row(.7, .325, .008)]
+    turn(m, S, T, prof, reg=["cuff"] * 2 + ["side"] * 3 + ["top"] * 6 if not q else ["cuff"] + ["side"] * 2 + ["top"] * 4, tone=[1, .7, .86] + [1] * 8 if not q else 1.0, close=(.584 if tall else .356,)); B.lift(m, .026, ("head",)); inner = m.copy()
+    if not q:      # the pleats lie over each other: one side of each is in shade
+        for i, f in enumerate(m.f):
+            c = np.mean([m.v[j] for j in f], axis=0) - S.o; u = (math.atan2(np.dot(c, S.X), np.dot(c, S.F)) / TAU * n) % 3; h = float(np.dot(c, S.U))
+            if m.a[i][2] in ("side", "top") and h > (.19 if tall else .10): m.a[i] = (m.a[i][0], m.a[i][1] * (.86 if u > 2 else .95 if u < 1 else 1.0), m.a[i][2])
+    sweatband(m, B, round_(20), ln, ro)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["cotton", .86]}))
 
 # ---------- helmets ----------
@@ -285,12 +302,12 @@ def hardhat(B, q, id):
     """A builder's helmet: smooth shell with raised ribs and a rain gutter, short peak, headband with a wheel at the back."""
     ln = edge(.775, .668, .57); so = lambda t, s: .064 - .010 * smooth(.7, 1, s); T = [x for x in round_([36, 20][q])]; m = Mesh(); rib = lambda t, s: 0.0
     def off(t, s):
-        ph = B.ph_of(t, ln(t)) * s; x = abs(math.sin(ph) * math.sin(t)); z = math.sin(ph) * math.cos(t); return so(t, s) + (.020 * smooth(.060, .030, x) + .012 * gauss(x - .30, .055)) * smooth(.92, .70, s) * (1 if not q else .8)
+        ph = B.ph_of(t, ln(t)) * s; x = abs(math.sin(ph) * math.sin(t)); z = math.sin(ph) * math.cos(t); return so(t, s) + (.016 * smooth(.125, .060, x) + .010 * gauss(x - .33, .070)) * smooth(.92, .70, s) * (1 if not q else .8)
     cloth(m, B, T, ln, off, [.12, .25, .38, .50, .62, .74, .87, 1.0] if not q else [.22, .45, .70, 1.0]); inner = m.copy(); S = Seat(B, ln, lambda t: so(t, 1)); lip = lambda t: .030 + .100 * smooth(1.05, .15, abs(tw(t))); dr = lambda t: -.006 - .030 * smooth(1.0, .1, abs(tw(t)))
     turn(m, S, T, [(1, 0, 0), lambda t: (1, dr(t) * .4, lip(t) * .5), lambda t: (1, dr(t), lip(t)), lambda t: (1, dr(t) - .010, lip(t) - .002), lambda t: (1, dr(t) * .4 - .012, lip(t) * .4), (1, -.004, -.012)] if not q else [(1, 0, 0), lambda t: (1, dr(t), lip(t)), lambda t: (1, dr(t) - .010, lip(t) - .002), (1, -.004, -.012)], reg="flat", tone=[1, 1, .9, .8, .75] if not q else [1, .9, .78])
     hb = edge(.735, .628, .50); R = [m.ring([B.on_head(t, hb(t) + y, d) for t in round_(20)], "head") for y, d in ((.055, .020), (0, .022), (-.004, .012), (.03, .010))]; [m.bridge(a, b, slot="dark", reg="cuff") for a, b in zip(R, R[1:] if not q else R[1:2])]
     if not q: p = B.on_head(pi, hb(pi) + .020, .024); disc(m, p, unit((p - B.SC) * V3(1, 0, 1)), V3(0, 1, 0), .036, "dark", 10, .022)
-    return m, dict(inner=inner, line=hb, meta=dict(mats={"hat": ["plain", .30], "dark": ["plain", .55]}))
+    return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["plain", .30], "dark": ["plain", .55]}))
 @hat("helmet")
 def helmet(B, q, id):
     """A bicycle helmet: ribs that run from front to back, deep openings between them, a coloured edge, straps that join under the ear and a buckle beside the chin."""
@@ -415,7 +432,7 @@ def hijab(B, q, id):
     [m.bridge(a, b, slot="hat", reg="cuff", tone=x) for a, b, x in ((r0, r1, 1.0), (r1, r2, .8))]
     # the end thrown from the right cheek under the chin to the left shoulder
     P = [(-.98, .16, .030), (-.75, -.03, .040), (-.35, -.13, .055), (.10, -.22, .072), (.55, -.30, .080), (1.05, -.345, .085), (1.55, -.33, .080), (2.0, -.34, .080)]; pts = []
-    for t, y, d in P: h = D.B.tree(("neck", "torso", "head"))[0].ray_cast(Vector((math.sin(t) * 1.2, CHIN + y, D.AX + math.cos(t) * 1.2)), Vector((-math.sin(t), 0, -math.cos(t)))); r = 1.2 - h[3]; pts.append(V3(math.sin(t) * (min(r, .46) + d), CHIN + y + (.03 if r > .46 else 0), D.AX + math.cos(t) * (min(r, .46) + d)))
+    for t, y, d in P: h = D.B.tree(("neck", "torso", "head", "armL", "armR"))[0].ray_cast(Vector((math.sin(t) * 1.2, CHIN + y, D.AX + math.cos(t) * 1.2)), Vector((-math.sin(t), 0, -math.cos(t)))); r = 1.2 - h[3] if h[0] is not None else .42; pts.append(V3(math.sin(t) * (min(r, .46) + d), CHIN + y + (.03 if r > .46 else 0), D.AX + math.cos(t) * (min(r, .46) + d)))
     pts = spline(pts, [12, 7][q]); N = [unit((p - V3(0, p[1] - .1, D.AX)) * V3(1, 1, 1)) for p in pts]; w_ = lambda k: .085 + .075 * math.sin(pi * min(1, .15 + k)) ; R = []
     for i, p in enumerate(pts): k = i / (len(pts) - 1); t = unit(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]); s = unit(np.cross(t, N[i])); w = w_(k); prof = ((-.5, -.014), (-.40, .018), (-.12, .010), (.10, .026), (.34, .012), (.5, -.014)) if not q else ((-.5, -.012), (-.2, .018), (.25, .018), (.5, -.014)); R.append(m.ring([p + s * w * a + N[i] * b for a, b in prof], D.wt(p)))
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="hat", reg="cuff")
@@ -438,7 +455,7 @@ def hood(B, q, id):
         i = min(range(k), key=lambda i: abs(P[i][0] - s * .10) + 9 * (P[i][1] > 5.3)); a = P[i] + V3(0, -.03, .045); Q = [a]
         for y in (.10, .22, .34 + .03 * s): z = on_mesh_z(m, a[0] + s * .02, a[1] - y); Q.append(V3(a[0] + s * .02, a[1] - y, max(z + .012, .1)))
         P_ = spline(Q, [7, 4][q]); tube(P_, .0095, [5, 3][q], m=m, w=lambda p: D.wt(p), slot="white", reg="flat"); d = unit(P_[-1] - P_[-2]); tube([P_[-1], P_[-1] + d * .045], .013, [6, 3][q], m=m, w=lambda p: D.wt(p), slot="metal", reg="flat")
-    return m, dict(inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
+    return m, dict(inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.07), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
 def on_mesh_z(m, x, y):
     h = m.bvh().ray_cast(Vector((x, y, 2)), Vector((0, 0, -1))); return h[0][2] if h[0] is not None else (lambda g: g[0][2] if g[0] is not None else .3)(_BODY[0].tree(("torso", "neck"))[0].ray_cast(Vector((x, y, 2)), Vector((0, 0, -1)))) + .07
 _BODY = [None]
@@ -456,11 +473,11 @@ def party(B, q, id):
         for i in range(7): a = TAU * i / 7; d = unit(ax * .8 + x * math.sin(a) + z * math.cos(a)); p = c0 + ax * .455; s = unit(np.cross(d, ax)) * .012; f = m.ring([p + d * .03 - s, p + d * .03 + s, p + d * .115 + s * .4 - ax * .012, p + d * .115 - s * .4 - ax * .012], "head"); m.face(f, slot="gold" if i % 2 else "hat", reg="flat")
     hug = lambda p, d=.007: (lambda a, b, dd, f: a + b * d)(*B.near(p, ("head", "neck")))
     for s in (1, -1): P = [hug(p) for p in spline([B.on_head(s * 1.30, .93, .02), B.on_head(s * 1.10, .72, .01), B.on_head(s * 1.02, .45, .01), B.on_head(s * .98, .20, .01), V3(s * .14, 5.185, .225), V3(0, 5.132, .270)], [15, 8][q])]; tube(P, .0042, 3, m=m, w="head", slot="white", reg="flat", caps=(False, False))
-    return m, dict(inner=inner, line=lambda t: .90, press=dict(below=9), meta=dict(mats={"hat": ["plain", .42], "gold": ["plain", .38, .35]}))
+    return m, dict(inner=inner, line=lambda t: .90, press=dict(below=9, cap=9), meta=dict(mats={"hat": ["plain", .42], "gold": ["plain", .38, .35]}))
 @hat("wizard")
 def wizard(B, q, id):
     """A tall pointed hat that has seen better days: the tip sags and curls, folds where it bends, a wide waved brim, a band with a buckle, scattered stars."""
-    ln = edge(.728, .622, .49); ro = rim_off(.014, .036); S = Seat(B, ln, ro); T = round_([28, 18][q]); m = Mesh(); C = [(0, 0, 0, 1), (0, 0, .11, 1.0), (0, -.005, .24, .915), (0, -.012, .37, .765), (.004, -.022, .50, .615), (.012, -.040, .63, .475), (.028, -.075, .75, .345), (.055, -.140, .845, .235), (.090, -.225, .885, .150), (.115, -.305, .855, .075), (.120, -.345, .805, .018)]
+    ln = edge(.722, .640, .565); ro = rim_off(.014, .036); S = Seat(B, ln, ro); T = round_([28, 18][q]); m = Mesh(); C = [(0, 0, 0, 1), (0, 0, .11, 1.0), (0, -.005, .24, .915), (0, -.012, .37, .765), (.004, -.022, .50, .615), (.012, -.040, .63, .475), (.028, -.075, .75, .345), (.055, -.140, .845, .235), (.090, -.225, .885, .150), (.115, -.305, .855, .075), (.120, -.345, .805, .018)]
     if q: C = [C[i] for i in (0, 1, 3, 5, 7, 8, 10)]
     ce = [S.o + S.X * a + S.F * b + S.U * h for a, b, h, r in C]; G = []
     for k, (a, b, h, r) in enumerate(C):
@@ -469,7 +486,7 @@ def wizard(B, q, id):
         G.append(m.ring(R, "head"))
     for a, b in zip(G, G[1:]): m.bridge(a, b, slot="hat", reg="side")
     m.cap(G[-1], slot="hat", reg="side"); B.lift(m, .030, ("head",)); inner = m.copy(); sweatband(m, B, round_(20), ln, ro, "dark")
-    ribbon_round(m, S, T, .010, .082, 1.0, 1.0, slot="gold"); wave = lambda t, x: -.045 * x + x ** 1.8 * (.045 * math.sin(2 * t + 2.0) + .026 * math.sin(3 * t + .5)); brimmed(m, S, T, lambda t: .36 + .02 * math.sin(3 * t), wave, .013, rows=(0, .33, .67, 1) if not q else (0, .5, 1), keep=lambda x: 1 - .8 * x)
+    ribbon_round(m, S, T, inner, -.004, .088, slot="gold"); wave = lambda t, x: -.045 * x + x ** 1.8 * (.045 * math.sin(2 * t + 2.0) + .026 * math.sin(3 * t + .5)); brimmed(m, S, T, lambda t: .36 + .02 * math.sin(3 * t), wave, .013, rows=(0, .33, .67, 1) if not q else (0, .5, 1), keep=lambda x: 1 - .8 * x)
     c = S.at(0, 1, .046, .012); nn = unit(S.on(0) - S.o); x = S.X
     if not q: tube([c + (x * a * .050 + S.U * b * .045) + nn * .005 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], .0075, 4, m=m, w="head", slot="metal", reg="flat", caps=(False, False), up=nn)
     sp = [(.45, .19, .036), (-.62, .26, .030), (.10, .40, .034), (-1.7, .21, .036), (1.65, .30, .034), (2.6, .22, .036), (-2.5, .36, .030), (-.75, .52, .024)]
@@ -499,7 +516,7 @@ def glasses(id, shape, sec, at=(.134, -.010), arm=(.0055, .012), tip=(.0065, .01
             s = [sc(a) for a in A]; s = [(x, x, x) if not isinstance(x, tuple) else x for x in s]; c = np.mean(L, axis=0); o = [unit(p - c) for p in L]; g = .005 if q == 2 else .007; R = [m.ring([p + u * (w[1] + g) for p, u, w in zip(L, o, s)], "head"), m.ring([p + V3(0, 0, .010) for p in L], "head"), m.ring([p - u * (w[0] + g) for p, u, w in zip(L, o, s)], "head")]; R = R[::2] if q == 3 else R; [m.bridge(a, b, slot=rim_slot, reg="glasses") for a, b in zip(R, R[1:])]
         if lens: c = m.vert(np.mean(L, axis=0) + V3(0, 0, .010), "head"); r = m.ring(L, "head"); [m.face((r[i], r[(i + 1) % k], c), slot=lens, reg="glass") for i in range(k)]
         s0 = sc(.6); w0 = s0[1] if isinstance(s0, tuple) else s0; out = max(L, key=lambda p: p[0] + .75 * p[1]); hx = max(ear[0] + .010, out[0] + w0 + .010); hinge = V3(hx, out[1] + .002, zz(hx) - .016)
-        over = V3(ear[0] + .012, ear[1] - .012, ear[2] + .010); path = [hinge, lerp(hinge, over, .5) + V3(.005, .003, 0), over, over + V3(-.008, -.022, -.066), over + V3(-.022, -.092, -.106)]; P = spline(path, [11, 7, 4, 3][q])
+        over = V3(ear[0] + .012, ear[1] - .020, ear[2] + .010); path = [hinge, lerp(hinge, over, .5) + V3(.005, .003, 0), over, over + V3(-.008, -.022, -.066), over + V3(-.022, -.092, -.106)]; P = spline(path, [11, 7, 4, 3][q])
         P = [p if p[2] > over[2] + .02 else (lambda a, b, d, f: a + b * max(d, arm[0] + .004))(*B.near(p, ("head",))) for p in P]; tube(P, lambda t: tuple(lerp(np.array(arm), np.array(tip), smooth(.62, .74, t)) + (.002 if q > 1 else 0)), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         E = spline([out + V3(-.004, 0, .002), lerp(out, hinge, .55) + V3(.006, .001, .004), hinge + V3(0, 0, .004), hinge + V3(0, 0, -.012)], 4 if q < 2 else 2); d0 = s0[2] if isinstance(s0, tuple) else max(s0, .005); tube(E, lambda t: (lerp(d0, arm[0], t) * 1.05, lerp(max(arm[1], w0 * .9), arm[1], t) * 1.05), [6, 4, 3, 3][q], m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         m = m.both(); inn = min(L, key=lambda p: p[0] + abs(p[1] - cy - (.022 if not low else .010)) * .6); y1 = max(inn[1] + .006, br[1] + .002) if not low else inn[1] + .004; sm_ = [6, 4, 3, 3][q]
@@ -507,7 +524,7 @@ def glasses(id, shape, sec, at=(.134, -.010), arm=(.0055, .012), tip=(.0065, .01
         if bridge == "double" and q < 3: top = min(L, key=lambda p: abs(p[0] - .070) - 3 * (p[1] - cy)); tube(spline([top, V3(0, top[1] + .006, z0 + .004), top * V3(-1, 1, 1)], [7, 5, 3, 3][q]), lambda t: r_, sm_, m=m, w="head", slot=f1, reg="glasses", up=V3(0, 1, 0))
         if q == 0:
             for s in (1, -1):
-                if pads: p = V3(s * (inn[0] - .004), inn[1] - .034, z0 - .026); ball(p, (.007, .017, .011), 7, 4, w="head", m=m, slot="glass", reg="glasses"); tube([p + V3(s * .004, .004, .008), inn * V3(s, 1, 1) + V3(s * .004, -.012, 0)], .003, 4, m=m, w="head", slot="metal", reg="glasses")
+                if pads: p = V3(s * (inn[0] - .004), inn[1] - .034, z0 - .026); ball(p, (.006, .014, .009), 6, 4, w="head", m=m, slot="skin", reg="glasses", tone=.90); tube([p + V3(s * .004, .004, .008), inn * V3(s, 1, 1) + V3(s * .004, -.012, 0)], .003, 4, m=m, w="head", slot="metal", reg="glasses")
                 h = hinge * V3(s, 1, 1); box(h + V3(-s * .004, 0, -.012), (.010, arm[1] * 1.5, .014), 0, m=m, w="head", slot="metal", reg="glasses")
         return m, dict(noao=True, uv=lambda p, a, c: (p[0], p[1]), meta=dict(nose=1, **({"mats": mats} if mats else {})))
     def fits(B, q):
@@ -528,7 +545,7 @@ glasses("big", sel(.116, .102, 2.9, cut=.022), (.008, .011, .010), at=(.138, -.0
 glasses("square", sel(.104, .072, 3.9, cut=.030, sweep=.006), top_heavy(.011, .011, .021, .012), pads=False, arm=(.0070, .0165), tip=(.0070, .0125))
 glasses("rimless", sel(.100, .062, 3.0, cut=.012), .0034, rim_slot="glass", mats={"frame": ["plain", .28, .8], "glass": ["plain", .05]}, arm=(.0040, .0055), tip=(.0060, .0095))
 glasses("sun", sel(.110, .078, 3.1, cut=.022, sweep=.012), top_heavy(.010, .012, .019, .012), pads=False, lens="black", mats={"black": ["plain", .06]}, arm=(.0070, .0160), tip=(.0070, .0125))
-glasses("aviator", pilot, .0060, at=(.136, -.004), bridge="double", lens="dark", mats={"frame": ["plain", .24, .9], "dark": ["plain", .06]}, arm=(.0045, .0065), tip=(.0065, .010))
+glasses("aviator", pilot, .0060, at=(.136, -.004), bridge="double", lens="dark", n=(22, 13, 8, 6), mats={"frame": ["plain", .24, .9], "dark": ["plain", .06]}, arm=(.0045, .0065), tip=(.0065, .010))
 
 # ---------- pictures without the app ----------
 WHO = {"woman": dict(fem=1), "man": dict(masc=1), "child": dict(kid=1, masc=.1), "heavy": dict(masc=1, heavy=.9), "old": dict(fem=1, elder=1), "slim": dict(fem=1, slim=.8), "mean": {}}

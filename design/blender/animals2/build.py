@@ -94,7 +94,7 @@ def main():
             for i, so in enumerate(solids):
                 f = fs == i
                 if not so.tris[lv]: continue
-                us = np.unique(T[f]); mp = np.full(len(P), -1); mp[us] = np.arange(len(us)); w = so.detail(P[us]) if so.detail else None
+                us = np.unique(T[f]); mp = np.full(len(P), -1); mp[us] = np.arange(len(us)); w = np.maximum(so.detail(P[us]), 0) if so.detail else None
                 a, b, c_ = mesh.seam_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, None if w is None else 1 + 1.5 * w) if lv == 1 else mesh.far_lod(P[us], mp[T[f]], U[f], isl[f], so.tris[lv] // 2, S, 1 + 3 * np.clip(.9 * ss(.62 * S, .42 * S, P[us][:, 1] - getattr(kind, "GROUND", 0)) + (0 if w is None else .3 * w), 0, 1)); A[0].append(a); A[1].append(b + k); A[2].append(c_); A[3].append(np.full(len(b), i)); k += len(a)
             Pl, Tl, Ul, sl = [np.concatenate(a) for a in A]
         # split at the picture's seams
