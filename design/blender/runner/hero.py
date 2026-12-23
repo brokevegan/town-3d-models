@@ -63,8 +63,8 @@ def crust():
     flour = sm(.60, .80, fbm(h, w, 10, 80, 61, 4)) * np.clip(-np.cos(a) * .6, 0, 1); col = mix(col, hexc("#F2DDB0"), (flour * .22)[..., None]); return np.clip(col, 0, 1), np.clip(H_, 0, 1), ins
 def tile(kind, n=256):
     a = fbm(n, n, 4, 4, 70, 4); b = fbm(n, n, 32, 32, 71, 3); y, x = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
-    if kind == "felt": m = .88 + .20 * (a - .5) + .26 * (b - .5) + .05 * np.sin((x + y) * math.pi / 4); return np.repeat(np.clip(m, 0, 1)[..., None], 3, 2), np.clip(.5 + .5 * (b - .5) + .06 * np.sin((x + y) * math.pi / 4), 0, 1)
-    if kind == "canvas": q = np.sin(x * math.pi / 4) * np.sin(y * math.pi / 4); m = .90 + .07 * q + .18 * (a - .5) + .10 * (b - .5); return np.repeat(np.clip(m, 0, 1)[..., None], 3, 2), np.clip(.5 + .28 * q + .1 * (b - .5), 0, 1)
+    if kind == "felt": m = .90 + .22 * (a - .5) + .16 * (b - .5); return np.repeat(np.clip(m, 0, 1)[..., None], 3, 2), np.clip(.5 + .16 * (b - .5) + .05 * (a - .5), 0, 1)
+    if kind == "canvas": q = np.sin(x * math.pi / 4) * np.sin(y * math.pi / 4); m = .90 + .07 * q + .18 * (a - .5) + .10 * (b - .5); return np.repeat(np.clip(m, 0, 1)[..., None], 3, 2), np.clip(.5 + .10 * q + .06 * (b - .5), 0, 1)
     if kind == "dough":
         t = np.clip(.46 + .9 * (a - .5) + .35 * (b - .5), 0, 1)[..., None]; col = np.where(t < .5, mix(hexc("#DB9440"), hexc("#B8641F"), t / .5), mix(hexc("#B8641F"), hexc("#7E390F"), (t - .5) / .5)); f, i, dx, dy = voronoi(n, n, 18, 18, 72, .9); on = np.random.default_rng(73).random(324)[i] > .62; s = np.where(on, np.clip(1 - np.sqrt(dx * dx + dy * dy) / .34, 0, 1), 0); return mix(col, hexc("#6B2E0C"), (s * .45)[..., None]), np.clip(.5 + .3 * (a - .5) + .18 * s + .1 * (b - .5), 0, 1)
     if kind == "eye":   # iris and pupil, seen from the front, filling the square; the corners are the dark edge
@@ -138,7 +138,7 @@ def tube(pts, r, bone=0, col="#FFFFFF", gloss=.3, mat="plain", nv=8, soft=0, rep
     q = f[len(f) // 2]; o = p[q[0]] - pts[min(n - 1, q[0] // (nv + 1))]
     if nn[q[0]].dot(o) < 0: nn = -nn; f = [t[::-1] for t in f]
     add(p, nn, uv, f, bone, col, gloss, soft)
-VIO, VIO2, GOLD, SOLE = "#5F3E96", "#7450AE", "#F0B53A", "#F3EDDF"
+VIO, VIO2, GOLD, SOLE = "#663C92", "#7C52B0", "#F0B53A", "#F3EDDF"
 def cap():
     """Pivot (bone 1): the middle of the head at y = 80. Felt, a stiff board with worn corners, a golden button and a cord; the tassel is bone 2."""
     def skull(s, t): a = -2 * math.pi * t; q = s * 1.25; r = 13.4 - .9 * q if q < 1 else 12.5 * math.cos((q - 1) / .25 * math.pi / 2 * .98) ; y = 11.6 * q if q < 1 else 11.6 + 1.6 * math.sin((q - 1) / .25 * math.pi / 2); w = 1 + .012 * math.sin(3 * a + 1) * (1 - q); return np.array((math.sin(a) * r * w, y, math.cos(a) * r * .92 * w)), cell("felt", (t * 3) % 1.0001, min(1, s))
