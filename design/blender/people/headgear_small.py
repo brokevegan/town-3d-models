@@ -112,7 +112,7 @@ def jewels(B, q, id):
     if id == "pearl":
         r = .027; lathe([(.010, -.004), (r * .7, r * .30), (r, r), (r * .7, r * 1.7), (0, r * 2)] if q else [(.010, -.004)] + [(r * math.sin(a), r - r * math.cos(a)) for a in (.7, 1.2, 1.75, 2.3, 2.8)] + [(0, 2 * r)], (12, 8, 5, 4)[q], "metal", m, at=p + V3(0, -.006, 0), ax=ax); meta = dict(mats={"metal": ["plain", .20, 0]})
     if id == "hoop":
-        R = .064; c = p + n * .006 + V3(0, -R + .006, 0); x, y, z = hanging_axes(.75); k = (22, 12, 8, 6)[q]; ring_([c + (x * math.sin(a) * .92 + y * math.cos(a)) * R for a in [TAU * i / k for i in range(k)]], (lambda t: lerp(.0050, .0088, .5 - .5 * math.cos(TAU * t))) if q < 2 else .009, (6, 4, 3, 3)[q], "metal", m)
+        R = .064; c = p + n * .016 + V3(0, -R + .006, 0); x, y, z = hanging_axes(1.12); k = (22, 12, 8, 6)[q]; ring_([c + (x * math.sin(a) * .92 + y * math.cos(a)) * R for a in [TAU * i / k for i in range(k)]], (lambda t: lerp(.0050, .0088, .5 - .5 * math.cos(TAU * t))) if q < 2 else .009, (6, 4, 3, 3)[q], "metal", m)
     if id == "drop":
         hook(); c = p + n * .010 + V3(0, -.014, 0); prof = [(0, .0), (.007, -.012), (.013, -.030), (.022, -.052), (.026, -.070), (.021, -.086), (.010, -.095), (0, -.097)]; prof = prof if q == 0 else [prof[i] for i in (0, 2, 4, 6, 7)] if q == 1 else [prof[i] for i in (0, 4, 7)]; s_ = lathe([(r, -z) for r, z in prof], (10, 6, 4, 4)[q], "acc", at=c, ax=(look_[0], look_[2], -Y)); m.add(s_)
         if q < 2: ring_([c + V3(0, -.002, 0) + (look_[0] * math.cos(a) + Y * math.sin(a)) * .008 for a in [TAU * i / 7 for i in range(7)]], .003, 4 if q == 0 else 3, "metal", m); lathe([(.0085, 0), (.0145, .016), (.0125, .017)], (10, 6)[q], "metal", m, at=c + V3(0, -.012, 0), ax=(look_[0], look_[2], -Y))
@@ -252,7 +252,7 @@ def headphones(B, q, id):
     else: h.add(egg(lathe([(.13, .006), (.158, .05), (.11, .112), (0, .114)], seg, "acc")))
     put(h, c, ax); m.add(h.both()); a, b = over_top(B, 1.18, .04, OFF + .026), c + ax[1] * .15 + ax[2] * .072
     if q < 3: k = Mesh(); tube(spline([over_top(B, 1.03, .04, OFF + .042), a + ax[2] * .008, b, c + ax[1] * .05 + ax[2] * .100], (7, 5, 3)[q]), (.016, .007), (6, 4, 3)[q], m=k, w="head", slot="steel", up=V3(1, 0, 0)); m.add(k.both())
-    return worn(B, rigid(B, m, both(c), .22), None, noears=1, mats={"acc": ["plain", .38, 0], "dark": ["leather", .7, 0], "steel": ["plain", .3, 1]})
+    return worn(B, rigid(B, m, both(c + ax[2] * .06), .185), None, noears=1, mats={"acc": ["plain", .38, 0], "dark": ["leather", .7, 0], "steel": ["plain", .3, 1]})
 @acc("earmuffs")
 def earmuffs(B, q, id):
     """Two pads of thick wool on a thin band: a full round body with soft swellings, darker between them."""
@@ -262,7 +262,7 @@ def earmuffs(B, q, id):
         a = pi * j / rows; R.append(h.ring([d * A * (.93 + .12 * puff(d)) + V3(0, 0, .066) for d in [V3(math.sin(a) * math.cos(TAU * (i + .5 * (j % 2)) / seg), math.sin(a) * math.sin(TAU * (i + .5 * (j % 2)) / seg), -math.cos(a)) for i in range(seg)]], "head"))
     for a, b in zip(R, R[1:]): h.bridge(a, b, slot="acc", tone=1.06)
     def shade(p): v = p * V3(1 if p[0] > 0 else -1, 1, 1) - (c + ax[2] * .066); d = V3(v @ ax[0], v @ ax[1], v @ ax[2]) / A; return .42 * (1 - puff(unit(d))) if np.linalg.norm(d) < 1.35 else 0
-    h.cap(R[0], slot="acc", tone=1.06); h.cap(R[-1], lift=.010, slot="acc", tone=1.06); put(h, c, ax); m.add(h.both()); o, kw = worn(B, rigid(B, m, both(c), .30), None, noears=1, mats={"acc": ["fleece", .98, 0]}); return o, dict(kw, ao=[Dark(shade, .10)])
+    h.cap(R[0], slot="acc", tone=1.06); h.cap(R[-1], lift=.010, slot="acc", tone=1.06); put(h, c, ax); m.add(h.both()); o, kw = worn(B, rigid(B, m, both(c + ax[2] * .06), .19), None, noears=1, mats={"acc": ["fleece", .98, 0]}); return o, dict(kw, ao=[Dark(shade, .10)])
 @acc("shades_up")
 def shades_up(B, q, id):
     """Sunglasses pushed up into the hair."""
@@ -297,7 +297,7 @@ def lace(*ids):
 def on_body(B, m): return m.weigh(lambda p: B.weights(p, ("neck", "torso")))
 def links(B, q, m, drop, soft, slot="metal"):
     if q < 2:      # a turned cord of metal: three edges wind round it, so that it glitters in short pieces
-        k = (84, 48)[q]; P, L = neckline(B, drop, k, off=.062, soft=soft); R = []; r = (.0135, .0165)[q]; w_ = TAU / 3 * round(k * (.42, .34)[q])
+        k = (84, 48)[q]; P, L = neckline(B, drop, k, off=(.064, .072)[q], soft=soft); R = []; r = (.0135, .0165)[q]; w_ = TAU / 3 * round(k * (.42, .34)[q])
         for i, p in enumerate(P):
             d = unit(P[(i + 1) % k] - P[i - 1]); o = unit(p - V3(0, p[1], -.06)); s_ = unit(np.cross(d, o)); o = np.cross(s_, d); g = w_ * i / k; R.append(m.ring([p + (s_ * math.cos(g + a) + o * math.sin(g + a)) * r for a in (0, TAU / 3, TAU * 2 / 3)], "chest"))
         for i in range(k - 1): [m.face((R[i][j], R[i][(j + 1) % 3], R[i + 1][(j + 1) % 3], R[i + 1][j]), slot, (1.12, .70, .92)[j]) for j in range(3)]
@@ -306,7 +306,7 @@ def links(B, q, m, drop, soft, slot="metal"):
     return P
 @lace("chain", "pendant", "locket")
 def chain(B, q, id):
-    m = Mesh(); drop = .30 if id == "chain" else .27; P = links(B, q, m, drop, 2.1 if id == "chain" else 1.4); low = min(P, key=lambda p: p[1]); n = unit(V3(0, .15, 1)); ax = (V3(1, 0, 0), np.cross(n, V3(1, 0, 0)), n); c = low + V3(0, -.012, .006); meta = {}
+    m = Mesh(); drop = .30 if id == "chain" else .27; P = links(B, q, m, drop, 2.1 if id == "chain" else 1.4); low = min(P, key=lambda p: p[1]); n = unit(V3(0, .15, 1)); ax = (V3(1, 0, 0), np.cross(n, V3(1, 0, 0)), n); c = low + V3(0, -.012, (.016, .030, .034, .034)[q]); meta = {}
     if id == "pendant":
         s = [(.0, .012), (.026, -.030), (.030, -.056), (.018, -.082), (0, -.090), (-.018, -.082), (-.030, -.056), (-.026, -.030)][::-1]; S = [V3(x, y, 0) for x, y in (s if q < 2 else s[::2])]; o = Mesh(); a = o.ring([p * V3(.86, 1, 1) + V3(0, 0, .010) for p in S], "chest"); k = o.vert(V3(0, -.050, .026), "chest"); [o.face((a[i], a[(i + 1) % len(a)], k), "acc", 1 - .14 * (i % 2)) for i in range(len(a))]; o = flat_faces(o)
         if q < 3: ring_([p + V3(0, 0, .008) for p in S], .0068, (5, 4, 3)[q], "metal", o, "chest"); o.cap(o.ring([p + V3(0, 0, .002) for p in S][::-1], "chest"), slot="metal")
