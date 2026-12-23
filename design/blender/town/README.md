@@ -28,6 +28,8 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 - **Roofs**: `k.slope` has dark boards right under the tiles near, so no light falls through the joints. **Flowers**: the third row of `k.flowers` now sits against the box.
 - **Cheaper**: benches, frames, arches and thin glazing bars. Please rebuild finished models once.
 - **Building sites**: `site` (2 x 2) and `site-3x2`; the loader maps `opts.site` to them (3 x 2 plots: `site-3x2`, all others: `site`, scaled to the plot). Anchor `door`: the gap in the fence; `read`: in front of the sign.
+- **Light slits**: reveals of windows and doors are now cut where the wall is cut, so the bent wall and its openings stay closed. Where two walls meet in an INNER corner (porch against a wing), let one
+  wall reach .05 into the other: `k.wall(-d / 2 - .05, ...)`; walls that only touch open a slit in which sky and grass show. Look for thin white-over-green lines in your pictures.
 - **Clocks**: `k.disc(r, pic="clock")` has no hands; add `k.clockhands(r)` in front (`name=` when a tower has several faces, e.g. "uhr1", "uhr2"). In the game they show the time.
 - **Dressed stone** (`ashlar`) has no joints any more: sills, steps, corner stones and door frames look like single stones. For a wall of blocks use `stonewall`. **Panelled doors** are painted wood, board doors keep their planks.
 - **Ridges** sag now as intended (`sag=`), the boards under the tiles follow every bend, and bricks are a bit larger. Thanks to both of you for the reports.

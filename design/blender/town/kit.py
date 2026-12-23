@@ -335,17 +335,22 @@ class Kit:
             X0, X1, Y0, Y1 = h["x"] - h["w"] / 2, h["x"] + h["w"] / 2, h["y"], h["y"] + h["h"]; dp = h.get("depth", depth)
             if not k.far:
                 rc = reveal or color; rs = "plaster" if surf in ("brick",) or reveal else surf; Sr = LAYERS[rs]["size"]; ar = h.get("arch", 0); e = 0 if ar else re; low = h.get("open_bottom") and Y0 - re <= y0 + .02
+                def cuts(p, q):   # the points of the wall's net between p and q: the reveal is divided there too, or fine slits open where the wall bends
+                    v = 1 if abs(p[0] - q[0]) < 1e-6 else 0; lo, hi = sorted((p[v], q[v])); L = [c for c in (ys if v else xs) if lo + .004 < c < hi - .004]; L = L if p[v] < q[v] else L[::-1]; return [(p[0], c) if v else (c, p[1]) for c in L]
                 sides = [((X0, Y0), (X0, Y1 - ar), (1, 0, 0)), ((X1, Y1 - ar), (X1, Y0), (-1, 0, 0))]
                 if not h.get("open_bottom"): sides.append(((X1, Y0), (X0, Y0), (0, 1, 0)))
                 if ar:  # a round or shallow arch: fill the two corners of the hole, then line the curve
                     N = (12 if h["w"] > .4 else 8) if k.near else 6; cx = h["x"]; hw = h["w"] / 2; C = [(cx - hw * math.cos(math.pi * i / N), Y1 - ar + ar * math.sin(math.pi * i / N)) for i in range(N + 1)]
                     for i in range(N):
-                        tri = [(X0, Y1) if i < N // 2 else (X1, Y1), C[i], C[i + 1]]; k.poly([(p[0], p[1], 0) for p in tri], [tc(*p) for p in tri], color, surf, (0, 0, 1)); a, b = C[i], C[i + 1]; sides.append((a, b, norm((cx - (a[0] + b[0]) / 2, -(a[1] + b[1]) / 2 + Y1 - ar, 0))))
+                        o = (X0, Y1) if i < N // 2 else (X1, Y1); tri = [o, C[i], C[i + 1]]
+                        if i in (0, N // 2): tri[1:1] = cuts(o, C[i])
+                        if i in (N // 2 - 1, N - 1): tri += cuts(C[i + 1], o)
+                        k.poly([(p[0], p[1], 0) for p in tri], [tc(*p) for p in tri], color, surf, (0, 0, 1)); a, b = C[i], C[i + 1]; sides.append((a, b, norm((cx - (a[0] + b[0]) / 2, -(a[1] + b[1]) / 2 + Y1 - ar, 0))))
                 else: sides.append(((X0, Y1), (X1, Y1), (0, -1, 0)))
-                for a, b, n in sides:
+                for a, b, n in [(p, q, n) for a, b, n in sides for L in [[a] + (cuts(a, b) if min(abs(a[0] - b[0]), abs(a[1] - b[1])) < 1e-6 else []) + [b]] for p, q in zip(L, L[1:])]:
                     l = math.dist(a, b); k.poly([(a[0], a[1], -e), (a[0], a[1], -dp), (b[0], b[1], -dp), (b[0], b[1], -e)], [(0, a[1] / Sr), (dp / Sr, a[1] / Sr), (dp / Sr, b[1] / Sr + (l / Sr if n[1] else 0)), (0, b[1] / Sr + (l / Sr if n[1] else 0))], rc, rs, n)
                     if e:   # the rounded edge of the opening
-                        o = lambda p: (p[0] - n[0] * e + (0 if n[0] else math.copysign(e, p[0] - h["x"])), p[1] - n[1] * e + (0 if n[1] else math.copysign(e, p[1] - (Y0 + Y1) / 2)), 0); f = [o(a), (a[0], a[1], -e), (b[0], b[1], -e), o(b)]
+                        end = lambda v, lo, hi: -e if abs(v - lo) < 1e-6 else e if abs(v - hi) < 1e-6 else 0; o = lambda p: (p[0] - n[0] * e + (0 if n[0] else end(p[0], X0, X1)), p[1] - n[1] * e + (0 if n[1] else end(p[1], Y0, Y1)), 0); f = [o(a), (a[0], a[1], -e), (b[0], b[1], -e), o(b)]
                         if n[0] and h.get("open_bottom"): f = [(x, max(y, y0), z) for x, y, z in f]
                         k.poly(f, [tc(p[0] + p[2] * n[0], p[1] + p[2] * n[1]) for p in f], color, surf, [(0, 0, 1), n, n, (0, 0, 1)], wear=.8)
             h["make"](k)

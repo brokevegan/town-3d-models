@@ -8,7 +8,7 @@ import sys, os, math, random, time; sys.path.insert(0, os.path.dirname(os.path.a
 import bpy, numpy as np
 from paint import load, save, down2, OUT, WORK
 import layout
-DIR = os.path.join(WORK, "interiors"); os.makedirs(DIR, exist_ok=True); D = bpy.data; R = random.Random(1); MATS = {}; OVER, DIST, DEEP = 1.25, 2.6, 2.0    # as in assets3d.js
+DIR = os.path.join(WORK, "interiors"); os.makedirs(DIR, exist_ok=True); D = bpy.data; R = random.Random(1); MATS = {}; OPEN = [1.5]; OVER, DIST, DEEP = 1.25, 2.6, 2.0    # as in assets3d.js
 def lin(h): return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5)) + (1,)
 def mat(c, rough=.7, metal=0, thin=0, glow=0):
     key = (c, rough, metal, thin, glow)
@@ -28,6 +28,7 @@ def box(x, y, z, w, h, d, c, bev=.006, ry=0, rz=0, **o):
     """x, z: middle, y: lower edge."""
     vs = [(sx * w / 2, sy * h, sz * d / 2) for sx in (-1, 1) for sy in (0, 1) for sz in (-1, 1)]; ob = obj(mesh(vs, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]), c, **o); ob.location = V(x, y, z); ob.rotation_euler = (0, rz, ry)
     if bev: b = ob.modifiers.new("b", "BEVEL"); b.width = min(bev, w * .3, h * .3, d * .3); b.segments = 2
+    if w > .75 * OPEN[0] and h > .15: ob["shape"] = 1   # counters belong to the shape of the room
     return ob
 def turn(x, y, z, prof, c, n=24, **o):
     """A turned shape; prof: (radius, height) from below."""
@@ -37,6 +38,9 @@ def ball(x, y, z, rx, ry, rz, c, turn_=0, lump=0, **o):
     for j in range(m + 1):
         for i in range(n): a, b = 2 * math.pi * i / n, math.pi * j / m; k = 1 + lump * math.sin(a * 3 + x * 40) * math.sin(b * 2 + x * 9); vs.append((rx * math.sin(b) * math.cos(a) * k, -ry * math.cos(b) * k, rz * math.sin(b) * math.sin(a) * k))
     ob = obj(mesh(vs, [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(m) for i in range(n)]), c, True, **o); ob.location = V(x, y, z); ob.rotation_euler = (0, 0, turn_); return ob
+def card(y0, y1, z, x0=-9, x1=9):
+    """For the depth only: an upright board at z that carries small things standing there (a row of loaves, pots on the sill), so that they stay whole when they move."""
+    ob = obj(mesh([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 1, 2, 3)]), "#FFFFFF"); ob["card"] = 1; ob.hide_render = True; return ob
 def cloth(x0, x1, y0, y1, z, c, folds=7, deep=.022, tie=None, thin=.45, wave=0):
     """A curtain with folds; tie: (height, share of the width there, side it is drawn to)."""
     n, m = folds * 10, 24; vs = []; ph = R.random() * 6
@@ -44,7 +48,7 @@ def cloth(x0, x1, y0, y1, z, c, folds=7, deep=.022, tie=None, thin=.45, wave=0):
         t = j / m; y = y1 + (y0 - y1) * t; k, s = 1, 0
         if tie: q = math.exp(-((y - tie[0]) / ((y1 - y0) * .22)) ** 2); k = 1 - (1 - tie[1]) * q - (.12 * (1 - q) if y < tie[0] else 0); s = tie[2]
         for i in range(n + 1): u = i / n; xm = x0 + (x1 - x0) * ((u * k) if s < 0 else (1 - (1 - u) * k) if s > 0 else u); f = math.sin(u * folds * 6.283 + ph + .5 * math.sin(u * 9 + t * 2)) * deep * (.35 + .65 * min(1, t * 3)) * (1.4 - .4 * k); vs.append((xm, y + (wave * abs(math.sin(u * folds * 3.14)) if j == m else 0), z + f + .006 * math.sin(t * 7 + u * 20)))
-    return obj(mesh(vs, [(j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1) for j in range(m) for i in range(n)]), c, True, thin=thin, rough=.9)
+    ob = obj(mesh(vs, [(j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1) for j in range(m) for i in range(n)]), c, True, thin=thin, rough=.9); ob["shape"] = 1; return ob
 def lamp(x, y, z, power, size=.25, col="#FFE6C8", down=True):
     l = D.lights.new("l", "AREA" if down else "POINT"); l.energy = power; l.color = lin(col)[:3]
     if down: l.shape = "DISK"; l.size = size
@@ -53,10 +57,10 @@ def lamp(x, y, z, power, size=.25, col="#FFE6C8", down=True):
 def pendant(x, y, z, r, c="#D9B36A", top=1.3): turn(x, y, z, [(r, 0), (r * .92, r * .35), (r * .45, r * .75), (.015, r * .85), (.015, r)], c, rough=.45); ball(x, y + r * .22, z, r * .32, r * .32, r * .32, "#FFE3B0", glow=9); box(x, y + r, z, .006, max(.01, top - y - r), .006, "#33302C", 0); lamp(x, y + r * .1, z, 2.2, r, down=False)
 def room(W, H, wall="#CDB88F", floor="#7A5B40", deep=1.5, low=-.45, high=.30, wide=1.5, power=16, back=None, dado=None, sill=True):
     """Floor, three walls and a ceiling around the opening."""
-    x = W * wide / 2; y0, y1 = low, H + high; z = -deep
-    for vs, c in (([(-x, y0, .02), (x, y0, .02), (x, y0, z), (-x, y0, z)], floor), ([(-x, y0, z), (x, y0, z), (x, y1, z), (-x, y1, z)], back or wall), ([(-x, y0, .02), (-x, y0, z), (-x, y1, z), (-x, y1, .02)], wall), ([(x, y0, z), (x, y0, .02), (x, y1, .02), (x, y1, z)], wall), ([(-x, y1, z), (x, y1, z), (x, y1, .02), (-x, y1, .02)], "#D8D0BF")): obj(mesh(vs, [(0, 1, 2, 3)]), c, rough=.9)
+    OPEN[0] = W; x = W * wide / 2; y0, y1 = low, H + high; z = -deep
+    for vs, c in (([(-x, y0, .02), (x, y0, .02), (x, y0, z), (-x, y0, z)], floor), ([(-x, y0, z), (x, y0, z), (x, y1, z), (-x, y1, z)], back or wall), ([(-x, y0, .02), (-x, y0, z), (-x, y1, z), (-x, y1, .02)], wall), ([(x, y0, z), (x, y0, .02), (x, y1, .02), (x, y1, z)], wall), ([(-x, y1, z), (x, y1, z), (x, y1, .02), (-x, y1, .02)], "#D8D0BF")): obj(mesh(vs, [(0, 1, 2, 3)]), c, rough=.9)["shape"] = 1
     if dado: box(0, y0, z + .01, 2 * x, dado[0], .02, dado[1], .004)
-    if sill: box(0, -.045, -.10, 2 * x, .04, .22, "#CFC6B2", .006)
+    if sill: box(0, -.045, -.10, 2 * x, .04, .22, "#CFC6B2", .006)["shape"] = 1
     lamp(0, y1 - .04, -deep * .55, power, W * .5)
 def book(x, y, z, h, w, c, lean=0): box(x, y, z, w, h, .15 + R.random() * .03, c, .004, rz=lean, rough=.65)
 BOOKS = ["#7A2E2A", "#2F4A5E", "#8A6A32", "#3F5A3E", "#5B3A55", "#B49A6A", "#A5502F", "#30363F", "#C7B58A", "#476B73"]
@@ -67,6 +71,7 @@ def books(x0, x1, y, z, h=.20, fill=.94):
         if R.random() < fill: book(x + w / 2, y, z, h * (.72 + .28 * R.random()), w * .92, R.choice(BOOKS), .10 if R.random() < .05 else 0)
         x += w
 def shelf(W, ys, z, d=.22, c="#6B4B32", sides=True, h=None):
+    card(min(ys) - .03, h or max(ys) + .30, z + .02, -W / 2, W / 2)
     for y in ys: box(0, y - .022, z, W, .022, d, c, .004)
     if sides: [box(s * W / 2, min(ys) - .02, z, .03, (h or max(ys) + .30) - min(ys), d, c, .004) for s in (-1, 1)]
 def potted(x, y, z, s=1, leaf="#4E6B34", pot="#9A5A40", n=26, bloom=None):
@@ -87,14 +92,15 @@ def frame(x, y, z, w, h, c="#6B4B32", pic="#7E93A0"):
 W, H = .68, 1.0
 def drapes(c, thin=.45, k=.30, y=.42): cloth(-W * .66, -W * .02, -.05, H + .16, -.07, c, 7, .020, (y, k, -1), thin); cloth(W * .02, W * .66, -.05, H + .16, -.07, c, 7, .020, (y, k, 1), thin)
 def halfnet(c="#F1ECDF", h=.46, z=-.05): cloth(-W * .66, W * .66, -.03, h, z, c, 15, .012, None, .6, .012); box(0, h, z, W * 1.34, .010, .010, "#A88B4A", 0, metal=1, rough=.3)
-def win_0(): room(W, H, "#C9B083"); drapes("#E9E1CF"); pendant(.02, .66, -.75, .15); frame(-.20, .42, -1.46, .26, .30); frame(.22, .36, -1.46, .20, .38, pic="#9A8A5E"); potted(.02, 0, -.12, .9)
-def win_1(): room(W, H, "#B9C0A6", power=13); halfnet(h=.36, z=-.04); potted(-.17, .0, -.20, 1.25, bloom="#B23A3F"); potted(.16, 0, -.20, 1.2, "#5B7A3F", bloom="#D9C9D2"); shelf(1.0, [.62, .88], -1.38, .18, h=1.1); [jar(-.36 + i * .12, .62, -1.36, .042, .13 + .04 * (i % 3), ("#A56A3A", "#8F9A6A", "#C9B48A", "#7A4A3A")[i % 4]) for i in range(7)]; pendant(.05, .72, -.8, .12, "#7F9A8E")
-def win_2(): room(W, H, "#8D7A66", power=17); shelf(1.0, [-.10, .18, .46, .74], -1.36, .22, h=1.2); [books(-.47, .47, y, -1.34, .23) for y in (-.10, .18, .46, .74)]; drapes("#52687C", .25, .24); turn(.16, 0, -.55, [(.05, 0), (.012, .02), (.012, .28)], "#8A6B3A", metal=1, rough=.35); turn(.16, .26, -.55, [(.13, 0), (.075, .15)], "#F0DDB4", thin=.6, glow=1.3); lamp(.16, .32, -.55, 1.5, .04, down=False)
-def win_3(): room(W, H, "#D6CBB0", power=18, dado=(.75, "#9FB0A8")); shelf(.9, [.50, .78], -1.40, .16, "#8A6844", h=1.0); [jar(-.34 + i * .115, .50, -1.38, .04, .10 + .05 * (i % 2), ("#B8512F", "#D8C49A", "#5B7A4A")[i % 3]) for i in range(7)]; [turn(-.30 + i * .15, .78, -1.38, [(.03, 0), (.055, .03), (.06, .06)], ("#D9D2C2", "#6F8FA5")[i % 2], rough=.25) for i in range(5)]; cloth(-W * .66, W * .66, H - .26, H + .16, -.05, "#B9584A", 10, .016, None, .3, .02); potted(-.18, 0, -.13, .85, "#5E7C3C"); potted(.02, 0, -.13, .7, "#6F8C4A"); jar(.19, 0, -.13, .045, .15, "#7FA0B4"); pendant(0, .78, -.8, .11, "#B8B2A2")
+def win_0(): card(-.01, .34, -.12, -.14, .18); room(W, H, "#C9B083"); drapes("#E9E1CF"); pendant(.02, .66, -.75, .15); frame(-.20, .42, -1.46, .26, .30); frame(.22, .36, -1.46, .20, .38, pic="#9A8A5E"); potted(.02, 0, -.12, .9)
+def win_1(): card(-.01, .40, -.20); room(W, H, "#B9C0A6", power=13); halfnet(h=.36, z=-.04); potted(-.17, .0, -.20, 1.25, bloom="#B23A3F"); potted(.16, 0, -.20, 1.2, "#5B7A3F", bloom="#D9C9D2"); shelf(1.0, [.62, .88], -1.38, .18, h=1.1); [jar(-.36 + i * .12, .62, -1.36, .042, .13 + .04 * (i % 3), ("#A56A3A", "#8F9A6A", "#C9B48A", "#7A4A3A")[i % 4]) for i in range(7)]; pendant(.05, .72, -.8, .12, "#7F9A8E")
+def win_2(): card(-.01, .44, -.50, .02, .30); room(W, H, "#8D7A66", power=17); shelf(1.0, [-.10, .18, .46, .74], -1.36, .22, h=1.2); [books(-.47, .47, y, -1.34, .23) for y in (-.10, .18, .46, .74)]; drapes("#52687C", .25, .24); turn(.16, 0, -.55, [(.05, 0), (.012, .02), (.012, .28)], "#8A6B3A", metal=1, rough=.35); turn(.16, .26, -.55, [(.13, 0), (.075, .15)], "#F0DDB4", thin=.6, glow=1.3); lamp(.16, .32, -.55, 1.5, .04, down=False)
+def win_3(): card(-.01, .34, -.13); room(W, H, "#D6CBB0", power=18, dado=(.75, "#9FB0A8")); shelf(.9, [.50, .78], -1.40, .16, "#8A6844", h=1.0); [jar(-.34 + i * .115, .50, -1.38, .04, .10 + .05 * (i % 2), ("#B8512F", "#D8C49A", "#5B7A4A")[i % 3]) for i in range(7)]; [turn(-.30 + i * .15, .78, -1.38, [(.03, 0), (.055, .03), (.06, .06)], ("#D9D2C2", "#6F8FA5")[i % 2], rough=.25) for i in range(5)]; cloth(-W * .66, W * .66, H - .26, H + .16, -.05, "#B9584A", 10, .016, None, .3, .02); potted(-.18, 0, -.13, .85, "#5E7C3C"); potted(.02, 0, -.13, .7, "#6F8C4A"); jar(.19, 0, -.13, .045, .15, "#7FA0B4"); pendant(0, .78, -.8, .11, "#B8B2A2")
 def win_4(): room(W, H, "#BFA98A"); cloth(-W * .66, -.02, -.05, H + .16, -.07, "#DCCFB2", 9, .022, None, .55); cloth(.05, W * .66, -.05, H + .16, -.08, "#DCCFB2", 9, .022, None, .55); pendant(.0, .60, -.7, .14, "#C9A05A")
 def win_5(): room(W, H, "#8F8672", power=5, deep=1.9); cloth(-W * .66, W * .66, .0, H + .16, -.03, "#E4DDCC", 17, .009, None, .8); frame(-.1, .4, -1.86, .3, .36)
-def win_6(): room(W, H, "#A9B4B8", power=15); box(0, .58, -.05, W * 1.34, .58, .006, "#E3D7B8", 0, thin=.6); box(0, .565, -.05, W * 1.34, .022, .016, "#B8A67E", .004); turn(-.14, 0, -.2, [(.055, 0), (.016, .02), (.016, .20)], "#5A4A3A"); turn(-.14, .19, -.2, [(.115, 0), (.07, .14)], "#F2E2BE", thin=.6, glow=1.2); lamp(-.14, .25, -.2, 1.0, .04, down=False); books(.04, .27, 0, -.17, .19); frame(.12, .30, -1.46, .4, .28)
+def win_6(): card(-.01, .36, -.18); room(W, H, "#A9B4B8", power=15); box(0, .58, -.05, W * 1.34, .58, .006, "#E3D7B8", 0, thin=.6); box(0, .565, -.05, W * 1.34, .022, .016, "#B8A67E", .004); turn(-.14, 0, -.2, [(.055, 0), (.016, .02), (.016, .20)], "#5A4A3A"); turn(-.14, .19, -.2, [(.115, 0), (.07, .14)], "#F2E2BE", thin=.6, glow=1.2); lamp(-.14, .25, -.2, 1.0, .04, down=False); books(.04, .27, 0, -.17, .19); frame(.12, .30, -1.46, .4, .28)
 def win_7():
+    card(-.01, .42, -.12)
     room(W, H, "#C8A98C"); drapes("#C9D0C2", .5, .22, .5); pendant(.0, .74, -.85, .13)
     c = "#5B4636"; ball(.11, .13, -.13, .085, .135, .075, c); ball(.09, .315, -.10, .062, .056, .056, c); [turn(.09 + s * .036, .345, -.10, [(.020, 0), (0, .046)], c, 8) for s in (-1, 1)]; ball(.20, .025, -.10, .085, .017, .017, c, .3); ball(.10, .10, -.07, .045, .085, .035, "#D9CDBB")
     [ball(.09 + s * .022, .322, -.050, .0085, .010, .005, "#C9B23A", rough=.1) for s in (-1, 1)]; jar(-.17, 0, -.14, .042, .13, "#6F8CA0"); [ball(-.17 + math.cos(i * 2.4) * .06, .22 + .03 * (i % 3), -.14 + math.sin(i * 2.4) * .05, .034, .030, .034, ("#C96A78", "#E0B04A", "#E9E2D6")[i % 3], lump=.25) for i in range(9)]
@@ -103,6 +109,7 @@ def win_7():
 SW = 1.5
 def tray(x, y, z, w, d, c="#8A6844"): box(x, y, z, w, .018, d, c, .004); box(x, y, z + d / 2, w, .035, .012, c, .003)
 def shop_brot():
+    card(-.01, .085, -.20); card(.085, .20, -.46)
     room(SW, H, "#C2A06E", power=26, deep=1.3, low=-.2, sill=False); C = ("#9A5F2C", "#B27A3E", "#83502A", "#C08F52")
     shelf(2.1, [.33, .66, .95], -1.12, .26, "#7A5636", h=1.3); box(0, -.2, -.34, 2.1, .20, .46, "#7A5636")
     for y in (.33, .66): [bread(-.89 + i * .178, y, -1.08, .165, .056, C[(i * 7 + int(y * 9)) % 4], R.uniform(-.2, .2)) for i in range(11)]
@@ -115,6 +122,7 @@ def shop_brot():
                 for j in range(2): x_, z_ = q - .165 + i * .082, z - .045 + j * .085; (ball(x_, y + .045, z_, .037, .030, .036, ("#B9823F", "#C99650", "#A36B30")[(i + j + lv) % 3], 0, .05, rough=.6) if round_ else bread(x_, y + .015, z_, .078, .030, C[(i + j) % 4], 1.2, 1))
     pendant(-.42, .80, -.62, .11, "#4B5A50"); pendant(.42, .80, -.62, .11, "#4B5A50")
 def shop_cafe():
+    card(.36, .72, -.98)
     room(SW, H, "#7E8F84", power=20, deep=1.7, low=-.35, dado=(.55, "#5E4634"), sill=False); box(.25, -.35, -1.0, 1.3, .72, .34, "#6A4A33"); box(.25, .37, -1.0, 1.36, .035, .40, "#C9BBA0", rough=.3)
     box(.52, .405, -1.02, .36, .26, .24, "#B9BCBE", .02, metal=1, rough=.28); box(.52, .665, -1.02, .40, .03, .27, "#8A2F2A", .01); [turn(.44 + .16 * i, .43, -.87, [(.02, 0), (.03, .05)], "#EDE6D8", rough=.2) for i in range(2)]
     for x, c in ((-.10, "#6B3F2A"), (.18, "#D9B98A")): turn(x, .405, -.95, [(.03, 0), (.02, .05), (.10, .06)], "#D9D4C8", rough=.25); turn(x, .465, -.95, [(.085, 0), (.085, .06), (0, .062)], c); [ball(x + .06 * math.cos(i), .53, -.95 + .06 * math.sin(i), .012, .012, .012, "#A3262F") for i in range(0, 6)]
@@ -122,29 +130,34 @@ def shop_cafe():
     for x in (-.45, .05, .50): pendant(x, .70, -.72, .10, "#A9743A")
     turn(-.45, -.35, -.35, [(.14, 0), (.02, .02), (.02, .50), (.21, .51), (.21, .53), (0, .531)], "#5A4030", rough=.4); turn(-.47, .18, -.33, [(.03, 0), (.04, .055)], "#EDE6D8", rough=.2); potted(-.36, .18, -.38, .6, bloom="#D8A33A")
 def shop_eis():
+    card(.08, .24, -.42)
     room(SW, H, "#C9D6D2", power=26, deep=1.4, low=-.2, back="#D9A9A4", sill=False); box(0, -.2, -.42, 2.0, .32, .50, "#D8D2C4", .02); I = ("#E3C9A0", "#D98A92", "#6A4632", "#B9CF9A", "#EFE8D4", "#C2577A", "#E0B24A", "#9A7FB0", "#A9713E", "#8FBFC4")
     for i in range(12): x_, z_ = -.75 + (i % 6) * .30, -.30 - .23 * (i // 6); box(x_, .10, z_, .27, .035, .20, "#B9BCBE", .008, metal=1, rough=.3); ball(x_, .125, z_, .115, .070, .082, I[i % 10], 0, .10, rough=.45); ball(x_ + .03, .165, z_ + .01, .060, .050, .050, I[i % 10], 0, .16, rough=.45)
     shelf(1.3, [.62, .88], -1.28, .16, "#EDE6D6", h=1.1); [turn(-.55 + i * .12, .62, -1.26, [(.018, 0), (.045, .10), (.05, .14)], ("#D8E4E6", "#E6C9C4")[i % 2], rough=.12) for i in range(10)]
     for s in (-.5, .1, .55): [turn(s, .88 + j * .035, -1.26, [(.008, 0), (.045, .13)], "#C99650") for j in range(3)]
     pendant(-.4, .78, -.6, .10, "#D98A92"); pendant(.4, .78, -.6, .10, "#8FBFC4")
 def shop_buch():
+    card(.0, .29, -.38)
     room(SW, H, "#9A8468", power=22, deep=1.4, low=-.25, sill=False); shelf(2.1, [-.05, .22, .49, .76], -1.22, .24, "#5E4330", h=1.3); [books(-1.02, 1.02, y, -1.20, .22) for y in (-.05, .22, .49, .76)]
     box(0, -.25, -.40, 1.9, .28, .40, "#7A5A3E")
     for i in range(8): x_ = -.77 + i * .22; c = BOOKS[(i * 3) % 10]; box(x_, .05, -.36, .15, .20, .022, c, .003, ry=R.uniform(-.15, .15)); box(x_, .11, -.347, .10, .05, .004, "#E6DCC2", 0)
     for i in range(3): [box(-.38 + i * .4, .03 + j * .028, -.50, .17, .026, .13, BOOKS[(i * 4 + j) % 10], .003, ry=R.uniform(-.2, .2)) for j in range(5)]
     pendant(-.38, .78, -.75, .11, "#3F5A4E"); pendant(.38, .78, -.75, .11, "#3F5A4E")
 def shop_friseur():
+    card(-.05, .42, -.25, .45, 1.2); card(-.25, .30, -.72, -.62, .50)
     room(SW, H, "#B9C4C0", power=26, deep=1.4, low=-.45, sill=False)
     for x in (-.42, .30): box(x, .18, -1.37, .46, .66, .02, "#8A6B4A"); box(x, .20, -1.36, .41, .61, .02, "#9FB4BC", 0, metal=1, rough=.12); box(x, .10, -1.28, .52, .03, .20, "#D8CDB8"); [jar(x - .18 + i * .075, .13, -1.28, .020, .09 + .03 * (i % 2), ("#B8512F", "#D8C49A", "#476B73", "#C9708E")[i % 4]) for i in range(5)]; box(x, .86, -1.33, .30, .035, .05, "#FFE9C8", glow=6)
     for x in (-.42, .30): turn(x, -.45, -.82, [(.16, 0), (.03, .03), (.03, .28)], "#B9BCBE", metal=1, rough=.25); box(x, -.18, -.82, .32, .08, .32, "#7A2E2A", .03); box(x, -.10, -.67, .32, .36, .07, "#7A2E2A", .03)
     potted(.62, .0, -.25, 1.5); box(.62, -.45, -.25, .22, .45, .22, "#8A6B4A"); cloth(-1.0, -.60, -.15, H + .16, -.08, "#E4DDCC", 6, .02)
 def shop_imbiss():
+    card(.12, .33, -.38)
     room(SW, H, "#C9A878", power=24, deep=1.3, low=-.2, back="#8A9A8E", sill=False); box(0, -.2, -.42, 2.1, .30, .36, "#6A4A33"); box(0, .10, -.42, 2.14, .03, .42, "#C9BBA0", rough=.3)
     for i in range(6): x_ = -.72 + i * .20; ball(x_, .175, -.36, .085, .030, .042, "#C08F52"); box(x_, .165, -.36, .15, .010, .10, "#7FA04A", .003); box(x_, .175, -.36, .14, .012, .085, "#C2584A" if i % 2 else "#E0B85A", .003); ball(x_, .20, -.36, .083, .034, .042, "#B27A3E")
     for i, c in enumerate(("#A8261E", "#D8A62A", "#E9E2D2")): turn(.50 + i * .085, .13, -.36, [(.030, 0), (.030, .11), (.010, .15), (.005, .19)], c, rough=.3)
     box(-.05, .46, -1.27, 1.2, .42, .02, "#2F3A34"); box(-.05, .44, -1.265, 1.26, .02, .03, "#7A5636"); [words(t, -.58 + (i % 2) * .62, .76 - (i // 2) * .11, -1.255, .085, "#E6E2D6", "LEFT") for i, t in enumerate(("Käsebrot 3 €", "Suppe 4 €", "Salat 4 €", "Saft 2 €", "Tee 2 €", "Wasser 1 €"))]
     pendant(-.66, .84, -.7, .09, "#A8472E"); pendant(.66, .84, -.7, .09, "#A8472E")
 def shop_klasse():
+    card(-.01, .27, -.13)
     room(SW, H, "#D3C7A6", "#8A6844", 1.95, -.55, .35, power=34); box(-.05, .20, -1.92, 1.15, .56, .02, "#2F4A40"); [box(-.05, y, -1.91, 1.21, .03, .04, "#8A6844", .004) for y in (.17, .76)]
     words("Guten Morgen!", -.05, .56, -1.905, .13, "#EDEBE2"); words("A  B  C  D  E", -.05, .38, -1.905, .10, "#E6D9A6"); words("1 + 2 = 3", -.05, .25, -1.905, .08, "#E3C2C0"); box(.78, .22, -1.91, .32, .44, .01, "#B9C9B0"); ball(.76, .46, -1.90, .08, .10, .004, "#C9A86A", 0, .3); ball(.83, .36, -1.90, .06, .07, .004, "#8FA86A", 0, .3)
     for z in (-1.45, -1.0, -.55):
@@ -170,6 +183,8 @@ def render(name):
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; r.resolution_x, r.resolution_y, r.resolution_percentage = pw, ph, 100; k = (w / H) / (pw / ph); r.pixel_aspect_x, r.pixel_aspect_y = (k, 1) if k >= 1 else (1, 1 / k)
     sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.color_depth = "16"
     vl.material_override = None; sc.view_settings.exposure = -1.6; sc.cycles.samples = 96; sc.cycles.use_denoising = True; r.filepath = f + ".png"; bpy.ops.render.render(write_still=True)
+    for o in D.objects:
+        if o.type in ("MESH", "FONT", "CURVE"): o.hide_render = not (o.get("shape") or o.get("card"))
     vl.material_override = depth_material(); sc.view_settings.exposure = 0; sc.cycles.samples = 8; sc.cycles.use_denoising = False; r.filepath = f + "-d.png"; bpy.ops.render.render(write_still=True); vl.material_override = None
     p, d = load(f + ".png")[..., :3], load(f + "-d.png")[..., 0] ** 2.2 * DEEP; print(f"  {name}: mean brightness {p.mean():.2f}, depth {d.min():.2f} to {d.max():.2f}, {time.time() - t:.0f} s", flush=True)
 def slide(a, n, f):
@@ -177,9 +192,9 @@ def slide(a, n, f):
     for ax in (0, 1): q = np.pad(a, [(n, n) if i == ax else (0, 0) for i in (0, 1)], mode="edge"); a = f(np.lib.stride_tricks.sliding_window_view(q, 2 * n + 1, ax), -1)
     return a
 def shell(d):
-    """The depth of the room itself, softened: small things (loaves, lamps, pots) count as painted on what is behind them. With their own depth
-    their edges would tear and flicker when you look in at an angle."""
-    d = slide(slide(d, 36, np.max), 36, np.min); return slide(slide(d, 4, np.mean), 3, np.mean)
+    """The depth of the room itself, softened: small things (lamps, cups) count as painted on what is behind them, rows of things
+    stand on cards. With their own depth their edges would tear and flicker when you look in at an angle."""
+    return slide(slide(d, 2, np.mean), 2, np.mean)
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in layout.W:
