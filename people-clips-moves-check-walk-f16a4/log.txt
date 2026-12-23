@@ -1,4 +1,4 @@
-people ready 17.8
+people ready 24.7
 walk: legs too short 0.002, seam 13.0 (inside 15.1) degrees, quickest shinR 452 degrees a second at 0.42, v 4.0
    woman: lowest -0.017, standing soles slide 0.13, at worst 0.93 a second (3 and 25 %), arm 0.27 in the body (0.29 R y2.6 z0.3)
    man: lowest -0.067, standing soles slide 0.15, at worst 2.32 a second (3 and 55 %), arm 0.28 in the body (0.79 L y2.7 z0.3)
@@ -35,8 +35,8 @@ idle_proud: legs too short 0.000, seam 0.8 (inside 1.4) degrees, quickest head 1
    kid: lowest -0.013, standing soles slide 0.00, at worst 0.00 a second, arm 0.16 in the body (0.92 R y2.8 z0.1)
    heavy: lowest -0.025, standing soles slide 0.00, at worst 0.00 a second, arm 0.23 in the body (0.38 R y3.7 z0.2)
    old: lowest -0.028, standing soles slide 0.00, at worst 0.00 a second, arm 0.19 in the body (0.62 L y3.5 z0.0)
-checked 35.4
-time 35.4
+checked 48.2
+time 48.2
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
