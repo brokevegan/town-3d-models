@@ -70,7 +70,7 @@ class Shell:
                 for k, (d, o) in enumerate(arms): P = B.arm(d, 0); O = SH + ARM_DIR * ua(d); r = m.ring([(p + unit(p - O) * (F_(o)(pi / 4 * i) + add * .6)) * mm for i, p in enumerate(P)], np.concatenate([[d + 1, 0, 0, 0, 0, 1], np.zeros(NB - 6)])); m.bridge(*((r, prev) if sd == "L" else (prev, r)), slot=slot, reg="arm" + sd if k else "torso"); prev = r
         if q == 0: m = m.subdiv()
         s.m = m; T = np.array(m.w)
-        if q < 2 and relax: m.relax(relax if q == 0 else 1, .5, lambda p: abs(p[0]) < .95 and 4.12 < dn(p[1]) < ((5.1 if q == 0 else 4.8) if abs(p[0]) > .10 else 4.7))
+        if q < 2 and relax: m.relax(relax if q == 0 else 2, .5, lambda p: abs(p[0]) < .95 and 4.12 < dn(p[1]) < (5.1 if abs(p[0]) > (.10 if q == 0 else .36) else 4.7))
         if q > 1: m.relax(1, .45, lambda p: abs(p[0]) > .40 and dn(p[1]) > 4.55)
         s.y, s.L, s.R, s.hemv, s.nk, s.arm = T[:, 0] - 1, T[:, 1] > .7, T[:, 2] > .7, T[:, 3] > .7, T[:, 4] > .7, T[:, 5] > .5
         for i in np.nonzero(s.arm)[0]: s.y[i] = along(m.v[i])
@@ -87,7 +87,7 @@ class Shell:
         s.done(); s.behind(None if shoulder else front)
     def done(s):
         """After the cloth is made: off the skin, weights, and the tree that details are laid on."""
-        L_ = (s.least or LEAST)[s.q] if not (s.vest and s.q > 1) else (.096, .106)[s.q - 2]; s.B.lift(s.m, L_, only=lambda p: dn(p[1]) > 2.5 and not on_arm(p)); s.B.lift(s.m, min(L_, .032 + MORE[s.q]), only=on_arm); [s.B.lift(s.m, k + MORE[s.q] * .9, ("torso",) if a < 4 else None, only=lambda p: a < dn(p[1]) <= b and not on_arm(p)) for a, b, k in ((3.05, 3.68, .082), (3.68, 3.85, .068), (3.85, 4.10, .054), (4.60, 9, .057))[:4 if s.q < 2 else 3]]; (s.B.lift(s.m, .064, only=lambda p: abs(p[0]) > (.42 if dn(p[1]) < 4.42 else .34) and 4.10 < dn(p[1]) < 4.66) if s.q < 2 else None); (s.B.lift(s.m, .070, only=lambda p: p[2] < 0 and abs(p[0]) < .52 and 4.25 < dn(p[1]) < 4.78) if s.q == 0 else s.B.lift(s.m, .096, only=lambda p: p[2] > 0 and .34 < abs(p[0]) < .64 and 4.12 < dn(p[1]) < 4.62 and not s.vest) if s.q == 1 else None); (s.B.lift(s.m, .116, only=lambda p: p[2] < 0 and 2.6 < dn(p[1]) < 3.56) if s.q == 1 else None); s.clear(); s.settle(); s.w = coat_w(s.B); s.m.weigh(s.w); (s.m.even_weights(1) if s.q == 0 else None); s.m.orient(); s.t = s.m.bvh(); s.tr = [f for f, _ in s.m.tris()]; s.N = s.m.normals(); s.X = np.array(s.m.v); s.n0 = len(s.m.v); s.edges = s.m.f[:]
+        L_ = (s.least or LEAST)[s.q] if not (s.vest and s.q > 1) else (.096, .106)[s.q - 2]; s.B.lift(s.m, L_, only=lambda p: dn(p[1]) > 2.5 and not on_arm(p)); s.B.lift(s.m, min(L_, .032 + MORE[s.q]), only=on_arm); [s.B.lift(s.m, k + MORE[s.q] * .9, ("torso",) if a < 4 else None, only=lambda p: a < dn(p[1]) <= b and not on_arm(p)) for a, b, k in ((3.05, 3.68, .082), (3.68, 3.85, .068), (3.85, 4.10, .054), (4.60, 9, .057))[:4 if s.q < 2 else 3]]; (s.B.lift(s.m, .064, only=lambda p: abs(p[0]) > (.42 if dn(p[1]) < 4.42 else .34) and 4.10 < dn(p[1]) < 4.66) if s.q < 2 else None); (s.B.lift(s.m, .070, only=lambda p: p[2] < 0 and abs(p[0]) < .52 and 4.25 < dn(p[1]) < 4.78) if s.q == 0 else s.B.lift(s.m, .096, only=lambda p: p[2] > 0 and .34 < abs(p[0]) < .64 and 4.12 < dn(p[1]) < 4.62 and not s.vest) if s.q == 1 else None); (s.B.lift(s.m, .116, only=lambda p: p[2] < 0 and 2.6 < dn(p[1]) < 3.56) if s.q == 1 else None); s.clear(); s.settle(); s.pit(); s.w = coat_w(s.B); s.m.weigh(s.w); (s.m.even_weights(1) if s.q == 0 else None); s.m.orient(); s.t = s.m.bvh(); s.tr = [f for f, _ in s.m.tris()]; s.N = s.m.normals(); s.X = np.array(s.m.v); s.n0 = len(s.m.v); s.edges = s.m.f[:]
     def paint(s, fn):
         """fn(arm?, t or angle, pattern height or distance along the arm) -> slot, (slot, tone) or None. Before hem()."""
         for k, f in enumerate(s.m.f):
@@ -108,6 +108,12 @@ class Shell:
                         for i in K: up_[i] = max(up_.get(i, (0,))[0], e), nn
             for i, (e, nn) in up_.items(): m.v[i] = m.v[i] + nn * min(e, .05)
             if not up_: break
+    def pit(s):
+        """Level 1: in front of the armpit two layers bridge the same crease; the jacket has to lie in front there. Levels 2, 3: a shirt bulges beside the chest, a vest goes round it."""
+        for i, p in enumerate(s.m.v):
+            y, x = dn(p[1]), abs(p[0])
+            if s.q == 1 and not s.vest and p[2] > 0: s.m.v[i] = p + V3(0, 0, .055 * gauss(x - .56, .17) * gauss(y - 4.36, .19))
+            if s.q > 1 and s.vest and x > .30 and 3.4 < y < 4.42: a, n, d, _ = s.B.near(p); s.m.v[i] = a + n * max(d, .128 if p[2] > -.1 else .108)
     def settle(s):
         """Vests from further away: without the soft corners of level 0 the ends of the shoulders would stand off like little wings."""
         if s.q and getattr(s, "vest", False):
@@ -470,7 +476,7 @@ def waistcoat(B, q):
         for g in (1, -1): s.patch(g * .62, 3.36, .24, .052, tone=1.08, h=.012, n=n4(q, (3, 1), (1, 1)), shape=lambda a, b, g=g: (a, b + .8 * a * g))
         if q == 0:
             for g in (1, -1): s.patch(g * .58, 3.98, .18, .045, tone=1.08, h=.012, n=(2, 1), shape=lambda a, b, g=g: (a, b + .8 * a * g))
-        s.belt(3.50, .075, .012, "jacket2", 1.10, n4(q, 12, 5), t0=1.75, t1=TAU - 1.75); P, N = s.rim(3.95, n4(q, 1, 1)); s.strip(P, N, .034, .010, tone=1.08, shift=.45)
+        s.belt(3.50, .075, n4(q, .012, .026), "jacket2", 1.10, n4(q, 12, 5), t0=1.75, t1=TAU - 1.75); P, N = s.rim(3.95, n4(q, 1, 1)); s.strip(P, N, .034, .010, tone=1.08, shift=.45)
         p, n = s.on(pi - .1, 3.50, .016); s.patch(0, 0, 0, 0, "metal", h=.010, n=(1, 1), at=lambda a, b: (p + V3(a * .045, b * .055, 0), n))
     return s.m, opts(q=q, sheet=jsheet(skirt="jacket"), mats={"jacket": ["wool", .85], "jacket2": ["plain", .42]}, cover=VEST)
 
@@ -564,7 +570,7 @@ def hivis(B, q):
     for g in (1, -1): # over the shoulders, from the upper band in front to the upper band behind
         L = [V3(g * .30, up(y), .6) for y in np.linspace(3.72, 4.66, n4(q, 7, 4, 2))] + [V3(g * .34, up(4.86), .10), V3(g * .35, up(4.94), -.08), V3(g * .33, up(4.82), -.28)][:n4(q, 3, 3, 1, 1)]  + [V3(g * .30, up(y), -.7) for y in np.linspace(4.55, 3.72, n4(q, 6, 4, 2))]; P, N = [], []
         for p in L: a, nn = s.on_x(p[0], p[1], 0, 1 if p[2] > 0 else -1) if abs(p[2]) > .5 else s.near(p + V3(0, .1, 0)); P.append(a); N.append(nn)
-        if q < 2: s.strip(P, N, .115, n4(q, .022, .022, .042), "steel", 1.0)
+        if q < 2: s.strip(P, N, .115, n4(q, .022, .036), "steel", 1.0)
     return s.m, opts(q=q, sheet=jsheet(skirt="jacket"), mats={"jacket": ["twill", .60], "jacket2": ["twill", .7], "steel": ["plain", .38, .45]}, cover=VEST)
 
 @part("jacket:robe")
