@@ -28,7 +28,7 @@ E_ = "expression/units/caucasian/"
 FACES = {     # smile, grin, joy, smirk and lop are shaped by hand further down (Smile); the rest are units of the base head
     "frown": {E_ + "mouth-depression": .70}, "aa": {E_ + "mouth-open": .42}, "oo": {E_ + "mouth-pursing": .70, E_ + "mouth-open": .12}, "ee": {E_ + "mouth-retraction": .50, E_ + "mouth-parling": .55}, "oh": {E_ + "mouth-open": .45, E_ + "mouth-pursing": .45}, "press": {E_ + "mouth-compression": .70},
     "brow_up": {E_ + "eyebrows-left-up": .80, E_ + "eyebrows-right-up": .80}, "brow_down": {E_ + "eyebrows-left-down": .80, E_ + "eyebrows-right-down": .80}, "brow_sad": {E_ + "eyebrows-left-inner-up": .85, E_ + "eyebrows-right-inner-up": .85}, "brow_one": {E_ + "eyebrows-left-up": 1.0}, "blink_l": {E_ + "eye-left-closure": 1.0}, "blink_r": {E_ + "eye-right-closure": 1.0},
-    "smile": {"own": 1}, "grin": {"own": 1}, "joy": {"own": 1}, "smirk": {"own": 1}, "lop": {"own": 1}}
+    "smile": {"own": 1}, "grin": {"own": 1}, "joy": {"own": 1}, "joy_fem": {"own": 1}, "joy_masc": {"own": 1}, "joy_kid": {"own": 1}, "joy_elder": {"own": 1}, "smirk": {"own": 1}, "lop": {"own": 1}}
 EARS = {"small": {"ears/l-ear-scale-decr": .55}, "big": {"ears/l-ear-scale-incr": .60, "ears/l-ear-wing-incr": .40}, "long": {"ears/l-ear-scale-vert-incr": .60, "ears/l-ear-lobe-incr": .50}}
 WHO = ["fem", "masc", "kid", "elder", "heavy", "slim", "strong"]
 GROUPS = (("face", FACE_SHAPES), ("nose", NOSES), ("eyes", EYES), ("mouth", MOUTHS), ("ears", EARS), ("x", FACES))
@@ -228,12 +228,28 @@ class Smile:
             o = ~inner; v = Y[i] - c; d1 = np.linalg.norm(v, axis=1); far = np.where(up, R * 1.135, R * 1.080); push = 1 + (np.maximum(far / d1, 1) - 1) * ss((1.20 - np.abs(q)) / .30) * (np.abs(v[:, 1]) < R); Y[i[o]] = c + (v * push[:, None])[o]      # and back onto the dome
             D[i] = Y[i] - X0[i]; g = [n for n in NET.lash if (x[n] > 0) == (m > 0)]; e = U(x[g]); q = np.clip((x[g] - m) / hw, -1.04, 1.04); h = np.column_stack([m + q * hw, arc(q) - .006 + np.clip(.9 * (y[g] - e), -.003, .0065) * (1 - .55 * np.abs(q) ** 3), X0[g, 2]]) - c; z2 = (R * 1.160) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; h[:, 2] = np.where(z2 > 0, np.sqrt(np.maximum(z2, 0)), h[:, 2]); D[g] = c + h - X0[g]
         return D
+    def iron(s, W):
+        """What has to be added so that a body type's own folds round the eyes are smoothed out while the eyes are closed."""
+        x, y = X0[:, 0], X0[:, 1]; ss = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1)); w = np.zeros(NET.n); hid = set()
+        for k in range(2):
+            U, L_, m, hw = s.lids(k); c = NET.eye_c[k]; R = np.ptp(X0[NET.balls[k]][:, 0]) / 2; v = X0 - c; d0 = np.linalg.norm(v, axis=1); q = np.abs(x - m) / hw; cy = (U(m - hw) + U(m + hw)) / 2
+            sk = np.zeros(NET.n, bool); sk[list(NET.nb)] = True; near = sk & (q < 1.9) & (np.abs(y - cy) < .125) & (X0[:, 2] > c[2] - .01); fr = np.zeros(NET.n); fr[near] = (NET.N[near] * v[near]).sum(axis=1) / d0[near]; hid |= set(np.where(near & (fr < -.05) & (d0 < R * 1.14))[0]); w[near] = np.maximum(w[near], (ss((1.85 - q) / .6) * ss((.120 - np.abs(y - cy)) / .045))[near])
+        live = [i for i in np.where(w > 0)[0] if i not in hid]; nb = {i: np.array([j for j in NET.nb[i] if j not in hid]) for i in live}; K = W.copy()
+        for _ in range(40):
+            A = {i: K[nb[i]].mean(axis=0) for i in live if len(nb[i])}
+            for i, a in A.items(): K[i] += (a - K[i]) * .6 * w[i]
+        D = K - W
+        for i in hid: D[i] = 0
+        return D
     def make(s, name):
         if name in s.done: return s.done[name]
         if name == "smile": D = s.field(.036, .0240, .26, .004, .020, .012, pad=.007); t = np.array(NET.tth[0]); D[t, 2] -= .026; D[t, 0] -= X0[t, 0] * .15
         elif name == "grin":      # a small, wide opening; the upper teeth show, the lower ones do not
             D = s.field(.038, .0215, .30, .005, .023, .013, mid=.0045, pad=.008) + s.jaw(.038); D[NET.tth[0]] += TEETH
-        elif name == "joy": D = s.shut() + s.field(0, 0, 0, 0, .010, 0, fold=0)
+        elif name == "joy":
+            D = s.shut() + s.field(0, 0, 0, 0, .010, 0, fold=0)
+            for g in NET.balls: D[g, 2] -= .045      # nobody sees them now, so they step back
+        elif name[:4] == "joy_": D = s.iron(moves("who:" + name[4:]))
         else: S = s.make("smile"); a = np.tanh(X0[:, 0:1] / .035); D = S * a if name == "lop" else S * (1 + a) * .60
         s.done[name] = D; return D
     def jaw(s, drop):
