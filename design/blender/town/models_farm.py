@@ -669,9 +669,9 @@ def shroom(k, x, z, s=1, color="#8E5B3A", y=0, dots=False):
     k.lathe([(.011 * s, 0), (.013 * s, .010 * s), (.009 * s, .034 * s)], "#E8DFCC", 7, x, y, z, surf="plaster", cap=False); k.lathe([(.010 * s, .030 * s), (.029 * s, .032 * s), (.027 * s, .044 * s), (.014 * s, .056 * s), (0, .059 * s)], color, 9, x, y, z, surf="plaster", cap=False)
 def firlet(k, x, z, H=.9, R=.24, seed=1, tiers=9):
     """A young fir (100 to 250 triangles)."""
-    q = random.Random(seed); n = (round(tiers * 1.4), max(4, tiers // 2), 3)[k.lod]; k.tube([(x, -.02, z), (x + q.uniform(-.01, .01), H * .92, z)], [.018, .004], "#FFFFFF", 6, "bark", keep=not k.far); k.block(x - .03, x + .03, z - .03, z + .03)
+    q = random.Random(seed); n = (round(tiers * 1.4), round(tiers * .9), 4)[k.lod]; k.tube([(x, -.02, z), (x + q.uniform(-.01, .01), H * .92, z)], [.018, .004], "#FFFFFF", 6, "bark", keep=not k.far); k.block(x - .03, x + .03, z - .03, z + .03)
     for i in range(n):
-        f = i / (n - 1) if n > 1 else 0; y = H * (.11 + .77 * f); l = R * (1 - f * .80) * (1.12, 1.35, 1.7)[k.lod]; m = max(3, round((7 - 3 * f) * (1, .72, .6)[k.lod])); a0 = q.uniform(0, 6)
+        f = i / (n - 1) if n > 1 else 0; y = H * (.11 + .77 * f); l = R * (1 - f * .80) * (1.12, 1.30, 1.5)[k.lod]; m = max(3, round((7 - 3 * f) * (1, .70, .6)[k.lod])); a0 = q.uniform(0, 6)
         for j in range(m): a = a0 + 2 * PI * j / m + q.uniform(-.2, .2); b = q.uniform(-.20, .02) + .35 * f; k.spray((x, y + q.uniform(-.02, .02), z), (math.sin(a), b, math.cos(a)), l * q.uniform(.86, 1.12), "fir", q.uniform(-.35, .35), .20, .95, (x, y - .05, z), (.38, 1), f"leaf*{round(q.uniform(.72, 1.0), 2)}", (.05, .4), soft=.5)
     for a in (0, 2.1, 4.2): k.spray((x, H * .82, z), (math.sin(a) * .16, 1, math.cos(a) * .16), H * .19, "fir", a, .05, .34, (x, H * .7, z), (.55, .95), "leaf*.80", (.3, .6), segs=1)
 def logs(k, x0, x1, y0, y1, holes=(), color="#8D6A4A", r=.037, over=.062, seed=1, lim=None):
@@ -1292,7 +1292,7 @@ def foersterhaus(k):
             for s in (-1, 1): T_((s * .135, H + .19), (s * .135, H + .50), w=.030, t=.020); (k.shutter(s * .160, H + .195, s * .115, .295, "door", "heart") if not k.far else None)
             T_((-.17, H + .50), (.17, H + .50), w=.034, t=.026)
             if k.near: k.poly([(math.cos(2 * PI * i / 9) * .030, H + .635 + math.sin(2 * PI * i / 9) * .030, .018) for i in range(9)], [(math.cos(i) * .02, math.sin(i) * .02) for i in range(9)], "#1F1814", "timber", (0, 0, 1), ao=.5)
-        with low(k) if k.lod else nullcontext(), k.on("-z", d + .008): boarding(k, -w, w, H - .01, rk, "wall*1.05", [fen(k, 0, H + .20, .22, .26, 5, frame="#E0D6C0", sill=OAK2, bars=(2, 1), depth=.04)], .086, (0,), .010, 8, (.82, 1.08))
+        with low(k) if k.lod else nullcontext(), k.on("-z", d + .014): boarding(k, -w, w, H - .03, rk, "wall*1.05", [fen(k, 0, H + .20, .22, .26, 5, frame="#E0D6C0", sill=OAK2, bars=(2, 1), depth=.04)], .086, (0,), .010, 8, (.82, 1.08))
         # ---- the porch: a deck on stones, two posts of peeled trunks with braces, the big roof runs over it
         yd = P + .0; z1 = d + PO; k.poly([(-w + .04, yd, z1), (w - .04, yd, z1), (w - .04, yd, d - .02), (-w + .04, yd, d - .02)], [(0, 0), (1.3, 0), (1.3, .45), (0, .45)], "#9C8468", "planks", (0, 1, 0)); k.bar((-w + .02, yd - .025, z1 - .012), (w - .02, yd - .025, z1 - .012), .050, .036, OAK2, "timber", (0, 0, 1), .005 if k.near else 0, .002 if k.near else 0, .25, "", "flat", True)
         for s in (-1, 0, 1): k.rock(s * (w - .09), 0, z1 - .05, .14, .12, .12, seed=s + 6, sub_=3) if not k.far else None
