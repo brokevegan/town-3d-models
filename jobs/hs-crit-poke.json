@@ -1,0 +1,12 @@
+{
+ "id": "1798048936",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "see=poke",
+  "bangs+hat:hijab",
+  "bangs+hat:party",
+  "bluntbob+hat:hijab",
+  "bob+hat:hijab",
+  "crop+hat:party"
+ ]
+}

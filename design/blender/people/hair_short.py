@@ -607,6 +607,16 @@ if __name__ == "__main__":
                     row.append(f"{w_} {worst[0]:.3f} {worst[1]}")
                 print(" ", s_, q, " | ".join(row), flush=True)
         sys.exit(0)
+    if kind == "poke":      # where hair comes through a hat, with the measures of fit.py: rows like bangs+hat:party; angle from the front (+ = left), angle from the crown, height, how far
+        here = os.path.dirname(os.path.abspath(__file__)); text = open(os.path.join(here, "fit.py"), encoding="utf-8").read().split("\ncount = 0")[0]; rows_ = [x.split("+") for x in ids]; sys.argv = ["fit.py", "--"] + sorted({"style:" + x[0] for x in rows_} | {x[1] for x in rows_}); G = {"__file__": os.path.join(here, "fit.py"), "__name__": "fit"}; exec(compile(text, "fit.py", "exec"), G)
+        for s_, h_ in rows_:
+            tot = {}
+            for who_, mix in G["AGES"].items():
+                for face in G["head"].FACE_SHAPES:
+                    c = G["warp"](mix)(G["B"].SC[None])[0]; e = G["lv"](G["H_"]["style:" + s_]); hat = G["lv"](G["H_"][h_]); M_ = G["shell"](G["tree"](G["shift"](hat, mix, face), hat["I"]), c); P = G["shift"](e, mix, face, G["press"](e["P"], hat.get("limit"))); o = G["over"](M_, P, c); t_, ph_, _ = G["polar"](P, c); bad = o > G["LIMITS"]["poke"]
+                    for i in np.nonzero(bad)[0]: k = (round(((t_[i] * 2 + 1) % 2 - 1) * math.pi, 1), round(float(ph_[i]), 1)); w_ = tot.setdefault(k, [0, 0., set(), 0]); w_[0] += 1; w_[1] = max(w_[1], float(o[i])); w_[2].add(who_ + " " + face); w_[3] = round(float(e["P"][i][1]), 2)
+            print(" ", s_, h_, "points of the style", e["n"], "hat presses down to", hat.get("limit", {}).get("max")); [print(f"    t {k[0]:+.1f} ph {k[1]:.1f}  y {v[3]}  {v[0]} points on {len(v[2])} heads, up to {v[1]:.3f}") for k, v in sorted(tot.items(), key=lambda x: -x[1][0])[:16]]
+        sys.exit(0)
     if kind == "head":
         import base; B = base.load(); H = Hair(B, 0); ln = hairline(); print("radius per t (rows) and ph .2 .4 ..."); [print(f"  t {t:.2f}", " ".join(f"{B.radius(t, ph):.3f}" for ph in np.arange(0, 2.5, .2)), "  hairline at ph %.2f" % B.ph_of(t, ln(t)), "ear top ph %.2f" % B.ph_of(t, .66)) for t in (0, .3, .6, .9, 1.2, 1.57, 1.9, 2.3, 2.7, pi)]; print({k: np.round(v, 3).tolist() for k, v in B.mark.items()}, B.SC, "around neck", [round(H.around(t, 0), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .2), 3) for t in (1, 1.5, 2, 2.6, 3.1)], [round(H.around(t, .4), 3) for t in (1, 1.5, 2, 2.6, 3.1)]); sys.exit(0)
     ti = opt.get("hair", "brown").split(","); wh = opt.get("who", "man,woman").split(",")
