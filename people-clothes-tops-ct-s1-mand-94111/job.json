@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-ct-s1-mand-94111",
+ "id": "1798065302",
+ "exit": 0,
+ "seconds": 120,
+ "files": [
+  "design/blender/people/out/tops-ct-s1.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
