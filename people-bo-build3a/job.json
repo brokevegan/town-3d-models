@@ -1,0 +1,12 @@
+{
+ "name": "people-bo-build3a",
+ "id": "1798020874",
+ "exit": 0,
+ "seconds": 30,
+ "files": [
+  "design/blender/people/out/clothes_bottoms.cache",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-clothes_bottoms.bin",
+  "design/blender/people/out/people-clothes_bottoms-hi.bin"
+ ]
+}
