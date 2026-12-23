@@ -1,0 +1,26 @@
+people ready 19.0
+01:00.427  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-idle1.jpg'
+picture moves-f-idle1.jpg 1200 3120
+time 56.5
+01:44.638  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-emote.jpg'
+picture moves-f-emote.jpg 1750 2579
+time 100.7
+01:50.761  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-h5.jpg'
+picture moves-h5.jpg 760 818
+time 106.8
+idle_shy: legs too short 0.000, seam 0.9 (inside 4.9) degrees, quickest legR 49 degrees a second at 0.44
+   woman: lowest -0.010, standing soles slide 0.00, at worst 0.12 a second, arm 0.06 in the body (0.75 R x-0.23 y3.8 z0.3)
+   man: lowest -0.024, standing soles slide 0.00, at worst 0.14 a second
+   kid: lowest -0.012, standing soles slide 0.00, at worst 0.09 a second, arm 0.04 in the body (0.62 R x-0.20 y3.1 z0.2)
+   heavy: lowest -0.035, standing soles slide 0.00, at worst 0.14 a second, arm 0.04 in the body (0.58 R x-0.29 y4.2 z0.4)
+   old: lowest -0.040, standing soles slide 0.00, at worst 0.12 a second, arm 0.07 in the body (0.25 R x-0.10 y3.4 z0.3)
+cheer: legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreL 630 degrees a second at 0.26
+   woman: lowest -0.041, standing soles slide 0.07, at worst 0.20 a second, arm 0.04 in the body (0.04 L x0.64 y2.5 z0.1)
+   man: lowest -0.059, standing soles slide 0.08, at worst 0.23 a second
+   kid: lowest -0.035, standing soles slide 0.06, at worst 0.17 a second
+   heavy: lowest -0.069, standing soles slide 0.08, at worst 0.43 a second
+   old: lowest -0.064, standing soles slide 0.14, at worst 0.49 a second, arm 0.07 in the body (0.96 L x0.67 y3.3 z-0.0)
+time 113.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

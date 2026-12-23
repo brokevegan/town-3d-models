@@ -1,0 +1,12 @@
+{
+ "name": "moves-f3",
+ "id": "1798038085",
+ "exit": 0,
+ "seconds": 123,
+ "files": [
+  "design/blender/people/out/moves-f-emote.jpg",
+  "design/blender/people/out/moves-h5.jpg",
+  "design/blender/people/out/moves-f-idle1.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
