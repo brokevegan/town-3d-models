@@ -1,0 +1,16 @@
+{
+ "id": "1798048117",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "z2",
+  "style:curly+hat:cap,style:twists+hat:beanie",
+  "from=headgear_all",
+  "who=heavy,tall",
+  "turn=180,140",
+  "q=0,1",
+  "w=330",
+  "near=head",
+  "zoom=.8"
+ ]
+}
