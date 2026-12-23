@@ -394,6 +394,23 @@ def look(P, names, o):
     for s, y in lab: cu = bpy.data.curves.new("t", "FONT"); cu.body = s; cu.size = float(o.get("text", .42)); cu.materials.append(ink); tx = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(tx); p = V3(-cw / 2 + .15, y, 0) - yy * .62 + d * 3; tx.matrix_world = Matrix([[bx(xx)[i], bx(yy)[i], bx(d)[i], bx(p)[i]] for i in range(3)] + [[0, 0, 0, 1]])
     wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*lin("#C4D2DE"), 1); bg.inputs[1].default_value = .85; sun = bpy.data.lights.new("s", "SUN"); sun.energy = 2.6; sun.angle = .08; so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); so.rotation_euler = (math.radians(48), 0, math.radians(32))
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = int(o.get("spp", 8)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 2; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 88; f = os.path.join(OUT, f"moves-{o.get('out', 'look')}.jpg"); sc.render.filepath = f; os.makedirs(OUT, exist_ok=True); bpy.ops.render.render(write_still=True); print("picture", os.path.basename(f), W_, H_, flush=True)
+def deepest(P, Pt, step=3):
+    """How deep hands and lower arms are inside the body and its clothes, and where."""
+    zone = P.zone; arms_ = {"hand", "forearmA", "forearmB", "uparmA", "uparmB"}; W_ = np.array(P.body.w); near = W_[:, [BI[b + s] for b in ("arm", "fore", "hand", "thumb", "indx", "indt", "fing", "tip") for s in "LR"]].sum(axis=1); isarm = W_[:, [BI[b + s] for b in ("fore", "hand", "thumb", "indx", "indt", "fing", "tip") for s in "LR"]].sum(axis=1) > .9; Fb = [f for f, z in zip(P.body.f, zone) if not any(near[i] > .3 for i in f)]; side = np.sign(np.array(P.body.v)[:, 0]); shoe = sorted({i for f, z in zip(P.body.f, zone) if z == "shoes" for i in f})
+    T = BVHTree.FromPolygons([Vector(p) for p in Pt], Fb); best = (0, V3(0, 0, 0))
+    for i in np.where(isarm)[0][::step]:
+        p = Vector(Pt[i]); h = T.find_nearest(p, .5)
+        if h[0] is not None and (p - h[0]).dot(h[1]) < 0 and h[3] > best[0] and all(T.ray_cast(p, Vector(d), 3)[0] is not None for d in ((0, 0, 1), (0, 0, -1), (1, 0, 0), (-1, 0, 0))): best = (h[3], Pt[i])
+    return best
+def scan(P, o):
+    """How far the arms have to hang from the body, for every body."""
+    for w in WHO:
+        for inw in (.34, .12):
+            row = []
+            for flex in (.17, .30):
+                for ab in (.08, .12, .16, .20, .24, .28): L, hp, _ = solve({**idle_calm(0), "armL": arm_goal(hung(0, ab, flex, inw)), "armR": arm_goal(hung(0, ab, flex, inw))}); G, X = P.bones(w, L, hp); row.append(f"{ab}: {deepest(P, P.skin(w, G, X, P.shape(w)['P'], P.body.w))[0]:.2f}")
+                row.append("|")
+            print(w, "inwards", inw, " ".join(row), flush=True)
 def check(P, names, o):
     """Per clip and body: how far standing feet slide and sink in, how deep hands and lower arms are in the body, how quickly joints turn, the seam."""
     zone = P.zone; arms_ = {"hand", "forearmA", "forearmB", "uparmA", "uparmB"}; W_ = np.array(P.body.w); near = W_[:, [BI[b + s] for b in ("arm", "fore", "hand", "thumb", "indx", "indt", "fing", "tip") for s in "LR"]].sum(axis=1); isarm = W_[:, [BI[b + s] for b in ("fore", "hand", "thumb", "indx", "indt", "fing", "tip") for s in "LR"]].sum(axis=1) > .9; Fb = [f for f, z in zip(P.body.f, zone) if not any(near[i] > .3 for i in f)]; side = np.sign(np.array(P.body.v)[:, 0]); shoe = sorted({i for f, z in zip(P.body.f, zone) if z == "shoes" for i in f})
@@ -426,6 +443,7 @@ if __name__ == "__main__":      # check NAMES | look NAMES options | hands x; se
                 HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None))]
                 CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90", px=190, text=.12, out="hands"), **opt})
             elif j[0] == "check": me.check(P_, names, opt)
+            elif j[0] == "scan": me.scan(P_, opt)
             else: me.look(P_, names, opt)
         except Exception: traceback.print_exc(); bad = 1
         print("time", round(time.time() - t_, 1), flush=True)

@@ -1,0 +1,8 @@
+{
+ "id": "1798033447",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "scan",
+  "x"
+ ]
+}
