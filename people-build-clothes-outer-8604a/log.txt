@@ -1,0 +1,35 @@
+  jacket:cardigan: 3204 / 920 / 304 / 152 triangles, 2.7 s
+  jacket:longcardigan: 3356 / 906 / 284 / 184 triangles, 2.7 s
+  jacket:blazer: 2902 / 824 / 248 / 188 triangles, 2.4 s
+  jacket:denim: 3592 / 985 / 240 / 176 triangles, 2.8 s
+  jacket:leather: 3070 / 900 / 232 / 188 triangles, 2.4 s
+  jacket:bomber: 2986 / 750 / 284 / 176 triangles, 2.5 s
+  jacket:puffer: 3598 / 994 / 352 / 188 triangles, 3.4 s
+  jacket:raincoat: 2899 / 785 / 256 / 180 triangles, 2.2 s
+  jacket:coat: 3360 / 944 / 296 / 176 triangles, 2.6 s
+  jacket:waistcoat: 1657 / 549 / 96 / 48 triangles, 1.3 s
+  jacket:puffervest: 1944 / 636 / 176 / 88 triangles, 1.9 s
+  jacket:fleece: 2636 / 708 / 252 / 176 triangles, 2.2 s
+  jacket:uniform: 3536 / 996 / 260 / 200 triangles, 2.8 s
+  jacket:labcoat: 2930 / 840 / 280 / 188 triangles, 2.3 s
+  jacket:smock: 2658 / 759 / 287 / 168 triangles, 2.2 s
+  jacket:hivis: 1620 / 538 / 144 / 80 triangles, 1.3 s
+  jacket:robe: 3592 / 992 / 360 / 196 triangles, 2.8 s
+  jacket:apron: 1430 / 532 / 204 / 32 triangles, 1.0 s
+  jacket:halfapron: 1928 / 508 / 164 / 48 triangles, 1.2 s
+  neck:scarf: 530 / 176 / 78 triangles, 0.2 s
+  neck:knitscarf: 548 / 194 / 80 triangles, 0.3 s
+  neck:neckerchief: 480 / 200 / 68 triangles, 0.2 s
+  neck:bowtie: 298 / 156 / 52 triangles, 0.1 s
+  neck:tie: 126 / 64 / 32 triangles, 0.1 s
+  neck:lanyard: 282 / 144 / 68 triangles, 0.2 s
+  neck:whistle: 304 / 150 / 74 triangles, 0.2 s
+  neck:stethoscope: 580 / 199 / 61 triangles, 0.2 s
+  neck:headphones_neck: 592 / 244 / 80 triangles, 0.2 s
+  neck:shawl: 519 / 220 / 72 triangles, 0.6 s
+  neck:tape: 224 / 90 / 36 triangles, 0.2 s
+written kB [492, 964]
+time 66.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
