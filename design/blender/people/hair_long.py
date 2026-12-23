@@ -77,12 +77,11 @@ def rest(B): return getattr(B, "rest_", B.shaped)      # the body as it stands s
 RUFF = ((-.15, .120), (-.06, .125), (.02, .122), (.09, .114), (.15, .098), (.21, .074), (.27, .050), (.33, .032))      # height over the foot of the neck, distance from the skin: every collar of the shirts and jackets has room below it
 def hull(B, m, more=.050):
     """What hanging hair lies on: the shirt of the kit, further out by the thickness of a jacket, and a funnel round the neck that holds the collars. A shape of its own, so that the hair does not depend on the clothes of other files."""
-    from core import Mesh as M_
     keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; V = np.array(m.v); N = np.zeros_like(V)
     for f in keep:
         for i in range(1, len(f) - 1): a, b, c = V[f[0]], V[f[i]], V[f[i + 1]]; n = np.cross(b - a, c - a); N[f[0]] += n; N[f[i]] += n; N[f[i + 1]] += n
     N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); P = [p + n * more for p, n in zip(V, N)]; W_ = list(m.w); F_ = [tuple(f) for f in keep]; k = 28; o = len(P)
-    for h, off in RUFF: Q = [B.neck(pi2 * i / k, h, off) for i in range(k)]; P += Q; W_ += [B.weights(q, ("head", "neck", "torso")) for q in Q]
+    for h, off in RUFF: Q = [B.neck(2 * pi * i / k, h, off) for i in range(k)]; P += Q; W_ += [B.weights(q, ("head", "neck", "torso")) for q in Q]
     ring = [(o + j * k + i, o + j * k + (i + 1) % k, o + (j + 1) * k + (i + 1) % k, o + (j + 1) * k + i) for j in range(len(RUFF) - 1) for i in range(k)]; f = ring[0]; n = np.cross(P[f[1]] - P[f[0]], P[f[2]] - P[f[0]])
     if n[2] < 0: ring = [r_[::-1] for r_ in ring]      # the first one lies in front of the neck
     return np.array(P), np.array(W_), F_ + ring
