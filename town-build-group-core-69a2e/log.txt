@@ -1,16 +1,55 @@
-  baeckerei        triangles near/middle/far [[21375, 4215, 811], [23601, 4780, 1170], [26181, 5482, 1430]]  near 192 KB, rest 73 KB, height 2.878, 3 s
-  laterne          triangles near/middle/far [[982, 386, 217]]  near 8 KB, rest 4 KB, height 1.529, 0 s
-  bank             triangles near/middle/far [[848, 192, 24]]  near 6 KB, rest 2 KB, height 0.381, 0 s
-  zaun             triangles near/middle/far [[624, 260, 72]]  near 6 KB, rest 3 KB, height 0.406, 0 s
-  baum             triangles near/middle/far [[4486, 1072, 176]]  near 37 KB, rest 14 KB, height 2.69, 0 s
-  baum2            triangles near/middle/far [[4522, 1090, 212]]  near 37 KB, rest 14 KB, height 2.621, 0 s
-  baum3            triangles near/middle/far [[5026, 1142, 108]]  near 37 KB, rest 13 KB, height 2.595, 0 s
-  baum4            triangles near/middle/far [[4876, 1172, 206]]  near 40 KB, rest 15 KB, height 2.883, 0 s
-  tanne            triangles near/middle/far [[2088, 428, 106]]  near 22 KB, rest 9 KB, height 2.683, 0 s
-  tanne2           triangles near/middle/far [[1904, 394, 124]]  near 20 KB, rest 8 KB, height 3.083, 0 s
-  tanne3           triangles near/middle/far [[4156, 1020, 156]]  near 34 KB, rest 13 KB, height 2.856, 0 s
+  small pieces left out for the limit of 20000: 2197 faces, up to 0.13 long
+  detail 0: 3571 of 12909 faces left out
+  small pieces left out for the limit of 4000: 665 faces, up to 0.18 long
+  detail 1: 840 of 2806 faces left out
+  small pieces left out for the limit of 700: 358 faces, up to 0.26 long
+  detail 2: 445 of 798 faces left out
+  baeckerei        triangles near/middle/far [[16086, 2995, 413], [17628, 3310, 437], [19946, 3986, 697]]  near 158 KB, rest 53 KB, height 2.878, 10 s
+  detail 0: 38 of 494 faces left out
+  detail 1: 2 of 193 faces left out
+  detail 2: 1 of 110 faces left out
+  laterne          triangles near/middle/far [[890, 378, 215]]  near 7 KB, rest 4 KB, height 1.529, 0 s
+  detail 0: 12 of 392 faces left out
+  detail 1: 0 of 96 faces left out
+  detail 2: 0 of 12 faces left out
+  bank             triangles near/middle/far [[812, 192, 24]]  near 6 KB, rest 2 KB, height 0.381, 0 s
+  detail 0: 28 of 284 faces left out
+  detail 1: 19 of 118 faces left out
+  detail 2: 7 of 36 faces left out
+  zaun             triangles near/middle/far [[544, 222, 58]]  near 5 KB, rest 3 KB, height 0.406, 0 s
+  detail 0: 43 of 2144 faces left out
+  detail 1: 0 of 536 faces left out
+  detail 2: 0 of 88 faces left out
+  baum             triangles near/middle/far [[4336, 1072, 176]]  near 36 KB, rest 14 KB, height 2.69, 1 s
+  detail 0: 48 of 2156 faces left out
+  detail 1: 1 of 545 faces left out
+  detail 2: 0 of 106 faces left out
+  baum2            triangles near/middle/far [[4366, 1088, 212]]  near 36 KB, rest 15 KB, height 2.621, 1 s
+  detail 0: 42 of 2422 faces left out
+  detail 1: 0 of 571 faces left out
+  detail 2: 0 of 54 faces left out
+  baum3            triangles near/middle/far [[4887, 1142, 108]]  near 36 KB, rest 13 KB, height 2.595, 1 s
+  detail 0: 43 of 2330 faces left out
+  detail 1: 0 of 586 faces left out
+  detail 2: 0 of 103 faces left out
+  baum4            triangles near/middle/far [[4730, 1172, 206]]  near 38 KB, rest 15 KB, height 2.883, 1 s
+  detail 0: 1 of 1038 faces left out
+  detail 1: 0 of 214 faces left out
+  detail 2: 0 of 53 faces left out
+  tanne            triangles near/middle/far [[2080, 428, 106]]  near 22 KB, rest 9 KB, height 2.683, 0 s
+  detail 0: 1 of 946 faces left out
+  detail 1: 0 of 197 faces left out
+  detail 2: 0 of 62 faces left out
+  tanne2           triangles near/middle/far [[1896, 394, 124]]  near 20 KB, rest 8 KB, height 3.083, 0 s
+  detail 0: 29 of 1992 faces left out
+  detail 1: 0 of 510 faces left out
+  detail 2: 0 of 78 faces left out
+  tanne3           triangles near/middle/far [[4053, 1020, 156]]  near 33 KB, rest 13 KB, height 2.856, 0 s
+  detail 0: 0 of 8 faces left out
+  detail 1: 0 of 2 faces left out
+  detail 2: 0 of 2 faces left out
   grasbueschel     triangles near/middle/far [[16, 4, 4]]  near 0 KB, rest 0 KB, height 0.184, 0 s
-index: 64 models, 124 KB; middle and far 169 KB, near 438 KB
+index: 71 models, 166 KB; middle and far 149 KB, near 396 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
