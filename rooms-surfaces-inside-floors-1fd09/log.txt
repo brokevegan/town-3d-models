@@ -1,0 +1,40 @@
+saved floor-holz.webp 1024 1024 29 KB
+saved floor-holz.jpg 512 512 47 KB
+ready: floor holz {'mean': [0.5189, 0.2937, 0.1116], 'h': 0.001504} 7 s
+  blocks in the pattern: 126
+saved floor-parkett.webp 1024 1024 61 KB
+saved floor-parkett.jpg 512 512 78 KB
+ready: floor parkett {'mean': [0.3486, 0.1457, 0.0455], 'h': 0.001228} 3 s
+saved floor-fliesen.webp 1024 1024 21 KB
+saved floor-fliesen-h.webp 512 512 8 KB
+saved floor-fliesen.jpg 512 512 35 KB
+ready: floor fliesen {'mean': [0.6615, 0.6205, 0.5412], 'h': 0.003229} 3 s
+saved floor-teppich.webp 512 512 41 KB
+saved floor-teppich.jpg 512 512 94 KB
+ready: floor teppich {'mean': [0.3469, 0.2848, 0.4303], 'h': 0.003639} 7 s
+saved floor-stein.webp 1024 1024 14 KB
+saved floor-stein-h.webp 512 512 4 KB
+saved floor-stein.jpg 512 512 30 KB
+ready: floor stein {'mean': [0.4773, 0.4346, 0.3651], 'h': 0.003417} 4 s
+ready: painted {'mean': [0.8499, 0.8346, 0.8046], 'h': 0.000359} 1 s
+ready: timber {'mean': [0.7792, 0.6786, 0.5358], 'h': 0.000654} 3 s
+ready: metal {'mean': [0.7667, 0.7596, 0.7525], 'h': 0.000154} 1 s
+ready: plaster {'mean': [0.8201, 0.8053, 0.776], 'h': 0.001612} 1 s
+ready: linen {'mean': [0.7019, 0.6823, 0.649], 'h': 0.000122} 1 s
+ready: wool {'mean': [0.4763, 0.4581, 0.4316], 'h': 0.004487} 2 s
+ready: corduroy {'mean': [0.6927, 0.6773, 0.6506], 'h': 0.000223} 1 s
+ready: tweed {'mean': [0.6764, 0.6613, 0.6356], 'h': 0.000143} 1 s
+ready: leather {'mean': [0.6809, 0.6647, 0.6371], 'h': 0.00032} 0 s
+ready: pile {'mean': [0.6168, 0.5958, 0.565], 'h': 0.004476} 6 s
+ready: walltile {'mean': [0.8321, 0.8149, 0.7747], 'h': 0.003198} 2 s
+ready: wicker {'mean': [0.4287, 0.367, 0.269], 'h': 0.003825} 1 s
+ready: paper {'mean': [0.5841, 0.5526, 0.4828], 'h': 0.001204} 1 s
+ready: stone {'mean': [0.4958, 0.4748, 0.4354], 'h': 0.00016} 3 s
+ready: jersey {'mean': [0.7012, 0.6801, 0.6456], 'h': 4.3e-05} 1 s
+ready: clay {'mean': [0.7024, 0.657, 0.589], 'h': 0.001411} 2 s
+saved rooms-m.webp 2048 2048 425 KB
+saved inside-m.jpg 1024 1024 232 KB
+saved inside-h.jpg 1024 1024 385 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

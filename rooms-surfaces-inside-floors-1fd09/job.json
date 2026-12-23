@@ -1,0 +1,24 @@
+{
+ "name": "rooms-surfaces-inside-floors-1fd09",
+ "id": "1797992847",
+ "exit": 0,
+ "seconds": 68,
+ "files": [
+  "design/blender/rooms/surfaces.json",
+  "design/blender/rooms/shots/floor-parkett.jpg",
+  "design/blender/rooms/shots/floor-stein.jpg",
+  "design/blender/rooms/shots/floor-fliesen.jpg",
+  "design/blender/rooms/shots/inside-m.jpg",
+  "design/blender/rooms/shots/floor-teppich.jpg",
+  "design/blender/rooms/shots/inside-h.jpg",
+  "design/blender/rooms/shots/floor-holz.jpg",
+  "js/town/assets/rooms/floor-holz.webp",
+  "js/town/assets/rooms/floor-stein-h.webp",
+  "js/town/assets/rooms/floor-teppich.webp",
+  "js/town/assets/rooms/floor-stein.webp",
+  "js/town/assets/rooms/floor-fliesen.webp",
+  "js/town/assets/rooms/rooms-m.webp",
+  "js/town/assets/rooms/floor-parkett.webp",
+  "js/town/assets/rooms/floor-fliesen-h.webp"
+ ]
+}
