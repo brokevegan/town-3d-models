@@ -1,0 +1,15 @@
+{
+ "id": "1798058625",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-l4",
+  "tee,polo,hoodie,scoop,tank,longsleeve,shirt_rolled,wrap",
+  "views=woman/20/idle@0.1,man/200/idle@0.1",
+  "near=torso",
+  "size=.8",
+  "per=4",
+  "hair=0",
+  "pattern=knit+zigzag+leaf+paw+note+sun+checks+flowers",
+  "pc=fff4d8"
+ ]
+}
