@@ -1,0 +1,7 @@
+{
+ "id": "1798037503",
+ "script": "design/blender/sources/ping.py",
+ "args": [
+  "n2"
+ ]
+}
