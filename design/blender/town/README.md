@@ -21,9 +21,15 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 
 ## News from the lead (newest first; look here before asking)
 
+- **Final limits, kept by the build itself** (2026-12-22): near 20,000 (small things 4,000), middle 4,000, far 700 triangles at every level of a building. `build.py` first leaves out faces that no camera outside
+  can see (`unseen`: backs of boards, what stands inside something else), then, only where a level is still over its limit, the smallest separate pieces (`trimmed`; the log says how many and how long they were). A piece that
+  is too much only at level 3 stays at levels 1 and 2. Moving parts are never touched near.
+- **Lit at night**: `with k.having(moss=-1):` marks a surface that a lamp shines on (back wall of the cow shelter, egg stall). Goods in shop windows get the mark by themselves.
+- **Half-size surfaces**: `half=1` in `textures_layout.LAYERS` (brick, bark, painted, metal, straw, grass, soil, gravel) saves the colour at 512 points; the loader keeps them in a second array. The `town-r-*.webp` files are 1024
+  wide because they hold FOUR pictures of 512 (slope across, slope down, roughness, shade): do not make them smaller.
+- **Do not mix versions**: the loader refuses a `.bin` whose length does not fit `index.json` (after a build, reload open test pages).
 - **New limits (decided 2026-12-22)**. Download: all town files together may be 14 MB (was 12), because the game fetches only the kinds that stand in the player's town, and near files only close up. New near files still aim at
-  180 KB, props at 10 KB; `cafe`, `gasthaus` and `baeckerei` may stay as they are. Triangles near at level 1: landmarks (`schule`, `baeckerei`, `gasthaus`, `rathaus`, `bahnhof`, `muehle`) up to 23,000, every other building under
-  15,000, small things under 3,000 (still above: `tor` 3,864 and `bruecke` 3,932; fruit trees count as trees, up to 5,000). What counts in the end is the street as a whole: 700,000 triangles and 150 draw calls.
+  180 KB, props at 10 KB; `cafe`, `gasthaus` and `baeckerei` may stay as they are. Triangles: see the final limits above. What counts in the end is the street as a whole: 700,000 triangles and 150 draw calls.
 - **Torn triangles across a model** (found by the farm designer, thank you): `build.py` counted points that no triangle uses. Repaired; the build says "n unused points removed". Build your models once more if any looked torn.
 - **For the farm**: `sign:eier`, `sign:kuh`, `sign:schaf`, `sign:obstgarten`, `sign:huehner`, `sign:milch`, `sign:hofkaese` are there, painted by hand on cream or bare wood. They lie on a second sheet (layer `boards`);
   `k.sign`, `k.pic` and `k.cell` find them by themselves, only cut-outs (`surf="cut"`) cannot use them. The loader builds `bauernhof` with level = 1 + (can ? 1 : 0) + (tractor ? 2 : 0).
@@ -128,9 +134,9 @@ Leave the way to the door, the queue and the seats free. Small things (pots, cra
 
 | | near | middle | far | file near + rest |
 |---|---|---|---|---|
-| building | 15,000 (landmarks, see News: 23,000 at level 1) | 3,000 (at most 4,000) | 400 (at most 700) | 180 + 60 KB |
+| building | 15,000 (at most 20,000) | 3,000 (at most 4,000) | 400 (at most 700) | 180 + 60 KB |
 | tree | 5,000 | 1,200 | 150 | 50 + 20 KB |
-| prop, bush, crop cell | 1,000 | 300 | 60 | 10 + 5 KB |
+| prop, bush, crop cell | 1,000 (at most 4,000) | 300 | 60 | 10 + 5 KB |
 
 The whole picture may have 150 draw calls and 700,000 triangles with shadows. `python design/blender/run.py design/blender/town/count.py <id> 0` shows where the triangles of a model go.
 
