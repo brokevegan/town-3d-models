@@ -460,11 +460,11 @@ def feld_erdbeere(k):
                     for q in range(1 + (i % 3 == 0)): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * .35, z), (math.sin(a), .75, math.cos(a)), hh * .72, hh * .62, ("broad", "dark")[q], .9, .3, tint("#EFFFB4", r.uniform(.95, 1.15)), (.6, 1), (0, .2), 2, (.2, 1, .35))
                     pass
                 if lv == 4 and not k.far:      # ripe berries hang out on both sides over the straw, in twos and threes: big, or nobody sees them from the path
-                    for q in range(2 if k.near else 1): s = 1 if (i + q) % 2 else -1; X, Z = x + s * r.uniform(.092, .120), z + r.uniform(-.055, .055); strawberry(k, X, h(X, Z) + .016, Z, r.uniform(1.75, 2.15), r.uniform(0, 6), ("#D01C22*1.25", "#C8202A*1.25", "#DC3A30*1.2")[(i + q) % 3], True)
+                    for q in range(2 if k.near else 1): s = 1 if (i + q) % 2 else -1; X, Z = x + s * r.uniform(.092, .120), z + r.uniform(-.055, .055); strawberry(k, X, h(X, Z) + .016, Z, r.uniform(1.40, 1.75), r.uniform(0, 6), ("#C4141C*1.1", "#B81620*1.15", "#CC2A24*1.1")[(i + q) % 3], True)
     with k.level(4):
         for x, z in ((-.64, .86), (-.44, .89)):
             basket(k, x, z, .072, .062, x * 3)
-            if not k.far: r = random.Random(x); [strawberry(k, x + math.sin(i * 2.4) * .018 * i ** .6, .048 + .014 * (i < 3), z + math.cos(i * 2.4) * .018 * i ** .6, 1.5, i, ("#D01C22*1.2", "#C8202A*1.2")[i % 2], True) for i in range(7 if k.near else 4)]
+            if not k.far: r = random.Random(x); [strawberry(k, x + math.sin(i * 2.4) * .018 * i ** .6, .048 + .014 * (i < 3), z + math.cos(i * 2.4) * .018 * i ** .6, 1.4, i, ("#C4141C*1.1", "#B81620*1.1")[i % 2], True) for i in range(7 if k.near else 4)]
 
 @asset("feld-mais", 2, 2, "small", seed=20, kind="prop")
 def feld_mais(k):
@@ -623,7 +623,7 @@ def busch2(k):
 def busch3(k):
     """A copper barberry: upright shoots of small leaves, bronze where the sun gets in, dark wine red in the shade."""
     k.block(-.16, .16, -.16, .16); canes(k, 7, .15, .52, .0085, 9, "#A88C74"); L = [(0, .44, 0, .15), (.14, .56, .05, .12), (-.14, .54, -.05, .13), (.02, .68, -.10, .11), (-.05, .60, .13, .11), (.12, .36, -.14, .14), (-.15, .32, .10, .15), (.16, .28, .12, .14), (-.08, .20, -.14, .14), (.02, .17, .12, .15), (.12, .15, -.05, .14), (-.13, .15, .03, .14), (-.15, .66, .03, .10), (.16, .67, -.01, .10), (.05, .78, .03, .10), (-.05, .72, -.03, .10)]
-    cushions(k, L, ("shrub",), .150, (0, .16, 0), (.88, 1.22), ("#FF8E84*1.55", "#FF9C7C*1.60", "#FF8A8C*1.50", "#FFA47C*1.62"), count=22, seed=12, loose=.36, low=-.60, stick=(.5, .85), dark=.92); k.tufts([(.25, .12), (-.24, .16), (-.05, -.27), (.08, .28)], h=.11)
+    cushions(k, L, ("shrub",), .150, (0, .16, 0), (.88, 1.22), ("#FF7A78*1.60", "#FF8670*1.62", "#FF747C*1.55", "#FF8A76*1.62"), count=22, seed=12, loose=.55, low=-.60, stick=(.35, .75), dark=.92); k.tufts([(.25, .12), (-.24, .16), (-.05, -.27), (.08, .28)], h=.11)
 
 # ---------- flower beds ----------
 def cobblering(k, n, rx, rz, seed, h=.080, d=.085, surf="rock"):
@@ -750,7 +750,8 @@ def stein2(k):
     """Slabs that have slid over each other, fern in the gap."""
     k.block(-.32, .32, -.20, .22)
     with k.at(-.12, 0, -.03, ry=.3, rz=-.05): crag(k, 0, 0, 0, .50, .17, .42, 14, 6, [((.1, 1, .1), .62), ((-.8, .3, .6), .80), ((.9, .1, .3), .84), ((-.1, .2, 1), .84), ((-.5, .3, -.9), .8)], "#F4EEE4", strata=.06)
-    with k.at(.10, .075, .02, ry=-.55, rz=.72): crag(k, 0, 0, 0, .50, .105, .32, 21, 6, [((.0, 1, .1), .58), ((.9, .1, .5), .84), ((-.6, .2, .8), .84), ((.4, 0, -1), .82)], "#FFF6E6*1.14", strata=.03, sink=.0, moss=.5)
+    with k.at(.17, .095, .03, ry=-.25, rz=-.50): crag(k, 0, 0, 0, .50, .105, .32, 21, 6,     # its foot stands on the ground, its head lies on the broad one
+        [((.0, 1, .1), .58), ((.9, .1, .5), .84), ((-.6, .2, .8), .84), ((.4, 0, -1), .82)], "#FFF6E6*1.14", strata=.03, sink=.0, moss=.5)
     if not k.far: crag(k, .01, 0, .27, .18, .12, .15, 30, 4, 5); crag(k, .36, 0, .19, .09, .07, .08, 33, 3, 4) if k.near else None
     k.tufts([(-.36, .06), (-.14, .22), (.38, .10), (.16, -.20), (-.20, -.24)], h=.10); (fern(k, .30, -.14, .75, random.Random(2), n=6) if not k.far else None)
 @asset("stein3", 1, 1, "small", seed=73, kind="prop")
