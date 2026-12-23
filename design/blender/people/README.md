@@ -2,6 +2,19 @@
 
 ## News from the lead (newest first)
 
+- **23 December 02:35, ART DIRECTOR, for the designers and above all for the second artists (critics).** Seen in people2-haut-haar.jpg, people2-baerte.jpg and the first people3 sheets:
+  - The player sees people from BEHIND most of the time, at levels 0 and 1. Judge every hairstyle, top, jacket and bottom from behind first.
+  - Long hair at level 1 has a step: the cap ends like a bowl over the lower strands (example `shoulder`). Level 1 must have the same outline and the same flow from crown to tips as level 0. Whoever makes the long styles repairs this for `shoulder` too, with a style of the same id in hair_long.py.
+  - Short hair at levels 2 and 3 looks like folded paper from behind: fewer, larger, softer shapes.
+  - Clips that bow the head or the back (sit, read, pick_up, harvest, pet, sad): try them with the beards long, wild and braided, and with a scarf: nothing may go through the chest.
+  - Beards are untested with hoodies, turtlenecks, scarves and straps: try them when you make those.
+  - Hats and glasses are approved as they sit now. The arms of the glasses must stay visible in front of short hair and go under long hair.
+- **23 December 02:30, beards, stubble, skin, nape.** No kit and no measure has changed, nobody has to rebuild anything. What you will notice in the test page:
+  - Hair at levels 2 and 3 is now as bright as at 0 and 1. The light flecks at the crown are gone: where the closed volume (`reg="under"`) meets in
+    one point, figure.js lifts its picture height v to at least .41, because below about .25 the painted strands stand apart and the scalp shows. Between
+    other sheets (partings, hairline) nothing is lifted: a volume that must be tight starts at v .30 or more, a soft edge at v 0.
+  - Beards exist (see "Beards" below); hats, glasses, collars and scarves can be tried on with them.
+  - Things to hold load a few seconds after the start or when somebody first holds one. In a test: `await loadProps()` (the test page does it by itself).
 - **23 December 01:36, KITS FROZEN: hair, tops, outer layers, bottoms and movements can start.** Shoulders, sleeves, stance, leg length, hem,
   calm walk and hair edges are done. Read "What must not change" and "Who makes what" below. What is new since the last news:
   - Hair has a new kit: `H.cap` (closed smooth volume, makes the outline), `H.curtain` (its long-hair part), `H.edge` (locks out of the hairline).
@@ -169,7 +182,17 @@ who has to get ahead faster takes longer strides, and after that runs.
 | `clips_work.py` | carry pick_up give harvest sow water hammer saw bake stir sweep paint fish read write phone |
 
 Jewellery, hair clips and headbands (`earrings:`, `necklace:`, `hairAcc:`) go to whoever has finished the hats.
-Beards and moustaches stay with the lead: they have to move with the mouth, which no kit can do yet.
+Beards and moustaches come from the lead (`beards.py`, see "Beards"): they have to move with the mouth.
+
+## Beards (beards.py, by the lead)
+
+- Levels 0 and 1: every point hangs on three points of the face net, so a beard follows smile, laugh and speech and every face shape. It is a mesh of its own
+  (one more draw call for a bearded person) and uses the hair picture. Levels 2 and 3: a still shape inside the body mesh.
+- `short full long wild braided circle` bring a moustache of their own (`moustache:_trim` and so on) unless the look names one; `goatee chinstrap chops` do not.
+- Under a beard the skin is painted in its colour with single short hairs at the edge (`area`, `PAINT`); stubble uses the area of the short beard.
+- On a bald head a beard ends lower and thins out beside the ear.
+- `python beards.py near [names]` builds only levels 0 and 1, without Blender, in about 40 s, and prints how much of the mouth each beard hides
+  (six moods, three directions; limits by eye: of the mouth line at most a third, never the whole lower lip). All levels: `any.py --online … beards.py`, then `install.py`.
 
 ## Budgets (triangles at level 0 / 1 / 2 / 3)
 
@@ -182,7 +205,7 @@ Beards and moustaches stay with the lead: they have to move with the mouth, whic
 | hat | 1200 | 550 | 180 | 90 |
 | glasses | 1200 | 400 | 180 | 140 |
 
-Beard 900 / 350 / 120 / 0, scarf or tie 600 / 250 / 80 / 0. File size (packed): about 45 kB for a hairstyle, 40 kB for a top or jacket, 25 kB for a bottom, 6 kB for a clip.
+Beard with its moustache 2000 / 450 / 240 / 45, scarf or tie 600 / 250 / 80 / 0. File size (packed): about 45 kB for a hairstyle, 40 kB for a top or jacket, 25 kB for a bottom, 6 kB for a clip.
 All people files together stay under 8 MB; a whole group (all long hair, all tops) should stay under 1 MB. Things of the same cut share one function
 with options (`@part("top:tee", "top:scoop", …)` hands the id over as third argument).
 
