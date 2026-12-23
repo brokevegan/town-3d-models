@@ -802,7 +802,7 @@ def markt(k):
     # 1: fruit and vegetables
     X, Z = -.95, -.50; w, zb, zf = .84, Z - .24, Z + .30
     for sx in (-1, 1): pole(k, X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); pole(k, X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or (k.bar((X + sx * (w / 2 - .02), 1.160, zb), (X + sx * (w / 2 - .02), 1.012, zf - .02), .020, .024, wood, "timber", (1, 0, 0), .003, wob=0), k.bar((X + sx * (w / 2 - .02), .90, zb), (X + sx * (w / 2 - .02), 1.102, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False))
-    for zz, yy in ((zb, 1.20), (zf - .02, 1.05)): k.bar((X - w / 2 - .02, yy, zz), (X + w / 2 + .02, yy, zz), .034, .030, wood, "timber", (0, 1, 0), .004, keep=True)
+    for zz, yy in ((zb, 1.178), (zf - .02, 1.034)): k.bar((X - w / 2 - .02, yy, zz), (X + w / 2 + .02, yy, zz), .034, .030, wood, "timber", (0, 1, 0), .004, keep=True)
     cloth(k, X - w / 2 - .05, X + w / 2 + .05, zb - .04, 1.235, zf + .10, 1.050, (green, creme), 9)
     with k.at(0, 0, zf + .108): k.sign("obst", X, 1.115, .60, 0)
     k.block(X - w / 2, X + w / 2, Z - .16, zf + .02); k.box(w - .06, .024, .20, woodL, X, .300, zf - .10, surf="planks", keep=True, rx=.22); k.box(w - .06, .024, .19, woodL, X, .425, Z - .02, surf="planks", keep=True, rx=.22); k.box(w - .05, .30, .016, "#7E8C6A", X, .012, zf - .005, surf="painted", b=.004, keep=True); k.far or [k.plaque(X + q * .19, .160, .022, .29, .010, "#6A7758", z=zf + .003, b=.003, wob=0) for q in (-2, -1, 0, 1, 2)]
