@@ -182,3 +182,8 @@ Pets and people stay as they are.
 ## 7. How it works (only if something is wrong)
 
 `rkit.py` collects polygons → `build.py` adds shade and packs them into one `.bin` → `js/town/rooms3d.js` draws them with 16 shared surfaces, one picture sheet, warm light and one shadow shape per room. `layers.py` lists the surfaces and floors, `surfaces.py` made their pictures from free sources (`python design/blender/any.py --online design/blender/rooms/surfaces.py inside floors`), `art/` paints the picture sheet, `design/rooms-test.html` is the test page.
+
+## 8. After a piece was changed
+
+- Shop cards: `python design/cloud/web.py run pictures --site design/trial-3d design/blender/rooms/pictures.mjs`, then `python design/blender/rooms/pictures.py FOLDER/pictures.png` (one sheet, order: `SHEET` in js/town/rooms3d.js). What the room camera can never see has been left out of the shapes: look only from the front right.
+- Tools that also stand in the streets (scarecrow, delivery bike): `node design/blender/rooms/to_town.mjs [ids]` makes town models with three levels of detail from the finished .bin files. traktor, lieferwagen, handwagen and giesskanne can be made the same way; world.js (`TOOLS`) says where they stand.
