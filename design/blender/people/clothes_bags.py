@@ -188,11 +188,20 @@ def toolbelt(B, q, id):
 
 # ---------- in the hand ----------
 class Held:
-    """Frame for a bag in the left hand: 0 = middle of the closed fingers, x outwards from the leg, y up, z ahead, upright in the clip `idle`."""
+    """Frame for a bag in the left hand: 0 = middle of the closed fingers, x outwards from the leg, y up, z ahead, upright in the clip `idle`.
+    Levels 2 and 3 are fixed to the hand. At levels 0 and 1 figure.js hangs the bag up by itself: it takes the line from the highest eighth of the points to the lowest eighth, measured
+    along (1, -1, 0) in the pose the people are built in, for the plumb line, and turns that upright the shortest way. So there the bag is built with its up along (-1, 1, 0) and turned
+    round that line until it looks ahead in `idle`, and put() moves its points sideways, the lower the more, until those two eighths lie exactly above each other."""
     GRIP = (.300, 0, .085)      # along the fingers, to the thumb, out of the palm
     def __init__(s, lean=.05):
-        import rig, clips; L, hp, _ = rig.solve(clips.CLIPS["idle"]["fn"](0.0)); G, X = rig.fk(L, hp); R = G["handL"]; a = lean; T = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); s.R = R.T @ T; s.o = J["handL"] + ARM_DIR * s.GRIP[0] - unit(V3(1, 1, 0)) * s.GRIP[2]
-    def put(s, m): m.v = [s.o + s.R @ p for p in m.v]; m.w = [W(handL=1)] * len(m.v); return m
+        import rig, clips; L, hp, _ = rig.solve(clips.CLIPS["idle"]["fn"](0.0)); G, X = rig.fk(L, hp); R = G["handL"]; a = lean; T = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); s.R = R.T @ (T if FAR[0] else s.plumb(R).T); s.o = J["handL"] + ARM_DIR * s.GRIP[0] - unit(V3(1, 1, 0)) * s.GRIP[2]
+    def plumb(s, R):
+        """The shortest turn that takes the up of the bag, as the hand holds it, to the real up."""
+        v = R @ unit(V3(-1, 1, 0)); a = np.cross(v, V3(0, 1, 0)); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); return np.eye(3) + K + K @ K / (1 + v[1])
+    def put(s, m):
+        if not FAR[0]:
+            for _ in range(3): P = np.array(m.v); i = np.argsort(-P[:, 1]); n = len(i) // 8; a, b = P[i[:n]].mean(axis=0), P[i[-n:]].mean(axis=0); d = (a - b) / (a[1] - b[1]); m.v = [p - V3(d[0], 0, d[2]) * p[1] for p in P]
+        m.v = [s.o + s.R @ p for p in m.v]; m.w = [W(handL=1)] * len(m.v); return m
 def handle(m, z, y, top, r, slot, q, x=0.0, flat=1.0, w=1.0, n=(13, 7), out=.045):
     """A handle from (z, y) over the fist (height `top`) to (-z, y); behind the fist it bends round the hip by `out`."""
     P = spline([V3(x, y, z), V3(x, lerp(y, top, .55), z * .86), V3(x, top - .012, z * .34 * w), V3(x, top, 0), V3(x + out * .4, top - .012, -z * .34 * w), V3(x + out, lerp(y, top, .55), -z * .86), V3(x + out * .2, y, -z)], n[q]); tube(P, r if isinstance(r, tuple) else (r, r * flat), [6, 4][q], m=m, slot=slot, reg="torso", up=V3(1, 0, 0)); return P
