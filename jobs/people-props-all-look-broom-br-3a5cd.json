@@ -1,0 +1,25 @@
+{
+ "id": "1798013363",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "broom",
+  "brezel",
+  "tray",
+  "kaesespaetzle",
+  "krautsalat",
+  "spaghettieis",
+  "haferflocken",
+  "waffel",
+  "hefezopf",
+  "kohlroulade",
+  "hoe",
+  "saw",
+  "l=1",
+  "cols=4",
+  "px=480",
+  "up=48",
+  "turn=35",
+  "out=critic-7"
+ ]
+}
