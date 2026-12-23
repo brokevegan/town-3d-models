@@ -714,19 +714,31 @@ def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
         for i, v in D.items(): m.v[i] = m.v[i] + v
     return m
 _FULL = {}
+def worn(B, q, names):
+    """The tops as the app has them (clothes_tops.py); without that file the example shirt."""
+    import clothes; R = []
+    try: import clothes_tops
+    except Exception as e: print("  clothes_tops.py cannot be used:", repr(e)[:120])
+    for n in names:
+        try: R.append((n, clothes.PARTS["top:" + n](B, q)[0]))
+        except Exception as e: print("  top:" + n, "cannot be used:", repr(e)[:120])
+    return R or [("shirt", clothes.shirt(B, q)[0])]
 BODIES = [{}, dict(fem=1), dict(masc=1, heavy=.9), dict(fem=1, elder=1), dict(masc=1), dict(kid=1, masc=.1)]
-def above(B, q, m, gap, low=4.35, it=6, most=.050):
-    """The back and the shoulders of a scarf stay outside the whole shirt, sleeves and all, on every kind of body (a shirt and a scarf hang on different bones and
-    move a little against each other when the body changes): where a point of the shirt comes through, the face over it is lifted off the skin."""
+def above(B, q, m, gap, low=4.35, it=7, most=.080):
+    """The back and the shoulders of a scarf stay outside shirt, jumper and blouse, sleeves and all, on every kind of body (a shirt and a scarf hang on different bones and
+    move a little against each other when the body changes): where a point of the cloth below comes through, the face over it is lifted off the skin."""
     if q not in _FULL:
-        import clothes; S = clothes.shirt(B, q)[0]; X = {}      # points of the shirt as (corners of the face, their shares), so that they can be followed on every body
-        for f in S.f:
-            c = np.mean([S.v[i] for i in f], axis=0)
-            if not (low < c[1] < 5.02 and c[2] < .10): continue
-            k = len(f); X[tuple(sorted(f))] = (f, np.full(k, 1 / k))
-            for a, b in zip(f, f[1:] + f[:1]): X[(a,)] = ([a], np.ones(1)); X[(min(a, b), max(a, b))] = ([a, b], np.full(2, .5))
-        P0 = np.array(S.v); N = [B.near((P0[list(f)] * w[:, None]).sum(axis=0), ("torso", "neck", "armL", "armR"))[1] for f, w in X.values()]
-        _FULL[q] = [[((V[list(f)] * w[:, None]).sum(axis=0), n) for (f, w), n in zip(X.values(), N)] for V in (B.shaped(P0, S.w, mix, "oval") for mix in BODIES)]
+        _FULL[q] = [[] for _ in BODIES]
+        for _, S in worn(B, q, ("shirt", "sweater", "cable", "blouse") if q < 2 else ("shirt", "sweater")):
+            X = {}      # points of the cloth as (corners of the face, their shares), so that they can be followed on every body
+            for f, at in zip(S.f, S.a):
+                c = np.mean([S.v[i] for i in f], axis=0)
+                if at[2] == "under" or not (low < c[1] < 5.02 and c[2] < .10): continue
+                X[tuple(sorted(f))] = (f, np.full(len(f), 1 / len(f)))
+                for a in f: X[(a,)] = ([a], np.ones(1))
+                if q: X.update({(min(a, b), max(a, b)): ([a, b], np.full(2, .5)) for a, b in zip(f, f[1:] + f[:1])})
+            P0 = np.array(S.v); N = [B.near((P0[list(f)] * w[:, None]).sum(axis=0), ("torso", "neck", "armL", "armR"))[1] for f, w in X.values()]
+            for k, mix in enumerate(BODIES): V = B.shaped(P0, S.w, mix, "oval"); _FULL[q][k] += [((V[list(f)] * w[:, None]).sum(axis=0), n) for (f, w), n in zip(X.values(), N)]
     M = np.zeros((len(m.v), 3)); P0 = np.array(m.v)
     for _ in range(it):
         D = {}
@@ -761,12 +773,12 @@ def seat(B):
         for who, mix in fit.AGES.items():
             for face in fit.head.FACE_SHAPES: sk = fit.tree(fit.face_pts(mix, face, [("ears:flat", 1)]), fit.tri_h + fit.tri_ear); d = fit.sd(sk, fit.shift(e, mix, face)[near.ravel()]).reshape(12, 3).min(axis=1); G.append((float(np.median(d)), float(d.max()), f"{who}, {face}"))
         a, b = max(G), max(G, key=lambda g: g[1]); print(f"seat {n:14s} worst median gap {a[0]:.3f} ({a[2]})   worst single place {b[1]:.3f} ({b[2]})   heads over .115: {sum(g[0] > .115 for g in G)} of {len(G)}", flush=True)
-def holes(B, want, qs=(0, 1)):
+def holes(B, want, qs=(0, 1), over_=("shirt", "tee", "sweater", "cable", "blouse", "turtle", "chef", "dress")):
     """Where the shirt is seen in front of a scarf or a hood that should lie over it: rays from behind and from the sides, on every kind of body. One line per spot."""
-    import clothes
+    made = {}
     for n in want:
-        for q in qs:
-            H = PARTS[n](B, q)[0]; S = clothes.shirt(B, q)[0]
+        for q, top, S in [(q, t, S) for q in qs for t, S in worn(B, q, over_)]:
+            H = made[(n, q)] if (n, q) in made else made.setdefault((n, q), PARTS[n](B, q)[0]); tot = 0; keep = [i for i, a in enumerate(S.a) if a[2] != "under"]; S.f, S.a = [S.f[i] for i in keep], [S.a[i] for i in keep]
             for k, mix in enumerate(BODIES):
                 A, C = Mesh(), Mesh(); A.v, A.w, A.f, A.a = list(B.shaped(np.array(H.v), H.w, mix, "oval")), H.w, H.f, H.a; C.v, C.w, C.f, C.a = list(B.shaped(np.array(S.v), S.w, mix, "oval")), S.w, S.f, S.a; a, c = A.bvh(), C.bvh(); TC, TA = [f for f, _ in C.tris()], [f for f, _ in A.tris()]; spots = []
                 for az in (0, 100, 150, 180, 210, 260):
@@ -778,8 +790,10 @@ def holes(B, want, qs=(0, 1)):
                             p = np.array(g[0]); e = h[3] - g[3]; t = next((t for t in spots if np.linalg.norm(t[0] - p) < .06), None)
                             if t: t[1] += 1; t[2] = max(t[2], e)
                             else: spots.append([p, 1, e, tuple(np.round(np.array(g[1]), 2)), tuple(np.round(np.array(h[1]), 2)), az, tuple(np.round(np.mean([H.v[z] for z in TA[h[2]]], axis=0), 2)), h[2]])
-                for t in sorted(spots, key=lambda t: -t[1])[:6]:
-                    if t[1] > 2: print(f"holes {n} level {q} body {k}: {t[1]:4d} rays, {t[2]:.3f} deep, at {np.round(t[0], 2)}, seen from {t[5]}, shirt faces {t[3]}, scarf {t[4]} at {t[6]}", flush=True)
+                tot += sum(t[1] for t in spots)
+                for t in sorted(spots, key=lambda t: -t[1])[:3]:
+                    if t[1] > 3: print(f"holes {n} level {q} over {top} body {k}: {t[1]:4d} rays, {t[2]:.3f} deep, at {np.round(t[0], 2)}, seen from {t[5]}, shirt faces {t[3]}, scarf {t[4]} at {t[6]}", flush=True)
+            print(f"holes {n} level {q} over {top}: {tot} rays of {6 * 6 * 101 * 70}", flush=True)
 def through(B, want):
     """Where hair comes through a hat (fit.py says only how much): the worst head of every pair, its worst points by angle round the head and from the crown, in degrees."""
     import fit
