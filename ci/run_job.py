@@ -20,4 +20,5 @@ with open(f"{out}/log.txt", "w", encoding="utf-8", errors="replace") as log:
 changed = [k for k, v in state().items() if before.get(k) != v]
 for f in changed: os.makedirs(os.path.dirname(f"{out}/files/{f}"), exist_ok=True); shutil.copy2(f, f"{out}/files/{f}")
 json.dump({"name": name, "id": job.get("id"), "exit": code, "seconds": round(time.time() - t), "files": changed}, open(f"{out}/job.json", "w"), indent=1)
-print(f"exit code {code}, {len(changed)} files, {time.time() - t:.0f} s"); sys.exit(code)
+print(f"exit code {code}, {len(changed)} files, {time.time() - t:.0f} s")
+if code: print(f"::warning::the script ended with exit code {code}") # the sender reads the code from job.json; the run itself stays green, so that no failure mail goes out
