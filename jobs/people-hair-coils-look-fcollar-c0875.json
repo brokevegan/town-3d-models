@@ -1,0 +1,18 @@
+{
+ "id": "1798046951",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "fcollar",
+  "style:coily+necklace:chain,style:coily+necklace:pendant,style:coily+necklace:pearls,style:coily+necklace:beads,style:coily+necklace:choker,style:coily+necklace:locket",
+  "from=clothes_tops",
+  "top=shirt",
+  "lift=-.12",
+  "who=woman,heavy",
+  "turn=0,45",
+  "q=0,1",
+  "w=220",
+  "near=neck",
+  "zoom=1.15"
+ ]
+}
