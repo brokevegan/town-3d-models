@@ -1,4 +1,4 @@
-# Runs the jobs that a push added to jobs/, or that came inside bundle.zip (one machine per job), and keeps each result on the branch "results".
+# Runs the jobs that a push added to jobs/, or that came inside bundle.zip (one machine per job), and keeps each result on a branch of its own, r/<job>.
 name: build models
 on:
   push:
@@ -14,10 +14,12 @@ jobs:
       list: ${{ steps.list.outputs.list }}
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 2 }
+        with: { fetch-depth: 40 }
       - name: Unpack
         run: if [ -f bundle.zip ]; then unzip -qo bundle.zip; fi
       - id: list
+        env:
+          BEFORE: ${{ github.event.before }}
         run: python3 ci/plan.py >> "$GITHUB_OUTPUT"
   build:
     needs: plan
