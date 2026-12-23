@@ -1,0 +1,14 @@
+{
+ "id": "1798015384",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-d1",
+  "jacket:hivis,jacket:blazer,jacket:raincoat",
+  "near=bust",
+  "px=1.3",
+  "who=man",
+  "turn=20,-60,165",
+  "spp=24"
+ ]
+}
