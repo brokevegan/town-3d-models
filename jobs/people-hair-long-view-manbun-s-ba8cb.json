@@ -1,0 +1,14 @@
+{
+ "id": "1798013269",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "view",
+  "manbun",
+  "spacebuns",
+  "braid",
+  "braids",
+  "crownbraid",
+  "pigtails",
+  "out=view-hl-3"
+ ]
+}
