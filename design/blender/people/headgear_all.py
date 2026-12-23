@@ -696,6 +696,36 @@ def check(B, want):
                 g, b = votes(m, [m.f[k] for k in F], t)
                 if b > g * .55 and len(F) > 3: bad.append(f"L{q}:{m.a[F[0]][0]} {len(F)}f {b / max(g + b, 1e-9):.2f} at " + ",".join(f"{x:.2f}" for x in np.mean([m.v[i] for k in F for i in m.f[k]], axis=0)))
         b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *bad[:6], sep="  ", flush=True)
+def tops(B, want, levels, y1=4.70):
+    """How the straps and belts lie on every top and jacket: share of the outer faces that is under the cloth, how deep, how far they stand off it (below the hood, y1)."""
+    import importlib, traceback, clothes
+    for f in sorted(os.listdir(HERE)):
+        if f.endswith(".py") and f.startswith("clothes_"):
+            try: importlib.import_module(f[:-3])
+            except Exception as e: print("cannot load", f, repr(e)[:120])
+    ALL = {**clothes.PARTS, **PARTS}; gs = [n for n in ALL if n.split(":")[0] in ("top", "jacket") and n not in ("jacket:halfapron",)]
+    for q in levels:
+        S = {}
+        for w in want:
+            m = ALL[w](B, q)[0]; L = []
+            for k, f in enumerate(m.f):
+                c = np.mean([m.v[i] for i in f], axis=0)
+                if not up(3.1) < c[1] < up(y1): continue
+                a, n, d, _ = B.near(c, ("torso", "neck")); fn = np.cross(m.v[f[1]] - m.v[f[0]], m.v[f[2]] - m.v[f[0]]); ar = np.linalg.norm(fn)
+                if ar > 1e-9 and np.dot(fn / ar, n) > .6 and .05 < d < .17: L.append((a, n, d, ar))
+            S[w] = L
+        for g in gs:
+            try: m = ALL[g](B, q)[0]
+            except Exception as e: print("cannot make", g, repr(e)[:120]); continue
+            k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; t = m.bvh(); row = []
+            for w, L in S.items():
+                D = []
+                for a, n, d, ar in L:
+                    h = t.ray_cast(Vector(a + n * .40), Vector(-n), .42)
+                    if h[0] is not None: D.append((.40 - h[3] - d, ar))
+                if not D: row.append(f"{w[4:]} -"); continue
+                x = np.array(D); under = x[:, 0] > 0; row.append(f"{w[4:]} {100 * x[under, 1].sum() / x[:, 1].sum():.0f}% {max(0, np.percentile(x[:, 0], 95)):.3f} off {max(0, -np.median(x[:, 0])):.3f}")
+            print(f"L{q} {g:20s}", " | ".join(row), flush=True)
 def look(B, name, want, opt):
     """A sheet of pictures: one row per part, one column per person and direction. Hair is drawn as one closed shape, pressed into the hat as the app does it."""
     import bpy, importlib, colorsys; from mathutils import Matrix
@@ -755,4 +785,5 @@ if __name__ == "__main__":
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
     if a[0] == "seat": import headgear_all as me; [me.PARTS[n](B, 1) for n in me.PARTS if n.startswith("hat:")]; me.seat(B)
     if a[0] == "check": check(B, rest[0].split(","))
+    if a[0] == "tops": tops(B, rest[0].split(","), [int(x) for x in rest[1].split(",")])
     print("time", round(time.time() - t0, 1))
