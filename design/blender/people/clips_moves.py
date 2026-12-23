@@ -34,7 +34,10 @@ def turn_to(a, b, k):
 def amix(a, b, k):
     """An arm between two arms: it swings round the shoulder instead of cutting through it."""
     a, b = np.array(a, float), np.array(b, float); b = b.copy(); b[7:11] *= 1 if a[7:11] @ b[7:11] >= 0 else -1; m = a + (b - a) * k; m[:3] = turn_to(a[:3], b[:3], k); m[4:7] = turn_to(a[4:7], b[4:7], k); return m
-def hung(sw=0.0, ab=.075, flex=.20, inw=.34, index=None, **k): return arm(**hang(sw, ab, flex, inw, **k), index=index)
+CLEAR = .205      # radians a hanging arm stays away from the body so that no hand sinks into the hips of any body (measured with `scan`)
+def hung(sw=0.0, ab=.0, flex=.20, inw=.15, index=None, **k):
+    """An arm hanging down; beside the hips it keeps its distance, in front of them and behind them it may come nearer."""
+    return arm(**hang(sw, max(ab, CLEAR * (1 - smooth(.14, .40, abs(sw + .30 * flex)))), flex, inw, **k), index=index)
 def foot(x=0.0, z=0.0, yaw=.13, y=0.0, pitch=0.0, toe=None, roll=0.0):
     """Where the sole stands. pitch > 0 lifts the heel (the ball stays where it is and the toes stay flat), < 0 lifts the toes. toe: bend of the toes in the air."""
     return np.array([x, y, z, yaw, pitch, 9 if toe is None else toe, roll], float)
@@ -69,7 +72,7 @@ def curve(Q, Y, m0=None, m1=None):
 
 # ---------- the pose that everything once starts from: the lead's idle at its beginning ----------
 BASE = dict(hips=(.070, 0, .012), hipsR=(-.030, .04, .050), spine=(.020, -.02, -.040), chest=(-.035, -.015, -.028), neck=(.075, 0, .012), head=(-.030, .03, .008), tail=(0, 0, 0),
-            armL=hung(-.02, .085, .17), armR=hung(.03, .070, .21), footL=foot(-.075, -.02, .13), footR=foot(-.02, .15, .30))
+            armL=hung(-.02, .20, .20), armR=hung(.03, .20, .24), footL=foot(-.075, -.02, .13), footR=foot(-.02, .15, .30))
 LAG = dict(hips=0, hipsR=0, spine=.02, chest=.035, neck=.05, head=.06, tail=.10, armL=.03, armR=.03, footL=0, footR=0); HAND = .045      # seconds behind the hips; the hand behind its arm
 SOFT = dict(hipsR=(5, .8), spine=(4.5, .72), chest=(4.2, .66), neck=(4, .66), head=(3.6, .60), armL=(4.6, .66), armR=(4.6, .66), tail=(2.2, .30))      # swings a second and how quickly they die away
 class act:
@@ -157,17 +160,23 @@ def jog(t):
                   arms=lambda a, e, w, b: hang(.50 * a - .12, .22 + .04 * max(0, -a) - .04 * max(0, a), 1.36 + .20 * e, lerp(-.12, .44, smooth(-.35, .95, a)), wrist=(.10 - .16 * w, 0, 0), curl=(.50, .56, .35), clav=(-.06 + .03 * b, .14 * a)))
 
 # ====================================================================== walking with character ======================================================================
+def swinging(t, sw, flex, ab, cl=0.0, curl=(.40, .46, .3), turn=.10, inw=(.06, .36)):
+    """The arms of a walk: shoulder, elbow, wrist one after the other; the hand passes beside the hip and only comes inwards in front of the body."""
+    o = {}; mid = cos(tau * 2 * (t - .31))
+    for s, g in (("L", -1), ("R", 1)):
+        a, e, w = (g * cos(tau * (t - x)) for x in (.03, .10, .16)); o["arm" + s] = hang(sw * a * (1 if a < 0 else .82) + .02, ab - .05 * abs(a), flex[0] + flex[1] * e, lerp(inw[0], inw[1], smooth(-.2, .95, a)), wrist=(.12 - .16 * w, 0, 0), curl=curl, clav=(cl + .02 * mid, turn * a))
+    return o
 CALM_T, CALM_V = 1.38, 3.30       # 1.45 steps a second, 2.28 body units a step
 BOUNCY_T, BOUNCY_V = 1.02, 4.60   # 1.96 steps a second, 2.35 body units a step
 HURRY_T, HURRY_V = .85, 6.40      # 2.35 steps a second, 2.72 body units a step
 @clip("walk_calm", CALM_T, fps=24, v=CALM_V, step=round(CALM_V * CALM_T / 2, 3))
 def walk_calm(t):
     """A stroll: long soft steps, the weight rolls from side to side, chest open, loose arms that swing late."""
-    o = gait(t, CALM_V, CALM_T, stance=.645, lift=.25, y=-.158, bob=.050, sway=.095, roll=.062, lean=-.030, sw=.36, flex=(.20, .16), ab=.10, twist=.12, yaw=.14, strike=-.32, push=.62, headb=.5, cl=-.03); s = sin(tau * (t - .02)); o["head"] = (o["head"][0] - .03, o["head"][1], o["head"][2] + .035 * s); o["chest"] = (o["chest"][0] - .035, *o["chest"][1:]); return o
+    o = gait(t, CALM_V, CALM_T, stance=.645, lift=.25, y=-.158, bob=.050, sway=.095, roll=.062, lean=-.030, twist=.12, yaw=.14, strike=-.32, push=.62, headb=.5, arms=lambda t: swinging(t, .36, (.22, .16), .215, -.03)); s = sin(tau * (t - .02)); o["head"] = (o["head"][0] - .03, o["head"][1], o["head"][2] + .035 * s); o["chest"] = (o["chest"][0] - .035, *o["chest"][1:]); return o
 @clip("walk_bouncy", BOUNCY_T, fps=30, v=BOUNCY_V, step=round(BOUNCY_V * BOUNCY_T / 2, 3))
 def walk_bouncy(t):
     """In a good mood: up on the toes with every step, knees high, bent arms that swing wide, the head bobs along."""
-    st = .59; b2 = cos(tau * 2 * (t - st / 2 - .055)); o = gait(t, BOUNCY_V, BOUNCY_T, stance=st, lift=.46, y=-.150, bob=.115, bobph=.045, sway=.055, roll=.055, lean=.0, sw=.60, flex=(.62, .34), ab=.14, twist=.19, yaw=.15, strike=-.34, push=.92, headb=.8, bounce=1.4, cl=.0)
+    st = .59; b2 = cos(tau * 2 * (t - st / 2 - .055)); o = gait(t, BOUNCY_V, BOUNCY_T, stance=st, lift=.46, y=-.150, bob=.115, bobph=.045, sway=.055, roll=.055, lean=.0, twist=.19, yaw=.15, strike=-.34, push=.88, headb=.8, bounce=1.4, arms=lambda t: swinging(t, .60, (.62, .34), .235))
     o["chest"] = (o["chest"][0] - .05 - .03 * b2, *o["chest"][1:]); o["head"] = (o["head"][0] - .035 * cos(tau * 2 * (t - st / 2 - .13)), o["head"][1], o["head"][2] + .07 * sin(tau * (t - .05)))
     for a in ("armL", "armR"): o[a]["clav"] = (o[a]["clav"][0] + .05 * b2, o[a]["clav"][1])
     return o
@@ -185,34 +194,34 @@ def idle_calm(t):
     """Quiet standing for a long time: the weight goes slowly over to the other leg and back, the eyes wander, the arms hang and follow."""
     x = go(t, (0, .075), (.36, .070), (.50, -.050), (.84, -.045), (.97, .075)); k = (x - .0125) / .0625; br = S1(t, 3); g = go(t - .02, (.05, .03), (.20, .20), (.34, .12), (.52, -.06), (.68, -.20), (.82, -.05)); up_ = go(t, (.36, 0), (.43, .035), (.50, 0), (.84, 0), (.90, .035), (.97, 0))
     o = stand_on(dict(tail=(0, 0, .03 * S1(t, 1))), x, .012, (-.030, .03, .045 * k), foot(-.06, -.02, .15), foot(-.02, .13, .29), dip=up_); o["spine"] = (.020 - .008 * br, -.02, -.034 * k); o["chest"] = (-.035 - .018 * br, .20 * g, -.026 * k); o["neck"] = (.075, .25 * g, .01 * k); o["head"] = (-.030 + .02 * S1(t, 1, .2) + .010 * S1(t, 3, -.07), .55 * g, .025 * k)
-    for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(.02 * m * S1(t, 1, -.1) - .01, .085 - .012 * m * k - .006 * br, .19 + .03 * S1(t, 3, -.08), clav=(.016 * br, 0)))
+    for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(.02 * m * S1(t, 1, -.1) - .01, .215 + .02 * m * k - .006 * br, .22 + .03 * S1(t, 3, -.08), clav=(.016 * br, 0)))
     return o
 @clip("idle_shy", 6.4, fps=10)
 def idle_shy(t):
     """Toes turned in, shoulders drawn up, one hand holds the other arm, eyes on the ground; a short look up, and the tip of the foot turns."""
     br = S1(t, 3); lk = go(t, (0, 0), (.46, 0), (.54, 1), (.66, 1), (.76, 0)); tw = go(t, (.10, 0), (.20, 1), (.30, 0), (.40, 1), (.48, 0)); sh = S1(t, 1)
     o = stand_on(dict(tail=(0, 0, .02 * sh)), .085 + .008 * sh, -.02, (.0, -.05, .055), foot(-.07, -.01, -.03), foot(-.07, .10, -.24 + .34 * tw, pitch=.30 + .05 * tw), dip=.015); o["spine"] = (.075 - .006 * br, .03, -.05); o["chest"] = (.115 - .016 * br - .04 * lk, .05, -.02 + .015 * sh); o["neck"] = (.15 - .05 * lk, .03, .0); o["head"] = (.15 - .20 * lk, .16 - .12 * lk, .10 + .04 * lk)
-    o["armL"] = arm_goal(hung(.17, .03, .24, .30, curl=(.40, .45, .25), clav=(.13 + .02 * br, .16))); o["armR"] = arm_goal(arm((-.26, 3.98 + .008 * br, .60), (1, -.55, -.15), (-1, -.10, -.42), (-.25, .25, 1), curl=(.42, .40, .25), clav=(.10 + .02 * br, .20))); return o
+    o["armL"] = arm_goal(hung(.36, .03, .26, .30, curl=(.40, .45, .25), clav=(.13 + .02 * br, .16))); o["armR"] = arm_goal(arm((-.24, 3.98 + .008 * br, .70), (1, -.55, -.15), (-1, -.10, -.42), (-.25, .25, 1), curl=(.42, .40, .25), clav=(.10 + .02 * br, .20))); return o
 @clip("idle_proud", 6.0, fps=10)
 def idle_proud(t):
     """Hands on the hips, feet apart, chest out, chin up; one deep breath, then a look to both sides."""
     br = S1(t, 2); big = .5 - .5 * cos(tau * t); lk = sin(tau * (t - .08)); sh = S1(t, 1); o = stand_on(dict(tail=(0, 0, .02 * sh)), .015 * sh, .02, (-.045, .03 * sh, .012 * sh), foot(.10, -.02, .34), foot(.10, .07, .40))
     o["spine"] = (-.015 - .010 * br, .02 * S1(t, 1, -.05), -.008 * sh); o["chest"] = (-.085 - .022 * br - .015 * big, .05 * S1(t, 1, -.09), -.006 * sh); o["neck"] = (.06, .10 * lk, 0); o["head"] = (-.085 - .02 * big, .20 * sin(tau * (t - .11)), -.03 * sin(tau * (t - .13)))
-    for s in "LR": o["arm" + s] = arm_goal(held(o, s, (.84, 3.86, -.10), (-.50, -.42, .76), (.80, .20, .55), pole=(1, .05, -.50), curl=(.30, .30, .10), clav=(-.06 + .03 * br, -.14)))
+    for s in "LR": o["arm" + s] = arm_goal(held(o, s, (.93, 3.88, -.10), (-.50, -.42, .76), (.80, .20, .55), pole=(1, .05, -.50), curl=(.30, .30, .10), clav=(-.06 + .03 * br, -.14)))
     return o
 @clip("idle_playful", 4.8, fps=13)
 def idle_playful(t):
     """Cannot stand still: springs from foot to foot, twists, lets the arms fly round and tilts the head."""
     s1 = S1(t, 3); b = .5 - .5 * cos(tau * 6 * t); tw = S1(t, 3, -.05); al = S1(t, 3, -.11); hd = S1(t, 3, -.13); hop = go(t, (.60, 0), (.70, 1), (.80, 0)); hl = max(0, -s1); hr = max(0, s1)
     o = stand_on(dict(tail=(.05 * b, 0, .12 * S1(t, 3, -.2))), .085 * s1, .03, (-.01, .20 * tw, .060 * s1), foot(.0, -.02, .18, pitch=.42 * max(hl, .9 * hop)), foot(.01, .06, .24, pitch=.42 * max(hr, .9 * hop)), dip=.060 * (1 - b) * (1 - hop)); o["spine"] = (-.01, .10 * tw, -.055 * s1); o["chest"] = (-.055 - .02 * b, .10 * S1(t, 3, -.08), -.03 * s1); o["neck"] = (.05, -.12 * tw, 0); o["head"] = (-.05 - .03 * S1(t, 6, -.1), -.20 * tw, .13 * hd)
-    for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(-.30 * m * al, .17 + .05 * abs(al), .34 + .16 * S1(t, 6, -.05), .40 + .25 * max(0, -m * al), curl=(.30, .36, .2), clav=(.04 * b, -.08 * m * al)))
+    for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(-.32 * m * al, .23 + .03 * abs(al), .34 + .16 * S1(t, 6, -.05), .15 + .45 * max(0, -m * al), curl=(.30, .36, .2), clav=(.04 * b, -.08 * m * al)))
     return o
 @clip("idle_cool", 5.6, fps=11)
 def idle_cool(t):
     """Leans back on one leg, the other foot in front, a hand in the pocket; the head and the tip of the foot keep a slow beat."""
     bt = .5 - .5 * cos(tau * 7 * t); tap = max(0, sin(tau * 7 * (t - .02))) * go(t, (.05, 1), (.45, 1), (.55, 0), (.92, 0)); br = S1(t, 2); lk = go(t, (0, .10), (.30, .14), (.44, -.30), (.70, -.28), (.86, .10)); sh = S1(t, 1)
     o = stand_on(dict(tail=(.03 * bt, 0, 0)), .165 + .01 * sh, -.05, (-.075, -.10, .090), foot(-.05, -.06, .22), foot(.12, .34, .52, pitch=-.26 * tap)); o["spine"] = (-.070 - .006 * br, .04, -.075); o["chest"] = (.045 - .014 * br, .06, -.045); o["neck"] = (.09, .25 * lk, .01); o["head"] = (-.085 + .045 * bt, .62 * lk, .05 - .03 * lk)
-    o["armR"] = arm_goal(held(o, "R", (.70, 3.44, .06), (-.42, -1, .22), (.90, -.35, .30), pole=(.75, .1, -1), curl=(.20, .25, .15), clav=(-.04 + .02 * br, -.04))); o["armL"] = arm_goal(hung(-.10 + .015 * sh, .10, .22 + .02 * br, .26, curl=(.42, .48, .3), clav=(.01 * br, -.06))); return o
+    o["armR"] = arm_goal(held(o, "R", (.70, 3.44, .06), (-.42, -1, .22), (.90, -.35, .30), pole=(.75, .1, -1), curl=(.20, .25, .15), clav=(-.04 + .02 * br, -.04))); o["armL"] = arm_goal(hung(-.10 + .015 * sh, .33, .26 + .02 * br, .16, curl=(.42, .48, .3), clav=(.01 * br, -.06))); return o
 @clip("idle_dreamy", 7.6, fps=9)
 def idle_dreamy(t):
     """Hands behind the back, eyes in the sky: sways like a tree, rises on the toes and sinks back again."""
@@ -228,12 +237,12 @@ act("wave", 2.3, (.14, dict(hips=(.085, .05, .0), chest=(.03, -.10, -.06), head=
     (1.13, dict(armR=UP_IN, head=(-.05, -.03, -.09))), (1.36, dict(armR=UP_OUT, head=(-.06, -.05, -.12), chest=HOLD, spine=HOLD, hips=HOLD, hipsR=HOLD, armL=HOLD)), (1.56, dict(armR=UP_IN)), (1.80, dict(armR=arm((1.02, 4.45, .60), (.8, -.8, -.5), (.2, .3, 1), (.5, .8, -.2), curl=SOFTH))), (2.05, "base"), at=.67)
 act("greet", 1.6, (.12, dict(chest=(.0, .02, -.03), head=(.03, .03, 0), armR=hung(-.06, .13, .40))), (.40, dict(hips=(.08, 0, .02), chest=(-.07, .05, .04), neck=(.04, 0, 0), head=(-.10, .02, -.08), armR=arm((1.06, 4.98, .62), (.5, -1, -.3), (.16, 1, .06), (.12, .05, -1), curl=(.08, .12, .08), clav=(-.05, 0)))),
     (.66, dict(armR=arm((1.12, 5.04, .60), (.5, -1, -.3), (.28, 1, .06), (.12, .05, -1), curl=(.06, .10, .05), clav=(-.05, 0)), head=(.06, .02, -.06), chest=(-.03, .04, .03))), (.92, dict(armR=arm((1.05, 4.98, .62), (.5, -1, -.3), (.14, 1, .06), (.12, .05, -1), curl=(.10, .14, .08), clav=(-.05, 0)), head=(-.04, .02, -.07), chest=HOLD, hips=HOLD)), (1.38, "base"), at=.40)
-act("nod", 1.4, (.26, dict(spine=(.05, -.02, -.03), chest=(.05, 0, -.02), neck=(.13, 0, 0), head=(.20, .02, .03))), (.50, dict(chest=(-.05, 0, -.02), neck=(.05, 0, 0), head=(-.09, .02, .02), spine=(.01, -.02, -.03))), (.76, dict(chest=(.02, 0, -.02), neck=(.10, 0, 0), head=(.14, .02, .01))), (1.10, "base"), at=.26)
-_BO, _BI = arm((1.46, 5.92, .12), (1, -.5, -.3), (.55, 1, .0), (.10, .0, -1), curl=FLAT, clav=(.03, 0)), arm((.74, 6.36, .24), (1, -.2, -.3), (-.30, 1, .05), (-.05, .05, -1), curl=(.08, .10, .05), clav=(.05, 0)); _up = lambda y=.55: dict(footL=foot(-.02, 0, .14, pitch=y), footR=foot(-.02, .10, .22, pitch=y))
+act("nod", 1.4, (.26, dict(spine=(.05, -.02, -.03), chest=(.05, 0, -.02), neck=(.16, 0, 0), head=(.27, .02, .03))), (.50, dict(chest=(-.05, 0, -.02), neck=(.05, 0, 0), head=(-.09, .02, .02), spine=(.01, -.02, -.03))), (.76, dict(chest=(.02, 0, -.02), neck=(.13, 0, 0), head=(.21, .02, .01))), (1.10, "base"), at=.26)
+_BO, _BI = arm((1.46, 6.26, .12), (1, -.5, -.3), (.55, 1, .0), (.10, .0, -1), curl=FLAT, clav=(.03, 0)), arm((.86, 6.58, .22), (1, -.2, -.3), (-.30, 1, .05), (-.05, .05, -1), curl=(.08, .10, .05), clav=(.05, 0)); _up = lambda y=.55: dict(footL=foot(-.02, 0, .14, pitch=y), footR=foot(-.02, .10, .22, pitch=y))
 act("bigwave", 2.8, (.18, dict(hips=(.03, .26, -.05), hipsR=(.12, 0, .01), spine=(.08, 0, 0), chest=(.10, 0, 0), head=(-.10, 0, 0), armL=hung(-.25, .28, .55), armR=hung(-.25, .28, .55), footL=foot(-.02, 0, .14), footR=foot(-.02, .10, .22))),
     (.50, dict(hips=(0, .0, .04), hipsR=(-.03, 0, 0), spine=(-.02, 0, 0), chest=(-.10, 0, .0), head=(-.10, 0, .05), armL=_BO, armR=_BO, **_up())), (.78, dict(hips=(.03, .10, .02), chest=(-.07, 0, .05), head=(-.08, 0, -.05), armL=_BI, armR=_BI, **_up(.05))), (1.06, dict(hips=(0, 0, .04), chest=(-.10, 0, 0), head=(-.10, 0, .05), armL=_BO, armR=_BO, **_up())),
     (1.34, dict(hips=(-.03, .10, .02), chest=(-.07, 0, -.05), head=(-.08, 0, .06), armL=_BI, armR=_BI, **_up(.05))), (1.62, dict(hips=(0, 0, .04), chest=(-.10, 0, 0), head=(-.10, 0, -.04), armL=_BO, armR=_BO, **_up())), (1.88, dict(hips=(.03, .08, .02), chest=(-.06, 0, .03), armL=_BI, armR=_BI, **_up(.0))),
-    (2.16, dict(armL=arm((1.0, 4.62, .66), (1, -.6, -.4), (.1, .4, 1), (.6, .8, -.2), curl=SOFTH), armR=arm((1.0, 4.62, .66), (1, -.6, -.4), (.1, .4, 1), (.6, .8, -.2), curl=SOFTH))), (2.46, "base"), at=.50)
+    (2.16, dict(armL=arm((.78, 4.36, .80), (.6, -1, -.5), (.05, .25, 1), (.6, .8, -.2), curl=SOFTH), armR=arm((.78, 4.36, .80), (.6, -1, -.5), (.05, .25, 1), (.6, .8, -.2), curl=SOFTH))), (2.46, "base"), at=.50)
 _BOWA = hung(.62, .10, .16, .30)
 act("bow", 2.3, (.20, dict(hips=(.04, .0, .03), spine=(-.03, 0, -.02), chest=(-.09, 0, -.01), head=(-.05, 0, 0), footL=foot(-.10, .02, .10), footR=foot(-.10, .06, .12))),
     (.82, dict(hips=(.0, .02, -.24), hipsR=(.46, 0, .0), spine=(.17, 0, 0), chest=(.11, 0, 0), neck=(.06, 0, 0), head=(.08, 0, 0), armL=_BOWA, armR=_BOWA)), (1.18, dict(hips=(.0, .03, -.25), hipsR=(.48, 0, .0), spine=(.18, 0, 0), chest=(.12, 0, 0), neck=(.07, 0, 0), head=(.09, 0, 0), armL=HOLD, armR=HOLD, footL=HOLD, footR=HOLD)),
@@ -258,18 +267,18 @@ act("talk2", 5.2, (0, dict(hips=(.08, 0, .0), hipsR=(-.03, .04, .055), chest=(-.
 _F1, _F2 = arm((.20, 3.62, .60), (.62, -1, -.6), (-.95, -.25, .10), (.20, .15, 1), curl=(.24, .30, .15), clav=(-.12, .06)), arm((.25, 3.66, .71), (.62, -1, -.6), (-.95, -.22, .02), (.12, .20, 1), curl=(.30, .30, .20), clav=(-.12, .06))
 act("listen", 4.8, (0, dict(hips=(.08, 0, .01), chest=(.0, .0, -.03), neck=(.08, 0, .01), head=(-.02, .03, .07), armL=_F1, armR=_F2)), (.80, dict(head=(.15, .03, .07), neck=(.13, 0, .01))), (1.06, dict(head=(-.03, .03, .07), neck=(.08, 0, .01))), (1.34, dict(head=(.13, .03, .08), neck=(.11, 0, .01))), (1.66, dict(head=(-.02, .02, .08), chest=(.02, .01, -.03), hips=(.08, 0, .04))),
     (2.70, dict(hips=(.02, .01, .04), hipsR=(-.02, .02, .01), chest=(.03, -.01, .01), head=(-.03, -.03, -.07), armL=HOLD, armR=HOLD)), (3.30, dict(head=(.16, -.03, -.07), neck=(.12, 0, 0))), (3.70, dict(head=(-.03, -.02, -.05), chest=(-.01, 0, -.01), hips=HOLD)), loop=True, fps=12)
-def _hip(o, s, **k): return held(o, s, (.83, 3.84, -.08), (-.50, -.42, .76), (.80, .20, .55), pole=(1, .05, -.50), curl=(.30, .30, .10), clav=(-.10, -.06), **k)
+def _hip(o, s, **k): return held(o, s, (.92, 3.86, -.08), (-.50, -.42, .76), (.80, .20, .55), pole=(1, .05, -.50), curl=(.30, .30, .10), clav=(-.10, -.06), **k)
 def _l2(p, t, o): o["armR"] = arm_goal(_hip(o, "R"))
 act("listen2", 5.0, (0, dict(hips=(-.09, 0, .02), hipsR=(-.02, -.06, -.060), spine=(.03, .02, .040), chest=(.01, .02, .035), neck=(.08, 0, 0), head=(-.03, -.04, -.10), armL=hung(.02, .10, .26), footL=foot(.02, .12, .32), footR=foot(-.07, .0, .16))), (1.00, dict(head=(.13, -.04, -.10))), (1.50, dict(head=(-.08, -.02, -.12), chest=(-.03, .02, .035), spine=(.01, .02, .04))), (2.10, dict(head=(-.02, .02, -.06), chest=(.03, .01, .03), hips=(-.09, .01, .05))),
     (3.00, dict(head=(.0, .05, .04), chest=HOLD, hips=(-.08, 0, .04))), (3.40, dict(head=(.17, .05, .04))), (3.72, dict(head=(-.02, .04, .03))), (4.02, dict(head=(.13, .03, .0), chest=(.0, .02, .03))), loop=True, fps=12, add=_l2)
 
 # ====================================================================== small emotions ======================================================================
-VUP = arm((1.16, 6.34, .16), (1, -.1, -.5), (.35, 1, .0), (.55, -.1, -.85), curl=FIST, index=(1.18, .66), clav=(.03, 0)); PUMP = arm((1.02, 5.62, .46), (1, -.7, -.4), (.05, 1, .10), (.60, -.05, -.80), curl=FIST, index=(1.18, .66)); DOWN = arm((.98, 4.55, .74), (1, -.7, -.4), (-.05, .55, 1), (.75, .60, -.1), curl=(.5, .55, .4)); TAKE = arm((.95, 5.10, .62), (1, -.6, -.4), (.1, 1, .2), (.6, 0, -.8), curl=FIST, index=(1.18, .66))
+VUP = arm((1.27, 6.47, .14), (1, -.1, -.5), (.42, 1, .0), (.55, -.1, -.85), curl=FIST, index=(1.18, .66), clav=(.03, 0)); PUMP = arm((1.02, 5.62, .46), (1, -.7, -.4), (.05, 1, .10), (.60, -.05, -.80), curl=FIST, index=(1.18, .66)); DOWN = arm((.74, 4.34, .82), (.6, -1, -.5), (-.05, .35, 1), (.75, .60, -.1), curl=(.5, .55, .3)); TAKE = arm((.78, 4.75, .98), (.8, -1, -.4), (.0, 1, .7), (.7, .2, -.7), curl=FIST, index=(1.18, .66))
 act("cheer", 2.2, (.24, dict(hips=(.02, .52, -.10), hipsR=(.26, 0, .01), spine=(.14, 0, 0), chest=(.16, 0, 0), neck=(-.05, 0, 0), head=(-.22, 0, 0), **both(hung(-.62, .24, .62, curl=FIST, index=(1.18, .66))))),
-    (.44, dict(hips=(0, .0, .06), hipsR=(-.05, 0, 0), spine=(-.05, 0, 0), chest=(-.12, 0, 0), head=(-.12, 0, 0), footL=foot(-.02, 0, .14, pitch=.85), footR=foot(-.02, .10, .20, pitch=.85), **both(TAKE))),
+    (.33, both(hung(.30, .20, 1.0, curl=FIST, index=(1.18, .66)))), (.44, dict(hips=(0, .0, .06), hipsR=(-.05, 0, 0), spine=(-.05, 0, 0), chest=(-.12, 0, 0), head=(-.12, 0, 0), footL=foot(-.02, 0, .14, pitch=.85), footR=foot(-.02, .10, .20, pitch=.85), **both(TAKE))),
     (.62, dict(hips=(0, .06, .04), footL=foot(.0, -.10, .14, y=.62, pitch=.75, toe=.10), footR=foot(.0, -.22, .16, y=.66, pitch=.95, toe=.10), chest=(-.16, 0, 0), head=(-.20, 0, 0), **both(VUP))),
     (.80, dict(hips=(0, .04, .02), footL=foot(0, 0, .15), footR=foot(0, .08, .20), chest=(-.05, 0, 0))), (.95, dict(hips=(0, .34, -.04), hipsR=(.12, 0, 0), spine=(.08, 0, 0), chest=(.06, 0, 0), head=(-.18, 0, 0), footL=HOLD, footR=HOLD, **both(PUMP))),
-    (1.18, dict(hips=(0, .0, .02), hipsR=(-.04, 0, .02), spine=(-.03, 0, 0), chest=(-.13, 0, 0), head=(-.16, 0, .05), **both(VUP))), (1.44, dict(hips=(.03, .03, .02), chest=HOLD, head=(-.14, 0, -.04), armL=HOLD, armR=HOLD, footL=HOLD, footR=HOLD)), (1.66, both(DOWN)), (1.95, "base"), soft=dict(armL=(5.2, .7), armR=(5.2, .7)), at=.62)
+    (1.18, dict(hips=(0, .0, .02), hipsR=(-.04, 0, .02), spine=(-.03, 0, 0), chest=(-.13, 0, 0), head=(-.16, 0, .05), **both(VUP))), (1.44, dict(hips=(.03, .03, .02), chest=HOLD, head=(-.14, 0, -.04), armL=HOLD, armR=HOLD, footL=HOLD, footR=HOLD)), (1.66, both(DOWN)), (1.95, "base"), soft=dict(armL=(7, .75), armR=(7, .75)), at=.62)
 _BE = arm((.20, 3.86, .72), (1, -.5, -.2), (-1, .02, .16), (.10, .15, 1), curl=(.30, .34, .2), clav=(-.05, .10))
 def _ha(p, t, o):
     e = smooth(.35, .6, t) * (1 - smooth(1.7, 2.2, t)); a, b = sin(tau * 4.2 * t) * e, sin(tau * (4.2 * t - .12)) * e; o["chest"] = (o["chest"][0] + .032 * a, *o["chest"][1:]); o["head"] = (o["head"][0] + .035 * b, *o["head"][1:]); o["_dip"] += .018 * a
@@ -277,10 +286,10 @@ def _ha(p, t, o):
 act("laugh", 2.8, (.24, dict(hips=(.05, .02, .02), spine=(-.05, 0, -.02), chest=(-.12, 0, 0), neck=(.02, 0, 0), head=(-.20, .02, .04), armR=arm((.75, 3.95, .72), (1, -.6, -.3), (-.4, .1, 1), (.5, .8, .1), curl=SOFTH), armL=hung(.05, .16, .55))), (.68, dict(hips=(.03, .10, -.12), hipsR=(.20, .03, .02), spine=(.16, 0, -.02), chest=(.14, .04, .03), neck=(.04, 0, 0), head=(-.06, .04, .06), armR=_BE, armL=hung(.40, .12, .42))),
     (1.10, dict(hips=(.05, .06, -.04), hipsR=(.06, .03, .03), spine=(.05, 0, -.02), chest=(.0, .0, -.05), neck=(.02, 0, 0), head=(-.20, -.06, -.09), armR=HOLD, armL=hung(.10, .18, .60))), (1.62, dict(hips=(.03, .09, -.10), hipsR=(.17, .03, .02), spine=(.14, 0, -.02), chest=(.10, .03, .02), neck=(.04, 0, 0), head=(-.04, .04, .05), armR=HOLD, armL=hung(.36, .12, .40))),
     (2.10, dict(hips=(.07, .01, .0), hipsR=(-.02, .03, .05), spine=(.03, 0, -.03), chest=(-.04, 0, -.02), neck=(.06, 0, 0), head=(-.08, .02, .02), armR=arm((.62, 3.85, .74), (1, -.6, -.3), (-.4, .0, 1), (.5, .8, .2), curl=SOFTH))), (2.50, "base"), fps=20, add=_ha)
-THUMB = (1.28, .62, -1.25); _TU = arm((1.02, 4.92, .84), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=THUMB, index=(1.18, .66), clav=(-.05, .06))
+THUMB = (1.28, .62, -1.25); _TU = arm((.84, 4.86, 1.24), (.6, -1, -.3), (-.05, .72, 1), (1, .05, .05), curl=THUMB, index=(1.18, .66), clav=(-.05, .06))
 act("thumbs", 2.0, (.18, dict(hips=(.08, .05, -.03), chest=(.02, -.10, -.03), head=(.04, .06, 0), armR=arm((.80, 3.92, .28), (.5, -.6, -1), (-.2, .1, 1), (1, .1, .1), curl=FIST, index=(1.18, .66)))), (.44, dict(hips=(.06, .0, .06), spine=(.0, .02, -.01), chest=(-.08, .12, .05), head=(-.02, -.08, -.10), armR=_TU, armL=hung(-.10, .12, .28))),
-    (.62, dict(head=(.10, -.07, -.11), armR=arm((1.02, 4.80, .86), (.5, -1, -.4), (-.05, .62, 1), (1, .05, .05), curl=THUMB, index=(1.18, .66), clav=(-.05, .06)))), (.86, dict(head=(-.05, -.07, -.10), armR=_TU, chest=HOLD, hips=HOLD)), (1.30, dict(armR=HOLD, chest=HOLD, hips=HOLD, head=(-.03, -.06, -.09), armL=HOLD)), (1.50, dict(armR=arm((.95, 4.25, .70), (.7, -1, -.5), (.0, .1, 1), (.9, .4, .1), curl=(.5, .55, .2)))), (1.80, "base"), soft=dict(armR=(5.4, .60)), at=.44)
-_CHIN = arm((.20, 4.72, .70), (.42, -1, -.05), (-.22, 1, .02), (.80, .10, .62), curl=(.78, .70, .35), index=(.30, .35), clav=(-.06, .08)); _TAP = arm((.20, 4.72, .70), (.42, -1, -.05), (-.22, 1, .02), (.80, .10, .62), curl=(.78, .70, .35), index=(.58, .55), clav=(-.06, .08)); _SUP = arm((-.16, 3.86, .74), (1, -.45, -.1), (-1, .06, -.12), (.10, -.45, 1), curl=(.35, .40, .2), clav=(-.10, .12))
+    (.62, dict(head=(.10, -.07, -.11), armR=arm((.84, 4.72, 1.24), (.6, -1, -.3), (-.05, .62, 1), (1, .05, .05), curl=THUMB, index=(1.18, .66), clav=(-.05, .06)))), (.86, dict(head=(-.05, -.07, -.10), armR=_TU, chest=HOLD, hips=HOLD)), (1.30, dict(armR=HOLD, chest=HOLD, hips=HOLD, head=(-.03, -.06, -.09), armL=HOLD)), (1.50, dict(armR=arm((.95, 4.25, .70), (.7, -1, -.5), (.0, .1, 1), (.9, .4, .1), curl=(.5, .55, .2)))), (1.80, "base"), soft=dict(armR=(5.4, .60)), at=.44)
+_CHIN = arm((.20, 4.80, .74), (.42, -1, -.05), (-.22, 1, .02), (.80, .10, .62), curl=(.78, .70, .35), index=(.30, .35), clav=(-.06, .08)); _TAP = arm((.20, 4.80, .74), (.42, -1, -.05), (-.22, 1, .02), (.80, .10, .62), curl=(.78, .70, .35), index=(.58, .55), clav=(-.06, .08)); _SUP = arm((-.16, 3.86, .74), (1, -.45, -.1), (-1, .06, -.12), (.10, -.45, 1), curl=(.35, .40, .2), clav=(-.10, .12))
 act("think", 5.0, (0, dict(hips=(.09, 0, .0), hipsR=(-.03, .06, .06), spine=(.03, 0, -.03), chest=(-.01, .03, -.04), neck=(.05, .02, 0), head=(-.09, -.14, -.10), armR=_CHIN, armL=_SUP)), (1.10, dict(head=(-.12, -.18, -.08), armR=HOLD)), (1.32, dict(armR=_TAP)), (1.52, dict(armR=_CHIN)), (1.74, dict(armR=_TAP)), (1.96, dict(armR=_CHIN, head=(-.10, -.10, -.06))),
     (2.90, dict(hips=(.02, .01, .02), hipsR=(-.02, .03, .01), chest=(.02, .0, .01), head=(.03, .10, .07), armR=HOLD, armL=HOLD)), (3.90, dict(head=(.0, .14, .05), chest=HOLD, hips=HOLD, hipsR=HOLD)), loop=True, fps=12)
 _SH = arm((1.12, 4.12, .60), (.35, -1, -.6), (.85, .22, .55), (.05, -.98, .05), curl=(.06, .12, .0), clav=(.34, .02))
@@ -290,7 +299,7 @@ act("point", 2.1, (.18, dict(hips=(.08, .05, -.07), hipsR=(-.02, -.08, .04), che
     (.90, dict(armR=_PO(-.02, -.06), head=(-.03, -.12, .02), hips=HOLD, chest=HOLD, footL=HOLD)), (1.06, dict(armR=_PO(.03, .02), head=(-.06, -.28, .02))), (1.42, dict(armR=HOLD, hips=HOLD, hipsR=HOLD, chest=HOLD, spine=HOLD, footL=HOLD, head=HOLD, armL=HOLD)), (1.62, dict(armR=arm((.90, 4.30, .85), (.8, -1, -.4), (.0, .1, 1), (.5, .85, 0), curl=(.45, .5, .3)))), (1.92, "base"), soft=dict(armR=(6, .66)), at=.46)
 _c = lambda x, y=0: arm((x, 4.34 + y, .84), (1, -.8, -.3), (-.16, .80, .62), (1, .10, .10), curl=(.06, .10, .05), clav=(-.06, .06)); _k = lambda x, y=0: arm((x, 4.38 + y, .84), (1, -.8, -.3), (-.22, 1, .42), (1, .20, .10), curl=(.06, .10, .05), clav=(-.06, .06)); _T = [.36 + .30 * i for i in range(5)]
 act("clap", 2.2, (.18, dict(hips=(.06, .02, .02), chest=(-.05, 0, -.01), head=(-.05, .02, .04), armL=_c(.46), armR=_k(.46))), *[(t, dict(armL=_c(.115, -.02), armR=_k(.105, -.02), hips=(.05 - .03 * (i % 2), .05, .02), chest=(-.02, 0, .02 * (-1) ** i), head=(.02, .02, .05 * (-1) ** i))) for i, t in enumerate(_T)], *[(t + .15, dict(armL=_c(.40, .02), armR=_k(.40, .03), hips=(.05, .0, .02), chest=(-.06, 0, 0), head=(-.07, .02, 0))) for t in _T], (1.92, "base"), fps=24, soft=dict(armL=(9, .8), armR=(9, .8)), lag=dict(armL=0, armR=0), at=_T[0])
-_SA = hung(.16, .045, .14, .30, clav=(-.10, .20)); _SB = hung(.10, .045, .10, .30, clav=(-.12, .22))
+_SA = hung(.36, .09, .14, .20, clav=(-.10, .20)); _SB = hung(.31, .09, .10, .20, clav=(-.12, .22))
 act("sad", 3.4, (.38, dict(spine=(-.02, 0, -.02), chest=(-.10, 0, -.01), head=(-.05, .02, .02), **both(hung(-.02, .08, .16, clav=(.06, 0))))), (1.05, dict(hips=(.05, .07, -.05), hipsR=(.05, .03, .04), spine=(.12, 0, -.03), chest=(.17, 0, -.01), neck=(.17, 0, .01), head=(.19, .03, .05), armL=_SA, armR=_SA)), (1.50, dict(head=(.20, .15, .04), armL=_SB, armR=_SB)), (1.98, dict(head=(.20, -.11, .05), armL=_SA, armR=_SA)), (2.36, dict(head=(.21, .02, .07), chest=(.19, 0, -.02), hips=(.04, .08, -.05), spine=HOLD, neck=HOLD, hipsR=HOLD, armL=_SB, armR=_SB)), (3.05, "base"), fps=13, soft=dict(armL=(1.6, .35), armR=(1.6, .35)), at=1.05)
 
 def _groove(p):
@@ -305,10 +314,23 @@ clip("dance", 4.0, fps=15)(_groove)
 
 # ====================================================================== sitting ======================================================================
 SEAT, BACK = 1.33, 1.20      # the seat is SEAT above the ground (0.177 in the town at size 1.3: benches and most chairs), its middle BACK behind the feet
+def on_thigh(o, side, f=.66, h=.50, out=.05, **k):
+    """A hand flat on its own thigh, wherever that thigh is: f = share of the way to the knee, h = height of the wrist above the bone."""
+    M = np.eye(3) if side == "L" else MX; g = o["foot" + side]; H = M @ (J["hips"] + np.array(o["hips"], float) + eul(o["hipsR"]) @ (J["leg" + side] - J["hips"])); y = g.get("yaw", .12); p = V3(math.sin(y) * .9, 0, 1); K = two_bone(H, np.array(g["at"], float) + J["footL"], A_, B_, p)[0]; d = unit(K - H); n = unit(p - d * (p @ d))
+    return held(o, side, H + d * f * A_ + n * h + V3(out, 0, 0), unit(d + V3(-.18, 0, 0) - n * .10), n, on="world", pole=(1, .1, -.6), **{**dict(curl=(.18, .26, .12), clav=(-.12, .06)), **k})
+def leaning(w):
+    """For act(add=…): the hands go to the thighs as far as w(seconds) says, round the outside, not through them."""
+    def f(p, t, o):
+        k = w(t)
+        if k <= 0: return
+        q = dict(o); x, _, z = o["hips"]; q["hips"] = (x, fit(x, z, o["hipsR"], o["footL"], o["footR"]) - o["_dip"], z); b = sin(pi * k)
+        for s in "LR": a = o["arm" + s]; o["arm" + s] = arm_goal(amix(arm(a["at"], a["pole"], a["fing"], a["back"], curl=a["curl"], index=a["index"], clav=a["clav"]), on_thigh(q, s, THIGH[s], .50 + .10 * b, .05 + .12 * b), k))
+    return f
+THIGH = dict(L=.62, R=.70)
 SITF = dict(footL=foot(-.05, .02, .16), footR=foot(-.02, .15, .24))
 def sitting(t=0.0):
     br = S1(t, 2); lk = S1(t, 1, -.05); o = dict(hips=(.01 * S1(t, 1), SEAT + .345 - J["legL"][1], -BACK - .06), hipsR=(-.13, .02, .0), spine=(.12 - .008 * br, .0, .01 * lk), chest=(.025 - .016 * br, .05 * lk, .012 * S1(t, 1, -.1)), neck=(.05, .08 * lk, 0), head=(-.055 + .025 * S1(t, 2, .1), .22 * S1(t, 1, -.09), .04 * S1(t, 1, -.2)), tail=(0, 0, .02 * lk), footL=foot_goal(SITF["footL"]), footR=foot_goal(SITF["footR"]))
-    for s in "LR": o["arm" + s] = arm_goal(held(o, s, (.50, 2.27, -.60 if s == "L" else -.50), (-.20, -.10, 1), (.28, 1, .06), on="world", pole=(1, .1, -.6), curl=(.18, .26, .12), clav=(-.12 + .012 * br, .06)))
+    for s in "LR": o["arm" + s] = arm_goal(on_thigh(o, s, THIGH[s], clav=(-.12 + .012 * br, .06)))
     return o
 clip("sit", 6.0, fps=9, seat=SEAT, back=BACK)(sitting)
 def _seated():
@@ -317,11 +339,10 @@ def _seated():
     for s in "LR": a = o["arm" + s]; d["arm" + s] = arm(a["at"], a["pole"], a["fing"], a["back"], curl=a["curl"], index=a["index"], clav=a["clav"])
     return d
 SITD = _seated(); _down = lambda z, h, tr, x=.02: (x, fit(x, z, tr, foot_goal(SITF["footL"]), foot_goal(SITF["footR"])) - (h - J["hips"][1]), z)      # hips at this height
-_REACH = arm((.62, 3.70, .95), (1, -.3, -.6), (-.1, -.3, 1), (.3, 1, .1), curl=(.20, .28, .15))
-act("sit_down", 1.7, (.24, dict(hips=(.04, .03, -.05), hipsR=(.10, .02, .02), chest=(.02, -.06, 0), neck=(.09, 0, 0), head=(.10, -.16, 0), **SITF)), (.66, dict(hips=_down(-.72, 2.62, (.46, 0, 0)), hipsR=(.46, .0, .0), spine=(.16, 0, 0), chest=(.10, 0, 0), neck=(-.02, 0, 0), head=(-.10, 0, 0), **both(_REACH), **SITF)), (1.02, dict(hips=_down(-1.24, SEAT + .345 + .02, (.16, 0, 0)), hipsR=(.16, 0, 0), spine=(.16, 0, 0), chest=(.10, 0, 0), neck=(.02, 0, 0), head=(-.02, .0, 0))),
-    (1.14, dict(hips=_down(-1.26, SEAT + .345 - .035, (.02, 0, 0)))), (1.34, "base"), end=SITD, fps=20, soft=dict(spine=(4, .8), chest=(4, .75)), breath=0, at=1.04, seat=SEAT, back=BACK)
-act("stand_up", 1.6, (.30, dict(hips=_down(-1.20, SEAT + .345, (.30, 0, 0)), hipsR=(.30, 0, 0), spine=(.20, 0, 0), chest=(.12, 0, 0), neck=(.0, 0, 0), head=(-.10, 0, 0))), (.46, dict(hips=_down(-1.02, SEAT + .43, (.52, 0, 0)), hipsR=(.52, 0, 0), spine=(.20, 0, 0), chest=(.12, 0, 0), head=(-.12, 0, 0), **both(_REACH))), (.78, dict(hips=_down(-.40, 2.86, (.34, 0, 0)), hipsR=(.34, 0, 0), spine=(.12, 0, 0), chest=(.06, 0, 0), head=(-.08, 0, 0), **both(hung(.18, .13, .40)), **SITF)),
-    (1.06, dict(hips=(.05, .0, .04), hipsR=(-.05, .03, .03), spine=(-.01, 0, -.02), chest=(-.07, 0, -.02), neck=(.06, 0, 0), head=(-.05, 0, 0), **both(hung(-.12, .10, .24)))), (1.36, "base"), base=SITD, end=BASE, fps=20, breath=0, at=.46, seat=SEAT, back=BACK)
+act("sit_down", 1.7, (.24, dict(hips=(.04, .03, -.05), hipsR=(.10, .02, .02), chest=(.02, -.06, 0), neck=(.09, 0, 0), head=(.10, -.16, 0), **SITF)), (.66, dict(hips=_down(-.72, 2.62, (.46, 0, 0)), hipsR=(.46, .0, .0), spine=(.16, 0, 0), chest=(.10, 0, 0), neck=(-.02, 0, 0), head=(-.10, 0, 0), **both(hung(.10, .24, .45)), **SITF)), (1.02, dict(hips=_down(-1.24, SEAT + .345 + .02, (.16, 0, 0)), hipsR=(.16, 0, 0), spine=(.16, 0, 0), chest=(.10, 0, 0), neck=(.02, 0, 0), head=(-.02, .0, 0))),
+    (1.14, dict(hips=_down(-1.26, SEAT + .345 - .035, (.02, 0, 0)))), (1.34, "base"), end=SITD, fps=20, soft=dict(spine=(4, .8), chest=(4, .75)), breath=0, add=leaning(lambda t: smooth(.34, .78, t)), at=1.04, seat=SEAT, back=BACK)
+act("stand_up", 1.6, (.30, dict(hips=_down(-1.20, SEAT + .345, (.30, 0, 0)), hipsR=(.30, 0, 0), spine=(.20, 0, 0), chest=(.12, 0, 0), neck=(.0, 0, 0), head=(-.10, 0, 0))), (.46, dict(hips=_down(-1.02, SEAT + .43, (.52, 0, 0)), hipsR=(.52, 0, 0), spine=(.20, 0, 0), chest=(.12, 0, 0), head=(-.12, 0, 0))), (.78, dict(hips=_down(-.40, 2.86, (.34, 0, 0)), hipsR=(.34, 0, 0), spine=(.12, 0, 0), chest=(.06, 0, 0), head=(-.08, 0, 0), **both(hung(.18, .24, .40)), **SITF)),
+    (1.06, dict(hips=(.05, .0, .04), hipsR=(-.05, .03, .03), spine=(-.01, 0, -.02), chest=(-.07, 0, -.02), neck=(.06, 0, 0), head=(-.05, 0, 0), **both(hung(-.12, .10, .24)))), (1.36, "base"), base=SITD, end=BASE, fps=20, breath=0, add=leaning(lambda t: 1 - smooth(.62, 1.02, t)), at=.46, seat=SEAT, back=BACK)
 
 # ====================================================================== turning on the spot ======================================================================
 TURN_T, TURN_A = 1.0, 1.75       # one round of two steps takes 1 s and turns by 100 degrees
