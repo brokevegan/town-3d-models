@@ -33,7 +33,7 @@ def build_body():
     import base, head, body, sdf
     B = base.load(); N = head.NET; pk = Pack("body", B); r4 = lambda a: [round(float(x), 4) for x in np.ravel(a)]
     pk.extra.update(bones=BONES, parent=[BONES.index(PARENT[b]) if PARENT[b] else -1 for b in BONES], joints=[r4(J[b]) for b in BONES], slots=[[k, MICRO.index(v[0]), v[1], v[2]] for k, v in SLOT.items()], micro=MICRO_SIZE, sheets=[SHEET_BOX[k] for k in SHEETS], zones=ZONES, scale=7.0, headAt=[base.HEAD_K, CHIN, head.ZH], skull=r4(B.SC), mark={k: r4(v) for k, v in B.mark.items()})
-    pk.extra["shapes"] = {k: dict(A=pk.put(np.array(S["A"], "<f4")), r=pk.put(np.array(S["r"], "<f4")), j=r4(S["j"]), H=r4(S["H"])) for k, S in B.shapes.items()}; pk.extra["cps"] = len(B.cp)
+    pk.extra["shapes"] = {k: dict(A=pk.put(np.array(S["A"], "<f4")), r=pk.put(np.array(S["r"], "<f4")), j=r4(S["j"]), H=r4(S["H"])) for k, S in B.shapes.items()}; pk.extra["cps"] = len(B.cp); pk.extra["cp"] = pk.put(np.array(B.CP, "<f4"))
     pk.extra["heads"] = {k: pk.put(np.array(D, "<f4")) for k, D in B.heads.items()}
     # Skin: only the zones that some garment leaves free (chest, belly and hips are always covered and stay out of the app). The neck runs on under the edge of the face, a little inside.
     free = [z for z in ZONES if z not in ("head", "chest", "belly", "hips")]; ids = [i for i, z in enumerate(B.zone) if z in free and B.reg[i] not in ("head", "ear")]; on = {i for k in ids for i in B.F[k]}; rim = {int(N.src[i]) for i in N.rim}; n0 = len(N.src)

@@ -51,8 +51,8 @@ def face_pts(mix, face, more=()):
     return warp(mix)(np.array([base.head_at(x) for x in head.points([("face:" + face, 1)] + [("who:" + k, v) for k, v in mix.items()] + list(more))]))
 def shift(e, mix, face, P=None):
     """A worn part on this head, the way figure.js `weave` moves it (everything here hangs on the head bone or the neck)."""
-    P = e["P"] if P is None else P; X = np.hstack([P, np.ones((len(P), 1))]); out = P.copy(); hb = BI["head"]
-    for k, v in mix.items(): S = B.shapes[k]; out = out + v * (X @ S["A"][hb] + (S["r"][e["CI"]] * e["CW"][..., None]).sum(axis=1))
+    P = e["P"] if P is None else P; X = P - (B.CP[e["CI"]] * e["CW"][..., None]).sum(axis=1); out = P.copy(); hb = BI["head"]
+    for k, v in mix.items(): S = B.shapes[k]; out = out + v * (X @ S["A"][hb][:3] + (S["r"][e["CI"]] * e["CW"][..., None]).sum(axis=1))
     return out + (B.heads[face][e["CI"]] * e["CW"][..., None]).sum(axis=1) if face in B.heads else out
 def press(P, L):
     if not L: return P

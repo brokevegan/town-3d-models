@@ -83,7 +83,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.76, .94, .90] - [0, 0, .016]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.68, .94, .86] - [0, 0, .016]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         D = mh.delta(tweak); k = mh.BU * mh.HU / HEAD_K; X = D[s.src] * k; e = [np.tile(D[i].mean(axis=0) * k, (len(s.balls[0]), 1)) for i in s.eye_src]
@@ -168,7 +168,7 @@ def surface():
     ro, sh = np.full(NET.n, .47), np.ones(NET.n); lip = set(NET.lipv)
     for i in lip: ro[i] = .33
     for i in NET.inner | NET.tongue: ro[i], sh[i] = .45, .42
-    for g in NET.tth: ro[g] = .22; sh[g] = .82
+    for g in NET.tth: ro[g] = .22; sh[g] = 1.0
     for b in NET.balls: ro[b] = .055
     ro[NET.lash] = .75; sh[NET.lash] = .8
     return ro, sh

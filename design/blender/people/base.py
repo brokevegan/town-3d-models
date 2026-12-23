@@ -115,7 +115,7 @@ class Body:
     def where(s, p):
         """(t, ph, how far off the head) of any point."""
         v = np.array(p) - s.SC; r = np.linalg.norm(v); t, ph = math.atan2(v[0], v[2]), math.acos(max(-1, min(1, v[1] / max(r, 1e-9)))); return t, ph, r - s.radius(t, ph)
-    # ---- shapes: a stretch per bone (exact for growing and shrinking) plus the rest on control points
+    # ---- shapes: everything moves with the skin next to it (control points), and what stands off the skin is stretched like its bones
     def _cp(s, n=600):
         used = {i for f in s.F for i in f}; ok = [i for i in sorted(used) if not s.slot or s.slot[i] == "skin"]; pos = {i: k for k, i in enumerate(ok)}; X = s.V[ok].copy(); hd = X[:, 1] > 5.0; X[hd] *= 1.9; X[hd, 1] -= 5.0 * .9; pick = [int(np.argmax(X[:, 1]))] + [pos[i] for i in s.first]; d = np.min([np.linalg.norm(X - X[k], axis=1) for k in pick], axis=0)
         for _ in range(n - len(pick)): k = int(np.argmax(d)); pick.append(k); d = np.minimum(d, np.linalg.norm(X - X[k], axis=1))
@@ -128,11 +128,11 @@ class Body:
     def add_shape(s, name, V2, J2, H):
         """V2: the same points in the other shape; J2: its joints; H (4 x 3): the turn-and-stretch of the whole head, without what the face morphs do."""
         X = np.hstack([s.V, np.ones((len(s.V), 1))]); A = np.hstack([s.W[:, b:b + 1] * X for b in range(NB)]); D = V2 - s.V; lam = .02
-        sol = np.linalg.solve(A.T @ A + lam * np.eye(A.shape[1]), A.T @ D); s.shapes[name] = dict(H=np.array(H), A=sol.reshape(NB, 4, 3), r=(D - A @ sol)[s.cp], j=np.array([J2[b] - J[b] for b in BONES]))
+        sol = np.linalg.solve(A.T @ A + lam * np.eye(A.shape[1]), A.T @ D); s.shapes[name] = dict(H=np.array(H), A=sol.reshape(NB, 4, 3), r=D[s.cp], j=np.array([J2[b] - J[b] for b in BONES]))
     def shaped(s, P, Wt, mix, head=None):
         """Where points P (weights Wt) lie for a mix of shapes, exactly as figure.js does it. head: name of a face shape."""
-        P = np.asarray(P, float); Wt = np.asarray(Wt, float); X = np.hstack([P, np.ones((len(P), 1))]); I, w = s.bind(P); w = w / 255.; out = P.copy()
-        for k, v in mix.items(): S = s.shapes[k]; out += v * (np.einsum("nb,nc,bcd->nd", Wt, X, S["A"]) + (S["r"][I] * w[..., None]).sum(axis=1))
+        P = np.asarray(P, float); Wt = np.asarray(Wt, float); I, w = s.bind(P); w = w / 255.; out = P.copy(); X = P - (s.CP[I] * w[..., None]).sum(axis=1)
+        for k, v in mix.items(): S = s.shapes[k]; out += v * (np.einsum("nb,nc,bcd->nd", Wt, X, S["A"][:, :3]) + (S["r"][I] * w[..., None]).sum(axis=1))
         if head: out += (s.heads[head][I] * w[..., None]).sum(axis=1)
         return out
     def joints(s, mix): return {b: J[b] + sum(v * s.shapes[k]["j"][i] for k, v in mix.items()) for i, b in enumerate(BONES)}

@@ -39,7 +39,7 @@ class Hair:
         top = s._v(B.at_ph(0, 0.0) + V3(0, lift * 1.1, 0), B, 0)
         for i in range(n): u = (a, b) if i % 2 else (b, a); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .06), (u[1], .06)])
         for k in range(rows):
-            for i in range(n): j = (i + 1) % n; u = (a, b) if i % 2 else (b, a); v = lambda q: .06 + .66 * q / (rows - 1) if q < rows else .985; s.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone * (.8 if k == rows - 1 else 1), reg="under"); s.uv.append([(u[0], v(k)), (u[1], v(k)), (u[1], v(k + 1)), (u[0], v(k + 1))])
+            for i in range(n): j = (i + 1) % n; u = (a, b) if i % 2 else (b, a); v = lambda q: .06 + .66 * q / (rows - 1) if q < rows else .985; ve = lambda t: .985 - .22 * smooth(1.16, 1.24, abs(wrap(t))) * smooth(2.25, 2.0, abs(wrap(t))); s.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone * (.8 if k == rows - 1 else 1), reg="under"); s.uv.append([(u[0], v(k)), (u[1], v(k)), (u[1], v(k + 1) if k < rows - 1 else ve(T[j])), (u[0], v(k + 1) if k < rows - 1 else ve(T[i]))])
     def _v(s, p, B, t=None, n=None):
         k = .72 * smooth(.02, -.38, p[1] - CHIN); s.N.append(unit(p - B.SC) if n is None else n); return s.m.vert(p, W(head=1 - k, neck=k * .45, chest=k * .55))      # what lies on the shoulders stays there when the head turns
     AX = -.01   # hanging hair is measured from an upright line through the neck
@@ -112,7 +112,7 @@ class Hair:
         """Levels 2 and 3: one closed shape drawn over all cards of level 0. Columns run from the crown down to where the hair ends."""
         up_ = {i for f, a in zip(s.m.f, s.m.a) if a[2] == "updo" for i in f}; X = np.array([p for i, p in enumerate(s.m.v) if i not in up_]); SC, B = s.B.SC, s.B; nt, K, H = ((20, 5, 4), (12, 3, 2))[q - 2]; D = X - SC; R = np.linalg.norm(D, axis=1); U = D / R[:, None]; ph = np.arccos(np.clip(U[:, 1], -1, 1)); hz = np.hypot(X[:, 0], X[:, 2] - s.AX); ta = np.arctan2(X[:, 0], X[:, 2] - s.AX); th = np.arctan2(D[:, 0], D[:, 2]); win = pi / nt * 1.15; m = Mesh(); C = []
         def polar(t, p):
-            d = V3(math.sin(p) * math.sin(t), math.cos(p), math.sin(p) * math.cos(t)); c = U @ d; k = c > math.cos(.24 if q == 2 else .34); return max(np.percentile(R[k], 88) if k.sum() > 2 else 0, B.radius(t, min(p, 2.8)) + .014), d
+            d = V3(math.sin(p) * math.sin(t), math.cos(p), math.sin(p) * math.cos(t)); c = U @ d; k = c > math.cos(.24 if q == 2 else .34); return max(np.percentile(R[k], 88) if k.sum() > 2 else 0, B.radius(t, min(p, 2.8)) + (.020 if q == 2 else .045)), d
         for i in range(nt):
             t = -pi + 2 * pi * i / nt; kt = np.abs((ta - t + pi) % (2 * pi) - pi) < win; low = np.percentile(X[kt, 1], 4) if kt.sum() > 3 else SC[1]; kp = (np.abs((th - t + pi) % (2 * pi) - pi) < win) & (ph > .3); end = np.percentile(ph[kp], 97) if kp.sum() > 3 else .8; col = []
             if low > SC[1] - .28:      # short here: down to the hairline, where it meets the skin
