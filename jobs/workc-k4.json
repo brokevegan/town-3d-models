@@ -1,0 +1,16 @@
+{
+ "id": "1798048360",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check",
+  "fish,read,write,phone,drink,eat",
+  "who=woman,man,kid,heavy,old,tall",
+  "n=16",
+  "then",
+  "check",
+  "sweep,eat,harvest,read,write,pet,pick_up,feed,fish,drink",
+  "who=man,kid",
+  "n=12",
+  "beard=beard:long,beard:wild,beard:braided,neck:scarf"
+ ]
+}
