@@ -1,0 +1,12 @@
+{
+ "id": "1798045819",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-d1",
+  "jacket:bomber,jacket:puffer,jacket:fleece,jacket:labcoat,jacket:puffervest,jacket:smock",
+  "views=woman/20/idle@0,man/325/idle@0,child/200/idle@0",
+  "near=torso",
+  "px=1.2"
+ ]
+}
