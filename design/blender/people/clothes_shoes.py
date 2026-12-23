@@ -74,9 +74,7 @@ class Shoe:
         if FAR[0]: b = m.ring([p + x * lip * 1.5 - V3(0, .012, 0) for p, x in zip(P, d)], None); m.bridge(ring_, b, slot=slot, reg=reg, tone=.6); return
         if reg == "legL": ring_ = m.ring(P, None)      # points of its own: the outer side then ends with level normals. (Tilted up, figure.js would take the skin just above the shaft for skin that comes through it, and dent it)
         a = m.ring([p + V3(0, up_, 0) + x * lip * .4 for p, x in zip(P, d)], None); b = m.ring([p + x * lip for p, x in zip(P, d)], None); e = m.ring([p + x * lip * 1.15 - V3(0, deep, 0) for p, x in zip(P, d)], None)
-        m.bridge(ring_, a, slot=slot, reg=reg); m.bridge(a, b, slot=slot, reg=reg, tone=.92)
-        if reg != "legL": m.bridge(b, e, slot=inside, reg=reg, tone=dark); return
-        for i in range(len(b)): j = (i + 1) % len(b); m.face(m.ring([m.v[k] for k in (b[i], b[j], e[j], e[i])], None), slot=inside, reg=reg, tone=dark)      # (each piece of the lining has its own points: figure.js counts points to decide whether a shaft goes under the trouser leg)
+        m.bridge(ring_, a, slot=slot, reg=reg); m.bridge(a, b, slot=slot, reg=reg, tone=.92); m.bridge(b, e, slot=inside, reg=reg, tone=dark)
     def plate(s, rings, slot="sole", tone=1.0, shape=None, cap=.7, top=None):
         """The sole: rings (height, how far out[, slot, tone]) from below to above. shape(th, k): extra offset (tread). top: slot of a closed upper side."""
         if FAR[0] and not callable(rings[0][0]): a, r = rings[1], rings[2:]; rings = [(0, *a[1:])] + ([a] if len(a) > 2 else []) + (r[1:] if r[0][:2] == a[:2] else r)      # from afar without the bevel below
@@ -183,8 +181,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide = {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
         lg = leggings_at(B)
-        for i, d, *_ in K: p = m.v[i]; l = float(np.dot(p - V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])), d)); h = lg.ray_cast(Vector(p + d * (1 - l)), Vector(-d), 1.0); wide[i] = _[0] - l + 1 - h[3] if h[0] is not None else .02
-        print("  leggings stand off", np.round(np.percentile(list(wide.values()), [5, 50, 90, 98]), 3))
+        for i, d, *_ in K: p = m.v[i]; l = float(np.dot(p - V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])), d)); h = lg.ray_cast(Vector(p + d * (1 - l)), Vector(-d), 1.0); w = _[0] - l + 1 - h[3] if h[0] is not None else 1; wide[i] = w if w < .06 else .016
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
             for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
