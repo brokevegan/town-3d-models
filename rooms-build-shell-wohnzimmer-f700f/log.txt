@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/build.py", line 39, in <module>
+    import rkit, kit, layers, layout
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/rkit.py", line 13, in <module>
+    import layers, layout, kit
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/layers.py", line 27
+    ("stonewall", 1.0, dict(bump=2))), ("ashlar", 1.0, dict(bump=1.6))), ("paving", 1.0, dict(bump=1.6))), ("bark", .55, dict(bump=2))), ("grass", .75, dict(bump=1.6))), ("soil", 1.0, dict(bump=1.6))), ("gravel", .55, dict(bump=2))),
+                                    ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' on line 25
+
+Error: script failed, file: 'design/blender/rooms/build.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
