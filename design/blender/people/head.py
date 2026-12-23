@@ -18,9 +18,9 @@ NOSES = {
     "broad": {"nose/nose-scale-horiz-incr": .50, "nose/nose-flaring-incr": .45}, "wide": {"nose/nose-width1-incr": .45, "nose/nose-width2-incr": .50, "nose/nose-width3-incr": .50}, "point": {"nose/nose-point-width-decr": .60, "nose/nose-scale-depth-incr": .40}, "small": {"nose/nose-scale-vert-decr": .40, "nose/nose-scale-horiz-decr": .35, "nose/nose-scale-depth-decr": .30},
     "bump": {"nose/nose-hump-incr": .60}, "bulb": {"nose/nose-point-width-incr": .85, "nose/nose-volume-incr": .50}}
 EYES = {
-    "round": {"eyes/l-eye-height2-incr": .55, "eyes/l-eye-height1-incr": .30}, "almond": {}, "big": {"eyes/l-eye-scale-incr": .55}, "droopy": {"eyes/l-eye-corner2-down": .65, "eyes/l-eye-eyefold-angle-down": .50}, "upturned": {"eyes/l-eye-corner2-up": .65}, "sleepy": {"eyes/l-eye-height2-decr": .45, "eyes/l-eye-eyefold-down": .45}, "narrow": {"eyes/l-eye-height2-decr": .60, "eyes/l-eye-height1-decr": .35, "eyes/l-eye-height3-decr": .35},
-    "monolid": {"eyes/l-eye-epicanthus-in": .60, "eyes/l-eye-eyefold-down": .80, "eyes/l-eye-height2-decr": .30}, "hooded": {"eyes/l-eye-eyefold-down": .85, "eyes/l-eye-eyefold-convex": .40}, "lashes": {"eyes/l-eye-corner2-up": .25, "eyes/l-eye-height3-incr": .30}, "wide": {"eyes/l-eye-trans-out": .35, "eyes/l-eye-height2-incr": .35}, "twinkle": {"eyes/l-eye-bag-incr": .35, "eyes/l-eye-height2-decr": .25},
-    "deep": {"eyes/l-eye-push1-in": .40, "eyes/l-eye-push2-in": .40, "eyebrows/eyebrows-trans-forward": .30}, "small": {"eyes/l-eye-scale-decr": .50}}
+    "round": {"eyes/l-eye-height2-incr": .28, "eyes/l-eye-height1-incr": .20, "eyes/l-eye-scale-incr": .10}, "almond": {}, "big": {"eyes/l-eye-scale-incr": .55}, "droopy": {"eyes/l-eye-corner2-down": .65, "eyes/l-eye-eyefold-angle-down": .50}, "upturned": {"eyes/l-eye-corner2-up": .65}, "sleepy": {"eyes/l-eye-height2-decr": .30, "eyes/l-eye-eyefold-down": .45}, "narrow": {"eyes/l-eye-height2-decr": .38, "eyes/l-eye-height1-decr": .25, "eyes/l-eye-height3-decr": .25},
+    "monolid": {"eyes/l-eye-epicanthus-in": .60, "eyes/l-eye-eyefold-down": .60, "eyes/l-eye-height2-decr": .08}, "hooded": {"eyes/l-eye-eyefold-down": .85, "eyes/l-eye-eyefold-convex": .40}, "lashes": {"eyes/l-eye-corner2-up": .25, "eyes/l-eye-height3-incr": .30}, "wide": {"eyes/l-eye-trans-out": .35, "eyes/l-eye-height2-incr": .15, "eyes/l-eye-scale-incr": .12}, "twinkle": {"eyes/l-eye-bag-incr": .35, "eyes/l-eye-height2-decr": .25},
+    "deep": {"eyes/l-eye-push1-in": .25, "eyes/l-eye-push2-in": .25, "eyebrows/eyebrows-trans-forward": .15}, "small": {"eyes/l-eye-scale-decr": .50}}
 MOUTHS = {
     "soft": {"smile": .10}, "small": {"mouth/mouth-scale-horiz-decr": .50}, "wide": {"mouth/mouth-scale-horiz-incr": .50}, "full": {"mouth/mouth-lowerlip-volume-incr": .40, "mouth/mouth-upperlip-volume-incr": .35, "mouth/mouth-upperlip-height-incr": .15, "mouth/mouth-lowerlip-height-incr": .12}, "thin": {"mouth/mouth-lowerlip-volume-decr": .50, "mouth/mouth-upperlip-volume-decr": .50, "mouth/mouth-upperlip-height-decr": .40, "mouth/mouth-lowerlip-height-decr": .40},
     "smirk": {"smirk": .35}, "grin": {"smile": .28, "mouth/mouth-scale-horiz-incr": .30, "mouth/mouth-dimples-in": .40}, "shy": {"mouth/mouth-scale-horiz-decr": .30, "smile": .12}, "gap": {"smile": .20}, "braces": {"smile": .18}, "bow": {"mouth/mouth-cupidsbow-incr": .70, "mouth/mouth-upperlip-volume-incr": .35, "mouth/mouth-scale-horiz-decr": .25}, "gruff": {"mouth/mouth-angles-down": .45, "mouth/mouth-laugh-lines-in": .40}}
@@ -75,7 +75,13 @@ class Net:
             for r in range(2, len(BA)):
                 for i in range(BS): s.faces.append(((g(r, i), g(r, i + 1), g(r - 1, i + 1), g(r - 1, i)), "eye"))
             base += len(ids)
-        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.X0 = s.with_balls(P); s._features()
+        s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.own = 0; s.X0 = s.with_balls(P); s._features(); s.own = s._lips()[:len(s.src)]; s.X0 = s.with_balls(P); s._features()
+    def _lips(s):
+        """What we change on everybody's mouth: closed lips that touch, and soft corners without a bulge."""
+        X = s.X0; D = np.zeros_like(X); y, w = s.mouth_y, np.abs(s.lip_edge[:, 0]).max(); on = np.zeros(s.n); on[s.lipv] = 1; on[sorted(s.inner)] = 1; h = X[:, 1] - y; u = np.abs(X[:, 0]) / w; g = max(0, float(s.lip_line[7, 1] - s.lip_line[21, 1])) / 2 + .0008
+        D[:, 1] = -np.sign(h) * np.minimum(np.abs(h), g) * np.exp(-(np.maximum(0, np.abs(h) - g) / .022) ** 2) * on * np.clip((1.05 - u) / .35, 0, 1); c = [i for i in s.nb if i not in s.inner and .74 < u[i] < 1.30 and abs(h[i]) < .034 and X[i, 2] > .2]; Q = X + D
+        for _ in range(5): A = np.array([Q[sorted(j for j in s.nb[i] if j not in s.inner)].mean(axis=0) for i in c]); k = np.exp(-((u[c] - 1) / .20) ** 2 - (h[c] / .022) ** 2)[:, None] * .55; Q[c] += (A - Q[c]) * k
+        return Q - X
     def ball(s, k, P):
         """Our eyeball where the base's eye helper is, for people points P (body units) -> head units."""
         E = P[s.eye_src[k]]; c = (E.max(axis=0) + E.min(axis=0)) / 2; r = np.ptp(E, axis=0).mean() / 2 / HEAD_K; c = (c - O) / HEAD_K; o = []
@@ -83,7 +89,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - .038; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K + s.own; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - .038; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         own = {k: w for k, w in tweak.items() if k in ("smile", "smirk")}
