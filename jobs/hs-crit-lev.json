@@ -1,8 +1,8 @@
 {
- "id": "1798044383",
+ "id": "1798044849",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "out=cl",
+  "out=cm",
   "page=60",
   "see=levels",
   "cols=12",
