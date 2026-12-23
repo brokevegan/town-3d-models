@@ -614,3 +614,7 @@ if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
     print("time", round(time.time() - t0, 1))
+    if a[0] == "probe":
+        ln = edge(.722, .640, .565); ro = rim_off(.014, .036); S = Seat(B, ln, ro); T = round_(26); m = Mesh(); turn(m, S, T, [(1, 0, 0), (1, .11, 0), (.915, .24, 0)], reg="side"); n0 = [p.copy() for p in m.v]; B.lift(m, .030, ("head",)); inner = m.copy(); tr = inner.bvh()
+        for i in range(0, 14):
+            t = T[i]; print(round(t, 2), "on", np.round(S.on(t), 3), "up", round(float(np.dot(S.on(t) - S.o, S.U)), 3), "lift", [round(float(np.linalg.norm(m.v[i + 26 * k] - n0[i + 26 * k])), 3) for k in range(3)], "v0", np.round(m.v[i], 3), "v1", np.round(m.v[i + 26], 3), "rib", [np.round(on_crown(S, tr, t, h, .009)[0], 3) for h in (-.004, .088)])
