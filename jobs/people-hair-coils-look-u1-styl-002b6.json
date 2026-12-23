@@ -1,0 +1,16 @@
+{
+ "id": "1798045236",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "u1",
+  "style:side+hairAcc:earmuffs+necklace:chain,style:puffs+necklace:beads,style:locs+necklace:locket",
+  "from=hair_short,clothes_tops",
+  "top=tee",
+  "who=child",
+  "turn=0,60,180",
+  "q=0,1,3",
+  "w=260",
+  "near=bust"
+ ]
+}
