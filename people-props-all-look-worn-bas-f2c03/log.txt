@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py", line 1434, in <module>
+    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check"}[x])(a[1:])
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py", line 1357, in look
+    opt, ids = _args(a); q, cols, per, px = int(opt.get("l", 1)), int(opt.get("cols", 6)), int(opt.get("per", 36)), int(opt.get("px", 250)); turn = float(opt.get("turn", 28)); up = float(opt.get("up", 22)); ce, se = math.cos(math.radians(up)), math.sin(math.radians(up)); jobs = []
+                                                                                                                                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: '-35,150'
+
+Error: script failed, file: 'design/blender/people/props_all.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
