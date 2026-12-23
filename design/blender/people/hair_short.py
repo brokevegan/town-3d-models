@@ -33,22 +33,22 @@ def fat(H, s=(1, 1.42, 1.8, 2.5)): return s[H.q]
 def drc(t, ph): return V3(math.sin(ph) * math.sin(t), math.cos(ph), math.sin(ph) * math.cos(t))
 
 # ---------- the volume ----------
-def shell(H, line, lift, round_=.42, tone=.74, body=None, kind="straight", n=None, rows=None, edge=.965, us=.5, slot_v=(.10, .62), thin=0):
+def shell(H, line, lift, round_=.42, tone=.74, body=None, kind="straight", n=None, rows=None, edge=.965, us=.5, slot_v=(.10, .62), thin=0, jag=0.0):
     """The closed volume: lift(t, ph) or a number = how far it stands off the skin; round_ (number or f(t)): within which angle it comes down to the hairline.
-    thin: so many of the lowest rows are drawn with single hairs only, so that the skin shows through (clipped sides)."""
+    thin: so many of the lowest rows are drawn with single hairs only, so that the skin shows through (clipped sides). jag: how uneven the edge is."""
     B, q = H.B, H.q; f = lift if callable(lift) else (lambda t, ph: lift); A = [2 * pi * i / 120 for i in range(121)]; up_ = LEAST[q]; rn = round_ if callable(round_) else (lambda t: round_)
     def find(t, y):
         for ph in np.linspace(.2, pi * .91, 110):
             if B.SC[1] + math.cos(ph) * B.radius(t, ph) <= CHIN + y * CROWN: return ph
         return pi * .80
-    E = np.array([find(t, line(t) if q < 2 or not 1.2 < abs(wrap(t)) < 2.1 or H.meta.get('noears') else max(line(t), line(1.45))) for t in A]); Eb = E if body is None else np.array([find(t, body(t)) for t in A]); e_ = lambda t: float(np.interp(t % (2 * pi), A, E)); r_ = lambda t: float(np.interp(t % (2 * pi), A, Eb))
+    E = np.array([find(t, (line(t) if q < 2 or not 1.2 < abs(wrap(t)) < 1.85 or H.meta.get('noears') else max(line(t), line(1.45))) + jag * (math.sin(9 * t + .6) + .7 * math.sin(23 * t + 2) + .6 * math.sin(41 * t))) for t in A]); Eb = E if body is None else np.array([find(t, body(t)) for t in A]); e_ = lambda t: float(np.interp(t % (2 * pi), A, E)); r_ = lambda t: float(np.interp(t % (2 * pi), A, Eb))
     H.edge_at = e_; H.vol = lambda t, ph: f(wrap(t), ph) * (lambda e: 1 - (1 - e) ** 2.4)(min(1, max(0, (r_(t) - ph) / rn(wrap(t))))) + up_ - LEAST[0]
     P = n or ((5, 7, 3, 3, 5), (3, 4, 2, 2, 3), (2, 2, 1, 1, 2), (1, 1, 1, 0, 1))[q]; K = rows or (7, 4, 4, 3)[q]; thin = thin if q < 2 else 0; Z = ((0, .84), (.84, 1.30), (1.30, 1.84), (1.84, 2.14), (2.14, pi)); T = [x for (a, b), k in zip(Z, P) for x in np.linspace(a, b, k, endpoint=False)]; ears = q > 1 and not H.meta.get("noears")
-    if ears: T = [2.04 if 1.84 <= x < 2.1 else 1.28 if 1.29 < x < 1.31 else x for x in T] if q == 2 else [0, .84, 1.28, 2.04]      # with few points: one before and one behind each ear, both above it
+    if ears: T = [0, .42, .84, 1.07, 1.28, 1.74, 2.08, 2.40, 2.78] if q == 2 else [0, .84, 1.28, 1.74, 2.10, 2.62]      # with few points: the edge passes over the ear and comes down behind it, and the nape stays round
     T = T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T)
     tone = lerp(tone, .92, (0, 0, .5, .8)[q]); u0, u1 = sheets.STRIPS[kind + "0"]; mid = (u0 + u1) / 2; ua_, ub_ = lerp(mid, u0, us), lerp(mid, u1, us); g = lambda k: 1 - (1 - k / K) ** 1.45; G = []
     for k in range(1, K + 1): G.append([H._v(B.at_ph(t, e_(t) * g(k), H.vol(t, e_(t) * g(k)) + (LEAST[0] if k < K else .003)), B, t) for t in T])
-    top = H._v(B.at_ph(0, 0.0, H.vol(0, 0) + LEAST[0]), B, 0); U = lambda i: ua_ if i % 2 else ub_; V = [lerp(*slot_v, g(k) / g(max(1, K - thin))) if k < K else edge for k in range(1, K + 1)]; w0, w1 = sheets.STRIPS["wisp0"]; WU = lambda i: lerp(w0, w1, .16 if i % 2 else .80); WV = lambda k: lerp(.42, .93, (k - (K - 1 - thin)) / (thin or 1))
+    top = H._v(B.at_ph(0, 0.0, H.vol(0, 0) + LEAST[0]), B, 0); U = lambda i: ua_ if i % 2 else ub_; V = [lerp(*slot_v, g(k) / g(max(1, K - thin))) if k < K else edge for k in range(1, K + 1)]; w0, w1 = sheets.STRIPS["short1" if "short1" in sheets.STRIPS else "short0"]; WU = lambda i: lerp(w0, w1, .14 if i % 2 else .86); WV = lambda k: lerp(.60, .985, (k - (K - 1 - thin)) / (thin or 1))
     for i in range(n): H.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); H.uv.append([(U(i), slot_v[0]), (U(i), V[0]), (U(i + 1), V[0])])
     for k in range(K - 1):
         for i in range(n):
@@ -484,6 +484,7 @@ def look(cells, path, w=330, h=360, cols=6, B=None, fov=20):
         if who not in bodies:
             mix, face, col = FOLK[who]; V = B.shaped(M0.v, M0.w, mix, face); keep = [i for i, z in enumerate(B.zone) if z in ("head", "neck") or z == "collar" and B.C[i][1] > 4.93]; me = bpy.data.meshes.new(who); me.from_pydata([X(p) for p in V], [], [list(M0.f[i]) for i in keep]); ob = bpy.data.objects.new(who, me); bpy.context.collection.objects.link(ob)
             for n, c in (("skin", col), ("suit", (.10, .16, .30)), ("eye", (.10, .07, .05))): me.materials.append(mat(who + n, c, None))
+            import bmesh; bm_ = bmesh.new(); bm_.from_mesh(me); bmesh.ops.recalc_face_normals(bm_, faces=bm_.faces); bm_.to_mesh(me); bm_.free()
             for i, p in zip(keep, me.polygons): p.use_smooth = True; p.material_index = 1 if B.zone[i] in SUIT else 2 if B.slot and all(B.slot[j] != "skin" for j in M0.f[i]) else 0
             z0 = np.mean([p[2] for p, w in zip(M0.v, M0.w) if w[BI["neck"]] > .5]); ring_ = [(5.05, .21, .21), (4.98, .34, .32), (4.87, .58, .42), (4.72, .78, .50), (4.50, .89, .56), (4.10, .97, .64), (3.40, 1.10, .80), (2.60, 1.22, .92)]; C = [V3(math.sin(2 * pi * i / 40) * a, y, z0 + math.cos(2 * pi * i / 40) * b) for y, a, b in ring_ for i in range(40)]      # a hairdresser's cape hides the body: only the head matters here
             C = B.shaped(C, [W(chest=1)] * len(C), mix); cm = bpy.data.meshes.new(who + "cape"); cm.from_pydata([X(p) for p in C], [], [[k * 40 + i, k * 40 + (i + 1) % 40, k * 40 + 40 + (i + 1) % 40, k * 40 + 40 + i] for k in range(len(ring_) - 1) for i in range(40)]); cm.materials.append(me.materials[1]); [setattr(p, "use_smooth", True) for p in cm.polygons]; co_ = bpy.data.objects.new(who + "cape", cm); bpy.context.collection.objects.link(co_); capes[who] = co_
