@@ -715,7 +715,7 @@ def ray8(k, i):
 def standing(k, x, y, w, h, z, look="win:4", kind="win", color="#E4DAC4", wood=OAK, roof="roof", back=.06):
     """A window or a door in a wall that leans back: an upright wooden case with a little roof of its own. z: the front of the wall at y."""
     zf = z + .046; t = .024; H = dict(x=x, y=y, w=w - 2 * t, h=h - t, depth=0, arch=0)
-    if k.far: k.pane(H, look, z + .02) if kind == "win" else k._flat(x, y + h / 2, w, h, z + .02, color, "planks", 0, 0, True); return
+    if k.far: k.pane(H, look, z + .055) if kind == "win" else k._flat(x, y + h / 2, w, h, z + .04, color, "planks", 0, 0, True); return
     deep = zf + back
     for s in (-1, 1): k.bar((x + s * (w / 2 - t / 2), y, zf - deep / 2), (x + s * (w / 2 - t / 2), y + h, zf - deep / 2), t, deep, wood if kind == "door" else color, "timber" if kind == "door" else "painted", (0, 0, 1), 0, 0, 9, "-z", False, True)
     slab(k, w + .07, .022, .060, "#CFC4AE", x, y - .022, zf - .014, "timber", keep=True)
@@ -930,13 +930,13 @@ def bauernhof(k):
                     k.wall(x0, x1, 0, .16, BRICK, surf="stonewall", corners=0); k.poly([(x0, .16, 0), (x1, .16, 0), (x1, .172, -.024), (x0, .172, -.024)], [(0, 0), ((x1 - x0) / .8, 0), ((x1 - x0) / .8, .03), (0, .03)], "#FFFFFF", "stonewall", (0, .9, .4), wear=.6) if not k.far else None
         # ---- the front: brick between the oak, a double gate (its right leaf is the door)
         with k.on("+z", d):
-            wand(k, -w, w, .14, H + .045, BR, [tuer(k, -.165, .035, .30, .90, "door", step=False, frame=OAK, tw=.04), k.door(.165, .035, .30, .90, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, -.51, .615, .19, .22, 7, **win), fen(k, .51, .615, .19, .22, 3, **win)], surf="brick", ground=False, corners=.008)
+            wand(k, -w, w, .14, H + .045, BR, [tuer(k, -.165, .035, .30, .90, "door", step=False, frame=OAK, tw=.04), k.door(.165, .035, .30, .90, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, -.525, .615, .17, .22, 7, **win), fen(k, .525, .615, .17, .22, 3, **win)], surf="brick", ground=False, corners=.008, reveal="#8C5B49")
             T_((0, .035), (0, .95), w=.034, t=.030); T_((-.36, .985), (.36, .985), w=.086, t=.034)
             for s in (-1, 1):
                 T_((s * .345, .06), (s * .345, H - .03), w=.060, t=.030); T_((s * .655, .17), (s * .655, H - .03), w=.054, t=.020); T_((s * .37, .195), (s * .66, .195), w=.050, t=.022); T_((s * .37, .560), (s * .64, .560), w=.044); T_((s * .37, .880), (s * .64, .880), w=.040)
                 T_((s * .64, .225), (s * .385, .535), w=.038, t=.015); T_((s * .375, .75) if False else (s * .395, .58), (s * .395, .87), w=.026); T_((s * .625, .58), (s * .625, .87), w=.026)
             for i in range(9 if k.near else 5 if not k.far else 0): x = -w + .05 + (W - .10) * i / (8 if k.near else 4); k.bar((x, H + .010, -.02), (x, H + .010, J + .028), .052, .060, OAK2, "timber", (0, 1, 0), .004 if k.near else 0, 0, 9, "-z", "flat" if k.near else True, True)     # the ends of the beams carry the gable
-            k.walllamp(.43, .80 + .02, .95); k.anchor("light", 0, 1.0, .1)
+            k.walllamp(.398, .83, .90); k.anchor("light", 0, 1.0, .1)
         # ---- the gable: boards, the hay loft, the name
         hw, cut = w + .0, .26
         def rake(x): return min(H + rise * (1 - abs(x) / hw), H + rise * (1 - cut) + .05) - .010
@@ -949,12 +949,12 @@ def bauernhof(k):
         # ---- the sides and the back
         for face, s in (("+x", 1), ("-x", -1)):
             with k.on(face, w), (nullcontext() if s > 0 else low(k)):
-                wand(k, -d, d, .14, H, BR, [fen(k, q, .66, .23, .16, 1 if q > .2 else "dark", **stall) for q in (-.35, .015, .365)] if s > 0 else [fen(k, q, .66, .24, .16, "dark", **stall) for q in (-.27, .27)], surf="brick", ground=False, corners=.008)
+                wand(k, -d, d, .14, H, BR, [fen(k, q, .66, .23, .16, 1 if q > .2 else "dark", **stall) for q in (-.35, .015, .365)] if s > 0 else [fen(k, q, .66, .24, .16, "dark", **stall) for q in (-.27, .27)], surf="brick", ground=False, corners=.008, reveal="#8C5B49")
                 T_((-d, .195), (d, .195), w=.050, t=.022); T_((-d, .560), (d, .560), w=.042); T_((-d, H - .05), (d, H - .05), w=.060, t=.022)
                 for x in (-d + .025, -.16, .19, d - .025) if s > 0 else (-d + .025, 0, d - .025): T_((x, .17), (x, H - .06), w=.050, t=.020)
                 for a, b in ((-.50, -.19), (.50, .22)) if s > 0 else ((-.50, -.10), (.50, .10)): T_((a, .225), (b, .535), w=.036, t=.015)
         with low(k), k.on("-z", d):
-            wand(k, -w, w, .14, H, BR, [tuer(k, .30, .05, .32, .74, "door", step=True), fen(k, -.36, .66, .24, .16, "dark", **stall)], surf="brick", ground=False, corners=.008); T_((-w, .195), (.10, .195), w=.050, t=.022); T_((-w, H - .02), (w, H - .02), w=.080, t=.030)
+            wand(k, -w, w, .14, H, BR, [tuer(k, .30, .05, .32, .74, "door", step=True), fen(k, -.36, .66, .24, .16, "dark", **stall)], surf="brick", ground=False, corners=.008, reveal="#8C5B49"); T_((-w, .195), (.10, .195), w=.050, t=.022); T_((-w, H - .02), (w, H - .02), w=.080, t=.030)
             for x in (-w + .025, -.10, .10, .50, w - .025): T_((x, .17), (x, H - .05), w=.050, t=.020)
             boarding(k, -w, w, H + .02, rake, "wall", (), .090, br, .011, 8, (.82, 1.10))
         dach(k, D + 2 * J, W, H, rise, "roof", ry=PI / 2, over=.10, ends=.10, cut=cut, barge=OAK2, rafters=OAK, gap=.22, sag=.036, pipes=[(D / 2 - .02, -H + .02)] if False else (), backlow=False if k.near else True)

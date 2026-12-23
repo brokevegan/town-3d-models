@@ -38,6 +38,7 @@ import numpy as np
 from mathutils.bvhtree import BVHTree
 import rkit, kit, layers, layout
 _s = importlib.util.spec_from_file_location("townbuild", os.path.join(HERE, "..", "town", "build.py")); town = importlib.util.module_from_spec(_s); _s.loader.exec_module(town)
+# parts: 0 solid, 1 cut-outs, 2 leaves, 3 clear glass, 4 cloth and leaves seen from both sides
 KIND = {"cut": 1, "leaf": 2, "glass": 3}; SHEET = {"art": layers.ART_SIZE, "cut": layers.ART_SIZE, "leaf": layout.SIZE_L}
 MAPS = [("floor", 96, 80), ("back", 72, 40), ("left", 60, 40)]   # soft shade on the floor and on the two walls
 PLANES = {"floor": [(-3, 0, 3), (3, 0, 3), (3, 0, -3), (-3, 0, -3)], "back": [(-3, -1, -1), (3, -1, -1), (3, 3, -1), (-3, 3, -1)], "left": [(-1.2, -1, 3), (-1.2, -1, -3), (-1.2, 3, -3), (-1.2, 3, 3)]}
@@ -61,11 +62,11 @@ def shade(t, polys, reach, planes=False):
     return out
 def bake(k, a):
     t0 = time.time(); polys = k.polys; inside = a["set"] == "inside"; planes = (["floor"] if not a["on"] else []) + (["back", "left"] if inside and a["walls"] else ["back"] if a["walls"] else [])
-    solid = [q for q in polys if q[7] and not q[12]]; caster = [q for q in polys if not q[12] and KIND.get(q[1], 0) == 0 and q[10] not in (12, 13)]; pl = dict(PLANES); T = tree(solid, planes)
+    solid = [q for q in polys if q[7] and not q[12] & 1]; caster = [q for q in polys if not q[12] & 1 and KIND.get(q[1], 0) == 0 and q[10] not in (12, 13)]; pl = dict(PLANES); T = tree(solid, planes)
     if a["on"]: y = a["on"]; vs = [(-3, y, 3), (3, y, 3), (3, y, -3), (-3, y, -3)]; T = tree(solid + [(0, 0, vs)], planes)
     R = town.rays(30); cache = {}; parts = {}; pal = []
     for node, surf, P, N, uv, color, ao, sol, wear, wind, fin, tone, flat in polys:
-        kind = KIND.get(surf, 0); s = pal.index(color) if color in pal else (pal.append(color), len(pal) - 1)[1]; part = parts.setdefault(kind, dict(v={}, V=[], I=[])); lay = kit.LAYERS[surf]["i"] if surf not in SHEET and surf != "glass" else 0
+        kind = KIND.get(surf, 4 if flat & 4 else 0); s = pal.index(color) if color in pal else (pal.append(color), len(pal) - 1)[1]; part = parts.setdefault(kind, dict(v={}, V=[], I=[])); lay = kit.LAYERS[surf]["i"] if surf not in SHEET and surf != "glass" else 0
         if surf in SHEET: W, H = SHEET[surf]; tc = [(u / W * 16384, v / H * 16384) for u, v in uv]
         else: m0, m1 = math.floor(min(u for u, _ in uv)), math.floor(min(v for _, v in uv)); tc = [((u - m0) * 1024, -(v - m1) * 1024) for u, v in uv]
         ids = []
@@ -75,7 +76,7 @@ def bake(k, a):
                 if key not in cache: cache[key] = max(.12, 1 - 1.05 * town.occlusion(T, p, n, a["reach"], R) ** .90) if T else 1
                 A = cache[key]
             else: A = ao if isinstance(ao, (int, float)) else ao[i]
-            vert = (tuple(round(c * Q) for c in p), tuple(round(c * 127) for c in n), (round(t[0]), round(t[1])), s, round(max(0, min(1, A)) * 63) * 4, lay + 16 * fin, q16(wind[i] if kind == 2 else wear[i]), max(0, min(255, round(tone * 16) * 8)), (1 if flat or a["flat"] else 0) + (2 if surf == "art" else 0)); j = part["v"].get(vert)
+            vert = (tuple(round(c * Q) for c in p), tuple(round(c * 127) for c in n), (round(t[0]), round(t[1])), s, round(max(0, min(1, A)) * 63) * 4, lay + 16 * fin, q16(wind[i] if kind == 2 else wear[i]), max(0, min(255, round(tone * 16) * 8)), (1 if flat & 1 or a["flat"] else 0) + (2 if surf == "art" else 0)); j = part["v"].get(vert)
             if j is None: j = part["v"][vert] = len(part["V"]); part["V"].append(vert)
             ids.append(j)
         for i in range(1, len(ids) - 1):

@@ -46,7 +46,7 @@ class Room(kit.Kit):
     def __init__(k, seed=1, inside=True): super().__init__(0, seed); k.tone = 1.0; k.flat = 0; k.inside = inside; k.lights = []
     def poly(k, pts, uv, color, surf="plaster", n=None, ao=None, two=False, wear=0, wind=None):
         if k.inside: surf = ALIAS.get(surf, surf)
-        of = k.finish; k.finish = of if of is not None else DEFAULT.get(surf, "satin"); k.moss, k.dirt = k.tone, k.flat; super().poly(pts, uv, color, surf, n, ao, two, wear, wind); k.finish = of
+        of = k.finish; k.finish = of if of is not None else DEFAULT.get(surf, "satin"); k.moss, k.dirt = k.tone, k.flat + (4 if two else 0); super().poly(pts, uv, color, surf, n, ao, False, wear, wind); k.finish = of   # two: seen from both sides (drawn by the app, costs nothing here)
     def light(k, x, y, z, power=1.0, color="#FFC98A", kind="lamp"):
         """A lamp that is on in the evening: where its light starts. power 1 = a floor lamp."""
         p = k.m.p((x, y, z)); k.lights.append(dict(p=[round(v, 3) for v in p], power=power, color=color, kind=kind))
@@ -121,7 +121,7 @@ class Room(kit.Kit):
     def cord(k, pts, r, color, surf="linen", seg=5, closed=True):
         """Piping along a seam: a thin round cord."""
         with k.having(solid=False): k.tube(list(pts) + ([pts[0], pts[1]] if closed else []), r, color, seg, surf, closed=closed, keep=True)
-    def cushion(k, w, h, d, color, x=0, y=0, z=0, surf="linen", crown=.018, r=.025, piping=True, ry=0, rx=0, rz=0, n=7, dent=0, cord=None, cr=.0042, bottom=False, sag=.5):
+    def cushion(k, w, h, d, color, x=0, y=0, z=0, surf="linen", crown=.018, r=.025, piping=True, ry=0, rx=0, rz=0, n=6, dent=0, cord=None, cr=.0042, bottom=False, sag=.5):
         """A boxed seat or back cushion: a side band between two seams, a filled top, small pulls along the seams. y is its lower side.
         rx: lean it back (a back cushion is a cushion turned with rx=1.4). dent 0..1: where somebody has just sat."""
         with k.at(x, y + h / 2, z, ry, rx, rz):
@@ -144,7 +144,7 @@ class Room(kit.Kit):
             for t in (-1, -.55, 0, .55, 1): b_ = .005 * (1 - t * t) * sag * 2; rows.append([(ctr(i, b_)[0], t * hb, ctr(i, b_)[1]) for i in range(N + 1)])
             k.sheet_(rows, color, surf, [[(L[j], q[1]) for j, q in enumerate(row)] for row in rows], angle=88)
             if piping:
-                for s in (1, -1): k.cord([(a * 1.002, s * hb - (pull[i] * .2 if s > 0 else 0), b * 1.002) for i, (a, b) in enumerate(O)], cr, cord or tone(color, .86), surf if surf != "wool" else "linen")
+                for s in (1, -1): k.cord([(a * 1.002, s * hb - (pull[i] * .2 if s > 0 else 0), b * 1.002) for i, (a, b) in enumerate(O)], cr, cord or tone(color, .86), surf if surf != "wool" else "linen", 4)
     def pillow(k, w, h, color, x=0, y=0, z=0, t=.10, surf="linen", ry=0, rx=0, rz=0, back=None, pic=None, n=9, piping=None, chop=.4, ears=.10, tassel=None, repeat=1):
         """A throw pillow standing on its lower edge at (x, y, z), seen from +z: thin at the seams, corners like ears, a few folds from the corners.
         rx < 0 leans it back. pic: a cloth picture ("karo", "stripes", "floral", "dots", "ticking", "patchwork") instead of a plain colour. chop: dent in the upper edge."""
@@ -166,7 +166,7 @@ class Room(kit.Kit):
                             with k.having(finish="cloth"): k.poly([rows[a][b] for a, b in f], uv, col, "art", [nn(a, b) for a, b in f])
                 else: k.sheet_(rows, col, surf, [[(a * w / 2, b * h / 2) for a in q] for b in q], angle=88)
             edge = [P(u, -1, 0) for u in q[:-1]] + [P(1, v, 0) for v in q[:-1]] + [P(u, 1, 0) for u in q[:0:-1]] + [P(-1, v, 0) for v in q[:0:-1]]
-            if piping is not False: k.cord(edge, .0040, piping or tone(color, .85), surf if surf in ("linen", "jersey") else "linen")
+            if piping is not False: k.cord(edge, .0040, piping or tone(color, .85), surf if surf in ("linen", "jersey") else "linen", 4)
             if tassel:
                 for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1)): p = P(u, v, 0); k.ball(.007, tassel, *p, seg=6, surf="linen"); k.tube([p, add(p, (u * .008, -.020, .004)), add(p, (u * .009, -.036, .004))], [.004, .007, .008], tassel, 6, "wool")
     def drape(k, w, d, x, y, z, color, surf="wool", ry=0, nx=26, frames=46, stiff=1.0, hem=.0035, fringe=None, pin=(), pic=None, turn=False, floor=0.0, keep=.0045, start=None, shrink=0.0):
