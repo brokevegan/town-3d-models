@@ -1,0 +1,15 @@
+{
+ "id": "1798039226",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "aa2",
+  "tee,polo,scoop,longsleeve,shirt_open,mandarin",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=0",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers"
+ ]
+}
