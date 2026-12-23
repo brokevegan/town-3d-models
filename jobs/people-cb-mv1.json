@@ -1,0 +1,16 @@
+{
+ "id": "1798048708",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "cc4",
+  "skirt,longskirt,pleated,pinafore,shorts,overalls",
+  "who=woman",
+  "turn=40,200",
+  "pose=walk@.1,walk@.35,run@.1,run@.3,run@.6,sit",
+  "near=body",
+  "q=0",
+  "with=top:longsleeve+shoes:sneakers",
+  "spp=8"
+ ]
+}
