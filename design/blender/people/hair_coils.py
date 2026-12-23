@@ -169,6 +169,7 @@ def pleats(H, q, deep=.016):
     m.a = [(a[0], round(a[1] * (1.02 if i % 2 else .90), 2), a[2]) for i, a in enumerate(m.a)]; return m, o
 Coils.pleats = pleats
 R_ = lambda r, a, b: r.uniform(a, b)
+nape = lambda t, ph: smooth(1.45, 1.95, ph) * smooth(1.7, 2.5, abs(wrap(t)))      # thin volumes are thicker here: the neck fold of heavy people came through
 
 # ---------- open curls ----------
 def lumps(H, q, line, lift, ov, amp, seed=3, radial=False, nn=(None, None, 13, 7), dark=.45, k=(26, 12)):
@@ -181,9 +182,10 @@ def mop(H, k, rad, long, thick, turn, wild=.55, stand=(.4, 1.4), kind="curly", f
     r = H.r; q = H.q
     more = [(lerp(-.92, .92, (i + R_(r, .2, .8)) / front[q]), i) for i in range(front[q])]      # the fringe
     for t, ph, x in list(H.spots(k[q], .04, 1.03)) + [(t, H.E(t) * (.74 if i % 2 else .90), .74) for t, i in more]:
-        a = abs(wrap(t)); low = smooth(.70, .98, x); side = 1.05 < a < 2.05; l = R_(r, *long) * lerp(1, .62, low) * (.75 if side and x > .7 else 1); rr = rad * R_(r, .85, 1.18) * lerp(1, .85, low); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -wild, wild)), l, (-rr * .5, rr * .6, rr * R_(r, *stand)), 6)
+        a = abs(wrap(t)); low = smooth(.70, .98, x); side = 1.05 < a < 2.05; l = R_(r, *long) * lerp(1, .62, low) * (.75 if side and x > .7 else 1); rr = rad * R_(r, .85, 1.18) * lerp(1, .85, low); l *= .74 if q and a < .6 and x > .6 else 1; P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -wild, wild)), l, (-rr * .5, rr * .6, rr * R_(r, *stand)), 6)
         if q == 0: H.curl(P, rr * .60, rr * thick, l / (turn * R_(r, .85, 1.15)), r.uniform(0, TAU), 1 if r.random() < .5 else -1, per=6, arc=3, tone=R_(r, .90, 1.10))
         else:      # level 1: fat curls, open at the back (4 triangles a step), so that enough of them cover the volume and make the outline
+            if x < .3: P = [p - unit(p - H.B.SC) * rr * .55 * min(1, k_ / 2) for k_, p in enumerate(P)]      # no handle on the crown
             n = 4; Q = spline(P, n + 1); fr = frames(Q, up=unit(Q[0] - H.B.SC)); hand = 1 if r.random() < .5 else -1; f0 = r.uniform(0, TAU); C = [Q[i] + (fr[i][2] * math.cos(f0 + hand * TAU * 1.05 * i / n) * .75 + fr[i][1] * math.sin(f0 + hand * TAU * 1.05 * i / n)) * rr * (.45 if i == 0 else .85) for i in range(n + 1)]
             H.rope(C, lambda x: rr * .74 * lerp(.8, 1, smooth(0, .25, x)) * lerp(1, .32, smooth(.5, 1, x)), n, arc=3, open_=215, kind="straight", tone=R_(r, .86, 1.14), u=(.12, .88), v=(.10, .97), cap=False)
 def springs(H, places, rad, long, wide, seg=4, turns=1.4, sink=.010, tone=(.96, 1.16), fall=.012, wild=.45):
@@ -240,7 +242,7 @@ def hightop(H, q, id):
 @coils("twists", far=lambda H, q, id: lumps(H, q, hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .095, .02, .042, seed=6, dark=.6))
 def twists(H, q, id):
     """Short two-strand twists that stand off the crown and fall to all sides."""
-    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034, n=(14, 9), kind="short", tone=.72, round_=.3, u=(.26, .74))
+    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph), n=(14, 9), kind="short", tone=.72, round_=.3, u=(.26, .74))
     for t, ph, x in H.spots(54 if q == 0 else 34, 0, .97, .3):
         a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x) * lerp(.5, 1, smooth(0, .35, x)); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.35, .35)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
         if x > .85 and 1.15 < a < 2.0: l *= .75
@@ -310,7 +312,7 @@ def rows_far(H, q):
 @coils("puffs", far=lambda H, q, id: puffs(H, q, id))
 def puffs(H, q, id):
     """Hair brushed smooth to both sides of a parting and tied into two round puffs of coils high at the back of the head."""
-    r = H.r; far_ = q > 1; H.q = min(q, 1); ln = hairline(burn=.44, ear=.64, back=.12); B = H.B; H.shell(ln, lambda t, ph: (.026, .036, .046, .085)[q], n=(14, (10, 8, 5)[max(0, q - 1)]), kind="short", tone=.84, slit=None if far_ else (.012, -.92), u=(.26, .74), reg="under" if not far_ else ""); H.ao = .11
+    r = H.r; far_ = q > 1; H.q = min(q, 1); ln = hairline(burn=.44, ear=.64, back=.12); B = H.B; H.shell(ln, lambda t, ph: (.026, .036, .046, .085)[q] + .026 * nape(t, ph), n=(14, (10, 8, 5)[max(0, q - 1)]), kind="short", tone=.84, slit=None if far_ else (.012, -.92), u=(.26, .74), reg="under" if not far_ else ""); H.ao = .11
     for sd in (1, -1):
         d = unit(V3(sd * .66, .74, -.10)); t, ph = math.atan2(d[0], d[2]), math.acos(d[1]); root = B.at_ph(t, ph, .03); ax = unit(d * V3(1, 1.0, 1) + V3(0, .12, -.10)); c = root + ax * .165; b1, b2 = H.lobes(18, 11 + sd, .6), H.lobes(90, 13 + sd, .7); at = H.pom(c, ax, .205, (15, 8, 6, 4)[q:q + 1] or (4,), bump=lambda e: .13 * b1(e) + (.055 * b2(e) if q == 0 else 0), tone=.94, tile=.04, flat=.90, end=(2.75, 2.75, 2.5, 2.15)[q])
         if not far_:
