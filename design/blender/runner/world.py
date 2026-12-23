@@ -60,7 +60,7 @@ def make(name, o, lod):
         if not lo <= o["level"] <= hi or node.startswith("uhr"): continue
         b = len(P)
         for v in p["V"]:
-            pos, n, uv, s, ao, lay, di, mo, we = v; nm, _, f = pal[s].partition("*"); f = float(f or 1); c = [x * f for x in lin(cols.get(nm, "#FFFFFF") if nm[0] != "#" else nm)]; L = lay & 31; nl = NAMES[L]
+            pos, n, uv, s, ao, lay, di, mo, we = v; nm, _, f = pal[s].partition("*"); f = math.prod(float(x) for x in f.split("*") if x); c = [x * f for x in lin(cols.get(nm, "#FFFFFF") if nm[0] != "#" else nm)]; L = lay & 31; nl = NAMES[L]
             if kind == 0 and LAYERS[nl].get("tint"): c = [x / m for x, m in zip(c, MEAN[nl])]
             if kind == 1: u, w = uv[0] / 16, uv[1] / 16; uv = (round(u * 1.5 * 8), round((1536 + (w - 896) * 1.5) * 8)); lay = 0    # the cut-out pictures sit on the leaf sheet (see sheets.py)
             P.append([q / 7000 * UNIT for q in pos]); N.append(n); UV.append(uv); C.append([min(255, round(math.sqrt(max(0, x) / 2.5) * 255)) for x in c]); AO.append(ao); LK.append((lay if kind == 0 else 0, di, mo, we)); SL.append(SLOTS.get(nm, 0)); KIND.append(1 if kind else 0)
