@@ -1,0 +1,17 @@
+{
+ "id": "1798014155",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "karotte",
+  "kohlroulade",
+  "brezel",
+  "kaesespaetzle",
+  "l=1",
+  "cols=4",
+  "px=300",
+  "up=30",
+  "turn=-30",
+  "out=critic-7"
+ ]
+}
