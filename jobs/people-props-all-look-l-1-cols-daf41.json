@@ -1,0 +1,14 @@
+{
+ "id": "1798010394",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "l=1",
+  "cols=15",
+  "px=150",
+  "per=150",
+  "back=1",
+  "turn=205",
+  "out=props-back"
+ ]
+}
