@@ -1,0 +1,12 @@
+{
+ "id": "1798014037",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "b",
+  "boxbraids,locs,longlocs,cornrows,twists",
+  "who=woman,child",
+  "turn=20,150",
+  "w=300"
+ ]
+}
