@@ -230,7 +230,7 @@ def idle_dreamy(t):
     o["armL"] = arm_goal(held(o, "L", (.10, 3.52, -.66), (-.80, -.62, .0), (.15, -.20, 1), pole=(1, .1, -.7), curl=(.45, .5, .3), clav=(-.08 + .015 * br, -.16))); o["armR"] = arm_goal(held(o, "R", (.16, 3.58, -.74), (-.80, -.55, .06), (.10, -.15, 1), pole=(1, .1, -.7), curl=(.40, .45, .3), clav=(-.08 + .015 * br, -.16))); return o
 
 # ====================================================================== greeting ======================================================================
-FIST, FLAT, SOFTH, ONE = (1.28, .62, .90), (.02, .05, .02), (.14, .20, .12), (.03, .05)      # finger bends: closed, flat, loose; ONE: the index finger alone
+FIST, FLAT, SOFTH, ONE = (1.28, .62, .60), (.02, .05, .02), (.14, .20, .12), (.03, .05)      # finger bends: closed, flat, loose; ONE: the index finger alone
 UP_OUT, UP_IN = arm((1.46, 5.66, .30), (.6, -1, -.15), (.70, 1, .05), (.12, .05, -1), curl=(.06, .08, .05), clav=(0, 0)), arm((1.00, 5.98, .34), (.8, -1, -.15), (-.34, 1, .08), (-.06, .08, -1), curl=(.12, .14, .10), clav=(0, 0))
 act("wave", 2.3, (.14, dict(hips=(.085, .05, .0), chest=(.03, -.10, -.06), head=(.02, -.04, -.04), armR=hung(-.05, .20, .45))),
     (.44, dict(hips=(.10, .0, .02), hipsR=(-.03, .02, .07), spine=(.0, -.02, .03), chest=(-.06, .06, .08), head=(-.06, -.05, -.12), armR=UP_OUT, armL=hung(-.08, .13, .24))), (.67, dict(armR=UP_IN, head=(-.05, -.03, -.09))), (.90, dict(armR=UP_OUT, head=(-.07, -.06, -.13), chest=HOLD, spine=HOLD, hips=HOLD, hipsR=HOLD)),
