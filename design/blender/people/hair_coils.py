@@ -377,6 +377,14 @@ def strands(n=1024):
             for o in range(-6, 7):
                 X = np.floor(x).astype(int) + o; k = ok & (X >= int(a * n)) & (X < int(b * n)); q = (X + .5 - x) / np.maximum(wd_, .25); cov = np.clip((1 - np.abs(q)) * wd_, 0, 1) * k; Xc = np.clip(X, 0, n - 1); s_ = np.sqrt(np.clip(1 - q * q, 0, 1)); tone[Y, Xc] = tone[Y, Xc] * (1 - cov) + cov * t * (.62 + .38 * s_); op[Y, Xc] = np.maximum(op[Y, Xc], cov)
     return tone, op
+def pressed(B, P, L):
+    """Hair under a hat, as press() in figure.js: no point lies further out than the hat's inside. L: the hat's meta["limit"]."""
+    out = []
+    for p in P:
+        d = np.array(p) - B.SC; R = float(np.linalg.norm(d)) or 1e-6; ph = math.acos(max(-1, min(1, d[1] / R)))
+        if ph > L["max"]: out.append(np.array(p)); continue
+        a = (math.atan2(d[0], d[2]) / TAU + 1) % 1 * L["t"]; b = min(ph / L["max"] * (L["p"] - 1), L["p"] - 1.001); i, j = int(a) % L["t"], int(b); u, v = a - int(a), b - j; k = (i + 1) % L["t"]; r = lambda y, x: L["r"][y * L["t"] + x]; m = lerp(lerp(r(j, i), r(j, k), u), lerp(r(j + 1, i), r(j + 1, k), u), v); out.append(np.array(p) if R <= m else B.SC + d * (m - .012 * (1 - m / R)) / R)
+    return np.array(out)
 def look(B, name, want, opt):
     import bpy, importlib; from mathutils import Matrix; ALL = {}
     for f in sorted(os.listdir(HERE)):
@@ -417,7 +425,11 @@ def look(B, name, want, opt):
                 skin, hc, face = LOOKS[w]; hc = "#" + opt["hair"] if "hair" in opt else hc; mix = WHO[w]; cols = {**PAL, "skin": skin, "hair": hc}; ps = row.split("+") + ["top:" + opt.get("top", "shirt")]; noears = any(part_(n, q)[1].get("meta", {}).get("noears") for n in ps); hide = {z for n in ps for z in part_(n, q)[1].get("meta", {}).get("hide", ())}; b = B.as_mesh([z for z in ZONES if z not in hide]); zn = [z for z in B.zone if z not in hide]; rg = [r for r, z in zip(B.reg, B.zone) if z not in hide]
                 b.a = [("bottom" if z[:5] in ("thigh", "shinA") or z == "hips" else "top", 1, r) if z in ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "thighA", "thighB") else ("eye" if B.slot[f[0]] == "eye" and np.linalg.norm(np.array(B.V[list(f)].mean(axis=0))[:2] - (math.copysign(.126, B.V[f[0]][0]), 5.59)) > .030 else "black" if B.slot[f[0]] == "eye" else "skin", 1.0, r) for f, z, r in zip(b.f, zn, rg)]
                 b.f, b.a = zip(*[(f, a) for f, a in zip(b.f, b.a) if a[2] != "ear" or (not noears and B.near(B.V[list(f)].mean(axis=0), ("head",))[2] > .006)]); V_ = lambda P, Wt: B.shaped(P, Wt, mix, face); obs = [draw(V_(b.v, b.w), b, cols, {}, False)]
-                for n in ps: m, kw = part_(n, q); obs.append(draw(V_(np.array(m.v), m.w), m, cols, kw, bool(kw.get("meta", {}).get("card")) and q < 2))
+                lim = next((l for l in (part_(n, q)[1].get("meta", {}).get("limit") for n in ps if n[:4] == "hat:") if l), None)
+                for n in ps:
+                    m, kw = part_(n, q); P_ = np.array(m.v)
+                    if lim and n[:6] == "style:": P_ = pressed(B, P_, lim); keep = [i for i, a in enumerate(m.a) if a[2] != "updo"]; m2 = Mesh(); m2.v, m2.w, m2.f, m2.a = m.v, m.w, [m.f[i] for i in keep], [m.a[i] for i in keep]; m = m2; kw = dict(kw, corner=[kw["corner"][i] for i in keep]) if kw.get("corner") else kw
+                    obs.append(draw(V_(P_, m.w), m, cols, kw, bool(kw.get("meta", {}).get("card")) and q < 2))
                 hd = V_(np.array([B.SC]), [W(head=1)])[0]; tgt, wide = {"head": (hd + V3(0, float(opt.get("lift", .02)), 0), 1.55), "bust": (hd + V3(0, -.22 + float(opt.get("lift", 0)), 0), 2.2), "far": (V3(0, hd[1] * .55, 0), hd[1] * 1.3), "neck": (V3(0, up(4.75) + float(opt.get("lift", 0)), .05), 1.1), "ear": (hd + V3(.40, -.17, 0), .62)}[near]; wide *= float(opt.get("zoom", 1)); dist = 6.0; cam.angle = 2 * math.atan(wide / 2 / dist * max(W_ / H_, 1))
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(up_); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); ro = (r if abs(tr) > 100 else 0); so.rotation_euler = (math.radians(48), 0, math.radians(38) + ro); L_ = V3(math.sin(math.radians(48)) * math.sin(math.radians(38) + ro), -math.sin(math.radians(48)) * math.cos(math.radians(38) + ro), math.cos(math.radians(48))); [setattr(n_.inputs[1], 'default_value', tuple(L_)) for n_ in suns]
