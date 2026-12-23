@@ -1,0 +1,54 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:411: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*lin("#a9bccb"), 1); bg.inputs[1].default_value = .85; sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.2; sun.angle = .06; so = bpy.data.objects.new("s", sun); so.rotation_euler = (math.radians(50), 0, math.radians(38)); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:415: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = k[1]; bs.inputs["Metallic"].default_value = k[2]; bs.inputs["Specular IOR Level"].default_value = .15 if k[0] else .5
+body 16.5
+GAP style:curly level 0 heavy: 4 of 14040 in the skin, worst [(0.003, -125, 136), (0.003, -125, 136), (0.003, 125, 136), (0.003, 125, 136)] by angle down {130: 4}
+00:25.666  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:25.976  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:curly level 0 tall: 28 of 14040 in the skin, worst [(0.002, -79, 85), (0.002, -79, 85), (0.002, -79, 85), (0.002, -77, 85)] by angle down {80: 24, 130: 4}
+00:28.817  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:29.105  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:curly level 0 child: 8 of 14040 in the skin, worst [(0.002, -110, 113), (0.002, 110, 113), (0.003, -111, 113), (0.003, -111, 114)] by angle down {110: 8}
+00:31.939  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:32.238  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:curly level 1 heavy: 49 of 3510 in the skin, worst [(-0.011, -125, 134), (-0.011, 125, 134), (-0.007, -129, 139), (-0.007, 129, 139)] by angle down {30: 5, 40: 5, 50: 3, 60: 5, 70: 10, 110: 2, 120: 2, 130: 12, 140: 5}
+00:36.971  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:37.240  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:curly level 1 tall: 54 of 3510 in the skin, worst [(-0.008, -124, 134), (-0.008, 124, 134), (-0.005, -155, 66), (-0.005, -155, 66)] by angle down {20: 3, 30: 3, 60: 5, 70: 8, 80: 12, 100: 2, 110: 6, 120: 2, 130: 11, 140: 2}
+00:38.980  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:39.242  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:curly level 1 child: 51 of 3510 in the skin, worst [(-0.01, -151, 67), (-0.01, -151, 67), (-0.005, -159, 67), (-0.004, -107, 108)] by angle down {20: 2, 30: 3, 50: 1, 60: 16, 70: 11, 80: 4, 100: 6, 110: 6, 130: 2}
+00:41.031  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:41.301  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:curly level 0: 3408 triangles, 3423 points, 55.6 kB
+style:curly level 1: 1088 triangles, 1198 points, 20.7 kB
+hat:cap level 0: 876 triangles, 756 points, 14.4 kB
+hat:cap level 1: 320 triangles, 241 points, 5.3 kB
+GAP style:twists level 0 heavy: 24 of 9720 in the skin, worst [(0.001, -18, 70), (0.002, -19, 70), (0.002, -18, 68), (0.002, -16, 70)] by angle down {60: 9, 70: 15}
+00:45.519  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:45.830  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:twists level 0 tall: 52 of 9720 in the skin, worst [(0.001, -16, 70), (0.002, -78, 84), (0.002, -78, 84), (0.002, -78, 84)] by angle down {60: 8, 70: 19, 80: 24, 100: 1}
+00:48.417  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:48.711  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:twists level 0 child: 45 of 9720 in the skin, worst [(0.001, -111, 113), (0.001, -18, 67), (0.001, 111, 113), (0.002, -20, 67)] by angle down {60: 41, 100: 2, 110: 2}
+00:51.306  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:51.607  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:twists level 1 heavy: 98 of 3630 in the skin, worst [(-0.006, 132, 130), (-0.005, 128, 134), (-0.004, -19, 70), (-0.004, -16, 70)] by angle down {60: 44, 70: 39, 80: 5, 120: 1, 130: 9}
+00:53.617  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:53.892  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:twists level 1 tall: 106 of 3630 in the skin, worst [(-0.004, -15, 71), (-0.003, -17, 70), (-0.003, -13, 71), (-0.003, 15, 71)] by angle down {60: 40, 70: 40, 80: 15, 90: 4, 130: 7}
+00:55.552  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:55.814  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+GAP style:twists level 1 child: 142 of 3630 in the skin, worst [(-0.005, -144, 81), (-0.005, -144, 81), (-0.005, 58, 83), (-0.005, 58, 83)] by angle down {60: 97, 70: 15, 80: 10, 90: 12, 110: 6, 130: 2}
+00:57.498  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:57.768  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:twists level 0: 4372 triangles, 2727 points, 44.8 kB
+style:twists level 1: 994 triangles, 849 points, 15.2 kB
+hat:beanie level 0: 864 triangles, 497 points, 12.1 kB
+hat:beanie level 1: 374 triangles, 232 points, 5.7 kB
+picture coils-g2 (484, 2640, 4)
+time 55.2
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
