@@ -92,9 +92,9 @@ class Coils(Hair):
         return I, P
     def spots(s, k, lo=0.0, hi=1.0, wild=.12):
         """k places spread evenly over the hair: (direction t, angle ph, place 0 crown … 1 hairline)."""
-        M = 1500; f = lambda i, m: (i * 2.399963, math.acos(1 - (i + .5) * 2 / m)); share = sum(lo <= f(i, M)[1] / s.E(f(i, M)[0]) <= hi for i in range(M)) / M; m = max(1, int(round(k / max(share, .01)))); w = 3.5 / math.sqrt(m) * wild
+        M = 1500; f = lambda i, m: (i * 2.399963, math.acos(1 - (i + .5) * 2 / m)); e = lambda t: s.E(t) + s.ov(t); share = sum(lo <= f(i, M)[1] / e(f(i, M)[0]) <= hi for i in range(M)) / M; m = max(1, int(round(k / max(share, .01)))); w = 3.5 / math.sqrt(m) * wild
         for i in range(m):
-            t, ph = f(i, m); ph = abs(ph + s.r.uniform(-w, w)); t += s.r.uniform(-w, w) / max(.25, math.sin(ph)); x = ph / s.E(t)
+            t, ph = f(i, m); ph = abs(ph + s.r.uniform(-w, w)); t += s.r.uniform(-w, w) / max(.25, math.sin(ph)); x = ph / e(t)
             if lo <= x <= hi: yield t, ph, x
     def smooth_normals(s, keep=.35):
         """The light follows the shape as it really is, a little calmer."""
@@ -196,7 +196,7 @@ class Coils(Hair):
     def soft(s, line, n=(22, 0), a=1.0, long=.085, width=.075, over_=.020, tone=.95, slant=.3):
         """Fine short hair that lies over the hairline with its tips on the forehead, uneven, so that the edge is never a cut."""
         for i in range(n[min(s.q, 1)]):
-            t = lerp(-a, a, (i + s.r.uniform(.2, .8)) / n[0]); y = line(t); d = s.r.uniform(.3, 1) * over_ / CROWN; P = [s.B.on_head(t + slant * k * (1 if t > 0 else -1) * .12, lerp(y + long / CROWN, y - d, k), lerp(.022, .004, smooth(0, .8, k))) for k in (0, .35, .7, 1)]; s.card(P, width, "short", round(tone * s.r.uniform(.94, 1.05), 2), fine=False)
+            t = lerp(-a, a, (i + s.r.uniform(.2, .8)) / n[min(s.q, 1)]); y = line(t); d = s.r.uniform(.3, 1) * over_ / CROWN; P = [s.B.on_head(t + slant * k * (1 if t > 0 else -1) * .12, lerp(y + long / CROWN, y - d, k), lerp(.022, .004, smooth(0, .8, k))) for k in (0, .35, .7, 1)]; s.card(P, width, "short", round(tone * s.r.uniform(.94, 1.05), 2), fine=False)
     # ---- the finished part
     def finish(s, q):
         G = lambda f: (lambda P: sum((np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1)), V3(0, 0, 0)))([s.m.v[i] for i in f])
@@ -254,7 +254,7 @@ def curly(H, q, id):
     """A mop of loose corkscrew curls that fall from the crown to all sides and into the forehead; ears free."""
     r = H.r; b = H.lobes(40, 4); H.shell(CURLY["line"], CURLY["lift"], n=(14, 9), ov=CURLY["ov"], bump=lambda d: .035 * b(d), kind="curly", tone=.60, tile=.10, u=(.26, .74)); H.smooth_normals(.3)
     H.cover((104, 74), (.098, .128), up=.10, tilt=.8, seg=(5, 3), turns=(.80, .62), hi=1.0, size=lambda t, x: lerp(1, .8, smooth(.8, 1, x)), tone=(.84, 1.12))
-    fr = (13, 8)[q]; P_ = [(t, ph, x) for t, ph, x in H.spots((40, 16)[q], .10, 1.03, .3)] + [(lerp(-.92, .92, (i + R_(r, .2, .8)) / fr), None, .74 if i % 2 else .90) for i in range(fr)]
+    fr = (13, 8)[q]; P_ = [(t, ph, x) for t, ph, x in H.spots((38, 15)[q], .10, .96, .3)] + [(lerp(-.92, .92, (i + R_(r, .2, .8)) / fr), None, .74 if i % 2 else .90) for i in range(fr)]
     for t, ph, x in P_:
         ph = H.E(t) * x if ph is None else ph; a = abs(wrap(t)); low = smooth(.70, .98, x); l = R_(r, .22, .32) * lerp(1, .66, low) * (.75 if 1.05 < a < 2.05 and x > .7 else 1); rr = (.050, .060)[q] * R_(r, .85, 1.18) * lerp(1, .85, low)
         P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.55, .55)), l, (-rr * .4, rr * .8, rr * R_(r, .6, 1.5)), 6); tn = l / (.135 * R_(r, .88, 1.15)); H.ringlet(P, rr, .135 * .88, tn, r.uniform(0, TAU), 1 if r.random() < .5 else -1, seg=(8, 6)[q], tone=R_(r, .94, 1.14), tip=.25, out=.25, round_=.55, shade=.75)
@@ -301,9 +301,9 @@ def hightop(H, q, id):
 @coils("twists", far=lambda H, q, id: lumps(H, q, hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .095, .02, .042, seed=6, dark=.6))
 def twists(H, q, id):
     """Short two-strand twists that stand off the crown and fall to all sides."""
-    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph), n=(14, 9), kind="short", tone=.66, round_=.3, u=(.20, .80), flow=True)
-    for t, ph, x in list(H.spots((52, 40)[q], 0, .97, .3)) + [(t, H.E(t) * .46, .46) for t in ((-.60, -.22, .16, .54) if q == 0 else (-.5, 0, .5))]:
-        a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x) * lerp(.5, 1, smooth(0, .35, x)); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.35, .35)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
+    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph), n=(14, 9), kind="short", tone=.66, round_=.3, u=(.24, .76), flow=True, rimv=.84)
+    for t, ph, x in list(H.spots((52, 40)[q], 0, .97, .3)) + [(t, H.E(t) * .46, .46) for t in ((-.60, -.22, .16, .54) if q == 0 else (-.5, 0, .5))] + [(t, H.E(t) * .80, .80) for t in ((-.74, -.40, -.05, .32, .70) if q == 0 else (-.25, .25))]:
+        a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x) * lerp(.5, 1, smooth(0, .35, x)); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.24, .24)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
         if x > .85 and 1.15 < a < 2.0: l *= .75
         w = .043 * R_(r, .9, 1.1); m = max(6, int(l / .037)); ph0 = r.uniform(0, pi)
         H.rope(P, lambda x: w * (1.25 if x < 1 else .5) * lerp(1, .8, x), 4, arc=3, open_=235, kind="straight", u=(.10, .90), v=(.10, .70), tone=round(R_(r, .88, 1.12), 2), form=lambda x, g: (1, .20 * math.cos(pi * 4 * x + ph0)), cap=False) if q else H.rope(P, lambda x: (w * lerp(1, .74, x), w * .56 * lerp(1, .8, x)), m, arc=4, open_=360, spin=lambda x: ph0 + pi * l / .098 * x, kind="straight", u=(.10, .90), v=(.08, .70), tone=round(R_(r, .90, 1.12), 2))
@@ -360,7 +360,7 @@ def cornrows(H, q, id):
     r = H.r; ln = hairline(burn=.46, back=.12); H.ao = .06; B = H.B; H.vol = None
     for j in range(-5, 6):
         t0 = j * .200; a = j * .275; s_ = 1 if j > 0 else -1; P = [B.on_head(t0, ln(t0) - .004, -.006), B.on_head(t0 * 1.04, ln(t0) + .050, .006)] + [(lambda d: B.at_ph(math.atan2(d[0], d[2]), math.acos(d[1]), .022 if h > .5 else .046))(unit(V3(math.sin(a) * k, math.cos(a) * h, z))) for h, z, k in ((1, .45, .96), (1, -.05, 1.0), (1, -.62, .98), (.42, -1.0, .90))]
-        t1 = pi - j * .15; P += [B.on_head(t1, .30, .058), B.on_head(t1, .15, .044)]; P = H.drop(P, -.05 - .03 * (j % 2), .040, close=.4); L = length(P); n = int(L / (.056 if q == 0 else .16)); wd = lambda x: lerp(.42, 1, smooth(0, .10, x)) * lerp(1, 1.14, smooth(.32, .50, x)) * lerp(1, .55, smooth(.78, 1, x)); H.rope(P, lambda x: (.041 * wd(x), .036 * wd(x) * lerp(.35, 1, smooth(0, .14, x))), n, arc=3, open_=190, kind="straight", weave=q == 0, u=(.08, .92) if q == 0 else (.22, .78), v=(.12, (.9, .74)[q]), tone=round(R_(r, .92, 1.06), 2), form=(lambda x, g, n=n: (1, .08 * math.cos(pi * n * x))) if q == 0 else None)
+        t1 = pi - j * .15; P += [B.on_head(t1, .30, .058), B.on_head(t1, .15, .044)]; P = H.drop(P, -.05 - .03 * (j % 2), .040, close=.4); L = length(P); n = int(L / (.056 if q == 0 else .16)); wd = lambda x: lerp(.42, 1, smooth(0, .10, x)) * lerp(1, 1.24, smooth(.32, .50, x)) * lerp(1, .55, smooth(.78, 1, x)); H.rope(P, lambda x: (.041 * wd(x), .036 * wd(x) * lerp(.35, 1, smooth(0, .14, x))), n, arc=3, open_=190, kind="straight", weave=q == 0, u=(.08, .92) if q == 0 else (.22, .78), v=(.12, (.9, .74)[q]), tone=round(R_(r, .92, 1.06), 2), form=(lambda x, g, n=n: (1, .08 * math.cos(pi * n * x))) if q == 0 else None)
         if q == 0: Q = spline(P, 41); c, d = Q[38], unit(Q[39] - Q[37]); H.rope([c - d * .014, c + d * .014], .030, 1, arc=5, open_=360, u=(.4, .6), v=(.4, .42), slot="acc", cap=False)
 def rows_far(H, q):
     """From afar: a close cap with ridges from front to back."""
@@ -383,7 +383,7 @@ def puffs(H, q, id):
         if q < 3: k = (10, 7, 5)[q]; R = [[H._v(root + ax * h + (sx * math.cos(TAU * i / k) + sy * math.sin(TAU * i / k)) * rr, B, n=sx * math.cos(TAU * i / k) + sy * math.sin(TAU * i / k)) for i in range(k)] for h, rr in ((-.012, .070), (.012, .082), (.036, .070))]; [H._face((a_[i], a_[(i + 1) % k], b_[(i + 1) % k], b_[i]), [(.04, .4)] * 4, 1.0 - .12 * (i % 2), slot="acc", reg="updo") for a_, b_ in zip(R, R[1:]) for i in range(k)]
     H.q = q; H.smooth_normals(.4)
     if far_: plain(H)
-    elif q == 0: H.soft(ln, (22, 0), .98, .07, .085, .034)
+    else: H.soft(ln, (22, 10), .98, .07, (.085, .16)[q], .034)
 
 # ---------- pictures without the app ----------
 WHO = {"woman": dict(fem=1), "man": dict(masc=1), "child": dict(kid=1, masc=.1), "heavy": dict(masc=1, heavy=.9), "old": dict(fem=1, elder=1), "tall": dict(masc=1, slim=.5)}

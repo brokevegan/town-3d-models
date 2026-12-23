@@ -1,0 +1,14 @@
+{
+ "id": "1798040392",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "k7",
+  "locs,longlocs,boxbraids",
+  "who=woman",
+  "turn=20,100,180",
+  "q=0,1",
+  "w=380",
+  "near=bust"
+ ]
+}
