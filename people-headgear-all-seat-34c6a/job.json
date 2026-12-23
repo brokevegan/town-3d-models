@@ -1,0 +1,10 @@
+{
+ "name": "people-headgear-all-seat-34c6a",
+ "id": "1798007411",
+ "exit": 0,
+ "seconds": 171,
+ "files": [
+  "design/blender/people/out/fit.json",
+  "design/blender/people/out/base.cache"
+ ]
+}

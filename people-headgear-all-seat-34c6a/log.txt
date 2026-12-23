@@ -1,0 +1,208 @@
+  hat:wizard level 1: 602 triangles, budget 550
+  hat:wizard level 1: 602 triangles, budget 550
+checked woman
+checked man
+checked girl
+checked boy
+checked teen
+checked old woman
+checked old man
+checked heavy man
+checked slim woman
+   why mean hat:beanie 0.013 at [-0.12, 5.83, 0.4] | 0.015 at [-0.21, 5.82, 0.33] | 0.015 at [0.21, 5.82, 0.33] | 0.015 at [0.12, 5.83, 0.4]
+   why mean hat:bobble 0.013 at [-0.12, 5.83, 0.4] | 0.015 at [-0.21, 5.82, 0.33] | 0.015 at [0.21, 5.82, 0.33] | 0.015 at [0.12, 5.83, 0.4]
+   why mean hat:cap -0.002 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.004 at [0.21, 5.86, 0.29]
+   why mean hat:capback 0.001 at [-0.12, 5.84, 0.38] | 0.001 at [0.12, 5.84, 0.38] | 0.002 at [0.0, 5.83, 0.41] | 0.005 at [-0.21, 5.83, 0.3]
+   why mean hat:flatcap -0.002 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.2, 5.86, 0.29]
+   why mean hat:postcap -0.001 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.21, 5.86, 0.29]
+   why mean hat:captain -0.001 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.21, 5.86, 0.29]
+   why mean hat:fedora 0.013 at [0.0, 5.79, 0.43] | 0.014 at [-0.13, 5.8, 0.41] | 0.015 at [0.13, 5.8, 0.41] | 0.015 at [0.0, 5.8, 0.43]
+   why mean hat:cowboy 0.012 at [0.0, 5.79, 0.43] | 0.013 at [-0.13, 5.8, 0.41] | 0.014 at [0.13, 5.81, 0.41] | 0.015 at [0.0, 5.81, 0.43]
+   why mean hat:sunhat 0.013 at [0.0, 5.8, 0.43] | 0.014 at [-0.13, 5.81, 0.4] | 0.015 at [0.13, 5.81, 0.4] | 0.017 at [-0.13, 5.83, 0.4]
+   why mean hat:bucket 0.000 at [-0.12, 5.84, 0.38] | 0.001 at [0.12, 5.84, 0.38] | 0.001 at [0.0, 5.84, 0.41] | 0.004 at [-0.21, 5.83, 0.3]
+   why mean hat:beret -0.001 at [-0.11, 5.87, 0.37] | -0.001 at [0.11, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.39] | 0.004 at [0.2, 5.87, 0.29]
+   why mean hat:kufi -0.000 at [-0.11, 5.89, 0.36] | 0.001 at [0.11, 5.89, 0.36] | 0.001 at [0.0, 5.88, 0.38] | 0.005 at [0.2, 5.89, 0.29]
+   why mean hat:toque -0.002 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.21, 5.85, 0.29]
+   why mean hat:baker -0.002 at [-0.12, 5.86, 0.37] | -0.001 at [0.12, 5.87, 0.37] | 0.001 at [0.0, 5.86, 0.4] | 0.003 at [0.21, 5.85, 0.29]
+   why mean hat:hardhat 0.018 at [0.22, 5.87, 0.3] | 0.018 at [-0.22, 5.87, 0.3] | 0.018 at [-0.12, 5.88, 0.38] | 0.019 at [0.26, 5.83, 0.2]
+   why mean hat:helmet -0.005 at [0.15, 5.17, 0.23] | -0.005 at [-0.15, 5.17, 0.23] | -0.002 at [-0.2, 5.22, 0.18] | -0.002 at [0.2, 5.22, 0.18]
+   why mean hat:kerchief -0.002 at [-0.12, 5.86, 0.37] | -0.002 at [0.12, 5.86, 0.37] | 0.001 at [0.0, 5.85, 0.4] | 0.001 at [0.2, 5.85, 0.29]
+   why mean hat:headwrap 0.005 at [-0.11, 5.94, 0.33] | 0.010 at [-0.0, 5.96, 0.34] | 0.014 at [0.12, 5.95, 0.33] | 0.015 at [-0.14, 5.79, 0.4]
+   why mean hat:turban 0.022 at [-0.13, 5.93, 0.36] | 0.023 at [-0.23, 5.89, 0.27] | 0.029 at [0.0, 5.69, -0.35] | 0.029 at [0.0, 5.69, -0.35]
+   why mean hat:hijab -0.030 at [-0.14, 5.21, 0.18] | -0.003 at [-0.24, 5.35, 0.19] | 0.001 at [-0.19, 5.2, 0.18] | 0.001 at [0.16, 5.18, 0.28]
+   why mean hat:hood -0.001 at [0.1, 5.16, 0.22] | -0.001 at [-0.1, 5.16, 0.22] | -0.000 at [0.08, 5.15, 0.26] | -0.000 at [-0.08, 5.15, 0.26]
+   why mean hat:party -0.002 at [0.13, 5.16, 0.23] | -0.001 at [-0.13, 5.16, 0.23] | 0.000 at [-0.25, 5.87, 0.13] | 0.002 at [-0.23, 5.25, 0.19]
+   why mean hat:wizard -0.000 at [-0.12, 5.85, 0.38] | 0.000 at [0.12, 5.86, 0.38] | 0.002 at [0.0, 5.85, 0.4] | 0.005 at [0.21, 5.85, 0.3]
+   why mean glasses:round 0.003 at [-0.08, 5.66, 0.45] | 0.003 at [0.08, 5.66, 0.45] | 0.007 at [0.12, 5.68, 0.44] | 0.007 at [-0.12, 5.68, 0.44]
+   why mean glasses:rect 0.004 at [-0.1, 5.65, 0.44] | 0.004 at [0.1, 5.65, 0.44] | 0.004 at [-0.05, 5.65, 0.45] | 0.005 at [0.05, 5.65, 0.45]
+   why mean glasses:cat -0.000 at [-0.06, 5.66, 0.45] | -0.000 at [0.06, 5.66, 0.45] | 0.001 at [-0.11, 5.67, 0.44] | 0.001 at [0.11, 5.67, 0.44]
+   why mean glasses:half 0.006 at [-0.03, 5.5, 0.47] | 0.006 at [0.03, 5.5, 0.47] | 0.009 at [-0.04, 5.51, 0.46] | 0.009 at [0.04, 5.51, 0.46]
+   why mean glasses:oval 0.012 at [-0.08, 5.64, 0.45] | 0.013 at [-0.12, 5.65, 0.45] | 0.013 at [0.08, 5.64, 0.45] | 0.013 at [-0.07, 5.65, 0.45]
+   why mean glasses:big -0.001 at [-0.06, 5.66, 0.45] | -0.001 at [0.06, 5.66, 0.45] | 0.002 at [0.11, 5.68, 0.44] | 0.002 at [-0.11, 5.68, 0.44]
+   why mean glasses:square -0.001 at [-0.1, 5.68, 0.44] | -0.001 at [0.1, 5.68, 0.44] | -0.000 at [-0.05, 5.67, 0.44] | -0.000 at [0.05, 5.67, 0.44]
+   why mean glasses:rimless 0.013 at [-0.07, 5.64, 0.45] | 0.013 at [0.07, 5.64, 0.45] | 0.014 at [-0.11, 5.65, 0.45] | 0.014 at [0.11, 5.65, 0.45]
+   why mean glasses:sun -0.000 at [-0.09, 5.68, 0.44] | 0.000 at [0.09, 5.68, 0.44] | 0.001 at [-0.09, 5.66, 0.44] | 0.001 at [0.09, 5.65, 0.44]
+   why mean glasses:aviator 0.005 at [-0.09, 5.66, 0.45] | 0.005 at [0.09, 5.66, 0.45] | 0.006 at [-0.09, 5.66, 0.45] | 0.006 at [0.09, 5.66, 0.45]
+   why mean style:shoulder -0.017 at [0.22, 5.64, 0.03] | -0.017 at [0.22, 5.64, 0.03] | -0.016 at [-0.22, 5.64, 0.03] | -0.016 at [-0.22, 5.64, 0.03]
+   why mean style:side 0.005 at [-0.07, 5.84, 0.4] | 0.005 at [0.18, 5.84, 0.34] | 0.006 at [-0.18, 5.84, 0.34] | 0.006 at [-0.22, 5.81, 0.29]
+   why man hat:beanie 0.013 at [-0.12, 6.12, 0.48] | 0.014 at [0.22, 6.11, 0.4] | 0.014 at [-0.22, 6.11, 0.4] | 0.016 at [0.12, 6.13, 0.48]
+   why man hat:bobble 0.013 at [-0.12, 6.12, 0.48] | 0.014 at [0.22, 6.11, 0.4] | 0.014 at [-0.22, 6.11, 0.4] | 0.016 at [0.12, 6.13, 0.48]
+   why man hat:cap -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.004 at [0.21, 6.15, 0.37]
+   why man hat:capback 0.001 at [-0.13, 6.13, 0.46] | 0.002 at [0.13, 6.13, 0.46] | 0.002 at [0.0, 6.12, 0.49] | 0.004 at [-0.22, 6.12, 0.37]
+   why man hat:flatcap -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
+   why man hat:postcap -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
+   why man hat:captain -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
+   why man hat:fedora 0.013 at [-0.14, 6.09, 0.48] | 0.015 at [0.14, 6.09, 0.48] | 0.017 at [0.0, 6.08, 0.51] | 0.018 at [0.23, 6.08, 0.39]
+   why man hat:cowboy 0.012 at [-0.14, 6.09, 0.48] | 0.014 at [0.14, 6.1, 0.48] | 0.016 at [0.0, 6.08, 0.51] | 0.018 at [0.23, 6.08, 0.39]
+   why man hat:sunhat 0.014 at [-0.13, 6.1, 0.48] | 0.016 at [0.14, 6.1, 0.48] | 0.017 at [0.0, 6.09, 0.51] | 0.018 at [0.23, 6.09, 0.39]
+   why man hat:bucket 0.000 at [-0.13, 6.14, 0.46] | 0.001 at [0.13, 6.14, 0.46] | 0.002 at [0.0, 6.13, 0.48] | 0.004 at [-0.22, 6.13, 0.37]
+   why man hat:beret -0.001 at [0.12, 6.17, 0.44] | -0.001 at [-0.12, 6.17, 0.44] | 0.000 at [0.0, 6.16, 0.47] | 0.003 at [-0.21, 6.16, 0.36]
+   why man hat:kufi -0.001 at [0.12, 6.18, 0.44] | -0.000 at [-0.12, 6.18, 0.44] | 0.001 at [0.0, 6.17, 0.46] | 0.003 at [-0.21, 6.18, 0.36]
+   why man hat:toque -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
+   why man hat:baker -0.001 at [-0.12, 6.16, 0.45] | -0.001 at [0.12, 6.16, 0.45] | 0.001 at [0.0, 6.15, 0.47] | 0.003 at [0.21, 6.15, 0.37]
+   why man hat:hardhat 0.018 at [-0.22, 6.16, 0.37] | 0.018 at [0.22, 6.16, 0.37] | 0.018 at [-0.3, 6.04, -0.03] | 0.018 at [0.3, 6.04, -0.03]
+   why man hat:helmet 0.000 at [-0.23, 6.02, -0.14] | 0.000 at [0.23, 6.02, -0.14] | 0.001 at [-0.24, 6.13, 0.28] | 0.001 at [0.25, 6.13, 0.25]
+   why man hat:kerchief -0.002 at [-0.12, 6.15, 0.45] | -0.001 at [0.12, 6.15, 0.45] | 0.001 at [0.0, 6.14, 0.48] | 0.001 at [0.21, 6.15, 0.37]
+   why man hat:headwrap 0.006 at [-0.12, 6.23, 0.4] | 0.009 at [-0.0, 6.25, 0.42] | 0.013 at [0.12, 6.24, 0.41] | 0.014 at [-0.15, 6.08, 0.48]
+   why man hat:turban 0.022 at [-0.24, 6.18, 0.34] | 0.023 at [-0.13, 6.22, 0.43] | 0.029 at [0.23, 6.06, -0.21] | 0.029 at [-0.23, 6.06, -0.21]
+   why man hat:hijab -0.025 at [-0.15, 5.46, 0.22] | -0.004 at [-0.25, 5.63, 0.24] | 0.000 at [0.19, 6.09, 0.42] | 0.001 at [-0.19, 6.09, 0.42]
+   why man hat:hood 0.003 at [0.11, 5.4, 0.27] | 0.003 at [-0.11, 5.4, 0.27] | 0.009 at [0.09, 5.39, 0.31] | 0.009 at [-0.09, 5.39, 0.31]
+   why man hat:party 0.000 at [-0.24, 5.52, 0.24] | 0.001 at [-0.25, 6.16, 0.19] | 0.001 at [-0.27, 5.86, 0.23] | 0.002 at [0.24, 5.52, 0.24]
+   why man hat:wizard 0.001 at [-0.12, 6.15, 0.45] | 0.001 at [0.12, 6.15, 0.45] | 0.003 at [0.0, 6.14, 0.48] | 0.005 at [-0.21, 6.14, 0.37]
+   why man glasses:round 0.006 at [0.08, 5.95, 0.52] | 0.006 at [0.13, 5.97, 0.53] | 0.009 at [-0.13, 5.97, 0.53] | 0.009 at [0.08, 5.96, 0.53]
+   why man glasses:rect 0.005 at [0.06, 5.94, 0.52] | 0.009 at [-0.06, 5.94, 0.52] | 0.009 at [0.03, 5.92, 0.52] | 0.009 at [-0.03, 5.92, 0.52]
+   why man glasses:cat 0.001 at [0.06, 5.95, 0.52] | 0.003 at [0.11, 5.96, 0.52] | 0.005 at [-0.06, 5.95, 0.53] | 0.005 at [-0.11, 5.96, 0.53]
+   why man glasses:half 0.006 at [0.03, 5.78, 0.54] | 0.006 at [-0.03, 5.78, 0.54] | 0.009 at [0.04, 5.79, 0.53] | 0.010 at [-0.04, 5.79, 0.53]
+   why man glasses:oval 0.016 at [0.08, 5.93, 0.52] | 0.016 at [0.08, 5.93, 0.53] | 0.018 at [0.0, 5.91, 0.52] | 0.018 at [0.27, 5.88, -0.03]
+   why man glasses:big -0.001 at [0.06, 5.97, 0.52] | -0.000 at [0.06, 5.95, 0.52] | 0.001 at [0.11, 5.96, 0.52] | 0.002 at [0.04, 5.79, 0.52]
+   why man glasses:square -0.003 at [0.05, 5.96, 0.52] | -0.001 at [0.1, 5.97, 0.52] | 0.001 at [-0.05, 5.96, 0.52] | 0.003 at [-0.1, 5.97, 0.53]
+   why man glasses:rimless 0.015 at [0.07, 5.93, 0.52] | 0.016 at [0.07, 5.93, 0.53] | 0.018 at [0.27, 5.88, -0.03] | 0.018 at [-0.27, 5.88, -0.03]
+   why man glasses:sun -0.002 at [0.04, 5.95, 0.52] | -0.001 at [-0.04, 5.95, 0.52] | -0.001 at [0.09, 5.97, 0.52] | 0.003 at [-0.09, 5.97, 0.53]
+   why man glasses:aviator 0.004 at [0.05, 5.95, 0.52] | 0.005 at [-0.0, 5.95, 0.52] | 0.007 at [-0.05, 5.95, 0.53] | 0.009 at [0.09, 5.95, 0.53]
+   why man style:shoulder -0.016 at [0.23, 5.94, 0.08] | -0.016 at [0.23, 5.94, 0.08] | -0.016 at [-0.23, 5.94, 0.08] | -0.016 at [-0.23, 5.94, 0.08]
+   why man style:side 0.005 at [-0.27, 5.89, 0.21] | 0.005 at [0.27, 5.89, 0.21] | 0.005 at [0.19, 6.13, 0.42] | 0.005 at [-0.07, 6.13, 0.48]
+   why old woman hat:beanie 0.012 at [-0.11, 5.59, 0.44] | 0.012 at [-0.0, 5.59, 0.46] | 0.013 at [0.11, 5.6, 0.44] | 0.016 at [-0.21, 5.59, 0.37]
+   why old woman hat:bobble 0.012 at [-0.11, 5.59, 0.44] | 0.012 at [-0.0, 5.59, 0.46] | 0.013 at [0.11, 5.6, 0.44] | 0.016 at [-0.21, 5.59, 0.37]
+   why old woman hat:cap -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.002 at [-0.2, 5.63, 0.34]
+   why old woman hat:capback -0.001 at [-0.11, 5.6, 0.42] | -0.001 at [0.11, 5.6, 0.42] | -0.000 at [-0.0, 5.59, 0.45] | 0.004 at [-0.21, 5.6, 0.34]
+   why old woman hat:flatcap -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.63, 0.34]
+   why old woman hat:postcap -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.63, 0.34]
+   why old woman hat:captain -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.63, 0.34]
+   why old woman hat:fedora 0.010 at [-0.0, 5.56, 0.47] | 0.012 at [-0.0, 5.57, 0.47] | 0.012 at [-0.12, 5.57, 0.44] | 0.013 at [0.12, 5.57, 0.44]
+   why old woman hat:cowboy 0.009 at [-0.0, 5.56, 0.47] | 0.012 at [-0.0, 5.57, 0.47] | 0.012 at [-0.12, 5.57, 0.44] | 0.012 at [0.12, 5.57, 0.44]
+   why old woman hat:sunhat 0.010 at [-0.0, 5.56, 0.47] | 0.013 at [-0.12, 5.57, 0.44] | 0.013 at [0.12, 5.58, 0.44] | 0.015 at [-0.12, 5.6, 0.44]
+   why old woman hat:bucket -0.002 at [-0.11, 5.61, 0.42] | -0.002 at [0.11, 5.61, 0.42] | -0.000 at [-0.0, 5.6, 0.45] | 0.003 at [-0.21, 5.6, 0.34]
+   why old woman hat:beret -0.003 at [-0.11, 5.64, 0.41] | -0.002 at [0.11, 5.64, 0.41] | -0.001 at [-0.0, 5.63, 0.43] | 0.001 at [-0.2, 5.64, 0.34]
+   why old woman hat:kufi -0.002 at [-0.11, 5.66, 0.4] | -0.000 at [-0.0, 5.64, 0.43] | 0.001 at [0.11, 5.66, 0.4] | 0.003 at [-0.19, 5.66, 0.33]
+   why old woman hat:toque -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.62, 0.34]
+   why old woman hat:baker -0.004 at [-0.11, 5.63, 0.41] | -0.002 at [0.11, 5.63, 0.41] | -0.000 at [-0.0, 5.62, 0.44] | 0.001 at [-0.2, 5.62, 0.34]
+   why old woman hat:hardhat 0.015 at [-0.21, 5.64, 0.34] | 0.015 at [-0.12, 5.64, 0.42] | 0.017 at [0.12, 5.65, 0.42] | 0.017 at [0.21, 5.64, 0.35]
+   why old woman hat:helmet 0.000 at [0.24, 5.6, 0.26] | 0.000 at [-0.25, 5.45, 0.23] | 0.000 at [0.25, 5.45, 0.23] | 0.001 at [-0.24, 5.6, 0.26]
+   why old woman hat:kerchief -0.005 at [-0.11, 5.62, 0.41] | -0.004 at [0.11, 5.62, 0.41] | -0.001 at [-0.2, 5.62, 0.34] | -0.001 at [-0.0, 5.61, 0.44]
+   why old woman hat:headwrap 0.002 at [-0.11, 5.71, 0.37] | 0.010 at [0.0, 5.72, 0.38] | 0.013 at [0.11, 5.72, 0.37] | 0.013 at [-0.0, 5.57, 0.47]
+   why old woman hat:turban 0.019 at [-0.12, 5.69, 0.4] | 0.022 at [-0.22, 5.66, 0.32] | 0.028 at [-0.0, 5.46, -0.27] | 0.028 at [-0.0, 5.46, -0.27]
+   why old woman hat:hijab -0.014 at [-0.15, 4.95, 0.21] | -0.002 at [-0.23, 5.12, 0.24] | 0.001 at [0.25, 5.42, 0.23] | 0.001 at [0.24, 5.44, 0.27]
+   why old woman hat:hood 0.007 at [0.1, 4.9, 0.24] | 0.007 at [-0.1, 4.9, 0.24] | 0.018 at [0.01, 5.55, -0.25] | 0.018 at [0.01, 5.55, -0.25]
+   why old woman hat:party 0.000 at [-0.25, 5.63, 0.18] | 0.001 at [-0.26, 5.33, 0.23] | 0.003 at [0.25, 5.64, 0.18] | 0.003 at [-0.26, 5.49, 0.21]
+   why old woman hat:wizard -0.002 at [-0.11, 5.62, 0.42] | -0.002 at [0.11, 5.62, 0.42] | 0.001 at [-0.0, 5.61, 0.44] | 0.003 at [-0.2, 5.62, 0.34]
+   why old woman glasses:round -0.001 at [0.08, 5.43, 0.48] | 0.001 at [-0.08, 5.43, 0.49] | 0.002 at [0.12, 5.44, 0.48] | 0.006 at [0.07, 5.44, 0.49]
+   why old woman glasses:rect 0.002 at [0.09, 5.42, 0.48] | 0.003 at [-0.05, 5.41, 0.49] | 0.004 at [0.05, 5.41, 0.49] | 0.004 at [-0.09, 5.42, 0.48]
+   why old woman glasses:cat -0.003 at [0.1, 5.43, 0.48] | -0.003 at [-0.06, 5.43, 0.49] | -0.002 at [0.06, 5.43, 0.49] | 0.001 at [-0.1, 5.44, 0.48]
+   why old woman glasses:half 0.005 at [-0.03, 5.27, 0.5] | 0.006 at [0.03, 5.27, 0.5] | 0.007 at [-0.01, 5.31, 0.5] | 0.008 at [0.01, 5.31, 0.5]
+   why old woman glasses:oval 0.009 at [0.11, 5.42, 0.48] | 0.011 at [0.12, 5.41, 0.48] | 0.011 at [-0.07, 5.41, 0.49] | 0.011 at [0.07, 5.41, 0.49]
+   why old woman glasses:big -0.003 at [0.06, 5.43, 0.49] | -0.003 at [-0.06, 5.43, 0.49] | -0.002 at [0.11, 5.44, 0.48] | 0.000 at [0.05, 5.45, 0.49]
+   why old woman glasses:square -0.005 at [0.09, 5.44, 0.48] | -0.001 at [0.05, 5.44, 0.49] | -0.001 at [-0.05, 5.43, 0.49] | -0.001 at [-0.09, 5.44, 0.48]
+   why old woman glasses:rimless 0.011 at [0.1, 5.41, 0.48] | 0.012 at [-0.06, 5.4, 0.49] | 0.012 at [0.1, 5.41, 0.48] | 0.012 at [-0.06, 5.41, 0.49]
+   why old woman glasses:sun -0.003 at [0.08, 5.45, 0.48] | -0.002 at [0.08, 5.42, 0.48] | -0.001 at [-0.08, 5.45, 0.48] | 0.001 at [-0.08, 5.42, 0.48]
+   why old woman glasses:aviator 0.001 at [0.09, 5.42, 0.48] | 0.003 at [0.09, 5.42, 0.48] | 0.004 at [-0.09, 5.43, 0.49] | 0.004 at [0.09, 5.43, 0.49]
+   why old woman style:shoulder -0.019 at [-0.21, 5.41, 0.06] | -0.019 at [-0.21, 5.41, 0.06] | -0.019 at [0.21, 5.41, 0.06] | -0.019 at [0.21, 5.41, 0.06]
+   why old woman style:side 0.004 at [-0.12, 5.63, 0.41] | 0.004 at [0.17, 5.6, 0.38] | 0.004 at [0.12, 5.63, 0.41] | 0.004 at [-0.17, 5.61, 0.38]
+   why heavy man hat:beanie 0.013 at [-0.12, 6.17, 0.52] | 0.014 at [0.22, 6.16, 0.44] | 0.014 at [-0.22, 6.16, 0.44] | 0.016 at [0.12, 6.17, 0.52]
+   why heavy man hat:bobble 0.013 at [-0.12, 6.17, 0.52] | 0.014 at [0.22, 6.16, 0.44] | 0.014 at [-0.22, 6.16, 0.44] | 0.016 at [0.12, 6.17, 0.52]
+   why heavy man hat:cap -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.004 at [0.21, 6.2, 0.4]
+   why heavy man hat:capback 0.001 at [-0.13, 6.18, 0.5] | 0.001 at [0.13, 6.18, 0.5] | 0.002 at [0.0, 6.16, 0.52] | 0.004 at [-0.22, 6.17, 0.41]
+   why heavy man hat:flatcap -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.21, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.2, 0.4]
+   why heavy man hat:postcap -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.2, 0.4]
+   why heavy man hat:captain -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.2, 0.4]
+   why heavy man hat:fedora 0.013 at [-0.14, 6.14, 0.52] | 0.015 at [0.14, 6.14, 0.52] | 0.017 at [0.0, 6.13, 0.55] | 0.018 at [0.23, 6.13, 0.42]
+   why heavy man hat:cowboy 0.012 at [-0.14, 6.14, 0.52] | 0.014 at [0.14, 6.14, 0.52] | 0.016 at [0.0, 6.13, 0.55] | 0.018 at [0.23, 6.13, 0.42]
+   why heavy man hat:sunhat 0.014 at [-0.13, 6.14, 0.52] | 0.015 at [0.14, 6.15, 0.52] | 0.016 at [0.0, 6.13, 0.55] | 0.018 at [0.23, 6.13, 0.42]
+   why heavy man hat:bucket 0.000 at [-0.13, 6.18, 0.49] | 0.001 at [0.13, 6.18, 0.49] | 0.002 at [0.0, 6.17, 0.52] | 0.004 at [-0.22, 6.17, 0.41]
+   why heavy man hat:beret -0.001 at [0.12, 6.21, 0.48] | -0.001 at [-0.12, 6.21, 0.48] | 0.000 at [0.0, 6.2, 0.5] | 0.002 at [-0.21, 6.21, 0.4]
+   why heavy man hat:kufi -0.001 at [0.12, 6.23, 0.47] | -0.001 at [-0.12, 6.23, 0.47] | 0.001 at [0.0, 6.22, 0.5] | 0.003 at [-0.21, 6.23, 0.39]
+   why heavy man hat:toque -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.19, 0.4]
+   why heavy man hat:baker -0.001 at [-0.12, 6.2, 0.48] | -0.001 at [0.12, 6.2, 0.48] | 0.001 at [0.0, 6.2, 0.51] | 0.003 at [0.21, 6.19, 0.4]
+   why heavy man hat:hardhat 0.018 at [-0.22, 6.21, 0.41] | 0.018 at [0.22, 6.21, 0.41] | 0.018 at [-0.3, 6.09, 0.01] | 0.018 at [0.3, 6.09, 0.01]
+   why heavy man hat:helmet 0.000 at [-0.23, 6.07, -0.11] | 0.000 at [0.23, 6.07, -0.11] | 0.001 at [-0.24, 6.17, 0.31] | 0.001 at [0.25, 6.17, 0.29]
+   why heavy man hat:kerchief -0.002 at [-0.12, 6.19, 0.49] | -0.002 at [0.12, 6.2, 0.49] | 0.001 at [0.0, 6.18, 0.51] | 0.001 at [0.21, 6.19, 0.4]
+   why heavy man hat:headwrap 0.006 at [-0.12, 6.28, 0.44] | 0.009 at [-0.0, 6.3, 0.45] | 0.013 at [0.12, 6.29, 0.44] | 0.014 at [-0.15, 6.13, 0.52]
+   why heavy man hat:turban 0.022 at [-0.24, 6.23, 0.38] | 0.022 at [-0.13, 6.27, 0.47] | 0.029 at [0.0, 5.87, -0.27] | 0.029 at [0.0, 5.87, -0.27]
+   why heavy man hat:hijab -0.019 at [-0.15, 5.48, 0.24] | -0.003 at [-0.25, 5.67, 0.27] | 0.000 at [0.19, 6.14, 0.46] | 0.000 at [-0.19, 6.14, 0.46]
+   why heavy man hat:hood 0.006 at [0.11, 5.43, 0.3] | 0.006 at [-0.11, 5.43, 0.3] | 0.015 at [0.09, 5.42, 0.33] | 0.015 at [-0.09, 5.42, 0.33]
+   why heavy man hat:party 0.001 at [-0.24, 5.57, 0.27] | 0.001 at [-0.25, 6.21, 0.23] | 0.001 at [-0.27, 5.9, 0.27] | 0.002 at [0.24, 5.57, 0.28]
+   why heavy man hat:wizard 0.000 at [-0.12, 6.19, 0.49] | 0.001 at [0.12, 6.19, 0.49] | 0.003 at [0.0, 6.18, 0.51] | 0.005 at [-0.21, 6.19, 0.41]
+   why heavy man glasses:round 0.006 at [0.08, 6.0, 0.56] | 0.006 at [0.13, 6.01, 0.56] | 0.009 at [-0.13, 6.02, 0.56] | 0.009 at [0.08, 6.01, 0.57]
+   why heavy man glasses:rect 0.005 at [0.06, 5.98, 0.55] | 0.009 at [-0.06, 5.98, 0.56] | 0.009 at [0.03, 5.96, 0.55] | 0.009 at [-0.03, 5.96, 0.55]
+   why heavy man glasses:cat 0.001 at [0.06, 6.0, 0.56] | 0.003 at [0.11, 6.0, 0.56] | 0.005 at [-0.06, 6.0, 0.56] | 0.005 at [-0.11, 6.01, 0.56]
+   why heavy man glasses:half 0.006 at [0.03, 5.83, 0.58] | 0.006 at [-0.03, 5.83, 0.58] | 0.009 at [0.04, 5.83, 0.57] | 0.010 at [-0.04, 5.84, 0.57]
+   why heavy man glasses:oval 0.016 at [0.08, 5.97, 0.56] | 0.016 at [0.08, 5.98, 0.57] | 0.018 at [0.0, 5.95, 0.56] | 0.018 at [-0.27, 5.93, 0.01]
+   why heavy man glasses:big -0.001 at [0.06, 6.01, 0.56] | -0.000 at [0.06, 6.0, 0.56] | 0.001 at [0.11, 6.01, 0.56] | 0.002 at [0.04, 5.84, 0.55]
+   why heavy man glasses:square -0.003 at [0.05, 6.0, 0.56] | -0.001 at [0.1, 6.01, 0.56] | 0.001 at [-0.05, 6.0, 0.56] | 0.003 at [-0.1, 6.01, 0.56]
+   why heavy man glasses:rimless 0.015 at [0.07, 5.97, 0.56] | 0.016 at [0.07, 5.98, 0.56] | 0.018 at [-0.27, 5.93, 0.01] | 0.018 at [0.27, 5.93, 0.01]
+   why heavy man glasses:sun -0.002 at [0.04, 6.0, 0.55] | -0.001 at [-0.04, 6.0, 0.55] | -0.001 at [0.09, 6.02, 0.56] | 0.003 at [-0.09, 6.02, 0.56]
+   why heavy man glasses:aviator 0.004 at [0.05, 6.0, 0.56] | 0.005 at [-0.0, 6.0, 0.56] | 0.007 at [-0.05, 6.0, 0.56] | 0.009 at [0.09, 5.99, 0.56]
+   why heavy man style:shoulder -0.016 at [0.23, 5.99, 0.11] | -0.016 at [0.23, 5.99, 0.11] | -0.016 at [-0.23, 5.99, 0.11] | -0.016 at [-0.23, 5.99, 0.11]
+   why heavy man style:side 0.005 at [0.19, 6.18, 0.45] | 0.005 at [-0.27, 5.93, 0.25] | 0.005 at [0.27, 5.93, 0.25] | 0.005 at [-0.07, 6.18, 0.52]
+
+108 heads, 69768 checks, 835 failures
+  hat on the skull         sinks in                       worst 0.035  (hat:hijab on the skull; boy, jowl)  failures 99 of 2592
+  hat on the skull         ear through the hat            worst -0.008  (hat:headwrap on the skull; woman, long)  failures 0 of 2592
+  hat on the skull         gap at the rim (median)        worst 0.429  (hat:hood on the skull; heavy man, thin)  failures 549 of 2592
+  style on the skull       under layer in the skin (share) worst 0.015  (style:shoulder on the skull; man, wide)  failures 0 of 216
+  style on the skull       stands off (top tenth)         worst 0.235  (style:shoulder on the skull; heavy man, thin)  failures 181 of 216
+  style under hat          hair through the hat (share)   worst 0.014  (style:shoulder under hat:hijab; boy, round)  failures 6 of 5184
+  glasses on the face      frame sinks in                 worst 0.011  (glasses:big on the face; boy, wide, nose point)  failures 0 of 12960
+  glasses on the face      gap at the bridge              worst 0.022  (glasses:oval on the face; old man, jowl, nose straight)  failures 0 of 12960
+  glasses on the face      arm sinks into the head        worst 0.000  (glasses:round on the face; woman, oval)  failures 0 of 1080
+  glasses on the face      arm stands off (middle)        worst 0.040  (glasses:rimless on the face; heavy man, long)  failures 0 of 1080
+  glasses on the face      gap at the ear                 worst 0.003  (glasses:square on the face; woman, soft)  failures 0 of 1080
+  glasses with hat         front inside the hat (share)   worst 0.000  (glasses:round with hat:beanie; woman, oval)  failures 0 of 25920
+  glasses on the face      lens touches the eye           worst 0.000  (glasses:rimless on the face; woman, oval, nose button)  failures 0 of 1296
+  FAILS hat:cowboy on the skull | gap at the rim (median) 0.179 | old man, soft | 11 heads
+  FAILS hat:sunhat on the skull | gap at the rim (median) 0.409 | heavy man, wide | 108 heads
+  FAILS hat:bucket on the skull | gap at the rim (median) 0.209 | man, wide | 108 heads
+  FAILS hat:hijab on the skull | sinks in 0.035 | boy, jowl | 99 heads
+  FAILS hat:hijab on the skull | gap at the rim (median) 0.337 | old man, thin | 106 heads
+  FAILS hat:hood on the skull | gap at the rim (median) 0.429 | heavy man, thin | 108 heads
+  FAILS hat:wizard on the skull | gap at the rim (median) 0.393 | heavy man, wide | 108 heads
+  FAILS style:shoulder on the skull | stands off (top tenth) 0.235 | heavy man, thin | 108 heads
+  FAILS style:shoulder under hat:hijab | hair through the hat (share) 0.014 | boy, round | 6 heads
+  FAILS style:side on the skull | stands off (top tenth) 0.066 | man, thin | 73 heads
+seat hat:baker      worst median gap 0.026 (old man, round)   worst single place 0.040 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:beanie     worst median gap 0.036 (boy, thin)   worst single place 0.047 (old man, heart)   heads over .115: 0 of 108
+seat hat:beret      worst median gap 0.031 (man, diamond)   worst single place 0.038 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:bobble     worst median gap 0.036 (boy, thin)   worst single place 0.047 (old man, heart)   heads over .115: 0 of 108
+seat hat:bucket     worst median gap 0.030 (boy, diamond)   worst single place 0.037 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:cap        worst median gap 0.027 (boy, thin)   worst single place 0.035 (boy, diamond)   heads over .115: 0 of 108
+seat hat:capback    worst median gap 0.032 (man, thin)   worst single place 0.038 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:captain    worst median gap 0.025 (old man, round)   worst single place 0.040 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:cowboy     worst median gap 0.034 (boy, thin)   worst single place 0.039 (boy, diamond)   heads over .115: 0 of 108
+seat hat:fedora     worst median gap 0.034 (boy, thin)   worst single place 0.039 (boy, diamond)   heads over .115: 0 of 108
+seat hat:flatcap    worst median gap 0.026 (old man, round)   worst single place 0.034 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:hardhat    worst median gap 0.024 (heavy man, diamond)   worst single place 0.027 (old man, diamond)   heads over .115: 0 of 108
+seat hat:headwrap   worst median gap 0.027 (boy, thin)   worst single place 0.033 (heavy man, thin)   heads over .115: 0 of 108
+seat hat:helmet     worst median gap 0.014 (heavy man, thin)   worst single place 0.022 (old woman, oval)   heads over .115: 0 of 108
+seat hat:hijab      worst median gap 0.322 (heavy man, thin)   worst single place 0.432 (slim woman, thin)   heads over .115: 108 of 108
+seat hat:hood       worst median gap 0.247 (heavy man, thin)   worst single place 0.415 (slim woman, thin)   heads over .115: 108 of 108
+seat hat:kerchief   worst median gap 0.015 (heavy man, thin)   worst single place 0.050 (heavy man, jowl)   heads over .115: 0 of 108
+seat hat:kufi       worst median gap 0.019 (heavy man, diamond)   worst single place 0.028 (old man, long)   heads over .115: 0 of 108
+seat hat:party      worst median gap 0.035 (old man, round)   worst single place 0.072 (old man, oval)   heads over .115: 0 of 108
+seat hat:postcap    worst median gap 0.025 (old man, round)   worst single place 0.040 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:sunhat     worst median gap 0.036 (man, thin)   worst single place 0.041 (boy, diamond)   heads over .115: 0 of 108
+seat hat:toque      worst median gap 0.026 (old man, round)   worst single place 0.040 (heavy man, diamond)   heads over .115: 0 of 108
+seat hat:turban     worst median gap 0.044 (man, thin)   worst single place 0.055 (man, diamond)   heads over .115: 0 of 108
+seat hat:wizard     worst median gap 0.034 (heavy man, pear)   worst single place 0.040 (girl, pear)   heads over .115: 0 of 108
+time 162.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
