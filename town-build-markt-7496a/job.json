@@ -1,10 +1,9 @@
 {
  "name": "town-build-markt-7496a",
- "id": "1797984435",
+ "id": "1797984565",
  "exit": 0,
- "seconds": 10,
+ "seconds": 11,
  "files": [
-  "design/blender/town/heads/markt.json",
   "js/town/assets/town/markt.bin",
   "js/town/assets/town/index.json",
   "js/town/assets/town/markt.near.bin"
