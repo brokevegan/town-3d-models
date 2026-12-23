@@ -1,0 +1,14 @@
+{
+ "id": "1798057080",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k1",
+  "dress,sundress,tunic",
+  "views=heavy/205/idle@0.1,woman/180/idle@0.1,woman/90/idle@0.1",
+  "near=dress",
+  "lift=-.12",
+  "zoom=.75",
+  "size=1.7",
+  "hair=0"
+ ]
+}
