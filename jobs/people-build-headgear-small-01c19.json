@@ -1,0 +1,7 @@
+{
+ "id": "1798015328",
+ "script": "design/blender/people/build.py",
+ "args": [
+  "headgear_small"
+ ]
+}
