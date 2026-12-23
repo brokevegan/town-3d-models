@@ -48,7 +48,8 @@ def warp(mix):
     return lambda p: p @ H[:3] + H[3]
 def face_pts(mix, face, more=()):
     """The head as figure.js `Face` draws it."""
-    return warp(mix)(np.array([base.head_at(x) for x in head.points([("face:" + face, 1)] + [("who:" + k, v) for k, v in mix.items()] + list(more))]))
+    at_ = lambda X: X * base.HEAD_K + head.O; h0 = at_(X0); out = h0 + sum(v * (warp({k: 1})(at_(X0 + head.moves("who:" + k))) - h0) for k, v in mix.items()); H = np.eye(3) + sum(v * (B.shapes[k]["H"][:3] - np.eye(3)) for k, v in mix.items())
+    return out + ((head.points([("face:" + face, 1)] + list(more)) - X0) * base.HEAD_K) @ H
 def shift(e, mix, face, P=None):
     """A worn part on this head, the way figure.js `weave` moves it (everything here hangs on the head bone or the neck)."""
     P = e["P"] if P is None else P; X = P - (B.CP[e["CI"]] * e["CW"][..., None]).sum(axis=1); out = P.copy(); hb = BI["head"]
@@ -110,10 +111,10 @@ for who, mix in AGES.items():
             e = lv(H_[b]); P = shift(e, mix, face); d = sd(skull, P); note(b + " on the face", "gap to the skin", float(np.percentile(d, 5)), np.percentile(d, 5) > LIMITS["beard_gap"], at)
     print("checked", who, flush=True)
 if "why" in os.environ or 1:      # where do the worst points lie?
-    for who, mix in (("mean", {}), ("man", AGES["man"]), ("old woman", AGES["old woman"])):
-        FF = face_pts(mix, "oval", [("ears:flat", 1)]); sk = tree(FF, tri_h + tri_ear)
+    for who, mix in (("mean", {}), ("man", AGES["man"]), ("old woman", AGES["old woman"]), ("heavy man", AGES["heavy man"])):
+        FF = face_pts(mix, "long", [("nose:straight", 1)] + [("ears:flat", 1)]); sk = tree(FF, tri_h + tri_ear)
         for n in hats + glasses + styles:
-            e = lv(H_[n]); P = shift(e, mix, "oval"); d = sd(sk, P); k = np.argsort(d)[:4]
+            e = lv(H_[n]); P = shift(e, mix, "long"); d = sd(sk, P); k = np.argsort(d)[:4]
             if n in styles: U = np.unique(e["I"][e["under"]]); k = U[np.argsort(d[U])[:4]]
             print("   why", who, n, " | ".join(f"{d[i]:.3f} at {np.round(P[i], 2).tolist()}" for i in k))
 rows = [(p, w, *v) for (p, w), v in worst.items()]; json.dump([dict(pair=r[0], what=r[1], worst=round(r[2], 4), failed=r[3], where=r[4], failures=r[5], heads=r[6]) for r in rows], open(os.path.join(OUT, "fit.json"), "w"), indent=1)

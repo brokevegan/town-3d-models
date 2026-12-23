@@ -48,7 +48,7 @@ def cloth(x0, x1, y0, y1, z, c, folds=7, deep=.022, tie=None, thin=.45, wave=0):
         t = j / m; y = y1 + (y0 - y1) * t; k, s = 1, 0
         if tie: q = math.exp(-((y - tie[0]) / ((y1 - y0) * .22)) ** 2); k = 1 - (1 - tie[1]) * q - (.12 * (1 - q) if y < tie[0] else 0); s = tie[2]
         for i in range(n + 1): u = i / n; xm = x0 + (x1 - x0) * ((u * k) if s < 0 else (1 - (1 - u) * k) if s > 0 else u); f = math.sin(u * folds * 6.283 + ph + .5 * math.sin(u * 9 + t * 2)) * deep * (.35 + .65 * min(1, t * 3)) * (1.4 - .4 * k); vs.append((xm, y + (wave * abs(math.sin(u * folds * 3.14)) if j == m else 0), z + f + .006 * math.sin(t * 7 + u * 20)))
-    ob = obj(mesh(vs, [(j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1) for j in range(m) for i in range(n)]), c, True, thin=thin, rough=.9); ob["shape"] = 1; return ob
+    ob = obj(mesh(vs, [(j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1) for j in range(m) for i in range(n)]), c, True, thin=thin, rough=.9); ob["cloth"] = 1; return ob   # curtains are a layer of their own, close behind the glass
 def lamp(x, y, z, power, size=.25, col="#FFE6C8", down=True):
     l = D.lights.new("l", "AREA" if down else "POINT"); l.energy = power; l.color = lin(col)[:3]
     if down: l.shape = "DISK"; l.size = size
@@ -91,7 +91,7 @@ def frame(x, y, z, w, h, c="#6B4B32", pic="#7E93A0"):
 # ----- house windows: the opening is 0.68 x 1.0 -----
 W, H = .68, 1.0
 def drapes(c, thin=.45, k=.30, y=.42): cloth(-W * .66, -W * .02, -.05, H + .16, -.07, c, 7, .020, (y, k, -1), thin); cloth(W * .02, W * .66, -.05, H + .16, -.07, c, 7, .020, (y, k, 1), thin)
-def halfnet(c="#F1ECDF", h=.46, z=-.05): cloth(-W * .66, W * .66, -.03, h, z, c, 15, .012, None, .6, .012); box(0, h, z, W * 1.34, .010, .010, "#A88B4A", 0, metal=1, rough=.3)
+def halfnet(c="#F1ECDF", h=.46, z=-.05): cloth(-W * .66, W * .66, -.03, h, z, c, 15, .012, None, .6, .012); box(0, h, z, W * 1.34, .010, .010, "#A88B4A", 0, metal=1, rough=.3)["cloth"] = 1
 def win_0(): card(-.01, .34, -.12, -.14, .18); room(W, H, "#C9B083"); drapes("#E9E1CF"); pendant(.02, .66, -.75, .15); frame(-.20, .42, -1.46, .26, .30); frame(.22, .36, -1.46, .20, .38, pic="#9A8A5E"); potted(.02, 0, -.12, .9)
 def win_1(): card(-.01, .40, -.20); room(W, H, "#B9C0A6", power=13); halfnet(h=.36, z=-.04); potted(-.17, .0, -.20, 1.25, bloom="#B23A3F"); potted(.16, 0, -.20, 1.2, "#5B7A3F", bloom="#D9C9D2"); shelf(1.0, [.62, .88], -1.38, .18, h=1.1); [jar(-.36 + i * .12, .62, -1.36, .042, .13 + .04 * (i % 3), ("#A56A3A", "#8F9A6A", "#C9B48A", "#7A4A3A")[i % 4]) for i in range(7)]; pendant(.05, .72, -.8, .12, "#7F9A8E")
 def win_2(): card(-.01, .44, -.50, .02, .30); room(W, H, "#8D7A66", power=17); shelf(1.0, [-.10, .18, .46, .74], -1.36, .22, h=1.2); [books(-.47, .47, y, -1.34, .23) for y in (-.10, .18, .46, .74)]; drapes("#52687C", .25, .24); turn(.16, 0, -.55, [(.05, 0), (.012, .02), (.012, .28)], "#8A6B3A", metal=1, rough=.35); turn(.16, .26, -.55, [(.13, 0), (.075, .15)], "#F0DDB4", thin=.6, glow=1.3); lamp(.16, .32, -.55, 1.5, .04, down=False)
@@ -183,7 +183,14 @@ def render(name):
     r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.max_bounces = 5; r.resolution_x, r.resolution_y, r.resolution_percentage = pw, ph, 100; k = (w / H) / (pw / ph); r.pixel_aspect_x, r.pixel_aspect_y = (k, 1) if k >= 1 else (1, 1 / k)
     sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.color_depth = "16"
     vl.material_override = None; sc.view_settings.exposure = -1.6; sc.cycles.samples = 96; sc.cycles.use_denoising = True; r.filepath = f + ".png"
-    if "depth" not in sys.argv: bpy.ops.render.render(write_still=True)
+    hang = [o for o in D.objects if o.get("cloth")]
+    for o in hang: o.hide_render = True
+    bpy.ops.render.render(write_still=True)
+    if hang:   # the curtains alone, on nothing
+        rest = [o for o in D.objects if o.type in ("MESH", "FONT", "CURVE") and not o.get("cloth")]
+        for o in rest: o.hide_render = True
+        for o in hang: o.hide_render = False
+        r.film_transparent = True; r.image_settings.color_mode = "RGBA"; r.filepath = f + "-c.png"; bpy.ops.render.render(write_still=True); r.film_transparent = False; r.image_settings.color_mode = "RGB"
     for o in D.objects:
         if o.type in ("MESH", "FONT", "CURVE"): o.hide_render = not (o.get("shape") or o.get("card"))
     vl.material_override = depth_material(); sc.view_settings.exposure = 0; sc.cycles.samples = 8; sc.cycles.use_denoising = False; r.filepath = f + "-d.png"; bpy.ops.render.render(write_still=True); vl.material_override = None
@@ -199,15 +206,16 @@ def shell(d):
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in layout.W:
-        if n in a or not a or a == ["depth"]: render(n)    # "pack": only puts the finished pictures together again; "depth": only the depth of all rooms (quick)
+        if n in a or not a: render(n)    # "pack": only puts the finished pictures together again
     for f, pre in (("town-w", "win"), ("town-s", "shop")):
-        img = np.zeros((1024, 1024, 3), np.float32) + .1; dep = np.zeros((1024, 1024, 3), np.float32) + .5
+        img = np.zeros((1024, 1024, 3), np.float32) + .1; dep = np.zeros((1024, 1024, 3), np.float32) + .5; cur = np.zeros((1024, 1024, 3), np.float32)
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
             if not n.startswith(pre) or not os.path.exists(q + "-d.png"): continue
             p = np.clip(load(q + ".png")[..., :3], 0, None) ** .64; p = p * .40 / max(.02, p.mean());   # 16-bit pictures load as linear light; a little more contrast than exact, because glass takes some away
-            img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0]; dep[y:y + h, x:x + w] = shell(d)[..., None]   # all rooms equally bright
-        save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=93)
+            img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0]; dep[y:y + h, x:x + w] = shell(d)[..., None]
+            if os.path.exists(q + "-c.png"): c = load(q + "-c.png"); on = np.clip(c[..., 3:4], 0, 1); p = np.clip(c[..., :3], 0, None) ** .64; p = p * .52 / max(.02, (p * on).sum() / max(1, on.sum() * 3)); cur[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25 * on   # all rooms equally bright
+        save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), np.concatenate([down2(dep), down2(cur)]), quality=92)   # above: how deep the room is; below: the curtains
 if __name__ == "__main__":
     try: main()
     except Exception:

@@ -49,7 +49,7 @@ class Net:
     def __init__(s):
         D = mh.data(); P, X = mh.people()["mean"]; G = D["groups"]; W = D["W"]; hw = W[:, BI["head"]] + W[:, BI["tail"]]; s.P = P; grp = lambda *k: [f for q in k for f in G[q]]
         body = [f for f in G["body"] if all(hw[i] > .5 for i in f)]; on = {i for f in body for i in f}; ghost = [f for f in G["body"] if any(i in on for i in f) and not all(hw[i] > .5 for i in f)]
-        teeth, tongue, lash = grp("helper-upper-teeth", "helper-lower-teeth"), grp("helper-tongue"), grp("helper-l-eyelashes-2", "helper-r-eyelashes-2"); use = sorted({i for f in body + ghost + teeth + tongue + lash for i in f}); s.src = np.array(use); at = {j: i for i, j in enumerate(use)}; m = lambda F: [tuple(at[i] for i in f) for f in F]
+        low_ = {i for f in G["helper-lower-teeth"] for i in f}; teeth, tongue, lash = grp("helper-upper-teeth", "helper-lower-teeth"), grp("helper-tongue"), grp("helper-l-eyelashes-2", "helper-r-eyelashes-2"); use = sorted({i for f in body + ghost + teeth + tongue + lash for i in f}); s.src = np.array(use); at = {j: i for i, j in enumerate(use)}; m = lambda F: [tuple(at[i] for i in f) for f in F]
         s.faces = [(f, "skin") for f in m(body)]; s.nskin = len(body); s.neck = 1 - hw[s.src]; X0 = (P[s.src] - O) / HEAD_K; T = tris([f for f, _ in s.faces]); N = np.zeros_like(X0)
         for f, _ in s.faces: q = X0[list(f)]; n = np.cross(q[2] - q[0], q[-1] - q[1]); N[list(f)] += n
         s.N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); s.nb = {}
@@ -67,7 +67,7 @@ class Net:
         seed = min((i for i in hid if abs(X0[i, 0]) < .02 and .1 < X0[i, 1] < .22), key=lambda i: abs(X0[i, 2] - .312)); todo, s.inner = [seed], {seed}
         while todo:
             for j in nb[todo.pop()] - s.inner: s.inner.add(j); todo.append(j)
-        s.faces = [(f, "maw" if sum(i in s.inner for i in f) >= 2 else "skin") for f, _ in s.faces] + [(f, "teeth") for f in m(teeth)] + [(f, "maw") for f in m(tongue)] + [(f, "lash") for f in m(lash)] + [(f, "ghost") for f in m(ghost)]; s.tongue = {at[i] for f in tongue for i in f}; s.tth = [sorted({at[i] for f in G[k] for i in f}) for k in ("helper-upper-teeth", "helper-lower-teeth")]; s.lash = sorted({at[i] for f in lash for i in f})
+        s.faces = [(f, "maw" if sum(i in s.inner for i in f) >= 2 else "skin") for f, _ in s.faces] + [(f, "teeth") for f in m([f for f in teeth if f[0] not in low_ or abs(np.mean([P[i, 0] for i in f])) < .060])] + [(f, "maw") for f in m(tongue)] + [(f, "lash") for f in m(lash)] + [(f, "ghost") for f in m(ghost)]; s.tongue = {at[i] for f in tongue for i in f}; s.tth = [sorted({at[i] for f in G[k] for i in f}) for k in ("helper-upper-teeth", "helper-lower-teeth")]; s.lash = sorted({at[i] for f in lash for i in f})
         s.eye_src = [np.array(sorted({i for f in G[f"helper-{c}-eye"] for i in f})) for c in "lr"]; s.balls = []; base = len(use)
         for k in range(2):
             ids = [base] + [base + 1 + (r - 1) * BS + i for r in range(1, len(BA)) for i in range(BS)]; s.balls.append(ids); g = lambda r, i: ids[0] if r == 0 else ids[1 + (r - 1) * BS + i % BS]
@@ -83,7 +83,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.68, .94, .86] - [0, 0, .016]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.76, .94, .92] - [0, 0, .012]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         D = mh.delta(tweak); k = mh.BU * mh.HU / HEAD_K; X = D[s.src] * k; e = [np.tile(D[i].mean(axis=0) * k, (len(s.balls[0]), 1)) for i in s.eye_src]
