@@ -1,0 +1,23 @@
+{
+ "id": "1798046931",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "wave,talk,talk2,listen,heart",
+  "n=8",
+  "who=man",
+  "turn=90,180",
+  "px=165",
+  "ch=8.4",
+  "out=zz1",
+  "/",
+  "look",
+  "think,shrug,sad",
+  "n=7",
+  "who=tall",
+  "turn=0,90,180",
+  "px=165",
+  "ch=8.4",
+  "out=zz2"
+ ]
+}
