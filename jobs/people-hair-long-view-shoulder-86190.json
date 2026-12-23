@@ -1,0 +1,14 @@
+{
+ "id": "1798013248",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "view",
+  "shoulder",
+  "wavy",
+  "long",
+  "longbangs",
+  "sweptlong",
+  "longcurly",
+  "out=view-hl-1"
+ ]
+}
