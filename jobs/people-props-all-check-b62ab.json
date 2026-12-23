@@ -1,0 +1,7 @@
+{
+ "id": "1798008189",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "check"
+ ]
+}

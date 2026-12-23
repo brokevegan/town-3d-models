@@ -396,9 +396,9 @@ def kirsche(q): k = chip(Kit(q)); return many(k, cherries, dome(k.n(10, 8, 5), 9
 def potato(q, i=0): k = Kit(q); return k.ball((5.0, 3.4, 3.7), k.n(9, 6, 4), k.n(5, 4, 3), "potato", tone=1 - .08 * (i % 3), wob=noise(i + 3, .13)).tex("box")
 @thing("kartoffel", "narrow", up=1)
 def kartoffel(q): k = sack(Kit(q)); return many(k, potato, dome(k.n(10, 7, 5), 9.4, 19.5, 4.4, 7), 30)
-def carrot(q, i=0, l=14):
+def carrot(q, i=0, l=14, tops=4):
     k = Kit(q); r = 2.2; k.lathe([(0, -l), (.5, -l * .92), (1.15, -l * .62), (1.55, -l * .4), (2.0, -l * .12), (1.9, -.4), (.9, 0), (0, -.2)] if q == 1 else [(0, -l), (1.4, -l * .5), (2.1, -l * .08), (0, 0)], k.n(7, 5, 4), "carrot", wob=lambda a, rr, y: 1 + .05 * sin(y * 2.3 + a))
-    for j in range(k.n(4, 3, 2)): a = j * 2.4 + i; d = V3(cos(a), 0, sin(a)); k.leaf([(0, -.3, 0), d * 1.6 + V3(0, 4.5, 0), d * 4.6 + V3(0, 8.5 - j * .5, 0)], 2.7, "leaf" if j % 2 else "leaf2", n=k.n(3, 2, 1), fold=.35)
+    for j in range(k.n(tops, 3, 2)): a = j * 2.4 + i; d = V3(cos(a), 0, sin(a)); k.leaf([(0, -.3, 0), d * 1.6 + V3(0, 4.5, 0), d * 4.6 + V3(0, 8.5 - j * .5, 0)], 2.7, "leaf" if j % 2 else "leaf2", n=k.n(3, 2, 1), fold=.35)
     return k
 @thing("karotte", "side", up=1)
 def karotte(q):
@@ -1099,7 +1099,7 @@ def vogelhaus(q):
 @thing("basket", "side", up=1)
 def mixed(q): # the harvest of the day
     k = basket(Kit(q), 13.5, 12, 23); k.put(lettuce(q, 1, 7.6, 2), (-5.0, 11.4, -4.0), rot(-10, 0, 12), .92); [k.put(tomato(q, 1.18, i), p, rot(12, i * 50, -8)) for i, p in enumerate(((4.4, 13.0, 5.4), (-2.8, 13.4, 6.4))[:k.n(2, 2, 2)])]
-    k.put(corncob(q, 1, 15, 2), (7.4, 9.5, -1.0), rot(-18, 0, -16)); [k.put(carrot(q, i, 11), (x, 16.4, z), rot(a, 0, b)) for i, (x, z, a, b) in enumerate(((.4, -5.4, -26, -4), (3.6, -7.0, -32, -18))[:k.n(2, 2, 1)])]; return k
+    k.put(corncob(q, 1, 15, 2), (7.4, 9.5, -1.0), rot(-18, 0, -16)); [k.put(carrot(q, i, 11, 3), (x, 16.4, z), rot(a, 0, b)) for i, (x, z, a, b) in enumerate(((.4, -5.4, -26, -4), (3.6, -7.0, -32, -18))[:k.n(2, 2, 1)])]; return k
 @thing("wateringcan", "side", up=1)
 def wateringcan(q):
     k = Kit(q); n = k.n(20, 9, 7); r, h = 8.8, 17; k.lathe([(0, 0), (r, 0), (r * 1.03, .8), (r * .99, 1.4), (r * .97, h * .5), (r * 1.0, h * .52), (r * 1.0, h * .56), (r * .96, h * .58), (r * .92, h - .8), (r * .97, h), (r * .90, h), (r * .84, h - 2), (0, h - 3.2, "water")] if q == 1 else [(r, 0), (r * .93, h), (r * .86, h - 2), (0, h - 3, "water")], n, "canR")
@@ -1304,7 +1304,7 @@ def lampe(q):
 @thing("bild", "narrow", up=1)
 def bild(q): # a framed landscape, the picture looking forwards
     k = Kit(q); w, h, f = 34, 26, 3.0; Z = 1.1; c = h / 2
-    for a, b, l, ax in ((0, h - f / 2, w, 0), (0, f / 2, w, 0), (-w / 2 + f / 2, c, h, 1), (w / 2 - f / 2, c, h, 1)): k.plank((a, b, 0), (l, f, 2.4) if ax == 0 else (f, l, 2.4), ax, "gold", r=.8); q == 1 and k.plank((a * (1 - 2 * f / w * .62) if ax else 0, b if ax else c + (b - c) * (1 - 2 * f / h * .64), .9), (l - 2 * f + 1.2, .7, .9) if ax == 0 else (.7, l - 2 * f + 1.2, .9), ax, "wood3", r=.2)
+    for a, b, l, ax in ((0, h - f / 2, w - 2 * f + .5, 0), (0, f / 2, w - 2 * f + .5, 0), (-w / 2 + f / 2, c, h, 1), (w / 2 - f / 2, c, h, 1)): k.plank((a, b, 0), (l, f - .1, 2.2) if ax == 0 else (f, l, 2.4), ax, "gold", r=.8); q == 1 and k.plank((a * (1 - 2 * f / w * .62) if ax else 0, b if ax else c + (b - c) * (1 - 2 * f / h * .64), .9), (l + .7, .7, .9) if ax == 0 else (.7, l - 2 * f + 1.2, .9), ax, "wood3", r=.2)
     scene(k, w - 2 * f + .6, h - 2 * f + .6, .35, rot(0), (0, c, 0)); k.grid(lambda u, v: V3((u - .5) * (w - 2), 1 + v * (h - 2), -.9), 1, 1, "kraft"); q < 3 and k.line([V3(-10, h - 5, -1.0), V3(0, h - 2.6, -1.3), V3(10, h - 5, -1.0)], .35, "string", up=V3(0, 0, -1)); k.hand, k.hand2 = V3(-7.2, 0, .3), V3(7.2, 0, .3); return k
 @thing("tasche", "side", up=1)
 def tasche(q): # a leather handbag, long side forwards
