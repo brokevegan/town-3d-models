@@ -1,0 +1,12 @@
+{
+ "name": "rooms-surfaces-inside-46cdd",
+ "id": "1797994704",
+ "exit": 0,
+ "seconds": 44,
+ "files": [
+  "design/blender/rooms/surfaces.json",
+  "design/blender/rooms/shots/inside-m.jpg",
+  "design/blender/rooms/shots/inside-h.jpg",
+  "js/town/assets/rooms/rooms-m.webp"
+ ]
+}
