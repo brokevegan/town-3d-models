@@ -1,0 +1,18 @@
+  ecksofa            11654 triangles, 9241 points, 2 parts, 35 colours, 59 KB, box [[-0.238, -0.021, -0.941], [0.95, 0.466, 0.076]], 2 + 1 s
+!! ecksofa: a piece should have 1,500 to 9,000 triangles
+!! ecksofa: goes through a wall or the floor: [[-0.238, -0.021, -0.941], [0.95, 0.466, 0.076]]
+  teppich            1152 triangles, 1225 points, 1 parts, 55 colours, 5 KB, box [[-0.384, 0.0, -0.655], [0.884, 0.012, 0.295]], 0 + 0 s
+!! teppich: a piece should have 1,500 to 9,000 triangles
+  sessel             5640 triangles, 4315 points, 2 parts, 8 colours, 30 KB, box [[0.686, -0.003, -0.059], [1.207, 0.421, 0.461]], 3 + 0 s
+  schaukelstuhl      6777 triangles, 5076 points, 2 parts, 21 colours, 31 KB, box [[0.686, -0.001, -0.031], [1.232, 0.723, 0.478]], 0 + 1 s
+!! schaukelstuhl: goes through a wall or the floor: [[0.686, -0.001, -0.031], [1.232, 0.723, 0.478]]
+  fernseher          4722 triangles, 4626 points, 1 parts, 36 colours, 23 KB, box [[-1.192, -0.002, 0.1], [-0.866, 0.742, 0.94]], 0 + 1 s
+  bett               9074 triangles, 7335 points, 2 parts, 14 colours, 43 KB, box [[-0.434, 0.0, -0.996], [0.821, 0.594, 0.306]], 7 + 1 s
+!! bett: a piece should have 1,500 to 9,000 triangles
+  himmelbett         14200 triangles, 11686 points, 2 parts, 11 colours, 69 KB, box [[-0.438, 0.0, -1.011], [0.685, 1.334, 0.35]], 6 + 1 s
+!! himmelbett: a piece should have 1,500 to 9,000 triangles
+!! himmelbett: goes through a wall or the floor: [[-0.438, 0.0, -1.011], [0.685, 1.334, 0.35]]
+  spiegel            2243 triangles, 1694 points, 1 parts, 3 colours, 9 KB, box [[-1.2, 0.32, -0.45], [-1.166, 1.081, -0.11]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

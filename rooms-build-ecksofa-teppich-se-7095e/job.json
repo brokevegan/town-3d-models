@@ -1,0 +1,16 @@
+{
+ "name": "rooms-build-ecksofa-teppich-se-7095e",
+ "id": "1798012267",
+ "exit": 0,
+ "seconds": 40,
+ "files": [
+  "js/town/assets/rooms/sessel.bin",
+  "js/town/assets/rooms/teppich.bin",
+  "js/town/assets/rooms/ecksofa.bin",
+  "js/town/assets/rooms/spiegel.bin",
+  "js/town/assets/rooms/himmelbett.bin",
+  "js/town/assets/rooms/bett.bin",
+  "js/town/assets/rooms/fernseher.bin",
+  "js/town/assets/rooms/schaukelstuhl.bin"
+ ]
+}
