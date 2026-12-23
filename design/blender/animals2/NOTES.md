@@ -11,3 +11,13 @@ Test: the outline from the root of the tail to the hock is one clean, slightly c
 
 **Builds no longer wait for the laptop:** `python design/blender/any.py design/blender/animals2/build.py <kind>` runs here if nobody is waiting, otherwise
 online (several kinds at once, about 2 minutes; work/<kind>.npz and .png are copied back by themselves). `pack.py` stays on the laptop, it needs work/.
+
+
+# State after the second round (2026-12-22, evening)
+
+Done: the rumps of deer, cat, cow, sheep, rabbit and squirrel; the far cat is whole; new tails (squirrel, dog, rabbit, cow, hen, rooster); format "ANM2" (animal.js refuses the old one).
+- Levels: near 6.8-9.7k, middle 2.3-2.9k, far about 0.3k triangles. The coat pattern is a picture (fields in layers), never per point.
+- `cast` hair cards also throw a shadow; `s.detail` steers where triangles go (below 0: hidden under hair), `s.far` adds weight on the far level only.
+- Closed lids: fur from a plain patch (`lid_patch`), coat colour from the skin just above the eye (animal.js, `mesh()`).
+- `pack.py try` writes to work/try/ (test page: ?base=/design/blender/animals2/work/try/), without argument to js/town/assets/.
+- run.py and any.py send jobs to a public GitHub repository when memory is short. BLENDER_HERE=1 keeps them on this laptop.
