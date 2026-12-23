@@ -1,0 +1,12 @@
+{
+ "name": "people-build-headgear-small-01c19",
+ "id": "1798047121",
+ "exit": 0,
+ "seconds": 36,
+ "files": [
+  "design/blender/people/out/headgear_small.cache",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-headgear_small-hi.bin",
+  "design/blender/people/out/people-headgear_small.bin"
+ ]
+}
