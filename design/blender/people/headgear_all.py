@@ -90,7 +90,7 @@ def hat(*names):
                 far = o.pop("far", ())      # small things that are left out from afar
                 if q > 1 and far: k = [i for i, a in enumerate(m.a) if a[0] not in far]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]
                 if q: m = orient(slim(m, b))
-                if q > 1 and "lift" in o: m = over(B, q, lift_off(B, m, o["lift"]), .020)
+                if q > 1 and "lift" in o: m = above(B, q, over(B, q, lift_off(B, m, o["lift"]), .020), .014)
                 elif q > 1: m = lift_off(B, m, .028, it=8, only=lambda p: (lambda d, a: math.acos(max(-1, min(1, d[1] / np.linalg.norm(d)))) < B.ph_of(a, line(a)) - .02)(p - B.SC, math.atan2(p[0] - B.SC[0], p[2] - B.SC[2])))
                 o.pop("lift", 0)
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, final=m, far=q > 1, **soft), **meta), **o)
@@ -527,7 +527,7 @@ def hijab(B, q, id):
     # behind: soft folds that run from the nape down to the hem; in front: the cloth lies in bows from one shoulder to the other
     D.pleat(m, L, lambda t, k: smooth(1.15, 1.75, ab(t)) * smooth(.0, .38, k) * .062 * (.5 + .5 * math.sin(7 * t + .9 + .8 * math.sin(3 * t))) ** 1.4 + smooth(1.25, .75, ab(t)) * (.040 * (.5 + .5 * math.sin(13.5 * k - 1.1 * math.cos(1.5 * tw(t)) + .3 * tw(t))) ** 1.5 * smooth(.05, .25, k) * smooth(1.0, .80, k)))
     lift_off(B, m, .011); lift_off(B, m, [.022, .030][q], only=lambda p: p[1] < CHIN - .05 or p[1] < 5.7 and p[2] < .1)
-    over(B, q, m, [.018, .024][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .034 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.75)
+    over(B, q, m, [.018, .024][q]); above(B, q, m, [.012, .016][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .034 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.75)
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; k = len(P); r0, r1, r2 = (m.ring([(lambda a, n_, d, f: a + n_ * h + (p - B.SC) * V3(1, 1, 0) * g)(*B.near(p, ("head", "neck"))) for p in P], [m.w[i] for i in ed]) for h, g in ((.016, .026), (.016, -.010), (.002, .0)))
     [m.bridge(a, b, slot="hat", reg="cuff", tone=x) for a, b, x in ((r0, r1, 1.0), (r1, r2, .8))]
     # the end thrown from the right cheek under the chin to the left shoulder
@@ -549,7 +549,7 @@ def hood(B, q, id):
     # where the hood meets the neck the thick cloth lies in soft rolls
     D.pleat(m, L, lambda t, k: .040 * (.5 + .5 * math.sin(12.5 * k + .9 * math.sin(2 * t + .6) - 1.4)) ** 1.5 * smooth(.08, .30, k) * smooth(1.02, .82, k) * smooth(.5, 1.5, ab(t)))
     lift_off(B, m, .070, only=lambda p: p[1] > 5.55); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05))
-    over(B, q, m, [.024, .030][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .050 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.7); inner = m.copy()
+    over(B, q, m, [.024, .030][q]); above(B, q, m, [.016, .020][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .050 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.7); inner = m.copy()
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh(); thin = [lerp(.45, 1, smooth(CHIN + .05, CHIN + .42, p[1])) for p in P]      # the roll round the face is thick above and runs out towards the chin
     for h, g in ((-.012, .066), (.016, .056), (.024, .024), (.018, -.006), (-.006, -.012), (-.022, .020)) if not q else ((-.006, .056), (.020, .036), (.004, -.010), (-.020, .02)):
         r = []
@@ -709,6 +709,25 @@ def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
                 if x and x[1] > .001:
                     for i in f:
                         if x[1] > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = x[0] * min(x[1], .04)
+        if not D: break
+        for i, v in D.items(): m.v[i] = m.v[i] + v
+    return m
+_FULL = {}
+def above(B, q, m, gap, low=4.35, it=6):
+    """Cloth that lies on the shoulders stays outside the whole shirt, sleeves and all: where a point of the shirt comes through, the face over it is lifted."""
+    if q not in _FULL:
+        import clothes; S = clothes.shirt(B, q)[0]; X = []
+        for f in S.f:
+            P = [S.v[i] for i in f]; X += [np.mean(P, axis=0), *P, *[(P[i - 1] + P[i]) / 2 for i in range(len(P))]]
+        _FULL[q] = [(p, B.near(p, ("torso", "neck", "armL", "armR"))[1]) for p in {tuple(np.round(p, 4)): p for p in X}.values() if low < p[1] < 5.14]
+    for _ in range(it):
+        t = m.bvh(); D = {}
+        for p, n in _FULL[q]:
+            h = t.ray_cast(Vector(p + n * .20), Vector(-n), .28)
+            if h[0] is None or .20 - h[3] >= gap: continue
+            x = min(gap - .20 + h[3], .05)
+            for i in m.f[h[2]]:
+                if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = n * x
         if not D: break
         for i, v in D.items(): m.v[i] = m.v[i] + v
     return m
