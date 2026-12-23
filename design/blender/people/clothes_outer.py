@@ -902,9 +902,23 @@ def check(B, want, opt):
                         for spec in ("idle", "walk@0.1", "walk@0.35", "sit"): z = poke(B, m, x[0], sk, WHO[who], spec); w += [(max(z, key=lambda k: k[0]), len(z), who, spec)] if z else []
                     if w: (d, p), k, who, spec = max(w, key=lambda k: k[0][0]); bad.append(f"L{q} {n}: {d:.3f} at {p[0]:.2f},{dn(p[1]):.2f},{p[2]:.2f} ({k} points, {who} {spec}; {len(w)} of 12)")
         b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *bad, sep="\n      " if bad else "  ", flush=True)
+def dist(B, want, opt):
+    """How far the cloth lies off the skin, by height and side (front | side | back): the outermost tenth of a top or a pair of trousers, the innermost tenth of a jacket."""
+    ALL = family(); H = [2.9, 3.1, 3.3, 3.5, 3.7, 3.9, 4.1, 4.3, 4.5, 4.7]; print("heights", *H[:-1])
+    for id in want:
+        for q in [int(x) for x in opt.get("q", "0").split(",")]:
+            r = ALL[id](B, q)
+            if not r: continue
+            m, jk = r[0], id[:7] == "jacket:"; m.orient(); b = {}; N = m.normals()
+            for i in sorted({i for f, a in zip(m.f, m.a) if a[2][:3] != "arm" for i in f}):
+                p = m.v[i]; y = dn(p[1]); k = next((k for k in range(len(H) - 1) if H[k] <= y < H[k + 1]), None); s_, n, d, _ = B.near(p)
+                if k is None or on_arm(p) or np.dot(N[i], n) < .3: continue
+                b.setdefault((k, 0 if p[2] > .16 else 2 if p[2] < -.22 else 1), []).append(d)
+            f = lambda k, z: (lambda v: f"{sorted(v)[int(len(v) * (.08 if jk else .92))]:.3f}"[1:] if v else "  - ")(b.get((k, z))); print(f"{id:22} L{q}", *("  " + z + " " + " ".join(f(k, i) for k in range(len(H) - 1)) for i, z in enumerate(("front", "side", "back"))), flush=True)
 if __name__ == "__main__":
     import base, time
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+    if a[0] == "dist": dist(B, rest, opt)
     if a[0] == "check": check(B, rest or ["jacket:", "neck:"], opt)
     print("time", round(time.time() - t0, 1))
