@@ -1,0 +1,14 @@
+{
+ "id": "1798033607",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "z2",
+  "long+jacket:coat,wavy+jacket:puffer,shoulder+jacket:blazer",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "w=230",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
