@@ -1,0 +1,13 @@
+{
+ "id": "1798019138",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "k0",
+  "dress,scoop,wrap,tank",
+  "who=man,slim",
+  "turn=0,30",
+  "near=neck",
+  "size=1.6",
+  "hair=0"
+ ]
+}
