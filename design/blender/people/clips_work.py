@@ -275,7 +275,7 @@ def sweeping(o, V, t, p):
     """The bristles are on the ground at `tip`, the other end is over (x, z) = `top`: its height follows from the length."""
     L = grip("broom")["hi"][1]; a, (x, z) = np.array(V["tip"]), V["top"]; h = math.sqrt(L * L - (a[0] - x) ** 2 - (a[2] - z) ** 2); y = unit(V3(a[0] - x, -h, a[2] - z)); V["tool"] = (a, turned(y, (1, .1, .1))); gaze(o, (a[0] * .7, .2, a[2]), .85)
 act("sweep", 1.7, (0, dict(tip=(-1.22, .0, 3.06), top=(.36, .90), hips=(-.16, -.26, .04), hipsR=(.16, -.16, -.02), spine=(.13, -.05, .02), chest=(.11, -.10, .05), footL=foot(.16, .30, .20, pitch=.12))),
-    (.38, dict(tip=thru((-.32, .0, 3.60)))), (.66, dict(tip=thru((.72, .02, 3.62)), top=(.26, .98), hips=(.17, -.28, .08), hipsR=(.15, .18, .02), spine=(.14, .10, -.02), chest=(.12, .18, -.05), footL=foot(.16, .30, .20))), (.84, dict(tip=(1.0, .40, 3.50), hips=(.18, -.24, .08))),
+    (.38, dict(tip=thru((-.32, .0, 3.60)))), (.66, dict(tip=thru((.72, .02, 3.76)), top=(.38, 1.14), hips=(.13, -.28, .04), hipsR=(.12, .16, .02), spine=(.10, .08, -.02), chest=(.08, .14, -.05), footL=foot(.16, .30, .20))), (.84, dict(tip=(1.0, .40, 3.62), hips=(.18, -.24, .08))),
     (1.18, dict(tip=thru((-.32, .32, 3.42)))), (1.50, dict(tip=(-1.28, .18, 2.94), top=(.36, .90), hips=(-.15, -.22, .04), hipsR=(.14, -.18, -.02), chest=(.09, -.12, .06), spine=(.11, -.05, .02))),
     base=dict(footL=foot(.16, .30, .20), footR=foot(.16, -.14, .48), head=(0, 0, 0)), loop=True, fps=24, tool="broom", ref=lambda g: (0, g["hi"][1], 0), roll=.8, grab=dict(at=(0, .56, 0), thumb=-1), hint=dict(R=(.8, -.35, -.5), L=(.8, -.55, -.3)), fix=sweeping, floor=1, at=.5)
 
@@ -513,9 +513,9 @@ def check(P, names, o):
                     for p in q[::max(1, len(q) // 160)]:
                         p = Vector(p); h = T.find_nearest(p, .8)
                         if h[0] is not None and h[3] > tdeep[0] and (p - h[0]).dot(h[1]) < 0 and inside(p): tdeep = (h[3], f"{ph:.2f} y{p[1]:.1f} z{p[2]:.1f}")
-                    if j == 0 and isinstance(fn, flow) and fn.grab and min(x[1] for x in fn.worst["L" if grip(id)["side"] == "R" else "R"][1] if abs(x[0] - ph) < .04) > .97:
+                    if j == 0 and isinstance(fn, flow) and fn.grab and min((x[1] for x in fn.worst["L" if grip(id)["side"] == "R" else "R"][1] if abs(x[0] - ph) < .04), default=0) > .97:
                         g = grip(id); s2 = "L" if g["side"] == "R" else "R"; M = V3(1 if s2 == "L" else -1, 1, 1); f2 = X["hand" + s2] + G["hand" + s2] @ (HANDPT["fist"] * M); A = X[g["bone"]] + G[g["bone"]] @ np.array(g["at"]); y = G[g["bone"]] @ g["Rg"][:, 1]; off = max(off, float(np.linalg.norm((f2 - A) - y * np.dot(f2 - A, y))))
-            print(f"   {w}: lowest {low:.3f}" + (f", arm {deep[0]:.2f} in the body ({deep[1]})" if deep[0] > .03 else "") + (f", thing {tdeep[0]:.2f} in the body ({tdeep[1]})" if tdeep[0] > .03 else "") + (f", thing lowest {tlow:.2f}" if id else "") + (f", second hand {off:.2f} beside the shaft" if off else "") + "".join(f", {b[6:]} {v[0]:.2f} ({v[1]})" for b, v in hair_.items()), flush=True)
+            print(f"   {w}: lowest {low:.3f}" + (f", arm {deep[0]:.2f} in the body ({deep[1]})" if deep[0] > .03 else "") + (f", thing {tdeep[0]:.2f} in the body ({tdeep[1]})" if tdeep[0] > .03 else "") + (f", thing lowest {tlow:.2f}" if id else "") + (f", second hand {off:.2f} beside the shaft" if off else "") + "".join(f", {b.split(':')[1]} {v[0]:.2f} ({v[1]})" for b, v in hair_.items()), flush=True)
 if __name__ == "__main__":
     # several orders in one run: … look hammer out=a then check all then look read hold=buch out=b
     import clips_work as me, time; t_ = time.time(); orders = [x.split() for x in " ".join(sys.argv[sys.argv.index("--") + 1:]).split(" then ")]; every = [dict(x.split("=", 1) for x in a[2:]) for a in orders]; P_ = me.People(int(every[0].get("q", 1)), sorted({x for o in every for x in o.get("beard", "").split(",") if x})); print("people ready", round(time.time() - t_, 1), flush=True)
