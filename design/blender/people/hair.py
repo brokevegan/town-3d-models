@@ -24,13 +24,13 @@ def style(*names):
 def wrap(t): return (t + pi) % (2 * pi) - pi
 def hairline(front=.825, temple=.72, burn=.40, ear=.66, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
-    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.06, burn + .015), (1.10, burn), (1.19, burn), (1.25, lerp(burn, ear, .80)), (1.34, ear), (1.60, ear - .01), (1.85, ear - .09), (2.0, .44), (2.12, .33), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
+    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.13, burn + .01), (1.18, lerp(burn, ear, .75)), (1.26, ear), (1.60, ear - .01), (1.85, ear - .09), (2.0, .44), (2.12, .33), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:
     def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
     def _strip(s, kind): k = [n for n in sheets.STRIPS if n.rstrip("0123456789") == kind]; return sheets.STRIPS[k[int(s.r.integers(len(k)))]]
     def under(s, line, lift=.014, kind="straight", tone=.62):
         """The opaque under-layer. Its edge ends in painted tips."""
-        n, rows = [(44, 7), (28, 5), (20, 4), (10, 3)][s.q]; B = s.B; G = []; T = [2 * pi * i / n for i in range(n)] if s.q else [x for a, b, k in ((0, .84, 6), (.84, 1.38, 9), (1.38, 1.84, 4), (1.84, 2.14, 4), (2.14, pi, 7)) for x in np.linspace(a, b, k, endpoint=False)]; T = T if s.q else T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .28), lerp(u0, u1, .72)
+        n, rows = [(44, 7), (28, 5), (20, 4), (10, 3)][s.q]; B = s.B; G = []; T = [2 * pi * i / n for i in range(n)] if s.q else [x for a, b, k in ((0, .84, 6), (.84, 1.30, 10), (1.30, 1.84, 5), (1.84, 2.14, 4), (2.14, pi, 7)) for x in np.linspace(a, b, k, endpoint=False)]; T = T if s.q else T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .28), lerp(u0, u1, .72)
         for k in range(rows + 1): G.append([s._v(B.at_ph(t, max(.03, B.ph_of(t, line(t)) * (k / rows) ** .85), lift if k < rows else .004), B, t) for t in T])
         top = s._v(B.at_ph(0, 0.0) + V3(0, lift * 1.1, 0), B, 0)
         for i in range(n): u = (a, b) if i % 2 else (b, a); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .06), (u[1], .06)])
@@ -109,8 +109,8 @@ def F(v): return v if callable(v) else (lambda t: v)
 @style("shoulder")
 def shoulder(H, q):
     """Example of long hair: a side parting, combed to both sides and back from the crown, ending on the shoulders."""
-    r = H.r; ln = hairline(); H.under(ln, tone=.80); H.meta["noears"] = 1; m = [1.0, .42, .5, .4][q]; k_ = [1, 1.75, 1.5, 1.6][q]; wd = lambda w: (lambda t: w * k_ * lerp(.80, 1, smooth(0, .25, t)) * lerp(1, .42, smooth(.66, 1, t))); px = .15
-    end = lambda t: lerp(-.46, -.36, smooth(2.9, 2.0, abs(t))) if abs(t) > 1.9 else lerp(-.27, -.33, smooth(1.5, 1.05, abs(t)))
+    r = H.r; ln = hairline(); H.under(ln, tone=.80); H.meta["noears"] = 1; m = [1.0, .42, .5, .4][q]; k_ = [1, 1.75, 1.5, 1.6][q]; wd = lambda w: (lambda t: w * k_ * lerp(.80, 1, smooth(0, .25, t)) * lerp(1, .20, smooth(.60, 1, t))); px = .15
+    end = lambda t: lerp(-.46, -.36, smooth(2.9, 2.0, abs(t))) if abs(t) > 1.9 else lerp(-.27, -.20, smooth(1.5, 1.05, abs(t)))
     for y, c, lift, tn in ((.22, 15, .022, .66), (.40, 17, .034, .72)):     # the nape, hidden but dense
         for i in range(int(c * m)): t = pi + lerp(-1.45, 1.45, (i + r.uniform(.2, .8)) / int(c * m)); H.card(H.drop([H.B.on_head(t, max(y, ln(t) + .03), .008)], end(wrap(t)) + r.uniform(-.05, .06), lift, close=.8), wd(.150), tone=tn, fine=False)
     c = int(24 * m)
@@ -119,16 +119,16 @@ def shoulder(H, q):
             for i in range(c):
                 k = min(1, max(0, (i + sh + r.uniform(-.2, .2)) / c)); root = H.parting(px * (1 - smooth(.45, .85, k)) + sd * .006, lerp(.265, -.17, k ** .9)); t1 = sd * lerp(.98, 3.30, k ** .85); near = 1 if sd > 0 else 0      # the short side of the parting lies flatter
                 P = H.over(root, (t1, .50), lift, rise=lerp(.42, .70, near), bulge=.016 * (1 - k) * (1 - near), sway=sd * .10 * (1 - k)); a = abs(t1)
-                H.card(H.drop(P, end(min(a, 3.1)) + r.uniform(-.09, .07), lift, close=lerp(.10, .60, smooth(1.4, 2.4, a)), drift=lerp(.50, 0, smooth(1.1, 1.9, a)), curl=.035), wd(.125), tone=tn * r.uniform(.90, 1.06), fine=fine)
+                H.card(H.drop(P, end(min(a, 3.1)) + r.uniform(-.10, .06) * smooth(.95, 1.4, a), lift, close=lerp(.10, .60, smooth(1.4, 2.4, a)), drift=lerp(.50, 0, smooth(1.1, 1.9, a)), curl=.035), wd(.125), tone=tn * r.uniform(.90, 1.06), fine=fine)
     if q == 0:
         for sd in (1, -1):     # a few loose strands by the face
-            for i in range(6): t1 = sd * r.uniform(.90, 1.1); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .066, rise=.6, bulge=.004, sway=sd * .08), r.uniform(-.33, -.12), .060, close=.10, drift=.40), .085, "wisp", 1.10)
+            for i in range(6): t1 = sd * r.uniform(.90, 1.1); H.card(H.drop(H.over(H.parting(px + sd * .01, .255 - .03 * i), (t1, .52), .066, rise=.6, bulge=.004, sway=sd * .08), r.uniform(-.20, -.06), .060, close=.10, drift=.40), .085, "wisp", 1.10)
         H.fringe(ln, lambda t: (.9 * (1 if t > .16 else -1), -.55, 0))
 
 @style("side")
 def side(H, q):
     """Example of short hair: sides and back in short rows, the top combed over from a parting."""
-    r = H.r; ln = hairline(burn=.40, back=.13); H.under(ln, lift=.012, tone=.80); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.55, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .7, smooth(.7, 1, t)))
+    r = H.r; ln = hairline(burn=.40, back=.13); H.under(ln, lift=.018, tone=.80); m = [1.0, .5, .5, .4][q]; k_ = [1, 1.55, 1.5, 1.6][q]; px = .165; w = lambda x: (lambda t: x * k_ * lerp(.85, 1, smooth(0, .3, t)) * lerp(1, .7, smooth(.7, 1, t)))
     for y, c in ((.20, 13), (.27, 16), (.34, 18), (.42, 20), (.50, 24), (.58, 26), (.66, 26), (.73, 24)):
         for i in range(int(c * m)):
             t = pi + lerp(-2.10, 2.10, (i + r.uniform(.2, .8)) / int(c * m)); a = abs(wrap(t))

@@ -102,7 +102,7 @@ def folds():
         c = Cloth(name, seed=seed); c.fan((-.36, 2.92), 60, -55, 7, .03, .62, .042 * w, .026 * k, B); c.fan((-.40, 2.95), 120, 235, 5, .03, .5, .042 * w, .022 * k, B); c.bunch(1.45, 1.86, 9, .042 * w, .022 * k, .5, .16, B)
         for i in range(8): u = c.r.choice([-.69, .69]) + c.r.uniform(-.28, .28); v = c.r.uniform(1.42, 1.88); c.fold([(u - .2, v + .05), (u, v - .02), (u + .2, v + .05)], .036 * w, .028 * k, B)
         c.bunch(.32, .78, 14, .040 * w, .026 * k, .6, .12, B); c.drop(2.7, 1.9, 4, .07 * w, .012 * k, B); c.drop(1.4, .7, 5, .06 * w, .014 * k, B); return c.rough(.6, .006 * k)
-    out["trousers"] = leg("trousers", 31, .9, 1.15); out["jeans"] = leg("jeans", 35, 1.15, .8)
+    out["trousers"] = leg("trousers", 31, .9, 1.15); out["jeans"] = leg("jeans", 35, .85, .9)
     c = Cloth("skirt", seed=41); c.drop(3.35, .6, 13, .085, .055, R, .05); c.drop(3.3, 1.6, 11, .05, .022, R, .08); out["skirt"] = c.rough(1.0, .008)
     return [out[k] for k in SHEETS]
 
