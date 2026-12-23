@@ -1,0 +1,6 @@
+  schafweide       triangles near/middle/far [[8456, 2408, 328], [10113, 2969, 368], [12654, 3859, 458]]  near 126 KB, rest 57 KB, height 1.597, 2 s
+  obstgarten       triangles near/middle/far [[10793, 3332, 918], [12787, 3646, 928], [14539, 4431, 997]]  near 133 KB, rest 66 KB, height 1.687, 1 s
+index: 69 models, 152 KB; middle and far 123 KB, near 258 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
