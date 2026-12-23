@@ -10,6 +10,8 @@ import bpy
 import numpy as np
 import view
 WORK = os.path.join(HERE, "work"); OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "js", "town", "assets")); A = 2048
+ARG = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+if ARG: OUT = os.path.join(WORK, "try"); os.makedirs(OUT, exist_ok=True) # "try": only the kinds that are ready, into work/try/ (test page: ?base=/design/blender/animals2/work/try/)
 ROWS = [["kuh", "hund", "schaf", "wellensittich"], ["ente", "huhn", "hahn"], ["katze", "kaninchen", "eichhoernchen", "reh"]]
 
 def save(path, img, q):
@@ -39,7 +41,7 @@ for row in ROWS:
     for name in row:
         f = os.path.join(WORK, name + ".npz"); mod = importlib.import_module(name) if os.path.exists(os.path.join(HERE, name + ".py")) else None
         w, h = mod.SIZE if mod else (512, 680); assert x0 + w <= A, name
-        if mod and os.path.exists(f):
+        if mod and os.path.exists(f) and not (ARG and "tex_c" not in np.load(f).files):
             G = getattr(mod, "GROUND", 0.0); un = getattr(mod, "UNIT", 1.0); z = np.load(f); S[y0:y0 + h, x0:x0 + w] = z["tex_s"] / 255; N[y0:y0 + h, x0:x0 + w] = z["tex_n"] / 255; M[y0:y0 + h, x0:x0 + w] = z["tex_m"] / 255
             P0 = z["l0_P"]; lo, hi = P0.min(0), P0.max(0)
             for i in (1, 2): lo = np.minimum(lo, z[f"l{i}_P"].min(0)); hi = np.maximum(hi, z[f"l{i}_P"].max(0))

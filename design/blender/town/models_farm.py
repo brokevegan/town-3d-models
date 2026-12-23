@@ -417,6 +417,13 @@ def fork(k, p, q, color="#9A7A50", tines=3):
 def spade(k, p, q, color="#9A7A50"):
     if k.far: return
     d = norm(sub(q, p)); s = norm(cross(d, (0, 0, 1))); n = cross(s, d); a = add(p, mul(d, .11)); k.tube([a, q], .0075, color, 6, "timber"); k.tube([add(q, mul(s, -.028)), add(q, mul(s, .028))], .007, color, 5, "timber"); k.poly([add(p, mul(s, -.022)), add(p, mul(s, .022)), add(a, mul(s, .036)), add(a, mul(s, -.036))], [(0, 0), (.1, 0), (.1, .2), (0, .2)], IRON, "metal", n, two=True)
+def staves(k, x, z, y0, y1, r, n=18, color="#9C8B76", belly=.0, seed=1):
+    """A round wall of upright boards: silo, barrel."""
+    n = max(8, round(n * (1, .6, .45)[k.lod])); q = random.Random(seed); S = LAYERS["timber"]["size"]; m = 3 if belly and not k.far else 1
+    for i in range(n):
+        a, b = 2 * PI * i / n, 2 * PI * (i + 1) / n; c = tone(color, q, .84, 1.14) if k.near else color; o = q.random() * 7; N = lambda t: (math.sin(t), 0, math.cos(t)); R_ = lambda t: r + belly * math.sin(PI * t); d = q.uniform(-.0025, .0025) if k.near else 0
+        for j in range(m):
+            t0, t1 = j / m, (j + 1) / m; p = lambda t, u: (x + math.sin(t) * (R_(u) + d), y0 + (y1 - y0) * u, z + math.cos(t) * (R_(u) + d)); k.poly([p(a, t0), p(b, t0), p(b, t1), p(a, t1)], [((y0 + (y1 - y0) * u) / S + o, t * r / S + o) for t, u in ((a, t0), (b, t0), (b, t1), (a, t1))], c, "timber", [N(a), N(b), N(b), N(a)])
 def churn(k, x, z, y=0, s=1, color="#A9B0B2"):
     """A milk can with a lid and two handles."""
     k.lathe([(.040 * s, 0), (.044 * s, .006 * s), (.044 * s, .105 * s), (.040 * s, .120 * s), (.025 * s, .140 * s), (.024 * s, .160 * s), (.031 * s, .166 * s), (.031 * s, .176 * s), (.010 * s, .184 * s), (0, .185 * s)] if not k.far else [(.044 * s, 0), (.044 * s, .11 * s), (.028 * s, .145 * s), (.028 * s, .18 * s)], color, 14, x, y, z, surf="metal", keep=True)
@@ -690,7 +697,7 @@ def muehle(k):
     W_ = dict(frame="#EAE3D2", trim=SAND, bars=(2, 1), depth=.05)
     holes = {0: [door], 2: [fen(k, 0, .46, .20, .28, 4, **W_)], 4: [tuer(k, 0, .06, .30, .72, "door", trim=SAND)], 6: [fen(k, 0, .46, .21, .30, 1, box="red", **W_)], 7: [fen(k, 0, .48, .20, .28, 3, **W_)]}
     for i in range(8):
-        with side8(k, i, A): wand(k, -w / 2, w / 2, .10, H1, "wall", holes.get(i, []), ground=False, corners=0, detail=.26)
+        with side8(k, i, A): wand(k, -w / 2, w / 2, .10, H1 + .032, "wall", holes.get(i, []), ground=False, corners=0, detail=.26)
         with side8(k, i, A + .024):
             X = (A + .024) * TAN8; k.wall(-X, X, 0, .13, BRICK, surf="stonewall", corners=0, detail=.24 if k.near else None)
             if not k.far: k.poly([(-X, .13, 0), (X, .13, 0), (X - .012, .148, -.026), (-X + .012, .148, -.026)], [(0, 0), (.46, 0), (.46, .03), (0, .03)], "#FFFFFF", "stonewall", (0, .8, .5), wear=.7)
@@ -802,7 +809,7 @@ def bauernhof(k):
     stork's nest, a stave silo. Level = 1 + watering can + 2 x tractor (the two extras of the shop)."""
     calm(k); X, Z, W, D, H, rise = -.24, -.27, 1.36, 1.10, 1.08, .98; w, d = W / 2, D / 2; f = Z + d; J = .055; k.block(X - w - .03, X + w + .03, Z - d - .03, f + .03); T_ = lambda *a, **o: tim(k, *a, **o); BR = "#EFE3D6"
     k.patch([(X - .36, .97), (X + .40, .97), (X + .34, f - .02), (X - .34, f - .02)], "cobble", .014)
-    win = dict(frame="#D9CFB8", bars=(2, 1), sill=None, depth=.05)
+    win = dict(frame="#D9CFB8", bars=(2, 1), sill=None, depth=.05); stall = dict(frame="#8B8F88", bars=(3, 2), sill="#CFC4AE", depth=.05)
     with k.at(X, 0, Z):
         for face, o, a in (("+z", d, w), ("+x", w, d), ("-z", d, w), ("-x", w, d)):   # the plinth, open at the gate
             with k.on(face, o + .020):
@@ -810,7 +817,7 @@ def bauernhof(k):
                     k.wall(x0, x1, 0, .16, BRICK, surf="stonewall", corners=0); k.poly([(x0, .16, 0), (x1, .16, 0), (x1, .172, -.024), (x0, .172, -.024)], [(0, 0), ((x1 - x0) / .8, 0), ((x1 - x0) / .8, .03), (0, .03)], "#FFFFFF", "stonewall", (0, .9, .4), wear=.6) if not k.far else None
         # ---- the front: brick between the oak, a double gate (its right leaf is the door)
         with k.on("+z", d):
-            wand(k, -w, w, .14, H, BR, [tuer(k, -.165, .035, .30, .90, "door", step=False, frame=OAK, tw=.04), k.door(.165, .035, .30, .90, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, -.51, .60, .19, .25, 5, **win), fen(k, .51, .60, .19, .25, 5, **win)], surf="brick", ground=False, corners=.008)
+            wand(k, -w, w, .14, H + .045, BR, [tuer(k, -.165, .035, .30, .90, "door", step=False, frame=OAK, tw=.04), k.door(.165, .035, .30, .90, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, -.51, .615, .19, .22, 7, **win), fen(k, .51, .615, .19, .22, 3, **win)], surf="brick", ground=False, corners=.008)
             T_((0, .035), (0, .95), w=.034, t=.030); T_((-.36, .985), (.36, .985), w=.086, t=.034)
             for s in (-1, 1):
                 T_((s * .345, .06), (s * .345, H - .03), w=.060, t=.030); T_((s * .655, .17), (s * .655, H - .03), w=.054, t=.020); T_((s * .37, .195), (s * .66, .195), w=.050, t=.022); T_((s * .37, .560), (s * .64, .560), w=.044); T_((s * .37, .880), (s * .64, .880), w=.040)
@@ -829,12 +836,12 @@ def bauernhof(k):
         # ---- the sides and the back
         for face, s in (("+x", 1), ("-x", -1)):
             with k.on(face, w), (nullcontext() if s > 0 else low(k)):
-                wand(k, -d, d, .14, H, BR, [fen(k, q, .60, .20, .25, 5, **win) for q in (-.34, .02, .36)] if s > 0 else [fen(k, q, .60, .20, .25, 5, **win) for q in (-.30, .30)], surf="brick", ground=False, corners=.008)
+                wand(k, -d, d, .14, H, BR, [fen(k, q, .66, .23, .16, 1 if q > .2 else "dark", **stall) for q in (-.35, .015, .365)] if s > 0 else [fen(k, q, .66, .24, .16, "dark", **stall) for q in (-.27, .27)], surf="brick", ground=False, corners=.008)
                 T_((-d, .195), (d, .195), w=.050, t=.022); T_((-d, .560), (d, .560), w=.042); T_((-d, H - .05), (d, H - .05), w=.060, t=.022)
                 for x in (-d + .025, -.16, .19, d - .025) if s > 0 else (-d + .025, 0, d - .025): T_((x, .17), (x, H - .06), w=.050, t=.020)
                 for a, b in ((-.50, -.19), (.50, .22)) if s > 0 else ((-.50, -.10), (.50, .10)): T_((a, .225), (b, .535), w=.036, t=.015)
         with low(k), k.on("-z", d):
-            wand(k, -w, w, .14, H, BR, [tuer(k, .30, .05, .32, .74, "door", step=True), fen(k, -.32, .60, .22, .25, 5, **win)], surf="brick", ground=False, corners=.008); T_((-w, .195), (.10, .195), w=.050, t=.022); T_((-w, H - .02), (w, H - .02), w=.080, t=.030)
+            wand(k, -w, w, .14, H, BR, [tuer(k, .30, .05, .32, .74, "door", step=True), fen(k, -.36, .66, .24, .16, "dark", **stall)], surf="brick", ground=False, corners=.008); T_((-w, .195), (.10, .195), w=.050, t=.022); T_((-w, H - .02), (w, H - .02), w=.080, t=.030)
             for x in (-w + .025, -.10, .10, .50, w - .025): T_((x, .17), (x, H - .05), w=.050, t=.020)
             boarding(k, -w, w, H + .02, rake, "wall", (), .090, br, .011, 8, (.82, 1.10))
         dach(k, D + 2 * J, W, H, rise, "roof", ry=PI / 2, over=.10, ends=.10, cut=cut, barge=OAK2, rafters=OAK, gap=.22, sag=.036, pipes=[(D / 2 - .02, -H + .02)] if False else (), backlow=False if k.near else True)
@@ -843,7 +850,7 @@ def bauernhof(k):
             with k.on("+x", w): climber(k, [(.52, .02), (.525, .45), (.50, .85)], "ivy", .15, .080, .04, seed=4)
     # ---- the silo: staves held by iron hoops, a tin hat, a ladder
     sx, sz, r, h = .765, -.60, .205, 1.62; k.block(sx - r, sx + r, sz - r, sz + r); k.lathe([(r + .030, 0), (r + .030, .085), (r + .010, .10)], "#FFFFFF", 18, sx, 0, sz, surf="stonewall", keep=True, cap=False)
-    k.lathe([(r, .09), (r * 1.015, h * .45), (r * .985, h)], "#A08E78", 20, sx, 0, sz, surf="planks", keep=True, cap=False); [k.lathe([(r * 1.022 - .001 * i, 0), (r * 1.026 - .001 * i, .004), (r * 1.022 - .001 * i, .020)], "#6A625A", 20, sx, y, sz, surf="metal", cap=False) for i, y in enumerate((.20, .44, .70, .98, 1.26, 1.52))]
+    staves(k, sx, sz, .09, h, r, 20); [k.lathe([(r * 1.022 - .001 * i, 0), (r * 1.026 - .001 * i, .004), (r * 1.022 - .001 * i, .020)], "#6A625A", 20, sx, y, sz, surf="metal", cap=False) for i, y in enumerate((.20, .44, .70, .98, 1.26, 1.52))]
     k.lathe([(r * 1.20, -.02), (r * 1.22, -.008), (r * .62, .150), (r * .12, .285), (0, .30)], "#9C9A92", 16, sx, h, sz, surf="metal", keep=True, cap=False); k.disc(r * 1.18, "#4A443E", sx, h - .012, sz, 14, surf="timber", up=-1) if not k.far else None; weathercock(k, sx, h + .29, sz, .95)
     with k.at(sx, 0, sz, ry=-.35):
         if not k.far:

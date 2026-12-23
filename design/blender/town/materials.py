@@ -10,7 +10,7 @@ from paint import *
 from textures_layout import LAYERS, PHOTOS
 N = 2048; f32 = np.float32
 yy, xx = np.meshgrid((np.arange(N, dtype=f32) + .5) / N, (np.arange(N, dtype=f32) + .5) / N, indexing="ij")
-SOFT = {"cobble", "paving", "bark", "straw", "grass", "soil", "gravel", "rock"}   # rough by nature: stronger compression does not show (all town files together: at most 12 MB)
+SOFT = {"cobble", "paving", "bark", "straw", "grass", "soil", "gravel", "rock"}   # rough by nature: stronger compression does not show (all town files together: at most 14 MB)
 def n2(cy, cx, seed, o=4, g=.5): return fbm(N, N, cy, cx, seed, o, g)
 def ridged(cy, cx, seed, o=5):
     s = np.zeros((N, N), f32); a = 1; t = 0
