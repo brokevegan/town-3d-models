@@ -1,0 +1,10 @@
+{
+ "name": "town-materials-planks-63675",
+ "id": "1797990227",
+ "exit": 0,
+ "seconds": 26,
+ "files": [
+  "js/town/assets/town-m-planks.webp",
+  "js/town/assets/town-r-planks.webp"
+ ]
+}
