@@ -548,8 +548,21 @@ def view(ids, q=0, views=(0, 40, 90, 180), out="view-hl", look_=None, size=440, 
             f_ = os.path.join(OUT, "_v.png"); sc.render.filepath = f_; sc.render.image_settings.file_format = "PNG"; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(f_); a_ = np.empty(w * w * 4, "f4"); im.pixels.foreach_get(a_); ims.append(a_.reshape(w, w, 4)); bpy.data.images.remove(im)
         rows.append(np.concatenate(ims, axis=1)); print("  drawn", round(time.time() - T0, 1), flush=True)
     os.remove(f_); A = np.concatenate(rows[::-1], axis=0); A[..., 3] = 1; im = bpy.data.images.new("o", A.shape[1], A.shape[0]); im.pixels.foreach_set(A.ravel()); im.filepath_raw = os.path.join(OUT, out + ".png"); im.file_format = "PNG"; im.save(); print("picture", out)
+def folk(name, rows, opt):
+    """Many people, bodies, jackets and moments of a movement in one picture: hair_coils.look draws, this adds the movement. rows: 'long+jacket:puffer', ...; who=, turn=, q= as there; pose=walk@.25"""
+    import base, hair_coils, rig, clips; B = base.load(); opt = dict(opt); opt["from"] = "hair_long,clothes_outer,clothes_tops"; put = opt.pop("pose", None); shaped = B.shaped
+    if put:
+        n, t = (put.split("@") + ["0"])[:2]; T_, hp, _ = rig.solve(clips.CLIPS[n]["fn"](float(t)))
+        def moved(P, Wt, mix, head=None):
+            V = shaped(P, Wt, mix, head); Wt = np.asarray(Wt, float); Q = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}; out = np.zeros_like(V)
+            for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (Q[b] - Q[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ T_.get(b, np.eye(3))
+            for i, b in enumerate(BONES): out += Wt[:, i:i + 1] * ((V - Q[b]) @ G[b].T + X[b])
+            return out
+        B.shaped = moved
+    hair_coils.look(B, "x", [("" if ":" in x.split("+")[0] else "style:") + x for x in rows], opt); os.replace(os.path.join(OUT, "coils-x.jpg"), os.path.join(OUT, "long-" + name + ".jpg"))
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x and x != "view"] or [n[6:] for n in PARTS if OWNER.get(n) == __name__]
+    if ids[:1] == ["folk"]: folk(ids[1], ids[2].split(","), opt); sys.exit(0)
     if "probe" in opt:
         import base; B = base.load(); keep = Long.body
         def body(H, F_, *x, **k):
