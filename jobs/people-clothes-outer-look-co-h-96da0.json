@@ -1,0 +1,12 @@
+{
+ "id": "1798050663",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-h1",
+  "neck:shawl,jacket:coat+neck:shawl,jacket:puffer+neck:shawl",
+  "views=woman/20/idle@0,man/325/walk@0.1,heavy/30/walk@0.35,old/200/seat@0,man/150/walk@0.1",
+  "near=torso",
+  "px=.9"
+ ]
+}
