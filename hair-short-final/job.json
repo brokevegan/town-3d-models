@@ -1,12 +1,16 @@
 {
  "name": "hair-short-final",
- "id": "1798025732",
+ "id": "1798026351",
  "exit": 0,
- "seconds": 205,
+ "seconds": 777,
  "files": [
+  "design/blender/people/out/hair_short_folk_1.jpg",
   "design/blender/people/out/hair_short_back_0.jpg",
   "design/blender/people/out/hair_short_levels_0.jpg",
+  "design/blender/people/out/hair_short_all_0.jpg",
   "design/blender/people/out/hair_short_levels_1.jpg",
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/hair_short_all_1.jpg",
+  "design/blender/people/out/hair_short_folk_0.jpg"
  ]
 }
