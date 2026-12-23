@@ -1,0 +1,13 @@
+{
+ "id": "1798018814",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "j3",
+  "ruffle,polo,peter,mandarin,dress,cable,shirt_open,wrap",
+  "who=old,man",
+  "turn=20,160",
+  "near=torso",
+  "size=1.2",
+  "hair=0"
+ ]
+}
