@@ -56,7 +56,7 @@ def shell(H, line, lift, round_=.42, tone=.74, body=None, kind="straight", n=Non
         for i in range(n):
             j = (i + 1) % n; H.m.face((G[k][i], G[k][j], G[k + 1][j], G[k + 1][i]), slot="hair", tone=tone, reg="under"); u, v = (WU, WV) if thin and k >= K - 1 - thin else (U, lambda k: V[k])
             H.uv.append([(u(i), v(k)), (u(i + 1), v(k)), (u(i + 1), v(k + 1)), (u(i), v(k + 1))])
-    keep_out(H, set(G[-1]), K)
+    keep_out(H, set(G[-1]), K); cover(H, set(G[-1]))
     N = np.zeros((len(H.m.v), 3))      # the light follows the real shape of the volume
     for fa in H.m.f: p = [H.m.v[i] for i in fa]; c = np.cross(p[1] - p[0], p[2] - p[0]); c = c if np.dot(c, p[0] - B.SC) > 0 else -c; N[list(fa)] += c
     last = set(G[-1]) | set(G[-2]); [H.N.__setitem__(i, unit(unit(N[i]) * (.25 if i in last else 1) + unit(H.m.v[i] - B.SC) * (1 if i in last else .5))) for i in range(len(N))]      # at its edge the volume rolls down to the skin: that must not catch the light
@@ -94,6 +94,33 @@ def keep_out(H, edge, K):
                     if not l: push[i] = max(push.get(i, 0), min(d, .03))
         if not push: break
         for i, d in push.items(): H.m.v[i] = H.m.v[i] + unit(H.m.v[i] - B.SC) * d
+
+def skins(B):
+    """The skin of the head and the neck of all six bodies of the pictures: points, middles of edges and of faces, without the ears."""
+    if not hasattr(B, "skins_"):
+        W_ = {}; B.skins_ = []
+        for f, z, r_ in zip(B.F, B.zone, B.reg):
+            if z in ("head", "neck") and r_ != "ear":
+                f = [int(i) for i in f]; W_[tuple(sorted(f))] = 1
+                for i in range(len(f)): W_[(f[i],)] = 1; W_[tuple(sorted((f[i], f[(i + 1) % len(f)])))] = 1
+        for mix, face, _ in FOLK.values(): V = B.shaped(B.V, B.W, mix, face); B.skins_.append((mix, face, B.shaped([B.SC], [W(head=1)], mix)[0], np.array([V[list(k)].mean(axis=0) for k in W_])))
+    return B.skins_
+def cover(H, edge):
+    """The other way round than keep_out: wherever a point of the skin (a fold of the neck, a round temple) would show through the volume, on any body, the corners of the face above it move out."""
+    B, m = H.B, H.m; F_ = [tuple(f) for f in m.f]
+    for k in range(8):
+        push = {}
+        for mix, face, mid, P in skins(B):
+            V2 = B.shaped(m.v, m.w, mix, face); tree = BVHTree.FromPolygons([tuple(p) for p in V2], F_); O = P - mid; O = O / np.linalg.norm(O, axis=1)[:, None]
+            for p, o in zip(P, O):
+                h = tree.ray_cast(tuple(p + o * .4), tuple(-o), .8)
+                if h[0] is None or not .397 < h[3] < .46: continue
+                fa = F_[h[2]]; near = [1 / (1e-6 + float(np.sum((V2[i] - np.array(h[0])) ** 2))) for i in fa]; e = sum(a for a, i in zip(near, fa) if i in edge) / sum(near); d = h[3] - .4 + .003 * (1 - e)
+                if d <= .0004 or e > .75: continue
+                for i in fa:
+                    if i not in edge: push[i] = max(push.get(i, 0), min(d * 1.1, .02))
+        if not push: break
+        for i, d in push.items(): m.v[i] = m.v[i] + unit(m.v[i] - B.SC) * d
 
 # ---------- lines ----------
 def on(H, u, d, skin=False):
