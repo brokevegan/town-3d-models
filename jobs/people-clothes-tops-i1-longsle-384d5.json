@@ -1,0 +1,16 @@
+{
+ "id": "1798017788",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "i1",
+  "longsleeve,shirt,sweater,boat,jersey,tee,mandarin,blouse",
+  "who=woman,man",
+  "pose=reach,sit",
+  "turn=30",
+  "near=body",
+  "size=1.25",
+  "zoom=.85",
+  "lift=.08",
+  "hair=0"
+ ]
+}
