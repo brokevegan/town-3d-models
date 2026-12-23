@@ -801,7 +801,7 @@ def markt(k):
     k.wob = min(k.wob, .005); k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "cobble", .014)
     # 1: fruit and vegetables
     X, Z = -.95, -.50; w, zb, zf = .84, Z - .24, Z + .30
-    for sx in (-1, 1): pole(k, X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); pole(k, X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or (k.bar((X + sx * (w / 2 - .02), 1.195, zb), (X + sx * (w / 2 - .02), 1.050, zf - .02), .022, .026, wood, "timber", (1, 0, 0), .003, wob=0), k.bar((X + sx * (w / 2 - .02), .90, zb), (X + sx * (w / 2 - .02), 1.140, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False))
+    for sx in (-1, 1): pole(k, X + sx * (w / 2 - .02), zb, 1.20, wood, .032, y=.010); pole(k, X + sx * (w / 2 - .02), zf - .02, 1.04, wood, .032, y=.010); k.far or (k.bar((X + sx * (w / 2 - .02), 1.160, zb), (X + sx * (w / 2 - .02), 1.012, zf - .02), .020, .024, wood, "timber", (1, 0, 0), .003, wob=0), k.bar((X + sx * (w / 2 - .02), .90, zb), (X + sx * (w / 2 - .02), 1.102, zb + .20), .020, .022, wood, "timber", (1, 0, 0), .003, wob=0, caps=False))
     for zz, yy in ((zb, 1.20), (zf - .02, 1.05)): k.bar((X - w / 2 - .02, yy, zz), (X + w / 2 + .02, yy, zz), .034, .030, wood, "timber", (0, 1, 0), .004, keep=True)
     cloth(k, X - w / 2 - .05, X + w / 2 + .05, zb - .04, 1.235, zf + .10, 1.050, (green, creme), 9)
     with k.at(0, 0, zf + .108): k.sign("obst", X, 1.115, .60, 0)

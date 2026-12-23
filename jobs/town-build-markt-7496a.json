@@ -1,0 +1,7 @@
+{
+ "id": "1797984435",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "markt"
+ ]
+}
