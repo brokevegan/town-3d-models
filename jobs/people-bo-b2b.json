@@ -1,0 +1,13 @@
+{
+ "id": "1798025251",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "behind2",
+  "skirt+top:blouse,longskirt+top:sweater,pleated+top:peter,culottes+top:ruffle,overalls+top:tee,pinafore+top:longsleeve,skirt+top:longsleeve",
+  "who=woman,man,child,heavy,old",
+  "turn=180,30",
+  "near=legs",
+  "size=.8"
+ ]
+}
