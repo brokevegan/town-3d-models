@@ -1,0 +1,12 @@
+{
+ "id": "1798019741",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "style:perm",
+  "style:fade",
+  "style:spiky",
+  "hat:beanie",
+  "hat:hijab",
+  "hat:turban"
+ ]
+}
