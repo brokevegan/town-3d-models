@@ -1,0 +1,12 @@
+{
+ "id": "1798046749",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-g2",
+  "jacket:bomber+top:hoodie,jacket:puffer+top:cable,jacket:blazer+top:turtle,jacket:cardigan+top:dress,jacket:leather+top:hoodie,jacket:waistcoat+top:cable,jacket:coat+top:sweater,jacket:fleece+top:tee,jacket:denim+top:hoodie,jacket:raincoat+top:tunic,jacket:hivis+top:sweater,jacket:puffervest+top:hoodie",
+  "views=woman/20/idle@0,man/180/idle@0,heavy/215/walk@0.1",
+  "near=torso",
+  "px=.9"
+ ]
+}
