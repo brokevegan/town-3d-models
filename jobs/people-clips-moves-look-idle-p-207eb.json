@@ -1,0 +1,13 @@
+{
+ "id": "1798028825",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "idle_proud",
+  "n=5",
+  "who=woman,man,kid,heavy,old",
+  "turn=30,180",
+  "out=r4",
+  "px=170"
+ ]
+}
