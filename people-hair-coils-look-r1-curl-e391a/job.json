@@ -1,7 +1,10 @@
 {
  "name": "people-hair-coils-look-r1-curl-e391a",
- "id": "1798012328",
- "exit": 1,
- "seconds": 15,
- "files": []
+ "id": "1798012430",
+ "exit": 0,
+ "seconds": 59,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/coils-r1.jpg"
+ ]
 }
