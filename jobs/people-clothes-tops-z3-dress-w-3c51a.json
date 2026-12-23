@@ -1,0 +1,15 @@
+{
+ "id": "1798038817",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "z3",
+  "dress,wrap,tee,sundress,cable,peter",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=3",
+  "near=torso",
+  "size=.7",
+  "hair=0",
+  "with=bottom:chinos"
+ ]
+}
