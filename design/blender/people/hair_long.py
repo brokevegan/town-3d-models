@@ -680,6 +680,16 @@ if __name__ == "__main__":
                     d = Vector((math.sin(t), 0, math.cos(t))); far = Vector((0, CHIN + y, AX)) + d * 3; h = T_.ray_cast(far, -d); r_ = 3 - h[3] if h[0] is not None else 0; row.append("%5.2f" % (r_ - H.around(t, y)) if r_ > .05 else "  -  ")
                 print("  %5.2f" % y, " ".join(row))
         sys.exit(0)
+    if ids[:1] == ["prof"]:      # half width / depth behind of the shaped hair at each height, under different conditions: prof STYLE
+        import base, collections; B = base.load()
+        def show(tag):
+            for a_ in ("skins_", "hold_"): B.__dict__.pop(a_, None)
+            m, kw = PARTS["style:" + ids[1]](B, 0); print("==", tag, "regs", dict(collections.Counter(B.reg)).get("neck"), dict(collections.Counter(B.reg)).get("collar"), "raw", np.round(np.ptp(np.array(m.v), axis=0), 3))
+            for who, mix, face in (("rest", {}, None), ("woman", dict(fem=1), None), ("heavy", dict(masc=1, heavy=.9), "jowl")):
+                V = B.shaped(np.array(m.v), np.array(m.w), mix, face if face in B.heads else None) if mix else np.array(m.v); y0 = B.joints(mix)["head"][1]; row = []
+                for y in (.5, .35, .2, .1, 0, -.1, -.2, -.3, -.4): Q = V[(abs(V[:, 1] - y0 - y) < .05) & (V[:, 2] < 0)]; row.append("%.2f/%.2f" % (Q[:, 0].max(), Q[:, 2].min()) if len(Q) else "-")
+                print("  %-6s" % who, " ".join(row))
+        show("as built"); near = B.near; B.near = lambda p, regs=None: (None, None, 9.0, 0); show("without the weights of the nape"); B.near = near; import clothes_outer; show("after clothes_outer"); import clothes_tops; show("after clothes_tops"); clothes_tops.PARTS["top:shirt"](B, 0); show("after its shirt was made"); clothes_tops.PARTS["top:shirt"](B, 1); show("again"); sys.exit(0)
     if ids[:1] == ["hit"]:      # what is seen from behind, ray by ray: hit STYLE q x0,x1 y0,y1
         import base; B = base.load(); q = int(ids[2]); m, kw = PARTS["style:" + ids[1]](B, q); A_ = bake_ao(m, np.asarray(kw["normals"]), dist=.24); A_ = [float(np.mean([A_[i] for i in f])) for f in m.f]; X, Y = ([float(z) for z in s_.split(",")] for s_ in ids[3:5]); from mathutils.bvhtree import BVHTree; top = max(p[1] for p in m.v)
         for name, mix, face in (("base", {}, None), ("heavy", dict(masc=1, heavy=.9), "jowl")):
