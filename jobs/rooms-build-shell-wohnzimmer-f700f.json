@@ -1,0 +1,7 @@
+{
+ "id": "1797993767",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "shell-wohnzimmer"
+ ]
+}

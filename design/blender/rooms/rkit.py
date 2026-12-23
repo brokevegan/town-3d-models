@@ -387,6 +387,7 @@ class Room(kit.Kit):
                 for q in range(1, bars[1]): k.plaque(cx, y - ih / 2 + ih * q / bars[1], cw - 2 * c, .011, .018, frame, vert=False, **dict(o, z=z + .014))
                 k.pane_(cx, y, cw - 2 * c, ih - 2 * c, z + .020, "#F1F4F2" if frosted else "#DDE8E6")
             if handle: k.box(.010, .040, .006, CHROME, x + .012, y - .02, z + .036, b=.002); k.box(.008, .036, .007, CHROME, x + .012, y - .038, z + .042, b=.003)
+        P, N = k.m.p((x, y, 0)), k.m.d((0, 0, 1)); k.lights.append(dict(kind="window", p=[round(v, 3) for v in P], n=[round(v) for v in N], w=round(w - .06, 3), h=round(h - .06, 3), power=0))   # the app lets the sun in here
         if sill: k.box(w + .06, .022, reveal + sillout - .012, sill, x, y - h / 2 - .016, (sillout - reveal - .012) / 2 + .014, b=.005, surf=sillsurf)
         with k.having(finish="sky", solid=False, ao=1): k.pic(x, y - h / 2 - .06, w + .24, h + .14, view, z - .055, crop=crop) if not frosted else k.pic(x, y - h / 2 - .06, w + .24, h + .14, "white", z - .055, color="#DCE8EC")
     def wallcaps(k, color="#E9E2D3", t=.08, h=1.35):
@@ -394,6 +395,12 @@ class Room(kit.Kit):
         S = k._side("plaster"); X0, Z0 = -1.2, -1.0; e = .004; P = [(X0 - t, h, 1.0), (X0, h, 1.0), (X0, h, Z0), (1.2, h, Z0), (1.2, h, Z0 - t), (X0 - t, h, Z0 - t)]; u = lambda p: (p[0] / S, -p[2] / S)
         for f in ([0, 1, 2, 5], [2, 3, 4, 5]): k.poly([P[i] for i in f], [u(P[i]) for i in f], color, "plaster", (0, 1, 0), ao=1)
         k.poly([(X0 - t, 0, 1.0), (X0, 0, 1.0), (X0, h, 1.0), (X0 - t, h, 1.0)], [(0, 0), (t / S, 0), (t / S, h / S), (0, h / S)], color, "plaster", (0, 0, 1), ao=[.8, .8, 1, 1]); k.poly([(1.2, 0, Z0), (1.2, 0, Z0 - t), (1.2, h, Z0 - t), (1.2, h, Z0)], [(0, 0), (t / S, 0), (t / S, h / S), (0, h / S)], color, "plaster", (1, 0, 0), ao=[.8, .8, 1, 1])
+        k.slab(t)
+    def slab(k, t=.08, color=DARKOAK, h=.085):
+        """What carries the room: the cut edge of the floor and a beam below it, in front and on the right."""
+        with k.having(ao=1, solid=False):
+            for p, q, up in (((-1.2 - t, -.007, 1.006), (1.212, -.007, 1.006), (0, 0, 1)), ((1.206, -.007, 1.0), (1.206, -.007, -1.0 - t), (1, 0, 0))): k.bar(p, q, .014, .012, "floor*.62", "timber", up, .002, 0, 9, "-z", False)
+        with k.having(ao=None, solid=False): k.box(2.4 + t + .012, h, .07, color, -t / 2 + .006, -.014 - h, .977, b=.006, surf="timber", wob=0, seg=9); k.box(.07, h, 1.94 + t, color, 1.177, -.014 - h, -.028 - t / 2, b=.006, surf="timber", wob=0, seg=9)
     def tiles(k, u0, u1, y0, y1, color="#EDEBE4", z=0, size=.075, border=None, edge=True, t=.006):
         """Wall tiles on a face, starting on a joint. border: colour of the top row."""
         S = k._side("walltile"); o = S / 8; rows = max(1, round((y1 - y0) / size)); sc = size / o; bh = (y1 - y0) / rows

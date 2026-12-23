@@ -683,7 +683,7 @@ def logs(k, x0, x1, y0, y1, holes=(), color="#8D6A4A", r=.037, over=.062, seed=1
         for a, b in zip(e[::2], e[1::2]):
             if b - a < .004: continue
             for j in range(m):
-                t0, t1 = -th + 2 * th * j / m, -th + 2 * th * (j + 1) / m; P = lambda x, t: (x, ym + math.sin(t) * r, math.cos(t) * r - base) if m > 1 else (x, ym + math.sin(t) * r, r * .35); N = lambda t: (0, math.sin(t), math.cos(t)); u = lambda x, t: (x / S + o, t * r / S + o); k.poly([P(a, t0), P(b, t0), P(b, t1), P(a, t1)], [u(a, t0), u(b, t0), u(b, t1), u(a, t1)], c, "timber", [N(t0), N(t0), N(t1), N(t1)], ao=[.55, .55, 1, 1] if False else None)
+                tg = th + .10 * (m > 1); t0, t1 = -tg + 2 * tg * j / m, -tg + 2 * tg * (j + 1) / m; P = lambda x, t: (x, ym + math.sin(t) * r, math.cos(t) * r - base) if m > 1 else (x, ym + math.sin(t) * r, r * .35); N = lambda t: (0, math.sin(t), math.cos(t)); u = lambda x, t: (x / S + o, t * r / S + o); k.poly([P(a, t0), P(b, t0), P(b, t1), P(a, t1)], [u(a, t0), u(b, t0), u(b, t1), u(a, t1)], c, "timber", [N(t0), N(t0), N(t1), N(t1)], ao=[.55, .55, 1, 1] if False else None)
         if over:
             for s, x in ((-1, x0), (1, x1)):
                 l = over * q.uniform(.85, 1.15); yy = ym; l = min(l, lim(yy + r)) if lim else l
@@ -1308,7 +1308,7 @@ def foersterhaus(k):
         # the bench under the window, the lantern, a broom, boots
         slab(k, .36, .024, .11, "#8C6A48", .25, yd + .135, d + .115, "timber", keep=not k.far); [slab(k, .030, .135, .10, OAK2, .25 + q * .14, yd, d + .115, "timber", hide="+y-y") for q in (-1, 1)]
         if not k.far:
-            k.lantern(-.02, H - .19, d + .075, .72); k.tube([(-.02, H - .02, d + .02), (-.02, H - .02, d + .075), (-.02, H - .045, d + .075)], .005, IRON, 5); k.anchor("light", -.02, H - .13, d + .08)
+            k.lantern(-.02, H - .19, d + .075, .72); k.tube([(-.02, H - .02, d + .02), (-.02, H - .02, d + .075), (-.02, H - .066, d + .075)], .005, IRON, 5); k.anchor("light", -.02, H - .13, d + .08)
             k.tube([(-.475, yd, d + .065), (-.462, yd + .50, d + .040)], .008, "#A8845A", 6, "timber"); k.lathe([(.030, 0), (.026, .055), (.010, .085)], "#D8BE7E", 9, -.477, yd, d + .067, surf="straw", cap=False)
             for q in (0, .055): k.box(.036, .070, .036, "#4A5A44", .035 + q, yd, d + .070, b=.006 if k.near else 0, surf="painted"); k.box(.036, .024, .070, "#4A5A44", .035 + q, yd, d + .088, b=.006 if k.near else 0, surf="painted")
         with k.at(0, 0, .5 * (PO - .02)): dach(k, D + PO - .02, W, H + .02, rise, "roof", ry=PI / 2, over=.135, ends=.105, barge=OAK2, rafters=OAK, gap=.22, sag=.030, surf="shingle", thick=.020, gutter=False, backlow=k.lod > 0)

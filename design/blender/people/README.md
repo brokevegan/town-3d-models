@@ -1,5 +1,15 @@
 # People for the town: how to add hair, clothes, headgear, clips and things to hold
 
+## News from the lead (newest first)
+
+- **20:50, the skeleton is about to change once** (longer legs, narrower shoulders, shorter torso). A line "skeleton done" will appear here.
+  - Will NOT move: the head and everything on it (`B.on_head`, `B.mark`, chin 5.20, crown 6.01: the faces are approved and frozen),
+    the foot and the shoe coordinates, the hand, palm, fingers and grips, the length of the arm, all pattern heights.
+  - Will move: the real heights of crotch, hips, waist, chest and shoulder, and how far out the shoulder sits. Bags, belts and straps: use
+    `up(y)`, `SH` and `J` from core.py, never a number you measured, then they follow by themselves.
+  - Everybody rebuilds their files once after "skeleton done", because clothes and hats are tied to points of the skin that may be chosen anew.
+- Function names and arguments of the kits stay as they are.
+
 Everybody in the town is put together at run time by `js/town/figure.js` from parts that these scripts build.
 All designs are our own. The starting body is the free (CC0) MakeHuman base in `design/blender/src/body`; it is only a
 dress form: people are always clothed, and the skin under clothes never reaches the app.
