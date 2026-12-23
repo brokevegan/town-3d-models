@@ -1,0 +1,16 @@
+{
+ "id": "1798057551",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k5",
+  "longsleeve,henley,tank,turtle",
+  "views=slim/20/idle@0.1,woman/335/idle@0.1",
+  "near=neck",
+  "lift=-.05",
+  "zoom=1.6",
+  "size=1.6",
+  "per=2",
+  "hair=0",
+  "mark=1"
+ ]
+}
