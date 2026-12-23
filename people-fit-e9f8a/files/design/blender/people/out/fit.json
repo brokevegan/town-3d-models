@@ -83,16 +83,16 @@
  {
   "pair": "glasses:round on the face",
   "what": "frame sinks in",
-  "worst": 0.0154,
-  "failed": true,
-  "where": "old man, thin, nose snub",
-  "failures": 288,
+  "worst": 0.0104,
+  "failed": false,
+  "where": "slim woman, wide, nose point",
+  "failures": 0,
   "heads": 1296
  },
  {
   "pair": "glasses:round on the face",
   "what": "gap at the bridge",
-  "worst": 0.0009,
+  "worst": 0.0078,
   "failed": false,
   "where": "boy, jowl, nose straight",
   "failures": 0,
@@ -101,7 +101,7 @@
  {
   "pair": "glasses:round on the face",
   "what": "arm sinks into the head",
-  "worst": 0.003,
+  "worst": 0.0033,
   "failed": false,
   "where": "girl, round",
   "failures": 0,
@@ -110,9 +110,9 @@
  {
   "pair": "glasses:round on the face",
   "what": "arm stands off (middle)",
-  "worst": 0.0256,
+  "worst": 0.0253,
   "failed": false,
-  "where": "boy, round",
+  "where": "girl, round",
   "failures": 0,
   "heads": 108
  },
