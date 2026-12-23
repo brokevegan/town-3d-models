@@ -63,7 +63,9 @@ tree = lambda P, I: BVHTree.FromPolygons([Vector(p) for p in P], [tuple(int(i) f
 def sd(t, P):
     out = np.zeros(len(P))
     for i, p in enumerate(P):
-        q, n, k, d = t.find_nearest(Vector(p)); out[i] = d if (Vector(p) - q).dot(n) >= 0 else -d
+        q, n, k, d = t.find_nearest(Vector(p)); v = Vector(p); inside = (v - q).dot(n) < 0
+        if inside: w = v - Vector((0, v.y if v.y < B.SC[1] + .2 else B.SC[1] + .2, B.SC[2])); h = t.ray_cast(v, w.normalized(), .6); inside = h[0] is not None      # at an edge the nearest face alone cannot tell: from inside, the way out meets the skin
+        out[i] = -d if inside else d
     return out
 def polar(P, c): d = P - c; r = np.linalg.norm(d, axis=1); return (np.arctan2(d[:, 0], d[:, 2]) / (2 * math.pi)) % 1, np.arccos(np.clip(d[:, 1] / np.maximum(r, 1e-9), -1, 1)), r
 NT, NP = 48, 26; PH = np.linspace(.03, 2.35, NP)
