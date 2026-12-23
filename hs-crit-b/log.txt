@@ -1,0 +1,148 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_short.py:618: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (.55, .68, .82, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75; sc.world = wd; su = bpy.data.lights.new("sun", "SUN"); su.energy = 3.2; su.angle = .06; so = bpy.data.objects.new("sun", su); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; cam.lens_unit = "FOV"; from mathutils import Matrix
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_short.py:591: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; bs = T.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = .55; bs.inputs["Base Color"].default_value = (*col, 1)
+  side level 0: 1822 triangles, 1307 points, 28 kB, 7.5 s
+00:41.293  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:43.183  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:45.097  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:46.960  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:48.753  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:50.772  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  short level 0: 1818 triangles, 1393 points, 29 kB, 2.2 s
+00:55.301  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:57.108  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:58.904  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:00.696  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:02.436  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:04.365  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  crop level 0: 1930 triangles, 1477 points, 30 kB, 1.7 s
+01:08.433  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:10.346  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:12.321  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:14.188  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:15.950  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:17.982  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  buzz level 0: 1216 triangles, 1111 points, 31 kB, 1.8 s
+01:22.032  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:23.859  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:25.639  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:27.335  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:28.987  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:30.836  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  fade level 0: 2404 triangles, 1902 points, 38 kB, 2.7 s
+01:36.008  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:37.875  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:39.766  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:41.607  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:43.402  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:45.336  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  slick level 0: 1718 triangles, 1273 points, 27 kB, 1.5 s
+01:49.252  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:51.058  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:52.938  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:54.784  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:56.559  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:58.457  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  quiff level 0: 1818 triangles, 1125 points, 24 kB, 1.9 s
+02:02.248  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:04.134  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:05.992  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:07.794  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:09.560  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:11.571  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  spiky level 0: 2402 triangles, 1413 points, 34 kB, 2.2 s
+02:15.707  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:17.737  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:19.845  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:21.954  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:24.067  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:26.240  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  messy level 0: 2000 triangles, 1532 points, 33 kB, 1.7 s
+02:29.913  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:31.861  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:33.808  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:35.709  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:37.537  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:39.560  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  curtain level 0: 1800 triangles, 1322 points, 28 kB, 1.7 s
+02:43.214  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:45.247  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:47.315  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:49.311  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:51.199  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+02:53.328  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+picture hair_short_s_0.jpg (1800, 3960, 4)
+  bangs level 0: 1680 triangles, 1262 points, 27 kB, 6.8 s
+03:03.309  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:05.160  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:07.034  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:08.820  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:10.562  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:12.521  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  undercut level 0: 1502 triangles, 894 points, 20 kB, 1.6 s
+03:16.470  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:18.278  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:20.130  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:21.922  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:23.764  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:25.670  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  mullet level 0: 2290 triangles, 1732 points, 36 kB, 1.8 s
+03:29.939  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:31.870  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:33.871  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:35.775  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:37.640  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:39.612  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  receding level 0: 1404 triangles, 999 points, 21 kB, 1.8 s
+03:43.682  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:45.513  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:47.387  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:49.203  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:50.965  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:52.931  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  ring level 0: 1194 triangles, 951 points, 19 kB, 0.6 s
+03:55.329  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:57.113  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+03:58.946  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:00.777  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:02.547  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:04.443  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  pixie level 0: 1964 triangles, 1500 points, 31 kB, 1.6 s
+04:08.456  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:10.307  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:12.182  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:14.001  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:15.783  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:17.731  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  bob level 0: 2330 triangles, 1629 points, 34 kB, 1.6 s
+04:21.940  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:24.080  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:26.183  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:28.185  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:30.180  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:32.336  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  bluntbob level 0: 2262 triangles, 1585 points, 33 kB, 1.5 s
+04:35.724  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:37.655  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:39.579  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:41.431  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:43.251  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:45.266  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  perm level 0: 2332 triangles, 1882 points, 37 kB, 2.3 s
+04:49.585  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:51.544  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:53.554  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:55.514  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:57.452  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+04:59.478  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+05:01.086  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+05:02.754  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+05:04.416  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+05:05.999  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+05:07.553  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+05:09.319  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+picture hair_short_s_1.jpg (1800, 3960, 4)
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
