@@ -166,13 +166,13 @@ def pompom(m, c, r, q, slot="cream", seed=3):
 def knitted(B, q, id):
     """A ribbed hat with a turned-up cuff that covers the tops of the ears; the bobble hat has a zigzag band and a pompom."""
     ln = edge(.705, .565, .42); n = [32, 22][q]; T = round_(n); ear = lambda t: gauss(abs(tw(t)) - 1.62, .42); ro = rim_off(.012, .028); bob = id == "bobble"; high = .165; bk = lambda t: .5 - .5 * math.cos(t)
-    slack = lambda t, s: lerp(.112 if bob else .104, ro(t) + .006, smooth(.18, .84, s)) + .012 * ear(t) * smooth(.7, 1, s) + (.026 + .022 * bk(t)) * gauss(s - .56, .19) + (.006 if bob else .030) * bk(t) * gauss(s - .28, .24) + (.009 * math.sin(t * 5 + 1.0) + .006 * math.sin(t * 9)) * gauss(s - .52, .20)
+    slack = lambda t, s: lerp(.150 if bob else .160, ro(t) + .006, smooth(.02, .82, s)) + .012 * ear(t) * smooth(.7, 1, s) + (.014 + .016 * bk(t)) * gauss(s - .60, .17) + (.006 if bob else .030) * bk(t) * gauss(s - .28, .24) + (.009 * math.sin(t * 5 + 1.0) + .006 * math.sin(t * 9)) * gauss(s - .52, .20)
     m = Mesh(); cloth(m, B, T, ln, slack, [.10, .22, .34, .46, .57, .68, .80, 1.0] if not q else [.16, .36, .56, .76, 1.0]); inner = m.copy()
-    prof = [(.25, .002), (-.004, .000), (-.018, .012), (.05, .028), (.50, .036), (.90, .031), (.98, .006)] if not q else [(.2, .002), (-.014, .006), (.08, .030), (.92, .032), (.98, .008)]
+    prof = [(.25, .002), (-.004, .000), (-.018, .012), (.05, .026), (.50, .032), (.90, .028), (.98, .006)] if not q else [(.2, .002), (-.014, .006), (.08, .030), (.92, .032), (.98, .008)]
     R = [m.ring([B.on_head(t, ln(t) + high * k, ro(t) + .016 * ear(t) + d + .004 * math.sin(3 * t + 1) * (k > .3)) for t in T], "head") for k, d in prof]
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot="hat", reg="cuff", tone=.97)
     if bob:
-        z = [m.ring([B.at_ph(t, B.ph_of(t, ln(t)) * (s + (.020 if i % 2 else -.020)), slack(t, s) + .0045) for i, t in enumerate(T)], "head") for s in (.55, .615)]; m.bridge(z[1], z[0], slot="cream", reg="", tone=1.0); pompom(m, B.at_ph(pi, .08, .205), .142, q)
+        z = [m.ring([B.at_ph(t, B.ph_of(t, ln(t)) * (s + (.020 if i % 2 else -.020)), slack(t, s) + .0110) for i, t in enumerate(T)], "head") for s in (.55, .615)]; m.bridge(z[1], z[0], slot="cream", reg="", tone=1.0); pompom(m, B.at_ph(pi, .06, .245), .142, q)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["rib", .94], "cream": ["fleece" if bob else "rib", .95]}))
 
 # ---------- caps with a peak ----------
@@ -430,7 +430,7 @@ def headwrap(B, q, id):
     f = lambda a, b, c: (lambda t: table([(0, a), (1.5, b), (pi, c)])(ab(t))[0])
     for i, (y, o, w, th, tl) in enumerate(((f(.885, .825, .70), .050, .15, .030, .02), (f(.835, .735, .59), .040, .17, .034, -.03), (f(.805, .665, .48), .028, .15, .034, .015)) if not q else ((f(.87, .78, .64), .044, .20, .034, .01), (f(.805, .672, .49), .028, .17, .034, .0))): swag(m, B, T, lambda t, y=y, tl=tl: y(t) + tl * math.sin(t), lambda t, o=o: o * lerp(.55, 1, smooth(.2, .9, ab(t))) + .003 * math.sin(6 * t), w, th, seg=k + 1 if not q else 2)
     c = B.on_head(0, .885, .092); knot(m, c, (.054, .052, .046), q)
-    for s, a, l in ((1, .66, .37), (-1, .88, .34)): loop(m, c + V3(s * .018, .012, -.012), V3(s * math.sin(a), math.cos(a), .04), l, .092, q)
+    for s, a, l in ((1, .70, .33), (-1, .93, .31)): loop(m, c + V3(s * .018, .012, -.012), V3(s * math.sin(a), math.cos(a), .04), l, .104, q)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["cotton", .84]}))
 @hat("turban")
 def turban(B, q, id):
@@ -523,11 +523,11 @@ def hijab(B, q, id):
     off = lambda t, k: lerp(.046, lerp(.012, .024, smooth(.3, 1.0, ab(t))), smooth(.55, 1, k)) + nape(t, k) + .012 * gauss(k - .86, .10) * smooth(1.2, .6, ab(t))
     up_ = D.upper(m, off, [.16, .36, .56, .76, 1.0] if not q else [.24, .56, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), .014) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]
-    E = D.hem(.43, lambda t: 4.70 - .10 * gauss(tw(t) - .30, .45), lambda t: 4.60, .055); lo = D.fall(st, None, .055, [.13, .27, .42, .57, .72, .87, 1.0] if not q else [.24, .48, .74, 1.0], lambda t, k: .020 * math.sin(pi * k), .42, E); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); D.soften(m, up_, L, it=4)
+    E = D.hem(.43, lambda t: 4.70 - .10 * gauss(tw(t) - .30, .45), lambda t: 4.60, .042); lo = D.fall(st, None, .042, [.13, .27, .42, .57, .72, .87, 1.0] if not q else [.24, .48, .74, 1.0], lambda t, k: .020 * math.sin(pi * k), .42, E); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); D.soften(m, up_, L, it=4)
     # behind: soft folds that run from the nape down to the hem; in front: the cloth lies in bows from one shoulder to the other
-    D.pleat(m, L, lambda t, k: smooth(1.15, 1.75, ab(t)) * smooth(.02, .55, k) * .036 * (.5 + .5 * math.sin(7 * t + .9 + .8 * math.sin(3 * t))) ** 1.4 + smooth(1.25, .75, ab(t)) * (.040 * (.5 + .5 * math.sin(13.5 * k - 1.1 * math.cos(1.5 * tw(t)) + .3 * tw(t))) ** 1.5 * smooth(.05, .25, k) * smooth(1.0, .80, k)))
+    D.pleat(m, L, lambda t, k: smooth(1.15, 1.75, ab(t)) * smooth(.0, .38, k) * .062 * (.5 + .5 * math.sin(7 * t + .9 + .8 * math.sin(3 * t))) ** 1.4 + smooth(1.25, .75, ab(t)) * (.040 * (.5 + .5 * math.sin(13.5 * k - 1.1 * math.cos(1.5 * tw(t)) + .3 * tw(t))) ** 1.5 * smooth(.05, .25, k) * smooth(1.0, .80, k)))
     lift_off(B, m, .011); lift_off(B, m, [.022, .030][q], only=lambda p: p[1] < CHIN - .05 or p[1] < 5.7 and p[2] < .1)
-    hem = m.ring([m.v[i] - V3(0, .030, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .034 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.75)
+    over(B, q, m, [.018, .024][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .034 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.75)
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; k = len(P); r0, r1, r2 = (m.ring([(lambda a, n_, d, f: a + n_ * h + (p - B.SC) * V3(1, 1, 0) * g)(*B.near(p, ("head", "neck"))) for p in P], [m.w[i] for i in ed]) for h, g in ((.016, .026), (.016, -.010), (.002, .0)))
     [m.bridge(a, b, slot="hat", reg="cuff", tone=x) for a, b, x in ((r0, r1, 1.0), (r1, r2, .8))]
     # the end thrown from the right cheek under the chin to the left shoulder
@@ -541,15 +541,15 @@ def hijab(B, q, id):
 @hat("hood")
 def hood(B, q, id):
     """The hood of a jumper, worn up: wide and soft, a turned hem round the face with two cords, it comes together under the chin and lies round the neck."""
-    D = Drape(B, 1.06, .835, -.10, .34, n=(5, 9) if not q else (4, 7)); m = Mesh(); ab = lambda t: abs(tw(t)); seam = lambda t, k: .014 * (min(ab(t), pi - ab(t)) < .01) * smooth(1.0, .85, k) * (not q)
+    D = Drape(B, 1.06, .835, -.10, .34, n=(5, 9) if not q else (4, 7)); m = Mesh(); ab = lambda t: abs(tw(t)); seam = lambda t, k: .007 * (min(ab(t), pi - ab(t)) < .01) * smooth(1.0, .85, k) * (not q)
     off = lambda t, k: .090 + .022 * gauss(k, .30) + .020 * gauss(k - 1, .25) * smooth(1.2, .2, ab(t)) + .080 * smooth(1.6, pi, ab(t)) * gauss(k - .47, .27) + .040 * smooth(1.3, 2.4, ab(t)) * smooth(.55, 1, k) - seam(t, k)
     up_ = D.upper(m, off, [.13, .27, .41, .55, .70, .85, 1.0] if not q else [.22, .50, .76, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), lerp(.030, .092, 1 - D.oval(t))) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]
-    E = D.hem(.40, lambda t: 4.84, lambda t: 4.74, .080); lo = D.fall(st, None, .080, [.18, .36, .54, .72, .88, 1.0] if not q else [.3, .62, 1.0], lambda t, k: .040 * math.sin(pi * k), .40, E); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); D.soften(m, up_, L, it=6)
+    E = D.hem(.40, lambda t: 4.84, lambda t: 4.74, .060); lo = D.fall(st, None, .060, [.18, .36, .54, .72, .88, 1.0] if not q else [.3, .62, 1.0], lambda t, k: .040 * math.sin(pi * k), .40, E); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); D.soften(m, up_, L, it=6)
     # where the hood meets the neck the thick cloth lies in soft rolls
     D.pleat(m, L, lambda t, k: .040 * (.5 + .5 * math.sin(12.5 * k + .9 * math.sin(2 * t + .6) - 1.4)) ** 1.5 * smooth(.08, .30, k) * smooth(1.02, .82, k) * smooth(.5, 1.5, ab(t)))
     lift_off(B, m, .070, only=lambda p: p[1] > 5.55); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05))
-    hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .050 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.7); inner = m.copy()
+    over(B, q, m, [.024, .030][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .050 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.7); inner = m.copy()
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh(); thin = [lerp(.45, 1, smooth(CHIN + .05, CHIN + .42, p[1])) for p in P]      # the roll round the face is thick above and runs out towards the chin
     for h, g in ((-.012, .066), (.016, .056), (.024, .024), (.018, -.006), (-.006, -.012), (-.022, .020)) if not q else ((-.006, .056), (.020, .036), (.004, -.010), (-.020, .02)):
         r = []
