@@ -222,7 +222,7 @@ def calf(B, q, m):
     for k, y in enumerate((rim_ - .06, 1.44, 2.04)):
         P = B.leg(y, 0, 5); c = np.mean(np.array(P), axis=0); r = []
         for p in P:
-            d = unit((p - c) * V3(1, 0, 1)); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1] + u, c[2])), Vector(d), .60) for b in tr for u in (-.16, -.08, 0, .08, .16)) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + .012] + [z - .035 for z in h])
+            d = unit((p - c) * V3(1, 0, 1)); a0 = math.atan2(d[0], d[2]); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1] + u, c[2])), Vector((math.sin(a0 + w), 0, math.cos(a0 + w))), .60) for b in tr for u in (-.18, -.09, 0, .09, .18) for w in (-.5, -.25, 0, .25, .5)) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + .012] + [z - .020 for z in h])
             if not k: z = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60); s = min(s, z[3] - .012) if z[0] is not None else s
             r.append(V3(c[0], p[1], c[2]) + d * max(.02, s))
         R.append(x.ring(r, None))
