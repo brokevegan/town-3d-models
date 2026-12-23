@@ -177,7 +177,8 @@ def bind(m, B, P, rows, slot="top", reg="torso", closed=True, tone=1.0, into=Non
     """A binding along the edge P: rows = [(how far beyond the edge, how high above it)]."""
     n = len(P); N = [B.near(p, SKIN)[1] for p in P]; N = [unit(N[i - 1] * (closed or i > 0) + 2 * N[i] + N[(i + 1) % n] * (closed or i < n - 1)) for i in range(n)]; T = [unit(P[(i + 1) % n if closed else min(i + 1, n - 1)] - P[i - 1 if closed else max(i - 1, 0)]) for i in range(n)]
     D = [unit(np.cross(N[i], T[i])) for i in range(n)]; c = np.mean(P, axis=0) if into is None else np.array(into, float); D = [-d for d in D] if sum(np.dot(d, c - p) for d, p in zip(D, P)) < 0 else D; R = []
-    for j, (d, h) in enumerate(rows): Q = clear(B, [p + e * d + k * (h + (rib * (1 if i % 2 else -1) if 0 < j < len(rows) - 1 else 0)) for i, (p, e, k) in enumerate(zip(P, D, N))], least)
+    for j, (d, h) in enumerate(rows):
+        Q = clear(B, [p + e * d + k * (h + (rib * (1 if i % 2 else -1) if 0 < j < len(rows) - 1 else 0)) for i, (p, e, k) in enumerate(zip(P, D, N))], least)
         if base is not None and j == 0: Q = [np.array(base.find_nearest(Vector(q))[0]) + k * h for q, k in zip(Q, N)]
         R.append(m.ring(Q, wt(B, Q)))
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=closed, slot=slot, reg=reg, tone=tone)
