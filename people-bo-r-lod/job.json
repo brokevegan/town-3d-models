@@ -1,0 +1,10 @@
+{
+ "name": "people-bo-r-lod",
+ "id": "1798029901",
+ "exit": 0,
+ "seconds": 142,
+ "files": [
+  "design/blender/people/out/view-bo-lod8.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
