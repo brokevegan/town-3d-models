@@ -1,0 +1,32 @@
+{
+ "id": "1798036724",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check",
+  "all",
+  "who=woman,kid,heavy,old",
+  "n=12",
+  "trace=1",
+  "then",
+  "check",
+  "idle,read,pick_up,harvest,pet,sow,feed,saw,hammer,sweep",
+  "who=heavy,old",
+  "n=12",
+  "beard=beard:long,beard:wild,beard:braided,neck:scarf",
+  "then",
+  "look",
+  "serve,pay,knock,sow,water,feed,pet,sweep,hammer,drink,eat,pick_up",
+  "who=old,woman,heavy",
+  "per=3",
+  "n=4",
+  "px=125",
+  "out=g1a",
+  "then",
+  "look",
+  "eat,serve,pay,drink",
+  "who=woman",
+  "n=12",
+  "px=170",
+  "out=g1b"
+ ]
+}
