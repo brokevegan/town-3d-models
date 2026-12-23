@@ -1,7 +1,10 @@
 {
  "name": "hair-short-b",
- "id": "1798012866",
- "exit": 1,
- "seconds": 15,
- "files": []
+ "id": "1798013062",
+ "exit": 0,
+ "seconds": 154,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/hair_short_b_0.jpg"
+ ]
 }
