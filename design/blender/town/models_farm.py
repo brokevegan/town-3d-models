@@ -1527,7 +1527,7 @@ def foersterhaus(k):
 @asset("teich", 2, 2, "farm", seed=53, colors=dict(wall="#8A7157", roof="#6F655A", door="#5D7A72"))
 def teich(k):
     """A village pond: an uneven shore of mud, stones and grass, a belt of reeds at the back, water lilies and duckweed, a landing stage with a
-    rowing boat and a fishing rod, a duck house on stilts, a pollard willow. The water is a node of its own ("wasser"). The ducks belong to
+    rowing boat and a fishing rod, a duck house on stilts, an old willow whose twigs hang down. The water is a node of its own ("wasser"). The ducks belong to
     the animals: the middle stays free."""
     calm(k); sh = lambda a: .715 * (1 + .085 * math.sin(2 * a + 1) + .060 * math.sin(3 * a + 2.2) + .030 * math.sin(5 * a + .6) + .012 * math.sin(9 * a + 2)); N = (56, 24, 12)[k.lod]; q = random.Random(3); hy = lambda a: .036 + .012 * math.sin(4 * a + 1) + .008 * math.sin(7 * a)
     mud = lambda a: .045 + .050 * smooth((math.cos(a + .85) - .80) / .18) + .022 * smooth((math.sin(5 * a + 2) - .3) * 1.4)      # how wide the bare mud is: a place where the ducks climb out at the front left
@@ -1574,7 +1574,7 @@ def teich(k):
         if -.05 < (a - 6.2832) < .66 or math.cos(a + .85) > .93 or q.random() < .2: continue      # the landing stage, the mud
         o = sh(a) + mud(a) + q.uniform(.0, .055); hh = q.uniform(.07, .16); k.plant(("grass0", "grass1", "grass0", "grass2")[i % 4], math.sin(a) * o, hy(a) * .7, math.cos(a) * o, hh * 1.5, hh, n=2, lean=.35, wind=.8)
     if not k.far: [k.plant("lavender", math.sin(a) * (sh(a) + .07), .02, math.cos(a) * (sh(a) + .07), .17, hh, n=2, color="#F0B8E0*1.1") for a, hh in ((1.62, .27), (1.50, .23), (4.95, .28), (5.07, .22), (4.60, .24))]; [k.plant("fern", x, 0, z, .19, .15, n=3, lean=.45) for x, z in ((-.60, -.86), (-.90, -.62))]
-    pollard(k, -.735, -.715, .60, .080, .64, 34, 5, (.35, .35))
+    with k.at(-.720, 0, -.700): broadleaf(k, 33, 1.85, .082, first=.30, lean=.34, limbs=11, R=.66, angle=(1.15, .45), pics=("shrub", "birch", "shrub"), size=.32, tones=(.92, 1.24), density=(.80, .55, .70)[k.lod], droop=.42, roots=.7)
     # ---- water lilies
     def pad(x, z, r, ry, c):
         n = 9 if k.near else 6; p = [(x, W + .004, z)] + [(x + math.sin(ry + .28 + (2 * PI - .56) * i / (n - 1)) * r, W + .0055 + .0025 * math.sin(i * 1.9), z + math.cos(ry + .28 + (2 * PI - .56) * i / (n - 1)) * r) for i in range(n)]
