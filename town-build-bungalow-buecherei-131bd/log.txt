@@ -1,0 +1,8 @@
+  bungalow         triangles near/middle/far [[8600, 2458, 596]]  near 83 KB, rest 39 KB, height 1.814, 1 s
+  buecherei        triangles near/middle/far [[13937, 3046, 677]]  near 122 KB, rest 46 KB, height 2.309, 2 s
+  site             triangles near/middle/far [[12996, 3138, 779]]  near 113 KB, rest 44 KB, height 3.216, 2 s
+  site-3x2         triangles near/middle/far [[13620, 3394, 817]]  near 116 KB, rest 47 KB, height 3.215, 2 s
+index: 31 models, 74 KB; middle and far 176 KB, near 434 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
