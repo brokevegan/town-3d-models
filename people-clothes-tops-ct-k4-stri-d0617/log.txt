@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 1213, in <module>
+    else: me.look(B_, a[0], want, opt)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 1123, in look
+    for w, t, p in views: (group[-1][2].append(float(t)) if group and group[-1][:2] == [w, p] else group.append([w, p, [float(t)]]))
+        ^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+Error: script failed, file: 'design/blender/people/clothes_tops.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
