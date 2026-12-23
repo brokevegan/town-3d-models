@@ -1,0 +1,11 @@
+basket triangles 1534 TOO MANY uncut 1638 points 1492 colours 11 size cm [30.6 34.6 28.9]
+hafer triangles 1184  uncut 1193 points 2083 colours 3 size cm [31.3 58.3 30.5]
+weizen triangles 1142  uncut 1151 points 1833 colours 3 size cm [30.1 60.8 26.2]
+tee triangles 619  uncut 637 points 566 colours 8 size cm [18.5  7.9 18.5]
+limonade triangles 495  uncut 532 points 475 colours 8 size cm [11.  22.9  8.1]
+milchshake triangles 563  uncut 622 points 530 colours 9 size cm [ 8.4 24.6  8.3]
+00:09.117  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-look.jpg'
+picture design/blender/people/out/props-look.jpg
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
