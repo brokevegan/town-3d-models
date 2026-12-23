@@ -1,0 +1,10 @@
+{
+ "name": "rooms-build-schaukelstuhl-himm-81eed",
+ "id": "1798014588",
+ "exit": 0,
+ "seconds": 24,
+ "files": [
+  "js/town/assets/rooms/himmelbett.bin",
+  "js/town/assets/rooms/schaukelstuhl.bin"
+ ]
+}
