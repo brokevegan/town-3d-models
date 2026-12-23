@@ -1,0 +1,14 @@
+{
+ "id": "1798039704",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "far9",
+  "overalls+top:tee,overalls+top:hoodie,overalls+top:cable,overalls+jacket:cardigan,trousers+top:shirt",
+  "q=0,1,3",
+  "who=woman,heavy",
+  "turn=30,195",
+  "near=body",
+  "size=.6"
+ ]
+}
