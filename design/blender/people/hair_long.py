@@ -404,7 +404,7 @@ class Long(Hair):
         def at(v): x = min(max(v, 0), 1) * 39; i = min(int(x), 38); u = x - i; p = lerp(P[i], P[i + 1], u) + T[i] * max(0, v - 1) * L; t = unit(lerp(T[i], T[i + 1], u)); n_ = unit(lerp(NN[i], NN[i + 1], u)); return p, unit(np.cross(t, n_)), n_
         q = s.q
         if q > 1:      # from afar: one bumpy band
-            rows, cols = ((far[0] or max(9, int(n * .60)), 4), (far[1], 3))[q - 2]; G = []; NG = []
+            rows, cols = ((far[0] or max(8, int(n * .50)), 4), (far[1], 3))[q - 2]; G = []; NG = []
             for j in range(cols):
                 a = 2 * pi * j / cols + (pi / 4 if cols == 4 else pi / 2); col = [at(i / (rows - 1)) for i in range(rows)]; k = [w(i / (rows - 1)) * (.60 if i % 2 else .36) * (.55 if i == rows - 1 else 1) for i in range(rows)]; G.append([p + sd * math.cos(a) * r + nn * math.sin(a) * r * .72 for (p, sd, nn), r in zip(col, k)]); NG.append([unit(sd * math.cos(a) + nn * math.sin(a)) for _, sd, nn in col])
             s.sheet(Flow(G, N=NG, closed=True), list(range(cols)), rows, d=.004, reg=reg or "body", wt=wt, tone=.95, cover=False); return at
@@ -636,7 +636,7 @@ def drape(H, sd, at, end, w, turn=((.06, 1.86), (-.06, 1.46), (-.18, 1.10), (-.3
     R = [max(H.around(f(y), y) + lerp(.075, .105, smooth(.05, -.15, y)) + w * .30, 0) for y in Y_]; R = [R0] + [max(r, lerp(R0, r, smooth(0, .25, y0 - y))) for r, y in zip(R, Y_)]
     for _ in range(3): R = [R[0]] + [max(R[i], (R[i - 1] + 2 * R[i] + R[min(i + 1, len(R) - 1)]) / 4) for i in range(1, len(R))]
     P += [V3(math.sin(f(y)) * r, CHIN + y, AX + math.cos(f(y)) * r) for y, r in zip(Y_, R[1:])]; Q = spline(P, 40); cut = int(39 * tie); wt = lambda p: H.wt(p, .16); out = lambda p: unit(V3(p[0], .10 + .5 * smooth(-.1, -.4, p[1] - CHIN) * smooth(.25, .45, abs(p[0])), p[2] - AX))
-    T0_ = H.tail([Q[0] - (Q[3] - Q[0]) * .7, Q[0], Q[2], Q[5]], lambda v: w * float(np.interp(v, (0, .35, .7, 1), (.34, .52, .50, .36))), n=10, M=8, flat=.80); H.sheet(T0_, [10 * i / c_ for c_ in ((8, 6, 4, 3)[H.q],) for i in range(c_)], (5, 4, 3, 2)[H.q], d=0, tone=.98, reg="body", wt=wt, cover=False)      # the hair runs together into the braid
+    T0_ = H.tail([Q[0] - (Q[3] - Q[0]) * .7, Q[0], Q[2], Q[5]], lambda v: w * float(np.interp(v, (0, .35, .7, 1), (.34, .52, .50, .36))), n=10, M=8, flat=.80); H.q < 3 and H.sheet(T0_, [10 * i / c_ for c_ in ((8, 6, 4, 3)[H.q],) for i in range(c_)], (5, 4, 3, 2)[H.q], d=0, tone=.98, reg="body", wt=wt, cover=False)      # the hair runs together into the braid
     H.plait(Q[:cut + 1], out, lambda v: w * float(np.interp(v, (0, .12, .6, 1), (.90, 1.0, .94, .72))), wt=wt); e, d = Q[cut], unit(Q[-1] - Q[cut - 2]); T_ = H.tail([e - d * .01, e + d * .05, e + d * .11, e + d * .17], lambda v: w * float(np.interp(v, (0, .35, 1), (.26, .42, .12))), n=10, M=8, flat=.8)
     H.bundle(T_, 7, w * .46, wt=wt, reg="body", rows=(4, 3, 3, 3), cols=(8, 6, 4, 3), ends=(.85, 1.2), lrows=5); H.band(e, d, w * .27, .015, wt=wt)
 
