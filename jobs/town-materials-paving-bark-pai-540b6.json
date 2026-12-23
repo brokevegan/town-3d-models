@@ -1,0 +1,15 @@
+{
+ "id": "1797984229",
+ "script": "design/blender/town/materials.py",
+ "args": [
+  "paving",
+  "bark",
+  "painted",
+  "metal",
+  "straw",
+  "grass",
+  "soil",
+  "gravel",
+  "rock"
+ ]
+}

@@ -54,7 +54,7 @@ def shirt(B, q):
     ys = np.linspace(B.neck(0, .0)[1], up(3.08) - .085, 14 if q == 0 else 7); P, N = zip(*[on_front(B, m, y, 0, .002) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
     if q == 0:
         for y in np.linspace(4.88, 3.10, 7): p, nn = on_front(B, m, y, 0, 0); button(m, p, nn, w=wt(B, [p])[0])
-        g = [[on_front(B, m, lerp(4.56, 4.28, j / 3) - (.03 if j == 3 and i == 2 else 0), lerp(.14, .36, i / 4), .008) for i in range(5)] for j in range(4)]; R = [m.ring([p for p, _ in r], wt(B, [p for p, _ in r])) for r in g]
+        g = [[on_front(B, m, lerp(4.36, 4.07, j / 3) - (.03 if j == 3 and i == 2 else 0), lerp(.135, .345, i / 4), .008) for i in range(5)] for j in range(4)]; R = [m.ring([p for p, _ in r], wt(B, [p for p, _ in r])) for r in g]
         for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="top", reg="torso", tone=1.02)
     return m, opt
 
