@@ -1,0 +1,12 @@
+{
+ "id": "1798050499",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-h3",
+  "jacket:blazer,jacket:coat,jacket:raincoat,jacket:denim,jacket:uniform,jacket:cardigan",
+  "views=woman/60/bow@0.5,woman/20/bow@0.5,heavy/20/idle@0,old/160/idle@0",
+  "near=bust",
+  "px=.6"
+ ]
+}
