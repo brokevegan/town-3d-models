@@ -1,27 +1,78 @@
-body 17.9
-bottom:trousers level 0: 1482 triangles; top: 161 points inside, 58 of 60 moments with faults [('heavy run@.35', (7, 0.053, [-0.21, 3.24, 0.39])), ('heavy run@.85', (4, 0.052, [0.21, 3.24, 0.39])), ('big sit', (26, 0.047, [0.05, 1.99, 0.37])), ('woman sit', (38, 0.046, [0.04, 2.0, 0.36])), ('woman run@.35', (5, 0.046, [-0.2, 2.88, 0.4])), ('old sit', (11, 0.046, [-0.25, 2.12, 0.26]))]
-bottom:chinos level 0: 1586 triangles; skin: 70 points inside, 0 of 60 moments with faults []
-bottom:chinos level 0: 1586 triangles; top: 161 points inside, 60 of 60 moments with faults [('heavy run@.35', (6, 0.053, [-0.21, 3.24, 0.39])), ('heavy run@.85', (7, 0.052, [0.21, 3.24, 0.39])), ('man run@.85', (6, 0.051, [0.21, 3.23, 0.38])), ('woman sit', (45, 0.05, [0.04, 2.0, 0.35])), ('old sit', (19, 0.046, [-0.25, 2.12, 0.26])), ('old run@.85', (7, 0.046, [0.22, 2.89, 0.34]))]
-bottom:shorts level 0: 1034 triangles; skin: 31 points inside, 0 of 60 moments with faults []
-bottom:shorts level 0: 1034 triangles; top: 161 points inside, 60 of 60 moments with faults [('heavy run@.35', (7, 0.053, [-0.21, 3.24, 0.39])), ('heavy run@.85', (7, 0.052, [0.21, 3.24, 0.39])), ('woman run@.35', (6, 0.046, [-0.2, 2.88, 0.4])), ('old sit', (13, 0.046, [-0.25, 2.12, 0.26])), ('old run@.35', (6, 0.046, [-0.22, 2.88, 0.33])), ('old run@.85', (7, 0.046, [0.22, 2.89, 0.34]))]
-bottom:cargo level 0: 1910 triangles; top: 161 points inside, 60 of 60 moments with faults [('old sit', (16, 0.052, [-0.25, 2.12, 0.26])), ('big run@.85', (6, 0.052, [0.2, 2.9, 0.41])), ('big sit', (31, 0.048, [-0.24, 2.14, 0.35])), ('heavy run@.6', (7, 0.047, [0.21, 3.23, 0.33])), ('woman sit', (39, 0.046, [-0.23, 2.13, 0.33])), ('man sit', (6, 0.046, [0.23, 2.37, 0.3]))]
-bottom:leggings level 0: 1312 triangles; skin: 124 points inside, 29 of 60 moments with faults [('man walk@.8', (2, 0.009, [-0.38, 0.76, 0.02])), ('heavy walk@.8', (2, 0.008, [-0.38, 0.76, 0.02])), ('woman walk@.8', (4, 0.007, [-0.34, 0.61, -0.03])), ('woman run@.6', (2, 0.007, [-0.34, 0.61, 0.36])), ('man run@.1', (2, 0.007, [-0.38, 1.19, -0.15])), ('man run@.6', (2, 0.007, [-0.39, 0.77, 0.47]))]
-bottom:leggings level 0: 1312 triangles; top: 161 points inside, 60 of 60 moments with faults [('man run@.85', (15, 0.057, [0.08, 3.15, 0.35])), ('man walk@.05', (13, 0.055, [0.08, 3.15, 0.37])), ('heavy walk@.05', (11, 0.055, [0.08, 3.15, 0.38])), ('heavy sit', (17, 0.053, [-0.44, 2.49, 0.29])), ('man sit', (14, 0.052, [0.42, 2.47, 0.28])), ('child run@.85', (16, 0.052, [0.07, 2.29, 0.27]))]
-bottom:joggers level 0: 1384 triangles; skin: 95 points inside, 0 of 60 moments with faults []
-bottom:joggers level 0: 1384 triangles; top: 161 points inside, 60 of 60 moments with faults [('woman run@.1', (20, 0.063, [-0.04, 2.79, 0.34])), ('big run@.1', (21, 0.061, [-0.04, 2.78, 0.36])), ('man idle', (32, 0.06, [0.09, 3.43, 0.46])), ('heavy idle', (40, 0.06, [0.09, 3.41, 0.48])), ('heavy run@.35', (25, 0.06, [-0.21, 3.24, 0.39])), ('man run@.35', (25, 0.058, [0.07, 3.16, 0.42]))]
-bottom:wide level 0: 1208 triangles; top: 161 points inside, 60 of 60 moments with faults [('big run@.1', (10, 0.063, [-0.04, 2.78, 0.36])), ('woman sit', (39, 0.045, [0.04, 2.0, 0.36])), ('big sit', (25, 0.045, [0.05, 1.99, 0.37])), ('woman run@.35', (10, 0.042, [-0.01, 2.72, 0.34])), ('big walk@.3', (8, 0.042, [0.0, 2.87, 0.38])), ('woman run@.6', (8, 0.04, [-0.01, 2.8, 0.34]))]
-bottom:culottes level 0: 1020 triangles; skin: 242 points inside, 30 of 60 moments with faults [('heavy run@.6', (5, 0.331, [0.35, 1.58, 0.32])), ('big walk@.3', (50, 0.312, [0.36, 1.46, 0.27])), ('old walk@.3', (34, 0.299, [0.34, 1.43, 0.21])), ('big idle', (15, 0.298, [0.31, 1.58, 0.15])), ('big walk@.8', (49, 0.293, [0.27, 1.58, 0.55])), ('big run@.1', (96, 0.293, [0.27, 1.33, 0.59]))]
-bottom:culottes level 0: 1020 triangles; top: 161 points inside, 59 of 60 moments with faults [('woman run@.1', (9, 0.067, [-0.04, 2.79, 0.34])), ('big run@.1', (9, 0.063, [-0.04, 2.78, 0.36])), ('heavy run@.35', (9, 0.059, [-0.21, 3.24, 0.39])), ('man run@.35', (9, 0.057, [-0.21, 3.23, 0.38])), ('old run@.35', (11, 0.053, [-0.22, 2.88, 0.33])), ('big run@.35', (12, 0.052, [-0.2, 2.89, 0.41]))]
-bottom:skirt level 0: 1168 triangles; skin: 0 points inside, 0 of 60 moments with faults []
-bottom:skirt level 0: 1168 triangles; top: 161 points inside, 60 of 60 moments with faults [('heavy sit', (35, 0.048, [0.01, 2.22, 0.44])), ('old sit', (32, 0.046, [0.05, 2.03, 0.36])), ('man sit', (40, 0.042, [0.01, 2.23, 0.41])), ('heavy run@.35', (7, 0.041, [-0.4, 3.35, 0.4])), ('heavy run@.85', (7, 0.041, [0.41, 3.33, 0.44])), ('man run@.35', (9, 0.04, [-0.39, 3.31, 0.41]))]
-bottom:longskirt level 0: 1600 triangles; skin: 82 points inside, 6 of 60 moments with faults [('big sit', (17, 0.473, [0.36, 1.09, 1.39])), ('big run@.6', (1, 0.47, [0.21, 1.34, 0.17])), ('old sit', (14, 0.456, [0.33, 1.02, 1.25])), ('woman sit', (14, 0.45, [0.33, 1.08, 1.37])), ('child sit', (10, 0.432, [-0.27, 0.91, 1.11])), ('man walk@.55', (1, 0.007, [0.18, 1.17, -0.83]))]
-bottom:longskirt level 0: 1600 triangles; top: 161 points inside, 60 of 60 moments with faults [('heavy run@.85', (28, 0.095, [0.21, 3.24, 0.39])), ('man run@.85', (26, 0.092, [0.21, 3.23, 0.38])), ('man run@.35', (27, 0.091, [-0.21, 3.23, 0.38])), ('heavy run@.35', (28, 0.09, [-0.21, 3.24, 0.39])), ('big run@.35', (25, 0.082, [-0.2, 2.89, 0.41])), ('big run@.85', (32, 0.082, [0.2, 2.9, 0.41]))]
-bottom:pleated level 0: 1032 triangles; skin: 0 points inside, 0 of 60 moments with faults []
-bottom:pleated level 0: 1032 triangles; top: 161 points inside, 0 of 60 moments with faults []
-bottom:overalls level 0: 2266 triangles; shirt: 77 points inside, 7 of 60 moments with faults [('heavy sit', (7, 0.035, [-0.26, 2.41, 0.3])), ('old sit', (8, 0.031, [-0.24, 2.14, 0.24])), ('woman sit', (8, 0.023, [0.21, 2.16, 0.3])), ('man sit', (6, 0.021, [0.23, 2.39, 0.29])), ('child sit', (3, 0.017, [0.18, 1.74, 0.24])), ('woman run@.35', (1, 0.007, [-0.19, 2.92, 0.38]))]
-bottom:pinafore level 0: 1872 triangles; skin: 0 points inside, 0 of 60 moments with faults []
-bottom:pinafore level 0: 1872 triangles; shirt: 169 points inside, 6 of 60 moments with faults [('old sit', (44, 0.099, [-0.0, 2.06, 0.31])), ('man sit', (44, 0.097, [-0.0, 2.29, 0.37])), ('heavy sit', (43, 0.095, [-0.0, 2.28, 0.39])), ('big sit', (26, 0.068, [-0.02, 2.0, 0.38])), ('woman sit', (15, 0.067, [0.01, 2.02, 0.36])), ('child sit', (4, 0.044, [-0.03, 1.64, 0.3]))]
-time 63.8
+body 24.0
+bottom:skirt top:blouse 0 1112
+00:43.581  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:45.090  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:47.589  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:49.278  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:51.560  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:53.031  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:55.408  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+00:56.900  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:skirt top:longsleeve 0 1112
+00:59.958  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:01.470  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:03.972  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:05.708  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:07.980  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:09.407  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:11.786  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:13.291  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:longskirt top:tee 0 1600
+01:16.416  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:17.875  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:20.325  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:21.980  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:24.249  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:25.615  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:28.005  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:29.468  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:pleated top:peter 0 1008
+01:32.828  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:34.311  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:36.761  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:38.411  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:40.683  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:42.076  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:44.461  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:45.934  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:pleated top:longsleeve 0 1008
+01:48.239  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:49.745  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:52.236  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:54.017  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:56.253  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+01:57.668  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:00.048  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:01.540  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:wide top:peter 0 1144
+02:04.109  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:05.590  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:08.080  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:09.732  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:11.998  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:13.389  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:15.805  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:17.290  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:trousers top:shirt 0 1450
+02:20.728  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:22.230  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:24.719  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:26.402  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:28.659  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:30.032  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:32.443  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:33.931  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+bottom:shorts top:tee 0 1002
+02:36.415  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:37.888  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:40.340  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:41.993  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:44.231  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:45.599  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:47.982  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+02:49.437  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_b.png'
+picture view-bo-behind2 (2432, 2432, 4)
+time 165.2
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit

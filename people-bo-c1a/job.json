@@ -1,9 +1,10 @@
 {
  "name": "people-bo-c1a",
- "id": "1798016554",
+ "id": "1798025664",
  "exit": 0,
- "seconds": 72,
+ "seconds": 180,
  "files": [
+  "design/blender/people/out/view-bo-behind2.jpg",
   "design/blender/people/out/base.cache"
  ]
 }
