@@ -1,0 +1,13 @@
+{
+ "name": "people-headgear-all-look-h12-s-40f34",
+ "id": "1798040178",
+ "exit": 0,
+ "seconds": 275,
+ "files": [
+  "design/blender/people/out/view-h13.png",
+  "design/blender/people/out/view-h12.png",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-h10.png",
+  "design/blender/people/out/view-h8.png"
+ ]
+}
