@@ -4,15 +4,16 @@
 # Things only ever touch in pairs (hat-skull, hat-hair, hat-glasses, glasses-face, beard-face, beard-glasses), so checking every pair
 # on every head covers every combination of head × hairstyle × hat × glasses × beard × age.
 # Prints a table, writes out/fit.json with the worst head for each pair. Lengths in body units: .01 = 3 mm.
-import sys, os, json, zlib, struct
+import sys, os, json, zlib, struct, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from core import *
-import base, head, importlib
+import base, head, importlib, core
+TMP = tempfile.mkdtemp()
 LIMITS = dict(sink=.012, rim=.115, poke=.010, share=.01, bridge=.035, temple=.045, lens=.0, beard_gap=.030, ear=.015)
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def make(module):
     """On another computer there are no finished parts yet: builds them first."""
-    if any(f.startswith("people-" + module) for f in (os.listdir(OUT) if os.path.isdir(OUT) else [])): return
+    if any(f.startswith("people-" + module) for f in (os.listdir(OUT) if os.path.isdir(OUT) else [])): return OUT
     B = base.load()
     for f in sorted(os.listdir(HERE)):
         if not f.endswith(".py") or f[:-3].split("_")[0] != module: continue
@@ -20,13 +21,13 @@ def make(module):
         for n, fn in M.PARTS.items():
             if OWNER.get(n, f[:-3]) != f[:-3]: continue
             for q in (1,): m = fn(B, q); pk.part(n, m[0], q, **{**m[1], "noao": True}) if m else None
-        os.makedirs(OUT, exist_ok=True); pk.write()
+        core.OUT = TMP; pk.write(); core.OUT = OUT
+    return TMP
 def read(module):
-    make(module)
-    P = {}
-    for f in sorted(os.listdir(OUT)):
+    D_ = make(module); P = {}
+    for f in sorted(os.listdir(D_)):
         if not f.startswith("people-" + module) or not f.endswith(".bin") or f[7:-4].replace("-hi", "").split("_")[0] != module: continue
-        p = os.path.join(OUT, f)
+        p = os.path.join(D_, f)
         b = zlib.decompress(open(p, "rb").read()); n = struct.unpack("<I", b[4:8])[0]; h = json.loads(b[8:8 + n]); o = 8 + n
         for name, lv in h["parts"].items():
             for q, d in lv.items():
@@ -85,21 +86,21 @@ def note(pair, what, value, bad, where):
 count = 0
 for who, mix in AGES.items():
     for face in head.FACE_SHAPES:
-        at = f"{who}, {face}"; count += 1; c = warp(mix)(B.SC[None])[0]; F0 = face_pts(mix, face); skull = tree(F0, tri_h); ear = tree(F0, tri_ear); shells = {}
+        at = f"{who}, {face}"; count += 1; c = warp(mix)(B.SC[None])[0]; F0 = face_pts(mix, face); FF = face_pts(mix, face, [("ears:flat", 1)]); skull = tree(FF, tri_h + tri_ear); ear = tree(F0, tri_ear); shells = {}
         for n in hats:
             e = lv(H_[n]); P = shift(e, mix, face); d = sd(skull, P); note(n + " on the skull", "sinks in", max(0, -d.min()), -d.min() > LIMITS["sink"], at); shells[n] = shell(tree(P, e["I"]), c)
-            FE = face_pts(mix, face, [("ears:flat", 1)]) if e.get("noears") else F0; o = over(shells[n], FE[EAR_I], c); note(n + " on the skull", "ear through the hat", float(np.sort(o)[-3]), np.sort(o)[-3] > LIMITS["ear"], at)
+            FE = FF if e.get("noears") else F0; o = over(shells[n], FE[EAR_I], c); note(n + " on the skull", "ear through the hat", float(np.sort(o)[-3]), np.sort(o)[-3] > LIMITS["ear"], at)
             t, ph, r = polar(P, c); g = [d[(np.floor(t * 12) == k)][np.argsort(-ph[np.floor(t * 12) == k])[:3]].min() for k in range(12) if (np.floor(t * 12) == k).sum() > 2]; note(n + " on the skull", "gap at the rim (median)", float(np.median(g)), np.median(g) > LIMITS["rim"], at)
         for s in styles:
-            e = lv(H_[s]); F1 = tree(face_pts(mix, face, [("ears:flat", 1)]), tri_h + tri_ear) if e.get("noears") else skull; U = np.unique(e["I"][e["under"]]) if e["under"].any() else []
-            if len(U): d = sd(F1, shift(e, mix, face)[U]); share = float((d < -.004).mean()); note(s + " on the skull", "under layer in the skin (share)", share, share > .02, at); note(s + " on the skull", "stands off (top tenth)", float(np.percentile(d, 90)), np.percentile(d, 90) > .06, at)
+            e = lv(H_[s]); U = np.unique(e["I"][e["under"]]) if e["under"].any() else []
+            if len(U): d = sd(skull, shift(e, mix, face)[U]); share = float((d < -.004).mean()); note(s + " on the skull", "under layer in the skin (share)", share, share > .02, at); note(s + " on the skull", "stands off (top tenth)", float(np.percentile(d, 90)), np.percentile(d, 90) > .06, at)
             keep = np.zeros(e["n"], bool); keep[e["I"][~e["updo"]].ravel()] = True
             for n in hats:
                 P = shift(e, mix, face, press(e["P"], lv(H_[n]).get("limit")))[keep]; o = over(shells[n], P, c); share = float((o > LIMITS["poke"]).mean()); note(f"{s} under {n}", "hair through the hat (share)", share, share > LIMITS["share"], at)
         for g in glasses:
             e = lv(H_[g]); z0, z1 = B.mark["earL"][2] + .05, B.mark["bridge"][2] - .06; w = np.clip((e["P"][:, 2] - z0) / (z1 - z0), 0, 1); w = w * w * (3 - 2 * w); lens = e["S"] == SI["glass"]; front = e["P"][:, 2] > z1
             for nose, dz in N0.items():
-                P = shift(e, mix, face, e["P"] + np.outer(w * dz, [0, 0, 1])); f = tree(face_pts(mix, face, [("nose:" + nose, 1)]), tri_h); d = sd(f, P[front]); a2 = f"{at}, nose {nose}"; mid = np.abs(P[front][:, 0]) < .13
+                P = shift(e, mix, face, e["P"] + np.outer(w * dz, [0, 0, 1])); f = tree(face_pts(mix, face, [("nose:" + nose, 1), ("ears:flat", 1)]), tri_h + tri_ear); d = sd(f, P[front]); a2 = f"{at}, nose {nose}"; mid = np.abs(P[front][:, 0]) < .13
                 note(g + " on the face", "frame sinks in", max(0, -d.min()), -d.min() > LIMITS["sink"], a2); note(g + " on the face", "gap at the bridge", float(d[mid].min()), d[mid].min() > LIMITS["bridge"], a2)
                 if lens.any(): dl = sd(f, P[lens]); note(g + " on the face", "lens touches the eye", max(0, -dl.min()), -dl.min() > LIMITS["lens"], a2)
             arm = (e["P"][:, 2] < z1) & (np.abs(e["P"][:, 0]) > .15); d = sd(skull, P[arm]); note(g + " on the face", "arm sinks into the head", max(0, -np.percentile(d, 3)), -np.percentile(d, 3) > LIMITS["sink"], at); note(g + " on the face", "arm stands off (middle)", float(np.median(d)), np.median(d) > .10, at)
@@ -108,6 +109,13 @@ for who, mix in AGES.items():
         for b in beards:
             e = lv(H_[b]); P = shift(e, mix, face); d = sd(skull, P); note(b + " on the face", "gap to the skin", float(np.percentile(d, 5)), np.percentile(d, 5) > LIMITS["beard_gap"], at)
     print("checked", who, flush=True)
+if "why" in os.environ or 1:      # where do the worst points lie?
+    for who, mix in (("mean", {}), ("man", AGES["man"]), ("old woman", AGES["old woman"])):
+        FF = face_pts(mix, "oval", [("ears:flat", 1)]); sk = tree(FF, tri_h + tri_ear)
+        for n in hats + glasses + styles:
+            e = lv(H_[n]); P = shift(e, mix, "oval"); d = sd(sk, P); k = np.argsort(d)[:4]
+            if n in styles: U = np.unique(e["I"][e["under"]]); k = U[np.argsort(d[U])[:4]]
+            print("   why", who, n, " | ".join(f"{d[i]:.3f} at {np.round(P[i], 2).tolist()}" for i in k))
 rows = [(p, w, *v) for (p, w), v in worst.items()]; json.dump([dict(pair=r[0], what=r[1], worst=round(r[2], 4), failed=r[3], where=r[4], failures=r[5], heads=r[6]) for r in rows], open(os.path.join(OUT, "fit.json"), "w"), indent=1)
 print(f"\n{count} heads, {sum(r[6] for r in rows)} checks, {sum(r[5] for r in rows)} failures"); by = {}
 for r in rows: k = (r[0].split(" ")[0].split(":")[0] + " " + " ".join(x.split(":")[0] for x in r[0].split(" ")[1:]), r[1]); by.setdefault(k, []).append(r)

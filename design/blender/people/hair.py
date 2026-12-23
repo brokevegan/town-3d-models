@@ -100,12 +100,12 @@ class Hair:
         head_ = lambda p: s.B.near(p, ("head", "neck"))
         for i, p in enumerate(s.m.v):
             q, n, d, _ = head_(p)
-            if d < least: s.m.v[i] = q + n * least
+            if -.06 < d < least: s.m.v[i] = q + n * least
         for _ in range(2):
             for f, a in zip(s.m.f, s.m.a):
                 if a[2] != "under": continue
                 c = np.mean([s.m.v[i] for i in f], axis=0); q, n, d, _ = head_(c)
-                if d < least * .7:
+                if -.06 < d < least * .7:
                     for i in f: s.m.v[i] = s.m.v[i] + n * (least - d) * .8
     def done(s): return s.m, dict(corner=s.uv, normals=s.N, asis=True, noao=True, meta=s.meta)
     def far(s, q):
