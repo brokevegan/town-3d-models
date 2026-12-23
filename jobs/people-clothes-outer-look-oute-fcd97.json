@@ -1,0 +1,16 @@
+{
+ "id": "1798028559",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-u1",
+  "jacket:blazer,jacket:coat,jacket:labcoat,jacket:puffer",
+  "near=body",
+  "px=.6",
+  "q=1",
+  "who=woman",
+  "pose=walk@0.1,walk@0.35,sit",
+  "turn=35,150",
+  "spp=8"
+ ]
+}
