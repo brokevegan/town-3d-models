@@ -1,0 +1,7 @@
+{
+ "id": "1797995618",
+ "script": "design/blender/people/build.py",
+ "args": [
+  "props_all"
+ ]
+}
