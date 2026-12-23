@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-ct-t0-tuni-7ae00",
+ "id": "1798063927",
+ "exit": 0,
+ "seconds": 60,
+ "files": [
+  "design/blender/people/out/tops-ct-t0.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
