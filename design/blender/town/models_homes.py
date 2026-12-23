@@ -169,10 +169,10 @@ def tor(k, *a, **o):
 def wand(k, *a, detail=None, **o):
     """k.wall with a wider net in the middle distance; far away a wall with a door is laid in four or six pieces, so that it bulges with its door."""
     if k.far and getattr(k, "has_door", False):
-        k.has_door = False; x0, x1, y0, y1, *r = a; g = o.pop("gable", None); ny = max(2, round((y1 - y0) / .65))
+        k.has_door = False; x0, x1, y0, y1, *r = a; holes = r.pop(1) if len(r) > 1 else o.pop("holes", ()); g = o.pop("gable", None); o = {**o, "corners": 0}; ny = max(2, round((y1 - y0) / .65))
         for i in range(ny):
-            for j in range(2): k.wall(x0 + (x1 - x0) * j / 2, x0 + (x1 - x0) * (j + 1) / 2, y0 + (y1 - y0) * i / ny, y0 + (y1 - y0) * (i + 1) / ny, *r, **{**o, "corners": 0})
-        if g: k.wall(x0, x1, y1, y1, *r, gable=g, **{**o, "corners": 0})
+            for j in range(2): k.wall(x0 + (x1 - x0) * j / 2, x0 + (x1 - x0) * (j + 1) / 2, y0 + (y1 - y0) * i / ny, y0 + (y1 - y0) * (i + 1) / ny, *r, holes=() if i or j else holes, **o)
+        if g: k.wall(x0, x1, y1, y1, *r, gable=g, **o)
         return
     k.wall(*a, detail=1.6 if k.lod == 1 else detail, **o)
 def fen(k, x, y, w, h, look=0, arch=0, frame="#E9E3D4", trim=None, sill=SAND, shutters=None, box=None, bars=(2, 1), depth=.060, tw=.032, t=.019, trimsurf=None, leaf="louvre", hood=False, finish="glass"):
