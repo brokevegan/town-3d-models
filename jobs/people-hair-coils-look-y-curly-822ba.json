@@ -1,0 +1,13 @@
+{
+ "id": "1798026831",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "y",
+  "curly,hightop,twists,coily,cornrows",
+  "who=heavy,old",
+  "turn=180",
+  "q=0,1",
+  "w=330"
+ ]
+}

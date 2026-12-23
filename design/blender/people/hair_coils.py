@@ -231,7 +231,7 @@ def coily(H, q, id):
     H.tufts((60, 80), .066 if q == 0 else .10, .050 if q == 0 else .080, lean=1.1, spread=1.05, v=(.70, .995), sink=.3); H.rimtufts((26, 14), .055, .055, a=1.0, sink=.45); H.ao = .07; H.roots(.02, .075, .7)
 TOP = dict(line=hairline(burn=.46, ear=.64, back=.12))
 def top_shape(H, more=0.0):
-    f = ball_lift(H, V3(0, .02, -.030), V3(.330, .570, .392), .010, 5.5); return lambda t, ph: lerp(f(t, ph), .010, smooth(1.08, 1.62, ph)) + more * smooth(1.5, 1.0, ph)
+    f = ball_lift(H, V3(0, .02, -.030), V3(.330, .570, .392), .026, 5.5); return lambda t, ph: lerp(f(t, ph), .026, smooth(1.08, 1.62, ph)) + .030 * nape(t, ph) + more * smooth(1.5, 1.0, ph)
 @coils("hightop", far=lambda H, q, id: lumps(H, q, TOP["line"], top_shape(H, .014), 0, .013, seed=8, radial=True))
 def hightop(H, q, id):
     """Sides and back cut close, on top a high block of coils with a flat top and soft edges, a touch higher at the front."""
