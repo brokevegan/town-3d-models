@@ -1,8 +1,8 @@
 # Town people: quick pictures of parts without the app (Workbench, a few seconds).
-#   python design/blender/run.py design/blender/people/show.py body                      the naked body, front / three-quarter / side / back
+#   python design/blender/run.py design/blender/people/show.py body                      the dress form, always in a plain body suit: front / three-quarter / side / back
 #   python design/blender/run.py design/blender/people/show.py top:shirt bottom:jeans    parts of any module, worn
 # options: q=1 level of detail, look=kid or look=fem,heavy shapes, near=head|torso|legs|hand|foot, pose=walk@0.25 a moment of a clip,
-#          bare=1 leave the hidden skin on, out=name (picture design/blender/people/out/<name>.png)
+#          out=name (picture design/blender/people/out/<name>.png)
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import bpy, importlib
@@ -37,12 +37,12 @@ if __name__ == "__main__":
     B = base.load(); q = int(opt.get("q", 0)); hide = set(); add = []
     for name in want:
         if name == "body": continue
-        for mod in ("clothes", "headgear", "hair", "props"):
-            try: M = importlib.import_module(mod)
-            except ModuleNotFoundError: continue
+        for mod in sorted(f[:-3] for f in os.listdir(HERE) if f.endswith(".py") and f[:-3].split("_")[0] in ("clothes", "headgear", "hair", "props")):
+            M = importlib.import_module(mod)
             if name in getattr(M, "PARTS", {}): m, kw = M.PARTS[name](B, q); add.append(m); hide |= set(kw.get("meta", {}).get("hide", ())); break
         else: print("unknown part", name)
-    m = B.as_mesh(None if opt.get("bare") else [z for z in ZONES if z not in hide])
+    m = B.as_mesh([z for z in ZONES if z not in hide]); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "thighA", "thighB", "shinA"); zones = [z for z in B.zone if z not in hide]
+    m.a = [("dark", *a[1:]) if z in SUIT else a for a, z in zip(m.a, zones)]      # the body is always clothed, in every picture
     for i, f in enumerate(m.f):
         s = B.slot[f[0]]
         if s != "skin" and all(B.slot[j] != "skin" for j in f): m.a[i] = (s, *m.a[i][1:])

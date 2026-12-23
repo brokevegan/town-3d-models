@@ -1,4 +1,6 @@
-"""Paints the ground of the town game land: eight surfaces that repeat both ways, all worked out from height fields by numpy.
+"""The ground of the town game land: eight surfaces that repeat both ways. Meadow, dry meadow, earth and the floor of the woods are painted by
+numpy from height fields; gravel, cobbles, sand and rock are made from free CC0 photographs (design/blender/src/ph, see design/blender/src/SOURCES.md):
+evened out, given our colours, their heights worked out from the normal map.
   python design/blender/run.py design/blender/nature/surfaces.py [layer ...] [pack]     (about 10 s a layer; no layer: all, then pack)
 Each layer is painted at 1024 px and saved as work/<layer>.npy (512 px: colour 3, slope x, slope y, height, roughness, shade); "pack" puts them into
   js/town/assets/nature-c.webp   2048 x 1024  colour, 4 x 2 layers
@@ -6,11 +8,11 @@ Each layer is painted at 1024 px and saved as work/<layer>.npy (512 px: colour 3
   js/town/assets/nature-h.webp   2048 x 1536  grey: height (upper two rows of 512), then roughness and shade at 256
 js/town/nature.js reads them. The order of LAYERS and the sizes there must stay the same as LAYERS in nature.js.
 1 unit = 1 town cell = about 2.6 m. Colours are what the eye should see in even light; light directions are never painted."""
-import sys, os, time, gc
+import sys, os, time, gc, bpy
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "town"))
 from paint import np, sm, vnoise, fbm, voronoi, blur, down2, hexc, save, OUT
 WORK = os.path.join(HERE, "work"); os.makedirs(WORK, exist_ok=True)
-LAYERS = [("meadow", 1.3), ("dry", 1.5), ("soil", 1.2), ("path", 1.6), ("cobble", 1.25), ("sand", 1.5), ("rock", 2.0), ("forest", 1.4)]
+LAYERS = [("meadow", 1.3), ("dry", 1.5), ("soil", 1.2), ("path", 1.2), ("cobble", 1.08), ("sand", 1.4), ("rock", 2.6), ("forest", 1.4)]
 N = 1024; f32 = np.float32
 yy, xx = np.meshgrid((np.arange(N, dtype=f32) + .5) / N, (np.arange(N, dtype=f32) + .5) / N, indexing="ij")
 n2 = lambda c, seed, o=4, g=.5: fbm(N, N, c, c, seed, o, g)
@@ -89,34 +91,43 @@ def m_soil(s):
     for cells, share, h, sd in ((18, .55, .030, 54), (38, .62, .017, 55), (80, .70, .008, 56)):
         ed, i, dx, dy = voronoi(N, N, cells, cells, sd, .85); r = np.random.default_rng(sd); on = r.random(cells * cells).astype(f32)[i] < share; q = r.random(cells * cells).astype(f32)[i]; d = np.hypot(dx, dy) / (.36 + .28 * q) * (1 + (n2(cells * 3, sd + 9, 2) - .5) * .8); dome = np.sqrt(np.clip(1 - d * d, 0, 1)) * on; H += dome * h * (.5 + .7 * q); C *= (1 + dome * .22 - .12 * on * np.exp(-((d - 1) / .2) ** 2) + (q - .5) * .12 * (dome > 0))[..., None]
     H += (f - .5) * .008; C *= (.82 + f * .36)[..., None]; H, C, R = pebbles(H, C, np.full((N, N), .93, f32), 24, 57, .16, (.10, .27), ("#8D8272", "#A39782", "#776D60"), .022); blades(s, 260, .11, .0042, ("#8D7650", "#A28A5E", "#6B563A"), 58, H, C, (.030, .050), curve=2.4); blades(s, 500, .05, .0050, GRASS[1], 59, H, C, (.026, .046), where=sm(.6, .75, n2(4, 60, 3))); return C, H, R
+PH = os.path.join(HERE, "..", "src", "ph")
+def photo(name, colour="diff"):
+    """Colour, slope x, slope y (down), roughness, shade of one of the free photographs, 1024 x 1024."""
+    def load(kind):
+        im = bpy.data.images.load(os.path.join(PH, "%s_%s_1k.jpg" % (name, kind))); im.colorspace_settings.name = "Non-Color"; w, h = im.size; a = np.empty(w * h * 4, f32); im.pixels.foreach_get(a); bpy.data.images.remove(im); return a.reshape(h, w, 4)[::-1, :, :3].copy()
+    C, n, arm = load(colour), load("nor_gl") * 2 - 1, load("arm"); z = np.maximum(n[..., 2], .25); return C, -n[..., 0] / z, n[..., 1] / z, arm[..., 1], arm[..., 0]
+def heights(gx, gy):
+    """The height field whose slopes (per point) are nearest to these; it repeats both ways."""
+    k = np.fft.fftfreq(N) * 6.2831853; kx, ky = np.meshgrid(k, k); q = kx * kx + ky * ky; q[0, 0] = 1; F = (-1j * kx * np.fft.fft2(gx) - 1j * ky * np.fft.fft2(gy)) / q; F[0, 0] = 0; return np.real(np.fft.ifft2(F)).astype(f32)
+def even(a, r, k):
+    """Takes out large light and dark patches, which would show where the picture repeats."""
+    b = blur(a.astype(np.float64), r, True).astype(f32); return a - (b - b.mean()) * k
+def tone(C, to, colour=1.0, flat=.7, r=110, contrast=1.0):
+    """Gives a photograph our mean colour (to); colour: how much of its own differences of colour stay; flat: how much of its large patches goes."""
+    L = np.maximum(C @ np.array([.30, .59, .11], f32), .01); hue = C / L[..., None]; hue = 1 + (hue / hue.mean((0, 1)) - 1) * colour; L = np.exp(even(np.log(L), r, flat)); L = L / L.mean(); L = np.maximum(1 + (L - 1) * contrast, .05); t = col(to); return np.clip(hue * t * L[..., None], 0, 1)
+def without(C, others, bad, shift):
+    """Puts a piece from elsewhere in the same picture wherever `bad` (0 … 1) is high."""
+    m = np.clip(blur(bad.astype(np.float64), 7, True) * 2.6, 0, 1).astype(f32); return [a * (1 - (m[..., None] if a.ndim > 2 else m)) + np.roll(a, shift, (0, 1)) * (m[..., None] if a.ndim > 2 else m) for a in [C] + others]
+green = lambda C, a=.01, b=.05: sm(a, b, C[..., 1] - np.maximum(C[..., 0], C[..., 2]))
+RAW = {}   # surfaces that bring their own slopes, roughness and shade
+def finish_photo(name, C, gx, gy, R, A, size, deep):
+    """deep: how many times steeper than in the photograph's own relief."""
+    h = heights(gx, gy) * (size / N); RAW[name] = (gx * deep, gy * deep, A); return C, h * deep, R
 def m_path(s):
-    """A trodden way: packed earth, stones worn flush, a little straw."""
-    a, b, f = n2(4, 71, 6, .55), n2(9, 72, 5, .6), fine(73); H = (a - .5) * .026 + (b - .5) * .012 + (f - .5) * .0035; C = tint("#94805F", .82 + (a - .5) * .5 + (b - .5) * .26 + (f - .5) * .30); C = over(C, "#7C6547", sm(.52, .74, n2(7, 74, 5, .6)) * .55); R = .90 - .18 * sm(.5, .3, a) * .5
-    H, C, R = pebbles(H, C, R, 92, 75, .50, (.18, .42), ("#A89878", "#8F8168", "#BBAB8B", "#7E735F"), .0055, .45); H, C, R = pebbles(H, C, R, 34, 76, .34, (.12, .36), ("#A59B89", "#8B8378", "#B9AD96", "#97836A"), .013, .5); H, C, R = pebbles(H, C, R, 13, 77, .30, (.10, .30), ("#9B948A", "#857D72", "#B0A593"), .026, .62)
-    crack = np.exp(-((samp(n2(7, 78, 5), yy + (b - .5) * .06, xx) - .5) / .010) ** 2) * sm(.45, .6, n2(3, 79, 3)); H -= crack * .006; C *= (1 - crack * .35)[..., None]; blades(s, 520, .055, .0038, ("#C0A96F", "#A8935C", "#8B7847"), 80, H, C, (.010, .022), curve=.5); return C, H, R
+    """Grit and small stones, trodden: the way out, the banks of the stream, the paths in the forest."""
+    C, gx, gy, R, A = photo("grass_path_2"); bad = green(C, .0, .03); C, gx, gy, R, A = without(C, [gx, gy, R, A], bad, (331, 407)); C, gx, gy, R, A = without(C, [gx, gy, R, A], green(C, .0, .03), (-213, 512)); return finish_photo("path", tone(C, "#96876C", .9, .85, 60, 1.05), gx, gy, R, A, s, 1.5)
 def m_cobble(s):
-    """Village paving: field stones in uneven rows, worn round and smooth, sand and moss in the joints."""
-    rows = 16; r = np.random.default_rng(91); H = np.zeros((N, N), f32); C = np.zeros((N, N, 3), f32); R = np.zeros((N, N), f32)
-    y = (yy + (n2(3, 92, 3) - .5) * .045 + (n2(9, 97, 2) - .5) * .012) % 1; x = xx + (n2(4, 93, 3) - .5) * .040; hs = np.concatenate([[0], np.cumsum(.8 + .4 * r.random(rows))]); hs /= hs[-1]; g, f, blot = n2(48, 94, 3, .6), fine(95), n2(26, 96, 4, .6)
-    pal = np.array([hexc(c) for c in ("#8D8880", "#9C948A", "#7F7D7C", "#A3988A", "#8A8178", "#77787C", "#AFA596", "#94816E")], f32); D = np.full((N, N), -1, f32); joint = .0026
-    for i in range(rows):
-        m = (y >= hs[i]) & (y < hs[i + 1]); n = int(r.integers(13, 18)); cuts = np.sort((np.arange(n) + r.random() + (r.random(n) - .5) * .36) / n % 1); q = x[m] % 1; j = np.searchsorted(cuts, q) - 1; a = cuts[j]; b = cuts[(j + 1) % n]; a = np.where(j < 0, a - 1, a); b = np.where(b <= a, b + 1, b); j = j % n
-        lx, ly = q - (a + b) / 2, y[m] - (hs[i] + hs[i + 1]) / 2; hw, hh = (b - a) / 2 - joint * (.7 + .9 * r.random(n)[j]), (hs[i + 1] - hs[i]) / 2 - joint * (.7 + .9 * r.random(n)[j]); rad = np.minimum(hw, hh) * (.42 + .36 * r.random(n)[j]); turn = (r.random(n)[j] - .5) * .24; u, v = lx + ly * turn, ly - lx * turn
-        qx, qy = np.abs(u) - hw + rad, np.abs(v) - hh + rad; d = -(np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - rad) + (g[m] - .5) * .0045; e = np.clip(d / .020, 0, 1); dome = np.sqrt(1 - (1 - e) ** 2)
-        t = r.random(n)[j]; h = .020 * dome + .007 * (1 - (u / hw) ** 2 * .5 - (v / hh) ** 2 * .5) + (r.random(n)[j] - .5) * .009 + (r.random(n)[j] - .5) * .16 * u + (r.random(n)[j] - .5) * .16 * v + (g[m] - .5) * .0035
-        c = pal[(r.random(n) * len(pal)).astype(int)][j] * (.84 + .30 * t + (f[m] - .5) * .26 + (blot[m] - .5) * .34)[..., None] * (.70 + .36 * dome)[..., None]; on = d > 0; D[m] = d; H[m] = np.where(on, h, 0); C[m] = c; R[m] = .74 - .20 * dome + (blot[m] - .5) * .2
-    on = sm(0, .0022, D); j = 1 - on; fill = .007 + (g - .5) * .010 + (f - .5) * .004; J = tint("#6E5E48", .62 + (f - .5) * .6 + (g - .5) * .5); mo = sm(.50, .66, n2(4, 98, 4)) * sm(.35, .6, blot + .1); moss = tint("#5B6A33", .62 + f * .6); J = J * (1 - mo[..., None]) + moss * mo[..., None]; fill += mo * .006
-    H = np.where(D > 0, np.maximum(H, fill), fill); C = C * on[..., None] + J * j[..., None]; R = R * on + .93 * j; return C, H, R
+    """Village paving: field stones in uneven rows. The moss of the photograph is taken out: nature.js puts moss where its large noise wants it."""
+    C, gx, gy, R, A = photo("cobblestone_floor_04"); L = C @ np.array([.30, .59, .11], f32); g = green(C, -.005, .03); g = np.clip(blur(g.astype(np.float64), 2, True) * 1.4, 0, 1).astype(f32)[..., None]; C = C * (1 - g) + (col("#6E5E48") / .37 * np.minimum(L, .34)[..., None]) * g
+    return finish_photo("cobble", tone(C, "#837C72", .55, .75, 90, 1.0), gx, gy, R, A, s, 1.25)
 def m_sand(s):
-    """Shore: pale sand with faint ripples, grit, tiny shells."""
-    a, f = n2(5, 111, 5, .55), fine(113); w = xx * 1.0 + (n2(4, 114, 4) - .5) * .16 + yy * 0; rip = .5 + .5 * np.sin((yy * 18 + (n2(3, 115, 3) - .5) * 5.0 + np.sin(w * 6.2832) * .35) * 6.2832); H = (a - .5) * .022 + rip ** 1.6 * .0075 * sm(.30, .62, n2(3, 116, 3)) + (f - .5) * .0028
-    C = tint("#C9B184", .86 + (a - .5) * .28 + (f - .5) * .30 + (rip - .5) * .07); C = over(C, "#A58B60", sm(.55, .78, n2(6, 117, 5, .6)) * .5); H, C, R = pebbles(H, C, np.full((N, N), .88, f32), 110, 118, .30, (.14, .34), ("#D9C7A0", "#A78F68", "#8D7A5E", "#E5D8BB"), .0032); H, C, R = pebbles(H, C, R, 24, 119, .24, (.08, .24), ("#B8AC98", "#9A9184", "#D3C6AE", "#857B6D", "#C7A684"), .015, .4); return C, H, R
+    """The shore: pale sand with grit."""
+    C, gx, gy, R, A = photo("coast_sand_01"); L = C @ np.array([.30, .59, .11], f32); bad = np.maximum(green(C, .0, .03), sm(.72, .5, L / blur(L.astype(np.float64), 40, True).astype(f32))); C, gx, gy, R, A = without(C, [gx, gy, R, A], bad, (287, 455)); return finish_photo("sand", tone(C, "#BFA67E", .7, .9, 50, .85), gx, gy, R, A, s, 1.2)
 def m_rock(s):
-    """Weathered limestone: layers, edges and cracks, lichen, moss in the hollows."""
-    wx, wy = xx + (n2(3, 131, 5) - .5) * .20, yy + (n2(3, 132, 5) - .5) * .20; a = samp(ridged(4, 133, 6), wy, wx); st = samp(fbm(N, N, 22, 3, 134, 5, .6), wy, wx); m, f = n2(16, 135, 5, .6), fine(136); ed, i, dx, dy = voronoi(N, N, 5, 4, 137, .9); q = np.random.default_rng(138).random(20).astype(f32)[i]
-    ed2 = samp(ed, yy + (n2(12, 139, 4) - .5) * .05, xx + (n2(12, 140, 4) - .5) * .05); cr = np.exp(-np.maximum(ed2, 0) / .035); step = samp(q, yy + (n2(12, 139, 4) - .5) * .05, xx + (n2(12, 140, 4) - .5) * .05)
-    H = a * .055 + step * .050 + (st - .5) * .035 + (m - .5) * .022 + (f - .5) * .006 - cr * .030; C = tint("#8F897D", .62 + a * .26 + (st - .5) * .40 + (m - .5) * .26 + (f - .5) * .24 + (step - .5) * .16 - cr * .26); C = over(C, "#6F6A62", sm(.50, .70, n2(7, 141, 5)) * .5); C = over(C, "#B4B39A", sm(.64, .72, n2(14, 142, 5, .65)) * .55); C = over(C, "#A98A4A", sm(.70, .78, n2(17, 143, 5, .65)) * .45); R = .84 + (f - .5) * .16
-    mo = sm(.52, .68, n2(9, 144, 4, .6) - (H - H.mean()) * 5); fz = n2(150, 145, 2); C = C * (1 - mo[..., None]) + tint("#566B2C", .50 + fz * .75) * mo[..., None]; H = H * (1 - mo * .5) + mo * (.030 + fz * .012); return C, H, np.maximum(R, mo * .95)
+    """Weathered limestone, broken along slanting cracks; no closed cells, so it does not read as paving."""
+    C, gx, gy, R, A = photo("rock_face_03"); g, f = n2(9, 144, 5, .6), n2(70, 146, 3); C = tone(C, "#8D877B", .42, .75, 120, 1.15); H = heights(gx, gy); moss = sm(.60, .74, g - (H - H.mean()) / (H.std() * 14)); lich = sm(.66, .74, n2(17, 145, 5, .65)); C = over(C, "#A9A891", lich * .30)
+    C = C * (1 - .55 * moss[..., None]) + tint("#5E6B3A", .55 + f * .8) * (.55 * moss)[..., None]; return finish_photo("rock", C, gx, gy, np.clip(R, .55, 1), A, s, 1.6)
 def m_forest(s):
     """Under the trees: humus, needles, fallen leaves of beech, oak and birch, twigs, cushions of moss."""
     global FINE, BLOT
@@ -136,10 +147,12 @@ def ao_of(H, px, reach=.05, dirs=12, steps=7):
         occ += hor / np.sqrt(1 + hor * hor)
     return np.clip(1 - occ / dirs, 0, 1)
 def paint(name, size):
-    t0 = time.time(); C, H, R = globals()["m_" + name](size); H = H.astype(f32); px = size / N; Hs = blur(H.astype(np.float64), 1, True).astype(f32) * .6 + H * .4
-    gx, gy = (np.roll(Hs, -1, 1) - np.roll(Hs, 1, 1)) / (2 * px), (np.roll(Hs, -1, 0) - np.roll(Hs, 1, 0)) / (2 * px); l = np.sqrt(gx * gx + gy * gy + 1); H5 = down2(H); ao = ao_of(H5, px * 2); C = down2(np.clip(C, 0, 1)); C = C * (.60 + .40 * ao ** 1.2)[..., None]
+    t0 = time.time(); C, H, R = globals()["m_" + name](size); H = H.astype(f32); px = size / N
+    if name in RAW: gx, gy, A = RAW.pop(name)
+    else: Hs = blur(H.astype(np.float64), 1, True).astype(f32) * .6 + H * .4; gx, gy, A = (np.roll(Hs, -1, 1) - np.roll(Hs, 1, 1)) / (2 * px), (np.roll(Hs, -1, 0) - np.roll(Hs, 1, 0)) / (2 * px), None
+    l = np.sqrt(gx * gx + gy * gy + 1); H5 = down2(H); ao = ao_of(H5, px * 2) if A is None else down2(A); C = down2(np.clip(C, 0, 1)); C = C * ((.60 + .40 * ao ** 1.2) if A is None else (.80 + .20 * ao))[..., None]
     lo, hi = np.percentile(H5, (1.5, 98.5)); out = np.concatenate([C, np.stack([down2(-gx / l) * .5 + .5, down2(-gy / l) * .5 + .5, np.clip((H5 - lo) / (hi - lo), 0, 1), np.clip(down2(R.astype(f32)), .1, 1), ao], -1)], -1).astype(f32); np.save(os.path.join(WORK, name + ".npy"), out)
-    mean = (C ** 2.2).mean((0, 1)) ** (1 / 2.2); print("  %s: mean #%02X%02X%02X, height %.3f, %.1f s" % (name, *(int(v * 255) for v in mean), hi - lo, time.time() - t0), flush=True)
+    mean = (C ** 2.2).mean((0, 1)) ** (1 / 2.2); print("  %s: mean #%02X%02X%02X, height %.3f, shade %.2f, %.1f s" % (name, *(int(v * 255) for v in mean), hi - lo, ao.mean(), time.time() - t0), flush=True)
 def small(a): return down2(a)
 def pack():
     D = [np.load(os.path.join(WORK, n + ".npy")) for n, _ in LAYERS]; grid = lambda k, f=lambda a: a: np.block([[f(D[j * 4 + i][..., k]) for i in range(4)] for j in range(2)]); g3 = lambda a: np.repeat(a[..., None], 3, -1)
