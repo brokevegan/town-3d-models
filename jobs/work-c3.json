@@ -1,0 +1,13 @@
+{
+ "id": "1798032733",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check+look",
+  "read,write,phone,drink,eat,knock",
+  "who=man",
+  "n=8",
+  "px=230",
+  "out=c3",
+  "trace=1"
+ ]
+}
