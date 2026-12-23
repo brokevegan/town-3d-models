@@ -1,0 +1,11 @@
+{
+ "id": "1798013447",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "c3",
+  "ruffle,peter,chef,scrubs,wrap,dress,sundress,tunic",
+  "who=woman,man",
+  "turn=25,180",
+  "near=dress"
+ ]
+}
