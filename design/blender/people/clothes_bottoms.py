@@ -518,12 +518,13 @@ def posed(B, P, Wt, mix, spec, face=None):
     out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
 def full(n): return n if ":" in n else "bottom:" + n
 def look(B, name, want, opt):
-    """A sheet of pictures like in the app (with the folds of sheets.py): one row per part; people, directions and poses side by side."""
+    """A sheet of pictures like in the app (with the folds of sheets.py): one row per part (skirt, or with other clothes: overalls+top:hoodie+jacket:cardigan); people, directions and poses side by side."""
     import bpy, sheets; from mathutils import Matrix
     near = opt.get("near", "legs"); W_, H_ = {"legs": (300, 440), "body": (260, 560), "hips": (380, 380), "torso": (380, 460)}[near]; k_ = float(opt.get("size", 1)); W_, H_ = int(W_ * k_), int(H_ * k_); who = opt.get("who", "woman").split(","); turns = [float(x) for x in opt.get("turn", "30").split(",")]; poses = opt.get("pose", "idle").split(","); qs = [int(x) for x in opt.get("q", "0").split(",")]; extra = [x for x in opt.get("with", "top:shirt+shoes:sneakers").split("+") if x and x != "none"]
     lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); made = {}
-    try: import clothes_shoes
-    except Exception as e: print("shoes:", e)
+    for x in ("clothes_shoes", "clothes_tops", "clothes_outer"):      # whatever the others have finished
+        try: __import__(x)
+        except Exception as e: print(x, e)
     def get(n, q):
         if (n, q) not in made: made[(n, q)] = PARTS[n](B, q)
         return made[(n, q)]
@@ -547,18 +548,18 @@ def look(B, name, want, opt):
             if k not in keys: keys[k] = len(me.materials); me.materials.append(mat(*k))
             me.polygons[i].material_index = keys[k]
         ca.data.foreach_set("color", buf.ravel()); ul = me.uv_layers.new(name="UV"); ul.data.foreach_set("uv", uvs.ravel()); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob); return ob
-    rows = [(full(w), q) for w in want for q in qs]; sheet_ = np.ones((H_ * len(rows), W_ * len(who) * len(turns) * len(poses), 4), "f4"); tmp = os.path.join(OUT, "_b.png"); os.makedirs(OUT, exist_ok=True)
+    rows = [(w, q) for w in want for q in qs]; sheet_ = np.ones((H_ * len(rows), W_ * len(who) * len(turns) * len(poses), 4), "f4"); tmp = os.path.join(OUT, "_b.png"); os.makedirs(OUT, exist_ok=True)
     for ri, (n0, q) in enumerate(rows):
-        ci = 0; print(n0, q, count(get(n0, q)[0]), flush=True)
+        own = n0.split("+")[1:]; n0 = full(n0.split("+")[0]); extra_ = own + [x for x in extra if x.split(":")[0] not in [o.split(":")[0] for o in own]]; ci = 0; print(n0, *own, q, count(get(n0, q)[0]), flush=True)
         for w in who:
-            mix, skin, face = WHO[w]; hide = set(); ps = [n0] + extra; cover = {}
+            mix, skin, face = WHO[w]; hide = set(); ps = [n0] + extra_; cover = {}
             for n in ps: mt = get(n, q)[1].get("meta", {}); hide |= set(mt.get("hide", ())); cover[n.split(":")[0]] = mt.get("covers") or []
             SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "thighA")
             for spec in poses:
                 obs = []; b = B.as_mesh([z for z in ZONES if z not in hide]); zn = [z for z in B.zone if z not in hide]; cols = {**PAL, "skin": skin, "bottom": COLS.get(n0.split(":")[1], "#46597A")}; cols["bottom2"] = "#" + "".join(f"{int(int(cols['bottom'][i:i + 2], 16) * .78):02x}" for i in (1, 3, 5)); cols["top"] = opt.get("top", "#E8E2D4")
                 b.a = [("bottom" if z in ("hips", "thighA") else "top", 1, r[2]) if z in SUIT else ("black" if B.slot[f[0]] == "eye" else "skin", 1.0, r[2]) for f, z, r in zip(b.f, zn, b.a)]; obs.append(draw(posed(B, b.v, b.w, mix, spec, face), b, cols, {}))
                 for n in ps:
-                    m, kw = get(n, q); skip = set(cover.get("top", []) if n[:6] == "bottom" else cover.get("bottom", []) if n[:5] == "shoes" else []); fs = [i for i, a in enumerate(m.a) if a[2] not in skip and not (a[2][:3] == "leg" and "leg" in skip)]; mm = Mesh(); mm.v, mm.w, mm.f, mm.a = m.v, m.w, [m.f[i] for i in fs], [m.a[i] for i in fs]; obs.append(draw(posed(B, m.v, m.w, mix, spec, face), mm, cols, kw.get("meta", {}).get("mats", {}), kw.get("uv"), kw.get("sheet")))
+                    m, kw = get(n, q); skip = set(cover.get("top", []) + cover.get("jacket", []) if n[:6] == "bottom" else cover.get("jacket", []) if n[:4] == "top:" else cover.get("bottom", []) if n[:5] == "shoes" else []); fs = [i for i, a in enumerate(m.a) if a[2] not in skip and not (a[2][:3] in ("leg", "arm") and a[2][:3] in skip)]; mm = Mesh(); mm.v, mm.w, mm.f, mm.a = m.v, m.w, [m.f[i] for i in fs], [m.a[i] for i in fs]; obs.append(draw(posed(B, m.v, m.w, mix, spec, face), mm, cols, kw.get("meta", {}).get("mats", {}), kw.get("uv"), kw.get("sheet")))
                 hd = posed(B, [B.SC], [W(head=1)], mix, spec)[0]; hp = posed(B, [J["hips"]], [W(hips=1)], mix, spec)[0]; tgt, dist, wide = {"legs": (V3(0, hp[1] * .58, hp[2] * .5), 12.0, max(2.4, hp[1] * 1.25)), "body": (V3(0, hd[1] * .52, 0), 16.0, hd[1] * 1.16), "torso": (V3(0, hd[1] * .68, 0), 10.0, 3.3), "hips": (V3(0, hp[1], 0), 9.0, 1.9)}[near]; wide *= float(opt.get("zoom", 1)); cam.angle = 2 * math.atan(max(1, W_ / H_) * wide / 2 / dist)
                 for tr in turns:
                     r, el = rad(tr), rad(float(opt.get("up", 7))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); so.rotation_euler = (rad(50), 0, rad(38) + r)
