@@ -215,7 +215,7 @@ def build(a):
     for lod in (0, 1, 2):
         k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod); far = max(abs(c) for p in parts.values() for v in p["V"] for c in v[0])
         if lod and far > 32700: print("!!", a["id"], "level of detail", lod, "is much larger than the near shape")
-        if lod == 0 and far > 30500: POS = int(POS * 30000 / far); H["q"] = POS; k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod)
+        if lod == 0 and far > 30500: POS = int(POS * 30000 / far); print(f"!! {far / 7000:.2f} high or wide: more than 4.35, so this model is stored in larger steps ({POS} per unit)", flush=True); H["q"] = POS; k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod)
         H["pal"].append(pal); blob = b""
         if lod == 0:
             names = list(k.nodes); H["nodes"] = [dict(n=n, **{q: v for q, v in d.items() if q != "pivot" or any(v)}) for n, d in k.nodes.items()]; blocked(a["id"], k); H["anchors"] = k.anchors; H["blocks"] = k.blocks; allp = [v[0] for p in parts.values() for v in p["V"]]; H["h"] = round(max(p[1] for p in allp) / POS, 3); H["r"] = round(max(math.hypot(*p) for p in allp) / POS, 3)
