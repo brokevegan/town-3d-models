@@ -1,0 +1,58 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:421: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*lin("#a9bccb"), 1); bg.inputs[1].default_value = .85; sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.2; sun.angle = .06; so = bpy.data.objects.new("s", sun); so.rotation_euler = (math.radians(50), 0, math.radians(38)); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:425: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = k[1]; bs.inputs["Metallic"].default_value = k[2]; bs.inputs["Specular IOR Level"].default_value = .15 if k[0] else .5
+00:33.773  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:34.432  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:36.378  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:37.026  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+body 24.9
+style:side level 0: 1858 triangles, 1340 points, 28.2 kB
+style:side level 1: 528 triangles, 433 points, 9.5 kB
+hairAcc:bow level 0: 440 triangles, 392 points, 7.4 kB
+hairAcc:bow level 1: 170 triangles, 123 points, 2.8 kB
+00:40.020  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:40.647  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:42.253  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:42.872  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:side level 0: 1858 triangles, 1340 points, 28.2 kB
+style:side level 1: 528 triangles, 433 points, 9.5 kB
+hairAcc:clips level 0: 528 triangles, 268 points, 6.6 kB
+hairAcc:clips level 1: 208 triangles, 108 points, 2.8 kB
+00:45.833  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:46.487  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:48.122  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:48.749  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:side level 0: 1858 triangles, 1340 points, 28.2 kB
+style:side level 1: 528 triangles, 433 points, 9.5 kB
+hairAcc:flower level 0: 180 triangles, 237 points, 4.4 kB
+hairAcc:flower level 1: 90 triangles, 133 points, 2.6 kB
+00:51.967  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:52.664  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:54.519  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:55.189  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:side level 0: 1858 triangles, 1340 points, 28.2 kB
+style:side level 1: 528 triangles, 433 points, 9.5 kB
+hairAcc:flowercrown level 0: 1080 triangles, 1234 points, 24.4 kB
+hairAcc:flowercrown level 1: 804 triangles, 989 points, 19.5 kB
+00:58.575  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:59.194  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+01:00.760  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+01:01.364  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:side level 0: 1858 triangles, 1340 points, 28.2 kB
+style:side level 1: 528 triangles, 433 points, 9.5 kB
+hairAcc:headband level 0: 400 triangles, 205 points, 4.8 kB
+hairAcc:headband level 1: 150 triangles, 79 points, 1.9 kB
+01:04.375  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+01:04.990  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+01:06.623  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+01:07.229  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:side level 0: 1858 triangles, 1340 points, 28.2 kB
+style:side level 1: 528 triangles, 433 points, 9.5 kB
+hairAcc:shades_up level 0: 772 triangles, 414 points, 9.6 kB
+hairAcc:shades_up level 1: 336 triangles, 188 points, 4.6 kB
+picture coils-p3 (1980, 1200, 4)
+time 64.9
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
