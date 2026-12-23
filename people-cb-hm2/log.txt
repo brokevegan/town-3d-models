@@ -1,0 +1,9 @@
+body 21.3
+0 lowest tee:3.00 longsleeve:2.96 henley:2.96 scoop:2.99 boat:2.98 raglan:2.95 jersey:2.95 polo:2.96 turtle:2.96 sweater:2.97 cable:2.97 hoodie:2.97 shirt:3.08 shirt_rolled:2.93 mandarin:2.80 blouse:3.08 ruffle:3.08 peter:3.08
+1 lowest tee:3.00 longsleeve:2.96 henley:2.96 scoop:3.00 boat:2.98 raglan:2.95 jersey:2.95 polo:2.96 turtle:2.96 sweater:2.97 cable:2.97 hoodie:2.97 shirt:3.08 shirt_rolled:2.93 mandarin:2.80 blouse:3.07 ruffle:3.07 peter:3.08
+2 lowest tee:3.00 longsleeve:2.96 henley:2.96 scoop:3.00 boat:2.98 raglan:2.95 jersey:2.95 polo:2.96 turtle:2.96 sweater:2.97 cable:2.97 hoodie:2.97 shirt:3.33 shirt_rolled:2.93 mandarin:2.80 blouse:3.35 ruffle:3.38 peter:3.38
+3 lowest tee:3.00 longsleeve:2.96 henley:2.96 scoop:3.00 boat:2.98 raglan:2.95 jersey:2.95 polo:2.96 turtle:2.98 sweater:2.97 cable:2.97 hoodie:2.98 shirt:3.41 shirt_rolled:2.93 mandarin:2.80 blouse:3.40 ruffle:3.42 peter:3.42
+time 97.0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
