@@ -186,21 +186,21 @@ def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at
 SHAFT = unit(V3(-.10, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
 def _over(t): # a long shaft over the shoulder: the hand in front, thumb along the shaft
     return reach((.03, -.46 + s_(t), .56), np.cross((1, 0, .12), SHAFT), SHAFT, "fist", (.5, -1, -.2))
-_side = lambda t: reach((.70 + s_(t), -1.54, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -.90 + s_(t), .74), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
+_side = lambda t: reach((.70 + s_(t), -1.54, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -1.00 + s_(t), .72), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
 HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written for the left side, the right one is mirrored), the grip, how the thing is turned
     "side": ("R", lambda t: (_side(t), None), "fist", None),
     "front": ("LR", lambda t: (_front(t), _front(t)), "flat", None),
     "one": ("R", lambda t: (_one(t), None), "fist", None),
     "glass": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
     "narrow": ("LR", lambda t: (_near(t), _near(t)), "flat", None),
-    "neck": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
+    "neck": ("R", lambda t: (reach((.02, -.94 + s_(t), .76), (-.35, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
     "flat": ("R", lambda t: (reach((.0, -.84 + s_(t), .64), (-.22, .02, 1), (1, 0, .2), "flat", (.45, -.8, -.6)), None), "flat", None),
     "sheet": ("R", lambda t: (reach((-.20, -.66 + s_(t), .72), (-.42, .62, .62), (.75, .55, .1), "sheet"), None), "sheet", "palm"),
     "shoulder": ("R", lambda t: (_over(t), None), "fist", "thumb"),
     "paint": ("LR", lambda t: (reach((.02, -.56 + s_(t, .03), .82), (-.25, .10, 1), (0, 1, 0), "fist"), _side(t)), {"R": "fist", "L": "fist"}, None),      # brush in the right hand, bucket in the left
     "stir": ("LR", lambda t: (reach((-.36 + s_(t, .03), -.44, .86 + s_(t, .03, .25)), (-.55, -.10, .85), (0, 1, 0), "fist", (.7, -.5, -.6)), reach((-.24, -1.16, .80), (-.70, .02, .72), (.72, 0, .70), "flat", (.6, -.7, -.5))), {"R": "fist", "L": "flat"}, None),
     "note": ("LR", lambda t: (reach((-.34 + s_(t, .025), -.70 + s_(t, .01, .3), .86), (-.55, -.35, .75), (.35, .75, .55), "pen", (.7, -.6, -.4)), reach((-.12, -.92, .74), (-.55, .10, .82), (.80, .25, .50), "flat", (.6, -.7, -.5))), {"R": "pen", "L": "flat"}, None),
-    "umbrella": ("R", lambda t: (reach((.12, -.66 + s_(t), .50), (-.12, .10, 1), (0, 1, 0), "fist"), None), "fist", None),
+    "umbrella": ("R", lambda t: (reach((.24, -.68 + s_(t), .50), (-.12, .10, 1), (0, 1, 0), "fist"), None), "fist", None),
     "high": ("R", lambda t: (reach((-.10, -.52 + s_(t), .62), (-.40, .25, 1), (0, 1, 0), "fist"), None), "fist", None),
 }
 def pose(name, t=0.0, base=None):
@@ -509,14 +509,14 @@ def panicle(q, i=0, l=12, slot="oat"):
 def sheaf(q, top, n, slot, band, seed=1, spread=6.0, lean=.30):
     """A bundle of stalks tied in the middle, ears at the top; held at the tie."""
     k = Kit(q); R = random.Random(seed); m = k.n(n, 6, 5)
-    k.lathe([(5.2, -16), (3.0, -5), (2.1, 0), (3.1, 7), (5.0, 19), (0, 20)] if q == 1 else [(5, -15), (2.2, 0), (5, 19), (0, 19)], k.n(11, 6, 4), slot + "2" if slot + "2" in PAL else "hay", wob=lambda a, r, y: 1 + (.10 * math.cos(a * 5.5) if q == 1 else 0))
+    k.lathe([(5.2, -16), (3.0, -5), (2.1, 0), (3.1, 7), (5.0, 19), (0, 20)] if q == 1 else [(5, -15), (2.2, 0), (5, 19), (0, 19)], k.n(11, 6, 4), slot + "2" if slot + "2" in PAL else "hay", wob=lambda a, r, y: 1 + (.10 * math.cos(a * 5.5) if q == 1 else 0)); k.a = [(a[0], a[1] * (1.10, .84, .98, .90)[(j % k.n(11, 6, 4)) % 4], "") for j, a in enumerate(k.a)]
     for i in range(m):
         rho = math.sqrt((i + .5) / m); a = i * 2.39996; d = V3(cos(a), 0, sin(a)); o = d * rho; p1 = o * spread + V3(0, 18 + 4.0 * (1 - rho), 0); lean_ = o * lean * 1.5; tip = p1 + lean_ * 7 + V3(0, 1.5, 0); R_ = dirs(unit(V3(0, 1, 0) + lean_)) @ rot(0, R.uniform(0, 360)); k.put(top(q, i), tip, R_, R.uniform(.95, 1.12)); q == 1 and k.rod([o * 4.4 + V3(0, 12, 0), tip + V3(0, .5, 0)], .28, 3, slot, caps=(False, False))
     if q == 1:
         for i in range(7): a = tau * i / 7; d = V3(cos(a), 0, sin(a)); k.rod([d * 4.4 + V3(0, -13, 0), d * (6 + R.uniform(-1, 1)) + V3(0, -20 - R.uniform(0, 2), 0)], .42, 3, slot)
     k.rod(circle(2.55, 0, 12), .85, k.n(5, 3, 3), band, n=k.n(11, 6, 5), flat=1.5, caps=(False, False))
     if q == 1: [k.leaf([V3(0, 0, 2.6), V3(s * 2.6, 1.6, 3.9), V3(s * 4.2, -.4, 3.9), V3(s * 1.0, -.2, 3.2)], 1.3, band, n=4, fold=.1, up=V3(0, 0, 1), tip=.6) for s in (-1, 1)]; [k.leaf([V3(0, 0, 2.8), V3(s * 1.4, -3, 3.8), V3(s * 2.4, -7.5, 4.0)], 1.3, band, n=3, fold=.1, up=V3(0, 0, 1), tip=.8) for s in (-1, 1)]
-    k.hand = V3(0, -3.6, 0); return k
+    k.hand = V3(0, 4.6, 0); return k
 @thing("weizen", "neck")
 def weizen(q): return sheaf(q, ear, 10, "wheat", "red")
 @thing("hafer", "neck")
@@ -784,7 +784,7 @@ def straw(k, P, r=.42, slots=("red", "white")):
     m = k.n(9, 3, 2); o = Kit(k.q).rod(P, r, k.n(5, 3, 3), slots[0], n=m); s_ = k.n(5, 3, 3); o.a = [(slots[(j // s_) % len(slots)] if j < s_ * (m - 1) else slots[0], 1, "") for j in range(len(o.f))]; return k.put(o)
 def glass(k, liquid, r=4.05, h=15, lev=.86, n=16, low=.78, foam=None):
     """A drinking glass; the drink stands at y = h * lev."""
-    n = k.n(n, 8, 6); bend = lambda t: r * (low + (1 - low) * t); k.lathe([(0, 0), (r * low * .96, 0, "glass"), (bend(.02), .5, "glass"), (bend(.09), h * .09, "glass"), (bend(.5), h * .5, liquid), (bend(lev), h * lev, liquid), (r, h, "glass"), (r * .92, h, "glass", 1.05), (bend(lev) * .93, h * lev, "glass", .95), (0, h * lev, foam or liquid, 1.06)] if k.q == 1 else [(r * low, 0, "glass"), (bend(.09), h * .09, "glass"), (bend(lev), h * lev, liquid), (r, h, "glass"), (r * .93, h * lev, "glass"), (0, h * lev, foam or liquid)], n, liquid); k.hand = V3(0, h * .42, 0); return k
+    n = k.n(n, 8, 6); bend = lambda t: r * (low + (1 - low) * t); k.lathe([(0, 0), (r * low * .96, 0, "glass"), (bend(.02), .5, "glass"), (bend(.09), h * .09, "glass"), (bend(.5), h * .5, liquid), (bend(lev), h * lev, liquid), (r, h, "glass"), (r * .92, h, "glass", 1.05), (bend(lev) * .93, h * lev, "glass", .95), (0, h * lev, foam or liquid, 1.06)] if k.q == 1 else [(r * low, 0, "glass"), (bend(.09), h * .09, "glass"), (bend(lev), h * lev, liquid), (r, h, "glass"), (r * .93, h * lev, "glass"), (0, h * lev, foam or liquid)], n, liquid); k.hand = V3(0, h * .33, 0); return k
 def round_slice(q, r, rind, flesh, pith="white", seg=8): # a slice of fruit on the rim of a glass
     k = Kit(q); n = k.n(seg * 2 - 2, 7, 5); k.lathe([(0, -.25, flesh), (r * .82, -.25, flesh), (r, -.2, rind), (r, .2, rind), (r * .82, .25, pith), (0, .28, flesh)] if q == 1 else [(0, -.25, flesh), (r, 0, rind), (0, .25, flesh)], n); q == 1 and pith and [k.line([V3(.4 * cos(a), .33, .4 * sin(a)), V3(r * .8 * cos(a), .33, r * .8 * sin(a))], .22, pith, up=V3(0, 1, 0)) for a in [tau * i / 6 for i in range(6)]]; return k
 def ice(k, y, r, n=3, seed=1): R = random.Random(seed); [k.slab((r * cos(i * tau / n + seed), y, r * sin(i * tau / n + seed)), (2.2, 2.2, 2.2), "icing" if i % 2 else "glass", 0, R=rot(R.uniform(-30, 30), R.uniform(0, 90), 20)) for i in range(n)]; return k
@@ -807,7 +807,7 @@ def limonade(q):
     k = glass(Kit(q), "lemonade"); ice(k, 13.6, 1.6, k.n(3, 2, 1), 2); k.put(round_slice(q, 3.3, "lemon", "lemonade"), (-3.0, 15.8, 1.6), rot(0, 28) @ UPRIGHT)
     [small_leaf(k, (1.2, 14.6, .4), a, 3.4, 2.2, "leaf2" if i else "leaf", 2.2) for i, a in enumerate((.3, 1.8, 3.6)[:k.n(3, 2, 1)])]; return straw(k, [(1.0, 9, -1), (2.2, 18, -1.8), (2.5, 21, -2.0), (4.8, 22.6, -2.4)], slots=("blue", "white"))
 def tall(k, lower, upper, r=4.0, h=17, n=16): # a tall glass with a foot, two colours of drink
-    n = k.n(n, 8, 6); k.lathe([(0, 0), (r * .92, 0, "glass"), (r * .92, .6, "glass"), (r * .42, 1.4, "glass"), (r * .62, 3.0, "glass"), (r * .80, h * .45, lower), (r * .97, h * .86, upper), (r * 1.04, h, "glass"), (r * .96, h, "glass"), (r * .9, h * .88, upper), (0, h * .88, upper)] if k.q == 1 else [(r * .92, 0, "glass"), (r * .42, 1.4, "glass"), (r * .80, h * .45, lower), (r, h, upper), (0, h * .92, upper)], n, "glass"); k.hand = V3(0, h * .52, 0); return k
+    n = k.n(n, 8, 6); k.lathe([(0, 0), (r * .92, 0, "glass"), (r * .92, .6, "glass"), (r * .42, 1.4, "glass"), (r * .62, 3.0, "glass"), (r * .80, h * .45, lower), (r * .97, h * .86, upper), (r * 1.04, h, "glass"), (r * .96, h, "glass"), (r * .9, h * .88, upper), (0, h * .88, upper)] if k.q == 1 else [(r * .92, 0, "glass"), (r * .42, 1.4, "glass"), (r * .80, h * .45, lower), (r, h, upper), (0, h * .92, upper)], n, "glass"); k.hand = V3(0, h * .40, 0); return k
 @thing("milchshake", "glass", up=1)
 def milchshake(q):
     k = tall(Kit(q), "straw1", "shake"); [k.put(rosette(q, "cream", 1.2), (1.9 * cos(a), 15.2, 1.9 * sin(a))) for a in (0, 2.1, 4.2)]; k.put(rosette(q, "cream", 1.4), (0, 16.8, 0)); k.ball(1.25, k.n(7, 5, 4), k.n(4, 3, 2), "cherry", at=(0, 19.8, 0)); q == 1 and k.rod([(0, 20.8, 0), (.3, 22.4, .1), (1.2, 23.4, .2)], .16, 3, "leaf3"); sprinkle(k, k.n(12, 0, 0), ((-2.6, 2.6), (-2.6, 2.6)), 2, ("straw1", "lemon", "mint"), .42); return straw(k, [(-1.6, 10, -.6), (-3.0, 21, -1.4), (-3.4, 24.5, -1.6)], .5, ("shake", "white"))
@@ -1156,7 +1156,7 @@ def mixing_bowl(q):
 @thing("spoon", "stir", turn=rot(-6, 0, -7), other="bowl_l")
 def spoon(q):
     k = Kit(q); k.rod([(0, 5.6, 0), (0, 14, 0), (0, 33, 0)], lambda t: .85 + .20 * t, k.n(7, 5, 3), "wood2", rnd=k.n(1, 0, 0)); B = lambda sg: (lambda u, v: V3((2 * u - 1) * 2.9 * sin(pi * min(1, .10 + v * .84)) ** .7, 7.4 * v - .6, sg * (.95 if sg > 0 else .10) * (1 - (2 * u - 1) ** 2) - .35 * (1 - (2 * u - 1) ** 2) * (sg < 0) + (.4 if sg < 0 else 0) * 0))
-    k.grid(B(1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2"); k.grid(B(-1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2", .92); k.tex("box", 1); k.hand, k.hand2 = V3(0, 22, 0), V3(0, 14, 0); return k
+    k.grid(B(1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2"); k.grid(B(-1), k.n(6, 4, 2), k.n(6, 3, 2), "wood2", .92); k.tex("box", 1); k.hand, k.hand2 = V3(0, 15.5, 0), V3(0, 25, 0); return k
 @thing("bowl", "narrow", up=1)
 def bowl_(q): k = mixing_bowl(q); k.hand, k.hand2 = V3(-6.0, 0, -2), V3(6.0, 0, -2); return k
 @thing("bowl_l", "stir", up=1, side="L")
@@ -1166,7 +1166,7 @@ def fishingrod(q):
     k = Kit(q); k.rod([(0, 0, 0), (0, 22, 0)], 1.35, k.n(8, 5, 4), "cork", rnd=k.n(1, 0, 0)); k.rod([(0, 22, 0), (0, 26, 0)], 1.15, k.n(8, 5, 4), "black"); k.rod([(0, 26, 0), (0, 60, 0), (0, 110, 0), (0, 165, 0)], lambda t: .85 - .62 * t, k.n(6, 4, 3), "blue", caps=(False, True)); k.slab((0, 25, 2.0), (1.2, 4.6, 2.6), "black", 0); k.put(Kit(q).lathe([(0, -1.9), (2.9, -1.9), (3.0, -1.3), (2.0, -1.2), (2.0, 1.2, "white"), (3.0, 1.3, "steel"), (2.9, 1.9, "steel"), (0, 1.9, "steel")] if q == 1 else [(2.8, -1.8), (2.8, 1.8), (0, 1.8)], k.n(14, 7, 5), "steel"), (0, 25, 5.4), rot(0, 0, 90)); q < 3 and [k.rod([(2.0, 25, 5.4), (3.0, 25, 5.4), (3.0, 28.4, 5.4)], .3, 3, "steel"), k.ball(.8, 5, 3, "black", at=(3.4, 28.6, 5.4))]
     Y = (44, 74, 104, 134, 163); q == 1 and [k.rod([V3(0, y, 1.6) + V3(.8 * cos(a), .3 * sin(a), .8 * sin(a)) for a in [tau * i / 6 for i in range(7)]], .13, 3, "steel", caps=(False, False)) for y in Y]; k.line([(0, 27, 4.4), (0, 44, 1.7), (0, 104, 1.6), (0, 163, 1.6)], .16 if q == 1 else .3, "white", up=V3(1, 0, 0)); q == 1 and k.line([(0, 27, 4.4), (0, 44, 1.7), (0, 104, 1.6), (0, 163, 1.6)], .16, "white", up=V3(0, 0, 1))
     k.line([(0, 164, 1.6), (0, 140, -5.5), (0, 118, -7.2)], .16 if q == 1 else .3, "white", up=V3(1, 0, 0), n=k.n(6, 3, 2)); k.put(Kit(q).lathe([(0, -4.4), (.3, -4.2, "white"), (.35, -2, "white"), (1.7, -.4, "white"), (1.9, .4, "red"), (1.3, 1.8, "red"), (.3, 2.4, "red"), (.25, 5.0, "red"), (0, 5.1, "red")] if q == 1 else [(0, -4), (1.8, 0, "white"), (0, 4, "red")], k.n(9, 6, 4), "white"), (0, 113, -7.2)); k.hand, k.hand2 = V3(0, 13, 0), V3(0, 34, 0); return k
-@thing("umbrella", "umbrella", turn=rot(-7, 0, -4))
+@thing("umbrella", "umbrella", turn=rot(-8, 0, -5))
 def umbrella(q):
     k = Kit(q); k.rod([(0, 3.4, 3.2), (0, .8, 2.6), (0, .2, .6), (0, 1.6, -.0), (0, 5, 0), (0, 14, 0)], 1.25, k.n(8, 5, 4), "wood", n=k.n(12, 6, 5)); k.rod([(0, 14, 0), (0, 92, 0)], .55, k.n(6, 4, 3), "steel"); k.rod([(0, 91.6, 0), (0, 97, 0)], lambda t: .7 - .4 * t, k.n(5, 4, 3), "wood"); S = 8; m = k.n(2, 1, 1); nu, nv, R_ = S * m, k.n(5, 3, 2), 50
     def P(u, v, d=0): a = tau * u; e = abs(((u * S) % 1) - .5) * 2; sag = 1 - .055 * (1 - e ** 2) * v if m > 1 else 1; b = v * 1.18; return V3(cos(a) * R_ * sin(b) / sin(1.18) * sag, 92 - (R_ * .52) * (1 - cos(b)) / (1 - cos(1.18)) * 1.0 - d + .8 * (1 - e ** 2) * v ** 3 * (m > 1), sin(a) * R_ * sin(b) / sin(1.18) * sag)
@@ -1425,10 +1425,20 @@ def check(a):
                     if d > deep[w][0]: deep[w] = (d, f"{c} {t:.2f} y {p[1]:.1f} x {p[0]:.1f} z {p[2]:.1f}")
         flag = max(d for d, _ in deep.values()) > .03 or low[0] < .05; bad += flag; print(("FAULT " if flag else "ok    ") + f"{id:16s} " + ", ".join(f"{w} {d:.2f} ({x})" for w, (d, x) in deep.items() if d > .02) + f"  lowest {low[0]:.2f} ({low[1]})", flush=True)
     print("faults:", bad, "of", len(ids))
+def palm(a):
+    """How high fingers and thumb stand out of a flat palm: highest point of each part for some bends of the thumb (in the hand's own directions: along the fingers, to the thumb, out of the palm)."""
+    Q = People(); W_ = np.array(Q.body.w); J0 = J["handL"]
+    for c in ((-.15, -.08, .1), (-.12, 0, .1), (-.05, 0, .1)):
+        for th in (-2.4, -2.0, -1.6, -1.2, -.8, -.4, 0, .4):
+            L, hp, _ = rig.solve(dict(footL=dict(at=(0, 0, 0)), footR=dict(at=(0, 0, 0)), armR=loose(0), armL=reach((0, -.9, .8), (-.1, .02, 1), (1, 0, .1), "flat") | dict(curl=(c[0], c[1], th), index=(c[0], c[1])))); G, X = rig.fk(L, hp); P = np.array(Q.body.v); out = np.zeros_like(P)
+            for i, b in enumerate(BONES): out += W_[:, i:i + 1] * ((P - J[b]) @ G[b].T + X[b])
+            H = G["handL"]; ax = [H @ AD, H @ V3(0, 0, 1), H @ PN]; K = np.stack([(out - X["handL"]) @ x for x in ax], axis=1); r = {}
+            for n, bs in (("thumb", ("thumbL",)), ("fingers", ("indxL", "indtL", "fingL", "tipL")), ("palm", ("handL",))): m = W_[:, [BI[b] for b in bs]].sum(axis=1) > .5; k = K[m][np.argmax(K[m][:, 2])]; r[n] = [round(float(v), 3) for v in k]
+            print(c[:2], th, r, flush=True)
 def poses(a):
     """The clips "hold_…" of HOLDS, written with the lead's own build script."""
     import types, clips
     M = types.ModuleType("clips_props"); M.CLIPS = {"hold_" + n: dict(fn=(lambda t, n=n: pose(n, t)), dur=2.0, loop=True, fps=6, meta=dict(hold=1)) for n in HOLDS}; OWNER.update({"clip:" + n: "clips_props" for n in M.CLIPS}); sys.modules["clips_props"] = M; sys.argv = [sys.argv[0], "--", "clips_props"]; import build
 if __name__ == "__main__":
     import props_all; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check"}[x])(a[1:])
+    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check", "palm": "palm"}[x])(a[1:])

@@ -4,7 +4,7 @@ beech and brass, now and then a warm red; everything is used every day and well 
 import math
 from rkit import *
 
-RED, SAGE, BUTTER, ENAMEL, WATER = "#A5463B", "#7F978A", "#E6D5AC", "#EDE6D6", "#A9CBCB"
+RED, SAGE, BUTTER = "#96413A", "#7F978A", "#E6D5AC"
 TAU = 2 * math.pi
 
 # ---------- helpers of this file ----------
@@ -158,7 +158,7 @@ def kueche(k):
         with k.at(-.45, 1.205, .150, rx=.25): k.lathe([(.062, -.052), (.060, -.040), (.030, -.012), (.013, 0), (.010, .010), (0, .012)], "#54706A", 20, cap=False); k.lathe([(.012, -.012), (.029, -.016), (.058, -.044), (.060, -.051)][::-1], "#F1ECE0", 20, cap=False); k.ball(.016, "#FFE9BE", 0, -.040, 0, seg=9)
         k.light(-.45, 1.13, .17, .55)
     with k.on("+x", -1.2):   # the door to the hall, a peg rail with an apron and a shopping bag, a calendar
-        k.wallface(-1, 1); k.skirting(-1, 1, gaps=[(-.68, -.22)]); DR = "#A97B4E"; x = -.45
+        k.wallface(-1, 1); k.skirting(-1, 1, gaps=[(-.68, -.22)]); DR = "#9E7C58"; x = -.45
         for s in (-1, 1): k.box(.040, .862, .026, W, x + s * .210, 0, .013, b=.006, hide="-z-y", vert=True)
         k.box(.480, .046, .030, W, x, .846, .015, b=.007, hide="-z"); k.box(.38, .022, .020, "#8C6A46", x, 0, .010, b=.004, surf="timber", hide="-z-y")
         for s in (-1, 1): k.plaque(x + s * .160, .432, .060, .820, .014, DR, b=.003, surf="timber", vert=True, wob=0, slim=True)
@@ -245,7 +245,7 @@ def spuele(k):
     with k.having(finish="china"): loft(k, [ring(.004, .322), ring(0, .330), ring(0, .520), ring(.003, .528), ring(.010, .532), ring(.018, .531), ring(.024, .525), ring(.030, .500), ring(.036, .490)], W, "painted", 50, cap0=False, wear=[0, .5, 0, .3, .5, .3, 0, 0, 0])
     with k.having(finish="water", solid=False): k.poly(ring(.030, .5015), [(p[0], -p[2]) for p in ring(.030, .5)], "#BFD5D2", "painted", (0, 1, 0), ao=.9)
     k.plaque(0, .425, .030, .010, .002, "#C9C3B4", z=.2405, b=.001)   # maker's mark
-    for i in range(20): a, r = i * 2.4, .035 + .085 * math.sqrt(i / 20); k.ball(.012 + .010 * k.R.random(), "#F6F3EC", -.070 + math.cos(a) * r, .502, cz + .01 + math.sin(a) * r * .9, sy=.62, seg=7, surf="painted")
+    foam(k, -.075, .501, cz - .02, .24, .25, .040, 3); foam(k, .075, .501, cz + .105, .18, .10, .024, 8, 16, 5, 9)
     with k.at(.085, .508, cz - .030, rz=-1.05, ry=.45): plate(k, 0, 0, 0, .058)
     with k.at(.130, .503, cz + .040, rz=-.9, ry=-.2): plate(k, 0, 0, 0, .050, band=RED)
     # tap: two cross handles on a bridge, a swan's neck
@@ -290,9 +290,9 @@ def esstisch(k):
     for sz in (-1, 1): k.board(.65, .060, .018, W, 0, .378, sz * .215, b=.003)
     with k.at(0, 0, .224): k.panel(0, .408, .240, .044, W, .010, kind="slab", surf="timber", knob=BRASS)
     for i in range(5): k.board(.82, .032, .1105, tone(W, (1.06, 1.0, 1.10, 1.02, 1.07)[i]), 0, .446, -.224 + i * .112, b=.0045)
-    R = "#A9564A"; path = [(.408, .306), (.440, .302), (.470, .293), (.4835, .276), (.4835, .15), (.4835, 0), (.4835, -.15), (.4835, -.276), (.470, -.293), (.440, -.302), (.408, -.306)]
+    R = "#994C42"; path = [(.408, .306), (.440, .302), (.470, .293), (.4835, .276), (.4835, .15), (.4835, 0), (.4835, -.15), (.4835, -.276), (.470, -.293), (.440, -.302), (.408, -.306)]
     P = [[((j / 6 - .5) * .205 + .002 * math.sin(i * 1.3 + j), y + (.0010 * math.sin(j * 1.9 + i)), z + (.003 * math.sin(j * 1.4) if abs(z) > .29 else 0)) for j in range(7)] for i, (y, z) in enumerate(path)]; k.sheet_(P, R, "linen", two=True, angle=60)
-    for z in (.225, -.225): [k.poly([(-.1025, .4842, z + o + d), (.1025, .4842, z + o + d), (.1025, .4842, z + o - d), (-.1025, .4842, z + o - d)], [(0, 0), (.6, 0), (.6, .02), (0, .02)], "#E8DCC0", "linen", (0, 1, 0)) for o, d in ((0, .006), (-.018 * (1 if z > 0 else -1), .0025))]
+    for z in (.225, -.225): [k.poly([(-.1025, .4862, z + o + d), (.1025, .4862, z + o + d), (.1025, .4862, z + o - d), (-.1025, .4862, z + o - d)], [(0, 0), (.6, 0), (.6, .02), (0, .02)], "#E8DCC0", "linen", (0, 1, 0)) for o, d in ((0, .006), (-.018 * (1 if z > 0 else -1), .0025))]
     k.fringe(P[0], [(0, -1, .15)] * 7, .022, "#E8DCC0"); k.fringe(P[-1], [(0, -1, -.15)] * 7, .022, "#E8DCC0")
     for s in (-1, 1):   # two places are laid
         with k.at(s * .270, .480, .030, ry=s * math.pi / 2):
@@ -476,7 +476,7 @@ def toilette(k):
     def seat(f, y0, y1, hole):   # an oak ring with round edges
         o = lambda i, y: bowl(.268 - 2 * i, .336 - 2 * i, y, .272, 2.25); q = lambda i, y: bowl(.160 + 2 * i, .220 + 2 * i, y, .276, 2.1); loft(k, [o(.004, y0), o(0, y0 + .005), o(0, y1 - .006), o(.005, y1), *([q(.006, y1), q(0, y1 - .005), q(0, y0)] if hole else [])], W, "timber", 60, cap1=not hole, wear=[0, .4, .3, .3, .2, .3, 0][:7 if hole else 4])
     seat(1, .264, .282, True)
-    with k.at(0, .284, .134, rx=-1.66), k.at(0, 0, -.106): seat(1, -.006, .010, False)   # the lid leans on the cistern
+    with k.at(0, .284, .166, rx=-1.52), k.at(0, 0, -.106): seat(1, -.006, .010, False)   # the lid leans on the cistern
     for s in (-1, 1): k.tube([(s * .050 - .012, .282, .122), (s * .050 + .012, .282, .122)], .0085, BRASS, 8)
     k.lathe([(.026, 0), (.026, .005), (.020, .008), (.018, .006), (0, .006)], BRASS, 16, -.075, .608, .074, cap=False)
     with k.at(.070, .608, .072): t = k.pottery(0, 0, 0, .030, .046, "#7FA0AE", "painted", finish="china"); [k.leafblade((math.cos(i * 2.4) * .006, t, math.sin(i * 2.4) * .006), (math.cos(i * 2.4) * .8, .75 + .4 * (i % 3), math.sin(i * 2.4) * .8), .050, .020, mixc("#6E9468", "#A8B98A", (i % 4) / 4), bend=.3, fold=.35, n=3) for i in range(14)]
