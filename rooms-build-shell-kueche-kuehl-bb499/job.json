@@ -1,0 +1,16 @@
+{
+ "name": "rooms-build-shell-kueche-kuehl-bb499",
+ "id": "1798006877",
+ "exit": 0,
+ "seconds": 13,
+ "files": [
+  "js/town/assets/rooms/obstschale.bin",
+  "js/town/assets/rooms/kuehlschrank.bin",
+  "js/town/assets/rooms/herd.bin",
+  "js/town/assets/rooms/spuele.bin",
+  "js/town/assets/rooms/shell-kueche.bin",
+  "js/town/assets/rooms/esstisch.bin",
+  "js/town/assets/rooms/kaffeemaschine.bin",
+  "js/town/assets/rooms/uhr.bin"
+ ]
+}

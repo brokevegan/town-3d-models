@@ -1,0 +1,12 @@
+  shell-kueche       13482 triangles, 12712 points, 4 parts, 74 colours, 62 KB, box [[-1.28, -0.099, -1.13], [1.212, 1.38, 1.012]], 0 + 1 s
+  kuehlschrank       4838 triangles, 3986 points, 2 parts, 21 colours, 26 KB, box [[-1.167, 0.0, -1.0], [-0.733, 1.165, -0.553]], 0 + 0 s
+  herd               5336 triangles, 5046 points, 3 parts, 17 colours, 23 KB, box [[-0.67, 0.0, -0.996], [-0.194, 0.67, -0.553]], 0 + 0 s
+  spuele             4072 triangles, 3753 points, 1 parts, 15 colours, 19 KB, box [[-0.12, 0.068, -0.99], [0.32, 0.71, -0.558]], 0 + 0 s
+  kaffeemaschine     3638 triangles, 3335 points, 1 parts, 12 colours, 18 KB, box [[0.659, 0.48, -0.93], [0.995, 0.809, -0.675]], 0 + 0 s
+  esstisch           7698 triangles, 6619 points, 3 parts, 26 colours, 35 KB, box [[-0.497, -0.002, 0.048], [0.997, 0.666, 0.672]], 0 + 1 s
+  obstschale         4342 triangles, 3449 points, 2 parts, 16 colours, 18 KB, box [[0.121, 0.484, 0.23], [0.388, 0.628, 0.49]], 0 + 0 s
+  uhr                1088 triangles, 846 points, 1 parts, 4 colours, 5 KB, box [[-1.2, 0.85, 0.32], [-1.162, 1.134, 0.58]], 0 + 0 s
+!! uhr: a piece should have 1,500 to 9,000 triangles
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
