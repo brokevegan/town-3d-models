@@ -1,0 +1,15 @@
+{
+ "id": "1798016838",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-g3",
+  "jacket:labcoat,jacket:smock,jacket:hivis,jacket:robe,jacket:apron,jacket:halfapron",
+  "near=body",
+  "px=.8",
+  "q=2",
+  "who=woman,man",
+  "turn=25,170",
+  "spp=8"
+ ]
+}
