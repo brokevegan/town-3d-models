@@ -406,7 +406,7 @@ jacket:halfapron
       L2 top:wrap: 0.074 at -0.49,3.42,-0.33 (7 points, woman walk@0.1; 10 of 12)
       L2 top:blouse: 0.070 at 0.55,3.38,0.02 (3 points, child sit; 7 of 12)
       L2 top:shirt: 0.070 at 0.55,3.38,0.02 (3 points, child sit; 6 of 12)
-time 514.8
+time 444.5
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
