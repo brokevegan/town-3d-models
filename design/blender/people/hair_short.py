@@ -69,7 +69,7 @@ def keep_out(H, edge, K):
             for i in range(len(fa)): W.append([.5 if j in (i, (i + 1) % len(fa)) else 0 for j in range(len(fa))])
             for w in W:
                 if sum(a for a, l in zip(w, low) if l) > .55: continue      # the edge itself lies on the skin
-                c = sum(a * v for a, v in zip(w, p)); t, ph, r = B.where(c); d = B.radius(t, ph) + gap * (1 - sum(a for a, l in zip(w, low) if l)) - r
+                c = sum(a * v for a, v in zip(w, p)); d = gap * (1 - sum(a for a, l in zip(w, low) if l)) - B.where(c)[2]
                 if d > 0:
                     for i, l in zip(fa, low):
                         if not l: push[i] = max(push.get(i, 0), d)
@@ -480,7 +480,7 @@ def perm(H):
     shell(H, ln, lambda t, ph: eg(t, ph) * (1.0 if far else .92) * lerp(1, .30, smooth(1.85, 2.35, ph)) + (0, 0, .004, .026)[H.q] * smooth(2.2, 1.7, ph) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 2, 1, 1, 2), (2, 1, 1, 1, 2))[H.q], rows=(6, 5, 4, 4)[H.q])
     if H.q > 2: speckle(H, 2.2, .92, 1.08); return
     fl = whorl(drc(pi, .35), .15)
-    for i, (t, y, ph) in enumerate(scatter(H, (76, 32, 12)[H.q], lambda t, y, ph: y > max(ln(t) + .05, .36) and ph < 2.0, 21) + [(pi + x * (.80, .42)[j], (.34, .23)[j] + r.uniform(-.02, .02), 1.8) for j in (0, 1) for x in np.linspace(-1, 1, (7, 4, 2)[H.q] - (0, 3, 1)[H.q] * j)]):
+    for i, (t, y, ph) in enumerate(scatter(H, (76, 32, 12)[H.q], lambda t, y, ph: y > max(ln(t) + .05, .36) and ph < 2.0, 21) + [(pi + x * (.80, .42)[j], (.34, .23)[j] + r.uniform(-.02, .02), 1.8) for j in (0, 1) for x in np.linspace(-1, 1, ((7, 4, 3), (4, 3, 2))[j][H.q])]):
         a = r.uniform(-pi, pi) if ph < 1.7 else r.uniform(-.8, .8); ringlet(H, (t, y), lambda u, k: unit(fl(u, k)) * math.cos(a) + np.cross(u, unit(fl(u, k))) * math.sin(a), .185 * r.uniform(.80, 1.25) * (1, 1.30, 1.45)[H.q] * smooth(3.0, 1.7, ph), .112 * (1, 1.42, 2.0)[H.q] * r.uniform(.85, 1.15) * smooth(3.2, 1.7, ph), .018 * (1, 1.25, 1.0)[H.q], 1.0, (-.022, .010, .018, .010, -.024), .033, (7, 9, 9)[H.q], 1 if i % 2 else -1, r.uniform(0, 6.3), r.uniform(.93, 1.07), stop=lambda t: ln(t) - .05, mid=True)
 
 def track(H, pts, n=14):

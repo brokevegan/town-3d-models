@@ -1,8 +1,8 @@
 {
- "id": "1798044393",
+ "id": "1798044843",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "out=ce",
+  "out=cf",
   "page=60",
   "see=all",
   "cols=12",
@@ -13,10 +13,10 @@
   "fade",
   "undercut",
   "pixie",
-  "bob",
-  "curtain",
-  "ring",
+  "crop",
   "short",
-  "side"
+  "quiff",
+  "spiky",
+  "messy"
  ]
 }
