@@ -379,7 +379,7 @@ def unseen(m, B, far=.32):
     for sd in {side(a) for a in m.a}: t = Mesh(); t.v = m.v; t.f = [f for f, a in zip(m.f, m.a) if side(a) == sd and a[2] not in ("skirt", "under_")]; t.a = [("top", 1.0, "")] * len(t.f); occ[sd] = t.bvh() if t.f else None
     skin = B.tree(SKIN)[0]; keep = []
     for f, a in zip(m.f, m.a):
-        if a[0] == "skin" or a[2] in ("skirt", "under_") or not occ[side(a)]: keep.append(True); continue
+        if a[0] == "skin" or a[2] in ("skirt", "under_") or not occ[side(a)] or all(abs(m.v[i][0]) < .16 and m.v[i][2] > .05 and up(2.9) < m.v[i][1] < up(4.35) for i in f): keep.append(True); continue      # (what lies under a button strip stays: under an open jacket figure.js pushes the strip in)
         P = [m.v[i] for i in f]; c = np.mean(P, axis=0); n = np.cross(P[1] - P[0], P[2] - P[0]); n = unit(n) if np.linalg.norm(n) > 1e-12 else V3(0, 1, 0); D = sorted(RAYS, key=lambda d: -float(np.dot(d, n))); seen = False
         for p in [c] + [lerp(c, x, .82) for x in P]:
             for d in D:
