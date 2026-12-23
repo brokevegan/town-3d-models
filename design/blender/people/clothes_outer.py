@@ -849,7 +849,11 @@ def clip_pose(spec):
     import rig, clips; n, t = (spec.split("@") + ["0"])[:2]
     if n == "sit": fl, fr = dict(at=(.02, 0, .62), yaw=.12), dict(at=(.02, 0, .62), yaw=.12); return rig.solve(dict(hips=(0, -1.42, -.72), spine=(.05, 0, 0), chest=(.02, 0, 0), armL=clips.hang(.42, .10, .85), armR=clips.hang(.42, .10, .85), footL=fl, footR=fr))
     if n == "reach": return rig.solve({**clips.CLIPS["idle"]["fn"](0), "armL": clips.hang(1.5, .12, .3), "armR": clips.hang(.9, .5, .5)})
-    return rig.solve(clips.CLIPS[n]["fn"](float(t)))
+    if n not in clips.CLIPS or n == "seat":      # the clips of the other files, only for these pictures (seat = the finished clip `sit`)
+        for m in ("clips_moves", "clips_work"):
+            try: __import__(m)
+            except Exception as e: print("clips not loaded:", m, repr(e)[:200])
+    return rig.solve(clips.CLIPS["sit" if n == "seat" else n]["fn"](float(t)))
 def posed(B, P, Wt, mix, spec, face=None):
     P = B.shaped(P, Wt, mix, face); Wt = np.asarray(Wt); L, hp, e = clip_pose(spec); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
     for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))

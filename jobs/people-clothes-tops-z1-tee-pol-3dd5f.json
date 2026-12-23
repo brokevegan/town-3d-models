@@ -1,0 +1,15 @@
+{
+ "id": "1798038778",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "z1",
+  "tee,polo,scoop,tank,mandarin,scrubs,jersey,tunic",
+  "who=woman,old",
+  "turn=25,200",
+  "q=0",
+  "near=torso",
+  "size=1.1",
+  "hair=0",
+  "with=bottom:trousers"
+ ]
+}
