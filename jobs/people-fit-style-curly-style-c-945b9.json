@@ -1,0 +1,16 @@
+{
+ "id": "1798018196",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "style:curly",
+  "style:coily",
+  "style:afro",
+  "style:hightop",
+  "style:twists",
+  "style:locs",
+  "style:longlocs",
+  "style:boxbraids",
+  "style:cornrows",
+  "style:puffs"
+ ]
+}
