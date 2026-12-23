@@ -358,7 +358,7 @@ class Kit:
                     if e:   # the rounded edge of the opening
                         end = lambda v, lo, hi: -e if abs(v - lo) < 1e-6 else e if abs(v - hi) < 1e-6 else 0; o = lambda p: (p[0] - n[0] * e + (0 if n[0] else end(p[0], X0, X1)), p[1] - n[1] * e + (0 if n[1] else end(p[1], Y0, Y1)), 0); f = [o(a), (a[0], a[1], -e), (b[0], b[1], -e), o(b)]
                         if n[0] and h.get("open_bottom"): f = [(x, max(y, y0), z) for x, y, z in f]
-                        k.poly(f, [tc(p[0] + p[2] * n[0], p[1] + p[2] * n[1]) for p in f], color, surf, [(0, 0, 1), n, n, (0, 0, 1)], wear=.8)
+                        k.poly(f, [tc(p[0] - p[2] * n[0], p[1] - p[2] * n[1]) for p in f], color, surf, [(0, 0, 1), n, n, (0, 0, 1)], wear=.8)
             h["make"](k)
     def quoins(k, x, y0, y1, color="#FFFFFF", side=1, h=.10, w=.13, t=.010, surf="ashlar"):
         """Corner stones up the edge of a wall at x (side 1: the wall lies to the left of x, -1: to the right). Do it on both faces."""

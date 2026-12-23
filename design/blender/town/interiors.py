@@ -193,9 +193,9 @@ def slide(a, n, f):
     for ax in (0, 1): q = np.pad(a, [(n, n) if i == ax else (0, 0) for i in (0, 1)], mode="edge"); a = f(np.lib.stride_tricks.sliding_window_view(q, 2 * n + 1, ax), -1)
     return a
 def shell(d):
-    """The depth of the room itself, softened: small things (lamps, cups) count as painted on what is behind them, rows of things
-    stand on cards. With their own depth their edges would tear and flicker when you look in at an angle."""
-    return slide(slide(d, 2, np.mean), 2, np.mean)
+    """The depth of the room itself: small things (lamps, cups) count as painted on what is behind them, rows of things stand on cards.
+    With their own depth their edges would tear and flicker when you look in at an angle. Edges stay sharp: the app needs to find them."""
+    return d
 def main():
     bpy.context.scene.world = None; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in layout.W:
