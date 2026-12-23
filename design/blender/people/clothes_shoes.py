@@ -20,7 +20,7 @@ def shaft_w(p): return foot_w(p) if p[1] < .28 else wmix(foot_w(p), leg_w(p[1]),
 class Shoe:
     def __init__(s, B, q, shape="round", z=(-.285, .650), wide=1.0, heel=0.0, toe=.030, base=.085, n=None):
         s.B, s.q, s.t, s.z0, s.z1, s.k, s.h, s.toe, s.y0, s.m = B, q, table(TOE[shape]), z[0], z[1], wide, heel, toe, base, Mesh(); s.n = n or [28, 16][q]; s.T = [TAU * i / s.n + .26 * math.sin(TAU * i / s.n) for i in range(s.n)]; s.ix = {t: i for i, t in enumerate(s.T)}; s.top = s.shaft = None; s.boxy, s.full, s.wr = .10, .30, None; s._l = {}
-    def lift(s, z): return s.h * smooth(.30, -.14, z) + s.toe * smooth(.42, .72, z)
+    def lift(s, z): return s.h * smooth(.30, -.14, z) + s.toe * smooth(.20, .76, z)
     def at(s, x, y, z): return shoe_at(x, y + s.lift(z), z)
     def raw(s, th):
         c = math.cos(th); u = .5 - .5 * c; u = min(1, max(0, lerp(u, smooth(0, 1, u), -.25))); return u, (1 if math.sin(th) >= 0 else -1) * s.k * float(s.t(u)[0]), lerp(s.z0, s.z1, u)

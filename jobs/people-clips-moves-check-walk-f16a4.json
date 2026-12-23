@@ -1,0 +1,8 @@
+{
+ "id": "1798028817",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "check",
+  "walk,run,jog,wave,cheer,idle_proud"
+ ]
+}

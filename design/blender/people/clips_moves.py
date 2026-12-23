@@ -208,7 +208,7 @@ def baked(name):
 def look(P, names, o):
     """Moments of clips in rows: n = how many moments, who = woman,man,kid,heavy,old,tall, turn = degrees (0 front, 90 its left side, 180 back), from / to = part of the clip."""
     import bpy; from mathutils import Matrix
-    n = int(o.get("n", 8)); who = o.get("who", "man").split(","); turns = [float(x) for x in o.get("turn", "90").split(",")]; px = int(o.get("px", 150)); cw, ch = float(o.get("cw", 3.3)), float(o.get("ch", 7.4)); t0, t1 = float(o.get("from", 0)), float(o.get("to", 1)); el = math.radians(float(o.get("up", 5))); rows = [(c, w, r) for c in names for w in who for r in turns]; lab = []
+    n = int(o.get("n", 8)); who = o.get("who", "man").split(","); turns = [float(x) for x in o.get("turn", "90").split(",")]; px = int(o.get("px", 150)); cw, ch = float(o.get("cw", 3.3)), float(o.get("ch", 7.8)); t0, t1 = float(o.get("from", 0)), float(o.get("to", 1)); el = math.radians(float(o.get("up", 5))); rows = [(c, w, r) for c in names for w in who for r in turns]; lab = []
     lin = lambda h: [(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]; V, F, C = [], [], []; base_ = 0
     for ri, (c, w, r) in enumerate(rows):
         at = baked(c)[0]; loop = CLIPS[c]["loop"]; S = P.shape(w); skin, hc, top, bot, sho, sty = DRESS[w]; col = {"skin": skin, "eye": "#F4F0EA", "top": top, "top2": top, "bottom": bot, "bottom2": bot, "shoes": sho, "shoes2": sho, "sole": "#EFE8DA", "button": "#EFE9DC", "white": "#FBF8F1", "gold": "#E8B437", "hair": hc}; R = ry(math.radians(-r)); hh = [sty] + [x for x in P.hair if ":" in x]
@@ -221,7 +221,7 @@ def look(P, names, o):
         if h not in mats: m = bpy.data.materials.new(h); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*lin(h), 1); b.inputs["Roughness"].default_value = .75; me.materials.append(m); mats[h] = len(me.materials) - 1
         return mats[h]
     me.polygons.foreach_set("material_index", [mat(h) for h in C]); me.polygons.foreach_set("use_smooth", [True] * len(F)); me.update(); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob); w_, h_ = n * cw, len(rows) * ch
-    d = V3(0, sin(el), cos(el)); ctr = V3((n - 1) * cw / 2, -(len(rows) - 1) * ch / cos(el) / 2 + ch / 2 - .55, 0); e = ctr + d * 60; bx = lambda v: (v[0], -v[2], v[1]); xx, yy = V3(1, 0, 0), np.cross(d, V3(1, 0, 0)); M = Matrix([[bx(xx)[i], bx(yy)[i], bx(d)[i], bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.clip_end = 200; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); co.matrix_world = M; sc.camera = co; W_, H_ = int(n * px), int(px * h_ / cw); cam.ortho_scale = max(w_, h_)
+    d = V3(0, sin(el), cos(el)); ctr = V3((n - 1) * cw / 2, -(len(rows) - 1) * ch / cos(el) / 2 + ch / 2 - .95, 0); e = ctr + d * 60; bx = lambda v: (v[0], -v[2], v[1]); xx, yy = V3(1, 0, 0), np.cross(d, V3(1, 0, 0)); M = Matrix([[bx(xx)[i], bx(yy)[i], bx(d)[i], bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.clip_end = 200; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); co.matrix_world = M; sc.camera = co; W_, H_ = int(n * px), int(px * h_ / cw); cam.ortho_scale = max(w_, h_)
     ink = bpy.data.materials.new("ink"); ink.use_nodes = True; ink.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.01, .015, .03, 1)
     for s, y in lab: cu = bpy.data.curves.new("t", "FONT"); cu.body = s; cu.size = .42; cu.materials.append(ink); tx = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(tx); p = V3(-cw / 2 + .15, y, 0) - yy * .62 + d * 3; tx.matrix_world = Matrix([[bx(xx)[i], bx(yy)[i], bx(d)[i], bx(p)[i]] for i in range(3)] + [[0, 0, 0, 1]])
     wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*lin("#C4D2DE"), 1); bg.inputs[1].default_value = .85; sun = bpy.data.lights.new("s", "SUN"); sun.energy = 2.6; sun.angle = .08; so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); so.rotation_euler = (math.radians(48), 0, math.radians(32))
@@ -233,7 +233,7 @@ def check(P, names, o):
         c = CLIPS[name]; at, Q, short = baked(name); lp = c["loop"]; D = Q if not lp else np.vstack([Q, Q[:1]]); st = np.degrees(2 * np.arccos(np.clip(np.abs(np.sum(D[1:] * D[:-1], axis=2)), 0, 1))) * c["fps"]; fast = np.unravel_index(np.argmax(st), st.shape); seam = st[-1].max() / c["fps"] if lp else 0; inner = st[:-1].max() / c["fps"] if lp else 0; v = c["meta"].get("v", 0); turn_ = c["meta"].get("turn", 0)
         print(f"{name}: legs too short {short:.3f}, seam {seam:.1f} (inside {inner:.1f}) degrees, quickest {BONES[fast[1]]} {st.max():.0f} degrees a second at {fast[0] / c['fps'] / c['dur']:.2f}" + (f", v {v}" if v else ""), flush=True); res = []
         for w in o.get("who", "woman,man,kid,heavy,old").split(","):
-            S = P.shape(w); n = int(o.get("n", 24)); low = 9; slide = 0; deep = (0, ""); prev = None; gap = 9; shoes = np.array(shoe); track = []
+            S = P.shape(w); n = int(o.get("n", 24)); low = 9; slide = []; deep = (0, ""); prev = None; gap = 9; shoes = np.array(shoe); track = []
             for k in range(n + (1 if lp else 0)):
                 ph = k / n if lp else k / (n - 1); G, X = P.bones(w, *at(ph)); Pt = P.skin(w, G, X, S["P"], P.body.w); low = min(low, float(Pt[shoes, 1].min())); track.append(Pt[shoes])
                 if k < n:
@@ -244,8 +244,8 @@ def check(P, names, o):
             dt = c["dur"] / (n if lp else n - 1)
             for a, b in zip(track, track[1:]):
                 on = (a[:, 1] < .035) & (b[:, 1] < .035)
-                if on.any(): dd = b[on] - a[on]; dd[:, 2] += v * S["leg"] * dt; slide = max(slide, float(np.linalg.norm(dd[:, [0, 2]], axis=1).max() / dt))
-            res.append(f"{w}: lowest {low:.3f}, slides {slide:.2f}/s" + (f" ({slide / (v * S['leg']) * 100:.0f} %)" if v else "") + (f", arm {deep[0]:.2f} in the body ({deep[1]})" if deep[0] > .03 else ""))
+                if on.any(): dd = b[on] - a[on]; dd[:, 2] += v * S["leg"] * dt; slide.append(float(np.linalg.norm(dd[:, [0, 2]], axis=1).mean() / dt))
+            sl = sorted(slide) or [0]; res.append(f"{w}: lowest {low:.3f}, standing soles slide {sl[len(sl) // 2]:.2f}, at worst {sl[-1]:.2f} a second" + (f" ({sl[len(sl) // 2] / (v * S['leg']) * 100:.0f} and {sl[-1] / (v * S['leg']) * 100:.0f} %)" if v else "") + (f", arm {deep[0]:.2f} in the body ({deep[1]})" if deep[0] > .03 else ""))
         print("   " + "\n   ".join(res), flush=True)
 if __name__ == "__main__":
     import clips_moves as me, time; a = sys.argv[sys.argv.index("--") + 1:]; t_ = time.time(); opt = dict(x.split("=", 1) for x in a if "=" in x); do, names = a[0].split("+"), a[1].split(","); P_ = me.People(int(opt.get("q", 1)), [x for x in opt.get("beard", "").split(",") if x]); print("people ready", round(time.time() - t_, 1), flush=True); names = [n for n in me.CLIPS if OWNER["clip:" + n] == "clips_moves"] if names == ["all"] else names
