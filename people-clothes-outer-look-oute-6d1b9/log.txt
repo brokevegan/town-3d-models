@@ -1,0 +1,26 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py:829: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 893, in <module>
+    if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 847, in look
+    for n in ps: mt = part_(n)[1].get("meta", {}); hide |= set(mt.get("hide", ())); noears |= bool(mt.get("noears")); cov[n.split(":")[0]] = mt.get("covers", ())
+                      ~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 826, in part_
+    if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
+                                          ~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 325, in blazer
+    s = Shell(B, q, rows_(q, 2.68, d, (3.44, 3.62), (3.50,)), lambda y: .0 if 3.42 < y < 3.64 else bend((2.6, .23), (2.85, .105), (3.1, .045), (3.42, .015))(y) if y < 3.5 else bend((3.62, .01), (4.30, .125), (4.72, .175), (4.95, .19))(y), [(-.03, .080), (.012, .068)], arms_(q, a, 1.95, keep=(.13,)), drape=.55, shape=lambda p, t, y: p + V3(0, .10 * smooth(.42, .12, abs(t)) * smooth(2.95, 2.68, y), 0))
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 89, in __init__
+    s.done(); s.behind(front)
+              ~~~~~~~~^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_outer.py", line 131, in behind
+    R.append([s.at(math.asin(max(-.9, min(.9, x / .45))), y, o) if y < 4.8 else s.B.neck(math.asin(max(-.9, min(.9, x / .30))), .03, .034) for x in T])
+                                                                                                                                                    ^
+UnboundLocalError: cannot access local variable 'T' where it is not associated with a value
+
+Error: script failed, file: 'design/blender/people/clothes_outer.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
