@@ -6,6 +6,7 @@ from registry import asset
 from kit import *
 import layout
 from models_trees import broadleaf, pathway
+from models_core import pretzel
 
 # ---------- helpers ----------
 def smooth(t): t = min(1, max(0, t)); return t * t * (3 - 2 * t)
