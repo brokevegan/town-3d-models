@@ -1,0 +1,14 @@
+{
+ "id": "1798030473",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "wJ",
+  "long+jacket:coat,longbangs+jacket:denim,wavy+jacket:puffer,shoulder+jacket:blazer,sweptlong+jacket:cardigan,longcurly+jacket:bomber,braid+jacket:coat,braids+jacket:puffer,pony+jacket:raincoat",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "w=240",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
