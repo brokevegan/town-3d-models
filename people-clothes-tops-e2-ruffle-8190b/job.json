@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-e2-ruffle-8190b",
+ "id": "1798016201",
+ "exit": 0,
+ "seconds": 45,
+ "files": [
+  "design/blender/people/out/tops-e2.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
