@@ -1,0 +1,16 @@
+{
+ "id": "1798049722",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "ce4",
+  "skirt,pleated,pinafore,jeans,longskirt",
+  "who=woman,child",
+  "turn=40,200",
+  "pose=walk@.35,run@.3,run@.6,sit",
+  "near=body",
+  "q=0,1",
+  "with=top:longsleeve+shoes:sneakers",
+  "spp=8"
+ ]
+}
