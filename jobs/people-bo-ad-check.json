@@ -1,0 +1,11 @@
+{
+ "id": "1798038766",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "check",
+  "skirt,pleated,pinafore,shorts,leggings",
+  "q=0,1",
+  "who=man,woman,heavy",
+  "pose=idle,sit,walk@.1,walk@.35,walk@.6,run@.1,run@.3,run@.6,run@.8"
+ ]
+}
