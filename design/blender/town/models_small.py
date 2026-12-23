@@ -39,9 +39,10 @@ def leaf3(k, p, d, ln, wd, pic="broad", bend=.35, fold=.25, color="#FFFFFF", ao=
 def field(k, h, x0, x1, z0, z1, nx, nz, surf, color="#FFFFFF", ao=None, scale=1.0, turn=False):
     """A soft sheet over the ground (soil, straw, canopies): h(x, z) gives its height. nx, nz: divisions, or the lists of places."""
     S = LAYERS[surf]["size"] / scale; xs = nx if isinstance(nx, list) else [x0 + (x1 - x0) * i / nx for i in range(nx + 1)]; zs = nz if isinstance(nz, list) else [z0 + (z1 - z0) * i / nz for i in range(nz + 1)]; e = .02
-    N = lambda x, z: norm(((h(x - e, z) - h(x + e, z)) / (2 * e), 1, (h(x, z - e) - h(x, z + e)) / (2 * e))); uv = (lambda x, z: (z / S, x / S)) if turn else (lambda x, z: (x / S, -z / S)); Y = {(x, z): (h(x, z), N(x, z)) for x in xs for z in zs}
+    N = lambda x, z: norm(((h(x - e, z) - h(x + e, z)) / (2 * e), 1, (h(x, z - e) - h(x, z + e)) / (2 * e))); Y = {(x, z): (h(x, z), N(x, z)) for x in xs for z in zs}
+    def uv(x, z, m): return (z / S, x / S) if turn and m[1] > .5 else (x / S, -z / S) if m[1] >= max(abs(m[0]), abs(m[2])) * .8 else (z / S, Y[x, z][0] / S) if abs(m[0]) > abs(m[2]) else (x / S, Y[x, z][0] / S)
     for a, b in zip(xs, xs[1:]):
-        for c, d in zip(zs, zs[1:]): q = [(a, d), (b, d), (b, c), (a, c)]; k.poly([(x, Y[x, z][0], z) for x, z in q], [uv(x, z) for x, z in q], color, surf, [Y[x, z][1] for x, z in q], ao=[ao(x, z) for x, z in q] if ao else None)
+        for c, d in zip(zs, zs[1:]): q = [(a, d), (b, d), (b, c), (a, c)]; m = norm(cross(sub((b, Y[b, c][0], c), (a, Y[a, d][0], d)), sub((a, Y[a, c][0], c), (b, Y[b, d][0], d)))); k.poly([(x, Y[x, z][0], z) for x, z in q], [uv(x, z, m) for x, z in q], color, surf, [Y[x, z][1] for x, z in q], ao=[ao(x, z) for x, z in q] if ao else None)
 
 # ---------- fields ----------
 FX, FZ0, FZ1 = .93, -.94, .74      # the soil; in front of it is a strip of grass for the label, tools and the harvest
@@ -61,8 +62,8 @@ def fringe(k, seed, n=24, h=.11, kinds=("grass0", "grass1", "grass0", "grass2"),
     for i in range(n):
         s = T_ * (i + r.uniform(.1, .9)) / n; g = 0
         while s > L[g][0]: s -= L[g][0]; g += 1
-        o = r.uniform(-.02, .035); x, z = {0: (-FX + s, FZ1 + o), 1: (FX + o, FZ1 - s), 2: (FX - s, FZ0 - o), 3: (-FX - o, FZ0 + s)}[g]; hh = h * r.uniform(.6, 1.35)
-        for j in range(2 if k.near else 1): stand(k, kinds[int(r.random() * len(kinds))], x + r.uniform(-.03, .03), z, hh * 1.5 * (1 if k.near else 1.4), hh, r.uniform(0, 3.1), (r.uniform(-.2, .2), r.uniform(-.2, .2)), tint("leaf", r.uniform(.85, 1.1)), segs=1, wind=(0, .35))
+        o = r.uniform(-.02, .035); x, z = {0: (-FX + s, FZ1 + o), 1: (FX + o, FZ1 - s), 2: (FX - s, FZ0 - o), 3: (-FX - o, FZ0 + s)}[g]; hh = h * r.uniform(.5, 1.0) * (1.5 if r.random() < .22 else 1)
+        for j in range((3 if r.random() < .3 else 2 if r.random() < .7 else 1) if k.near else 1): stand(k, kinds[int(r.random() * len(kinds))], x + r.uniform(-.07, .07), z + r.uniform(-.02, .02), hh * 1.5 * (1 if k.near else 1.4), hh, r.uniform(0, 3.1), (r.uniform(-.2, .2), r.uniform(-.2, .2)), tint("leaf", r.uniform(.85, 1.1)), segs=1, wind=(0, .35))
 PICT = {"weizen": ("wheat", (.02, .62, .98, 1)), "hafer": ("oats", (0, .45, 1, .97)), "mais": ("corn", (.22, .34, .80, .66)), "sonnenblume": ("sunflower", (.13, .70, .55, .91)), "erdbeere": ("berry", (.45, .12, 1, .62)), "kohl": ("cabbage", (.02, .02, .98, .70)), "karotte": "fill:karotte", "tomate": "fill:tomate", "salat": "fill:salat", "kartoffel": "fill:kartoffel"}
 def label(k, crop, x=.80, z=.86, ry=-.12):
     """The gardener's label: a split stake with a small board, the picture of the plant and its name."""
@@ -102,9 +103,9 @@ def cereal(k, name, H, ripe, seed, tone=(.86, 1.10), green="#A6D68A", gold="#FFF
     def low(x, z): return max(0, 1 - math.hypot(x - lying[0], (z - lying[1]) * 1.3) / .42)
     top = lambda x, z: (hc * wave(x, z) * (1 - .30 * low(x, z)) + n8(x, z) * .5) * smooth((min(x1 - x, x - x0, z1 - z, z - z0) - .03 + n8(x, z)) / .07 + .15)
     q = .06; nn = (9, 4, 2)[k.lod]; fx = lambda a, b, n: [a + q * .5, a + q * 1.6] + [a + q * 1.6 + (b - a - q * 3.2) * i / (n - 1) for i in range(1, n - 1)] + [b - q * 1.6, b - q * .5] if not k.far else [a + q, a + q * 2, b - q * 2, b - q]
-    with k.having(moss=0, dirt=.6 if not k.far else 0): field(k, top, 0, 0, 0, 0, fx(x0, x1, nn), fx(z0, z1, nn), "straw", tint(straw if ripe else "#8FB25E", .55 if not k.far else .95), ao=(lambda x, z: .30 + .35 * min(1, top(x, z) / hc)) if not k.far else (lambda x, z: .45 + .5 * min(1, top(x, z) / hc)))
+    with k.having(moss=0, dirt=.6 if not k.far else 0): field(k, top, 0, 0, 0, 0, fx(x0, x1, nn), fx(z0, z1, nn), "straw", tint(straw if ripe else "#8FB25E", .80 if not k.far else .95), ao=(lambda x, z: .42 + .30 * min(1, top(x, z) / hc)) if not k.far else (lambda x, z: .45 + .5 * min(1, top(x, z) / hc)))
     def one(x, z, ry, w, h, cut, segs, a, lean): lo = low(x, z); d = (lean[0] + lo * .9, lean[1] + lo * .35); hh = h * wave(x, z) * (1 - .22 * lo); stand(k, name, x, z, w, hh * (1 - cut), ry, d, tint(C, r.uniform(*tone) * (1 + .10 * noise3(x * 1.4, 3, z * 1.4, seed))), hh * cut * .92, segs, (a, 1), (0, cut * .93, 1, .985), (.25 * cut, .75), 1.25)
-    g = (.125, .27, .62)[k.lod]; w0 = (.20, .34, .72)[k.lod]
+    g = (.088, .22, .62)[k.lod]; w0 = (.19, .34, .72)[k.lod]
     for row in range(2 if k.near else 1):       # whole stalks round the edge
         ins = .035 + row * .06
         for ax, (a, b), o, sg in ((0, (x0, x1), z1 - ins, 1), (0, (x0, x1), z0 + ins, -1), (1, (z0, z1), x1 - ins, 1), (1, (z0, z1), x0 + ins, -1)):
@@ -142,17 +143,27 @@ def feld_weizen(k):
     with k.level(3, 3): cereal(k, "wheat", .30, False, 6, (.80, 1.12), "#8CC07A")
     with k.level(4, 4):
         cereal(k, "wheat", .42, True, 6); r = random.Random(9); sheaf(k, "wheat", -.72, .84, .38, .3, .05, seed=2)
-        for i, (x, z) in enumerate(((-.42, .70), (.18, .71), (.86, .1), (.88, -.52), (-.90, .22), (-.88, -.62), (.50, .69), (-.12, -.92))[:8 if k.near else 4 if k.lod == 1 else 0]): [stand(k, "poppy", x + r.uniform(-.04, .04), z, .20, r.uniform(.24, .34), r.uniform(0, 3) + q * 1.4, (r.uniform(-.15, .15), r.uniform(-.1, .2)), tint("#FFFFFF", r.uniform(.95, 1.15)), 0, 1, (.5, 1)) for q in range(2 if k.near else 1)]
+        for i, (x, z) in enumerate(((-.42, .70), (.18, .71), (.86, .1), (.88, -.52), (-.90, .22), (-.88, -.62), (.50, .69), (-.12, -.92))[:8 if k.near else 4 if k.lod == 1 else 0]): [stand(k, "poppy", x + r.uniform(-.07, .07), z + r.uniform(-.02, .02), .155, r.uniform(.22, .32), r.uniform(0, 3) + q * 1.4, (r.uniform(-.15, .15), r.uniform(-.1, .2)), tint("#FFFFFF", r.uniform(.95, 1.15)), 0, 1, (.5, 1)) for q in range(3 if k.near else 1)]
 
 # ---------- bushes ----------
-def cushions(k, lobes, pics, size, mid, tone=(.82, 1.10), color="leaf", count=24, seed=1, low=-.35, wind=.5, up=.35, wd=1.0, crop=None):
-    """Foliage in cushions: each lobe (x, y, z, r) carries its own coat of twigs, so that the bush has lumps, light and gaps."""
-    r = random.Random(seed); g = (1, 1.42, 2.2)[k.lod]; hi = max(l[1] + l[3] for l in lobes); R0 = sum(l[3] ** 2 for l in lobes)
+def fleck(k, p, n, size, pic, roll, c, ao, color, wind=(.1, .4), tilt=.45, wd=1.0, bend=.16, segs=1):
+    """A twig that lies on a cushion of leaves like a shingle: p its middle, n where the cushion faces there, c the middle of the cushion."""
+    n = norm(n); t = sub((0, 1, 0), mul(n, n[1])); t = norm(t) if dot(t, t) > .02 else norm(cross(n, (math.sin(roll * 9), .1, math.cos(roll * 9)))); s = cross(t, n); cr, sr = math.cos(roll), math.sin(roll); t = add(mul(t, cr), mul(s, sr)); d = norm(add(mul(t, math.cos(tilt)), mul(n, math.sin(tilt)))); X = norm(cross(d, n)); Z = cross(X, d); Z = Z if dot(Z, n) > 0 else mul(Z, -1); cl = k.cell(pic); w = size * wd / 2
+    P = lambda u, v: add(p, add(mul(X, u * w), add(mul(d, size * (v - .5)), mul(Z, -bend * size * ((v - .4) ** 2 * 2 + .35 * u * u)))))
+    for i in range(segs):
+        a, b = i / segs, (i + 1) / segs; q = [(-1, a), (1, a), (1, b), (-1, b)]; V = [P(*e) for e in q]; k.poly(V, [(cl[0][0] if u < 0 else cl[1][0], cl[0][1] + (cl[3][1] - cl[0][1]) * v) for u, v in q], color, "leaf", [add(norm(sub(e, c)), add(mul(n, .5), (0, .15, 0))) for e in V], ao=[ao[0] + (ao[1] - ao[0]) * v for _, v in q], wind=[wind[0] + (wind[1] - wind[0]) * v for _, v in q])
+def cushions(k, lobes, pics, size, mid, tone=(.82, 1.10), color="leaf", count=24, seed=1, low=-.55, wind=.5, loose=.18, wd=1.0, floor=0, segs=1, grow=(1, 1.5, 2.3), keep=(1, .42, .15)):
+    """Foliage in cushions: each lobe (x, y, z, r) carries its own coat of twigs, so that the bush has lumps, light and gaps. loose: how
+    many twigs stick out of the coat."""
+    r = random.Random(seed); hi = max(l[1] + l[3] for l in lobes); R0 = sum(l[3] ** 2 for l in lobes); far = max(math.dist(l[:3], mid) + l[3] for l in lobes)
     for li, (cx, cy, cz, rr) in enumerate(lobes):
-        n = max(2, round(count * len(lobes) * rr * rr / R0 * (1, .44, .15)[k.lod]))
+        n = max(3 if k.near else 2, round(count * len(lobes) * rr * rr / R0 * keep[k.lod]))
         for i in range(n):
-            t = 1 - (1 - low) * (i + .5) / n; a = i * 2.39996 + li * 1.7; e = math.sqrt(max(0, 1 - t * t)); d = (e * math.sin(a), t, e * math.cos(a)); ln = size * r.uniform(.85, 1.2) * g; p = (cx + d[0] * rr * .42, cy + d[1] * rr * .42, cz + d[2] * rr * .42); dd = norm(add(d, (r.uniform(-.35, .35), up + r.uniform(-.25, .25), r.uniform(-.35, .35)))); tip = add(p, mul(dd, ln))
-            out = min(1, math.dist(tip, mid) / (rr * 2.2)); hh = min(1, max(0, tip[1] / hi)); ao = (.34 + .30 * out) * (.55 + .45 * hh), (.62 + .38 * out) * (.58 + .42 * hh); c = lerp((cx, cy, cz), mid, .45); k.spray(p, dd, ln, pics[(i + li) % len(pics)], r.uniform(-1.2, 1.2), .16 + .14 * r.random(), wd, c, ao, tint(color, r.uniform(*tone) * (.92 + .12 * hh)), (wind * .25, wind * (.5 + .5 * hh)), 2 if k.near and i % 2 == 0 else 1, soft=.5)
+            t = 1 - (1 - low) * (i + .5) / n; a = i * 2.39996 + li * 1.7; e = math.sqrt(max(0, 1 - t * t)); d = (e * math.sin(a), t, e * math.cos(a)); d = norm(add(d, (r.uniform(-.2, .2), r.uniform(-.1, .2), r.uniform(-.2, .2)))); ln = size * r.uniform(.82, 1.18) * grow[k.lod]; ot = rr * (r.uniform(.72, .98) if not k.far else .55); p = (cx + d[0] * ot, max(floor + ln * .30, cy + d[1] * ot), cz + d[2] * ot)
+            deep = min((math.dist(p, l[:3]) / l[3] for q, l in enumerate(lobes) if q != li), default=2)
+            if deep < .62 and not k.far: continue      # inside a neighbour: nobody sees it
+            u = min(1, math.dist(p, mid) / far); hh = min(1, max(0, (p[1] - floor) / (hi - floor))); lit = (.50 + .50 * hh) * (.62 + .38 * u) * (.72 + .28 * min(1, max(0, deep - .5) * 1.5)); stick = r.random() < loose
+            fleck(k, p, d, ln, pics[(i + li) % len(pics)], r.uniform(-.9, .9), lerp((cx, cy, cz), mid, .35), (lit * .66, min(1, lit * 1.12)), tint(color, r.uniform(*tone) * (.90 + .14 * hh)), (wind * .3, wind * (.5 + .5 * hh)), r.uniform(.9, 1.25) if stick else r.uniform(.15, .6), wd, segs=segs if k.near else 1)
 def canes(k, n, R, H, r0, seed, color="#8A7560", surf="bark"):
     """Bare stems from the ground: seen under the leaves."""
     if k.far: return
@@ -163,4 +174,4 @@ def canes(k, n, R, H, r0, seed, color="#8A7560", surf="bark"):
 def busch(k):
     """A hazel: round, loose, taller on one side."""
     k.block(-.20, .20, -.20, .20); canes(k, 7, .20, .30, .015, 4)
-    cushions(k, [(.05, .33, -.03, .22), (-.19, .22, .05, .18), (.17, .20, .14, .17), (.10, .20, -.20, .16), (-.09, .18, .21, .15), (-.16, .19, -.17, .14), (.03, .52, -.05, .12)], ("beech1", "linden", "beech0"), .235, (0, .20, 0), (.80, 1.16), count=22, seed=5); k.tufts([(.27, .12), (-.24, .20), (-.12, -.28), (.10, .30)], h=.10)
+    cushions(k, [(.05, .32, -.03, .20), (-.18, .19, .05, .17), (.17, .17, .13, .165), (.11, .16, -.18, .15), (-.08, .14, .20, .14), (-.15, .15, -.17, .14), (.03, .51, -.05, .12), (-.08, .40, .04, .12)], ("beech1", "linden", "beech0"), .20, (0, .16, 0), (.80, 1.16), count=30, seed=5); k.tufts([(.27, .16), (-.26, .20), (-.12, -.28), (.10, .32)], h=.10)
