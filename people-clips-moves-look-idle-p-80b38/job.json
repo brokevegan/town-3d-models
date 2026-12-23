@@ -1,0 +1,11 @@
+{
+ "name": "people-clips-moves-look-idle-p-80b38",
+ "id": "1798044442",
+ "exit": 0,
+ "seconds": 35,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/moves-e1.jpg",
+  "design/blender/people/out/moves-e2.jpg"
+ ]
+}
