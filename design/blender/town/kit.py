@@ -376,6 +376,8 @@ class Kit:
         """Corner stones up the edge of a wall at x (side 1: the wall lies to the left of x, -1: to the right). Do it on both faces."""
         n = max(1, round((y1 - y0) / h)); hh = (y1 - y0) / n; f = abs(k.m.X[0]) > .5
         for i in range(n): ww = w * (.62 if (i % 2 == 0) == f else 1) * (1 + (k.R.random() - .5) * .1); k.plaque(x - side * (ww / 2 - t), y0 + hh * (i + .5), ww, hh - .008, t, color, b=.006, surf=surf, vert=False, caps="flat", wob=0)
+        if k.near:   # the stones stick out past the corner and have no back: closed here, or the sky shows through where the other face has no stones
+            S = LAYERS[surf]["size"]; q = [(x - side * .016, y0), (x + side * t, y0), (x + side * t, y1), (x - side * .016, y1)]; k.poly([(a, c, 0) for a, c in q], [(c / S, a / S) for a, c in q], color, surf, (0, 0, -1), ao=.75)
     def plinth(k, w, d, h, color="#FFFFFF", x=0, z=0, surf="stonewall", out=.02, ledge=True):
         """The stone foot of a building: rough blocks with a sloping top edge."""
         with k.at(x, 0, z):
