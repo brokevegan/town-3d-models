@@ -1,0 +1,59 @@
+people ready 24.3
+hammer: 2.0 s, legs too short 0.000, seam 3.3 (inside 46.6) degrees, quickest armR 1212 degrees a second at 0.25
+   arm L: forearm turned 47 at 0.34, wrist bent 43 at 0.18, sideways 25 at 0.18
+   arm R: forearm turned 70 at 0.24, wrist bent 24 at 0.35, sideways 33 at 0.32
+   woman: lowest -0.013, arm 0.08 in the body (0.88 R y3.4 z0.2), thing lowest 2.79
+   man: lowest -0.016, thing lowest 3.03
+   kid: lowest -0.019, arm 0.06 in the body (0.88 R y2.8 z0.1), thing 0.04 in the body (0.56 y4.0 z0.6), thing lowest 2.15
+   heavy: lowest -0.028, arm 0.05 in the body (0.88 R y3.7 z0.2), thing lowest 3.03
+   old: lowest -0.039, arm 0.13 in the body (0.88 R y3.3 z0.1), thing lowest 2.71
+   tall: lowest -0.021, thing lowest 3.03
+saw: 2.2 s, legs too short 0.000, seam 3.3 (inside 6.9) degrees, quickest armR 151 degrees a second at 0.02
+   arm L: forearm turned 67 at 0.65, wrist bent 53 at 0.48, sideways 23 at 0.08
+   arm R: forearm turned 25 at 0.64, wrist bent 38 at 0.75, sideways 28 at 0.77
+   woman: lowest -0.017, arm 0.08 in the body (0.44 R y3.3 z0.3), thing lowest 1.81
+   man: lowest -0.017, thing lowest 1.96
+   kid: lowest -0.027, thing lowest 1.23
+   heavy: lowest -0.028, thing lowest 1.95
+   old: lowest -0.046, arm 0.05 in the body (0.44 R y3.1 z-0.0), thing lowest 1.51
+   tall: lowest -0.022, thing lowest 1.95
+paint: 3.4 s, legs too short 0.000, seam 7.7 (inside 36.0) degrees, quickest armR 557 degrees a second at 0.57
+   arm L: forearm turned 60 at 0.64, wrist bent 12 at 0.01, sideways 41 at 0.67
+   arm R: forearm turned 119 at 0.73, wrist bent 55 at 0.62, sideways 63 at 0.87
+   woman: lowest -0.011, thing lowest 2.49
+   man: lowest -0.016, thing lowest 2.82
+   kid: lowest -0.014, thing 0.05 in the body (0.19 y1.9 z0.5), thing lowest 1.76
+   heavy: lowest -0.027, thing lowest 2.82
+   old: lowest -0.029, thing lowest 2.31
+   tall: lowest -0.021, thing lowest 2.82
+sweep: 1.7 s, legs too short 0.000, seam 3.3 (inside 11.9) degrees, quickest foreR 321 degrees a second at 0.94
+   arm L: forearm turned 50 at 0.95, wrist bent 46 at 0.99, sideways 23 at 0.05
+   arm R: forearm turned 100 at 0.44, wrist bent 60 at 0.35, sideways 29 at 0.33, TOO SHORT by 0.02 at 0.21
+   woman: lowest -0.014, thing lowest 0.00, second hand 0.11 beside the shaft
+   man: lowest -0.021, thing lowest 0.00, second hand 0.11 beside the shaft
+   kid: lowest -0.015, thing lowest -0.00, second hand 0.16 beside the shaft
+   heavy: lowest -0.033, thing lowest -0.00, second hand 0.11 beside the shaft
+   old: lowest -0.039, thing lowest -0.00, second hand 0.09 beside the shaft
+   tall: lowest -0.026, thing lowest -0.00, second hand 0.11 beside the shaft
+bake: 2.4 s, legs too short 0.000, seam 3.3 (inside 6.6) degrees, quickest shinL 139 degrees a second at 0.81
+   arm L: forearm turned 66 at 0.57, wrist bent 48 at 0.53, sideways 21 at 0.79
+   arm R: forearm turned 57 at 0.90, wrist bent 36 at 0.87, sideways 19 at 0.79
+   woman: lowest -0.014, thing lowest 2.89, second hand 0.02 beside the shaft
+   man: lowest -0.030, thing lowest 3.13, second hand 0.02 beside the shaft
+   kid: lowest -0.019, thing lowest 2.25, second hand 0.01 beside the shaft
+   heavy: lowest -0.042, thing lowest 3.12, second hand 0.02 beside the shaft
+   old: lowest -0.038, thing lowest 2.72, second hand 0.02 beside the shaft
+   tall: lowest -0.035, thing lowest 3.12, second hand 0.02 beside the shaft
+stir: 2.8 s, legs too short 0.000, seam 3.5 (inside 12.4) degrees, quickest handR 248 degrees a second at 0.75
+   arm L: forearm turned 98 at 0.20, wrist bent 29 at 0.48, sideways 42 at 0.17
+   arm R: forearm turned 65 at 0.79, wrist bent 37 at 0.46, sideways 26 at 0.15
+   woman: lowest -0.010, arm 0.10 in the body (0.12 R y3.7 z0.3), thing lowest 3.36
+   man: lowest -0.015, arm 0.07 in the body (0.12 R y4.2 z0.3), thing lowest 3.64
+   kid: lowest -0.013, arm 0.07 in the body (0.12 R y3.1 z0.2), thing lowest 2.73
+   heavy: lowest -0.026, arm 0.09 in the body (0.12 R y4.1 z0.3), thing lowest 3.64
+   old: lowest -0.028, arm 0.12 in the body (0.06 L y3.4 z0.2), thing lowest 3.26
+   tall: lowest -0.020, arm 0.05 in the body (0.12 R y4.2 z0.3), thing lowest 3.64
+check done 53.9
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
