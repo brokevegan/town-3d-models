@@ -1,0 +1,8 @@
+{
+ "id": "1798031741",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "check",
+  "hat:beanie,hat:bobble,hat:headwrap,hat:toque,hat:baker,hat:hardhat,hat:bucket,hat:hijab,hat:hood,shoes:boots"
+ ]
+}
