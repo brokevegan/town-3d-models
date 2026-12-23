@@ -1,0 +1,13 @@
+{
+ "id": "1798021189",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "tops",
+  "skirt+top:blouse,longskirt+top:peter,pleated+top:shirt,wide+top:peter,culottes+top:blouse,skirt+top:tee,pleated+top:longsleeve,overalls+jacket:raincoat",
+  "who=woman,heavy",
+  "turn=25,110,190",
+  "near=torso",
+  "size=.8"
+ ]
+}
