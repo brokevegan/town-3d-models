@@ -1,0 +1,33 @@
+{
+ "id": "1798044442",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "idle_proud,idle_cool,listen2,idle_dreamy",
+  "n=1",
+  "from=0",
+  "to=0",
+  "who=man,woman",
+  "focus=handR",
+  "r=1.5",
+  "cw=3.2",
+  "ch=3.4",
+  "turn=0",
+  "px=300",
+  "out=e1",
+  "/",
+  "look",
+  "idle_proud,idle_cool,listen2,idle_dreamy",
+  "n=1",
+  "from=0",
+  "to=0",
+  "who=man,woman",
+  "focus=handR",
+  "r=1.5",
+  "cw=3.2",
+  "ch=3.4",
+  "turn=180",
+  "px=300",
+  "out=e2"
+ ]
+}
