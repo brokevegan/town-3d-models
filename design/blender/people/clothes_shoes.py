@@ -178,7 +178,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
-    G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide = {}
+    G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide, more = {}, {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
         lg = leggings_at(B); mid_ = float(np.median([k[2] for k in K if .6 < m.v[k[0]][1] < .95])) - .002      # (mid_: where the leather itself is)
         W_ = np.full((23, 16), -1.0); at_ = {}
@@ -189,7 +189,15 @@ def under(B, q, m, gap=None, free=False, least=.006):
                     for a_ in (int(a), int(a) + 1): W_[y_, a_ % 16] = max(W_[y_, a_ % 16], w)
         for _ in range(3): W_ = np.max([np.roll(W_, r, 1) for r in (-1, 0, 1)], axis=0) if _ == 0 else np.where(W_ < 0, np.max([np.roll(W_, 1, 1), np.roll(W_, -1, 1), np.vstack([W_[1:], W_[-1:]]), np.vstack([W_[:1], W_[:-1]])], axis=0), W_)      # (the widest place nearby: the straight pieces between two points of the shaft have to clear it as well)
         W_ = np.where(W_ < 0, .016, W_)
-        for i, (j, k, u, v) in at_.items(): wide[i] = lerp(lerp(W_[j, k % 16], W_[j, (k + 1) % 16], v), lerp(W_[j + 1, k % 16], W_[j + 1, (k + 1) % 16], v), u)
+        # the shaft is rounder than the calf: where the leather comes nearer to the skin than usual, all layers count as that much further out
+        no = {i for f, a in zip(m.f, m.a) if a[1] in (.92, .42) or a[0] not in ("shoes", "shoes2") for i in f}; L_ = np.full((23, 16), 9.0)
+        for i, d, o, *_ in K:
+            if i in no: continue
+            j, k, u, v = at_[i]
+            for y_ in (j, j + 1):
+                for a_ in (k, k + 1): L_[y_, a_ % 16] = min(L_[y_, a_ % 16], o)
+        L_ = np.clip(mid_ + .002 - np.where(L_ > 1, mid_ + .002, L_), 0, .05)
+        for i, (j, k, u, v) in at_.items(): wide[i], more[i] = (lerp(lerp(M[j, k % 16], M[j, (k + 1) % 16], v), lerp(M[j + 1, k % 16], M[j + 1, (k + 1) % 16], v), u) for M in (W_, L_))
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
             for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
@@ -202,7 +210,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-            if tall and q == 0: x = float(np.interp(o, [-.014, .024, mid_, max(top, mid_ + .014)], [-.014, .004, max(.020, wide[i] + .007), max(room, .028, wide[i] + .015)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
+            if tall and q == 0: x = float(np.interp(o + more[i], [-.014, .024, mid_, max(top + more[i], mid_ + .014)], [-.014, .004, max(.020, wide[i] + .007), max(room, .028, wide[i] + .015)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def belt(m, y):
