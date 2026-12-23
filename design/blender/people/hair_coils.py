@@ -8,6 +8,8 @@
 #   H.ringlet(...)   a corkscrew: a ribbon of strands wound round an axis
 #   H.rope(...)      twists (two strands), locs (round, uneven), plaits (three strands): the section turns or sways along the line
 #   H.tufts(...)     little open ends that stand on the volume and break its outline
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from hair import *
 TAU = 2 * pi
 class Coils(Hair):
