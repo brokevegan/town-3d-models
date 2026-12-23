@@ -1,0 +1,13 @@
+{
+ "id": "1798053290",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-h4",
+  "tank,shirt,sundress,polo,peter,wrap",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1",
+  "q=3",
+  "per=2",
+  "size=1.2",
+  "hair=0"
+ ]
+}
