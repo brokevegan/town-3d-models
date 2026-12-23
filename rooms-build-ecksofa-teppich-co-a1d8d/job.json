@@ -1,0 +1,25 @@
+{
+ "name": "rooms-build-ecksofa-teppich-co-a1d8d",
+ "id": "1798012773",
+ "exit": 0,
+ "seconds": 45,
+ "files": [
+  "js/town/assets/rooms/kleiderschrank.bin",
+  "js/town/assets/rooms/sessel.bin",
+  "js/town/assets/rooms/teppich.bin",
+  "js/town/assets/rooms/ecksofa.bin",
+  "js/town/assets/rooms/stehlampe.bin",
+  "js/town/assets/rooms/bild.bin",
+  "js/town/assets/rooms/spiegel.bin",
+  "js/town/assets/rooms/himmelbett.bin",
+  "js/town/assets/rooms/pflanze.bin",
+  "js/town/assets/rooms/couchtisch.bin",
+  "js/town/assets/rooms/bett.bin",
+  "js/town/assets/rooms/fernseher.bin",
+  "js/town/assets/rooms/schreibtisch.bin",
+  "js/town/assets/rooms/schaukelstuhl.bin",
+  "js/town/assets/rooms/shell-schlafzimmer.bin",
+  "js/town/assets/rooms/nachttisch.bin",
+  "js/town/assets/rooms/kuscheltier.bin"
+ ]
+}
