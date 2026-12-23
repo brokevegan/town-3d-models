@@ -78,7 +78,7 @@ CELLS = {"felt": 0, "canvas": 256, "dough": 512, "eye": 768, "mouth": 1024, "pla
 def textures():
     col = np.ones((H, W, 3)); hgt = np.full((H, W), .5); c, h_, ins = crust(); pad = 8; rows = np.round((np.arange(256) - pad + .5) / (256 - 2 * pad) * 256 - .5).astype(int) % 256; col[:256] = c[rows]; hgt[:256] = h_[rows]
     for k, x in CELLS.items(): a, b = tile(k); col[256:512, x:x + 256] = a; hgt[256:512, x:x + 256] = b
-    P.save(os.path.join(OUT, "hero-c.webp"), col, quality=86); P.save(os.path.join(OUT, "hero-h.webp"), np.repeat(hgt[..., None], 3, 2), quality=80); return h_
+    P.save(os.path.join(OUT, "hero-c.webp"), col, quality=86); P.save(os.path.join(OUT, "hero-h.webp"), np.repeat(hgt[..., None], 3, 2), quality=60); return h_
 def cell(k, s, t): return ((CELLS[k] + 6 + 244 * s) / W, (256 + 6 + 244 * t) / H)
 
 # ---------- the mesh ----------

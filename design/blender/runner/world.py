@@ -22,9 +22,8 @@ SLOTS = {"wall": 1, "roof": 2, "door": 3, "leaf": 4}
 # name: (model, level, view, which levels of detail). view: "side" stands beside the road with its front to it, "front" faces the runner, "all" everything stays
 PIECES = {}
 def piece(name, model=None, level=1, view="side", lods=(1, 2), **o): PIECES[name] = dict(model=model or name, level=level, view=view, lods=lods, **o)
-for n in ("fachwerk", "wohnhaus", "wohnhaus2", "altbau", "stadtvilla", "baeckerei", "cafe", "gasthaus", "friseur", "sandwichladen", "buecherei", "eisdiele", "rathaus", "schule"): piece(n)
-piece("markt", lods=(1, 2))
-for n in ("laterne", "bank", "zaun", "blumenbeet", "blumenbeet2", "blumenbeet4", "stein", "stein2", "stein3", "schilf"): piece(n, view="all", lods=(1,))
+for n in ("fachwerk", "wohnhaus", "wohnhaus2", "altbau", "stadtvilla", "baeckerei", "cafe", "gasthaus", "friseur", "sandwichladen", "buecherei", "eisdiele", "rathaus"): piece(n)
+for n in ("laterne", "bank", "zaun", "blumenbeet", "blumenbeet4", "stein", "stein2", "stein3"): piece(n, view="all", lods=(1,))
 for n in ("busch", "busch2", "busch3", "obstbaum"): piece(n, view="all", lods=(1,))
 for n in ("baum", "baum2", "baum3", "baum4", "tanne", "tanne2", "tanne3"): piece(n, view="all", lods=(1, 2))
 for n, o in props.LIST.items(): piece(n, **o)
