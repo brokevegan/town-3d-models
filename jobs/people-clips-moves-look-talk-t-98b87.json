@@ -1,0 +1,13 @@
+{
+ "id": "1798029951",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "talk,talk2,listen,listen2",
+  "n=11",
+  "who=man",
+  "turn=20",
+  "out=t1",
+  "px=165"
+ ]
+}
