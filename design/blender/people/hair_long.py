@@ -112,7 +112,7 @@ class Long(Hair):
     def ringlet(s, F_, a, v0, v1, R, pitch=.14, lift=.03, lean=0.0, hand=1, phase=0.0, tone=1.0, reg="", wt=None, kind="curly", deep=.42):
         """A corkscrew curl round a line of the flow: only its outer half is built and the edges run along its groove."""
         if s.q > 1: return
-        n0 = 24; V = np.linspace(v0, v1, n0); C = [F_.at(a + lean * (v - v0) / (v1 - v0), v) for v in V]; r_ = np.linspace(0, 1, n0); L = np.r_[0, np.cumsum([np.linalg.norm(y[0] - x[0]) for x, y in zip(C, C[1:])])]; l = L[-1]; per, cols, arc = ((3, 5, 1.75), (2, 4, 1.6))[s.q]; turns = l / pitch
+        n0 = 24; V = np.linspace(v0, v1, n0); C = [F_.at(a + lean * (v - v0) / (v1 - v0), v) for v in V]; r_ = np.linspace(0, 1, n0); L = np.r_[0, np.cumsum([np.linalg.norm(y[0] - x[0]) for x, y in zip(C, C[1:])])]; l = L[-1]; per, cols, arc = ((3, 5, 1.75), (2, 4, 1.6))[s.q]; turns = l / pitch; pitch = l / max(1, round(turns * per)) * per; turns = l / pitch
         def at(z): z = min(max(z, 0), l); i = min(int(np.searchsorted(L, z, "right")) - 1, n0 - 2); u = (z - L[i]) / max(L[i + 1] - L[i], 1e-9); p = lerp(C[i][0], C[i + 1][0], u); t = unit(C[i + 1][0] - C[i][0]); n = unit(lerp(C[i][1], C[i + 1][1], u)); return p, t, unit(n - t * np.dot(n, t))
         rows = int(turns * per) + 1; I = []; prof = ((1 - deep, 0), (1.0, -.7), (1.0, .7)) if per == 3 else ((1 - deep * .8, 0), (1.0, 0)); x0, x1 = s._strip(kind); x0, x1 = lerp(x0, x1, .28), lerp(x0, x1, .72)
         for i in range(rows + 1):
@@ -143,7 +143,7 @@ class Long(Hair):
             x = 0 if sd > 0 else 1; a00 = None
             for k_, probe in [(0, True)] + [(k_, False) for k_ in ks]:      # first measured only: the front edge of this side
                 U = sl(U0, U1, k_ ** .9); V = unit(B.on_head(sd * lerp(t0[x], pi - .0005, k_ ** .85), lerp(*y1, smooth(0, .22, k_))) - B.SC); w = angle(U, V) * .42; P = []
-                for i in range(15): r = i / 14; q = sl(U, V, r); q = unit(q - V3(0, sag[x] * math.sin(pi * r) * (1 - smooth(0, .30, k_)), 0)); t, ph = tp_of(q); P.append(B.at_ph(t, ph, lerp(lerp(-.006, vol(t, ph) * .85, smooth(.28, .80, k_ ** .9)), vol(t, ph), smooth(0, .11 / max(w, .11), r)) + bump[x] * smooth(0, .12, r * w) * smooth(.34, .10, r * w) * (1 - smooth(.25, .75, k_))))
+                for i in range(15): r = i / 14; q = sl(U, V, r); q = unit(q - V3(0, sag[x] * math.sin(pi * r) * (1 - smooth(0, .30, k_)), 0)); t, ph = tp_of(q); P.append(B.at_ph(t, ph, lerp(lerp(.002, vol(t, ph) * .85, smooth(.28, .80, k_ ** .9)), vol(t, ph), smooth(0, .11 / max(w, .11), r)) + bump[x] * smooth(0, .12, r * w) * smooth(.34, .10, r * w) * (1 - smooth(.25, .75, k_))))
                 p = P[-1]; a0 = abs(math.atan2(p[0], p[2] - AX)); a0 = pi if k_ == 1 else a0; a00 = a0 if probe else a00
                 if probe: continue
                 g = max(0, min(1, (a0 - a00) / (pi - a00))); y0 = p[1] - CHIN
@@ -191,7 +191,7 @@ class Long(Hair):
                 for i, q in enumerate(L):
                     r = i / (M - 1); q = unit(q - V3(0, sag[i_] * math.sin(pi * min(1, r / .45)) * (1 - smooth(0, .30, k)) * (r < .45), 0)); t, ph = tp_of(q); y = (B.SC[1] + math.cos(ph) * B.radius(t, ph) - CHIN) / CROWN
                     if i and 1.12 < abs(t) < 2.3 and y < ln(t) + .03: ph = B.ph_of(t, ln(t) + .03 * smooth(0, .3, r))
-                    s_ = r * full; rt = lerp(-.006, vol(t, ph) * (.6 if whole else .85), smooth(.28, .60, k) * (smooth(1.0, .85, k) if whole else 1)); P.append(B.at_ph(t, ph, lerp(rt, vol(t, ph), smooth(0, .11, s_)) + bump[i_] * smooth(0, .05, s_) * smooth(.30, .10, s_) * (1 - smooth(.25, .75, k)) + up_ * smooth(.8, 1, r) ** 2))
+                    s_ = r * full; rt = lerp(.003, vol(t, ph) * (.6 if whole else .85), smooth(.28, .60, k) * (smooth(1.0, .85, k) if whole else 1)); P.append(B.at_ph(t, ph, lerp(rt, vol(t, ph), smooth(0, .11, s_)) + bump[i_] * smooth(0, .05, s_) * smooth(.30, .10, s_) * (1 - smooth(.25, .75, k)) + up_ * smooth(.8, 1, r) ** 2))
                 G[sd].append(even(P, M))
         s.half = 0; out = lambda p: unit(p - B.SC)
         if whole:
@@ -324,7 +324,7 @@ def wavy(H, q):
 def long_(H, q):
     """Long and smooth, parted in the middle, over chest and back."""
     H.meta["noears"] = 1; F_ = H.down(long_end(), low_front(H, crowned(.058, .044, .020, .050)), long_front, part=0, t0=(.86, .86), sag=(.03, .03), bump=(.016, .016), split=LONG, close=.40, M=36); H.body(F_, rows=(15, 9, 8, 5), lining=.42)
-    layers(H, F_, [(15, (.26, .38), (.98, 1.03), .165, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2)), (17, (0, .03), (.90, 1.01), .150, (-.002, .012, .015, .016), 1.0, dict(rows=13, lean=.3, shape=(.75, 1, .95, .6))), (7, (.02, .06), (.45, .72), .110, (-.002, .017, .022, .024), 1.04, dict(rows=9, phase=.4, side=(.03, .97), lean=.3, shape=(.6, 1, .9, .5)))])
+    layers(H, F_, [(15, (.26, .38), (.98, 1.03), .165, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2)), (17, (0, .03), (.90, 1.01), .150, (-.002, .012, .015, .016), 1.0, dict(rows=13, lean=.3, shape=(.75, 1, .95, .6))), (7, (.02, .06), (.45, .72), .110, (-.002, .013, .016, .016), 1.04, dict(rows=9, phase=.4, side=(.03, .97), lean=.3, shape=(.6, 1, .9, .5)))])
 
 @look("longbangs")
 def longbangs(H, q):
@@ -340,7 +340,7 @@ def sweptlong(H, q):
     left, right = curve((-1.0, .50), (-.6, .58), (-.3, .78), (0, .96), (.2, 1.00), (.4, .95), (.6, .84), (.8, .78)), curve((-1.0, 2.6), (-.4, 2.45), (0, 2.25), (.2, 2.16), (.36, 2.10), (.50, 1.90), (.62, 1.40), (.8, 1.2))
     end = lambda sd, g: lerp(lerp(-.95, -.78, smooth(.5, 1, g)), -.20, gauss(g - LONG[0], .12)) if sd > 0 else lerp(-.45, -.78, smooth(0, .8, g)); turn = lambda sd, g, y: smooth(.15, -.75, y) * (.62 * (1 - .5 * (1 - g)) if sd < 0 else -.50 * smooth(.45, 1, g))
     F_ = H.down(end, vol, lambda sd, y: left(y) if sd > 0 else right(y), part=-.52, t0=(.80, 1.22), y1=(.68, .50), sag=(.055, 0), bump=(.034, .010), split=LONG, close=.40, M=36, turn=turn); H.body(F_, rows=(15, 9, 8, 5), lining=.42)
-    layers(H, F_, [(15, (.26, .38), (.98, 1.04), .165, (-.004, .011, .010), .94, dict(rows=10, phase=.2, lean=.3)), (18, (0, .03), (.88, 1.02), .150, (-.002, .012, .015, .018), 1.0, dict(rows=13, lean=.4, shape=(.75, 1, .95, .55))), (7, (.02, .06), (.50, .75), .115, (-.002, .017, .022, .026), 1.04, dict(rows=9, phase=.4, side=(.02, .60), lean=.4, shape=(.6, 1, .9, .5)))])
+    layers(H, F_, [(15, (.26, .38), (.98, 1.04), .165, (-.004, .011, .010), .94, dict(rows=10, phase=.2, lean=.3)), (18, (0, .03), (.88, 1.02), .150, (-.002, .012, .015, .018), 1.0, dict(rows=13, lean=.4, shape=(.75, 1, .95, .55))), (7, (.02, .06), (.50, .75), .115, (-.002, .013, .017, .018), 1.04, dict(rows=9, phase=.4, side=(.02, .60), lean=.4, shape=(.6, 1, .9, .5)))])
 
 @look("longcurly")
 def longcurly(H, q):
@@ -349,9 +349,10 @@ def longcurly(H, q):
     v = low_front(H, crowned(.074, .070, .022, .090), .55); F_ = H.down(end, lambda t, ph: v(t, ph) + .010 * math.sin(7 * t) * math.sin(9 * ph), lambda sd, y: fr(y), part=.16, t0=(.84, .84), y1=(.64, .46), sag=(.040, .045), bump=(.02, .02), split=(.34, .22, .44), lift=.075, body=.12, flare=.085, close=.20, curl=.02, M=48); W_ = F_.waved(.022, .020, 3.2, lambda i: i * 1.25, .12); H.body(W_, rows=(13, 8, 9, 6), lining=.45, kind="wavy", tone=.80)
     if q > 1: return
     layers(H, W_, [(17, (0, .03), (.34, .50), .150, (-.002, .012, .020), .98, dict(rows=8, kind="wavy", shape=(.7, 1, .95, .5)))])
-    for n, v0, v1, R, pt, lf, tn in ((13, (.42, .52), (.98, 1.07), .056, .150, .012, .92), (14, (.24, .34), (.84, 1.02), .060, .158, .036, 1.0), (9, (.14, .24), (.54, .74), .054, .140, .046, 1.05)):
-        n = n if q == 0 else (n + 1) // 2; k = 1 if q == 0 else 1.45
-        for i, a in enumerate(F_.spread(n, .7, .01, .99)): H.ringlet(F_, a + H.r.uniform(-.2, .2), H.r.uniform(*v0), H.r.uniform(*v1), R * k * H.r.uniform(.88, 1.14), pt * k * H.r.uniform(.92, 1.1), lf, lean=H.r.uniform(-.5, .5), hand=1 if a < F_.n / 2 else -1, phase=H.r.uniform(0, 1), tone=tn)
+    C_ = F_.waved(.045, .020, 1.7, lambda i: i * 2.1, .25)
+    for n, v0, v1, R, pt, lf, tn in ((10, (.44, .56), (.97, 1.08), .076, .215, .006, .90), (11, (.22, .36), (.78, 1.0), .082, .225, .034, 1.0), (7, (.14, .24), (.48, .70), .072, .200, .052, 1.05)):
+        n = n if q == 0 else (n * 3 + 2) // 4; k = 1 if q == 0 else 1.2
+        for i, a in enumerate(F_.spread(n, .7, .01, .99)): H.ringlet(C_, a + H.r.uniform(-.25, .25), H.r.uniform(*v0), H.r.uniform(*v1), R * k * H.r.uniform(.80, 1.18), pt * k * H.r.uniform(.88, 1.12), lf, lean=H.r.uniform(-1.6, 1.6), hand=H.r.choice((-1, 1)), phase=H.r.uniform(0, 1), tone=tn)
 
 @look("halfup")
 def halfup(H, q):
@@ -409,7 +410,7 @@ def bun(H, q):
     """Everything combed up into a round bun on top of the head, a few loose locks at the temples and the nape."""
     H.ln = uneven(hairline(burn=.50), p=2.1); to = (pi, .20); B = H.B; F_ = H.gather(to, pulled(.044, .034, .012), up_=.010, cut=.09); H.crown(F_, v0=.03); combed(H, F_, fine=14); ax = unit(dr(pi, .22))
     H.knob(B.at_ph(*to, H.top + .042), ax, .172, tall=.80, turns=2.3)
-    for sd in (1, -1): wisps(H, [[(sd * .93, .70, .012), (sd * 1.02, .60, .036), (sd * 1.08, .45, .034), (sd * 1.05, .28, .035), (sd * .98, .17, .030)], [(sd * 2.5, .16, .010), (sd * 2.42, .08, .03), (sd * 2.30, -.02, .035)]], .055, rows=7)
+    for sd in (1, -1): wisps(H, [[(sd * .93, .70, .012), (sd * 1.02, .60, .036), (sd * 1.08, .45, .034), (sd * 1.05, .28, .035), (sd * .98, .17, .030)]], .055, rows=7)
 
 def spikes(H, c, ax, R, n, long, w, reg="updo", up=.3, seed=4, wt=None):
     """Ends of hair that stick out of a loose bun."""
@@ -431,7 +432,7 @@ def messybun(H, q):
     """A loose, tousled bun high on the head, ends sticking out, soft locks round the face."""
     H.ln = uneven(hairline(burn=.48), p=5.6); to = (pi, .34); B = H.B; F_ = H.gather(to, lambda t, ph: pulled(.058, .042, .018)(t, ph) + .008 * math.sin(6 * t + 1) * smooth(.3, .8, ph), up_=.010, cut=.09); H.crown(F_, v0=.03); combed(H, F_, 34, .115, lift=(-.002, .018, .010), fine=16)
     ax = unit(dr(pi, .30)); c = B.at_ph(*to, H.top + .046); H.knob(c, ax, .165, tall=.80, messy=.42, turns=1.35, strands=3, w=.70, spin=.6); loops(H, c, ax, .165, 9, .078); spikes(H, c, ax, .165, 9, .095, .040)
-    wisps(H, [[(.10, .81, .020), (.34, .75, .055), (.62, .66, .055), (.80, .54, .044), (.84, .42, .030)], [(-.12, .81, .020), (-.40, .74, .055), (-.70, .64, .052), (-.86, .50, .040), (-.84, .36, .030)], [(.80, .73, .012), (1.0, .60, .045), (1.08, .42, .040), (1.0, .24, .034)], [(-.82, .73, .012), (-1.02, .58, .045), (-1.08, .40, .040), (-.98, .20, .034)], [(2.6, .15, .010), (2.5, .05, .035), (2.35, -.06, .04)], [(-2.7, .14, .010), (-2.6, .03, .035), (-2.7, -.07, .045)]], .062, rows=7)
+    wisps(H, [[(.10, .81, .020), (.34, .75, .055), (.62, .66, .055), (.80, .54, .044), (.84, .42, .030)], [(-.12, .81, .020), (-.40, .74, .055), (-.70, .64, .052), (-.86, .50, .040), (-.84, .36, .030)], [(.80, .73, .012), (1.0, .60, .045), (1.08, .42, .040), (1.0, .24, .034)], [(-.82, .73, .012), (-1.02, .58, .045), (-1.08, .40, .040), (-.98, .20, .034)]], .062, rows=7)
 
 @look("bunlow")
 def bunlow(H, q):
@@ -439,7 +440,7 @@ def bunlow(H, q):
     H.ln = hairline(burn=.46); B = H.B; g = (-2.72, B.ph_of(-2.72, .27)); G_ = (g[0], .27); N_ = H.gather(g, pulled(.030, .030, 0), ts=[1.9, 2.02, 2.16, 2.34, 2.56, 2.84, pi, -2.84, -2.56, -2.34, -2.16, -2.02, -1.9], up_=0); H.sheet(N_, range(0, 13, (1, 2, 3, 6)[q]), (5, 4, 3, 2)[q], d=(-.008, -.006, .004, .006)[q], v0=.03); combed(H, N_, 12, .10, rows=6)
     F_ = H.parted(.36, {1: [(.86, .68), (1.50, .69), (2.10, .52), (2.75, .34), G_], -1: [(-.82, .675), (-1.42, .69), (-2.05, .48), G_]}, low_front(H, pulled(.052, .042, .018)), sag=(.010, .025), bump=(.010, .016)); H.body(F_, rows=(10, 6, 6, 4), edge=.035); layers(H, F_, [(15, (.0, .05), (.94, 1.0), .150, (-.002, .012, .012, .006), .96, dict(rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (13, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))])
     ax = dr(-2.72, 1.95); c = B.on_head(*G_, .115); H.knob(c, ax, .155, tall=.80, reg="body", turns=1.9, spin=1.0)
-    wisps(H, [[(-.66, .72, .030), (-.90, .56, .052), (-1.02, .38, .045), (-.96, .18, .034)], [(2.45, .17, .010), (2.35, .07, .035), (2.25, -.04, .04)]], .058, rows=7)
+    wisps(H, [[(-.66, .72, .030), (-.90, .56, .052), (-1.02, .38, .045), (-.96, .18, .034)]], .058, rows=7)
 
 @look("manbun")
 def manbun(H, q):

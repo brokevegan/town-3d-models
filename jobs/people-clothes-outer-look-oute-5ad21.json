@@ -1,0 +1,14 @@
+{
+ "id": "1798014926",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-c4",
+  "jacket:hivis,jacket:robe,jacket:apron,jacket:halfapron",
+  "near=torso",
+  "px=.72",
+  "who=woman,man",
+  "turn=15,180",
+  "pose=idle,sit"
+ ]
+}
