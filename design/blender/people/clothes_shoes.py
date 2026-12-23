@@ -103,7 +103,7 @@ class Shoe:
         """The inside of an open upper."""
         R = [s.m.ring([(lambda p, n: p - n * d)(*s.on(t, v)) for t in T], None) for v in vs]; [s.m.bridge(a, b, closed=False, slot=slot, reg="shoe", tone=tone) for a, b in zip(R, R[1:])]
     def done(s, skin=None):
-        q = s.q; s.m.weigh(lambda p: shaft_w(p) if p[1] < .34 else wmix(shaft_w(p), s.B.weights(p, ("legL", "footL")), smooth(.34, .48, p[1])))      # shaft and sock move exactly as the leg inside them, on every body and in every pose
+        q = s.q; s.m.weigh(lambda p: shaft_w(p) if p[1] < .27 else wmix(shaft_w(p), s.B.weights(p, ("legL", "footL")), smooth(.27, .37, p[1])))      # shaft and sock move exactly as the leg inside them, on every body and in every pose
         if skin: s.m.add(skin)
         return s.m
     def tuck(s, foot_, up_, gap=.012):
@@ -132,12 +132,11 @@ _LEGS = {}
 def under(B, q, m, gap=.014):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     straight jeans of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
-    What belongs to the region of the leg only (shaft, sock, upper laces) stays as it is: the app does not draw it under long trousers."""
+    Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well."""
     if q not in _LEGS: _LEGS[q] = jeans(B, q)[0].bvh()
     t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
-    shoe_ = {i for f, a in zip(m.f, m.a) if a[2][:3] != "leg" for i in f}
     for i, p in enumerate(m.v):
-        if i not in shoe_ or not .27 < p[1] < 1.5: continue
+        if not .27 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = t.ray_cast(Vector(c), Vector(d), 1.0); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
@@ -150,14 +149,14 @@ def under(B, q, m, gap=.014):
     for _ in range(2): G = .5 * G + .25 * np.roll(G, 1, 1) + .25 * np.roll(G, -1, 1); G = .5 * G + .25 * np.vstack([G[1:], G[-1:]]) + .25 * np.vstack([G[:1], G[:-1]])
     for i, d, o, room, a, y in K:
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o - max(0, top - room)
-        if q < 3 and top > room: x = min(o, max(x, lerp(-.008, max(room, .012), min(1, max(0, (o / top - .30) / .70)))))      # the inner layers go a little under the skin, the outer ones stay above it in their order
+        if q < 3 and top > room: x = min(o, max(x, lerp(min(o, .007), max(room, .016), min(1, max(0, (o / top - .30) / .70)))))      # all layers stay above the skin in their order: the innermost just over it, or it would show through with bare legs
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
     """How far a shoe comes through the straight jeans of the same level (above the hem): (points, worst)."""
     under(B, q, Mesh()); t = _LEGS[q]; n, x = 0, 0
-    for p in [m.v[i] for i in {i for f, a in zip(m.f, m.a) if a[2][:3] != "leg" for i in f}]:
-        if p[0] < 0 or not .36 < p[1] < 1.5: continue
+    for p in m.v:
+        if p[0] < 0 or not .50 < p[1] < 1.5: continue
         c = np.mean(np.array(B.leg(p[1], 0, 16)), axis=0); d = V3(p[0] - c[0], 0, p[2] - c[2]); l = np.linalg.norm(d)
         if l < .02: continue
         h = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d / l), 1.0)
