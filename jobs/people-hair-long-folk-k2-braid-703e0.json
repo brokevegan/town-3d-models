@@ -1,0 +1,15 @@
+{
+ "id": "1798043486",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "k2",
+  "braid,braids,bunlow,pigtails",
+  "who=woman,heavy",
+  "q=1,2,3",
+  "turn=30,180,95",
+  "w=200",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
