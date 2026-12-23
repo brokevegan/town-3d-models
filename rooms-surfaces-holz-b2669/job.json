@@ -1,0 +1,11 @@
+{
+ "name": "rooms-surfaces-holz-b2669",
+ "id": "1797995537",
+ "exit": 0,
+ "seconds": 21,
+ "files": [
+  "design/blender/rooms/surfaces.json",
+  "design/blender/rooms/shots/floor-holz.jpg",
+  "js/town/assets/rooms/floor-holz.webp"
+ ]
+}

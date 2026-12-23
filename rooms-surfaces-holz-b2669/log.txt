@@ -1,0 +1,6 @@
+saved floor-holz.webp 1024 1024 28 KB
+saved floor-holz.jpg 512 512 47 KB
+ready: floor holz {'mean': [0.5194, 0.294, 0.1118], 'h': 0.001503} 7 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
