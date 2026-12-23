@@ -1,0 +1,23 @@
+{
+ "id": "1798016700",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "brief",
+  "letter",
+  "zettel",
+  "noten",
+  "schild",
+  "ticket",
+  "foto",
+  "postkarte",
+  "phone",
+  "handy",
+  "buch",
+  "l=1",
+  "back=1",
+  "cols=7",
+  "px=300",
+  "out=final-back-paper"
+ ]
+}
