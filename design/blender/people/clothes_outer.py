@@ -403,9 +403,9 @@ def denim(B, q):
         for g in (1, -1):
             p, n = s.on(g * .60, 4.11, .022); s.stud(p, n, .018, "metal", .010, 6)
             for x in (.46, .74): s.line([(g * x, 3.87), (g * lerp(x, .60, .55), 3.18)], .016, .008, "jacket2", .94, 5)
-            s.line([(g * t, 4.27) for t in (.34, .60, 1.0, 1.25)], .016, .008, "jacket2", .94, 7); s.line([(g * 2.55, 4.24), (g * 2.75, 3.18)], .016, .008, "jacket2", .94, 5)
-        s.line([(pi + t, 4.40 - .10 * (1 - abs(t) / 1.15)) for t in (-1.15, -.6, 0, .6, 1.15)], .016, .008, "jacket2", .94, 11)
-    return s.m, opts(q=q, sheet=jsheet("torso"), mats={"jacket": ["denim", .88], "jacket2": ["plain", .7]})
+            s.line([(g * t, 4.27) for t in (.34, .60, 1.0, 1.25)], .016, .008, "jacket2", .94, 7); s.line([(g * 2.30, 4.26), (g * 2.52, 3.72), (g * 2.66, 3.18)], .016, .011, "jacket2", .94, 7)
+        s.line([(pi + t, 4.40 - .10 * (1 - abs(t) / 1.15)) for t in (-1.15, -.6, 0, .6, 1.15)], .016, .011, "jacket2", .94, 11); s.belt(3.15, .016, .011, "jacket2", .94, 14, t0=1.7, t1=TAU - 1.7, sec=s.THIN)
+    return s.m, opts(q=q, sheet=jsheet("torso"), mats={"jacket": ["twill", .90], "jacket2": ["plain", .7]})
 
 @part("jacket:leather")
 def leather(B, q):
@@ -439,7 +439,7 @@ def bomber(B, q):
         P, N = zip(*[s.on(0, y) for y in np.linspace(2.97, 4.20, n4(q, 9, 4))]); s.strip(list(P), list(N), .085, .010, tone=.92); s.strip(list(P), list(N), .026, .018, "metal"); zip_(s, 4.24, 4.95, w=.026)
         for g in (1, -1): s.line([(g * .60, 3.52), (g * .74, 3.40), (g * .86, 3.27)], .055, .016, tone=.82, n=n4(q, 4, 2), sec=s.FLAT)
     if q == 0:
-        for g in (1, -1): s.line([(g * .62, 4.66), (g * .92, 4.50), (g * 1.12, 4.32)], .014, .006, tone=.74, n=6); s.line([(pi - g * .45, 4.70), (pi - g * .85, 4.50), (pi - g * 1.10, 4.32)], .014, .006, tone=.74, n=6)
+        for g in (1, -1): s.line([(g * .62, 4.66), (g * .92, 4.50), (g * 1.12, 4.32)], .014, .006, tone=.74, n=6); s.line([(pi - g * .42, 4.76), (pi - g * .74, 4.58), (pi - g * 1.02, 4.38), (pi - g * 1.18, 4.20)], .016, .011, tone=.80, n=9)
         at = lambda a_, b_: (lambda P, k: (P, unit(P - (SH + ARM_DIR * np.dot(P - SH, ARM_DIR)))))(lerp(B.arm(.62 - b_ * .13, .070)[0], B.arm(.62 - b_ * .13, .070)[1], .55 + a_ * .50), 0); s.patch(0, 4, 1, 1, h=.014, n=(3, 3), at=at, tone=1.05); P, N = zip(*[at(x, .30) for x in (-.8, 0, .8)]); s.strip([p + n * .012 for p, n in zip(P, N)], list(N), .022, .010, "metal")
     return s.m, opts(q=q, sheet=jsheet(), mats={"jacket": ["twill", .52], "jacket2": ["rib", .92]})
 
@@ -458,8 +458,8 @@ def puffer(B, q):
     A = [(.05, .056)] + [(d, .052) for d in sorted(AE + [(a + b) / 2 for a, b in zip(AE, AE[1:])])] + [(1.96, .040)][:q == 0 or 0] if q < 2 else [(.05, .070), (.65, .088), (1.21, .058), (1.40, .086), (1.94, .060)] if q == 2 else [(.05, .075), (1.1, .080), (1.92, .066)]
     s, SE = quilt(B, q, 2.86, 5, bend((2.86, .080), (4.1, .060), (4.5, .085), (4.95, .12)), [(-.03, .078), (.012, .070)], A, base, .072, adisp=(lambda d, a: .058 * (1 - (1 - x_(d)) ** 2.5) * (d < 1.92) * (1 + .14 * math.sin(3 * a + 5 * d))) if q < 2 else None)
     s.hem(.030, .05); R = [(-.03, .082), (.03, .106), (.095, .114), (.115, .100), (.165, .112), (.215, .098), (.215, .076), (.06, .066)] if q == 0 else [(-.03, .082), (.06, .108), (.18, .098), (.195, .060)] if q == 1 else [(-.03, .072), (.10, .098), (.18, .068)]
-    s.stand(.42, R, (16, 7, 8, 5)[q], front=.84)
-    if q < 2: zip_(s, 0, 5, w=.040, sec=s.THIN if q == 0 else ((-1, .4), (1, .9)))
+    s.stand(.42, R, (14, 7, 8, 5)[q], front=.84)
+    if q < 2: zip_(s, 0, 5, w=.032, sec=s.THIN if q == 0 else ((-1, .4), (1, .9)))
     if q == 0:
         for g in (1, -1): s.line([(g * .74, 3.52), (g * .84, 3.36), (g * .94, 3.20)], .036, .016, "jacket2", 1.0, 4, sec=s.FLAT)
     if q < 3: s.seams(SE[1:-1], AE if q < 2 else ())
@@ -514,7 +514,7 @@ def waistcoat(B, q):
     """A suit waistcoat: deep V, five buttons, two points in front, four small pockets, smooth back with a strap and buckle."""
     d = bend((3.0, .108), (3.30, .098), (3.62, .092), (4.08, .066), (4.52, .054), (4.72, .052))
     s = Shell(B, q, rows_(q, 3.0, d, (), (3.50, 3.90)), lambda y: 0 if y < 4.02 else bend((4.02, .006), (4.30, .090), (4.72, .19), (4.95, .21))(y), [(-.055, .066), (-.035, .050)], None, drape=.6, shoulder=armhole(-.15, .0, .07, .03), shape=lambda p, t, y: p - V3(0, (.20 * gauss(abs(t) - .22, .20) - .05 * gauss(abs(t), .09)) * smooth(3.36, 3.0, y), 0), least=(.036, .042, .072, .086), room=-.004)
-    s.paint(lambda ar, t, y: ("jacket2", 1.0) if abs(t) > 1.62 or (y > 4.7 and abs(t) > 1.35) else None); s.hem(.016, .05, collar=False)
+    s.paint(lambda ar, t, y: ("jacket2", 1.0) if abs(t) > 1.515 or (y > 4.7 and abs(t) > 1.35) else None); s.hem(.016, .05, collar=False)
     if q < 2:
         s.line([(.03, y) for y in (4.0, 3.6, 3.14)], .020, .008, tone=.70, n=n4(q, 8, 3)); buttons(s, (3.94, 3.76, 3.58, 3.40, 3.22) if q == 0 else (3.85, 3.5, 3.2), .0, .024, "jacket2", .012)
         for g in (1, -1): s.patch(g * .62, 3.36, .24, .052, tone=1.08, h=.012, n=n4(q, (3, 1), (1, 1)), shape=lambda a, b, g=g: (a, b + .8 * a * g))
@@ -553,16 +553,16 @@ def fleece(B, q):
 def uniform(B, q):
     """A neat uniform jacket of nobody in particular: closed front with gold buttons, belt with a buckle, skirt standing out below it, shoulder straps, four pockets."""
     d = bend((2.50, .150), (3.10, .135), (3.40, .106), (3.60, .078), (3.80, .078), (4.08, .076), (4.52, .066), (4.72, .068)); a = bend((.05, .066), (.13, .046), (.6, .038), (1.1, .044), (1.66, .050), (1.95, .058))
-    s = Shell(B, q, rows_(q, 2.52, d, (3.52, 3.68), (3.55,), (3.52, 3.70)), lambda y: 0 if y < 4.40 else bend((4.40, .008), (4.72, .10), (4.95, .125))(y), [(-.03, .080), (.012, .068)], arms_(q, a, 1.95, keep=(.13,)), drape=.6, flare=lambda t: .14 - .05 * math.cos(t), wave=(.020, 6, .5)); (s.paint(lambda ar, t, y: ("dark", 1.0) if not ar and 3.46 < y < 3.76 else None) if q == 3 else None); s.hem(.020, .06)
+    s = Shell(B, q, rows_(q, 2.52, d, (3.52, 3.60, 3.68), (3.55,), (3.52, 3.70)), lambda y: 0 if y < 4.40 else bend((4.40, .008), (4.72, .10), (4.95, .125))(y), [(-.03, .080), (.012, .068)], arms_(q, a, 1.95, keep=(.13,)), drape=.6, flare=lambda t: .14 - .05 * math.cos(t), wave=(.020, 6, .5)); (s.paint(lambda ar, t, y: ("dark", 1.0) if not ar and 3.46 < y < 3.76 else None) if q == 3 else None); s.hem(.020, .06)
     for sd in "LR"[:2 * (q < 3)]: s.lapel(sd, 4.44, 4.88, (.335, up(4.56)), bulge=.02, n=(5, 4, 2, 2)[q], u=(0, .15, .5, 1) if q == 0 else (0, .4, 1), roll=.022)
     s.collar(.66, (-.02, .120), (.090, .078), (.130, .150), n=(20, 8, 8, 5)[q], tipdir=(1, -.18, .1))
-    if q < 3: s.belt(3.60, n4(q, .105, .105, .12), .022, "dark", 1.0, (26, 12, 8, 6)[q])
+    if q < 3: s.belt(3.60, n4(q, .105, .105, .12), n4(q, .032, .030, .030), "dark", 1.0, (26, 12, 8, 6)[q])
 
     if q < 3:
         P, N = zip(*[s.on(.045, y) for y in np.linspace(2.56, 4.40, n4(q, 12, 4, 3))]); s.strip(list(P), list(N), .020, .008, tone=.72) if q < 2 else None
         for y in (4.30, 4.02, 3.76, 3.36) if q == 0 else (4.3, 3.95, 3.36) if q == 1 else (): p, n = s.on(0, y, .006); s.stud(p, n, .030, "gold", .018, 8 if q == 0 else 6)
     if q < 2:
-        p, n = s.on(0, 3.60, .024); s.patch(0, 0, 0, 0, "gold", h=.014, n=(1, 1), at=lambda a_, b: (p + V3(a_ * .075, b * .062, 0), n))
+        p, n = s.on(0, 3.60, .034); s.patch(0, 0, 0, 0, "gold", h=.014, n=(1, 1), at=lambda a_, b: (p + V3(a_ * .075, b * .062, 0), n))
         for g in (1, -1):
             s.patch(g * .60, 4.02, .23, .22, h=.016, n=n4(q, (3, 2), (1, 1)), shape=soft); s.patch(g * .60, 4.155, .255, .085, tone=1.08, h=.026, n=n4(q, (4, 1), (2, 1)), shape=flap(.5)); s.patch(g * .74, 3.16, .33, .11, tone=1.08, h=.024, n=n4(q, (4, 1), (2, 1)), shape=flap(.4))
             a0, a1 = s.near(B.neck(g * 1.45, -.02, .15))[0], s.near(V3(g * (SH[0] - .02), SH[1] + .06, SH[2]))[0]; P, Ne = zip(*[s.near(lerp(a0, a1, i / 4) + V3(0, .04, 0)) for i in range(0, 5, n4(q, 1, 2))]); P = list(P); s.strip(P, list(Ne), .105, .020, tone=1.10)
@@ -600,6 +600,7 @@ def smock(B, q):
         f = min(t, TAU - t); u = V3(math.sin(t), 0, math.cos(t)); a0, b0 = B.neck(t, -.01, .058 + MORE[q]), B.neck(t, .035, .062 + MORE[q]); w_ = W_(f) * smooth(-.02, .30, f) ** .5; o = s.rest(b0 + u * w_ * .8 - V3(0, w_ * .55, 0), .016); G.append([a0, b0, s.rest((b0 + o) / 2 + V3(0, .02, 0), .024), o, s.rest(o, .001)] if q < 2 else [a0, b0, o])
     s.grid([list(r) for r in zip(*G)], "jacket", 1.08, w=s.nws)
     if q < 2:
+        s.belt(4.42, .030, .012, tone=.86, n=n4(q, 14, 7), t0=pi - 1.15, t1=pi + 1.15); s.belt(4.42, .030, .012, tone=.86, n=n4(q, 11, 5), t0=-1.0, t1=1.0)
         for g in (1, -1): s.patch(g * .72, 2.86, .38, .36, h=.018, n=n4(q, (4, 3), (2, 1)), shape=soft, h2=lambda a_, b: .014 + .024 * (1 - a_ * a_) * (b > .3), tone=1.03)
     if q < 3:
         for t, y, r, c, sd in ((.30, 3.62, .070, "red", 1), (-.42, 3.95, .052, "blue", 2), (.10, 3.20, .046, "yellow", 3), (.86, 2.90, .050, "yellow", 4), (-.62, 2.80, .062, "red", 5), (-.22, 2.62, .045, "green", 6), (.50, 4.10, .034, "green", 7), (-.10, 3.70, .028, "yellow", 8))[:n4(q, 8, 5, 3)]:
@@ -752,7 +753,7 @@ def bowtie(B, q):
     for g in (1, -1):
         R = []
         for i in range(k + 1):
-            v = i / k; x = lerp(.012, .178, v); hh = .022 + .062 * smooth(0, .75, v) - .006 * smooth(.8, 1, v); th = .016 + .020 * math.sin(pi * min(1, v * 1.05)) ** .7; row = []
+            v = i / k; x = lerp(.012, .205, v); hh = .024 + .072 * smooth(0, .75, v) - .006 * smooth(.8, 1, v); th = .018 + .023 * math.sin(pi * min(1, v * 1.05)) ** .7; row = []
             for j in range(seg): a = TAU * (j + .5) / seg; cr = 1 - .42 * math.exp(-(math.sin(a) / .35) ** 2) * (math.cos(a) > 0) * (1 - v * .8); row.append(c + V3(g * x, hh * math.sin(a) * (1 + .06 * v * math.sin(a)), th * math.cos(a) * cr - .10 * x * x * 6))
             R.append(row)
         s.grid(R, "neck", closed=True, w=lambda r: [f] * len(r)); s.m.face(s.m.ring(R[-1], f), slot="neck", reg="torso", tone=.85)
@@ -764,10 +765,10 @@ def bowtie(B, q):
 def tie(B, q):
     """A tie: knot between the collar points, blade getting wider and ending in a point at the belt."""
     if q == 3: return None
-    s = Neck(B, q); k = (9, 5, 3)[q]; off = lambda v: .062 + .022 * smooth(.2, .7, v); y0, y1 = B.neck(0, -.055)[1], up(3.62); P = [s.front(0, lerp(y0, y1, i / (k - 1)), off(i / (k - 1)) + (.012 if q == 2 else 0)) for i in range(k)]; w_ = lambda v: lerp(.075, .165, v ** .8); G = []; f = lambda r: s.ws(r)
+    s = Neck(B, q); k = (9, 5, 3)[q]; off = lambda v: .062 + .022 * smooth(.2, .7, v); y0, y1 = B.neck(0, -.055)[1], up(3.62); P = [s.front(0, lerp(y0, y1, i / (k - 1)), off(i / (k - 1)) + (.012 if q == 2 else 0)) for i in range(k)]; w_ = lambda v: lerp(.085, .195, v ** .8); G = []; f = lambda r: s.ws(r)
     for i, p in enumerate(P): v = i / (k - 1); a = w_(v) / 2; G.append([p + V3(-a, 0, 0), p + V3(-a * .92, 0, .016), p + V3(0, 0, .022), p + V3(a * .92, 0, .016), p + V3(a, 0, 0)])
     e = P[-1] + V3(0, -.105, .010); G.append([e + V3(x, 0, z) for x, z in ((-.006, 0), (-.005, .008), (0, .012), (.005, .008), (.006, 0))]); s.grid(G, "neck", w=f)
-    c = B.neck(0, -.015, .060 + MORE[q] * .8); R = [[c + V3(x * a, y, z * b) for x, z in ((-1, 0), (-.72, .8), (0, 1), (.72, .8), (1, 0))] for a, b, y in ((.050, .034, .052), (.054, .042, .030), (.036, .036, -.044), (.030, .022, -.052))]; s.grid(R if q == 0 else R[1:3], "neck", .92, w=f)
+    c = B.neck(0, -.015, .060 + MORE[q] * .8); R = [[c + V3(x * a, y, z * b) for x, z in ((-1, 0), (-.72, .8), (0, 1), (.72, .8), (1, 0))] for a, b, y in ((.060, .036, .054), (.064, .046, .030), (.043, .040, -.048), (.036, .024, -.056))]; s.grid(R if q == 0 else R[1:3], "neck", .92, w=f)
     if q < 2: G = [[B.neck(t, h, .040) for t in np.linspace(.15, TAU - .15, (16, 9)[q])] for h in (.022, .062)]; s.grid(G, "neck", .9, w=lambda r: [NW(0)] * len(r))
     return s.m, nopts({"neck": ["twill", .55]}, uv=lambda p, a, c_: (p[0] + p[1] * .5, p[1]))
 
@@ -836,7 +837,7 @@ def shawl(B, q):
         for i in range(n):
             t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(4.02), lerp(up(4.38), up(3.52), smooth(1.9, pi, f)), smooth(.2, 1.3, f)); R_ = V3(.92, 0, .46 if math.cos(t) > 0 else .44); o = V3(math.sin(t) * R_[0], 0, math.cos(t) * R_[2] - .03); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], yl, v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
-    sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax(3, .5, lambda p: p[1] < up(4.80)); B.lift(sm, e - .02, REG)
+    sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax((7, 4, 3)[q], .5, lambda p: p[1] < up(4.80)); B.lift(sm, e - .02, REG); (sm.relax(2, .4, lambda p: p[1] < up(4.72) and abs(p[0]) > .42) if q < 2 else None)
     for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.074, .108, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0))
     for _ in range(4 if q else 0): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
@@ -849,7 +850,7 @@ def shawl(B, q):
         L = G[-1]
         for i in range(n):
             a, b = L[i], L[(i + 1) % n]
-            for k in (.25, .75): p = lerp(a, b, k); x = (b - a) * .16; o = unit(V3(p[0], 0, p[2])) * .012; f = w_(p); s.m.face(s.m.ring([p - x, p + x, p + x * .4 + o - V3(0, .085, 0), p - x * .4 + o - V3(0, .085, 0)], f), slot="neck", reg="torso", tone=.88)
+            for k in (.17, .5, .83): p = lerp(a, b, k); x = (b - a) * .13; o = unit(V3(p[0], 0, p[2])) * .014; f = w_(p); s.m.face(s.m.ring([p - x, p + x, p + x * .3 * math.sin(9 * i + 20 * k) + o - V3(0, .125 + .02 * math.sin(5 * i + 9 * k), 0)], f), slot="neck", reg="torso", tone=.90)
     if q < 2: # the upper end lies across, the brooch holds it
         m = s.m; m.orient(); s.t = m.bvh(); s.tr = [f for f, _ in m.tris()]; s.N = m.normals(); s.X = np.array(m.v)
         a = B.neck(.75, -.02, .150 + MORE[q]); c = s.front(-.02, up(4.62), OVER); d = s.front(-.34, up(4.16), OVER)
