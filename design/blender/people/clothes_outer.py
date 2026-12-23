@@ -863,6 +863,7 @@ def shawl(B, q):
         L = G[-1]
         for i in range(n):
             a, b = L[i], L[(i + 1) % n]
+            if .62 < abs(math.sin(TAU * (i + .5) / n)) < .90: continue      # beside the arms the edge lies behind them: loose strands would show there
             for k in (.17, .5, .83): p = lerp(a, b, k); x = (b - a) * .13; o = unit(V3(p[0], 0, p[2])) * .014; f = w_(p); s.m.face(s.m.ring([p - x, p + x, p + x * .3 * math.sin(9 * i + 20 * k) + o - V3(0, .125 + .02 * math.sin(5 * i + 9 * k), 0)], f), slot="neck", reg="torso", tone=.90)
     if q < 2: # the upper end lies across, the brooch holds it
         m = s.m; m.orient(); s.t = m.bvh(); s.tr = [f for f, _ in m.tris()]; s.N = m.normals(); s.X = np.array(m.v)
