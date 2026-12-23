@@ -1,0 +1,13 @@
+{
+ "id": "1798024975",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "r1",
+  "shirt,sweater,cable,hoodie,mandarin,dress,wrap,tunic",
+  "who=woman",
+  "turn=20,200",
+  "near=torso",
+  "size=1.4",
+  "hair=0"
+ ]
+}
