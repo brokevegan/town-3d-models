@@ -1,5 +1,5 @@
 saved hero-c.webp 2048 512 106 KB
-saved hero-h.webp 2048 512 50 KB
+saved hero-h.webp 2048 512 34 KB
 salt 150
 triangles: 26036 points: 17120 parts: [13520, 15020, 17152, 19764, 25076, 26036]
 hero.bin 75 KB
