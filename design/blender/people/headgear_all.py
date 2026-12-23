@@ -165,10 +165,10 @@ def pompom(m, c, r, q, slot="cream", seed=3):
 @hat("beanie", "bobble")
 def knitted(B, q, id):
     """A ribbed hat with a turned-up cuff that covers the tops of the ears; the bobble hat has a zigzag band and a pompom."""
-    ln = edge(.705, .565, .42); n = 13 if FAR[0] else [32, 22][q]; T = round_(n); ear = lambda t: gauss(abs(tw(t)) - 1.62, .42); ro = rim_off(.012, .028); bob = id == "bobble"; high = .165; bk = lambda t: .5 - .5 * math.cos(t)
+    ln = edge(.705, .565, .42); n = 12 if FAR[0] else [32, 22][q]; T = round_(n); ear = lambda t: gauss(abs(tw(t)) - 1.62, .42); ro = rim_off(.012, .028); bob = id == "bobble"; high = .165; bk = lambda t: .5 - .5 * math.cos(t)
     slack = lambda t, s: lerp(.150 if bob else .160, ro(t) + .006, smooth(.02, .82, s)) + .012 * ear(t) * smooth(.7, 1, s) + (.014 + .016 * bk(t)) * gauss(s - .60, .17) + (.006 if bob else .030) * bk(t) * gauss(s - .28, .24) + (.009 * math.sin(t * 5 + 1.0) + .006 * math.sin(t * 9)) * gauss(s - .52, .20)
     m = Mesh(); cloth(m, B, T, ln, slack, [.10, .22, .34, .46, .57, .68, .80, 1.0] if not q else [.16, .36, .56, .76, 1.0] if not FAR[0] else [.24, .50, .64, .90], slot=lambda t, s: "cream" if bob and FAR[0] and .5 < s < .64 else "hat"); inner = m.copy()
-    prof = [(.25, .002), (-.004, .000), (-.018, .012), (.05, .026), (.50, .032), (.90, .028), (.98, .006)] if not q else [(.2, .002), (-.014, .006), (.08, .030), (.92, .032), (.98, .008)] if not FAR[0] else [(-.014, .004), (.10, .040), (.92, .042), (1.0, .010)]
+    prof = [(.25, .002), (-.004, .000), (-.018, .012), (.05, .026), (.50, .032), (.90, .028), (.98, .006)] if not q else [(.2, .002), (-.014, .006), (.08, .030), (.92, .032), (.98, .008)] if not FAR[0] else [(-.014, .004), (.12, .042), (1.0, .020)]
     R = [m.ring([B.on_head(t, ln(t) + high * k, ro(t) + .016 * ear(t) + d + .004 * math.sin(3 * t + 1) * (k > .3)) for t in T], "head") for k, d in prof]
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot="hat", reg="cuff", tone=.97)
     if bob and FAR[0]: pompom(m, B.at_ph(pi, .06, .245), .150, q)
@@ -423,13 +423,13 @@ def kerchief(B, q, id):
             t, s = r.uniform(-pi, pi), math.sqrt(r.uniform(.01, .84)); p = B.at_ph(t, B.ph_of(t, ln(t)) * s, off(t, s))
             if all(np.linalg.norm(p - o) > .125 for o in pts): pts.append(p)
         for p in pts[:34]: a, nn = on_mesh(inner, p + outward(B, p) * .3, p - outward(B, p) * .1); disc(m, a + nn * .0025, nn, V3(0, 1, .01), .018, "cream", 7, 0)
-    return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["cotton", .86], "cream": ["cotton", .86]}))
+    return m, dict(inner=inner, line=ln, press=dict(gap=.016), meta=dict(mats={"hat": ["cotton", .86], "cream": ["cotton", .86]}))
 @hat("headwrap")
 def headwrap(B, q, id):
     """A long cloth wound round the head from the nape to the forehead, knotted in front with two loops standing up."""
-    ln = edge(.752, .600, .40); T = round_([30, 21][q]); m = Mesh(); k = 3; ab = lambda t: abs(tw(t)); inner = Mesh(); cloth(inner, B, round_(24), ln, lambda t, s: .036, [.2, .5, .8, 1.0]); cloth(m, B, T, lambda t: lerp(.86, .66, smooth(0, pi, ab(t))), lambda t, s: .064 + .008 * math.sin(4 * t + 6 * s), [.35, .75, 1.0] if not q else [.36, 1.0])
+    ln = edge(.752, .600, .40); T = round_(13 if FAR[0] else [30, 21][q]); m = Mesh(); k = 3; ab = lambda t: abs(tw(t)); inner = Mesh(); cloth(inner, B, round_(24), ln, lambda t, s: .036, [.2, .5, .8, 1.0]); cloth(m, B, T, lambda t: lerp(.86, .66, smooth(0, pi, ab(t))) - .05 * q, (lambda t, s: .064 + .008 * math.sin(4 * t + 6 * s)) if not q else (lambda t, s: .072 - (0 if FAR[0] else .030 * smooth(.8, 1, s))), [.35, .75, 1.0] if not q else [.36, .72, 1.0])
     f = lambda a, b, c: (lambda t: table([(0, a), (1.5, b), (pi, c)])(ab(t))[0])
-    for i, (y, o, w, th, tl) in enumerate(((f(.885, .825, .70), .050, .15, .030, .02), (f(.835, .735, .59), .040, .17, .034, -.03), (f(.805, .665, .48), .028, .15, .034, .015)) if not FAR[0] else ((f(.87, .78, .64), .050, .22, .036, .01), (f(.805, .672, .49), .030, .17, .034, .0))): swag(m, B, T, lambda t, y=y, tl=tl: y(t) + tl * math.sin(t), lambda t, o=o: o * lerp(.55, 1, smooth(.2, .9, ab(t))) + .003 * math.sin(6 * t), w, th, seg=k + 1 if not q else 2)
+    for i, (y, o, w, th, tl) in enumerate(((f(.885, .825, .70), .050, .15, .030, .02), (f(.835, .735, .59), .040, .17, .034, -.03), (f(.805, .665, .48), .028, .15, .034, .015)) if not FAR[0] else ((f(.81, .69, .52), .040, .19, .062, .0),)): swag(m, B, T, lambda t, y=y, tl=tl: y(t) + tl * math.sin(t), lambda t, o=o: o * lerp(.55, 1, smooth(.2, .9, ab(t))) + .003 * math.sin(6 * t), w, th, seg=k + 1 if not q else 2)
     c = B.on_head(0, .885, .092); knot(m, c, (.054, .052, .046), q)
     for s, a, l in ((1, .70, .33), (-1, .93, .31)): loop(m, c + V3(s * .018, .012, -.012), V3(s * math.sin(a), math.cos(a), .04), l, .104, q)
     return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["cotton", .84]}))
@@ -734,12 +734,12 @@ def above(B, q, m, gap, low=4.35, it=5):
     for _ in range(it):
         D = {}
         for mix, L in zip(BODIES, _FULL[q]):
-            c = Mesh(); c.v = list(B.shaped(np.array(m.v), m.w, mix, "oval")); c.w, c.f, c.a = m.w, m.f, m.a; t = c.bvh()
+            c = Mesh(); c.v = list(B.shaped(np.array(m.v), m.w, mix, "oval")); c.w, c.f, c.a = m.w, m.f, m.a; t = c.bvh(); TR = [f for f, _ in c.tris()]
             for p, n in L:
                 n = n * sg; h = t.ray_cast(Vector(p + n * .20), Vector(-n), .28)
                 if h[0] is None or .20 - h[3] >= gap: continue
                 x = min(gap - .20 + h[3], .05)
-                for i in m.f[h[2]]:
+                for i in TR[h[2]]:
                     if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = n * x
         if not D: break
         for i, v in D.items(): m.v[i] = m.v[i] + v
