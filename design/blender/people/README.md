@@ -57,12 +57,12 @@ Never type a point number or a measured position. Body shapes, face shapes and a
     @style("wavy")
     def wavy(H, q):
         ln = hairline(); H.under(ln, tone=.8); H.meta["noears"] = 1
-        for i in range(24): H.card(H.drop(H.over(H.parting(.1, .25 - .02 * i), (1 + .09 * i, .5), .06), -.4, .06), .12, "wave", 1.0)
+        for i in range(24): H.card(H.drop(H.over(H.parting(.1, .25 - .02 * i), (1 + .09 * i, .5), .06), -.4, .06), .12, "wavy", 1.0)
 
 1. `H.under(line)` is an opaque layer that hides the scalp, down to the hairline.
 2. Locks are lines of points: `H.over` (from the parting over the head), `H.lay` (lying on the head; `stop=ln` near the ears),
    `H.drop` (hanging on, round neck and shoulders). `H.card(points, width, kind, tone)` lays a strip of painted strands on them.
-   Kinds: straight, loose, wave, curl, wisp, short (see `STRIPS` in sheets.py).
+   Kinds: straight, wavy, curly, coil, wisp, short (see `STRIPS` in sheets.py).
 3. Three layers, lower ones darker and `fine=False`. The top layer decides the outline: many narrow cards, no single long ones.
 4. `H.fringe(line, way)` ends the hair in single short hairs. Buns and tails get `reg="updo"` so that hats can drop them.
 5. Levels 2 and 3 are made by themselves.
