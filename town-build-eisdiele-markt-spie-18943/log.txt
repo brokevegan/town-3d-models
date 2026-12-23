@@ -1,0 +1,7 @@
+  eisdiele         triangles near/middle/far [[12481, 3398, 708], [15687, 3856, 858], [19361, 4992, 974]]  near 173 KB, rest 73 KB, height 2.944, 4 s
+  markt            triangles near/middle/far [[14866, 3707, 585]]  near 101 KB, rest 43 KB, height 1.477, 3 s
+  spielplatz       triangles near/middle/far [[11721, 2243, 745]]  near 93 KB, rest 36 KB, height 2.344, 2 s
+index: 31 models, 74 KB; middle and far 152 KB, near 367 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
