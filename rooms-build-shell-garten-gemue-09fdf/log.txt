@@ -1,0 +1,17 @@
+  shell-garten       11679 triangles, 15464 points, 3 parts, 223 colours, 80 KB, box [[-1.475, -0.105, -1.085], [1.275, 1.518, 1.082]], 0 + 2 s
+  gemuesebeet        3427 triangles, 3331 points, 3 parts, 26 colours, 17 KB, box [[0.599, 0.0, 0.3], [1.125, 0.576, 0.86]], 0 + 0 s
+  blumenbeet         2312 triangles, 3431 points, 3 parts, 9 colours, 28 KB, box [[-1.18, -0.018, 0.453], [-0.898, 0.519, 0.986]], 0 + 0 s
+  grill              5108 triangles, 5454 points, 2 parts, 21 colours, 36 KB, box [[0.683, -0.001, -0.518], [1.15, 0.643, -0.056]], 0 + 1 s
+  gartentisch        7156 triangles, 6380 points, 3 parts, 37 colours, 31 KB, box [[0.06, -0.006, -0.84], [1.14, 0.622, -0.4]], 0 + 1 s
+  traktor            13885 triangles, 14736 points, 2 parts, 49 colours, 77 KB, box [[-0.4, -0.017, -1.352], [0.4, 0.838, 1.206]], 0 + 2 s
+!! traktor: a piece should have 1,500 to 9,000 triangles
+  giesskanne         2644 triangles, 2169 points, 1 parts, 10 colours, 12 KB, box [[-0.089, 0.0, -0.065], [0.215, 0.232, 0.132]], 0 + 0 s
+  vogelscheuche      5999 triangles, 6021 points, 3 parts, 74 colours, 40 KB, box [[-0.407, -0.016, -0.154], [0.403, 0.89, 0.14]], 0 + 1 s
+  lieferrad          6820 triangles, 6656 points, 3 parts, 32 colours, 34 KB, box [[-0.177, 0.0, -0.507], [0.141, 0.661, 0.56]], 0 + 1 s
+  lieferwagen        10352 triangles, 9830 points, 2 parts, 36 colours, 49 KB, box [[-0.502, 0.004, -0.973], [0.502, 1.247, 0.981]], 0 + 1 s
+!! lieferwagen: a piece should have 1,500 to 9,000 triangles
+  handwagen          6578 triangles, 7101 points, 2 parts, 63 colours, 34 KB, box [[-0.189, -0.002, -0.352], [0.195, 0.414, 0.555]], 0 + 1 s
+  kuehlschrank       4838 triangles, 3986 points, 2 parts, 21 colours, 26 KB, box [[-1.167, 0.0, -1.0], [-0.733, 1.165, -0.553]], 0 + 1 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

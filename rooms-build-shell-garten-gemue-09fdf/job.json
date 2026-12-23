@@ -1,0 +1,20 @@
+{
+ "name": "rooms-build-shell-garten-gemue-09fdf",
+ "id": "1798008452",
+ "exit": 0,
+ "seconds": 27,
+ "files": [
+  "js/town/assets/rooms/gartentisch.bin",
+  "js/town/assets/rooms/giesskanne.bin",
+  "js/town/assets/rooms/vogelscheuche.bin",
+  "js/town/assets/rooms/lieferwagen.bin",
+  "js/town/assets/rooms/kuehlschrank.bin",
+  "js/town/assets/rooms/shell-garten.bin",
+  "js/town/assets/rooms/gemuesebeet.bin",
+  "js/town/assets/rooms/lieferrad.bin",
+  "js/town/assets/rooms/grill.bin",
+  "js/town/assets/rooms/blumenbeet.bin",
+  "js/town/assets/rooms/traktor.bin",
+  "js/town/assets/rooms/handwagen.bin"
+ ]
+}
