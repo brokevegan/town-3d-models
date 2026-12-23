@@ -364,7 +364,7 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
     s.v = [np.array(B.near(p)[0]) for p in s.v]; X = B.V[u]; NN = B._nn[u]; NN = NN * np.sign((NN * (X - X.mean(axis=0) * V3(0, 1, 0))).sum() or 1); o = len(m.v); m.nn = getattr(m, "nn", {}); d = .007 if q == 0 else .010
     for i, p in enumerate(s.v):
         n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = ((.020, .052, .034, .034) if arms else (.030, .052, .060, .065))[q] * (smooth(-.02, -.8 * margin, val(p)) if q != 1 else smooth(.0, -.5 * margin, val(p))) + (d * (smooth(-.056, -.034, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
-        if arms and abs(p[0]) > .55: k += 0 if q < 2 else .012 * smooth(.44, .54, arm_at(p)[0])
+        if arms and abs(p[0]) > .55: k += 0 if q < 2 else .003
         s.v[i] = p - n * k; m.nn[o + i] = n
     # (core.py knows six regions only and turns unknown ones into "body"; a jacket never covers the region "leg" of a top)
     s.a = [("skin", 1.0, "leg_" if abs(x) < .46 or not arms else "armL" if x > 0 else "armR") for x in (float(np.mean([s.v[i][0] for i in f])) for f in s.f)]
@@ -988,7 +988,7 @@ def wrap(B, q):
     if q < 2:
         P = soften(necklace(m, 40 if q == 0 else 18), 1, fix=(0,)); bind(m, B, P, [(-.060, .002), (-.054, .014), (.004, .016), (.010, .004), (.002, -.012)], tone=1.03) if q == 0 else later(m, "neck", [(-.055, .004), (.004, .016), (.006, -.010)], "top", 1.0, None)
         L = math.hypot(.275, H); e = lambda t: V3(lerp(.205, -.07, t) + .026 * H / L, lerp(yc, y0, t) - .026 * .275 / L, 0); strip(m, B, m.bvh(), spline([e(.66), e(.84), e(1.02), V3(-.165, y0 - .24, 0), V3(-.285, up(3.78), 0), V3(-.385, up(3.55), 0)], 15 if q == 0 else 6), lambda t: .012 + .046 * smooth(-.02, .16, t), h=lambda t: .002 + .014 * smooth(-.02, .16, t))      # the edge goes on over the other half as one line
-    k = (30, 14, 14, 10)[q]; A = [TAU * i / k for i in range(k)]; sash(m, B, q, A, 3.42 if q == 0 else 3.46, 3.56 if q == 0 else 3.585, (.034, .046, .056, .090)[q], "top", crease=.012)
+    k = (30, 14, 14, 10)[q]; A = [TAU * i / k for i in range(k)]; sash(m, B, q, A, 3.42 if q == 0 else 3.46, 3.56 if q == 0 else 3.585, (.034, .046, .056, .090)[q], "top", crease=.012, seat=(0, .030, .034, .044)[q])
     if q < 2: (p,), (n,) = hits(m.bvh(), [(-.38, up(3.49))]); bow(m, B, p, n, .165, tails_=(.38, .46), q=q)
     bare(m, B, q, g); return done(m, TRUNK + ("uparmA", "uparmB"))
 def clearof(tree, P, least):
@@ -1002,11 +1002,11 @@ def clearof(tree, P, least):
                 if d < least * .6: need[i] = max(need[i], least * .6 - d); need[(i + 1) % n] = max(need[(i + 1) % n], least * .6 - d)
         P = [p + unit(p * V3(1, 0, 1) - V3(0, 0, .03)) * k for p, k in zip(P, need)]
     return P
-def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020, crease=0.0):
+def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020, crease=0.0, seat=0.0):
     """A flat band round the waist between two heights."""
     R = []; tr_ = m.bvh(); tone = EVEN; o += (0, .018, .022, .016)[q]; T = o + thick; e = (y1 - y0) / 4
     for y, d in ([(y0, o - .004), (y0 + .004, T * .97)] + ([(y0 + e, T), (y0 + 2 * e, T - crease)] + [(y1 - e, T)] if y1 - y0 > .08 else []) + [(y1 - .004, T * .97), (y1, o - .006)]) if q == 0 else ((y0, o - .004), (y0 + .004, T), (y1 - .004, T), (y1, o - .006)) if q == 1 else ((y0, o + .024), (y1, o + .020)):
-        bk = lambda a: (.016, .046, .050, .060)[q] * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .014, .016, .016)[q]) if q and d > o else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
+        bk = lambda a: (.016 + seat) * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .014, .016, .016)[q]) if q and d > o else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="torso", tone=tone)
     return R
 @part("top:dress")
