@@ -1,0 +1,9 @@
+{
+ "id": "1798017424",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "shp",
+  "tee",
+  "shape=1"
+ ]
+}
