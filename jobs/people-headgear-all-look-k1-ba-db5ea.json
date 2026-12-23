@@ -1,0 +1,20 @@
+{
+ "id": "1798029169",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "k1",
+  "bag:shoulder,bag:postbag,bag:backpack,bag:beltbag,bag:toolbelt",
+  "near=torso",
+  "sun=cam",
+  "with=top:shirt+bottom:jeans",
+  "who=woman@-40/40/180,heavy@-90,child@-140",
+  "then",
+  "k2",
+  "bag:shoulder,bag:backpack,bag:beltbag",
+  "near=torso",
+  "sun=cam",
+  "with=top:shirt+bottom:jeans+jacket:denim",
+  "who=woman@-40/40/180"
+ ]
+}
