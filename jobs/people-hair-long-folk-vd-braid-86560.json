@@ -1,0 +1,14 @@
+{
+ "id": "1798029657",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "vD",
+  "braid,braids,crownbraid,pigtails",
+  "who=heavy,child",
+  "w=280",
+  "near=bust",
+  "zoom=.92",
+  "turn=30,95,180"
+ ]
+}
