@@ -47,6 +47,8 @@ def half_lowpoly(solid, tris):
     keep = np.ones(len(T), bool)
     if solid.half: keep = ~(mid[T].all(1)) # no walls on the middle plane
     T = T[keep]; _, ix, cn = np.unique(np.sort(T, 1), axis=0, return_inverse=True, return_counts=True); T = T[cn[ix.reshape(-1)] == 1]; used = np.unique(T); # no double faces (thin ear tips)
+    if solid.half: # the open rim is the middle line, also where a point slipped off it: else a hair-thin slit stays between the two halves
+        e = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); u, c = np.unique(e, axis=0, return_counts=True); rim = np.unique(u[c == 1]); P2[rim[np.abs(P2[rim, 0]) < .012 * np.ptp(P2, 0).max()], 0] = 0
     m = np.full(len(P), -1); m[used] = np.arange(len(used)); return P2[used], m[T], fine
 
 # ---------- charts ----------

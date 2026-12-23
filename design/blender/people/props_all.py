@@ -23,13 +23,15 @@ LIMIT = {1: 1500, 2: 300, 3: 130}
 # ---------- colours: name -> (colour, surface, roughness, metal) ----------
 PAL = {k: (v + ("plain", .55, 0)[len(v) - 1:]) for k, v in {
     "wicker": ("#C4934E", "straw", .80), "wicker2": ("#A3743A", "plain", .75), "reed": ("#D8B06A", "plain", .7), "wood": ("#B98550", "wood", .62), "wood2": ("#D6AE78", "wood", .66), "wood3": ("#7D5433", "wood", .6), "end": ("#E2C290", "plain", .8), "bark": ("#6B4C34", "suede", .95),
-    "kraft": ("#C49A66", "plain", .88), "kraft2": ("#A67E4E", "plain", .9), "card": ("#C89B66", "plain", .9), "tape": ("#E3C998", "plain", .35), "paper": ("#FBF6EA", "plain", .85), "paper2": ("#EADFC8", "plain", .9), "ink": ("#3A4766", "plain", .8), "linen": ("#F1E9D8", "canvas", .9), "jute": ("#BE9A62", "canvas", .95), "string": ("#D9BE8C", "plain", .9),
+    "kraft": ("#C49A66", "plain", .88), "kraft2": ("#A67E4E", "plain", .9), "card": ("#C89B66", "plain", .9), "tape": ("#E3C998", "plain", .35), "paper": ("#FBF6EA", "plain", .85), "paper2": ("#EADFC8", "plain", .9), "ink": ("#3A4766", "plain", .8), "linen": ("#F1E9D8", "canvas", .9), "jute": ("#D0B384", "canvas", .95), "string": ("#D9BE8C", "plain", .9),
     "steel": ("#B4BCC6", "plain", .32, 1), "iron": ("#5B626C", "plain", .5, 1), "zinc": ("#A9B4BC", "plain", .42, 1), "brass": ("#D9A441", "plain", .28, 1), "chrome": ("#DADFE6", "plain", .12, 1),
     "red": ("#CF3B34", "plain", .42), "blue": ("#3567B8", "plain", .42), "green": ("#3E8E52", "plain", .45), "yellow": ("#F2BE33", "plain", .45), "white": ("#FAF7F0", "plain", .5), "black": ("#2B2A30", "plain", .5), "rubber": ("#3A3A40", "plain", .85), "leather": ("#8E5630", "leather", .5), "leather2": ("#5F3A24", "leather", .55),
     "china": ("#F8F6EF", "plain", .16), "china2": ("#3F6CB0", "plain", .18), "glass": ("#D8ECF0", "plain", .05), "clay": ("#B9603C", "plain", .6), "mint": ("#8CC9B0", "plain", .4),
     "crust": ("#C5843C", "suede", .75), "crust2": ("#E2B06A", "suede", .8), "crust3": ("#8B5228", "suede", .7), "crumb": ("#F4E2BA", "suede", .9), "flour": ("#F7F0E0", "suede", .95), "bretz": ("#96501F", "plain", .32),
-    "tomato": ("#D93A26", "plain", .26), "leaf": ("#4F8F3C", "plain", .6), "leaf2": ("#86B94E", "plain", .6), "leaf3": ("#2F6A35", "plain", .6), "carrot": ("#EE7B22", "plain", .5), "potato": ("#C9A063", "suede", .85),
+    "tomato": ("#D93A26", "plain", .26), "leaf": ("#4F8F3C", "plain", .6), "leaf2": ("#86B94E", "plain", .6), "leaf3": ("#2F6A35", "plain", .6), "carrot": ("#EE7B22", "plain", .5), "potato": ("#A97A40", "suede", .85),
     "apple": ("#C9302B", "plain", .22), "apple2": ("#E3B23A", "plain", .25), "plum": ("#5B3476", "plain", .42), "cherry": ("#A3182C", "plain", .12), "berry": ("#3C4C92", "plain", .5), "berry2": ("#5566A8", "plain", .55), "berry3": ("#232B55", "plain", .6), "straw1": ("#DB2B37", "plain", .28), "seed": ("#F3D98C", "plain", .6), "corn": ("#F6C935", "plain", .38), "husk": ("#A3C35E", "plain", .65), "salad": ("#B4DA70", "plain", .5), "cabbage": ("#C3DDA0", "plain", .5), "cabbage2": ("#8DBB74", "plain", .55), "pumpkin": ("#E67A20", "plain", .4), "pumpkin2": ("#C95F15", "plain", .5), "cap": ("#8C5530", "plain", .5), "gill": ("#E9D7B2", "plain", .8), "egg": ("#E3B78E", "plain", .5), "egg2": ("#F6ECDD", "plain", .5), "wheat": ("#E2B450", "plain", .75), "wheat2": ("#C8923A", "plain", .8), "oat": ("#E9D9A6", "plain", .8), "petal": ("#F5B921", "plain", .55), "petal2": ("#E28F16", "plain", .55), "hay": ("#DCC27A", "plain", .9), "wool": ("#FBF5E8", "fleece", .97),
+    "icing": ("#FFFBF2", "plain", .45), "sponge": ("#EBC67E", "suede", .9), "choc": ("#5A3220", "plain", .4), "sponge2": ("#7A4528", "suede", .9), "sponge3": ("#C07A3A", "suede", .9), "cream": ("#FFF6E2", "plain", .4), "cheese": ("#F6DC92", "plain", .5), "baked": ("#D9963F", "suede", .65), "baked2": ("#B9712B", "suede", .65), "jam": ("#A81E30", "plain", .12), "pink": ("#F29BB0", "plain", .4), "vanilla": ("#FBE7A8", "plain", .4), "applef": ("#F3DE98", "plain", .4), "crumbO": ("#EFB05A", "suede", .9), "rye": ("#6E4326", "suede", .85), "ryecrumb": ("#A87B4E", "suede", .9), "seedG": ("#7E9A4C", "plain", .6), "seedB": ("#4A4148", "plain", .6), "napkin": ("#D9534A", "cotton", .85), "napkin2": ("#FBF5EA", "cotton", .85),
+    "soupR": ("#D8432A", "plain", .2), "soupO": ("#EF9028", "plain", .22), "soupV": ("#E3A83C", "plain", .18), "soupM": ("#CBAE86", "plain", .25), "gravy": ("#6B3A1E", "plain", .15), "juiceA": ("#E2A335", "plain", .1), "juiceS": ("#F2D272", "plain", .1), "lemonade": ("#F5E67E", "plain", .1), "shake": ("#F4A6BC", "plain", .25), "icecoffee": ("#A8744A", "plain", .15), "cocoa": ("#7B4A2D", "plain", .3), "water": ("#A9D8EE", "plain", .06), "lemon": ("#F8DA45", "plain", .4), "lime": ("#A8CF5A", "plain", .4), "cucumber": ("#D3E7A6", "plain", .45), "redcab": ("#8E4A8A", "plain", .5), "patty": ("#7A5230", "suede", .85), "cheddar": ("#F4B63C", "plain", .4), "cheese2": ("#F3CF62", "plain", .45), "olive": ("#5B6632", "plain", .3), "feta": ("#FFFDF6", "plain", .7),
     "coffee": ("#3B2115", "plain", .12), "crema": ("#B97F48", "plain", .4), "milk": ("#FDFAF2", "plain", .3), "skin": ("#E0A888", "plain", .55),
 }.items()}
 POOL = {"sole": "#EFE8DA", "metal": "#C9CDD6", "white": "#FBF8F1", "dark": "#3A3340", "leather": "#8C5A34", "wood": "#B9854F", "red": "#C93A3A", "green": "#3B8F55", "blue": "#2F6BD0", "steel": "#AEB6C2", "straw": "#DDBB66", "glass": "#DDEBF2", "cream": "#F6EBD2", "gold": "#E8B437", "black": "#26232B", "apron": "#FAF6EC", "yellow": "#F2C230", "button": "#EFE9DC"}
@@ -181,14 +183,14 @@ HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written
 }
 def pose(name, t=0.0, base=None):
     r, l = HOLDS[name][1](t); z = (0, 0, 0); return dict(base or dict(footL=dict(at=z), footR=dict(at=z)), armR=r or loose(t), armL=l or loose(t))
-def seat(name, k, turn=None):
+def seat(name, k, turn=None, side=None):
     """meta["grip"]: where a thing sits on the hand bone, so that its point k.hand lies in the grip."""
-    arms, _, g, T = HOLDS[name]; T = turn if turn is not None else T if T is not None else np.eye(3); L, hp, _ = rig.solve(pose(name)); G, _ = rig.fk(L, hp); s = "R" if "R" in arms else "L"; mx = V3(-1, 1, 1) if s == "R" else V3(1, 1, 1); x, y, z = GRIP[g][2]; c = (AD * x + V3(0, 0, y) + PN * z) * mx; r4 = lambda a: [round(float(v), 4) for v in a]
+    arms, _, g, T = HOLDS[name]; two = isinstance(g, str); T = turn if turn is not None else T if T is not None else np.eye(3); L, hp, _ = rig.solve(pose(name)); G, _ = rig.fk(L, hp); s = side or ("R" if "R" in arms else "L"); g = g if two else g[s]; mx = V3(-1, 1, 1) if s == "R" else V3(1, 1, 1); x, y, z = GRIP[g][2]; c = (AD * x + V3(0, 0, y) + PN * z) * mx; r4 = lambda a: [round(float(v), 4) for v in a]
     if isinstance(T, str): # "thumb": +y runs out of the fist at the thumb, +z towards the fingers; "palm": the thing lies flat in the hand, its -z side faces the palm's way (to the person)
         H = G["hand" + s]; th, fi, out = H @ V3(0, 0, 1), H @ (AD * mx), H @ (PN * mx); yy, zz = (th, fi) if T == "thumb" else (unit(V3(0, 1, 0) + out * -out[1]), -out); T = np.column_stack([np.cross(yy, zz), yy, zz])
     R = G["hand" + s].T @ T; h = np.array(k.hand, float) * CM; m = dict(bone="hand" + s, at=r4(c - R @ h), turn=r4(rig.quat(R)), pose="hold_" + name, arms=arms, hand=r4(h))
     if k.hand2 is not None: m["hand2"] = r4(np.array(k.hand2) * CM)
-    if arms == "LR" and k.hand2 is not None: m["palm"] = r4(c); m["palm2"] = r4(c * V3(-1, 1, 1))      # it lies on both palms: the app puts it in the middle between them
+    if arms == "LR" and two and k.hand2 is not None: m["palm"] = r4(c); m["palm2"] = r4(c * V3(-1, 1, 1))      # it lies on both palms: the app puts it in the middle between them
     return m
 
 # ---------- from a Kit to what the app loads ----------
@@ -255,14 +257,14 @@ def paint(k, q):
     k.a = [(to[a[0]], a[1], "") for a in k.a]; return dict(cols={to[n]: PAL[n][0] for n in names}, mats={to[n]: [PAL[n][1] if q == 1 else "plain", PAL[n][2], PAL[n][3]] for n in names})
 
 THINGS = {}
-def thing(id, hold, turn=None, up=0, other=None, **kw):
+def thing(id, hold, turn=None, up=0, other=None, side=None, **kw):
     """Registers prop:<id>. up: 1 = always upright, however the arm moves; other: a second thing for the other hand."""
-    def deco(fn): THINGS[id] = (lambda q: fn(q, **kw), hold, turn, up, other); OWNER["prop:" + id] = "props_all"; PARTS["prop:" + id] = lambda B, q: part_of(B, id, q); return fn
+    def deco(fn): THINGS[id] = (lambda q: fn(q, **kw), hold, turn, up, other, side); OWNER["prop:" + id] = "props_all"; PARTS["prop:" + id] = lambda B, q: part_of(B, id, q); return fn
     return deco
 def make(id, q): return finish(THINGS[id][0](q), q)
 def part_of(B, id, q):
     if q == 0: return None      # the app shows level 1 in the hand of the player too
-    fn, hold, turn, up, other = THINGS[id]; k = make(id, q); g = seat(hold, k, turn); meta = paint(k, q); g.update({"up": up} if up else {}, **({"with": other} if other else {})); V = np.array(k.v) * CM; k.v = list(V); B.bind = lambda P: (np.zeros((len(P), 4), int), np.tile([255, 0, 0, 0], (len(P), 1)))      # (nothing moves it but the hand)
+    fn, hold, turn, up, other, side = THINGS[id]; k = make(id, q); g = seat(hold, k, turn, side); meta = paint(k, q); g.update({"up": up} if up else {}, **({"with": other} if other else {})); V = np.array(k.v) * CM; k.v = list(V); B.bind = lambda P: (np.zeros((len(P), 4), int), np.tile([255, 0, 0, 0], (len(P), 1)))      # (nothing moves it but the hand)
     meta["grip"] = g; meta["box"] = [round(float(x), 3) for x in (*V.min(axis=0), *V.max(axis=0))]
     if len(k.f) > LIMIT[q]: print("   TOO MANY triangles:", id, q, len(k.f), flush=True)
     k.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in k.v]; N = np.round(np.array(k.normals()) * 127 / 5) * 5 / 127      # coarser numbers (0.05 cm) pack much smaller
@@ -277,7 +279,7 @@ def basket(k, r=13, h=12, high=20, liner=None):
     top = [p for p in spline(P, 33)][12:21]; k.rod(top, 1.25, k.n(7, 4, 3), "reed", n=k.n(5, 3, 2), flat=.9); k.hand = top[4]; return k
 def tomato(q, s=1.0, seed=1):
     k = Kit(q); r = 3.7 * s; f = noise(seed, .05); ribs = lambda d: f(d) * (1 + .05 * math.cos(5 * math.atan2(d[2], d[0])) * max(0, d[1])) * (1 - .16 * max(0, d[1]) ** 8)
-    k.ball((r, r * .84, r), k.n(10, 6, 5), k.n(6, 4, 3), "tomato", wob=ribs)
+    k.ball((r, r * .84, r), k.n(9, 6, 5), k.n(5, 4, 3), "tomato", wob=ribs)
     if q == 1:
         for i in range(5): a = tau * i / 5 + seed; d = V3(cos(a), 0, sin(a)); k.leaf([V3(0, r * .74, 0), d * r * .42 + V3(0, r * .84, 0), d * r * .85 + V3(0, r * .62, 0)], 1.5 * s, "leaf", n=2, fold=.5)
         k.rod([(0, r * .7, 0), (.3, r * 1.02, .1), (.7, r * 1.18, .1)], .3, 4, "leaf3", caps=(False, True))
@@ -363,26 +365,26 @@ def pflaume(q):
     return k
 def cherries(q, i=0):
     k = Kit(q); top = V3(.4, 5.6, .2)
-    for s in (-1, 1): k.ball(1.85, k.n(7, 5, 4), k.n(4, 3, 3), "cherry", at=(s * 1.7, 0, s * .5), wob=lambda d: 1 - .14 * max(0, d[1]) ** 8); q == 1 and k.rod([(s * 1.7, 1.4, s * .5), (s * 1.4, 3.6, s * .4), top], .16, 3, "leaf2", caps=(False, False))
+    for s in (-1, 1): k.ball(1.95, k.n(7, 5, 4), k.n(4, 3, 3), "cherry", at=(s * 1.7, 0, s * .5), wob=lambda d: 1 - .14 * max(0, d[1]) ** 8); q == 1 and k.rod([(s * 1.7, 1.4, s * .5), (s * 1.4, 3.6, s * .4), top], .16, 3, "leaf2", caps=(False, False))
     if q < 3 and i % 3 == 0: k.leaf([top, top + V3(1.5, .9, .8), top + V3(4.4, .2, 1.6)], 2.6, "leaf", n=k.n(3, 1))
     return k
 @thing("kirsche", "side", up=1)
-def kirsche(q): k = chip(Kit(q)); return many(k, cherries, dome(k.n(13, 8, 5), 9.4, 9.4, 3.6, 4), 28)
+def kirsche(q): k = chip(Kit(q)); return many(k, cherries, dome(k.n(10, 8, 5), 9.0, 9.4, 3.6, 4), 28, (1.05, 1.2))
 def potato(q, i=0): k = Kit(q); return k.ball((5.0, 3.4, 3.7), k.n(9, 6, 4), k.n(5, 4, 3), "potato", tone=1 - .08 * (i % 3), wob=noise(i + 3, .13)).tex("box")
 @thing("kartoffel", "narrow", up=1)
 def kartoffel(q): k = sack(Kit(q)); return many(k, potato, dome(k.n(10, 7, 5), 9.4, 19.5, 4.4, 7), 30)
-def carrot(q, i=0, l=17):
+def carrot(q, i=0, l=14):
     k = Kit(q); r = 2.2; k.lathe([(0, -l), (.5, -l * .92), (1.15, -l * .62), (1.55, -l * .4), (2.0, -l * .12), (1.9, -.4), (.9, 0), (0, -.2)] if q == 1 else [(0, -l), (1.4, -l * .5), (2.1, -l * .08), (0, 0)], k.n(8, 5, 4), "carrot", wob=lambda a, rr, y: 1 + .05 * sin(y * 2.3 + a))
-    for j in range(k.n(5, 3, 2)): a = j * 2.4 + i; d = V3(cos(a), 0, sin(a)); k.leaf([(0, -.3, 0), d * 1.6 + V3(0, 4.5, 0), d * 4.6 + V3(0, 8.5 - j * .5, 0)], 2.7, "leaf" if j % 2 else "leaf2", n=k.n(3, 2, 1), fold=.35)
+    for j in range(k.n(4, 3, 2)): a = j * 2.4 + i; d = V3(cos(a), 0, sin(a)); k.leaf([(0, -.3, 0), d * 1.6 + V3(0, 4.5, 0), d * 4.6 + V3(0, 8.5 - j * .5, 0)], 2.7, "leaf" if j % 2 else "leaf2", n=k.n(3, 2, 1), fold=.35)
     return k
 @thing("karotte", "side", up=1)
 def karotte(q):
     k = basket(Kit(q), 13.5, 12, 23)
-    for j in range(k.n(8, 6, 4)): side = 1 if j % 2 else -1; x = -8 + 16 * j / k.n(7, 5, 3); k.put(carrot(q, j), (x * .85, 13.8 + 2.0 * (1 - (x / 9) ** 2) + .8 * side, side * 4.6), rot(side * (74 + 4 * (j % 3)), 7 * (j % 3 - 1), 0))      # tips and greens in turn
+    for j in range(k.n(8, 6, 4)): side = 1 if j % 2 else -1; x = -8 + 16 * j / k.n(7, 5, 3); k.put(carrot(q, j), (x * .85, 14.6 + 2.0 * (1 - (x / 9) ** 2) + .8 * side, side * 4.6), rot(side * (72 + 4 * (j % 3)), 7 * (j % 3 - 1), 0))      # tips and greens in turn
     return k
-def lettuce(q, i=0, r=8.5):
+def lettuce(q, i=0, r=8.4):
     k = Kit(q)
-    for n, el, l, sl, tn in ((k.n(6, 5, 4), 12, 1.0, "leaf2", .95), (k.n(5, 4, 3), 40, .84, "salad", 1.0), (k.n(4, 0, 0), 66, .62, "salad", 1.12)):
+    for n, el, l, sl, tn in ((k.n(6, 5, 4), 30, .95, "leaf2", .95), (k.n(5, 4, 3), 48, .84, "salad", 1.0), (k.n(4, 0, 0), 66, .62, "salad", 1.12)):
         for j in range(n):
             a = tau * (j + el * .013) / n + i; e = math.radians(el); d = V3(cos(a), 0, sin(a)); s = V3(-sin(a), 0, cos(a)); up = V3(0, 1, 0)
             def P(u, v): b = e + (1 - v) * .5 - .75 * max(0, v - .62); x = (u - .5) * r * 1.35 * l * sin(pi * min(1, .20 + v * .62)); return d * (v * r * l * cos(e * .8)) + up * (r * l * sin(b) * v + 1.1 * (2 * u - 1) ** 2 * (1.6 if v < .9 else 1)) + s * x + (d + up) * (.45 * sin(u * 14 + v * 5 + j) * v * v if q == 1 else 0)
@@ -392,7 +394,7 @@ def lettuce(q, i=0, r=8.5):
 @thing("salat", "front", up=1)
 def salat(q):
     k = crate(Kit(q), 37, 26, 15)
-    for i, (x, z) in enumerate(((-9.6, -1), (9.4, -3.2), (1.0, 5.2))): k.put(lettuce(q, i), (x, 10.5, z), rot(6 * (i - 1), i * 40, 5 * (1 - i)), 1.08)
+    for i, (x, z) in enumerate(((-9.4, -2.4), (9.2, -3.2), (.6, 3.6))): k.put(lettuce(q, i), (x, 11.6, z), rot(6 * (i - 1), i * 40, 5 * (1 - i)))
     return k
 def cabbage(q, i=0, r=8.2):
     k = Kit(q); k.ball((r, r * .92, r), k.n(10, 6, 5), k.n(6, 4, 3), "cabbage", wob=noise(i, .03))
@@ -400,15 +402,15 @@ def cabbage(q, i=0, r=8.2):
         a = tau * j / k.n(5, 3) + i; o = r * 1.045
         def P(u, v): x = (u - .5) * 1.75 * (.45 + .65 * sin(pi * min(1, .15 + v * .8))); y = -1.25 + v * 1.75; fl = 1 + .16 * max(0, v - .72) * 4 * .5 + .05 * abs(2 * u - 1) ** 3 + (.025 * sin(u * 17 + j) * v if q == 1 else 0); return V3(cos(a + x) * cos(y), sin(y) * .94, sin(a + x) * cos(y)) * o * fl
         k.grid(P, k.n(4, 2), k.n(4, 2), "cabbage2", lambda u, v: 1.18 if abs(u - .5) < .01 else 1.0)
-        if q == 1: k.line([P(.5, .06 + .2 * n) * 1.012 for n in range(5)], .7, "cabbage", 1.1, up=V3(cos(a), 0, sin(a)))
+        if q == 1: k.line([P(.5, .06 + .2 * n) * 1.012 for n in range(5)], .5, "cabbage", 1.1, up=V3(cos(a), 0, sin(a)))
     return k
 @thing("kohl", "front", up=1)
 def kohl(q):
     k = crate(Kit(q), 37, 26, 14)
-    for i, (x, z) in enumerate(((-9.4, -1.5), (9.2, -3.0), (.6, 4.6))): k.put(cabbage(q, i), (x, 12.6, z), rot(10 - 12 * i, i * 50, 8 * (1 - i)), .98)
+    for i, (x, z) in enumerate(((-9.4, -1.5), (9.2, -3.0), (.6, 4.6))): k.put(cabbage(q, i), (x, 13.0, z), rot(10 - 12 * i, i * 50, 8 * (1 - i)), .94)
     return k
 def corncob(q, i=0, l=17, husk=True, slot="corn"):
-    k = Kit(q); nu, nv = k.n(10, 6, 4), k.n(9, 4, 3)
+    k = Kit(q); nu, nv = k.n(9, 6, 4), k.n(8, 4, 3)
     k.grid(lambda u, v: V3(cos(tau * u) * (r := 2.35 * min(1, .55 + v * 2.2) * (1 - .62 * max(0, v - .55) ** 1.5 * 2) * (1 + (.055 if (round(u * nu) + round(v * nv)) % 2 else -.055 if q == 1 else 0))), v * l, sin(tau * u) * r), nu, nv, slot, lambda u, v: 1.06 if int(u * nu + v * nv) % 2 else .94, wrap=True, poles=(False, True))
     if husk:
         for j in range(k.n(4, 3, 2)): a = tau * j / k.n(4, 3, 2) + i; d = V3(cos(a), 0, sin(a)); k.leaf([d * .8 + V3(0, -2.2, 0), d * 3.0 + V3(0, 3.5, 0), d * 3.5 + V3(0, 8, 0), d * (6 + j % 2) + V3(0, 11.5, 0)], 4.4, "husk" if j % 2 else "leaf2", n=k.n(4, 2, 1), fold=-.3)
@@ -417,7 +419,7 @@ def corncob(q, i=0, l=17, husk=True, slot="corn"):
 @thing("mais", "front", up=1)
 def mais(q):
     k = crate(Kit(q), 37, 26, 13)
-    for i in range(k.n(6, 5, 4)): x = -13.5 + 27 * i / k.n(5, 4, 3); k.put(corncob(q, i), (x, 12.6 + (i % 2) * 1.8, -8.0 if i % 2 else 8.0), rot(82 if i % 2 else -82, 6 * (i % 3 - 1), 0), 1.06)
+    for i in range(k.n(5, 5, 4)): x = -13.0 + 26 * i / k.n(4, 4, 3); k.put(corncob(q, i), (x, 12.6 + (i % 2) * 1.8, -8.0 if i % 2 else 8.0), rot(82 if i % 2 else -82, 6 * (i % 3 - 1), 0), 1.06)
     return k
 def pumpkin(q, r=15, seed=0, stem=True):
     k = Kit(q); ribs = 9 if q < 3 else 7; nu = ribs * 3 if q == 1 else ribs if q == 3 else 14; f = noise(seed, .025)
@@ -430,11 +432,11 @@ def pumpkin(q, r=15, seed=0, stem=True):
 @thing("kuerbis", "narrow", up=1)
 def kuerbis(q): k = pumpkin(q); k.hand, k.hand2 = V3(-7.2, 1.6, -3), V3(7.2, 1.6, -3); return k
 def mushroom(q, i=0):
-    k = Kit(q); n = k.n(9, 6, 4); s = 1 - .22 * (i % 3 == 1)
+    k = Kit(q); n = k.n(8, 6, 4); s = 1 - .22 * (i % 3 == 1)
     k.lathe([(1.0, -4.2, "gill"), (1.7, -3.0, "gill"), (1.25, -.6, "gill"), (1.2, .2, "gill"), (3.5, -.3, "gill", .85), (3.9, .5, "cap"), (3.3, 2.1, "cap"), (1.7, 3.1, "cap", 1.08), (0, 3.4, "cap", 1.12)] if q == 1 else [(1.5, -3.5, "gill"), (1.2, 0, "gill"), (3.8, 0, "gill"), (3.2, 2.1, "cap"), (0, 3.4, "cap")] if q == 2 else [(1.5, -3, "gill"), (3.8, 0, "cap"), (0, 3.2, "cap")], n, "gill"); k.v = [p * s for p in k.v]; return k
 @thing("pilz", "side", up=1)
 def pilz(q):
-    k = basket(Kit(q), 13, 10.5, 22); k = many(k, mushroom, dome(k.n(9, 7, 5), 9.0, 11.2, 4.2, 6), 42)
+    k = basket(Kit(q), 13, 10.5, 22); k = many(k, mushroom, dome(k.n(8, 7, 5), 8.8, 11.2, 4.2, 6), 42, (1.0, 1.15))
     for j in range(k.n(4, 2, 0)): small_leaf(k, V3(9.5 * cos(j * 1.6), 10.8, 9.5 * sin(j * 1.6)), j * 1.6, 7.5, 3.0, "leaf3" if j % 2 else "leaf", 1.6)
     return k
 def berry(q, i=0):
@@ -450,11 +452,11 @@ def beere(q):
 def strawberry(q, i=0, r=2.7):
     k = Kit(q); k.grid(lambda u, v: V3(cos(tau * u) * (w := r * (sin(pi * min(1, v * .93)) ** .7 * (.42 + .62 * v) if v > 0 else 0)), r * 1.25 * (2 * v - 1), sin(tau * u) * w), k.n(7, 5, 4), k.n(5, 3, 3), "straw1", wrap=True, poles=(True, True))
     if q == 1:
-        for j in range(7): v = .34 + .15 * (j % 3); a = j * 2.4; w = r * (sin(pi * v * .93) ** .7 * (.42 + .62 * v)) * 1.03; d = V3(cos(a), 0, sin(a)); c = d * w + V3(0, r * 1.25 * (2 * v - 1), 0); s = V3(-d[2], 0, d[0]) * .16; i_ = [k.vert(c + x, "root") for x in (V3(0, .34, 0), s, V3(0, -.3, 0), -s)]; k.face(i_, "seed")
+        for j in range(5): v = .34 + .15 * (j % 3); a = j * 2.4; w = r * (sin(pi * v * .93) ** .7 * (.42 + .62 * v)) * 1.03; d = V3(cos(a), 0, sin(a)); c = d * w + V3(0, r * 1.25 * (2 * v - 1), 0); s = V3(-d[2], 0, d[0]) * .16; i_ = [k.vert(c + x, "root") for x in (V3(0, .34, 0), s, V3(0, -.3, 0), -s)]; k.face(i_, "seed")
     for j in range(k.n(5, 3, 0)): a = tau * j / k.n(5, 3) + .3; d = V3(cos(a), 0, sin(a)); k.leaf([(0, r * 1.12, 0), d * r * .7 + V3(0, r * 1.36, 0), d * r * 1.15 + V3(0, r * .95, 0)], r * .62, "leaf", n=k.n(2, 1), fold=.4)
     return k
 @thing("erdbeere", "side", up=1)
-def erdbeere(q): k = chip(Kit(q)); return many(k, strawberry, dome(k.n(15, 9, 6), 10, 8.8, 3.8, 8), 75, (1.0, 1.25))
+def erdbeere(q): k = chip(Kit(q)); return many(k, strawberry, dome(k.n(13, 9, 6), 9.8, 8.8, 3.8, 8), 70, (1.1, 1.3))
 def egg(q, i=0): k = Kit(q); return k.ball((2.45, 3.2, 2.45), k.n(8, 5, 4), k.n(6, 4, 3), "egg2" if i % 3 == 2 else "egg", wob=lambda d: 1 - .07 * d[1])
 def straw_nest(k, r, y, n=26, seed=1, slot="hay"):
     """Loose straw: thin blades lying round the rim and sticking out."""
@@ -508,9 +510,224 @@ def sonnenblume(q):
     for j, (y, a, l) in enumerate(((9, 2.6, 11), (12, .4, 12), (6, -1.4, 10))[:k.n(3, 2, 1)]): small_leaf(k, (0, y, 0), a, l, 7.5, "leaf" if j else "leaf3", 2.5)
     k.rod([(0, -3.6, 0), (0, 3.6, 0)], 1.75, k.n(8, 5, 4), "linen", caps=(True, True)); k.hand = V3(0, 0, 0); return k
 
+# ========================= ON THE TABLE: plates, boards, bowls, glasses =========================
+def rrect(w, d, r, m=4):
+    """Outline of a board with round corners, (x, z)."""
+    return [(sx * (w / 2 - r) + r * cos(a + j * pi / 2 / m), sz * (d / 2 - r) + r * sin(a + j * pi / 2 / m)) for sx, sz, a in ((1, 1, 0), (-1, 1, pi / 2), (-1, -1, pi), (1, -1, 3 * pi / 2)) for j in range(m + 1)]
+def patch(k, pts, slot, tone=1.0, at=(0, 0, 0), R=None):
+    """A flat piece of colour from outline points (x, y), facing +z before the turn (no dents in the outline)."""
+    R = np.eye(3) if R is None else R; at = np.array(at, float); k.face([k.vert(at + R @ V3(x, y, 0), "root") for x, y in pts], slot, tone); return k
+disc = lambda r, n, a0=0.0, sq=1.0: [(r * cos(tau * i / n + a0), r * sq * sin(tau * i / n + a0)) for i in range(n)]
+def plate(k, r=13, slot="china", band="china2", n=20):
+    """Food stands at y = 1."""
+    n = k.n(n, 9, 7); k.lathe([(r * .55, 0), (r * .66, .5), (r, 1.9), (r * .995, 2.25), (r * .90, 1.9, band), (r * .66, 1.05, slot), (0, .95)] if k.q == 1 else [(r * .55, 0), (r, 2.1), (r * .66, 1.0), (0, .95)], n, slot); k.hand = V3(0, 0, -1.5); return k
+def bowl(k, r=8.5, h=7, slot="china", band="china2", fill="soupV", n=18, lev=.76):
+    """Contents lie at y = h * lev."""
+    n = k.n(n, 9, 7); k.lathe([(0, 0), (r * .46, 0), (r * .48, .7), (r * .80, h * .42), (r * .97, h * .86), (r, h, band), (r * .94, h, band), (r * .88, h * lev, slot), (0, h * lev, fill)] if k.q == 1 else [(r * .46, 0), (r * .80, h * .42), (r, h, slot), (r * .9, h * lev, slot), (0, h * lev, fill)], n, slot); k.hand = V3(0, 0, 0); return k
+def board(k, w=32, d=19, slot="wood", handle=False):
+    """Things stand at y = 1.7."""
+    k.shape(rrect(w, d, 3.2, k.n(4, 2, 1)), 1.7, slot, bev=.35 if k.q == 1 else 0)
+    if handle: k.shape(rrect(9, 6, 2.6, k.n(3, 1, 1)), 1.6, slot, at=(w / 2 + 3.6, 0, 0))
+    k.tex("box", 0, only=(slot,)); k.hand, k.hand2 = V3(-10.4, 0, -5), V3(10.4, 0, -5); return k
+def lie(d, y=0.0): return rot(-90, math.degrees(math.atan2(d[0], d[2])) if not isinstance(d, (int, float)) else d)      # turns a flat piece so that it lies with its face up
+
+# ========================= BAKERY =========================
+def loaf(q, l=26, w=12, h=9.5, slot="crust", under="crust2", seed=1, amp=.03, slashes=3, cut_="crumb", nu=14, nv=8):
+    """A loaf along x with slashes over its back; it lies on y = 0."""
+    k = Kit(q); f = noise(seed, amp)
+    def P(u, v, g=1.0): a = -pi / 2 + tau * u; b = pi * v; e = sin(b) ** .62; d = V3(-cos(b), sin(a) * e, cos(a) * e); y = d[1] * (h * .56 if d[1] > 0 else h * .38); return V3(d[0] * l / 2, y * g + h * .38, d[2] * w / 2 * (1 - .06 * d[1]) * (g if d[1] > .2 else 1)) * V3(f(d), 1, f(d))
+    k.grid(P, k.n(nu, 8, 6), k.n(nv, 5, 4), lambda u, v: under if abs(u - .5) > .33 else slot, wrap=True, poles=(True, True))
+    if q < 3:
+        for i in range(slashes): c = (i + 1) / (slashes + 1); k.leaf([P(.5 + .115 * (1 - 2 * t), c + .055 * (2 * t - 1), 1.02) for t in [x / 6 for x in range(7)]], l * .095, cut_, 1.0, n=k.n(5, 2), fold=.10)
+    return k.tex("box", 0)
+def slice_(q, w=11, h=9, t=1.5, crust="crust", crumb="crumb"):
+    """A slice of bread standing on its edge, faces towards +-z."""
+    k = Kit(q); n = k.n(10, 6, 5); O = [(-w * .40, 0), (w * .40, 0)] + [(w / 2 * cos(a) * (1.02 if 0 < i < n else .96), h * .36 + h * .64 * sin(a) ** .75) for i, a in enumerate([pi * j / n for j in range(n + 1)])]; k.shape([(x, -y) for x, y in O], t, crumb, side=crust, R=rot(90)); k.v = [p + V3(0, 0, -t / 2) for p in k.v]; return k
+def bag(k, w=17, d=12, h=23, slot="kraft", seed=2):
+    """A paper bag, open at the top, a little crumpled. Contents stick out at about y = h."""
+    f = noise(seed, .03, 1.6); n = k.n(20, 8, 6); sq = lambda a, r, y: (abs(cos(a)) ** 7 + abs(sin(a)) ** 7) ** (-1 / 7) * f(V3(cos(a) * 1.4, y / 9, sin(a) * 1.4)); z = lambda a, r, y: sq(a, r, y); o = (1, d / w); r = w / 2
+    k.lathe([(0, 0), (r, 0), (r * 1.02, h * .3), (r * .97, h * .55), (r * 1.03, h * .8), (r * 1.06, h), (r * 1.0, h), (r * .95, h * .75, "kraft2"), (0, h * .7, "kraft2")] if k.q == 1 else [(r, 0), (r * 1.0, h * .5), (r * 1.05, h), (0, h * .8, "kraft2")], n, slot, sq=o, wob=z)
+    if k.q == 1: # the edge is cut in little teeth
+        top = max(p[1] for p in k.v); i_ = [i for i, p in enumerate(k.v) if p[1] > top - 1e-6]; [k.v.__setitem__(i, k.v[i] + V3(0, .7 * (-1) ** (j % n), 0)) for j, i in enumerate(i_)]
+    k.hand, k.hand2 = V3(-7.2, 0, -2), V3(7.2, 0, -2); return k
+@thing("brot", "narrow", up=1)
+def brot(q): k = bag(Kit(q)); k.put(loaf(q, 27, 12.5, 11, "crust", "crust2", 4, .03, 3), (-1, 13, -4.2), rot(0, 0, 76)); return k.put(Kit(q).leaf([(0, 0, 0), (0, 4, 0), (0, 8, 0)], 4.6, "wheat", n=k.n(4, 1, 1), up=V3(0, 0, 1), fold=0), (0, 6.5, 6.6)) if q < 3 else k
+def roll(q, i=0): k = loaf(q, 10.5, 7.6, 7.2, "crust2" if i % 3 == 1 else "baked", "crust2", i, .03, 0, nu=9, nv=5); return k.leaf([(-3.8, 6.55, 0), (-1.8, 6.95, .2), (1.8, 6.95, -.2), (3.8, 6.55, 0)], 2.1, "crumb", n=k.n(4, 2, 1), fold=.05) if q < 3 else k
+def napkin_basket(k, r=13, h=6.5):
+    """A low bread basket with a checked cloth hanging over its rim. Contents lie at about y = h."""
+    basket(k, r, h, 1); n = len(k.f); k.f, k.a, k.u = [[x[j] for j in range(n) if k.v[k.f[j][0]][1] <= h + 1.7] for x in (k.f, k.a, k.u)]      # (no handle)
+    m = k.n(20, 12, 8); c = lambda u, v: "napkin" if (int(u * m) + int(v * k.n(5, 2, 2))) % 2 else "napkin2"
+    k.grid(lambda u, v: V3(cos(tau * u) * (R := r * (.55 + .56 * v + (.16 * max(0, v - .7) * abs(cos(tau * u * 2)) ** 3 * 4))), h * .5 + (h * .68) * sin(min(1, v / .72) * pi / 2) - max(0, v - .72) * (9 + 11 * abs(cos(tau * u * 2)) ** 4) + (.5 * sin(tau * u * 7) * v if q_(k) else 0), sin(tau * u) * R), m, k.n(5, 2, 2), c, wrap=True).tex("cyl", 1); k.lathe([(r * .7, h * .62), (0, h * .55)], k.n(10, 6, 5), "napkin2"); k.hand, k.hand2 = V3(-7.2, 0, -2), V3(7.2, 0, -2); return k
+q_ = lambda k: k.q == 1
+@thing("broetchen", "narrow", up=1)
+def broetchen(q): k = napkin_basket(Kit(q)); return many(k, roll, dome(k.n(7, 6, 5), 8.2, 6.2, 4.6, 2, .06), 14, (.98, 1.1))
+def pretzel(q, i=0, k_=1.0, salt=True):
+    """Upright, 16 cm wide, its belly at the bottom; it stands at y = 0."""
+    k = Kit(q); P = [(3.6, -4.0, 1.1), (2.0, -2.3, 1.2), (.5, -.5, .8), (-.6, 1.1, -.3), (-3.4, 3.7, 0), (-6.6, 2.6, 0), (-7.3, -1.2, 0), (-4.4, -4.9, 0), (0, -6.0, 0), (4.4, -4.9, 0), (7.3, -1.2, 0), (6.6, 2.6, 0), (3.4, 3.7, 0), (.6, 1.1, .3), (-.5, -.5, -.8 + .2), (-2.0, -2.3, 1.0), (-3.6, -4.0, 1.1)]
+    k.rod(P, lambda t: .72 + .92 * sin(pi * t) ** 2.4, k.n(6, 4, 3), "bretz", n=k.n(27, 15, 11)); q < 3 and k.leaf([(-3.4, -5.6, 1.75), (0, -6.4, 2.0), (3.4, -5.6, 1.75)], 1.5, "crumb", n=k.n(4, 2), fold=0, up=V3(0, 0, 1))
+    if q == 1 and salt: R = random.Random(i); C = spline([V3(*p) for p in P], 60); [k.ball(.30, 4, 2, "icing", at=C[j] + V3(R.uniform(-.4, .4), R.uniform(-.3, .3), .75 + .92 * sin(pi * j / 59) ** 2.4)) for j in range(9 + i % 2, 52, 5)]
+    k.v = [p + V3(0, 7.6, 0) for p in k.v]; return k
+@thing("brezel", "narrow", up=1)
+def brezel(q):
+    k = napkin_basket(Kit(q), 12.5, 6)
+    for i, (x, z, a, b, c) in enumerate(((-2.6, 4.4, -16, 4, 6), (3.4, -.2, -10, -10, -9), (-3.2, -4.6, -6, 10, 7))[:3 if q < 3 else 2]): k.put(pretzel(q, i), (x, 4.2, z), rot(a, b, c), 1.1)
+    return k
+@thing("hefezopf", "front", up=1)
+def hefezopf(q):
+    k = board(Kit(q), 36, 17); m = k.n(19, 11, 8)
+    for s_n in range(3): k.rod([(lambda t, w: V3(-15.5 + 31 * t, 4.6 + 1.9 * w * cos(2 * (tau * 2.6 * t + s_n * tau / 3) * 1.0 + 1), 4.3 * w * sin(tau * 2.6 * t + s_n * tau / 3)))(t, .25 + .75 * sin(pi * min(1, max(0, t * .94 + .03))) ** .6) for t in [x / 24 for x in range(25)]], lambda t: 1.0 + 2.1 * sin(pi * t) ** .6, k.n(7, 5, 4), "baked", n=m, tone=1 - .05 * s_n)
+    if q == 1: R = random.Random(2); [k.ball(.42, 4, 2, "icing", at=(R.uniform(-12, 12), 9.1 - abs(z) * .32, z)) for z in [R.uniform(-3.2, 3.2) for _ in range(14)]]
+    return k
+def cut_loaf(q, crust, crumb, seeds=None, h=10, w=13, l=21, seed=3, slashes=2, amp=.03, sl="crumb"):
+    """A loaf on a board, its end cut off, slices in front of it."""
+    k = board(Kit(q), 35, 19, handle=False); b = loaf(q, l * 1.25, w, h, crust, crust, seed, amp, slashes, sl); x0 = l * .33; b.v = [V3(min(p[0], x0), p[1], p[2]) for p in b.v]; k.put(b, (-4.4, 1.7, -1.2))
+    c = slice_(q, w * .96, h * .93, 1.4, crust, crumb); k.put(c, (-4.4 + x0 + .3, 1.6, -1.2), rot(0, 90)); k.put(slice_(q, w * .9, h * .86, 1.4, crust, crumb), (9.6, 1.9, .4), rot(-62, 96)); q < 3 and k.put(slice_(q, w * .88, h * .84, 1.4, crust, crumb), (13.0, 2.0, -.2), rot(-72, 84))
+    if seeds and q == 1:
+        R = random.Random(seed); T = b.bvh()
+        for i in range(30): x, z = R.uniform(-l * .5, x0 - 1.5), R.uniform(-w * .40, w * .40); hit = T.ray_cast(Vector((x, 40, z)), Vector((0, -1, 0))); hit[0] is not None and k.leaf([V3(-.62, 0, 0), V3(0, .22, 0), V3(.62, 0, 0)], .62, seeds[i % len(seeds)], n=2, fold=-.5) and [k.v.__setitem__(j, V3(-4.4, 1.7, -1.2) + np.array(hit[0]) + V3(0, .12, 0) + dirs(np.array(hit[1]) + V3(1e-4, 0, 0)) @ rot(0, i * 67) @ k.v[j]) for j in range(len(k.v) - 5, len(k.v))]
+    return k
+@thing("kuerbisbrot", "front", up=1)
+def kuerbisbrot(q): return cut_loaf(q, "sponge3", "crumbO", ("seedG",), 11, 14.5, 20, 3, 0)
+@thing("sonnenblumenbrot", "front", up=1)
+def sonnenblumenbrot(q): return cut_loaf(q, "crust3", "ryecrumb", ("seed", "seedB"), 10, 12.5, 22, 5, 0)
+def tin_loaf(q, crust, crumb, top, n=3, l=17):
+    """A loaf from a tin: straight sides, a round back, slices leaning in front of it."""
+    k = board(Kit(q), 35, 19); w, h = 10.5, 8.6
+    def O(u, g=1.0): a = u * 4; x = (-w / 2, w / 2 * (2 * (a - 1) - 1) if 1 < a < 3 else 0, w / 2)[0 if a <= 1 else 1 if a < 3 else 2]; y = h * .78 * (a if a <= 1 else 1 if a < 3 else 4 - a) + (h * .25 * sin(pi * (a - 1) / 2) ** .7 if 1 < a < 3 else 0); return V3(0, y * g, x * (1 + .06 * min(1, y / h)))
+    k.grid(lambda u, v: O(u) + V3(-15 + l * v, 1.7, -.8), k.n(12, 6, 5), k.n(3, 1, 1), lambda u, v: top if .25 < u < .75 else crust).tex("box", 0); N = k.n(12, 6, 5)
+    def piece(t): c = Kit(q); pts = [O(i / N) for i in range(N + 1)]; c.shape([(p[2], -p[1]) for p in pts], t, crumb, side=crust, R=rot(90)); return c
+    k.put(piece(.3), (-15 + l, 1.7, -.8), rot(0, 90)); k.put(piece(.3), (-15 - .3, 1.7, -.8), rot(0, 90))
+    for i in range(k.n(n, 2, 1)): k.put(piece(1.5), (5.6 + i * 3.5, 1.75 + .1 * i, -.8 + .5 * i), rot(0, 90 + 5 * i) @ rot(38 + 15 * i))
+    return k
+@thing("maisbrot", "front", up=1)
+def maisbrot(q):
+    k = tin_loaf(q, "cheddar", "vanilla", "baked"); R = random.Random(1)
+    if q == 1: [k.ball(.55, 5, 3, "corn", at=(R.uniform(-14, 1), 10.2 - abs(z) * .30, -.8 + z)) for z in [R.uniform(-3, 3) for _ in range(9)]]
+    return k
+@thing("vollkornbrot", "front", up=1)
+def vollkornbrot(q):
+    k = tin_loaf(q, "rye", "ryecrumb", "crust3", l=16); R = random.Random(4)
+    if q < 3: [k.leaf([V3(x - .7, 10.5 - abs(z) * .30, z - .8), V3(x, 10.75 - abs(z) * .30, z - .8), V3(x + .7, 10.5 - abs(z) * .30, z - .8)], .9, "oat", n=2, fold=-.2) for x, z in [(R.uniform(-14, 0), R.uniform(-3.6, 3.6)) for _ in range(k.n(26, 6))]]
+    return k
+@thing("holzofenbrot", "front", up=1)
+def holzofenbrot(q):
+    k = board(Kit(q), 33, 24); k.shape([(12.5 * cos(tau * i / 12), 10.2 * sin(tau * i / 12)) for i in range(12)], .1, "wood", at=(0, 1.65, 0)); f = noise(6, .03); r = 11.8; H = 10.5
+    top = lambda x, z, g=1.0: V3(x, 1.7 + H * .30 + H * .72 * math.sqrt(max(0, 1 - (x * x + z * z) / (r * r * 1.0))) ** .9 * g, z)
+    k.grid(lambda u, v: (d := V3(sin(pi * v) * cos(tau * u), -cos(pi * v), sin(pi * v) * sin(tau * u))) * V3(r, H * .72 if d[1] > 0 else H * .30, r) * (f(d) if d[1] < .8 else 1) + V3(0, 1.7 + H * .30, 0), k.n(18, 9, 7), k.n(9, 5, 4), lambda u, v: "crust3" if v > .32 else "rye", wrap=True, poles=(True, True)).tex("box", 0)
+    if q < 3: # a cross cut into the crust, dusted with flour, and the rings of the proving basket
+        for a in (0, 90): c, s_n = cos(math.radians(a + 20)), sin(math.radians(a + 20)); k.leaf([top(c * t, s_n * t, 1.02) + V3(0, .25, 0) for t in [-8.6 + 17.2 * x / 8 for x in range(9)]], 2.0, "crumb", n=k.n(8, 4), fold=0)
+        for rr in (8.2, 10.2)[:k.n(2, 1)]: [k.line([top(rr * cos(a), rr * sin(a), 1.015) + V3(0, .18, 0) for a in [b + .36 + 1.0 * x / 4 for x in range(5)]], .75, "flour", up=V3(0, 1, 0)) for b in [math.radians(20) + pi / 2 * j for j in range(4)]]
+    return k
+def cookie(q, i=0):
+    k = Kit(q); R = random.Random(i); k.lathe([(3.5, 0), (3.9, .5), (3.2, 1.15), (0, 1.35)] if q < 3 else [(3.8, .2), (0, 1.3)], k.n(9, 6, 5), "baked", tone=1 - .07 * (i % 3), wob=lambda a, r, y: 1 + .05 * sin(a * 3 + i) + .03 * sin(a * 7))
+    if q == 1: [k.leaf([V3(x - .6, 1.32, z), V3(x, 1.55, z), V3(x + .6, 1.32, z)], .8, "oat" if j % 3 else "choc", n=2, fold=-.2) for j, (x, z) in enumerate([(2.4 * R.random() ** .5 * cos(a), 2.4 * R.random() ** .5 * sin(a)) for a in [j * 1.3 for j in range(5)]])]
+    return k
+@thing("haferkekse", "flat", up=1)
+def haferkekse(q):
+    k = plate(Kit(q), 13, "china", "mint")
+    for i, (x, y, z, a) in enumerate([(5.8 * cos(j * tau / 6), 1.5, 5.8 * sin(j * tau / 6), 14) for j in range(6)] + [(4.2 * cos(j * tau / 4 + .5), 3.1, 4.2 * sin(j * tau / 4 + .5), 10) for j in range(4)] + [(-.6, 5.4, .3, 24)]): q > 2 and i % 2 or k.put(cookie(q, i), (x, y, z), rot(a * sin(i * 2.0), i * 50, a * cos(i * 2.0)), 1.05)
+    return k
+@thing("fladenbrot", "front", up=1)
+def fladenbrot(q):
+    k = board(Kit(q), 32, 25, "wood2"); f = noise(3, .03); r = 12.2; m = k.n(20, 10, 7); hgt = lambda x, z: 4.1 + (.50 * (abs(sin(x * 1.05 + .5)) + abs(sin(z * 1.05))) if q == 1 else 0) - 1.7 * min(1, (x * x + z * z) / r ** 2) ** 4
+    k.grid(lambda u, v: (lambda R: V3(cos(tau * u) * R, (1.7 if v < .01 else 2.7 if v < .2 else hgt(cos(tau * u) * R, sin(tau * u) * R)), sin(tau * u) * R))((r * .95 if v < .01 else r if v < .2 else r * .93 * (1 - v) / .8 if q < 2 else r * (1 - v)) * f(V3(cos(tau * u), 0, sin(tau * u)))), m, k.n(6, 3, 3), lambda u, v: "crust2" if v < .3 else "baked", lambda u, v: 1 + .08 * ((int(u * m) + int(v * 6)) % 2), wrap=True, poles=(False, True)).tex("box", 0)
+    if q == 1: R = random.Random(5); [k.leaf([V3(x - .45, hgt(x, z) + .12, z), V3(x, hgt(x, z) + .3, z), V3(x + .45, hgt(x, z) + .12, z)], .55, "seedB" if i % 3 == 0 else "seed", n=1, tip=.8, fold=0) for i, (x, z) in enumerate([(10 * R.random() ** .5 * cos(a), 10 * R.random() ** .5 * sin(a)) for a in [j * 2.4 for j in range(44)]])]
+    return k
+
+# ---- cakes: a plate, layers, one piece already gone so that the inside shows
+def cake(k, layers, side, top, r=12.5, h=7.5, gap=(48, 104), rim=None, pl=("china", "china2"), y0=1.0):
+    """layers: [(colour, share of the height)] from the bottom; -> height of the top"""
+    plate(k, r + 3.6, *pl); k.hand, k.hand2 = V3(-10.4, 0, -4), V3(10.4, 0, -4); n = k.n(22, 10, 8); g0, g1 = gap; prof = [(r * .98, y0), (r, y0 + h * .5), (r, y0 + h * .92), (r * .96, y0 + h, rim or side), (0, y0 + h, top)] if k.q == 1 else [(r, y0), (r, y0 + h), (0, y0 + h, top)]
+    k.lathe(prof, n, side, arc=(g1, g0 + 360)); T = sum(t for _, t in layers)
+    for a in gap:
+        c, s_n, y = cos(math.radians(a)), sin(math.radians(a)), y0
+        for slot, t in layers: y1 = y + h * t / T; k.face([k.vert(V3(c * x, yy, s_n * x), "root") for x, yy in ((0, y), (r * .985, y), (r * .985, y1), (0, y1))], slot); y = y1
+    return y0 + h
+def ring(n, r, gap=(48, 104), full=False):
+    """n places round a cake, leaving out the gap -> [(x, z, angle)]"""
+    g0, g1 = (0, 0) if full else gap; return [(r * cos(a), r * sin(a), a) for a in [math.radians(g1 + (360 - g1 + g0) * (i + .5) / n) for i in range(n)]]
+def rosette(q, slot="cream", s_=1.0): return Kit(q).lathe([(1.7 * s_, 0), (1.45 * s_, .9 * s_), (.7 * s_, 1.6 * s_), (0, 2.2 * s_)] if q == 1 else [(1.7 * s_, 0), (0, 2 * s_)], 6 if q == 1 else 4, slot, wob=lambda a, r, y: 1 + .14 * cos(a * 6 + y * 3))
+def half_berry(q, r=2.1): k = Kit(q); k.grid(lambda u, v: V3(cos(tau * u) * (w := r * cos(pi / 2 * v) ** .6 * (1 - .12 * v)), r * 1.5 * v, sin(tau * u) * w), k.n(6, 5, 4), k.n(3, 1, 1), "straw1", lambda u, v: 1.05 - .1 * v, wrap=True, poles=(False, True)); return k
+@thing("karottenkuchen", "front", up=1)
+def karottenkuchen(q):
+    k = Kit(q); y = cake(k, [("sponge3", 3), ("icing", .8), ("sponge3", 3), ("icing", 1)], "icing", "icing", pl=("china", "leaf2")); R = random.Random(3)
+    for x, z, a in ring(k.n(10, 6, 4), 8.6): c = Kit(q).lathe([(0, 4.6), (.9, 1.2), (1.0, .2), (0, 0)], k.n(6, 4, 3), "carrot"); q < 3 and [c.leaf([(0, .1, 0), (b * .7, -1.2, .3), (b * 1.5, -2.3, .2)], 1.0, "leaf", n=k.n(2, 1), up=V3(0, 0, 1)) for b in (-1, 0, 1)[:k.n(3, 1)]]; k.put(c, (x, y + .7, z), dirs((-cos(a), 0, -sin(a))), 1.12)
+    if q == 1: [k.leaf([V3(12.5 * cos(a), h - .4, 12.5 * sin(a)), V3(12.8 * cos(a), h, 12.8 * sin(a)), V3(12.5 * cos(a), h + .5, 12.5 * sin(a))], .9, "baked2" if i % 2 else "sponge", n=2, up=V3(cos(a), 0, sin(a))) for i, (a, h) in enumerate([(math.radians(R.uniform(108, 404)), R.uniform(1.6, 3.8)) for _ in range(34)])]
+    return k
+@thing("erdbeerkuchen", "front", up=1)
+def erdbeerkuchen(q):
+    k = Kit(q); y = cake(k, [("sponge", 3), ("cream", 1.6), ("sponge", 1.6), ("jam", .5)], "sponge", "jam", h=5.6, rim="cream", pl=("china", "pink"))
+    for n, r in ((k.n(13, 8, 5), 10.4), (k.n(8, 4, 3), 6.4), (k.n(4, 0, 0), 2.6)): [k.put(half_berry(q), (x, y - .1, z), rot(8 * sin(a * 3), i * 50, 0), 1.18 if r > 9 else 1.26) for i, (x, z, a) in enumerate(ring(n, r))]
+    if q == 1: [k.put(rosette(1, s_=.6), (x, y - .1, z), rot(0, i * 30)) for i, (x, z, a) in enumerate(ring(12, 12.0))]
+    return k
+@thing("kaesekuchen", "front", up=1)
+def kaesekuchen(q):
+    k = Kit(q); y = cake(k, [("baked2", 1), ("cheese", 6)], "baked", "vanilla", h=7, rim="baked2", pl=("china", "lemon"))
+    if q < 3: # the top: browned in the middle, a few cracks
+        n = k.n(20, 9); f = noise(4, .10); k.lathe([(9.8, y + .04), (0, y + .30)], n, "cheddar", arc=(104, 408), wob=lambda a, r, yy: f(V3(cos(a), 0, sin(a)))); k.lathe([(7.0, y + .16), (0, y + .5)], n, "baked", arc=(104, 408), wob=lambda a, r, yy: f(V3(cos(a) * 1.3, 1, sin(a))))
+    if q == 1: [k.put(half_berry(1, 1.5), (x, y, z), rot(0, i * 40)) for i, (x, z, a) in enumerate(ring(3, 2.6))]; [k.leaf([(x, y + .3, z), (x + 1.6, y + 1.5, z + .4), (x + 3.2, y + 1.1, z + .2)], 1.8, "leaf2", n=3) for x, z in ((-.5, -1), (-2, 1))]
+    return k
+@thing("apfelkuchen", "front", up=1)
+def apfelkuchen(q):
+    k = Kit(q); y = cake(k, [("baked", 1), ("applef", 4), ("baked", .7)], "baked", "applef", h=5.4, pl=("china", "red")); hid = lambda x, z: math.hypot(x, z) < .4 or 46 < math.degrees(math.atan2(z, x)) < 106
+    for a in (30, 120): # the lattice
+        for j in range(k.n(5, 4, 3)):
+            o = -8.8 + 17.6 * j / k.n(4, 3, 2); L = math.sqrt(max(1, 11.4 ** 2 - o * o)); m = k.n(12, 6, 4); P = [rot(0, a) @ V3(-L + 2 * L * i / m, y + .25 + (.22 if (i + j + a // 30) % 2 else 0), o) for i in range(m + 1)]; run = []
+            for p in P + [None]:
+                if p is not None and not hid(p[0], p[2]): run.append(p); continue
+                if len(run) > 1: k.rod(run, 1.0, k.n(4, 3, 3), "baked", 1.05, flat=.55, caps=(False, False))
+                run = []
+    k.rod([V3(11.9 * cos(a), y + .15, 11.9 * sin(a)) for a in [math.radians(104 + 304 * i / k.n(26, 11, 8)) for i in range(k.n(27, 12, 9))]], lambda t: 1.15 + (.18 * (round(t * 26) % 2) if q == 1 else 0), k.n(5, 3, 3), "baked2"); return k
+@thing("beerenkuchen", "front", up=1)
+def beerenkuchen(q):
+    k = Kit(q); y = cake(k, [("baked", 1.2), ("cream", 2), ("redcab", 2)], "baked", "jam", h=5.2, pl=("china", "berry2")); k.lathe([(12.6, 1), (13.2, y + .8), (12.4, y + 1.1), (11.6, y)], k.n(24, 10, 8), "baked", arc=(104, 408), wob=lambda a, r, yy: 1 + .02 * cos(a * 16))
+    R = random.Random(2); i = 0
+    for n, r in ((k.n(17, 9, 6), 10.0), (k.n(11, 5, 4), 6.6), (k.n(6, 3, 0), 3.4)):
+        for x, z, a in ring(n, r): i += 1; k.ball(1.65 if i % 3 else 1.9, k.n(6, 4, 4), k.n(3, 2, 2), ("berry", "cherry", "berry3", "straw1", "berry2")[i * 7 % 5], at=(x, y + .8 + R.uniform(-.2, .4), z))
+    if q < 3: [small_leaf(k, (x, y + 1.6, z), a, 4.5, 2.4, "leaf2") for x, z, a in ((1.0, -1.5, 5.2), (-1.5, .5, 2.6), (0, -8, 4))[:k.n(3, 1)]]
+    return k
+@thing("kirschtorte", "front", up=1)
+def kirschtorte(q):
+    k = Kit(q); y = cake(k, [("sponge2", 2), ("cream", 1.2), ("jam", .8), ("sponge2", 2), ("cream", 1.4), ("sponge2", 1.6), ("cream", .6)], "icing", "icing", h=9); R = random.Random(7)
+    for i, (x, z, a) in enumerate(ring(k.n(9, 6, 4), 9.8)): k.put(rosette(q, s_=1.12), (x, y - .1, z), rot(0, i * 25)); k.ball(1.35, k.n(6, 4, 4), k.n(4, 3, 2), "cherry", at=(x, y + 2.5, z))
+    if q < 3: # chocolate shavings
+        for i in range(k.n(40, 10)):
+            a = math.radians(R.uniform(108, 404)); side = i % 2; p = V3(12.55 * cos(a), R.uniform(1.5, 5.0), 12.55 * sin(a)) if side else V3(5.6 * R.random() ** .5 * cos(a), y + .25 + .5 * R.random(), 5.6 * R.random() ** .5 * sin(a)); d = V3(-sin(a) * .5, R.uniform(-1, 1), cos(a) * .5) if side else V3(cos(i * 2.0), .15, sin(i * 2.0)); k.line([p - d * 1.0, p + (V3(cos(a), 0, sin(a)) if side else V3(0, 1, 0)) * .35, p + d * 1.0], 1.0, "choc", R.uniform(.85, 1.15), up=V3(cos(a), 0, sin(a)) if side else V3(0, 1, 0))
+    return k
+@thing("eistorte", "front", up=1)
+def eistorte(q):
+    k = Kit(q); y = cake(k, [("choc", .7), ("pink", 2.2), ("vanilla", 2.2), ("mint", 2.2), ("icing", .5)], "vanilla", "icing", h=9, pl=("china", "pink")); y0 = 1.0
+    r = 12.56; k.lathe([(r, y0), (r, y0 + .8, "choc"), (r, y0 + 3.4, "pink"), (r, y0 + 6.0, "vanilla"), (r, y0 + 8.4, "mint")], k.n(22, 10, 8), "choc", arc=(104, 408)); k.f, k.a, k.u = [[x[j] for j in range(len(k.f)) if not (k.a[j][0] == "vanilla" and all(abs(math.hypot(k.v[i][0], k.v[i][2]) - 12.5) < .02 or abs(math.hypot(k.v[i][0], k.v[i][2]) - 12.25) < .02 for i in k.f[j]))] for x in (k.f, k.a, k.u)]
+    n = k.n(26, 11, 8); k.lathe([(12.75, y - 1.7), (12.9, y - .6), (12.3, y + .35), (0, y + .35)] if q < 3 else [(12.8, y - 1.2), (12.4, y + .3), (0, y + .3)], n, "choc", arc=(104, 408)); q == 1 and [k.v.__setitem__(i, p - V3(0, 1.5 * max(0, sin(math.atan2(p[2], p[0]) * 7)) ** 2, 0)) for i, p in enumerate(k.v) if abs(p[1] - (y - 1.7)) < 1e-6 and math.hypot(p[0], p[2]) > 12.7]
+    for i, (x, z, a) in enumerate(ring(k.n(8, 5, 4), 8.8)): k.put(rosette(q, ("pink", "icing")[i % 2], 1.25), (x, y + .2, z)); q == 1 and i % 2 == 0 and k.rod([(x, y + 1.2, z), (x * 1.12, y + 6.6, z * 1.12)], .55, 5, "baked")
+    q < 3 and k.ball(2.6, k.n(8, 5), k.n(5, 3), "shake", at=(0, y + 1.8, 0)); return k
+@thing("kuchen", "front", up=1)
+def kuchen(q):
+    k = plate(Kit(q), 15.5, "china", "china2"); k.hand, k.hand2 = V3(-10.4, 0, -4), V3(10.4, 0, -4); r, h, m = 12.2, 11, k.n(30, 11, 8); O = [(1.0, 0), (1.03, .22), (.97, .52), (.80, .84), (.58, 1.0), (.40, .90), (.27, .55), (.24, 0)] if q == 1 else [(1.0, 0), (1.0, .4), (.6, 1.0), (.3, .7), (.24, 0)]; wob = lambda a, rr, y: 1 + (.05 * cos(a * 10 + y * .16) * min(1, rr / r * 1.6) if q == 1 else 0)
+    k.lathe([(r * a, 1 + h * b, "icing" if b > .8 else "baked") for a, b in O], m, "baked", arc=(104, 408), wob=wob).tex("cyl", 1, only=("baked",))
+    for a in (48, 104): c, s_n = cos(math.radians(a)), sin(math.radians(a)); k.face([k.vert(V3(c * x * r * .99, 1 + h * y * .985, s_n * x * r * .99), "root") for x, y in O], "sponge")
+    if q == 1: [k.leaf([V3(p[0] * r * cos(a), 1 + h * p[1], p[0] * r * sin(a)) * V3(1.015, 1.01, 1.015) for p in ((.70, .94), (.88, .74), (.98, .50))], 2.0, "icing", n=3, up=V3(cos(a), .6, sin(a)), fold=.1) for a in [math.radians(118 + 28 * i) for i in range(11)]]
+    return k
+@thing("pflaumenkuchen", "front", up=1)
+def pflaumenkuchen(q):
+    k = Kit(q); w, d = 33, 22; k.shape(rrect(w, d, 1.6, k.n(2, 1, 1)), 1.2, "steel"); k.slab((0, 1.6, 0), (w + 1.2, .7, d + 1.2), "steel", 0); k.slab((0, 2.5, 0), (w - 1.0, 2.6, d - 1.0), "baked", .5); k.tex("box", 0, only=("baked",)); nx, nz = k.n(7, 6, 5), k.n(4, 3, 3); R = random.Random(2)
+    for i in range(nx):
+        for j in range(nz):
+            x, z = -w / 2 + .6 + (w - 1.2) * (i + .5) / nx, -d / 2 + .6 + (d - 1.2) * (j + .5) / nz; h = Kit(q); h.grid(lambda u, v: V3((v - .5) * 5.4, 1.35 * sin(pi * u) * sin(pi * min(1, .12 + v * .8)) - .1, (u - .5) * 4.0 * sin(pi * min(1, .14 + v * .76)) ** .8), k.n(4, 2, 2), k.n(3, 2, 2), lambda u, v: "jam" if .2 < u < .8 else "plum"); k.put(h, (x, 3.75, z), rot(16, 90 + R.uniform(-8, 8)), 1.0 if q < 3 else 1.1)
+    if q == 1: [k.ball(R.uniform(.35, .7), 4, 2, "sponge" if i % 3 else "icing", at=(R.uniform(-15, 15), 4.3, R.uniform(-9.6, 9.6))) for i in range(34)]
+    k.hand, k.hand2 = V3(-10.4, 0, -5), V3(10.4, 0, -5); return k
+@thing("apfelstrudel", "front", up=1)
+def apfelstrudel(q):
+    k = Kit(q); k.shape(rrect(37, 17, 7.5, k.n(4, 2, 1)), 1.0, "china", bev=.2 if q == 1 else 0); k.shape(rrect(35.4, 15.4, 6.8, k.n(4, 2, 1)), .15, "china2", at=(0, .98, 0)); k.shape(rrect(34, 14, 6.2, k.n(4, 2, 1)), .15, "china", at=(0, 1.08, 0)); n, m = k.n(12, 7, 5), k.n(9, 4, 2); f = noise(2, .03)
+    S = lambda u, v, g=1.0: (lambda a: V3(-14.5 + 21 * v, 1.2 + max(0, 3.4 + (3.5 + (.35 * sin(v * 26 + a * 1.2) if q == 1 else 0)) * g * sin(a) * (1 if sin(a) > 0 else .97)), (5.7 * g) * cos(a) * f(V3(v * 3, sin(a), cos(a)))))(tau * u)
+    k.grid(lambda u, v: S(u, v), n, m, lambda u, v: "icing" if .10 < u < .40 and q < 3 else "baked", wrap=True).tex("cyl", 0, only=("baked",))
+    def end(x, turn, t): # a cut end: pastry outside, apple and raisins inside
+        c = Kit(q); O = [(5.7 * cos(tau * i / n), 3.4 + 3.45 * sin(tau * i / n)) for i in range(n)]; c.shape([(a, -b) for a, b in O], t, "applef", side="baked", R=rot(90)); q == 1 and [patch(c, disc(1.0 if i % 3 else .8, 5, i), "baked2" if i % 3 == 0 else "vanilla", at=(3.4 * cos(i * 2.4) * (i / 8) ** .5, 3.4 + 2.1 * sin(i * 2.4) * (i / 8) ** .5, t + .06)) for i in range(1, 9)]; k.put(c, x, turn)
+    end((6.5 - .1, 1.2, 0), rot(0, 90), .15); end((-14.6, 1.2, 0), rot(0, 90), .1); end((8.6, 1.6, .4), rot(0, 84) @ rot(-40), 2.2); q < 3 and end((12.2, 1.7, .2), rot(0, 97) @ rot(-58), 2.2); k.hand, k.hand2 = V3(-10.4, 0, -4), V3(10.4, 0, -4); return k
+
 # ========================= CUPS AND PLATES =========================
 def cup(q, what="coffee", foam=None, body="china", band="china2", r=4.1, h=6.2, saucer=True):
-    k = Kit(q); y0 = 1.0 if saucer else 0; n = k.n(12, 7, 5); bow = lambda t: r * (.56 + .44 * math.sin(min(1, t * 1.05) * pi / 2) ** .8)
+    k = Kit(q); y0 = 1.0 if saucer else 0; n = k.n(11, 7, 5); bow = lambda t: r * (.56 + .44 * math.sin(min(1, t * 1.05) * pi / 2) ** .8)
     k.lathe([(0, y0), (r * .55, y0), (r * .55, y0 + .5), (bow(.45), y0 + h * .4), (r * .985, y0 + h * .80), (r * 1.02, y0 + h, band), (r * .93, y0 + h, body), (r * .90, y0 + h * .82, body), (0, y0 + h * .82, foam or what)] if q == 1 else [(r * .5, y0), (r * .9, y0 + h * .45), (r, y0 + h, body), (r * .9, y0 + h * .85), (0, y0 + h * .85, foam or what)], n, body)
     if q < 3: k.rod([(r * .93, y0 + h * .80, 0), (r * 1.5, y0 + h * .82, 0), (r * 1.62, y0 + h * .50, 0), (r * .98, y0 + h * .28, 0)], .48, k.n(5, 3), body, n=k.n(7, 4), flat=1.5, caps=(False, False))
     if saucer: k.lathe([(r * .9, 0), (r * 1.85, 1.3), (r * 1.86, 1.6), (r * 1.65, 1.45, band), (r * .9, .85, body), (0, .85)] if q == 1 else [(r * .9, 0), (r * 1.88, 1.5), (0, .9)], n + (2 if q == 1 else 0), body)
@@ -580,7 +797,7 @@ class People:
         return out, G, X
     def held(s, id, k, G, X, level=True):
         """The Kit's points (cm) in the hand. level: what the app does with up / hand2 (figure.js, see the report)."""
-        g = seat(THINGS[id][1], k, THINGS[id][2]); return place(np.array(k.v) * CM, g, G, X, THINGS[id][3] if level else 0)
+        g = seat(THINGS[id][1], k, THINGS[id][2], THINGS[id][5]); return place(np.array(k.v) * CM, g, G, X, THINGS[id][3] if level else 0)
 def unquat(q): x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
 def place(V, g, G, X, up=0):
     R = G[g["bone"]] @ unquat(g["turn"]); o = X[g["bone"]] + G[g["bone"]] @ np.array(g["at"]); h = np.array(g["hand"]); p = o + R @ h
