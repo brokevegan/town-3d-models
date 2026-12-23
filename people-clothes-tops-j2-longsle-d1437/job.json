@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-j2-longsle-d1437",
+ "id": "1798018384",
+ "exit": 0,
+ "seconds": 80,
+ "files": [
+  "design/blender/people/out/tops-j2.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
