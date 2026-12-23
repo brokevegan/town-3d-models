@@ -1,0 +1,12 @@
+{
+ "id": "1798065089",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-s3",
+  "turtle,shirt_rolled,shirt_open,mandarin,tee,hoodie",
+  "views=heavy/200/sit,woman/150/sit,teen/190/sit,heavy/200/walk@0.5",
+  "per=2",
+  "size=.7",
+  "q=2"
+ ]
+}
