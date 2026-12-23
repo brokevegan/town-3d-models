@@ -36,7 +36,7 @@ def kiste2(k):
             for s in (-1, 1): k.plaque(s * (w / 2 - .022), h / 2 + .006, .044, h + .012, t, c2, surf="timber", b=.005)
     r = random.Random(5); k.lathe([(w * .60, h * .80), (w * .44, h * .90), (0, h * .97)], "#C8A860", 12, surf="straw", cap=False)
     for i in range(34):
-        a, q = i * 2.4, math.sqrt((i + .5) / 34) * w * .43; x, z = math.sin(a) * q, math.cos(a) * q; k.ball(.030 + r.random() * .004, ("#B4392A", "#C24A30", "#C98A34", "#A6402C")[i % 4], x * 1.02, h * .93 + (1 - (q / w / .43) ** 2) * .035, z * 1.02, seg=8, surf="painted")
+        a, q = i * 2.4, math.sqrt((i + .5) / 34) * w * .43; x, z = math.sin(a) * q, math.cos(a) * q; k.ball(.030 + r.random() * .004, ("#B4392A", "#C24A30", "#C98A34", "#A6402C")[i % 4], x * 1.02, h * .93 + (1 - (q / w / .43) ** 2) * .035, z * 1.02, seg=7, surf="painted")
 @prop("schranke", lods=(0,), view="all")
 def schranke(k):
     """A road-works barrier: a red and white board on two trestles, two amber lamps, a sagging chain. Bar 1.36 x .30 m, middle at .64 m."""
@@ -53,7 +53,7 @@ def schranke(k):
                     if ia: q.append(a)
                     if ia != ib: u = (lim - a[0]) / (b[0] - a[0]); q.append((lim, a[1] + (b[1] - a[1]) * u))
                 if len(q) < 3: break
-            if len(q) >= 3: q = q if s > 0 else q[::-1]; k.poly([(a, b, z + s * .0015) for a, b in q], [(a / .6, b / .6) for a, b in q], RED, "painted", (0, 0, s))
+            if len(q) >= 3: q = q if s > 0 else q[::-1]; k.poly([(a, b, z + s * .009) for a, b in q], [(a / .6, b / .6) for a, b in q], RED, "painted", (0, 0, s))
     for y in (y0, y1): k.box(W + .012, .012, .034, "#D8D2C4", 0, y - .006, 0, b=.004)
     for s in (-1, 1): k.box(.012, H, .034, "#D8D2C4", s * W / 2, y0, 0, b=.004, vert=True)
     for s in (-1, 1):
@@ -268,11 +268,11 @@ LIST["block2"]["colors"] = {}
 @prop("block3", 2, 2)
 def block3(k):
     """An office house: pale stone ribs, tall glass, a recessed entrance, a green roof edge. Seven storeys."""
-    w, d, z = 1.90, 1.24, -.30; f = z + d / 2; G = 1.16; H = .80; n = 6; top = G + n * H; st = "#E6DCC8"
+    w, d, z = 1.90, 1.24, -.30; f = z + d / 2; G = 1.16; H = .80; n = 6; top = G + n * H; st = "#EEE7DA"
     k.patch(k.rectpts(-1, 1, -.9, 1), "paving")
     for s, L, o, c in (("+z", w, f, 0), ("+x", d, w / 2, -z), ("-x", d, w / 2, z)):
         with k.on(s, o, c):
-            m = 5 if s == "+z" else 3; p = L / m
+            m = 4 if s == "+z" else 3; p = L / m
             k.poly([(-L / 2, 0, -.03), (L / 2, 0, -.03), (L / 2, top, -.03), (-L / 2, top, -.03)], [(0, 0), (1, 0), (1, 2), (0, 2)], "#3A4144", "painted", (0, 0, 1))
             for i in range(m):
                 x = -L / 2 + p * (i + .5)
@@ -282,8 +282,8 @@ def block3(k):
                     for j in range(n):
                         y = G + j * H
                         for q in ((-1, 1) if not k.far else (0,)): k.pic(x + q * p * .22, y + .06, p * (.42 if q else .88), H - .14, "win:%d" % ((i * 3 + j * 5 + (q > 0) * 2) % 8), -.020, crop=(.04, .10, .96, .90))
-            for i in range(m + 1): x = -L / 2 + p * i; k.box(.075, top + .04, .09, st, min(L / 2 - .02, max(-L / 2 + .02, x)), 0, .0, surf="ashlar", vert=True, b=.008, hide="-y-z", keep=True)
-            for j in range(n + 1): k.plaque(0, G + j * H - .02, L, .085 if j else .16, .030, st, z=-.028, surf="ashlar", keep=True)
+            for i in range(m + 1): x = -L / 2 + p * i; k.box(.075, top + .04, .05, st, min(L / 2 - .02, max(-L / 2 + .02, x)), 0, .0, surf="plaster", vert=True, b=.008, hide="-y-z", keep=True)
+            for j in range(n + 1): k.plaque(0, G + j * H - .02, L, .085 if j else .16, .030, st, z=-.028, surf="plaster", keep=True)
     k.box(w + .10, .10, d + .10, st, 0, top + .02, z, surf="ashlar", keep=True)
     for i in range(6): k.plant(("shrub", "ivy", "leafy")[i % 3], -.80 + i * .32, top + .10, f - .03, .36, .30, n=2)
     k.box(.7, .34, .5, "#8E8B84", .3, top + .1, z - .1, surf="metal", keep=True)

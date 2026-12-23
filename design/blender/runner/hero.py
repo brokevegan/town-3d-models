@@ -138,18 +138,18 @@ def tube(pts, r, bone=0, col="#FFFFFF", gloss=.3, mat="plain", nv=8, soft=0, rep
     q = f[len(f) // 2]; o = p[q[0]] - pts[min(n - 1, q[0] // (nv + 1))]
     if nn[q[0]].dot(o) < 0: nn = -nn; f = [t[::-1] for t in f]
     add(p, nn, uv, f, bone, col, gloss, soft)
-VIO, VIO2, GOLD, SOLE = "#4A3AA0", "#5B48BE", "#F0B53A", "#F3EDDF"
+VIO, VIO2, GOLD, SOLE = "#5F3E96", "#7450AE", "#F0B53A", "#F3EDDF"
 def cap():
     """Pivot (bone 1): the middle of the head at y = 80. Felt, a stiff board with worn corners, a golden button and a cord; the tassel is bone 2."""
     def skull(s, t): a = -2 * math.pi * t; q = s * 1.25; r = 13.4 - .9 * q if q < 1 else 12.5 * math.cos((q - 1) / .25 * math.pi / 2 * .98) ; y = 11.6 * q if q < 1 else 11.6 + 1.6 * math.sin((q - 1) / .25 * math.pi / 2); w = 1 + .012 * math.sin(3 * a + 1) * (1 - q); return np.array((math.sin(a) * r * w, y, math.cos(a) * r * .92 * w)), cell("felt", (t * 3) % 1.0001, min(1, s))
     p, n, uv, f = grid(10, 30, skull, True); add(p, n, uv, f, 1, VIO, .12)
     def rim(s, t): a = -2 * math.pi * t; b = 2 * math.pi * s; return np.array((math.sin(a) * (13.45 + .55 * math.cos(b)), .7 + 1.0 * math.sin(b), math.cos(a) * (13.45 + .55 * math.cos(b)) * .92)), cell("felt", (t * 3) % 1.0001, s)
-    p, n, uv, f = grid(6, 30, rim, True); add(p, n, uv, f, 1, "#3A2C84", .15)
+    p, n, uv, f = grid(6, 30, rim, True); add(p, n, uv, f, 1, "#4A2F7C", .15)
     e = 22.4; th = .75; yb = 13.6; droop = lambda x, z: -.055 * (max(0, abs(x) + abs(z) - 14) ** 1.35) * .35 + .25 * math.sin(x * .13 + .4)
     def lid(s, t, top):   # a square with rounded corners, its corners at x = +-, z = +-
         a, b = 2 * s - 1, 2 * t - 1; k = 1 - .10 * (a * a * b * b) ** 1.2; X, Z = a * e * k, b * e * k; c = math.sqrt(.5); x, z = (X - Z) * c, (X + Z) * c; ed = max(abs(a), abs(b)); y = yb + droop(x, z) + (th if top else -th) * (1 if ed < .985 else .0); return np.array((x, y, z)), cell("felt", s, t)
     p, n, uv, f = grid(12, 12, lambda s, t: lid(s, t, True), flip=True); add(p, n, uv, f, 1, VIO2, .16)
-    p, n, uv, f = grid(12, 12, lambda s, t: lid(s, t, False)); add(p, n, uv, f, 1, "#33277A", .10)
+    p, n, uv, f = grid(12, 12, lambda s, t: lid(s, t, False)); add(p, n, uv, f, 1, "#432A70", .10)
     ball(1.7, 0, yb + th + .2, 0, 1, GOLD, .9, nu=6, nv=12, sy=.62)
     y = lambda x, z: yb + th + droop(x, z) + .32; tube([(x, y(x, z), z) for x, z in ((0, 0), (5, 1.2), (12, 2.0), (20, 1.4), (27, .4), (30.2, 0))] + [(31.2, yb - .5, 0)], .42, 1, GOLD, .5, nv=6)
     # tassel, pivot (31.2, 13 above the pivot of the cap)
@@ -163,7 +163,7 @@ def face():
         def ir(s, t): a = s * .60; b = 2 * math.pi * t; q = np.array((math.sin(a) * math.sin(b), math.sin(a) * math.cos(b), math.cos(a))); return q * (8.52 + .25 * math.cos(s * math.pi / 2)), cell("eye", .5 + .49 * s * math.sin(b), .5 - .49 * s * math.cos(b))
         p, n, uv, f = grid(5, 22, ir, True); n = p / np.linalg.norm(p, axis=1, keepdims=True); add(p, n, uv, [t[::-1] for t in f] if np.dot(np.cross(p[f[0][1]] - p[f[0][0]], p[f[0][2]] - p[f[0][0]]), n[f[0][0]]) < 0 else f, 4 + i, "#FFFFFF", 1.0)
         ball(9.05, 0, 0, 0, 6 + i, "#FFFFFF", .55, "dough", nu=9, nv=20, t0=0, t1=math.pi / 2)            # the lid: half a shell, turned back when open
-        tube([(-5.8, -.8, 0), (-3, .6, .5), (0, 1.1, .7), (3, .7, .5), (5.6, -.5, 0)], [.7, 1.25, 1.4, 1.2, .55], 8 + i, "#5A2A10", .2, "dough", nv=8)
+        tube([(-5.8, -.8, 0), (-3, .6, .5), (0, 1.1, .7), (3, .7, .5), (5.6, -.5, 0)], [.7, 1.25, 1.4, 1.2, .55], 8 + i, "#4E2C14", .2, "felt", nv=8, rep=2)
     # the smile, laid on the belly
     def zs(x, y): u = .5 + x / LEN; c, T, S, Z = at(np.array([u])); r = float(radius(np.array([u]))[0]); return float(c[0][2]) + math.sqrt(max(.3, (r * 1.03) ** 2 - (y - float(c[0][1])) ** 2)) * .97
     cy = 13.4
@@ -184,31 +184,31 @@ def hand(bone, s, fist):
 def shoe(bone, s):
     """A canvas shoe; the ankle at the origin, the ground at y = -7, the toe towards +z."""
     Lz, zb = 17.5, -5.6; half = lambda t: 4.0 + 1.0 * math.sin(min(1, t * 1.25) * math.pi * .5) - 2.6 * max(0, (t - .80) / .20) ** 2.2 - 1.5 * max(0, (.10 - t) / .10) ** 2
+    shut = lambda t: math.sqrt(max(0, 1 - (1 - min(1, t / .10, (1 - t) / .10)) ** 2))     # rounds and closes the heel and the tip
     def body(q, v):   # q: heel .. toe, v: around, from the left bottom over the top to the right bottom
-        t = q; z = zb + Lz * t; w = max(.15, half(t)); top = -7 + 2.2 + (8.4 - 3.4 * sm(.18, .55, t) - 1.9 * sm(.55, .95, t)) * max(.02, math.sqrt(max(0, 1 - max(0, (t - .72) / .28) ** 2.4))) * (1 - .32 * max(0, (.08 - t) / .08) ** 2); a = math.pi * v; x = -math.cos(a) * w * (abs(math.sin(a)) ** .12 if v not in (0, 1) else 1); y = -7 + 2.0 + (top + 7 - 2.0) * abs(math.sin(a)) ** .72; hollow = 1.0 * max(0, 1 - abs(t - .24) / .13) * max(0, math.sin(a)) ** 6; return np.array((x + s * .7 * math.sin(math.pi * t), y - hollow, z)), cell("canvas", q, v)
+        t = q; z = zb + Lz * t; w = half(t) * shut(t); top = -7 + 2.2 + (8.4 - 3.4 * sm(.18, .55, t) - 1.9 * sm(.55, .95, t)) * max(.02, math.sqrt(max(0, 1 - max(0, (t - .72) / .28) ** 2.4))) * (1 - .32 * max(0, (.08 - t) / .08) ** 2); a = math.pi * v; x = -math.cos(a) * w * (abs(math.sin(a)) ** .12 if v not in (0, 1) else 1); y = -7 + 2.0 + (top + 7 - 2.0) * abs(math.sin(a)) ** .72; hollow = 1.0 * max(0, 1 - abs(t - .24) / .13) * max(0, math.sin(a)) ** 6; return np.array((x + s * .7 * math.sin(math.pi * t), y - hollow, z)), cell("canvas", q, v)
     p, n, uv, f = grid(18, 14, lambda a, b: body(a, b)); m = p[f[100][0]]; add(p, n, uv, f, bone, VIO2, .16) if n[(19 // 2) * 15 + 7][1] > 0 else add(p, -n, uv, [t[::-1] for t in f], bone, VIO2, .16)
     def sole(q, v):
-        t = q; z = zb - .35 + (Lz + .75) * t; w = max(.2, half(t)) + .42; a = 2 * math.pi * v; cx, cy = math.cos(a), math.sin(a); return np.array((cx / max(abs(cx), abs(cy), .72) * .9 * w + s * .7 * math.sin(math.pi * t), -7 + 1.25 + cy / max(abs(cx), abs(cy), .72) * 1.25 + .7 * max(0, (t - .8) / .2) ** 2, z)), cell("plain", q, v)
-    p, n, uv, f = grid(16, 12, sole, True); k = 8 * 13 + 0; 
+        t = q; z = zb - .35 + (Lz + .75) * t; w = (half(t) + .42) * shut(t); a = 2 * math.pi * v; cx, cy = math.cos(a), math.sin(a); return np.array((cx / max(abs(cx), abs(cy), .72) * .9 * w + s * .7 * math.sin(math.pi * t), -7 + 1.25 + cy / max(abs(cx), abs(cy), .72) * 1.25 + .7 * max(0, (t - .8) / .2) ** 2, z)), cell("plain", q, v)
+    p, n, uv, f = grid(20, 12, sole, True); k = 10 * 13 + 0; 
     if n[k][0] < 0: n = -n; f = [t[::-1] for t in f]
     add(p, n, uv, f, bone, SOLE, .35)
-    for t in (0, 1): c = np.array(sole(t, 0)[0]) * 0 + (0, -5.75, zb - .3 if t == 0 else zb + Lz + .35); ball(1.0, 0, -5.8, c[2] + (.2 if t == 0 else -.4), bone, SOLE, .35, nu=5, nv=8, sx=1.6 + .8 * (1 - t), sy=1.1, sz=.5)
     tc = [body(.80 + .2 * i / 5, .5)[0] for i in range(6)]
-    def toe(a, b): q = .775 + .215 * a; v = .06 + .88 * b; p = body(q, v)[0]; c = np.array((s * .7 * math.sin(math.pi * q), -4.6, p[2])); return c + (p - c) * 1.055 + (0, 0, .28 * a), cell("plain", a, b)
+    def toe(a, b): q = .775 + .225 * a; v = .06 + .88 * b; p = body(q, v)[0]; c = np.array((s * .7 * math.sin(math.pi * q), -4.6, p[2])); return c + (p - c) * 1.055 + (0, 0, .28 * a), cell("plain", a, b)
     p, n, uv, f = grid(6, 12, toe); up = n[3 * 13 + 6][1] > 0; add(p, n if up else -n, uv, f if up else [t[::-1] for t in f], bone, SOLE, .4)
     tube([body(.955, .30 + .4 * i / 6)[0] * 1 + (0, .15, .3) for i in range(7)], .30, bone, "#D8573E", .4, nv=5)
     for i in range(4):   # laces
         q = .40 + i * .095; a, b, c = body(q, .34)[0], body(q + .012, .5)[0], body(q, .66)[0]; tube([a + (0, .25, 0), lerp3(a, b, .5) + (0, .62, 0), b + (0, .55, 0), lerp3(b, c, .5) + (0, .62, 0), c + (0, .25, 0)], .36, bone, SOLE, .2, nv=6)
     b = body(.34, .5)[0]; [tube([b + (0, .5, .5), b + (sg * 1.6, 1.7, .2), b + (sg * 3.1, 1.2, .4), b + (sg * 2.3, .3, .9), b + (sg * .3, .45, .7)], .30, bone, SOLE, .2, nv=5) for sg in (-1, 1)]
     def coll(a, b): t = 2 * math.pi * b; r = .62; q = 2 * math.pi * a; R = 3.55 + r * math.cos(q); return np.array((math.sin(t) * R + s * .4, 1.0 + r * math.sin(q) + .7 * -math.cos(t), math.cos(t) * R * 1.10 - .9)), cell("canvas", (b * 3) % 1.0001, a)
-    p, n, uv, f = grid(7, 18, coll, True); o = n[0].dot(p[0] - np.array((s * .4, 1, -.9))) > 0; add(p, n if o else -n, uv, f if o else [t[::-1] for t in f], bone, "#3F3090", .15)
+    p, n, uv, f = grid(7, 18, coll, True); o = n[0].dot(p[0] - np.array((s * .4, 1, -.9))) > 0; add(p, n if o else -n, uv, f if o else [t[::-1] for t in f], bone, "#4E3380", .15)
 def lerp3(a, b, t): return np.array(a) * (1 - t) + np.array(b) * t
 def limbs():
     """Arms (bones 16, 17) and legs (18, 19): only (t along, angle) is stored; the game bends them in the vertex shader."""
     for b in (16, 17, 18, 19):
         n, m = 12, 10; v = [(i / n, j / m, 0) for i in range(n + 1) for j in range(m + 1)]; f = []
         for i in range(n):
-            for j in range(m): a0, b0, c0, d0 = i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1; f += [(a0, b0, c0), (a0, c0, d0)]
+            for j in range(m): a0, b0, c0, d0 = i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1; f += [(a0, c0, b0), (a0, d0, c0)]
         add([(x * 30, y * 30, 0) for x, y, _ in v], [(0, 0, 1)] * len(v), [cell("dough", y * .5, x * 1.0) for x, y, _ in v], f, b, "#E8C9A8", .5, .1)
 def salt(pp, nn, uv, ins):
     r = np.random.default_rng(12); g = 0; used = []
@@ -220,7 +220,7 @@ def salt(pp, nn, uv, ins):
         if any(np.linalg.norm(pp[i] - q) < 2.1 for q in used): continue
         used.append(pp[i]); s = .42 + r.random() * .50; n = nn[i]; A = np.cross(n, (.3, .5, .81)); A /= np.linalg.norm(A); B = np.cross(n, A); an = r.random() * 6.3; A, B = A * math.cos(an) + B * math.sin(an), B * math.cos(an) - A * math.sin(an); sx, sy, sz = s * (1 + r.random() * .6), s, s * (.7 + r.random() * .5); vs, fs = [], []
         base = pp[i] + n * sz * .45; tl = (r.random(2) - .5) * .5
-        for dx, dy, dz in ((-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)): k = .72 if dz > 0 else 1; vs.append(base + A * dx * sx * k + B * dy * sy * k + n * (dz * sz + tl[0] * dx * sz * .5 + tl[1] * dy * sz * .5))
+        for dx, dy, dz in ((-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)): k = .72 if dz > 0 else 1; j1, j2, j3 = r.random(3) * .5 - .25; vs.append(base + A * dx * sx * (k + j1) + B * dy * sy * (k + j2) + n * (dz * sz * (1 + j3) + tl[0] * dx * sz * .5 + tl[1] * dy * sz * .5))
         for q in ((4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
             p = [vs[j] for j in q]; fn = np.cross(p[1] - p[0], p[2] - p[0]); fn /= np.linalg.norm(fn); q2 = [(0, 1, 2), (0, 2, 3)]
             if fn.dot(np.mean(p, 0) - base) < 0: fn = -fn; q2 = [(0, 2, 1), (0, 3, 2)]
