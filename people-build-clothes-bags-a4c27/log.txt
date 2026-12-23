@@ -1,14 +1,14 @@
   bag:backpack: 1992 / 528 / 260 / 120 triangles, 1.8 s
-  bag:shoulder: 1312 / 466 / 259 / 120 triangles, 0.6 s
-  bag:postbag: 1254 / 466 / 259 / 120 triangles, 0.6 s
+  bag:shoulder: 1336 / 490 / 259 / 120 triangles, 0.7 s
+  bag:postbag: 1278 / 490 / 259 / 120 triangles, 0.6 s
   bag:beltbag: 1142 / 348 / 228 / 120 triangles, 0.6 s
   bag:toolbelt: 1464 / 680 / 255 / 119 triangles, 1.0 s
   bag:tote: 884 / 252 / 252 / 120 triangles, 0.4 s
   bag:handbag: 1266 / 308 / 260 / 119 triangles, 0.5 s
   bag:briefcase: 1012 / 350 / 259 / 120 triangles, 0.4 s
   bag:basket: 1972 / 402 / 260 / 118 triangles, 0.7 s
-written kB [102, 174]
-time 22.6
+written kB [103, 175]
+time 23.5
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
