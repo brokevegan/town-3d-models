@@ -1107,7 +1107,7 @@ def hands(B, ids, opt):
             print(n, w, " ".join(line), flush=True)
 def beneath(m, coats, base, gap=.03, most=.08, top=4.7):
     """fitted() of figure.js for the preview: what is worn under a jacket goes under its cloth, point by point (levels 0 and 1)."""
-    CP = []
+    from mathutils.kdtree import KDTree; from mathutils import Vector; CP = []
     for c, kw in coats: us = {i for f, a in zip(c.f, c.a) if a[0] != "skin" for i in f}; N = kw.get("normals"); N = c.normals() if N is None or len(N) != len(c.v) else N; CP += [(np.asarray(c.v[i], float), unit(np.asarray(N[i], float))) for i in us]
     kd = KDTree(len(CP)); [kd.insert(Vector(p), i) for i, (p, _) in enumerate(CP)]; kd.balance(); N = m.normals(); out = []
     for i, v in enumerate(m.v):
