@@ -1,0 +1,17 @@
+{
+ "id": "1798050246",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "check",
+  "jacket:blazer",
+  "jacket:coat",
+  "jacket:denim",
+  "jacket:cardigan",
+  "jacket:puffer",
+  "jacket:raincoat",
+  "q=0",
+  "top=4.95",
+  "under=top:shirt",
+  "poses=bow@0.5,idle,walk@0.1"
+ ]
+}
