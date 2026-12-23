@@ -1,0 +1,16 @@
+{
+ "id": "1798056637",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "pf5",
+  "pinafore+top:hoodie,pinafore+top:jersey,pinafore+top:tee,overalls+top:hoodie,overalls+top:tee",
+  "who=old,heavy,woman",
+  "turn=20,300,160",
+  "pose=idle,run@.35",
+  "near=torso",
+  "q=1",
+  "with=shoes:sneakers",
+  "spp=8"
+ ]
+}
