@@ -1,0 +1,10 @@
+  feld-kuerbis     triangles near/middle/far [[1520, 344, 2], [1744, 398, 38], [4194, 1430, 138], [4423, 1771, 184]]  near 67 KB, rest 29 KB, height 0.346, 1 s
+  feld-kohl        triangles near/middle/far [[1250, 220, 2], [1878, 748, 98], [2274, 844, 98], [4276, 1248, 108]]  near 50 KB, rest 28 KB, height 0.35, 1 s
+  feld-salat       triangles near/middle/far [[1250, 220, 2], [2078, 868, 118], [3522, 1128, 118], [3862, 1148, 128]]  near 60 KB, rest 32 KB, height 0.349, 1 s
+  brunnen          triangles near/middle/far [[4696, 1275, 565]]  near 31 KB, rest 15 KB, height 1.023, 1 s
+  pilzstelle       triangles near/middle/far [[960, 183, 34], [1317, 275, 34], [1594, 367, 34], [2031, 499, 34]]  near 16 KB, rest 7 KB, height 0.202, 0 s
+  stein3           triangles near/middle/far [[1168, 260, 48]]  near 14 KB, rest 5 KB, height 0.626, 0 s
+index: 71 models, 161 KB; middle and far 115 KB, near 237 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
