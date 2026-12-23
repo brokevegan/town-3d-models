@@ -1,7 +1,7 @@
   idle: 5.0 s, legs too short by 0.000, step at the seam 0.7 degrees (largest inside 0.7)
   walk: 1.04 s, legs too short by 0.000, step at the seam 8.6 degrees (largest inside 18.3)
-written kB 12
-time 0.2
+written kB 11
+time 0.1
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
