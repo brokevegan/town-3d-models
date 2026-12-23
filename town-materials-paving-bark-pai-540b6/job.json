@@ -1,0 +1,26 @@
+{
+ "name": "town-materials-paving-bark-pai-540b6",
+ "id": "1797984229",
+ "exit": 0,
+ "seconds": 25,
+ "files": [
+  "js/town/assets/town-m-metal.webp",
+  "js/town/assets/town-r-rock.webp",
+  "js/town/assets/town-m-gravel.webp",
+  "js/town/assets/town-m-painted.webp",
+  "js/town/assets/town-r-gravel.webp",
+  "js/town/assets/town-r-metal.webp",
+  "js/town/assets/town-r-bark.webp",
+  "js/town/assets/town-r-straw.webp",
+  "js/town/assets/town-m-paving.webp",
+  "js/town/assets/town-m-grass.webp",
+  "js/town/assets/town-r-grass.webp",
+  "js/town/assets/town-r-soil.webp",
+  "js/town/assets/town-r-paving.webp",
+  "js/town/assets/town-m-soil.webp",
+  "js/town/assets/town-m-bark.webp",
+  "js/town/assets/town-m-straw.webp",
+  "js/town/assets/town-r-painted.webp",
+  "js/town/assets/town-m-rock.webp"
+ ]
+}

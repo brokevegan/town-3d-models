@@ -1,0 +1,31 @@
+saved town-m-paving.webp 1024 1024 102 KB
+saved town-r-paving.webp 1024 1024 110 KB
+ready: paving, computed, mean colour #A69B84, 5.2 s
+saved town-m-bark.webp 1024 1024 193 KB
+saved town-r-bark.webp 1024 1024 166 KB
+ready: bark, photo, mean colour #605A49, 0.5 s
+saved town-m-painted.webp 1024 1024 28 KB
+saved town-r-painted.webp 1024 1024 39 KB
+ready: painted, computed, mean colour #DAD4CE, 1.9 s
+saved town-m-metal.webp 1024 1024 30 KB
+saved town-r-metal.webp 1024 1024 45 KB
+ready: metal, computed, mean colour #CFCDCA, 2.6 s
+saved town-m-straw.webp 1024 1024 252 KB
+saved town-r-straw.webp 1024 1024 238 KB
+ready: straw, computed, mean colour #957F4B, 3.5 s
+saved town-m-grass.webp 1024 1024 217 KB
+saved town-r-grass.webp 1024 1024 168 KB
+ready: grass, photo, mean colour #758040, 0.5 s
+saved town-m-soil.webp 1024 1024 139 KB
+saved town-r-soil.webp 1024 1024 219 KB
+ready: soil, photo, mean colour #5D452E, 0.5 s
+saved town-m-gravel.webp 1024 1024 139 KB
+saved town-r-gravel.webp 1024 1024 152 KB
+ready: gravel, photo, mean colour #93856F, 0.5 s
+saved town-m-rock.webp 1024 1024 246 KB
+saved town-r-rock.webp 1024 1024 84 KB
+ready: rock, photo, mean colour #767463, 0.5 s
+small sheets not made (some surfaces are not here): run  materials.py sheets  where all are
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
