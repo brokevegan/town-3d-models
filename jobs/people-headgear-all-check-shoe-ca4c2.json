@@ -1,0 +1,8 @@
+{
+ "id": "1798009964",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "check",
+  "shoes:boots,shoes:wellies,shoes:hightops,shoes:hiking,shoes:ankleboots,shoes:sandals"
+ ]
+}
