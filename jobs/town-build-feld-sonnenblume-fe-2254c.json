@@ -1,0 +1,11 @@
+{
+ "id": "1797995784",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "feld-sonnenblume",
+  "feld-kuerbis",
+  "feld-erdbeere",
+  "feld-mais",
+  "tor"
+ ]
+}

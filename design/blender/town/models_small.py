@@ -456,7 +456,7 @@ def feld_erdbeere(k):
             for x, z, i in plants(R_, (n, 6, 3)[k.lod], 19 + lv):
                 y = h(x, z); tuft3(k, ("potato", "potato", "berry")[lv - 2], x, y, z, w * (1, 1.25, 2.4)[k.lod], hh, r, m, (1.0, 1.25), "#EFFFB4", .55, (0, 0, 1, .60 if lv == 2 else 1 if lv == 3 else .92), .45, 1, .25)
                 if k.near and lv > 2:
-                    for q in range(2): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * .35, z), (math.sin(a), .75, math.cos(a)), hh * .72, hh * .62, ("broad", "dark")[q], .9, .3, tint("#EFFFB4", r.uniform(.95, 1.15)), (.6, 1), (0, .2), 2, (.2, 1, .35))
+                    for q in range(1 + (i % 3 == 0)): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * .35, z), (math.sin(a), .75, math.cos(a)), hh * .72, hh * .62, ("broad", "dark")[q], .9, .3, tint("#EFFFB4", r.uniform(.95, 1.15)), (.6, 1), (0, .2), 2, (.2, 1, .35))
                     if lv == 4 and i % 5 < 4: s = 1 if r.random() < .5 else -1; X, Z = x + s * r.uniform(.090, .125), z + r.uniform(-.05, .05); strawberry(k, X, h(X, Z) + .012, Z, r.uniform(1.05, 1.4), r.uniform(0, 6), ("#A3181E", "#B0202A", "#C2483E")[i % 3])
     with k.level(4):
         for x, z in ((-.64, .86), (-.44, .89)):
@@ -485,7 +485,7 @@ def feld_mais(k):
                     for q in range(3): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * (.10 + .16 * q), z), (math.sin(a) * .8, 1, math.cos(a) * .8), hh * .34, .040, ("dark", "broad", "light")[q], 1.1, .5, tint("leaf", r.uniform(1.0, 1.25)), (.45, .95), (.1, .5), 3, (0, 1, .7, 0))
                     if lv == 4 and i % 3 < 2:
                         a = r.uniform(0, 6.28); yy = y + hh * r.uniform(.40, .52)
-                        with k.at(x + math.sin(a) * .024, yy, z + math.cos(a) * .024, ry=a, rx=.32): k.lathe([(.012, 0), (.0185, .025), (.0175, .062), (.008, .088)], "#D3A02C", 6, surf="painted", rough=.05); [leaf3(k, (0, -.012, 0), (math.sin(b) * .22, 1, math.cos(b) * .22 + .1), .082, .040, "light", .15, .8, "#E4F3B4*1.1", (.6, 1), (.2, .3), 2, (.5, 1, .1)) for b in (.3, 2.4, 4.5)]
+                        with k.at(x + math.sin(a) * .024, yy, z + math.cos(a) * .024, ry=a, rx=.32): k.lathe([(.012, 0), (.0185, .025), (.0175, .062), (.008, .088)], "#D3A02C", 5, surf="painted", rough=.05); [leaf3(k, (0, -.012, 0), (math.sin(b) * .22, 1, math.cos(b) * .22 + .1), .082, .040, "light", .15, .8, "#E4F3B4*1.1", (.6, 1), (.2, .3), 2, (.5, 1, .1)) for b in (.3, 2.4, 4.5)]
     with k.level(4):
         k.crate(-.60, 0, .87, None if k.near else "kaese", .26, .17, .09, .1); r = random.Random(6)
         if not k.far:
@@ -518,13 +518,13 @@ def feld_sonnenblume(k):
                     k.tube([at_(0), at_(.55), at_(1)], [.0115, .0095, .0075], "#7D9150", 4 if k.near else 3, "plaster", keep=True, wind=None); a = r.uniform(0, 3); f = .62 if lv == 3 else .40; c = tint("#F2FDC0", r.uniform(.90, 1.10))
                     for q in range(2): stand(k, "sunflower", x, z, hh * f * 1.40, hh * f, a + 1.57 * q, (0, 0), c, y, 1, (.40, .85), (0, .04, 1, cut), (0, .3))
                     if not k.near: stand(k, "sunflower", x, z, hh * f * 1.5, hh * f, a + .8, (0, 0), c, y + hh * f * .85, 1, (.65, 1), (0, .04, 1, cut), (.2, .5))
-                m = {2: 4, 3: 3, 4: 5}[lv] if k.near else (3 if lv == 2 else 0); a0 = r.uniform(0, 6)
+                m = {2: 4, 3: 3, 4: 4}[lv] if k.near else (3 if lv == 2 else 0); a0 = r.uniform(0, 6)
                 for q in range(m):
                     t = (.50 if lv == 3 else .34) + (.38 if lv == 3 else .52) * q / max(1, m - 1) if lv > 2 else .5 + .1 * q; a = a0 + q * 2.4; s = ((.225 - .11 * max(0, t - .3)) if lv > 2 else .085) * r.uniform(.88, 1.15) * (1 if k.near else 1.4); p = at_(t); leaf3(k, p if lv > 2 else (x, y + .02 + .012 * q, z), (math.sin(a), r.uniform(.05, .40) if lv > 2 else .7, math.cos(a)), s, s * .74, ("sun", "broad", "sun")[q % 3], r.uniform(.30, .62) if lv > 2 else .8, .16, tint("#E2F0B4", r.uniform(.88, 1.12)), (.5, 1), (.1, .55), 3, (.22, .96, .82, 0) if k.near else None)
                 back = lv == 4 and i % 7 == 3; yaw = .30 + r.uniform(-.55, .55) + (2.2 if back else 0); n_ = (math.sin(yaw), r.uniform(-.34, .12), math.cos(yaw)); c = add(at_(1), (n_[0] * .030, .004, n_[2] * .030))
                 if lv == 4: flowerface(k, c, n_, r.uniform(.068, .098), petal=("#FFFFFF", r.uniform(.92, 1.10)))
                 if lv == 3:      # the bud: green leaves folded round a first glimpse of yellow
-                    b0 = at_(1); k.ball(.032, "#8DA24C", b0[0], b0[1] + .010, b0[2], sy=.72, seg=5 if k.near else 4, surf="plaster", keep=True); (k.ball(.025, "#D0B23C", b0[0], b0[1] + .026, b0[2], sy=.72, seg=4, surf="plaster", keep=True) if k.near else None)
+                    b0 = at_(1); k.ball(.032, "#8DA24C", b0[0], b0[1] + .010, b0[2], sy=.72, seg=4, surf="plaster", keep=True); (k.ball(.025, "#D0B23C", b0[0], b0[1] + .026, b0[2], sy=.72, seg=4, surf="plaster", keep=True) if k.near else None)
                     if k.near: [leaf3(k, add(b0, (0, .002, 0)), (math.sin(b), .42, math.cos(b)), .062, .044, "light", -.95, .35, tint("#DCEBA4", 1 + .12 * (q % 2)), (.6, 1), (.4, .5), 2, (.5, 1, 0)) for q, b in enumerate(6.2832 * v / 4 + i for v in range(4))]
     with k.level(4):       # seeds are gathered in a basket; one ripe head lies beside it
         basket(k, -.58, .87, .085, .075, .4)
@@ -546,7 +546,7 @@ def feld_kuerbis(k):
                     for q in range(4 if k.near else 3): w = q * 1.57 + i; ln = .030 + .012 * (q % 2); c = (a + math.sin(w) * ln, h(a, b) + .040 + .010 * (q % 3), b + math.cos(w) * ln); pad(k, c, w, .070 * r.uniform(.8, 1.15) * (1, 1.1, 1.5)[k.lod], r, tint("#EFFCA6", r.uniform(1.0, 1.2)), .1); k.tube([(a, h(a, b), b), c], .0045, "#93A85A", 3, "plaster", keep=True) if k.near else None
                     continue
                 if not k.far: pts = [ins(vine(i, t / 6)) for t in range(7)]; k.tube([(x, h(x, z) + .012, z) for x, z in pts], [.011, .010, .009, .008, .007, .006, .004], "#7F9450", 4, "plaster", keep=k.near)
-                n = (11 if lv == 4 else 15, 8, 3)[k.lod]
+                n = (11 if lv == 4 else 13, 8, 3)[k.lod]
                 for q in range(n):
                     t = (q + r.random()) / n; x0, z0 = vine(i, t); sd = 1 if q % 2 else -1; w = i * 1.9 + .6 + sd * r.uniform(.9, 1.9); o = r.uniform(.03, .16); x, z = ins((x0 + math.sin(w) * o, z0 + math.cos(w) * o)); s = r.uniform(.088, .130) * (1, 1.25, 1.9)[k.lod]
                     if lv == 4 and any(math.hypot(x - a_, z - b_) < s_ * .85 for a_, b_, s_ in G) and q % 3: continue      # leaves leave the fruit in view
@@ -932,7 +932,7 @@ def tor(k):
     if k.near: k.tube([(0, 1.03, -.745), (0, 1.06, -.68), (0, 1.03, -.640)], .0065, IRON, 5)      # a lantern for the way home
     k.lantern(0, .855, -.640, .85) if not k.far else None; k.anchor("light", 0, .90, -.640)
     k.tufts([(.13, .74), (-.12, .88), (.10, -.92), (-.14, -.76), (.02, .97), (.03, -.70)], h=.13)
-    if not k.far: [fern(k, x, z, .85, r, n=7) for x, z in ((-.19, .95), (.18, -.98))]
+    if not k.far: [fern(k, x, z, .85, r, n=6) for x, z in ((-.19, .95), (.18, -.98))]
     with k.level(1, 1):      # shut: a barrier with a counterweight, resting in a fork
         for i in range(8): z0 = -.70 + i * .175; k.bar((0, .470, z0), (0, .470, z0 + .175), .052, .052, ("#A93A30", "#E6E0D2")[i % 2], "painted", (0, 1, 0), .008, 0, 1, caps=False, keep=True)
         if not k.far:
