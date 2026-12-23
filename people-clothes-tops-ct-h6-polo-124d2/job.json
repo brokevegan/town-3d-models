@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-ct-h6-polo-124d2",
+ "id": "1798054231",
+ "exit": 0,
+ "seconds": 200,
+ "files": [
+  "design/blender/people/out/tops-ct-h6.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
