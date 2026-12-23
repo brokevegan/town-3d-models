@@ -1,10 +1,11 @@
 {
- "id": "1798046272",
+ "id": "1798046511",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "check",
-  "all",
-  "who=woman,man,kid,heavy,old",
-  "n=20"
+  "sweep,fish,paint,water,drink,phone",
+  "who=woman",
+  "trace=1",
+  "n=4"
  ]
 }
