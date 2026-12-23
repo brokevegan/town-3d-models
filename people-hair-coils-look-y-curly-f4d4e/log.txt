@@ -1,0 +1,17 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:350: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*lin("#a9bccb"), 1); bg.inputs[1].default_value = .85; sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.2; sun.angle = .06; so = bpy.data.objects.new("s", sun); so.rotation_euler = (math.radians(50), 0, math.radians(38)); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:354: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = k[1]; bs.inputs["Metallic"].default_value = k[2]; bs.inputs["Specular IOR Level"].default_value = .15 if k[0] else .5
+00:24.159  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:24.807  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:25.297  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:27.039  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:27.747  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:28.234  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+body 16.9
+style:curly level 1: 968 triangles, 1029 points, 20.4 kB
+picture coils-y (396, 2160, 4)
+time 25.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
