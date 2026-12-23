@@ -1,17 +1,12 @@
 {
- "id": "1798048294",
+ "id": "1798050075",
  "script": "design/blender/people/hair_short.py",
  "args": [
-  "out=x",
+  "out=s",
   "page=60",
   "see=all",
-  "cols=6",
-  "hair=red,blond,brown",
-  "who=woman,heavy",
-  "buzz",
-  "fade",
-  "bangs",
-  "bluntbob",
-  "bob"
+  "cols=12",
+  "hair=brown,black,blond,red,grey",
+  "who=man,dark,heavy,woman,child,old,man"
  ]
 }
