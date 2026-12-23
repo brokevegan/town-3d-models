@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 894, in <module>
+    else: me.look(B_, a[0], want, opt)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_tops.py", line 847, in look
+    near = opt.get("near", "torso"); W_, H_, cy, hh = {"torso": (300, 380, .70, .62), "body": (230, 520, .53, 1.14), "neck": (380, 330, .87, .30), "dress": (300, 480, .58, .92)}[near]; k = float(opt.get("size", 1)); W_, H_ = int(W_ * k), int(H_ * k); who = opt.get("who", "woman,man").split(","); turns = [float(x) for x in opt.get("turn", "25,180").split(",")]; poses = opt.get("pose", "idle@0.1").split(","); hh *= float(opt.get("zoom", 1)); cy += float(opt.get("lift", 0))
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'one'
+
+Error: script failed, file: 'design/blender/people/clothes_tops.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
