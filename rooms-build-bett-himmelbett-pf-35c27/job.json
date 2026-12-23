@@ -1,0 +1,13 @@
+{
+ "name": "rooms-build-bett-himmelbett-pf-35c27",
+ "id": "1798009023",
+ "exit": 0,
+ "seconds": 35,
+ "files": [
+  "js/town/assets/rooms/spiegel.bin",
+  "js/town/assets/rooms/himmelbett.bin",
+  "js/town/assets/rooms/pflanze.bin",
+  "js/town/assets/rooms/bett.bin",
+  "js/town/assets/rooms/schaukelstuhl.bin"
+ ]
+}
