@@ -78,7 +78,8 @@ def bodies(B):
     """Skin of head and neck and the shirt of the kit on every kind of body, as trees that know the distance to them."""
     if not hasattr(B, "skins_"):
         import clothes
-        m = clothes.PARTS["top:shirt"](B, 1)[0]; ids = [i for i, x in enumerate(B.reg) if x in ("head", "neck")]; tr = lambda V, F_: BVHTree.FromPolygons([Vector(p) for p in V], [tuple(int(i) for i in f) for f in F_]); keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; B.skins_ = []
+        m = clothes.shirt(B, 1)[0]      # the kit's own shirt: clothes_tops.py puts another one under the same name into PARTS, and the hair must not depend on which file was loaded first
+        ids = [i for i, x in enumerate(B.reg) if x in ("head", "neck")]; tr = lambda V, F_: BVHTree.FromPolygons([Vector(p) for p in V], [tuple(int(i) for i in f) for f in F_]); keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; B.skins_ = []
         for mix, face in BODIES: face = face if face in B.heads else None; B.skins_.append(((mix, face), tr(rest(B)(B.V, B.W, mix, face), [B.F[i] for i in ids]), tr(rest(B)(np.array(m.v), np.array(m.w), mix, face), keep)))
     return B.skins_
 def lack(tree, p, need, way):

@@ -1,0 +1,16 @@
+{
+ "id": "1798038799",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-q2",
+  "jacket:coat+neck:scarf,jacket:puffer+neck:knitscarf,jacket:raincoat,jacket:robe,jacket:apron,jacket:hivis,jacket:blazer+neck:tie",
+  "near=body",
+  "px=.75",
+  "spp=8",
+  "q=0",
+  "who=woman",
+  "pose=bow@1.1,sad@1.6,read@2,pick_up@0.8,pet@1,harvest@1.3,seat@2",
+  "turn=65"
+ ]
+}
