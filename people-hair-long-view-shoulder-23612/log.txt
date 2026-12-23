@@ -1,3 +1,27 @@
-shoulder 1490 triangles 1147 points {'': 1008, 'under': 416, 'body': 66}
-00:19.178  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
-Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+strands 27.3
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py:286: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(name); mt.use_nodes = True; nt = mt.node_tree; bs = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"); at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "Col"; bs.inputs["Roughness"].default_value = .45 if hair else .7
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py:290: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  M0, M1 = material("cloth", False), material("hair", q < 2); w_ = bpy.data.worlds.new("w"); w_.use_nodes = True; bg = next(x for x in w_.node_tree.nodes if x.type == "BACKGROUND"); bg.inputs[0].default_value = (.62, .72, .82, 1); bg.inputs[1].default_value = .75; sc.world = w_
+shoulder 1490 triangles 1147 points {'': 1008, 'body': 66, 'under': 416} 27.5 s
+00:36.268  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:39.600  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:42.716  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:45.642  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  drawn 42.0
+long 1770 triangles 1323 points {'': 1184, 'body': 66, 'under': 520} 42.2 s
+00:49.246  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:52.481  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:55.572  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+00:58.412  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  drawn 54.8
+bun 1520 triangles 1110 points {'': 652, 'under': 504, 'updo': 364} 54.9 s
+01:01.877  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:04.991  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:08.019  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+01:10.869  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_v.png'
+  drawn 67.3
+picture view-hl-a
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

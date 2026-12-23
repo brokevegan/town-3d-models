@@ -1,9 +1,10 @@
 {
  "name": "people-hair-long-view-shoulder-23612",
- "id": "1798012612",
- "exit": -6,
- "seconds": 24,
+ "id": "1798012745",
+ "exit": 0,
+ "seconds": 75,
  "files": [
-  "design/blender/people/out/base.cache"
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/view-hl-a.png"
  ]
 }
