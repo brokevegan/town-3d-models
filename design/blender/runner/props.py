@@ -14,26 +14,27 @@ RED, WHITE, YEL = "#B23A2C", "#EFE9DC", "#E0A72C"
 @prop("kiste", lods=(0,), view="all")
 def kiste(k):
     """A wooden transport crate .95 x .74 x .95 m: boards with gaps, corner posts, slanting braces, iron corners, a loose lid."""
-    w, h = U(.95), U(.74); c, c2 = "#A9804F", "#8A6238"; t = U(.045)
+    w, h = U(.95), U(.74); c, c2 = "#B08350", "#EDE3CC"; t = U(.045)      # (the frame is painted cream: a brown crate on a brown forest road must be seen in time)
     k.box(w - 2 * t, h - .01, w - 2 * t, "#3A2A1C", 0, .004, 0, surf="planks", b=0)
     for f in ("+z", "-z", "+x", "-x"):
         with k.on(f, w / 2 - t):
             for i in range(4): hh = (h - .012) / 4; k.plaque((k.R.random() - .5) * .004, .006 + hh * (i + .5), w - .004, hh - .007, t * .55, c if i % 2 else "#B58B58", surf="planks", b=.004, grid=4)
-            for s in (-1, 1): k.plaque(s * (w / 2 - .024), h / 2, .048, h, t, c2, z=0, surf="timber", b=.005)
-            k.bar((-w / 2 + .05, .035, t * .5 + .004), (w / 2 - .05, h - .035, t * .5 + .004), .046, t * .9, c2, "timber", (0, 0, 1), .005, hide="-z")
+            for s in (-1, 1): k.plaque(s * (w / 2 - .024), h / 2, .052, h, t, c2, z=0, surf="painted", b=.005, wob=None)
+            k.bar((-w / 2 + .05, .035, t * .5 + .004), (w / 2 - .05, h - .035, t * .5 + .004), .050, t * .9, c2, "painted", (0, 0, 1), .005, hide="-z")
             for s in (-1, 1):
                 for y in (.022, h - .022): k.plaque(s * (w / 2 - .020), y, .042, .040, .006, IRON, z=t, b=.002); k.ball(.0045, IRON, s * (w / 2 - .022), y, t + .007, seg=6)
     for i in range(5): d = w / 5; k.box(w + .010, .020, d - .006, "#B58B58" if i % 2 else c, (k.R.random() - .5) * .008, h - .006, -w / 2 + d * (i + .5), surf="planks", b=.004)
-    for s in (-1, 1): k.box(.040, .016, w - .02, c2, s * w * .30, h + .013, 0, surf="timber", b=.004)
+    for s in (-1, 1): k.box(.044, .016, w - .02, c2, s * w * .30, h + .013, 0, surf="painted", b=.004)
 @prop("kiste2", lods=(0,), view="all")
 def kiste2(k):
     """The same size, open and full of apples and straw."""
-    w, h = U(.95), U(.70); c, c2 = "#94764F", "#7A5836"; t = U(.04)
+    w, h = U(.95), U(.70); c, c2 = "#A07C50", "#EDE3CC"; t = U(.04)
     k.box(w - 2 * t, h * .80, w - 2 * t, "#4A3522", 0, .004, 0, surf="planks", b=0)
     for f in ("+z", "-z", "+x", "-x"):
         with k.on(f, w / 2 - t):
             for i in range(3): hh = h / 3; k.plaque(0, hh * (i + .5), w - .004, hh - .016, t * .55, c if i % 2 else "#A2845A", surf="planks", b=.004, grid=4)
-            for s in (-1, 1): k.plaque(s * (w / 2 - .022), h / 2 + .006, .044, h + .012, t, c2, surf="timber", b=.005)
+            for s in (-1, 1): k.plaque(s * (w / 2 - .024), h / 2 + .006, .050, h + .012, t, c2, surf="painted", b=.005)
+            k.plaque(0, h - .022, w - .06, .044, t * .9, c2, surf="painted", b=.005)
     r = random.Random(5); k.lathe([(w * .60, h * .80), (w * .44, h * .90), (0, h * .97)], "#C8A860", 12, surf="straw", cap=False)
     for i in range(34):
         a, q = i * 2.4, math.sqrt((i + .5) / 34) * w * .43; x, z = math.sin(a) * q, math.cos(a) * q; k.ball(.030 + r.random() * .004, ("#B4392A", "#C24A30", "#C98A34", "#A6402C")[i % 4], x * 1.02, h * .93 + (1 - (q / w / .43) ** 2) * .035, z * 1.02, seg=7, surf="painted")
@@ -401,9 +402,28 @@ def fernsehturm(k):
     C = "#CFC9BE"; k.lathe([(.50, 0), (.30, 1.2), (.22, 4), (.17, 9)], C, 22, surf="plaster", cap=False, keep=True); k.lathe([(.17, 8.6), (.62, 9.0), (.80, 9.3), (.80, 9.5), (.62, 9.7), (.62, 9.95), (.46, 10.1), (.46, 10.35), (.14, 10.5)], C, 30, surf="plaster", cap=False, keep=True)
     with k.having(finish="glass"): k.lathe([(.815, 9.32), (.815, 9.48)], "#4A5A66", 30, cap=False, keep=True); k.lathe([(.635, 9.74), (.635, 9.90)], "#4A5A66", 30, cap=False, keep=True)
     for i in range(6): k.lathe([(.09 - i * .011, 10.5 + i * .5), (.085 - i * .011, 11.0 + i * .5)], RED if i % 2 else WHITE, 14, cap=False, keep=True)
-@prop("burg", 3, 2, lods=(2,), view="front", ground=False)
+@prop("burg", 5, 3, lods=(2,), view="front", ground=False)
 def burg(k):
-    """A castle on its rock."""
-    st = "#DCCBAE"; k.rock(0, -1.2, 0, 4.6, 3.0, 3.4, seed=12, sub_=5)
-    k.box(2.0, 1.3, 1.1, st, .1, 1.1, 0, surf="stonewall", vert=True, keep=True); k.hip(2.0, 1.1, 2.4, .8, "#8E5A46", ridge=1.1, x=.1); k.box(.7, 2.8, .7, st, -.9, 1.0, .3, surf="stonewall", vert=True, keep=True); k.hip(.7, .7, 3.8, 1.0, "#6E5148", x=-.9, z=.3); k.lathe([(.42, 1.0), (.40, 3.0), (.48, 3.1), (.48, 3.3)], st, 22, 1.25, 0, .35, surf="stonewall", cap=False, keep=True); k.lathe([(.56, 3.3), (.25, 4.1), (0, 4.8)], "#6E5148", 22, 1.25, 0, .35, surf="shingle", cap=False, keep=True)
-    with k.on("+z", .552): [k.pic(x, y, .16, .28, "win:%d" % (i % 8), .004) for i, (x, y) in enumerate((x, y) for x in (-.4, 0, .4, .8) for y in (1.4, 1.9))]
+    """A castle on its rock: a curtain wall with a gatehouse and two round towers, behind it the great hall, the keep and a stair turret."""
+    st, pl, RT, SL = "#FFF3DA", "#F4E6C8", "#A2583F", "#5F7288"
+    def teeth(x0, x1, y, z, d=.10, w=.15, h=.17, step=.29):
+        n = max(1, round((x1 - x0 - w) / step))
+        for i in range(n + 1): k.box(w, h, d, st, x0 + w / 2 + (x1 - x0 - w) * i / n, y, z, surf="stonewall", keep=True, b=0)
+    def tower(x, z, r, y0, y1, cone, c=SL, seg=16):
+        k.lathe([(r * 1.12, y0), (r, y0 + .5), (r * .97, y1 - .30), (r * 1.20, y1 - .12), (r * 1.20, y1)], st, seg, x, 0, z, surf="stonewall", cap=False, keep=True); k.lathe([(r * 1.42, y1 - .03), (r * .92, y1 + cone * .30), (r * .40, y1 + cone * .70), (0, y1 + cone)], c, seg, x, 0, z, surf="shingle", cap=False, keep=True); k.cyl(.012, .008, .34, "#D9A93A", x, y1 + cone - .02, z, 5, keep=True)
+    k.rock(0, -1.6, -.1, 6.6, 3.1, 4.0, seed=12, sub_=7); k.rock(-2.3, -1.2, .7, 2.2, 1.9, 1.7, seed=5, sub_=4); k.rock(2.1, -1.4, .8, 2.6, 2.0, 1.6, seed=8, sub_=4)
+    # the curtain wall
+    k.box(4.4, 1.35, .22, st, 0, .30, 1.0, surf="stonewall", keep=True, b=0); teeth(-2.2, 2.2, 1.65, 1.06); tower(-2.2, .95, .40, .1, 2.15, .95); tower(2.2, .95, .44, .1, 2.45, 1.10)
+    # the gatehouse
+    k.box(.92, 1.95, .50, st, .30, .30, 1.12, surf="stonewall", keep=True, b=0); teeth(-.20, .80, 2.25, 1.35, h=.18, w=.16, step=.28)
+    with k.on("+z", 1.375):
+        k.plaque(.30, .72, .40, .72, .02, "#2A1F18", b=0, keep=True); k.arc(.30, 1.08, .20, .20, .05, .04, "#EFE2C6", n=8, surf="ashlar"); [k.pic(x, 1.55, .13, .30, "win:%d" % i, .004) for i, x in ((1, .08), (4, .52))]
+    # the great hall, plastered, with a steep red roof and two rows of windows
+    k.box(2.0, 1.75, .95, pl, .95, .95, -.25, surf="plaster", keep=True, b=0); k.hip(2.0, .95, 2.70, 1.15, RT, ridge=1.35, x=.95, z=-.25); tower(1.98, -.05, .22, 1.0, 3.55, .95, seg=12)
+    with k.on("+z", .228): [k.pic(x, y, .17, .32, "win:%d" % (i % 8), .004) for i, (x, y) in enumerate((x, y) for y in (2.35, 1.86) for x in (.18, .52, .86, 1.20, 1.54))]
+    # the keep
+    k.box(.98, 3.35, .98, st, -.80, .90, -.35, surf="stonewall", keep=True, b=0); k.box(1.16, .16, 1.16, st, -.80, 4.18, -.35, surf="stonewall", keep=True, b=0); teeth(-1.38, -.22, 4.34, .18, h=.20, w=.18, step=.32); k.hip(.80, .80, 4.36, 1.05, SL, x=-.80, z=-.40)
+    with k.on("+z", .144): [k.pic(x, y, .12, .30, "win:%d" % i, .004) for i, (x, y) in enumerate(((-1.02, 3.70), (-.58, 3.70), (-.80, 2.95), (-.80, 2.20)))]
+    # the chapel
+    k.box(.62, 1.05, .60, pl, -1.72, .95, .10, surf="plaster", keep=True, b=0); k.hip(.62, .60, 2.0, .80, RT, x=-1.72, z=.10)
+    with k.on("+z", .404): k.pic(-1.72, 1.66, .16, .42, "win:5", .004)
