@@ -1,0 +1,14 @@
+{
+ "id": "1798021253",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "qS",
+  "hat:party,hat:helmet",
+  "who=woman,child,heavy",
+  "near=head",
+  "turn=30,180",
+  "q=0",
+  "pose=idle@0"
+ ]
+}
