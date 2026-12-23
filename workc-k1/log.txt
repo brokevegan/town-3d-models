@@ -1,0 +1,24 @@
+people ready 16.2
+pick_up: 1.6 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest thumbR 1175 degrees a second at 0.37
+   arm L: forearm turned 35 at 0.47, wrist bent 40 at 0.50, sideways 39 at 0.47
+   arm R: forearm turned 33 at 0.79, wrist bent 30 at 0.73, sideways 22 at 0.49, TOO SHORT by 0.19 at 0.31
+   woman: lowest -0.025, arm 0.21 in the body (0.05 R y2.6 z0.2)
+   man: lowest -0.030, arm 0.14 in the body (0.05 R y2.7 z0.3)
+   kid: lowest -0.019, arm 0.17 in the body (0.05 R y2.0 z0.2)
+   heavy: lowest -0.041, arm 0.16 in the body (0.05 R y2.7 z0.3)
+   old: lowest -0.094, arm 0.26 in the body (0.00 R y2.6 z0.1)
+drink: 3.8 s, legs too short 0.000, seam 3.4 (inside 15.8) degrees, quickest armR 236 degrees a second at 0.42
+   arm L: forearm turned 25 at 0.16, wrist bent 22 at 0.54, sideways 21 at 0.86
+   arm R: forearm turned 132 at 0.40, wrist bent 47 at 0.40, sideways 51 at 0.40
+   woman: lowest -0.010, arm 0.08 in the body (0.45 L y3.3 z0.1), thing lowest 3.71
+   man: lowest -0.014, thing lowest 4.06
+   kid: lowest -0.013, arm 0.04 in the body (0.50 L y2.6 z0.1), thing 0.09 in the body (0.35 y4.2 z0.3), thing lowest 3.04
+   heavy: lowest -0.026, arm 0.04 in the body (0.55 L y3.6 z0.2), thing lowest 4.06
+   old: lowest -0.031, arm 0.14 in the body (0.55 L y3.3 z-0.0), thing lowest 3.56
+check done 21.9
+00:28.736  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-c-n1.jpg'
+picture work-c-n1.jpg 1052 265
+look done 24.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
