@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-nn2-shirt-db256",
+ "id": "1798045845",
+ "exit": 0,
+ "seconds": 67,
+ "files": [
+  "design/blender/people/out/tops-nn2.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
