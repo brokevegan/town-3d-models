@@ -1,0 +1,15 @@
+{
+ "id": "1798019850",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-l2",
+  "jacket:waistcoat,jacket:puffervest,jacket:hivis",
+  "near=torso",
+  "px=.4",
+  "q=2",
+  "who=heavy,child",
+  "turn=30,160",
+  "spp=8"
+ ]
+}
