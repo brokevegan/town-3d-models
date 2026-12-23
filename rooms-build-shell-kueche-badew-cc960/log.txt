@@ -1,9 +1,9 @@
-  shell-kueche       10666 triangles, 10858 points, 4 parts, 74 colours, 56 KB, box [[-1.28, -0.099, -1.13], [1.212, 1.38, 1.012]], 0 + 1 s
-  badewanne          6990 triangles, 6100 points, 2 parts, 16 colours, 35 KB, box [[0.109, -0.0, -1.02], [1.158, 0.544, -0.46]], 0 + 0 s
-!! badewanne: goes through a wall or the floor: [[0.109, -0.0, -1.02], [1.158, 0.544, -0.46]]
+  shell-kueche       10666 triangles, 10858 points, 4 parts, 74 colours, 56 KB, box [[-1.28, -0.099, -1.13], [1.212, 1.38, 1.012]], 0 + 2 s
+  badewanne          7006 triangles, 6115 points, 2 parts, 17 colours, 35 KB, box [[0.122, -0.0, -1.02], [1.158, 0.544, -0.46]], 0 + 1 s
+!! badewanne: goes through a wall or the floor: [[0.122, -0.0, -1.02], [1.158, 0.544, -0.46]]
   handtuch           1010 triangles, 825 points, 3 parts, 2 colours, 7 KB, box [[-0.431, 0.4, -0.983], [-0.164, 0.903, -0.915]], 0 + 0 s
 !! handtuch: a piece should have 1,500 to 9,000 triangles
-  traktor            13885 triangles, 14736 points, 2 parts, 53 colours, 77 KB, box [[-0.4, -0.017, -1.352], [0.4, 0.838, 1.206]], 0 + 1 s
+  traktor            13885 triangles, 14736 points, 2 parts, 53 colours, 77 KB, box [[-0.4, -0.017, -1.352], [0.4, 0.838, 1.206]], 0 + 2 s
 !! traktor: a piece should have 1,500 to 9,000 triangles
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
