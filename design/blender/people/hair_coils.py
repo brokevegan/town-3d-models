@@ -59,7 +59,7 @@ class Coils(Hair):
             for j in range(n + 1):
                 x, t = square(i, j, n); P[i, j] = (x, t); ph = (E(t) + ov(t)) * x; I[i, j] = s._v(at(t, ph, thick(t, ph) + (.006 if x < .999 or ov(t) > .02 else .003)), B)
                 if slit and i * 2 == n and j * 2 / n - 1 > slit[1]: p = s.m.v[I[i, j]].copy(); s.m.v[I[i, j]] = p - V3(slit[0], .006, 0); J_[i, j] = s._v(p + V3(slit[0], -.006, 0), B)      # the right side of the parting has points of its own
-        L = tile * 12; wave = lambda v: .18 + .56 * abs((v / .56) % 2 - 1); h = 1.35 / n
+        L = tile * 12; wave = lambda v: .33 + .42 * abs((v / .42) % 2 - 1); h = 1.35 / n
         for i in range(n):
             for j in range(n):
                 f = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
@@ -68,7 +68,7 @@ class Coils(Hair):
             loop = [(i, 0) for i in range(n)] + [(n, j) for j in range(n)] + [(i, n) for i in range(n, 0, -1)] + [(0, j) for j in range(n, 0, -1)]; R = [[I[c] for c in loop]]
             for ph_, d_ in (((.35, .30), (-.04, .004)) if s.q == 0 else ((-.04, .004),)): R.append([s._v(at(P[c][1], E(P[c][1]) + ov(P[c][1]) * ph_, max(.004, lf(P[c][1], E(P[c][1])) * d_ if d_ > .01 else d_)), B, n=unit(s.dir(P[c][1], E(P[c][1])) - V3(0, .9, 0))) for c in loop])
             for r0, r1 in zip(R, R[1:]):
-                for k in range(len(loop)): k1 = (k + 1) % len(loop); s.m.face((r0[k], r0[k1], r1[k1], r1[k]), slot="hair", tone=tone * .72, reg=reg); s.uv.append([(a if k % 2 else b, .30), (b if k % 2 else a, .30), (b if k % 2 else a, .36), (a if k % 2 else b, .36)])
+                for k in range(len(loop)): k1 = (k + 1) % len(loop); s.m.face((r0[k], r0[k1], r1[k1], r1[k]), slot="hair", tone=tone * .72, reg=reg); s.uv.append([(a if k % 2 else b, .34), (b if k % 2 else a, .34), (b if k % 2 else a, .40), (a if k % 2 else b, .40)])
         return I, P
     def spots(s, k, lo=0.0, hi=1.0, wild=.12):
         """k places spread evenly over the hair: (direction t, angle ph, place 0 crown … 1 hairline)."""
@@ -135,7 +135,7 @@ class Coils(Hair):
         def at(x, t): p = x * end; d = z * math.cos(p) * flat + (x_ * math.cos(t) + y_ * math.sin(t)) * math.sin(p); e = unit(d); return c + d * r * (1 - (.55 if s.q < 1 else .12) * smooth(.80, 1.0, x)) * (1 + (bump(e) if bump else 0)), e
         for i in range(n + 1):
             for j in range(n + 1): x, t = square(i, j, n); p, e = at(x, t); I[i, j] = s._v(p, s.B, n=e)
-        wave = lambda v: .18 + .56 * abs((v / .56) % 2 - 1); h = 4.6 * r / n / (tile * 12)
+        wave = lambda v: .33 + .42 * abs((v / .42) % 2 - 1); h = 4.6 * r / n / (tile * 12)
         for i in range(n):
             for j in range(n): f = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; s._face([I[k] for k in f], [(lerp(a, b, (k[0] % 2) * .56 + .22 + .22 * jit[k][0]), wave(k[1] * h + .05 * jit[k][1])) for k in f], tone, reg=reg)
         return at
@@ -171,12 +171,9 @@ Coils.pleats = pleats
 R_ = lambda r, a, b: r.uniform(a, b)
 
 # ---------- open curls ----------
-def lumps(H, q, line, lift, ov, amp, seed=3, radial=False, nn=(None, None, 13, 7), dark=.45):
-    """Levels 2 and 3: the volume alone. Every point stands a little higher or lower than the next one, the low ones are darker: curls seen from afar."""
-    r = np.random.default_rng(seed); low = []; ov = F(ov)
-    def bump(d): x = r.uniform(-1, 1); low.append(max(0, -x)); return amp * x
-    H.q = 1; I, P = H.shell(line, lift, n=(0, nn[q]), ov=lambda t: min(.02, ov(t)), bump=bump, radial=radial, tone=1.0, round_=.32, reg=""); H.q = q; H.smooth_normals(.45); plain(H); K = {tuple(np.round(H.m.v[i], 3)): low[k] for k, i in enumerate(I.values())}; H.noao = False; H.ao = .05
-    H.deep = lambda p: dark * min(((round(float(np.abs(np.array(k) - p).sum()), 4), v) for k, v in K.items()))[1]
+def lumps(H, q, line, lift, ov, amp, seed=3, radial=False, nn=(None, None, 13, 7), dark=.45, k=(26, 12)):
+    """Levels 2 and 3: the volume alone with a few large soft swellings, darker between them: curls seen from afar."""
+    b = H.lobes(k[q - 2], seed, .8); ov = F(ov); H.q = 1; H.shell(line, lift, n=(0, nn[q]), ov=lambda t: min(.02, ov(t)), bump=lambda d: 2 * amp * b(d), radial=radial, tone=1.0, round_=.32, reg=""); H.q = q; H.smooth_normals(.55); plain(H); H.noao = False; H.ao = .05; H.deep = lambda p: dark * min(1, max(0, .15 - b(unit(p - H.B.SC))) * 1.6)
 def plain(H, tone=lambda c: 1.0):
     H.m.a = [(a[0], round(a[1] * tone(k), 2), a[2]) for k, a in enumerate(H.m.a)]; H.uv = [[(.02, .3)] * len(c) for c in H.uv]
 def mop(H, k, rad, long, thick, turn, wild=.55, stand=(.4, 1.4), kind="curly", front=(0, 0)):
