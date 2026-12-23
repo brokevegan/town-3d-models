@@ -340,7 +340,7 @@ def patch(m, B, tree, corners, nx=4, ny=3, z=1, off=.015, slot="top", reg="torso
     A, N = hits(tree, [(p[0], p[1]) for p in rim], z, -.002); low = edge(A); m.bridge(low, ids, slot=slot, reg=reg, tone=.93); return G
 def placket(m, B, q, y1, y0, w=.085, buttons=7, x=0.0, slot="top", bslot="button", tone=1.03, r=.022, first=.06):
     """The strip with the buttons down the front, from height y1 to y0 (real heights)."""
-    t = m.bvh(); n = max(6, min(19, int((y1 - y0) / .10) + 2)) if q == 0 else 7; lay(m, B, t, [(x, y) for y in np.linspace(y1, y0, n)], w, 1, .011, slot, "torso", tone, .002 if q == 0 else .010)
+    t = m.bvh(); n = max(6, min(19, int((y1 - y0) / .10) + 2)) if q == 0 else 7; lay(m, B, t, [(x, y) for y in np.linspace(y1, y0, n)], w, 1, .011, slot, "torso", tone, .002 if q == 0 else .018)
     if buttons:
         t = m.bvh()
         for y in np.linspace(y1 - first, y0 + .10, buttons): p, n_ = seat(t, x, y, r); stud(m, p, n_, r * (1 + .3 * q), B.weights(p, SKIN), bslot, q=q)
@@ -954,7 +954,7 @@ def chef(B, q):
     if q < 2: ends_at(m, B, q); neckring(m, B, [(-.030, .028), (-.020, .042), (.10, .046), (.114, .038), (.100, .026), (.0, .022)] if q == 0 else [(-.036, .038), (.110, .042), (.03, .022)], 26 if q == 0 else 14, gap=.012)
     else: far_collar(m, B, q, [(-.02, .040), (.108, .044)] + [(.03, .020)] * (q == 2))
     if q < 3:
-        t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (24, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96) if q < 2 else None
+        t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (24, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96, off=.002 + .014 * q) if q < 2 else None
         if q == 0: strip(m, B, m.bvh(), [(x(v) - .020, up(v)) for v in Y], .016, h=.012, slot="top2", off=.004)
         [buttons(m, B, list(np.linspace(up(4.34), up(3.24), 5)), s * .150, .037, "gold", q) for s in (1, -1)] if q < 2 else [flat(m, B, t, [(s * .150, up(v) - .026), (s * .150, up(v) + .026)], .052, slot="gold", off=.026) for s in (1, -1) for v in (4.28, 3.94, 3.60, 3.26)]
     return done(m, TRUNK + LONG, mats={"top": ["twill", .82], "top2": ["twill", .82], "gold": ["plain", .32, .6]}, sheet=("jacket", "jsleeve"))
