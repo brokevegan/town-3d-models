@@ -158,15 +158,17 @@ HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written
     "glass": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
     "neck": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
     "flat": ("R", lambda t: (reach((.0, -.84 + s_(t), .64), (-.22, .02, 1), (1, 0, .2), "flat", (.45, -.8, -.6)), None), "flat", None),
-    "sheet": ("R", lambda t: (reach((-.20, -.66 + s_(t), .72), (-.42, .62, .62), (.75, .55, .1), "sheet"), None), "sheet", None),
-    "shoulder": ("R", lambda t: (_over(t), None), "fist", np.column_stack([np.cross(SHAFT, unit(V3(0, .66, .74) - SHAFT * np.dot(V3(0, .66, .74), SHAFT))), SHAFT, unit(V3(0, .66, .74) - SHAFT * np.dot(V3(0, .66, .74), SHAFT))])),
+    "sheet": ("R", lambda t: (reach((-.20, -.66 + s_(t), .72), (-.42, .62, .62), (.75, .55, .1), "sheet"), None), "sheet", "palm"),
+    "shoulder": ("R", lambda t: (_over(t), None), "fist", "thumb"),
     "high": ("R", lambda t: (reach((-.10, -.52 + s_(t), .62), (-.40, .25, 1), (0, 1, 0), "fist"), None), "fist", None),
 }
 def pose(name, t=0.0, base=None):
     r, l = HOLDS[name][1](t); z = (0, 0, 0); return dict(base or dict(footL=dict(at=z), footR=dict(at=z)), armR=r or loose(t), armL=l or loose(t))
 def seat(name, k, turn=None):
     """meta["grip"]: where a thing sits on the hand bone, so that its point k.hand lies in the grip."""
-    arms, _, g, T = HOLDS[name]; T = turn if turn is not None else T if T is not None else np.eye(3); L, hp, _ = rig.solve(pose(name)); G, _ = rig.fk(L, hp); s = "R" if "R" in arms else "L"; x, y, z = GRIP[g][2]; c = AD * x + V3(0, 0, y) + PN * z; c = c * V3(-1, 1, 1) if s == "R" else c; r4 = lambda a: [round(float(v), 4) for v in a]
+    arms, _, g, T = HOLDS[name]; T = turn if turn is not None else T if T is not None else np.eye(3); L, hp, _ = rig.solve(pose(name)); G, _ = rig.fk(L, hp); s = "R" if "R" in arms else "L"; mx = V3(-1, 1, 1) if s == "R" else V3(1, 1, 1); x, y, z = GRIP[g][2]; c = (AD * x + V3(0, 0, y) + PN * z) * mx; r4 = lambda a: [round(float(v), 4) for v in a]
+    if isinstance(T, str): # "thumb": +y runs out of the fist at the thumb, +z towards the fingers; "palm": the thing lies flat in the hand, its -z side faces the palm's way (to the person)
+        H = G["hand" + s]; th, fi, out = H @ V3(0, 0, 1), H @ (AD * mx), H @ (PN * mx); yy, zz = (th, fi) if T == "thumb" else (unit(V3(0, 1, 0) + out * -out[1]), -out); T = np.column_stack([np.cross(yy, zz), yy, zz])
     R = G["hand" + s].T @ T; h = np.array(k.hand, float) * CM; m = dict(bone="hand" + s, at=r4(c - R @ h), turn=r4(rig.quat(R)), pose="hold_" + name, arms=arms, hand=r4(h))
     if k.hand2 is not None: m["hand2"] = r4(np.array(k.hand2) * CM); m["palm"] = r4(c); m["palm2"] = r4(c * V3(-1, 1, 1))
     return m
@@ -283,7 +285,7 @@ def brief(q):
     # the side with the address (towards the person): stamp, postmark, lines of writing
     if q < 3: k.slab((-7.4, 3.9, -.62), (3.6, 4.4, .14), "white", 0); k.slab((-7.4, 3.9, -.68), (2.8, 3.6, .16), "blue", 0)
     if q == 1:
-        k.lathe([(0, 0), (1.0, 0), (1.0, .05), (0, .05)], 8, "yellow"); n = 8 * 2 + 0; sun = len(k.v) - (8 * 2 + 2); [k.v.__setitem__(i, V3(-7.4 + k.v[i][0], 4.1 + k.v[i][2], -.80 - k.v[i][1])) for i in range(sun, len(k.v))]
+        k.put(Kit(q).lathe([(1.0, 0), (1.0, .06), (0, .06)], 8, "yellow"), (-7.4, 4.1, -.76), rot(-90))
         for j in range(3): k.line([(-3.2 + .4 * x - .0, 4.8 - j * 1.3 + .35 * sin(x * 1.5), -.72) for x in range(-6, 9)], .28, "ink", up=V3(0, 0, -1))
         for j, l in enumerate((9.5, 8, 6)): k.line([(6 - l * i / 12 , -.4 - j * 2.2 + .30 * sin(i * 2.3 + j), -.72) for i in range(13)], .42, "ink", up=V3(0, 0, -1))
     elif q == 2: [k.slab((3 - j, -.6 - j * 2.4, -.62), (8 - j, .7, .1), "ink", 0) for j in range(2)]
@@ -291,8 +293,7 @@ def brief(q):
     tip = V3(0, -1.6, .95); A, B_, C = V3(-w / 2 + .2, h / 2, .16), V3(w / 2 - .2, h / 2, .16), tip; mid = V3(0, h / 2, .30); i = [k.vert(p, "root") for p in (A, mid, B_, tip, V3(-w / 4, 2.4, .72), V3(w / 4, 2.4, .72), V3(0, 2.6, .86))]; f = [(i[0], i[4], i[6], i[1]), (i[1], i[6], i[5], i[2]), (i[4], i[3], i[6]), (i[6], i[3], i[5])]
     for x in f: k.face(x, "paper2" if q > 1 else "paper", .96)
     if q == 1: d = V3(0, -.18, -.12); lo = [k.vert(k.v[j] + d, "root") for j in (i[0], i[4], i[3], i[5], i[2])]; hi = (i[0], i[4], i[3], i[5], i[2]); [k.face((hi[a], lo[a], lo[a + 1], hi[a + 1]), "paper2", .8) for a in range(4)]
-    k.lathe([(0, 0), (1.9, 0), (2.0, .3), (1.5, .55), (1.3, .42), (0, .40)] if q == 1 else [(1.9, 0), (1.6, .5), (0, .5)], k.n(14, 6, 4), "red", wob=lambda a, r, y: 1 + .05 * sin(a * 3) + .04 * sin(a * 5 + 1)); n = 0
-    seal = len(k.v) - ((14 * 4 + 2) if q == 1 else (k.n(14, 6, 4) * 2 + 1)); [k.v.__setitem__(j, V3(k.v[j][0], -1.4 + k.v[j][2], .92 + k.v[j][1])) for j in range(seal, len(k.v))]
+    k.put(Kit(q).lathe([(1.9, 0), (2.0, .3), (1.5, .55), (1.3, .42), (0, .40)] if q == 1 else [(1.9, 0), (1.6, .5), (0, .5)], k.n(14, 6, 4), "red", wob=lambda a, r, y: 1 + .05 * sin(a * 3) + .04 * sin(a * 5 + 1)), (0, -1.4, .92), rot(90))
     k.hand = V3(-7.5, -5.6, 0); return k
 
 # ========================= CROPS =========================
@@ -316,3 +317,98 @@ def tray(q):
     for s in (-1, 1): k.rod([(s * 21.0, 2.8, -4.5), (s * 22.6, 5.4, -3.6), (s * 23.2, 6.0, 0), (s * 22.6, 5.4, 3.6), (s * 21.0, 2.8, 4.5)], .62, k.n(6, 3, 3), "brass", n=k.n(9, 4, 3), caps=(False, False))
     for x, z, a, w in ((-10.5, 4.5, 40, "coffee"), (10.5, 3.6, 150, "coffee"), (.3, -5.2, 250, "coffee")): k.put(cup(q, w, "crema" if x > 1 else None), (x, 1.0, z), rot(0, a), .86)
     k.hand, k.hand2 = V3(-10.5, 0, -2), V3(10.5, 0, -2); return k
+
+# ========================= POSES, PICTURES, CHECKS =========================
+def _render(k, path, centre, width, size, spp=28, up=14, labels=()):
+    """A picture of a Kit in body units (front view, a little from above) with Blender's own renderer on the processor."""
+    import bpy
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    me = bpy.data.meshes.new("m"); me.from_pydata([(p[0], -p[2], p[1]) for p in k.v], [], [list(f) for f in k.f]); ob = bpy.data.objects.new("m", me); bpy.context.collection.objects.link(ob); mats = {}; lin = lambda c: (c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)
+    ids = []
+    for a in k.a:
+        q = (a[0], round(a[1], 1))
+        if q not in mats:
+            c = PAL.get(a[0]) or (a[0] if a[0][0] == "#" else "#9AA6B2", "plain", .8, 0); mt = bpy.data.materials.new(str(q)); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*[lin(int(c[0][j:j + 2], 16) / 255) * min(1.2, .45 + .55 * q[1]) for j in (1, 3, 5)], 1); b.inputs["Roughness"].default_value = max(.12, c[2]); b.inputs["Metallic"].default_value = c[3] * .8; me.materials.append(mt); mats[q] = len(me.materials) - 1
+        ids.append(mats[q])
+    me.polygons.foreach_set("material_index", ids); me.polygons.foreach_set("use_smooth", [True] * len(ids))
+    for text, x, y, z, h in labels: cu = bpy.data.curves.new("t", "FONT"); cu.body = text; cu.size = h; cu.align_x = "CENTER"; o = bpy.data.objects.new("t", cu); o.location = (x, -z, y); o.rotation_euler = (math.pi / 2 - math.radians(up), 0, 0); mt = bpy.data.materials.new("t"); mt.use_nodes = True; mt.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.01, .015, .03, 1); cu.materials.append(mt); bpy.context.collection.objects.link(o)
+    sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = spp; sc.cycles.max_bounces = 3; sc.cycles.use_denoising = False; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = size; sc.render.resolution_percentage = 100
+    w = bpy.data.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.66, .74, .84, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .72; sc.world = w
+    L = bpy.data.lights.new("s", "SUN"); L.energy = 2.7; L.angle = .05; lo = bpy.data.objects.new("s", L); lo.rotation_euler = (math.radians(46), 0, math.radians(35)); bpy.context.collection.objects.link(lo)
+    cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.ortho_scale = width; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; e = math.radians(up); co.location = (centre[0], -centre[2] - 30 * math.cos(e), centre[1] + 30 * math.sin(e)); co.rotation_euler = (math.pi / 2 - e, 0, 0)
+    sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 88; sc.render.filepath = path; bpy.ops.render.render(write_still=True); print("picture", os.path.relpath(path), flush=True)
+def _args(a): opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or list(THINGS); return opt, [i for x in ids for i in ([x] if x in THINGS else [t for t in THINGS if THINGS[t][1] == x])]
+def look(a):
+    """Things on a sheet, each filling its field, turned a little; the number under each = triangles."""
+    opt, ids = _args(a); q, cols, per = int(opt.get("l", 1)), int(opt.get("cols", 6)), int(opt.get("per", 36)); turn = float(opt.get("turn", 28)); up = float(opt.get("up", 22))
+    for s in range(0, len(ids), per):
+        part, out, lab = ids[s:s + per], Kit(), []; rows = -(-len(part) // cols)
+        for i, id in enumerate(part):
+            k = make(id, q); V = np.array(k.v); lo, hi = V.min(axis=0), V.max(axis=0); c = (lo + hi) / 2; R = rot(0, turn if THINGS[id][1] != "sheet" else 180 + turn * .6 if opt.get("back") else turn * .6); z = 1.62 / max(np.ptp(V[:, 1]) + .30 * np.hypot(*np.ptp(V[:, [0, 2]], axis=0)), .93 * np.hypot(np.ptp(V[:, 0]), .6 * np.ptp(V[:, 2])), 1e-3); at = V3(i % cols * 2, -(i // cols) * 2.05 / math.cos(math.radians(up)), 0); o = Kit(); o.put(k, -c); out.put(o, at, R, z); lab.append((f"{id}  {len(k.f)}", at[0], at[1] - 1.02 / math.cos(math.radians(up)), 1.2 * math.sin(math.radians(up)), .15)); print(id, "triangles", len(k.f), "before the cut", k.raw, "colours", len({a[0] for a in k.a}), "size cm", np.round(hi - lo, 1), flush=True)
+        _render(out, os.path.join(OUT, opt.get("out", "props-look") + (f"-{s // per + 1}" if len(ids) > per else "") + ".jpg"), ((cols - 1), -(rows - 1) * 1.025 / math.cos(math.radians(up)) - .06, 0), 2 * max(cols, rows * 1.03), (cols * 250, round(rows * 257)) if cols >= rows else (cols * 250, round(rows * 257)), up=up, labels=lab)
+
+WHO = {"kid": dict(kid=1, fem=.25), "woman": dict(fem=1), "heavy": dict(masc=1, heavy=.95), "man": dict(masc=1), "old": dict(fem=1, elder=1, heavy=.3)}; DRESS = {"kid": ("#E0A93A", "#3F5F8F"), "woman": ("#E8E2D4", "#46597A"), "heavy": ("#8A3A32", "#3F5F8F"), "man": ("#4E6E8E", "#39424F"), "old": ("#7A5A86", "#4A4A55")}
+class People:
+    """Dressed people in any shape and moment, exactly as the app moves them, to try things on."""
+    def __init__(s):
+        import base, clothes, clips
+        s.B = B = base.load(); s.clips = clips.CLIPS; hide = set(); G = []
+        for n in ("top:shirt", "bottom:jeans", "shoes:sneakers"): m, kw = clothes.PARTS[n](B, 1); hide |= set(kw["meta"].get("hide", ())); G.append((n, m))
+        b = B.as_mesh([z for z in ZONES if z not in hide]); s.body = Mesh(); s.body.v, s.body.w, s.body.f, s.body.a = list(b.v), list(b.w), list(b.f), [("skin", 1, "")] * len(b.f); s.zone = [B.zone[i] for i, z in enumerate(B.zone) if z not in hide]
+        for n, m in G: s.zone += [n] * len(m.f); s.body.add(m)
+        s.first = {}
+    def moment(s, who, clip="idle", t=0.0, hold=None):
+        mix = WHO[who]; B = s.B
+        if who not in s.first: s.first[who] = (B.shaped(s.body.v, s.body.w, mix), B.joints(mix))
+        P, J2 = s.first[who]; L, hp, _ = rig.solve(s.clips[clip]["fn"](t)); leg = (J2["legL"][1] - J2["footL"][1]) / (J["legL"][1] - J["footL"][1])
+        if hold: H, _, _ = rig.solve(pose(hold, t)); arms = HOLDS[hold][0]; L.update({b: R for b, R in H.items() if b[-1] in arms and b[:-1] in ("clav", "arm", "fore", "hand", "thumb", "indx", "indt", "fing", "tip")})
+        e = mix.get("elder", 0)
+        if e:
+            for b, x in (("spine", .10), ("chest", .12), ("neck", -.06), ("head", -.12)): L[b] = L[b] @ rig.rx(x * e)
+        G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
+        for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (J2[b] - J2[p]) + (hp * leg if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
+        W_ = np.array(s.body.w); out = np.zeros_like(P)
+        for i, b in enumerate(BONES): out += W_[:, i:i + 1] * ((P - J2[b]) @ G[b].T + X[b])
+        return out, G, X
+    def held(s, id, k, G, X, level=True):
+        """The Kit's points (cm) in the hand. level: what the app does with up / hand2 (figure.js, see the report)."""
+        g = seat(THINGS[id][1], k, THINGS[id][2]); return place(np.array(k.v) * CM, g, G, X, THINGS[id][3] if level else 0)
+def unquat(q): x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+def place(V, g, G, X, up=0):
+    R = G[g["bone"]] @ unquat(g["turn"]); o = X[g["bone"]] + G[g["bone"]] @ np.array(g["at"]); h = np.array(g["hand"]); p = o + R @ h
+    if up: y = R[:, 1]; ax = np.cross(y, (0, 1, 0)); l = np.linalg.norm(ax); R = (rig.axis(ax, math.atan2(l, y[1]) * up) if l > 1e-6 else np.eye(3)) @ R
+    if "hand2" in g: h2 = np.array(g["hand2"]); a, b = X["handR"] + G["handR"] @ np.array(g["palm"]), X["handL"] + G["handL"] @ np.array(g["palm2"]); p = (a + b) / 2; h = (h + h2) / 2
+    return p + (V - h) @ R.T
+def worn(a):
+    """Every thing in the hands of five people, from the front and from behind."""
+    opt, ids = _args(a); Q = People(); clip, t = opt.get("clip", "idle"), float(opt.get("t", 0)); out, lab = Kit(), []; views = [float(x) for x in opt.get("turn", "-35,150").split(",")]; who = opt.get("who", "kid,woman,heavy,man,old").split(","); x = 0; n = len(who) * len(views)
+    for r, id in enumerate(ids):
+        k = make(id, int(opt.get("l", 1)))
+        for c, w in enumerate(who):
+            P, G, X = Q.moment(w, clip, t, THINGS[id][1]); H = Q.held(id, k, G, X)
+            for d, v in enumerate(views):
+                R = rot(0, v); at = V3((c * len(views) + d) * 2.9, -r * 7.1, 0); b = Kit(); b.v = [p for p in P]; b.w = [W(root=1)] * len(P); b.f = list(Q.body.f); b.u = [None] * len(b.f); b.a = [("#E0A888" if z not in ("top:shirt", "bottom:jeans", "shoes:sneakers") else DRESS[w][0] if z == "top:shirt" else DRESS[w][1] if z == "bottom:jeans" else "#8A6A50", 1, "") for z in Q.zone]; out.put(b, at, R); h = Kit(); h.v = list(H); h.w = list(k.w); h.f, h.a, h.u = list(k.f), list(k.a), list(k.u); out.put(h, at, R)
+        lab.append((id, -1.0, -r * 7.1 + 6.2, 0, .34))
+    _render(out, os.path.join(OUT, opt.get("out", "props-worn") + ".jpg"), ((n - 1) * 1.45, 3.05 - (len(ids) - 1) * 3.55, 0), max(n * 2.9, len(ids) * 7.1), (n * 150, len(ids) * round(150 * 7.1 / 2.9)), up=6, labels=lab, spp=20)
+def check(a):
+    """Goes through things x people x moments of idle and walk: how deep is a thing in the body (hands and lower arms left out), does it touch the ground?"""
+    opt, ids = _args(a); Q = People(); tr = {}; bad = 0; F = [tuple(f) for f, z in zip(Q.body.f, Q.zone) if z not in ("hand", "forearmB", "forearmA")]; sleeve = {i for f, z in zip(Q.body.f, Q.zone) if z == "top:shirt" for i in f}; W_ = np.array(Q.body.w); fore = W_[:, [BI[b + s] for b in ("fore", "hand") for s in "LR"]].sum(axis=1) > .5; F = [f for f in F if not all(fore[i] for i in f)]; moments = [("idle", .1), ("idle", .6)] + [("walk", x / 6) for x in range(6)]
+    for id in ids:
+        k = make(id, 2); worst = (0, ""); low = (9, ""); h = THINGS[id][1]
+        for w in WHO:
+            for c, t in moments:
+                key = (w, c, t, h)
+                if key not in tr: P, G, X = Q.moment(w, c, t, h); tr[key] = (BVHTree.FromPolygons([Vector(p) for p in P], F), G, X)
+                T, G, X = tr[key]; H = Q.held(id, k, G, X); low = min(low, (float(H[:, 1].min()), f"{w} {c} {t:.2f}"))
+                for p in H:
+                    q, n, i, d = T.find_nearest(Vector(p), .6)
+                    if q is not None and (Vector(p) - q).dot(n) < 0 and d > worst[0]: worst = (d, f"{w} {c} {t:.2f} at height {p[1]:.1f}")
+        flag = worst[0] > .03 or low[0] < .05; bad += flag; print(("FAULT " if flag else "ok    ") + f"{id:18s} deepest in the body {worst[0]:.3f} ({worst[1]}), lowest point {low[0]:.2f} ({low[1]})", flush=True)
+    print("faults:", bad, "of", len(ids))
+def poses(a):
+    """The clips "hold_…" of HOLDS, written with the lead's own build script."""
+    import types, clips
+    M = types.ModuleType("clips_props"); M.CLIPS = {"hold_" + n: dict(fn=(lambda t, n=n: pose(n, t)), dur=2.0, loop=True, fps=6, meta=dict(hold=1)) for n in HOLDS}; OWNER.update({"clip:" + n: "clips_props" for n in M.CLIPS}); sys.modules["clips_props"] = M; sys.argv = [sys.argv[0], "--", "clips_props"]; import build
+if __name__ == "__main__":
+    import props_all; a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    for x in a[0].split("+"): getattr(props_all, {"look": "look", "worn": "worn", "poses": "poses", "check": "check"}[x])(a[1:])
