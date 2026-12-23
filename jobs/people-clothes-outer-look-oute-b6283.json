@@ -1,0 +1,16 @@
+{
+ "id": "1798038837",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-q1",
+  "neck:scarf,neck:knitscarf,neck:shawl,neck:lanyard,neck:stethoscope,neck:tie,neck:tape",
+  "near=body",
+  "px=.75",
+  "spp=8",
+  "q=0",
+  "who=man",
+  "pose=bow@1.1,sad@1.6,read@2,pick_up@0.8,pet@1,harvest@1.3,seat@2",
+  "turn=65"
+ ]
+}
