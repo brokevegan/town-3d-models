@@ -1,0 +1,27 @@
+{
+ "id": "1798012070",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "hoe",
+  "brot",
+  "hefezopf",
+  "fladenbrot",
+  "broetchen",
+  "karotte",
+  "beere",
+  "erdbeere",
+  "kuerbisbrot",
+  "sonnenblumenbrot",
+  "maisbrot",
+  "vollkornbrot",
+  "haferkekse",
+  "sonnenblume",
+  "brief",
+  "kartoffel",
+  "l=1",
+  "cols=4",
+  "px=450",
+  "out=critic-1"
+ ]
+}
