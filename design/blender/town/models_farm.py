@@ -571,7 +571,7 @@ def stones(k, pts, h=.20, t=.11, seed=1, cap=True, dips=(), bend=.13):
         for i in range(n - 1):
             j = i + 1
             for sg in (1, -1):
-                for (y0, o0), (y1, o1) in zip(lv, lv[1:]): q = [B(i, sg, o0, y0), B(j, sg, o0, y0), B(j, sg, o1, y1), B(i, sg, o1, y1)]; ao = [.62 if y0 == 0 else 1] * 2 + [1, 1]; k.poly(q, [(W_[sg][e] / S + sg * .3, y * h / S) for e, y in ((i, y0), (j, y0), (j, y1), (i, y1))], "#FFFFFF", "stonewall", [(V[e][0] * sg, .15, V[e][1] * sg) for e in (i, j, j, i)], ao=ao)
+                for (y0, o0), (y1, o1) in zip(lv, lv[1:]): q = [B(i, sg, o0, y0), B(j, sg, o0, y0), B(j, sg, o1, y1), B(i, sg, o1, y1)]; ao = [.62 if y0 == 0 else 1] * 2 + [1, 1]; k.poly(q, [(W_[sg][e] / S + sg * .3, y * H(R_[e]) / S) for e, y in ((i, y0), (j, y0), (j, y1), (i, y1))], "#FFFFFF", "stonewall", [(V[e][0] * sg, .15, V[e][1] * sg) for e in (i, j, j, i)], ao=ao)
             k.poly([X(i, t * .38, H(R_[i])), X(j, t * .38, H(R_[j])), X(j, -t * .38, H(R_[j])), X(i, -t * .38, H(R_[i]))], [(R_[i] / S, 0), (R_[j] / S, 0), (R_[j] / S, t / S), (R_[i] / S, t / S)], "#E8DCC8", "stonewall", (0, 1, 0), ao=.6)
         for i, sg in ((0, -1), (n - 1, 1)): u = (V[i][1] * sg, .1, -V[i][0] * sg); k.poly([X(i, -t * .55, -.02), X(i, t * .55, -.02), X(i, t * .38, H(R_[i])), X(i, -t * .38, H(R_[i]))], [(0, 0), (t / S, 0), (t / S, h / S), (0, h / S)], "#FFFFFF", "stonewall", u)
     if k.far: return
@@ -1027,7 +1027,7 @@ def bauernhof(k):
     stork's nest, a stave silo. Level = 1 + watering can + 2 x tractor (the two extras of the shop)."""
     calm(k); X, Z, W, D, H, rise = -.24, -.27, 1.36, 1.10, 1.08, .98; w, d = W / 2, D / 2; f = Z + d; J = .055; k.block(X - w - .03, X + w + .03, Z - d - .03, f + .03); T_ = lambda *a, **o: tim(k, *a, **o); BR = "#EFE3D6"
     k.patch([(X - .36, .97), (X + .40, .97), (X + .34, f - .02), (X - .34, f - .02)], "cobble", .014)
-    win = dict(frame="#D9CFB8", bars=(2, 1), sill=None, depth=.05); stall = dict(frame="#8B8F88", bars=(3, 2), sill="#CFC4AE", depth=.05)
+    win = dict(frame="#A79A82", bars=(2, 3), sill="#CFC4AE", depth=.055); stall = dict(frame="#8B8F88", bars=(3, 2), sill="#CFC4AE", depth=.05)
     with k.at(X, 0, Z):
         for face, o, a in (("+z", d, w), ("+x", w, d), ("-z", d, w), ("-x", w, d)):   # the plinth, open at the gate
             with k.on(face, o + .020):
@@ -1035,7 +1035,7 @@ def bauernhof(k):
                     k.wall(x0, x1, 0, .16, BRICK, surf="stonewall", corners=0); k.poly([(x0, .16, 0), (x1, .16, 0), (x1, .172, -.024), (x0, .172, -.024)], [(0, 0), ((x1 - x0) / .8, 0), ((x1 - x0) / .8, .03), (0, .03)], "#FFFFFF", "stonewall", (0, .9, .4), wear=.6) if not k.far else None
         # ---- the front: brick between the oak, a double gate (its right leaf is the door)
         with k.on("+z", d):
-            wand(k, -w, w, .14, H + .045, BR, [tuer(k, -.165, .035, .30, .90, "door", step=False, frame=OAK, tw=.04), k.door(.165, .035, .30, .90, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, -.525, .615, .17, .22, 7, **win), fen(k, .525, .615, .17, .22, 3, **win)], surf="brick", ground=False, corners=.008, reveal="#8C5B49")
+            wand(k, -w, w, .14, H + .045, BR, [tuer(k, -.165, .035, .30, .90, "door", step=False, frame=OAK, tw=.04), k.door(.165, .035, .30, .90, "door", glass=False, frame=OAK, step=0, lamp=False, kind="board"), fen(k, -.525, .625, .17, .19, "dark", **win), fen(k, .525, .625, .17, .19, "dark", **win)], surf="brick", ground=False, corners=.008, reveal="#8C5B49")
             T_((0, .035), (0, .95), w=.034, t=.030); T_((-.36, .985), (.36, .985), w=.086, t=.034)
             for s in (-1, 1):
                 T_((s * .345, .06), (s * .345, H - .03), w=.060, t=.030); T_((s * .655, .17), (s * .655, H - .03), w=.054, t=.020); T_((s * .37, .195), (s * .66, .195), w=.050, t=.022); T_((s * .37, .560), (s * .64, .560), w=.044); T_((s * .37, .880), (s * .64, .880), w=.040)
@@ -1101,7 +1101,7 @@ def huehnerstall(k):
     """A hen house on stilts with nest boxes, a ramp and a wired run. Level 2: the egg stall by the path. Level 3: a second, pointed house
     behind the run, and an iron cock on the roof. The run is empty: the hens belong to the animals."""
     calm(k); X, Z, W, D, F, H, rise = -.47, -.42, .78, .62, .255, .80, .40; w, d = W / 2, D / 2; tr = "#E3D9C2"; T_ = lambda *a, **o: tim(k, *a, **o); k.block(X - w, X + w, Z - d, Z + d)
-    k.patch([(-.30, .86), (.90, .86), (.90, -.16), (-.30, -.16)], "soil", .010, "#D9C3A0", wobble=.03); k.patch([(-.86, .98), (-.36, .98), (-.36, -.06), (-.86, -.06)], "gravel", .010)
+    k.patch([(-.30, .86), (.90, .86), (.90, -.16), (-.30, -.16)], "gravel", .010, "#B4936B", wobble=.03, scale=1.8); k.patch([(-.86, .98), (-.36, .98), (-.36, -.06), (-.86, -.06)], "gravel", .010)
     with k.at(X, 0, Z):
         for sx in (-1, 0, 1):   # stilts on field stones, with braces
             for sz in (-1, 1):
@@ -1325,6 +1325,7 @@ def schafweide(k):
         for face, hs in (("+x", [fen(k, -.02, .42, .19, .24, 7, **win)]), ("-x", ())):
             with k.on(face, w): wand(k, -d, d, 0, H, BRICK, hs, surf="stonewall", reveal=LIME)
         with low(k), k.on("-z", d): wand(k, -w, w, 0, H, BRICK, [fen(k, .05, .44, .18, .22, 1, **win)], gable=(0, H + rise, w), surf="stonewall", reveal=LIME)
+        [k.box(.036, H - .01, .036, BRICK, q * (w - .0215), 0, z_ * (d - .0215), b=0, surf="stonewall", keep=True, wob=0) for q in (-1, 1) for z_ in (-1, 1)] if not k.far else None
         dach(k, D, W, H, rise, "roof", ry=PI / 2, over=.085, ends=.06, barge=OAK2, rafters=OAK2, gap=.20, sag=.020, surf="shingle", thick=.018, gutter=False, backlow=k.lod > 0); schlot(k, .14, H + .16, -.14, .42, .11, pots=1); k.walllamp(0, 0) if False else None
         with k.on("+z", d): k.walllamp(.085, .70, .75) if not False else None
     climb = [(.30 - .56, .05)]

@@ -48,7 +48,7 @@ for row in ROWS:
             off = (lo + hi) / 2; sc = float((hi - lo).max() / 2 * 1.0001); bones = [[b[0], next((i for i, c in enumerate(mod.BONES) if c[0] == b[1]), -1), *[round(float(v), 5) for v in (np.array(b[2]) - ([0, G, 0] if b[0] != "root" else [0, 0, 0])) * un]] for b in mod.BONES]
             k = dict(bones=bones, off=[round(float(v), 6) for v in off], sc=round(sc, 7), height=round(float(hi[1]), 4), len=round(float(hi[2] - lo[2]), 4), lo=[round(float(v), 4) for v in lo], hi=[round(float(v), 4) for v in hi], marks={a: [round(float(v), 4) for v in (np.array(b) - [0, G, 0]) * un] for a, b in mod.MARKS.items()}, rig=getattr(mod, "RIG", "quad"), shapes=getattr(mod, "SHAPES", {}), lods=[], coats={})
             for v, c in mod.VARIANTS.items(): k["coats"][v] = {a: b for a, b in c.items()}
-            C_ = z["tex_c"]; CO[:len(C_), y0 // 4:(y0 + h) // 4, x0 // 4:(x0 + w) // 4] = C_; used = max(used, len(C_)); k["layers"] = z["layers"].tolist(); ey = z["eye"]; k["eye"] = [round(float(v), 6) for v in ey]
+            C_ = np.clip(np.round(z["tex_c"] / 4.0) * 4, 0, 255).astype(np.uint8); CO[:len(C_), y0 // 4:(y0 + h) // 4, x0 // 4:(x0 + w) // 4] = C_; used = max(used, len(C_)); k["layers"] = z["layers"].tolist(); ey = z["eye"]; k["eye"] = [round(float(v), 6) for v in ey]
             bi = {b[0]: i for i, b in enumerate(mod.BONES)}; J0, W0 = z["l0_J"], z["l0_W"]; k["feet"] = {} # how far each foot reaches from its last joint: x, z back, z front, sole, half width
             for l in ("f", "h"):
                 if l + "4L" not in bi: continue
@@ -73,6 +73,6 @@ head["coat"] = [A // 4, used, put(CO[:used].reshape(-1, 4))]
 js = json.dumps(head, separators=(",", ":")).encode(); js += b" " * (-len(js) % 4); raw = b"ANM2" + struct.pack("<I", len(js)) + js + bytes(blob)
 gz = gzip.compress(raw, 9, mtime=0); open(os.path.join(OUT, "animals.bin"), "wb").write(gz); print("animals.bin", len(raw) // 1024, "KB raw", len(gz) // 1024, "KB"); total += len(gz)
 M2 = (M[0::2, 0::2] + M[1::2, 0::2] + M[0::2, 1::2] + M[1::2, 1::2]) / 4
-total += save(os.path.join(OUT, "animals-s.webp"), S, 86); total += save(os.path.join(OUT, "animals-n.webp"), N, 90); total += save(os.path.join(OUT, "animals-m.webp"), M2, 92)
+total += save(os.path.join(OUT, "animals-s.webp"), S, 83); total += save(os.path.join(OUT, "animals-n.webp"), N, 87); total += save(os.path.join(OUT, "animals-m.webp"), M2, 92)
 for t in table: print(*t)
 print("all files %.2f MB" % (total / 1048576))
