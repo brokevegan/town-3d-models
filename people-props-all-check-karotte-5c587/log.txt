@@ -1,0 +1,12 @@
+FAULT karotte          kid 0.04 (idle 0.60 y 1.4 x -0.4 z 0.2), old 0.02 (idle 0.60 y 2.3 x -0.5 z 0.1)  lowest 0.86 (kid walk 0.50)
+ok    hoe                lowest 2.34 (kid walk 0.50)
+ok    rake               lowest 2.34 (kid walk 0.50)
+ok    broom              lowest 2.34 (kid walk 0.50)
+ok    fishingrod         lowest 2.94 (kid walk 0.50)
+ok    weizen           old 0.02 (walk 0.50 y 2.7 x -0.3 z 0.5)  lowest 2.09 (kid walk 0.50)
+ok    hafer            old 0.02 (walk 0.50 y 2.7 x -0.3 z 0.5)  lowest 2.09 (kid walk 0.50)
+ok    basket           kid 0.03 (idle 0.10 y 1.7 x -0.4 z 0.1)  lowest 0.85 (kid walk 0.50)
+faults: 1 of 8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
