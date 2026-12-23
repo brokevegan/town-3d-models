@@ -1,11 +1,9 @@
 {
  "name": "people-build-clothes-outer-8604a",
- "id": "1798018293",
- "exit": 0,
- "seconds": 44,
+ "id": "1798029993",
+ "exit": 1,
+ "seconds": 78,
  "files": [
-  "design/blender/people/out/people-clothes_outer-hi.bin",
-  "design/blender/people/out/people-clothes_outer.bin",
   "design/blender/people/out/clothes_outer.cache",
   "design/blender/people/out/base.cache"
  ]
