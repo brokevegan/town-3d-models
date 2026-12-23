@@ -1,24 +1,16 @@
 {
- "id": "1798048788",
+ "id": "1798049034",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "look",
-  "all",
-  "who=woman",
-  "n=6",
-  "per=2",
-  "px=112",
-  "out=s-all",
-  "then",
-  "look",
-  "all",
-  "who=woman,kid,heavy",
-  "at=.42,.2,.47,.42,.45,.56,.27,.3,.42,.28,.35,.14,.3,.31,.5,.35,.3,.175,.3,.5,.5,.2,.5,.3,.13",
+  "read,harvest,pet,pick_up",
+  "who=heavy,man",
+  "beard=beard:braided,neck:scarf",
+  "at=.55,.72,.5,.42",
   "n=1",
-  "per=15",
-  "cw=3.8",
-  "px=46",
-  "ink=.6",
-  "out=s-small"
+  "per=8",
+  "cw=4.2",
+  "px=230",
+  "out=s-beards"
  ]
 }
