@@ -1,0 +1,13 @@
+{
+ "id": "1798020243",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "n1",
+  "dress,cable,hoodie,sundress,mandarin,shirt_rolled,tank,chef",
+  "who=woman,heavy",
+  "turn=20,200",
+  "near=torso",
+  "size=1.2",
+  "hair=0"
+ ]
+}
