@@ -1,0 +1,14 @@
+{
+ "id": "1798067231",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-x2",
+  "blouse,peter,shirt_rolled,cable",
+  "views=woman/15/idle@0.1,man/345/idle@0.1",
+  "near=chest",
+  "zoom=1.4",
+  "per=2",
+  "size=1.3",
+  "with=bottom:jeans+shoes:sneakers"
+ ]
+}
