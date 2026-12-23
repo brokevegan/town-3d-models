@@ -1,0 +1,31 @@
+{
+ "id": "1798012834",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "shell-garten",
+  "gartenbank",
+  "gartentisch",
+  "grill",
+  "trampolin",
+  "haengematte",
+  "schaukel",
+  "vogelhaus",
+  "blumenbeet",
+  "gemuesebeet",
+  "planschbecken",
+  "traktor",
+  "giesskanne",
+  "vogelscheuche",
+  "lieferrad",
+  "handwagen",
+  "lieferwagen",
+  "herd",
+  "spuele",
+  "kaffeemaschine",
+  "esstisch",
+  "obstschale",
+  "waschbecken",
+  "waschmaschine",
+  "badeente"
+ ]
+}

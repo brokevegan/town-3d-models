@@ -582,11 +582,11 @@ def badeente(k):
         Y, O = "#E3B93C", "#D07F31"
         with k.at(x, .300, z, ry=ry, s=s), k.having(finish="varnish"):   # it looks along +x
             def body(a, b, c): t = max(0, -a - .25); return (a * .066, .030 + b * (.034 if b < 0 else .032) + .052 * t ** 1.4 - (.010 * max(0, a) if b > 0 else 0), c * .049 * (1 - .55 * t))
-            ball_(k, body, Y, 24, 12); ball_(k, lambda a, b, c: (.030 + a * .036, .092 + b * .035, c * .034), Y, 22, 13)
-            ball_(k, lambda a, b, c: (.069 + a * .019, .0835 + b * (.0072 if b > 0 else .0035) + .0055 * max(0, a) ** 2 - .0016 * c * c, c * .0170 * (1 - .22 * a * a)), O, 16, 8); ball_(k, lambda a, b, c: (.066 + a * .0165, .0805 + b * .0042 + .0030 * max(0, a) ** 2, c * .0138), tone(O, .80), 14, 6)   # a broad bill, a little open
+            ball_(k, body, Y, 20, 11); ball_(k, lambda a, b, c: (.030 + a * .036, .092 + b * .035, c * .034), Y, 20, 11)
+            ball_(k, lambda a, b, c: (.069 + a * .019, .0835 + b * (.0072 if b > 0 else .0035) + .0055 * max(0, a) ** 2 - .0016 * c * c, c * .0170 * (1 - .22 * a * a)), O, 14, 7); ball_(k, lambda a, b, c: (.066 + a * .0165, .0805 + b * .0042 + .0030 * max(0, a) ** 2, c * .0138), tone(O, .80), 10, 5)   # a broad bill, a little open
             for q in (-1, 1):
-                ball_(k, lambda a, b, c: (-.012 + a * .035, .041 + b * .020 * (1 - .30 * max(0, -a)) + .007 * max(0, -a) ** 1.5, q * (.0405 + .009 * abs(c) * (1 if c * q > 0 else .2) - .017 * max(0, -a) ** 2 - .006 * max(0, a) ** 2)), tone(Y, .95), 14, 9)
-                with k.at(.030, .092, 0, ry=math.atan2(.70, q * .62), rx=-.32): k.ball(.0088, "#F7F4EC", 0, 0, .0325, sz=.38, seg=12); k.ball(.0056, "#2B2622", 0, .0003, .0345, sz=.50, seg=10); k.ball(.0017, "#FFFFFF", .0016, .0024, .0370, seg=6)
+                ball_(k, lambda a, b, c: (-.012 + a * .035, .041 + b * .020 * (1 - .30 * max(0, -a)) + .007 * max(0, -a) ** 1.5, q * (.0405 + .009 * abs(c) * (1 if c * q > 0 else .2) - .017 * max(0, -a) ** 2 - .006 * max(0, a) ** 2)), tone(Y, .95), 12, 8)
+                with k.at(.030, .092, 0, ry=math.atan2(.70, q * .62), rx=-.32): k.ball(.0088, "#F7F4EC", 0, 0, .0325, sz=.38, seg=10); k.ball(.0056, "#2B2622", 0, .0003, .0345, sz=.50, seg=9); k.poly([(.0018 + math.cos(TAU * i / 6) * .0014, .0026 + math.sin(TAU * i / 6) * .0014, .0373) for i in range(6)], [(0, 0)] * 6, "#FFFFFF", "painted", (0, 0, 1))
             if scarf: loop(k, [(.022 + math.cos(TAU * i / 16) * .0295, .063 + .002 * math.sin(i), math.sin(TAU * i / 16) * .0285) for i in range(16)], .0064, scarf, 7, "linen")
     duck(-.14, -.02, 1, -.75, RED); duck(.08, .06, .68, -2.0 + 1.6)
 
@@ -715,7 +715,7 @@ def gartenbank(k):
         for i, z in enumerate((-.058, -.020, .018, .056, .094)): k.box(w, .018, .033, tone(W, (1, 1.07, .95, 1.04, .98)[i]), 0, .159 - .004 * (i == 4), z, surf="timber", b=.006, keep=True, wob=0, rx=.10 * (i == 4))
         for i, (y, z) in enumerate(((.214, -.0785), (.258, -.0925), (.302, -.1065), (.346, -.1200))): k.box(w, .036, .016, tone(W, (1.03, .96, 1.06, 1)[i]), 0, y, z, surf="timber", b=.006, rx=-.31, keep=True, wob=0)
         k.block(-w / 2, w / 2, -.12, .10); k.anchor("seat", -w * .24, .177, .02); k.anchor("seat", w * .24, .177, .02)
-    k.pillow(.165, .160, "#C69B48", -.150, .226, -.055, t=.075, n=7, surf="linen", ry=.18, rx=-.42)
+    k.pillow(.165, .160, "#C69B48", -.150, .224, -.044, t=.075, n=7, surf="linen", ry=.18, rx=-.42)
     with k.at(.130, .218, .010, ry=-.25):   # a straw hat and gardening gloves
         with k.having(solid=False): k.lathe([(.094, .006), (.080, .002), (.052, .006), (.048, .010), (.046, .036), (.036, .052), (.016, .058), (0, .058)], "#D9BE82", 22, surf="wicker", cap=False, sz=.92)
         k.lathe([(.0500, .010), (.0485, .022)], "#7F322B", 22, surf="linen", cap=False, sz=.92)
@@ -1035,7 +1035,7 @@ def traktor(k):
         for s in (-1, 1): k.tube([(s * .170, y - .030, L / 2), (0, y - .035, L / 2 + .220)], .014, D, 7)
         k.tube([(0, y - .035, L / 2 + .200), (0, y - .035, L / 2 + .310)], .016, D, 7); k.ring(0, y - .035, L / 2 + .318, .018, .008, D, seg=12, tube=6, surf="metal"); [k.ball(.016, "#8A332A", s * .270, y - .014, -L / 2 - .004, sz=.5, seg=8) for s in (-1, 1)]
         t = y + .020; balehay(k, -.100, t, -.330, ry=.05); balehay(k, -.110, t, -.110, ry=-.04); balehay(k, -.090, t + .172, -.230, .37, ry=.35)
-        milkcan(k, .200, t, -.350, .92); milkcan(k, .210, t, -.190, .92); pumpkin(k, -.200, t, .150, .088); pumpkin(k, -.030, t, .240, .070, "#B8682F", 1, 18); pumpkin(k, -.190, t, .340, .062, "#CF8A40", 2, 18)
+        milkcan(k, .200, t, -.350, .92); milkcan(k, .210, t, -.190, .92); pumpkin(k, -.200, t, .150, .088, seg=24); pumpkin(k, -.030, t, .240, .070, "#B8682F", 1, 16); pumpkin(k, -.190, t, .340, .062, "#CF8A40", 2, 16)
         with k.at(.160, t, .260, ry=.10): k.crate(0, 0, 0, None, .230, .300, .120); k.box(.200, .010, .270, "#7A3A30", 0, .070, 0, b=0); [apple(k, (i % 3 - 1) * .064 + .012 * (i // 3 % 2), .076 + .010 * ((i * 7) % 3), (i // 3 - 2) * .056, .034, ("#8C2C24", "#9E3D2C", "#A09A46")[i % 3], .4, i * 1.3, seg=7) for i in range(15)]
         k.tube([(.060, t + .010, .02), (.262, t + .250, .06)], .0085, "#B58C5C", 6, "timber")
     with k.at(0, 0, zc): body()
