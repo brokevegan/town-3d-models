@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-ct-p2-tee-b7f01",
+ "id": "1798065545",
+ "exit": 0,
+ "seconds": 350,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/tops-ct-p2.jpg"
+ ]
+}
