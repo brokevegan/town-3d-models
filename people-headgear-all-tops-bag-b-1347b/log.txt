@@ -1,0 +1,67 @@
+L0 top:shirt            backpack 0% 0.000 off 0.071 | postbag 3% 0.000 off 0.046 | shoulder 2% 0.000 off 0.045 | beltbag 0% 0.000 off 0.103 | toolbelt 0% 0.000 off 0.110
+L0 top:tee              backpack 0% 0.000 off 0.071 | postbag 4% 0.000 off 0.043 | shoulder 4% 0.000 off 0.043 | beltbag 0% 0.000 off 0.054 | toolbelt 0% 0.000 off 0.058
+L0 top:longsleeve       backpack 0% 0.000 off 0.072 | postbag 0% 0.000 off 0.062 | shoulder 0% 0.000 off 0.061 | beltbag 0% 0.000 off 0.085 | toolbelt 0% 0.000 off 0.090
+L0 top:henley           backpack 0% 0.000 off 0.071 | postbag 0% 0.000 off 0.051 | shoulder 0% 0.000 off 0.050 | beltbag 0% 0.000 off 0.069 | toolbelt 0% 0.000 off 0.072
+skin in the neckline 64
+L0 top:scoop            backpack 0% 0.000 off 0.072 | postbag 0% 0.000 off 0.062 | shoulder 0% 0.000 off 0.062 | beltbag 0% 0.000 off 0.086 | toolbelt 0% 0.000 off 0.090
+L0 top:boat             backpack 0% 0.000 off 0.071 | postbag 2% 0.000 off 0.044 | shoulder 2% 0.000 off 0.044 | beltbag 0% 0.000 off 0.061 | toolbelt 0% 0.000 off 0.066
+skin in the neckline 252
+L0 top:tank             backpack 0% 0.000 off 0.068 | postbag 0% 0.000 off 0.054 | shoulder 0% 0.000 off 0.053 | beltbag 0% 0.000 off 0.070 | toolbelt 0% 0.000 off 0.073
+L0 top:raglan           backpack 0% 0.000 off 0.071 | postbag 2% 0.000 off 0.045 | shoulder 2% 0.000 off 0.046 | beltbag 0% 0.000 off 0.061 | toolbelt 0% 0.000 off 0.065
+skin in the neckline 20
+L0 top:jersey           backpack 0% 0.000 off 0.064 | postbag 7% 0.002 off 0.023 | shoulder 8% 0.002 off 0.024 | beltbag 0% 0.000 off 0.038 | toolbelt 0% 0.000 off 0.042
+skin in the neckline 8
+L0 top:polo             backpack 0% 0.000 off 0.071 | postbag 2% 0.000 off 0.048 | shoulder 2% 0.000 off 0.047 | beltbag 0% 0.000 off 0.066 | toolbelt 0% 0.000 off 0.070
+L0 top:turtle           backpack 0% 0.000 off 0.072 | postbag 0% 0.000 off 0.061 | shoulder 0% 0.000 off 0.060 | beltbag 0% 0.000 off 0.084 | toolbelt 0% 0.000 off 0.089
+L0 top:sweater          backpack 0% 0.000 off 0.067 | postbag 5% 0.000 off 0.030 | shoulder 5% 0.000 off 0.031 | beltbag 0% 0.000 off 0.039 | toolbelt 0% 0.000 off 0.044
+L0 top:cable            backpack 0% 0.000 off 0.065 | postbag 13% 0.016 off 0.023 | shoulder 14% 0.015 off 0.024 | beltbag 2% 0.000 off 0.033 | toolbelt 6% 0.000 off 0.036
+L0 top:hoodie           backpack 0% 0.000 off 0.065 | postbag 8% 0.024 off 0.027 | shoulder 9% 0.023 off 0.027 | beltbag 0% 0.000 off 0.037 | toolbelt 0% 0.000 off 0.038
+L0 top:shirt_rolled     backpack 0% 0.000 off 0.071 | postbag 4% 0.000 off 0.037 | shoulder 4% 0.000 off 0.036 | beltbag 0% 0.000 off 0.051 | toolbelt 0% 0.000 off 0.053
+L0 top:shirt_open       backpack 0% 0.000 off 0.060 | postbag 13% 0.011 off 0.017 | shoulder 16% 0.010 off 0.015 | beltbag 8% 0.000 off 0.025 | toolbelt 13% 0.002 off 0.039
+L0 top:mandarin         backpack 0% 0.000 off 0.071 | postbag 2% 0.000 off 0.044 | shoulder 4% 0.000 off 0.044 | beltbag 0% 0.000 off 0.058 | toolbelt 0% 0.000 off 0.061
+skin in the neckline 16
+L0 top:blouse           backpack 0% 0.000 off 0.071 | postbag 5% 0.000 off 0.038 | shoulder 4% 0.000 off 0.037 | beltbag 0% 0.000 off 0.102 | toolbelt 0% 0.000 off 0.110
+skin in the neckline 32
+L0 top:ruffle           backpack 0% 0.000 off 0.071 | postbag 3% 0.000 off 0.039 | shoulder 4% 0.000 off 0.037 | beltbag 0% 0.000 off 0.103 | toolbelt 0% 0.000 off 0.109
+L0 top:peter            backpack 0% 0.000 off 0.071 | postbag 0% 0.000 off 0.048 | shoulder 0% 0.000 off 0.047 | beltbag 0% 0.000 off 0.103 | toolbelt 0% 0.000 off 0.110
+L0 top:chef             backpack 0% 0.000 off 0.065 | postbag 5% 0.000 off 0.026 | shoulder 6% 0.000 off 0.026 | beltbag 0% 0.000 off 0.039 | toolbelt 0% 0.000 off 0.044
+skin in the neckline 28
+L0 top:scrubs           backpack 0% 0.000 off 0.065 | postbag 5% 0.000 off 0.027 | shoulder 6% 0.000 off 0.027 | beltbag 0% 0.000 off 0.036 | toolbelt 0% 0.000 off 0.040
+skin in the neckline 56
+L0 top:wrap             backpack 0% 0.000 off 0.071 | postbag 0% 0.000 off 0.057 | shoulder 0% 0.000 off 0.056 | beltbag 0% 0.000 off 0.042 | toolbelt 0% 0.000 off 0.063
+skin in the neckline 36
+L0 top:dress            backpack 0% 0.000 off 0.072 | postbag 0% 0.000 off 0.059 | shoulder 0% 0.000 off 0.058 | beltbag 0% 0.000 off 0.059 | toolbelt 0% 0.000 off 0.066
+skin in the neckline 520
+L0 top:sundress         backpack 0% 0.000 off 0.080 | postbag 0% 0.000 off 0.061 | shoulder 0% 0.000 off 0.060 | beltbag 0% 0.000 off 0.060 | toolbelt 0% 0.000 off 0.066
+skin in the neckline 20
+L0 top:tunic            backpack 0% 0.000 off 0.070 | postbag 5% 0.000 off 0.036 | shoulder 5% 0.000 off 0.036 | beltbag 0% 0.000 off 0.048 | toolbelt 0% 0.000 off 0.054
+L1 top:shirt            backpack - | postbag 2% 0.000 off 0.051 | shoulder 5% 0.000 off 0.051 | beltbag 0% 0.000 off 0.083 | toolbelt 0% 0.000 off 0.100
+L1 top:tee              backpack - | postbag 2% 0.000 off 0.050 | shoulder 8% 0.001 off 0.047 | beltbag 0% 0.000 off 0.058 | toolbelt 0% 0.000 off 0.064
+L1 top:longsleeve       backpack - | postbag 0% 0.000 off 0.068 | shoulder 0% 0.000 off 0.067 | beltbag 0% 0.000 off 0.094 | toolbelt 0% 0.000 off 0.098
+L1 top:henley           backpack - | postbag 0% 0.000 off 0.053 | shoulder 0% 0.000 off 0.052 | beltbag 0% 0.000 off 0.075 | toolbelt 0% 0.000 off 0.080
+L1 top:scoop            backpack - | postbag 0% 0.000 off 0.069 | shoulder 0% 0.000 off 0.067 | beltbag 0% 0.000 off 0.096 | toolbelt 0% 0.000 off 0.100
+L1 top:boat             backpack - | postbag 0% 0.000 off 0.050 | shoulder 5% 0.000 off 0.049 | beltbag 0% 0.000 off 0.065 | toolbelt 0% 0.000 off 0.069
+L1 top:tank             backpack - | postbag 0% 0.000 off 0.058 | shoulder 5% 0.000 off 0.059 | beltbag 0% 0.000 off 0.076 | toolbelt 0% 0.000 off 0.079
+L1 top:raglan           backpack - | postbag 2% 0.000 off 0.053 | shoulder 0% 0.000 off 0.051 | beltbag 0% 0.000 off 0.067 | toolbelt 0% 0.000 off 0.073
+L1 top:jersey           backpack - | postbag 8% 0.004 off 0.022 | shoulder 10% 0.006 off 0.016 | beltbag 0% 0.000 off 0.044 | toolbelt 10% 0.000 off 0.052
+L1 top:polo             backpack - | postbag 0% 0.000 off 0.052 | shoulder 5% 0.000 off 0.054 | beltbag 0% 0.000 off 0.072 | toolbelt 0% 0.000 off 0.077
+L1 top:turtle           backpack - | postbag 0% 0.000 off 0.067 | shoulder 5% 0.000 off 0.064 | beltbag 0% 0.000 off 0.091 | toolbelt 0% 0.000 off 0.094
+L1 top:sweater          backpack - | postbag 8% 0.001 off 0.036 | shoulder 9% 0.006 off 0.034 | beltbag 0% 0.000 off 0.044 | toolbelt 0% 0.000 off 0.050
+L1 top:cable            backpack - | postbag 23% 0.019 off 0.022 | shoulder 26% 0.031 off 0.020 | beltbag 0% 0.000 off 0.036 | toolbelt 10% 0.000 off 0.040
+L1 top:hoodie           backpack - | postbag 8% 0.024 off 0.032 | shoulder 10% 0.028 off 0.030 | beltbag 1% 0.000 off 0.040 | toolbelt 0% 0.000 off 0.037
+L1 top:shirt_rolled     backpack - | postbag 2% 0.000 off 0.044 | shoulder 8% 0.002 off 0.044 | beltbag 0% 0.000 off 0.058 | toolbelt 0% 0.000 off 0.060
+L1 top:shirt_open       backpack - | postbag 8% 0.010 off 0.025 | shoulder 15% 0.011 off 0.022 | beltbag 0% 0.000 off 0.032 | toolbelt 14% 0.002 off 0.043
+L1 top:mandarin         backpack - | postbag 2% 0.000 off 0.046 | shoulder 5% 0.000 off 0.048 | beltbag 0% 0.000 off 0.062 | toolbelt 0% 0.000 off 0.062
+L1 top:blouse           backpack - | postbag 2% 0.000 off 0.043 | shoulder 8% 0.002 off 0.043 | beltbag 0% 0.000 off 0.082 | toolbelt 0% 0.000 off 0.100
+L1 top:ruffle           backpack - | postbag 2% 0.000 off 0.046 | shoulder 8% 0.000 off 0.045 | beltbag 0% 0.000 off 0.082 | toolbelt 0% 0.000 off 0.100
+L1 top:peter            backpack - | postbag 0% 0.000 off 0.052 | shoulder 5% 0.000 off 0.050 | beltbag 0% 0.000 off 0.083 | toolbelt 0% 0.000 off 0.100
+L1 top:chef             backpack - | postbag 8% 0.004 off 0.031 | shoulder 10% 0.007 off 0.031 | beltbag 0% 0.000 off 0.043 | toolbelt 4% 0.000 off 0.049
+L1 top:scrubs           backpack - | postbag 8% 0.004 off 0.032 | shoulder 10% 0.006 off 0.030 | beltbag 0% 0.000 off 0.039 | toolbelt 10% 0.000 off 0.045
+L1 top:wrap             backpack - | postbag 0% 0.000 off 0.063 | shoulder 5% 0.000 off 0.061 | beltbag 0% 0.000 off 0.049 | toolbelt 0% 0.000 off 0.073
+L1 top:dress            backpack - | postbag 0% 0.000 off 0.066 | shoulder 5% 0.000 off 0.064 | beltbag 0% 0.000 off 0.072 | toolbelt 0% 0.000 off 0.079
+L1 top:sundress         backpack - | postbag 0% 0.000 off 0.069 | shoulder 0% 0.000 off 0.067 | beltbag 0% 0.000 off 0.070 | toolbelt 0% 0.000 off 0.080
+L1 top:tunic            backpack - | postbag 2% 0.000 off 0.042 | shoulder 8% 0.003 off 0.042 | beltbag 0% 0.000 off 0.052 | toolbelt 4% 0.000 off 0.058
+time 29.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
