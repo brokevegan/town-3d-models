@@ -1,0 +1,15 @@
+{
+ "id": "1798021017",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "q1",
+  "mandarin,mandarin",
+  "who=woman",
+  "turn=0,20,-30,90",
+  "near=torso",
+  "size=1.6",
+  "zoom=.42",
+  "lift=-.34",
+  "hair=0"
+ ]
+}
