@@ -1,0 +1,12 @@
+{
+ "id": "1798056190",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "under",
+  "overalls,pinafore",
+  "q=0,1",
+  "most=10",
+  "who=woman,old,big,man,heavy,child",
+  "pose=idle,walk@.1,walk@.6"
+ ]
+}
