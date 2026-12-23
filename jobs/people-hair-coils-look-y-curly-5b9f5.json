@@ -1,0 +1,13 @@
+{
+ "id": "1798024945",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "y",
+  "curly,puffs,twists",
+  "who=woman",
+  "turn=25,90,180",
+  "q=1",
+  "w=360"
+ ]
+}
