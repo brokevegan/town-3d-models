@@ -1,29 +1,29 @@
-  hat:beanie: 900 / 330 / 180 / 89 triangles, 0.5 s
+  hat:beanie: 900 / 330 / 180 / 89 triangles, 0.7 s
   glasses:round: 1076 / 340 / 154 / 102 triangles, 0.2 s
-  hat:bobble: 1154 / 438 / 180 / 90 triangles, 0.7 s
-  hat:cap: 876 / 320 / 180 / 90 triangles, 0.5 s
-  hat:capback: 934 / 344 / 180 / 90 triangles, 0.5 s
-  hat:flatcap: 712 / 320 / 179 / 89 triangles, 0.5 s
-  hat:postcap: 947 / 368 / 180 / 90 triangles, 0.5 s
-  hat:captain: 966 / 380 / 180 / 90 triangles, 0.5 s
-  hat:fedora: 1034 / 462 / 179 / 89 triangles, 0.6 s
-  hat:cowboy: 1158 / 520 / 180 / 90 triangles, 0.7 s
-  hat:sunhat: 1132 / 546 / 179 / 90 triangles, 0.6 s
-  hat:bucket: 1136 / 340 / 180 / 89 triangles, 0.5 s
-  hat:beret: 654 / 284 / 180 / 90 triangles, 0.4 s
-  hat:kufi: 776 / 260 / 180 / 89 triangles, 0.4 s
-  hat:toque: 781 / 260 / 180 / 90 triangles, 0.4 s
-  hat:baker: 703 / 220 / 180 / 89 triangles, 0.4 s
-  hat:hardhat: 1048 / 300 / 180 / 90 triangles, 0.5 s
-  hat:helmet: 1080 / 440 / 180 / 90 triangles, 0.7 s
-  hat:kerchief: 939 / 320 / 180 / 90 triangles, 0.6 s
-  hat:headwrap: 1184 / 316 / 179 / 89 triangles, 0.6 s
-  hat:turban: 1170 / 270 / 180 / 90 triangles, 0.6 s
-  hat:hijab: 930 / 474 / 179 / 89 triangles, 0.9 s
-  hat:hood: 1032 / 498 / 180 / 89 triangles, 0.6 s
-  hat:party: 652 / 220 / 180 / 90 triangles, 0.3 s
+  hat:bobble: 1154 / 438 / 180 / 90 triangles, 0.9 s
+  hat:cap: 876 / 320 / 180 / 90 triangles, 0.7 s
+  hat:capback: 934 / 344 / 180 / 90 triangles, 0.7 s
+  hat:flatcap: 712 / 320 / 179 / 89 triangles, 0.6 s
+  hat:postcap: 947 / 368 / 180 / 90 triangles, 0.7 s
+  hat:captain: 966 / 380 / 180 / 90 triangles, 0.7 s
+  hat:fedora: 1034 / 462 / 179 / 89 triangles, 0.8 s
+  hat:cowboy: 1158 / 520 / 180 / 90 triangles, 0.9 s
+  hat:sunhat: 1132 / 546 / 179 / 90 triangles, 0.8 s
+  hat:bucket: 1136 / 340 / 180 / 89 triangles, 0.7 s
+  hat:beret: 654 / 284 / 180 / 90 triangles, 0.6 s
+  hat:kufi: 776 / 260 / 180 / 89 triangles, 0.6 s
+  hat:toque: 781 / 260 / 180 / 90 triangles, 0.6 s
+  hat:baker: 703 / 220 / 180 / 89 triangles, 0.6 s
+  hat:hardhat: 1048 / 300 / 180 / 90 triangles, 0.6 s
+  hat:helmet: 1080 / 440 / 180 / 90 triangles, 0.9 s
+  hat:kerchief: 939 / 320 / 180 / 90 triangles, 0.8 s
+  hat:headwrap: 1184 / 316 / 179 / 89 triangles, 0.8 s
+  hat:turban: 1170 / 270 / 180 / 90 triangles, 0.8 s
+  hat:hijab: 930 / 474 / 179 / 89 triangles, 1.2 s
+  hat:hood: 1032 / 498 / 180 / 89 triangles, 0.9 s
+  hat:party: 652 / 220 / 180 / 90 triangles, 0.4 s
   hat:wizard level 1: 602 triangles, budget 550
-  hat:wizard: 1166 / 550 / 179 / 90 triangles, 0.7 s
+  hat:wizard: 1166 / 550 / 179 / 90 triangles, 0.9 s
   glasses:rect: 1068 / 392 / 154 / 102 triangles, 0.2 s
   glasses:cat: 1068 / 392 / 154 / 102 triangles, 0.2 s
   glasses:half: 1076 / 340 / 154 / 102 triangles, 0.2 s
@@ -31,10 +31,10 @@
   glasses:big: 1068 / 392 / 154 / 102 triangles, 0.2 s
   glasses:square: 1068 / 392 / 154 / 102 triangles, 0.2 s
   glasses:rimless: 1076 / 340 / 154 / 102 triangles, 0.2 s
-  glasses:sun: 1116 / 400 / 170 / 114 triangles, 0.2 s
-  glasses:aviator: 1164 / 392 / 160 / 114 triangles, 0.2 s
+  glasses:sun: 1116 / 400 / 170 / 114 triangles, 0.3 s
+  glasses:aviator: 1164 / 392 / 160 / 114 triangles, 0.3 s
 written kB [353, 481]
-time 27.4
+time 36.3
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
