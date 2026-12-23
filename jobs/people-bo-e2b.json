@@ -1,0 +1,14 @@
+{
+ "id": "1798026946",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "sitting",
+  "overalls+top:tee,pinafore+top:tee,overalls+top:shirt,skirt+top:blouse,longskirt+top:tee",
+  "who=heavy,man,old",
+  "turn=30,90",
+  "pose=sit",
+  "near=body",
+  "size=.9"
+ ]
+}
