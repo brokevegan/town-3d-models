@@ -200,7 +200,7 @@ def turned(d, u, a): return d + np.cross(u, d) * a
 def nape_room(t, ph, k=.012):
     """A little more height where the back of the head bends in to the neck: skin must not come through there on any head."""
     return k * smooth(2.0, 2.6, abs(wrap(t))) * smooth(1.55, 2.0, ph)
-def stubble(H, n, inside, way, long=.085, w=.075, seed=17, tone=(.94, 1.06), lift=.0088):
+def stubble(H, n, inside, way, long=.060, w=.050, seed=17, tone=(.93, 1.05), lift=.0085):
     """Clipped hair: small flat tufts, one triangle each, that end in single hairs and lean a little differently. They break the smooth light of the volume, which otherwise looks like a rubber cap."""
     if H.q: return
     r = np.random.default_rng(seed); k_ = 1
@@ -262,8 +262,8 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, an uneven hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); rd = egg(H, .306, .368, .356, .412, .007); shell(H, ln, lambda t, ph: rd(t, ph) + nape_room(t, ph, .008), round_=lambda t: lerp(.12, .42, smooth(2.1, 2.6, abs(t))), tone=.90, kind="short", n=((5, 6, 4, 4, 8), (4, 6, 4, 4, 6), None, None)[H.q], rows=(10, 7, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.24, .60), thin=2, jag=.007); speckle(H, 9, .95, 1.03)
-    stubble(H, 170, lambda t, y, ph: y > ln(t) + .035 and ph > .12, whorl(drc(pi - .3, .42), .35, .15))
+    ln = hairline(burn=.46, ear=.65, back=.16); rd = egg(H, .306, .368, .356, .412, .007); shell(H, ln, lambda t, ph: rd(t, ph) + nape_room(t, ph, .008), round_=lambda t: lerp(.12, .42, smooth(2.1, 2.6, abs(t))), tone=.80, kind="short", n=((5, 6, 4, 4, 8), (4, 6, 4, 4, 6), None, None)[H.q], rows=(10, 7, 4, 3)[H.q], edge=.99, us=.72, slot_v=(.24, .60), thin=2, jag=.007); speckle(H, 9, .95, 1.03)
+    stubble(H, 190, lambda t, y, ph: y > ln(t) + .035 and ph > .12, whorl(drc(pi - .3, .42), .35, .15))
 
 @cut("fade", seed=7)
 def fade(H):
@@ -271,7 +271,7 @@ def fade(H):
     r = H.r; far = H.q > 1; ln = hairline(burn=.50, ear=.67, back=.20) if not far else hairline(burn=.60, ear=.72, back=.34); bd = BD(1.40, .96, .5, .95); bump = lambda t, ph: .050 * (grain(t, ph) - .5) if far else .010 * math.sin(9 * t) * math.sin(11 * ph); top = egg(H, .305, .420, .385, .462, .012)
     shell(H, ln, capped(lambda t, ph: top(t, ph) + (.026 if far else .004) + bump(t, ph), lambda t, ph: .006 + nape_room(t, ph, .010) + .003 * smooth(1.75, 2.15, ph), bd, .09), round_=lambda t: lerp(.14, .42, smooth(2.1, 2.6, abs(t))), tone=.88, kind="short", n=((5, 6, 4, 4, 8), (4, 5, 4, 3, 5), (3, 2, 2, 1, 2), None)[H.q], rows=(10, 7, 6, 4)[H.q], edge=.99, us=.72, slot_v=(.25, .60), thin=(4, 3, 0, 0)[H.q], jag=.008 if not far else 0)
     if H.q > 2: speckle(H, 1.0, .92, 1.08); return
-    stubble(H, 80, lambda t, y, ph: ph > bd(abs(t)) and y > ln(t) + .07, DOWN, .075, .080)
+    stubble(H, 80, lambda t, y, ph: ph > bd(abs(t)) and y > ln(t) + .07, DOWN, .060, .055)
     c = drc(pi, .25); fl = whorl(c, .2); m = (9, 8, 3)[H.q]; R_ = [(t, y, r.uniform(-1.6, 1.6)) for t, y, ph in scatter(H, (50, 21, 11)[H.q], lambda t, y, ph: ph < bd(abs(t)) - .01 and y > ln(t) + (.035 if abs(t) < .8 else .015), 11)] + [(lerp(-.86, .86, (i + .5) / m), ln(lerp(-.86, .86, (i + .5) / m)) + .012, (.9, -1.1, 1.3)[i % 3]) for i in range(m)]
     for i, (t, y, a) in enumerate(R_): ringlet(H, (t, y), heading(H, (t, y), fl, a * .75), .140 * r.uniform(.85, 1.2) * (1, 1.40, 1.5)[H.q], .082 * (1, 1.70, 2.1)[H.q] * r.uniform(.85, 1.15), .015 * (1, 1.3, 1.0)[H.q], 1.0, (-.014, .008, .016, .010, -.014), .032, (7, 9, 9)[H.q], 1 if i % 2 else -1, r.uniform(0, 6.3), r.uniform(.92, 1.08), "short", stop=lambda t: ln(t) - .015)
 
@@ -341,7 +341,7 @@ def messy(H):
     m = cnt(H, 11, (1, .7, .55, .36))
     for i in range(m):      # the fringe
         s = lerp(-1, 1, (i + .5) / m); t = s * .95; dx = (.55 if i % 3 else -.5) + r.uniform(-.2, .2)
-        lock(H, stream(H, (t, .95 - .05 * abs(s)), lambda u, k: V3(dx * (.3 + k), -.75 - .5 * k, 1.0 - k), r.uniform(.32, .42), curve(.05, .090, .086, .060, .044, .042), 10, skin=True), .125 * f * r.uniform(.75, 1.2), .026, SPIKE, "straight", r.uniform(.97, 1.06), n=8, stand=.7)
+        lock(H, stream(H, (t, .95 - .05 * abs(s)), lambda u, k: V3(dx * (.3 + k), -.75 - .5 * k, 1.0 - k), r.uniform(.27, .37), curve(.05, .090, .086, .062, .046, .042), 10, skin=True), .125 * f * r.uniform(.75, 1.2), .026, SPIKE, "straight", r.uniform(.97, 1.06), n=8, stand=.7)
 
 def parted(H, px, z0, z1, end, y0, y1, layers, f, t0=1.02, t1=3.06, sway=.12, rise=.016, h=.018, shape=curve(.62, .92, 1.0, 1.0, .86, .30), n=9, hk={}, wave=0.0, v=(.05, .86), point=True, ends=.035):
     """Locks from a parting to both sides and down. layers: (lift, tone, shift, width, how many per side)."""
@@ -589,6 +589,8 @@ def look(cells, path, w=330, h=360, cols=6, B=None, fov=20):
     os.remove(os.path.join(OUT, "_v.png")); S[..., 3] = 1; o = bpy.data.images.new("o", S.shape[1], S.shape[0]); o.pixels.foreach_set(S.ravel()); o.filepath_raw = path; o.file_format = "JPEG"; o.save(); print("picture", os.path.basename(path), S.shape, flush=True)
 if __name__ == "__main__":
     import time; a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or [n[6:] for n in PARTS if OWNER[n] == ME] + ["bald"]; os.makedirs(OUT, exist_ok=True); kind = opt.get("see", "all")
+    if kind == "dress":      # with collars, hats and glasses and in the middle of a movement: rows like bob+jacket:puffer, pose=walk@.25, name=NAME; the drawing is done by hair_coils and hair_long
+        import hair_long; o_ = {k: v for k, v in opt.items() if k not in ("see", "name")}; hair_long.folk(opt.get("name", "x"), ids, o_); sys.exit(0)
     if kind == "skin":      # how far skin comes through the closed volume of a style, on every body: nothing may come through further than a millimetre or two
         import base; B = base.load()
         for s_ in ids:

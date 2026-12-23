@@ -476,8 +476,11 @@ def look(P, names, o):
             ph = float(o["at"].split(",")[ci // (len(who) * len(turns))]) if "at" in o else t0 + (t1 - t0) * (k / n if loop and t1 - t0 >= 1 else k / max(1, n - 1)); G, X = P.bones(w, *at(ph)); D = [(P.skin(w, G, X, S["P"], P.body.w), P.body.f, [col.get(a[0], hc) for a in P.body.a])] + [(P.skin(w, G, X, S["H"][h], P.hair[h].w), P.hair[h].f, [col.get(a[0], hc) for a in P.hair[h].a]) for h in hh]
             D += [(q, kt.f, [PR.PAL[a[0]][0] for a in kt.a]) for kt, q in holds(id, G, X, meta, o.get("plain") == "1")]
             for b in aids: m = PR.box((0, 0, 0), b[1], .04); D.append((np.array(m.v) * 1.0 + np.array(b[0]), m.f, [b[2]] * len(m.f)))
-            for pts, f, cl in D: q = pts * TALL.get(w, 1) @ R.T + V3(x00 + k * cw, -ri * ch / cos(el), 0); V.append(np.column_stack([q[:, 0], -q[:, 2], q[:, 1]])); F += [tuple(i + base_ for i in g) for g in f]; C += cl; base_ += len(q)
-        x0, x1, y = x00 - cw / 2, x00 + (n - .5) * cw, -ri * ch / cos(el); V.append(np.array([(x0, 2.6, y - .005), (x1, 2.6, y - .005), (x1, -2.6, y - .005), (x0, -2.6, y - .005)])); F.append((base_, base_ + 3, base_ + 2, base_ + 1)); C.append("#9FAE94"); base_ += 4; lab.append((o.get("label", "{c}  {w}").format(c=c, w=w, d=CLIPS[c]["dur"], t=int(r)), x0, y))
+            for pts, f, cl in D:
+                q = pts * TALL.get(w, 1) @ R.T
+                if low < 0: hq = q[:, 1] - q[:, 2] * math.tan(el) + low; kf = [i for i, g in enumerate(f) if all(0 < hq[j] < ch / cos(el) and abs(q[j, 0]) < cw / 2 for j in g)]; f, cl = [f[i] for i in kf], [cl[i] for i in kf]      # (a near picture ends at its edges)
+                q = q + V3(x00 + k * cw, -ri * ch / cos(el), 0); V.append(np.column_stack([q[:, 0], -q[:, 2], q[:, 1]])); F += [tuple(i + base_ for i in g) for g in f]; C += cl; base_ += len(q)
+        x0, x1, y = x00 - cw / 2, x00 + (n - .5) * cw, -ri * ch / cos(el); gy = 0 if low >= 0 else 40; V.append(np.array([(x0, 2.6, y - .005 - gy), (x1, 2.6, y - .005 - gy), (x1, -2.6, y - .005 - gy), (x0, -2.6, y - .005 - gy)])); F.append((base_, base_ + 3, base_ + 2, base_ + 1)); C.append("#9FAE94"); base_ += 4; lab.append((o.get("label", "{c}  {w}").format(c=c, w=w, d=CLIPS[c]["dur"], t=int(r)), x0, y))
     [bpy.data.objects.remove(x) for x in list(bpy.data.objects)]; sc = bpy.context.scene; me = bpy.data.meshes.new("p"); me.from_pydata(np.concatenate(V).tolist(), [], F); mats, ix = {}, []
     def mat(h):
         if h not in mats: m = bpy.data.materials.new(h); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*lin(h), 1); b.inputs["Roughness"].default_value = .75; me.materials.append(m); mats[h] = len(me.materials) - 1
