@@ -1,0 +1,15 @@
+{
+ "id": "1798038595",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "cheer,laugh,think,clap,sad,dance",
+  "n=10",
+  "who=heavy",
+  "turn=25",
+  "cw=3.5",
+  "ch=8.6",
+  "out=f-emote",
+  "px=175"
+ ]
+}
