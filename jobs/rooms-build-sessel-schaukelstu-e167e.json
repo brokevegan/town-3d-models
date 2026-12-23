@@ -1,0 +1,11 @@
+{
+ "id": "1798008332",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "sessel",
+  "schaukelstuhl",
+  "bett",
+  "himmelbett",
+  "ecksofa"
+ ]
+}
