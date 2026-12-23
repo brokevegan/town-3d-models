@@ -42,9 +42,9 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; e = np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - H.o; return np.select([r == n["beak"], r == n["cere"], (r == n["head"]) & (e @ H.u < -.0035)], [1, 2, 4], 3)
 _c = dict(rag=.2, soft=.10, rough=.72, fuzz=.35, gloss=[.06, .35, .4, .6, .7])
 VARIANTS = {
-    "gruen": dict(c=["#6FA83C", "#EBCF4E", "#4E8F4A", "#3F7A34", "#25241F"], f=["#16110E", "#C9B26A", "#4A6FB5", "#A58D86", "#5A56A8"], **_c),
-    "blau": dict(c=["#6FA6CF", "#F0EEE6", "#4F86BC", "#3F6FA8", "#262628"], f=["#16110E", "#C2B48A", "#4468AE", "#A08C8A", "#4F4AA0"], **_c),
-    "gelb": dict(c=["#EBCB4A", "#F2DF86", "#E2B834", "#CFA32E", "#B99A5A"], f=["#3A1614", "#D9B060", "#B58A6A", "#C99A8E", "#E8E2D6"], **_c),
+    "gruen": dict(lid="#D9C06A", c=["#6FA83C", "#EBCF4E", "#4E8F4A", "#3F7A34", "#25241F"], f=["#16110E", "#C9B26A", "#4A6FB5", "#A58D86", "#5A56A8"], **_c),
+    "blau": dict(lid="#E3E0D8", c=["#6FA6CF", "#F0EEE6", "#4F86BC", "#3F6FA8", "#262628"], f=["#16110E", "#C2B48A", "#4468AE", "#A08C8A", "#4F4AA0"], **_c),
+    "gelb": dict(lid="#DFC266", c=["#EBCB4A", "#F2DF86", "#E2B834", "#CFA32E", "#B99A5A"], f=["#3A1614", "#D9B060", "#B58A6A", "#C99A8E", "#E8E2D6"], **_c),
 }
 LOOK = ["side", "front", "back", "q", "head", "headf", "headq", "bq", "q@blau", "q@gelb", "clay_side", "lod2"]
 def coat(var, v):

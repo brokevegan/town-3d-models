@@ -54,10 +54,10 @@ def feat(v):
     """1 nose and lip, 2 lids, 3 inside of the ear"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; q = np.stack([np.abs(v.p[:, 0]), v.p[:, 1], v.p[:, 2]], 1) - H.o; return np.select([r == n["ear"], (q @ H.f) > .08], [3, 1], 2)
 VARIANTS = {
-    "wildgrau": dict(c=["#8A7460", "#F0EAE0", "#CDB394", "#4F4137", "#4F4137"], f=["#2A1A12", "#C48F84", "#3A2E28", "#D9A79A"], rag=.55, soft=.22, gloss=[.07, .5, .5, .7]),
-    "weiss": dict(c=["#F1EEE8", "#FFFFFF", "#FFFFFF", "#D9CFC2", "#D9CFC2"], f=["#3B5570", "#E0A29A", "#D9B0A6", "#EBB9AE"], rag=.3, soft=.2, gloss=[.07, .5, .5, .7]),
-    "gescheckt": dict(c=["#F0EBE2", "#3A302C", "#3A302C", "#C9BBA8", "#3A302C"], f=["#22150E", "#C98F86", "#2A2220", "#B98A80"], rag=.5, soft=.07, gloss=[.07, .5, .5, .7]),
-    "zimt": dict(c=["#A1714A", "#F0E2CC", "#DFC29A", "#70452A", "#70452A"], f=["#2A170C", "#C98A7A", "#5A3422", "#DDA892"], rag=.55, soft=.22, gloss=[.07, .5, .5, .7]),
+    "wildgrau": dict(lid="#7A6654", c=["#8A7460", "#F0EAE0", "#CDB394", "#4F4137", "#4F4137"], f=["#2A1A12", "#C48F84", "#3A2E28", "#D9A79A"], rag=.55, soft=.22, gloss=[.07, .5, .5, .7]),
+    "weiss": dict(lid="#E2DCD2", c=["#F1EEE8", "#FFFFFF", "#FFFFFF", "#D9CFC2", "#D9CFC2"], f=["#3B5570", "#E0A29A", "#D9B0A6", "#EBB9AE"], rag=.3, soft=.2, gloss=[.07, .5, .5, .7]),
+    "gescheckt": dict(lid="#3A302C", c=["#F0EBE2", "#3A302C", "#3A302C", "#C9BBA8", "#3A302C"], f=["#22150E", "#C98F86", "#2A2220", "#B98A80"], rag=.5, soft=.07, gloss=[.07, .5, .5, .7]),
+    "zimt": dict(lid="#8C6140", c=["#A1714A", "#F0E2CC", "#DFC29A", "#70452A", "#70452A"], f=["#2A170C", "#C98A7A", "#5A3422", "#DDA892"], rag=.55, soft=.22, gloss=[.07, .5, .5, .7]),
 }
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@weiss", "q@gescheckt", "q@zimt", "foot", "clay_q", "lod2"]
 def coat(var, v):

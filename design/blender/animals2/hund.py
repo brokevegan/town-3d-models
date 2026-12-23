@@ -88,9 +88,9 @@ def feat(v):
     return np.where(v.p[:, 1] < .1, 2, np.where(near_eye(v, H(.122, .0185, .0345), .0140), 3, 1))
 
 VARIANTS = {
-    "gold": dict(c=["#C28A4A", "#E9CFA0", "#F3E4C6", "#8E5526", "#5A3416"], f=["#5B3418", "#241B1A", "#2E2624", "#4A3426"], rag=.5, soft=.22),
-    "schwarz": dict(c=["#1F1B1B", "#A4602C", "#F2EDE4", "#0E0C0D", "#0E0C0D"], f=["#4A2A14", "#151213", "#231F1F", "#1C1817"], rag=.55, soft=.07),
-    "braun": dict(c=["#6B3D22", "#F1E8DA", "#F1E8DA", "#43230F", "#43230F"], f=["#7A5226", "#3A2119", "#4A332B", "#45291E"], rag=.55, soft=.07),
+    "gold": dict(lid="#B07C42", c=["#C28A4A", "#E9CFA0", "#F3E4C6", "#8E5526", "#5A3416"], f=["#5B3418", "#241B1A", "#2E2624", "#4A3426"], rag=.5, soft=.22),
+    "schwarz": dict(lid="#2A2422", c=["#1F1B1B", "#A4602C", "#F2EDE4", "#0E0C0D", "#0E0C0D"], f=["#4A2A14", "#151213", "#231F1F", "#1C1817"], rag=.55, soft=.07),
+    "braun": dict(lid="#5C331C", c=["#6B3D22", "#F1E8DA", "#F1E8DA", "#43230F", "#43230F"], f=["#7A5226", "#3A2119", "#4A332B", "#45291E"], rag=.55, soft=.07),
 }
 LOOK = ["side", "front", "back", "q", "top", "head", "headf", "headq", "q@schwarz", "q@braun", "clay_side", "clay_headq", "foot", "lod1", "lod2", "under"]
 def coat(var, v):

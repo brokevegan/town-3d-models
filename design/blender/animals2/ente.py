@@ -61,9 +61,9 @@ def feat(v):
     """1 bill, 2 legs and feet, 3 the wing bar"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["bill"], (r == n["leg"]) | (r == n["foot"]), r == n["wing"]], [1, 2, 3], 4)
 VARIANTS = {
-    "erpel": dict(c=["#B9B5AC", "#F1EEE6", "#123F2C", "#5B3524", "#6D665E"], f=["#2A1A10", "#C9A63C", "#D9702A", "#2C4C9A", "#24201C"], rag=.25, soft=.05, rough=.62, fuzz=.25, gloss=[.08, .38, .5, .35, .6]),
-    "stockente": dict(c=["#A98A63", "#D6C09A", "#E8DCC4", "#6A4B31", "#4A3323"], f=["#2A1A10", "#B8763A", "#D06F30", "#2C4C9A", "#2E241C"], rag=.4, soft=.20, rough=.72, fuzz=.3, gloss=[.08, .42, .5, .35, .6]),
-    "weiss": dict(c=["#F1EFE8", "#F7F3E6", "#FFFFFF", "#E6DDC8", "#D9D3C6"], f=["#25384A", "#E8912D", "#E6862C", "#ECE9E1", "#5A3A22"], rag=.2, soft=.2, rough=.7, fuzz=.35, gloss=[.08, .4, .5, .6, .6]),
+    "erpel": dict(lid="#24503A", c=["#B9B5AC", "#F1EEE6", "#123F2C", "#5B3524", "#6D665E"], f=["#2A1A10", "#C9A63C", "#D9702A", "#2C4C9A", "#24201C"], rag=.25, soft=.05, rough=.62, fuzz=.25, gloss=[.08, .38, .5, .35, .6]),
+    "stockente": dict(lid="#A98E6A", c=["#A98A63", "#D6C09A", "#E8DCC4", "#6A4B31", "#4A3323"], f=["#2A1A10", "#B8763A", "#D06F30", "#2C4C9A", "#2E241C"], rag=.4, soft=.20, rough=.72, fuzz=.3, gloss=[.08, .42, .5, .35, .6]),
+    "weiss": dict(lid="#E4DED2", c=["#F1EFE8", "#F7F3E6", "#FFFFFF", "#E6DDC8", "#D9D3C6"], f=["#25384A", "#E8912D", "#E6862C", "#ECE9E1", "#5A3A22"], rag=.2, soft=.2, rough=.7, fuzz=.35, gloss=[.08, .4, .5, .6, .6]),
 }
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@stockente", "q@weiss", "clay_side", "foot", "top", "lod2"]
 def coat(var, v):

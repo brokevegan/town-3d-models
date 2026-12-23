@@ -57,14 +57,14 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.where((r == n["beak"])  | (r == n["foot"]) | (r == n["leg"]), 1, 2)
 _c = dict(rag=.25, soft=.12, rough=.74, fuzz=.35, gloss=[.08, .42, .48])
 VARIANTS = {
-    "bunt": dict(c=["#6E3522", "#18241F", "#BF8C48", "#4E2214", "#10201A"], f=["#B4641E", "#C9A23C", "#B3201C"], **_c),
-    "weiss": dict(c=["#EFECE4", "#F7F4EC", "#F4EAD2", "#D8D0C0", "#D8D0C0"], f=["#B4641E", "#D9A83A", "#B8231E"], **_c),
-    "gesperbert": dict(c=["#BDBAB2", "#2A2826", "#D8D5CC", "#8A867E", "#4A4744"], f=["#B4641E", "#D3AF5C", "#B3201C"], **_c),
+    "bunt": dict(lid="#A8503A", c=["#6E3522", "#18241F", "#BF8C48", "#4E2214", "#10201A"], f=["#B4641E", "#C9A23C", "#B3201C"], **_c),
+    "weiss": dict(lid="#D9A89C", c=["#EFECE4", "#F7F4EC", "#F4EAD2", "#D8D0C0", "#D8D0C0"], f=["#B4641E", "#D9A83A", "#B8231E"], **_c),
+    "gesperbert": dict(lid="#B9857A", c=["#BDBAB2", "#2A2826", "#D8D5CC", "#8A867E", "#4A4744"], f=["#B4641E", "#D3AF5C", "#B3201C"], **_c),
 } if ROOSTER else {
-    "weiss": dict(c=["#EFECE4", "#F7F4EC", "#F4EAD2", "#D8D0C0", "#D8D0C0"], f=["#B4641E", "#D9A83A", "#B62A24"], **_c),
-    "braun": dict(c=["#8E4E2A", "#3A2018", "#B4733C", "#6A3218", "#5A2A16"], f=["#B4641E", "#C9A24C", "#B62A24"], **_c),
-    "creme": dict(c=["#DCC7A2", "#F0E4CC", "#E6D2AC", "#BFA47A", "#A98A60"], f=["#B4641E", "#D3AF5C", "#B62A24"], **_c),
-    "gesperbert": dict(c=["#BDBAB2", "#3A3735", "#D8D5CC", "#8A867E", "#4A4744"], f=["#B4641E", "#D3AF5C", "#B62A24"], **_c),
+    "weiss": dict(lid="#D9A89C", c=["#EFECE4", "#F7F4EC", "#F4EAD2", "#D8D0C0", "#D8D0C0"], f=["#B4641E", "#D9A83A", "#B62A24"], **_c),
+    "braun": dict(lid="#A85A40", c=["#8E4E2A", "#3A2018", "#B4733C", "#6A3218", "#5A2A16"], f=["#B4641E", "#C9A24C", "#B62A24"], **_c),
+    "creme": dict(lid="#D9A890", c=["#DCC7A2", "#F0E4CC", "#E6D2AC", "#BFA47A", "#A98A60"], f=["#B4641E", "#D3AF5C", "#B62A24"], **_c),
+    "gesperbert": dict(lid="#B9857A", c=["#BDBAB2", "#3A3735", "#D8D5CC", "#8A867E", "#4A4744"], f=["#B4641E", "#D3AF5C", "#B62A24"], **_c),
 }
 LOOK = ["side", "front", "back", "q", "head", "headq", "bq", "q@weiss", "q@gesperbert", "clay_side", "foot", "lod2"] if ROOSTER else ["side", "front", "back", "q", "head", "headq", "q@braun", "q@creme", "q@gesperbert", "clay_side", "foot", "lod2"]
 def coat(var, v):

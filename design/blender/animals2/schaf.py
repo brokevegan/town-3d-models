@@ -57,10 +57,10 @@ def feat(v):
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["hoof"], r == n["ear"], v.p[:, 1] < .1], [2, 3, 2], 1)
 _v = dict(rag=.35, soft=.10, rough=.93, fuzz=.7, gloss=[.1, .4, .55, .7])
 VARIANTS = {
-    "weiss": dict(c=["#E6DECB", "#EFE8DC", "#EFE8DC", "#B7A78C", "#B7A78C"], f=["#7A5426", "#C79A8E", "#5B5048", "#DBAA9C"], **_v),
-    "schwarzkopf": dict(c=["#E6DECB", "#2A2422", "#2A2422", "#B7A78C", "#B7A78C"], f=["#7A5426", "#1C1818", "#2A2624", "#5A4642"], **_v),
-    "fuchs": dict(c=["#DCC7A4", "#8A4F2C", "#8A4F2C", "#A98A62", "#A98A62"], f=["#6A4A1E", "#5A342A", "#4A3C34", "#B9806C"], **_v),
-    "lamm": dict(c=["#EFE9DC", "#F3ECE0", "#F3ECE0", "#CFC2AB", "#CFC2AB"], f=["#4A3A22", "#D9A398", "#5B5048", "#E6B7AA"], **_v),
+    "weiss": dict(lid="#DAD0C2", c=["#E6DECB", "#EFE8DC", "#EFE8DC", "#B7A78C", "#B7A78C"], f=["#7A5426", "#C79A8E", "#5B5048", "#DBAA9C"], **_v),
+    "schwarzkopf": dict(lid="#3A3230", c=["#E6DECB", "#2A2422", "#2A2422", "#B7A78C", "#B7A78C"], f=["#7A5426", "#1C1818", "#2A2624", "#5A4642"], **_v),
+    "fuchs": dict(lid="#7A4426", c=["#DCC7A4", "#8A4F2C", "#8A4F2C", "#A98A62", "#A98A62"], f=["#6A4A1E", "#5A342A", "#4A3C34", "#B9806C"], **_v),
+    "lamm": dict(lid="#E2D9CB", c=["#EFE9DC", "#F3ECE0", "#F3ECE0", "#CFC2AB", "#CFC2AB"], f=["#4A3A22", "#D9A398", "#5B5048", "#E6B7AA"], **_v),
 }
 SHAPES = {"lamm": LAMB}
 LOOK = ["side", "front", "back", "q", "head", "headq", "q@schwarzkopf", "q@fuchs", "clay_side", "foot", "lod1", "lod2"]
