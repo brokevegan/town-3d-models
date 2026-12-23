@@ -1,0 +1,28 @@
+{
+ "id": "1798043222",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "cheer,laugh,think,shrug,sad",
+  "n=9",
+  "who=woman",
+  "turn=0",
+  "px=170",
+  "out=c8",
+  "/",
+  "look",
+  "dance",
+  "n=16",
+  "who=kid,man",
+  "turn=0,180",
+  "px=110",
+  "out=c9",
+  "/",
+  "hands",
+  "x",
+  "out=c10",
+  "/",
+  "check",
+  "all"
+ ]
+}
