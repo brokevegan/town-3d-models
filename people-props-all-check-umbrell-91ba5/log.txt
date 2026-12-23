@@ -1,0 +1,7 @@
+ok    umbrella           lowest 2.63 (kid walk 0.50)
+ok    spoon              lowest 2.68 (kid walk 0.00)
+ok    sonnenblume        lowest 2.08 (kid walk 0.50)
+faults: 0 of 3
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
