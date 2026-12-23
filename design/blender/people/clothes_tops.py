@@ -355,7 +355,7 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
     m.own = "arms" if arms else "neck"
     if q > 1 and g is None or q > 2 and not arms: return m      # (level 3 cuts no necklines)
     r = dip(B, .205, .05, .03); foot = lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), 0)[1]; val = lambda p: float(max(g(p) if g else -9, r(p) if p[1] > 4.4 else -9)); Z = app_zone(B); margin = (.10 if q == 1 else .12 + .03 * (q > 0)) if arms else .22 + .03 * (q > 0)
-    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.03 if q == 0 else .08) or arms and q > 1 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < .64) or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
+    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.06 if q == 0 else .08) or arms and q > 1 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < .64) or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
     f = [B.F[i] for i, z in enumerate(Z) if want(i, z) and max(val(B.V[j]) for j in B.F[i]) > -margin]
     if not f: return m
     if not hasattr(B, "_nn"): B._nn = np.array(B.as_mesh().orient().normals())
@@ -768,7 +768,7 @@ def turtle(B, q):
     if q == 0: crumple(m, [(1.08, .18, .011, 7), (1.70, .12, .008, 9)], .4)
     E = rims(m)
     for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .13 if s == "hem" else .12, tight=.004, gap=.006, tone=.97) if q < 3 else None
-    ends_at(m, B, q); neckring(m, B, [(-.03, .016), (.150, .020), (.172, .034), (.150, .050), (.034, .052), (.030, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
+    ends_at(m, B, q); neckring(m, B, [(-.065, .006), (.150, .020), (.172, .034), (.150, .050), (.030, .052), (.024, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
     return done(m, TRUNK + LONG + ("collar",) * (q < 2), mats={"top": ["knit", .88]}, sheet=("knit", "sleeve"))
 def jumper(B, q, body, sleeve, seed, plain_back=True):
     m = shell(B, q, hem=(3.12, 3.12, 3.12, 2.97)[q], sl=(1.78, 1.78, 1.78, 1.92)[q], body=body, sleeve=sleeve, drape=.85, soft=6)
@@ -1050,7 +1050,7 @@ def tunic(B, q):
 WHO = {"woman": dict(fem=1), "man": dict(masc=1), "child": dict(kid=1, masc=.1), "girl": dict(kid=1, fem=.25), "heavy": dict(masc=1, heavy=.9), "old": dict(fem=1, elder=1), "oldman": dict(masc=1, elder=1), "slim": dict(masc=1, slim=.8), "bigwoman": dict(fem=1, heavy=.8), "teen": dict(kid=.42, fem=.68)}
 SKINS = {"woman": ("#E9B48C", "#5A3520", "shoulder", "heart"), "man": ("#7A4A30", "#1C1412", "side", "square"), "child": ("#F0C4A0", "#C08A48", "side", "round"), "girl": ("#C98A62", "#3A1E16", "side", "round"), "heavy": ("#E6B090", "#8A8078", "side", "jowl"), "old": ("#EFCDB2", "#D8D4CC", "shoulder", "soft"), "oldman": ("#E9BE9C", "#C9C4BC", "side", "soft"), "slim": ("#C98A62", "#3A1E16", "side", "oval"), "bigwoman": ("#8A5A3C", "#1C1412", "shoulder", "round"), "teen": ("#C98A62", "#3A1E16", "shoulder", "round")}
 TINT = ["#6C5CD0", "#1F9C8C", "#E06A34", "#D2477C", "#4F7FC0", "#C8A23A", "#5C8F4A", "#B2483E", "#8A6FC4", "#E8E2D4"]
-def mask(name, size=(1280, 1440), box=(-1.6, 1.6, 1.5, 5.1)):
+def mask(name, size=(1600, 1440), box=(-2.0, 2.0, 1.5, 5.1)):
     """A pattern of figure.js (GLSL_PAT) as a picture over the cloth coordinates."""
     w, h = size; V, U = np.mgrid[0:h, 0:w] + .5; U = box[0] + U * (box[1] - box[0]) / w; V = box[2] + V * (box[3] - box[2]) / h; px = (box[1] - box[0]) / w; fr = lambda x: x - np.floor(x)
     st = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); band = lambda x, duty, g: 1 - st(duty - 2 * px * g, duty + 2 * px * g, np.abs(fr(x) - .5) * 2); disc = lambda x, y, r: 1 - st(-px, px, np.hypot(x, y) - r)
@@ -1140,7 +1140,7 @@ def look(B, name, ids, opt):
                     if isinstance(v, tuple): n.inputs[i].default_value = v
                     else: ln(v, n.inputs[i])
                 return n.outputs["Value"] if op == "DOT_PRODUCT" else n.outputs[0]
-            if pt: t = N_("ShaderNodeTexImage"); t.image = patimg(pt[0]); t.extension = "CLIP"; ln(mth("DIVIDE", mth("SUBTRACT", uv, (-1.6, 1.5, 0)), (3.2, 3.6, 1.0)), t.inputs[0]); mx = N_("ShaderNodeMix"); mx.data_type = "RGBA"; ln(t.outputs[0], mx.inputs[0]); ln(col, mx.inputs[6]); mx.inputs[7].default_value = (*lin(pt[1]), 1); col = mx.outputs[2]
+            if pt: t = N_("ShaderNodeTexImage"); t.image = patimg(pt[0]); t.extension = "CLIP"; ln(mth("DIVIDE", mth("SUBTRACT", uv, (-2.0, 1.5, 0)), (4.0, 3.6, 1.0)), t.inputs[0]); mx = N_("ShaderNodeMix"); mx.data_type = "RGBA"; ln(t.outputs[0], mx.inputs[0]); ln(col, mx.inputs[6]); mx.inputs[7].default_value = (*lin(pt[1]), 1); col = mx.outputs[2]
             for im, off, size, amp, dark in ((PIC["micro"].get(mic), (0, 0, 0), (MICRO_SIZE[MICRO.index(mic)],) * 2, 2.0, .85), (PIC["fold"].get(fold), (SHEET_BOX[fold][0], SHEET_BOX[fold][2], 0) if fold else 0, (SHEET_BOX[fold][1] - SHEET_BOX[fold][0], SHEET_BOX[fold][3] - SHEET_BOX[fold][2]) if fold else 0, 2.4, .75)):
                 if im is None: continue
                 t = N_("ShaderNodeTexImage"); t.image = im; ln(mth("DIVIDE", mth("SUBTRACT", uv, off), (*size, 1.0)), t.inputs[0]); sl = mth("MULTIPLY", mth("SUBTRACT", t.outputs[0], (.5, .5, 0)), (amp, amp, 0)); slope = sl if slope is None else mth("ADD", slope, sl)
