@@ -196,7 +196,7 @@ def buzz(H):
 @cut("fade", seed=7)
 def fade(H):
     """Small curls on top, the sides clipped shorter and shorter until the skin shows."""
-    r = H.r; far = H.q > 1; ln = hairline(burn=.50, ear=.67, back=.24) if not far else hairline(burn=.60, ear=.72, back=.40); bd = BD(1.40, .92, .5, .95); bump = lambda t, ph: .016 * math.sin(8 * t) * math.sin(8 * ph + 1) if far else 0; top = egg(H, .305, .420, .385, .462, .012)
+    r = H.r; far = H.q > 1; ln = hairline(burn=.50, ear=.67, back=.24) if not far else hairline(burn=.60, ear=.72, back=.40); bd = BD(1.40, .92, .5, .95); bump = lambda t, ph: .045 * (grain(t, ph) - .5) if far else 0; top = egg(H, .305, .420, .385, .462, .012)
     shell(H, ln, capped(lambda t, ph: top(t, ph) + (.022 if far else 0) + bump(t, ph), lambda t, ph: .007 + .010 * smooth(1.75, 2.15, ph), bd, .09), round_=.14, tone=.86, kind="short", n=((8, 10, 9, 6, 14), (4, 6, 4, 3, 7), (3, 3, 2, 1, 2), None)[H.q], rows=(10, 6, 6, 3)[H.q], edge=.93, us=.52, slot_v=(.25, .80), thin=4 if H.q == 0 else 2)
     if far: speckle(H, 1.0, .84, 1.16); return
     k = fat(H, (1, 1.45, 2.0, 2.6))
@@ -410,10 +410,10 @@ def bluntbob(H):
 @cut("perm", seed=18)
 def perm(H):
     """Permanent waves: a soft round cloud of small curls, over the ears, free over the forehead."""
-    r = H.r; ln = hairline(burn=.24, ear=.22, back=.06); H.meta["noears"] = 1; eg = egg(H, .420, .462, .470, .485, .05); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: .020 * math.sin(6 * t + 2 * math.sin(3 * ph)) * math.sin(6.5 * ph + 1) * smooth(.1, .5, ph)
-    shell(H, ln, lambda t, ph: eg(t, ph) * (1.05 if far else .92) + (1.5 if far else .6) * bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 3, 2, 2, 3), (2, 2, 1, 1, 1))[H.q], rows=(6, 5, 6, 4)[H.q])
-    if far: speckle(H); return      # from far the curls are bumps and spots of light
-    for t, y, ph in scatter(H, (62, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .02, .24) and ph < 2.10, 21):      # every curl is a small shell: wide outside, narrow where it rolls in, so its inner side never crosses itself
+    r = H.r; ln = hairline(burn=.30, ear=.28, back=.08); H.meta["noears"] = 1; eg = egg(H, .420, .462, .470, .485, .05); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: (.075 * (grain(t, ph) - .5) if far else .012 * math.sin(6 * t) * math.sin(7 * ph)) * smooth(2.2, 1.6, ph)
+    shell(H, ln, lambda t, ph: eg(t, ph) * (1.08 if far else .92) * lerp(1, .30, smooth(1.85, 2.35, ph)) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 3, 2, 2, 3), (2, 2, 1, 1, 1))[H.q], rows=(6, 5, 6, 4)[H.q])
+    if far: speckle(H, 9, .74, 1.20); return      # from far the curls are bumps and spots of light
+    for t, y, ph in scatter(H, (62, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .02, .30) and ph < 2.05, 21):      # every curl is a small shell: wide outside, narrow where it rolls in, so its inner side never crosses itself
         lock(H, curl(H, (t, y), .084 * f * r.uniform(.88, 1.1), 1.12, r.uniform(0, 6.3), (-.010, .016, .032, .040), 11, 1 if r.random() < .5 else -1), .096 * f, .046, curve(.55, .95, 1, .80, .52, .20), "wavy", r.uniform(.94, 1.06), n=9, stand=.30, v=(.1, .6), tilt=1.0)
 
 def track(H, pts, n=14):
@@ -445,6 +445,7 @@ def trim(P, y):
         O.append(b)
     return O
 
+def grain(a, b): return (math.sin(round(a, 2) * 12.9898 + round(b, 2) * 78.233) * 43758.5453) % 1
 def speckle(H, top=9, a=.86, b=1.12):
     """Every face of the volume gets its own tone (down to the angle `top` from the crown)."""
     for k, f in enumerate(H.m.f):
