@@ -461,7 +461,7 @@ if __name__ == "__main__":      # check NAMES | look NAMES options | hands x; se
         try:
             opt, names = ob_(j), j[1].split(","); names = [n for n in me.CLIPS if OWNER["clip:" + n] == "clips_moves"] if names == ["all"] else names
             if j[0] == "hands":      # finger bends close up
-                HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in [((1.28, .62, float(x)), (1.18, .66)) for x in opt["thumb"].split(",")] if "thumb" in opt else ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None))]
+                HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in ([((1.28, .62, float(x)), (1.18, .66)) for x in opt["thumb"].split(",")] if "thumb" in opt else ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None)))]
                 CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90", px=190, text=.12, out="hands"), **opt})
             elif j[0] == "check": me.check(P_, names, opt)
             elif j[0] == "scan": me.scan(P_, opt)
