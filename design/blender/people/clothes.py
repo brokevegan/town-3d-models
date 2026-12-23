@@ -37,10 +37,10 @@ def ribbon(m, P, N, w, slot, reg="torso", h=.010, tone=1.0, ws=None):
 @part("top:shirt")
 def shirt(B, q):
     """Example garment: a button-up shirt with collar, placket, cuffs, a pocket and a curved hem."""
-    T = [3.17, 3.25, 3.36, 3.50, 3.66, 3.87, 4.08, 4.30, 4.52, 4.72] if q < 2 else [3.18, 3.42, 3.72, 4.08, 4.30, 4.52, 4.72] if q < 3 else [3.19, 3.66, 4.30, 4.52, 4.72]
+    T = [3.00, 3.11, 3.25, 3.42, 3.62, 3.85, 4.08, 4.30, 4.52, 4.72] if q < 2 else [3.02, 3.32, 3.68, 4.08, 4.30, 4.52, 4.72] if q < 3 else [3.03, 3.62, 4.30, 4.52, 4.72]
     A = [.05, .20, .42, .66, .86, 1.02, 1.12, 1.24, 1.44, 1.66, 1.84, 1.93] if q < 2 else [.05, .5, 1.02, 1.3, 1.9] if q < 3 else [.05, 1.0, 1.9]
-    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.066, .050, smooth(3.17, 3.50, y)) if y < 3.7 else lerp(.050, .022, smooth(3.7, 4.5, y)), aoff=lambda d: lerp(.012, .034, smooth(.2, 1.1, d)) if d < 1.86 else .028, neckoff=lambda y: .024, slot="top", drape=.5)
-    m.map(lambda p: V3(p[0], p[1] - .055 * smooth(.42, .05, abs(p[0])) * smooth(3.33, 3.17, dn(p[1])), p[2]) if dn(p[1]) < 3.33 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
+    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.070, .050, smooth(3.00, 3.45, y)) if y < 3.7 else lerp(.050, .022, smooth(3.7, 4.5, y)), aoff=lambda d: lerp(.012, .034, smooth(.2, 1.1, d)) if d < 1.86 else .028, neckoff=lambda y: .024, slot="top", drape=.5)
+    m.map(lambda p: V3(p[0], p[1] - .055 * smooth(.42, .05, abs(p[0])) * smooth(3.18, 3.00, dn(p[1])), p[2]) if dn(p[1]) < 3.18 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .018 if q < 2 else .026)
     if q < 2: m.hem(.016, .06, keep=lambda p: dn(p[1]) > 4.8)
@@ -55,9 +55,9 @@ def shirt(B, q):
     for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
-    ys = np.linspace(B.neck(0, .0)[1], up(3.20) - .040, 14 if q == 0 else 9); P, N = zip(*[on_front(B, m, y, 0, .002 if q == 0 else .010) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
+    ys = np.linspace(B.neck(0, .0)[1], up(3.03) - .040, 14 if q == 0 else 9); P, N = zip(*[on_front(B, m, y, 0, .002 if q == 0 else .010) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
     if q == 0:
-        for y in np.linspace(4.88, 3.24, 7): p, nn = on_front(B, m, y, 0, 0); button(m, p, nn, w=wt(B, [p])[0])
+        for y in np.linspace(4.88, 3.10, 7): p, nn = on_front(B, m, y, 0, 0); button(m, p, nn, w=wt(B, [p])[0])
         g = [[on_front(B, m, lerp(4.36, 4.07, j / 3) - (.03 if j == 3 and i == 2 else 0), lerp(.135, .345, i / 4), .008) for i in range(5)] for j in range(4)]; R = [m.ring([p for p, _ in r], wt(B, [p for p, _ in r])) for r in g]
         for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="top", reg="torso", tone=1.02)
     return m, opt
@@ -69,7 +69,7 @@ def jeans(B, q):
     m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .098, smooth(1.9, .4, y)), slot="bottom", drape=0, crotch=2.84)
     if q == 0: m = m.subdiv(); m.even_weights(1)
     m.map(lambda p: p + V3(0, .100 * smooth(-.06, .20, p[2]) * smooth(.62, .26, p[1]), .012 * smooth(.6, .3, p[1])))      # the hem lies on the shoe: higher in front, lower at the heel
-    B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.10 and a[2] == "torso" else a[2]))
+    B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.26 and a[2] == "torso" else a[2]))
     if q < 2: m.hem(.016, .05)
     if q == 0:
         for s in (1, -1):

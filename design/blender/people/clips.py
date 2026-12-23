@@ -20,14 +20,14 @@ def stand(x, z, turn, foot, leg="L", k=.9975):
 def idle(t):
     """Example of a quiet clip: upright, the weight on the left leg, the right one a little forward and loose; breath, chest, arms and head follow one another."""
     br = S1(t, 2); sh = S1(t, 1); lag = S1(t, 1, -.08); lg2 = S1(t, 1, -.14); lb = S1(t, 2, -.07); fl, fr = dict(at=(-.075, 0, -.02), yaw=.13), dict(at=(-.02, 0, .15), yaw=.30)
-    turn = (-.030, .04 + .02 * sh, .050 + .008 * sh); h = stand(.070 + .012 * sh, .030, turn, fl)
+    turn = (-.030, .04 + .02 * sh, .050 + .008 * sh); h = stand(.070 + .012 * sh, .012, turn, fl)
     return dict(hips=h, hipsR=turn, spine=(.020 - .008 * br, -.02 - .012 * sh, -.040 - .006 * sh), chest=(-.035 - .016 * br, -.015 - .015 * lag, -.028 - .010 * lag),
                 neck=(.075, .02 * lg2, .012 + .006 * lag), head=(-.030 + .010 * lb, .03 + .06 * lg2, .008 - .012 * lg2), tail=(.02 * lb, 0, .03 * lag),
                 armL=hang(-.02 + .02 * lg2, .085 - .006 * lb, .17 + .025 * lb, clav=(.014 * br, 0)), armR=hang(.03 - .02 * lg2, .070 - .006 * lb, .21 + .025 * lb, clav=(.014 * br, 0)), footL=fl, footR=fr)
 
 # ---------- walking and running ----------
 HEEL, BALL = V3(0, -.27, -.24), V3(0, -.245, .40)  # from the ankle joint
-def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.125, bob=.040, ahead=.42, bobph=.0, yaw=.13, roll=.050, sway=.050, lean=.035, sw=.42, flex=(.28, .18), ab=.085, twist=.13, strike=-.36, push=.86, headb=.6, toe=.11, bounce=0, cl=0, arms=None, knee=0):
+def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.150, bob=.038, ahead=.44, bobph=.0, yaw=.13, roll=.050, sway=.050, lean=.035, sw=.42, flex=(.28, .18), ab=.085, twist=.13, strike=-.30, push=.74, headb=.6, toe=.11, bounce=0, cl=0, arms=None, knee=0):
     out = {}; travel = v * T
     def foot(ph):
         ph %= 1; z0 = travel * stance * ahead
@@ -55,7 +55,7 @@ def gait(t, v, T, stance=.62, lift=.30, width=-.150, y=-.125, bob=.040, ahead=.4
         out["arm" + s] = hang(sw * a * (1 if a < 0 else .82) + .02, ab + .02 * abs(a), flex[0] + flex[1] * el, .34, wrist=(.12 - .16 * wr, 0, 0), curl=(.40, .46, .3), clav=(cl + .02 * mid, .10 * a))
     if arms: out.update(arms(t))
     return out
-WALK_V, WALK_T = 4.42, 1.12      # 1.79 steps a second; one cycle is two steps
+WALK_V, WALK_T = 4.20, 1.12      # 1.79 steps a second; one cycle is two steps
 @clip("walk", WALK_T, fps=30, v=WALK_V)
 def walk(t):
     """Example of a moving clip: v is the speed in body units per second at which the feet stand still on the ground."""

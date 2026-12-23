@@ -225,6 +225,7 @@ class Smile:
             for _ in range(10):
                 A = {n: Y[nb[n]].mean(axis=0) for n in live if len(nb[n])}
                 for n, b in A.items(): Y[n] += (b - Y[n]) * .5 * soft[n]
+            o = ~inner; v = Y[i] - c; d1 = np.linalg.norm(v, axis=1); far = np.where(up, R * 1.105, R * 1.055); push = 1 + (np.maximum(far / d1, 1) - 1) * ss((1.20 - np.abs(q)) / .30) * (np.abs(v[:, 1]) < R); Y[i[o]] = c + (v * push[:, None])[o]      # and back onto the dome
             D[i] = Y[i] - X0[i]; g = [n for n in NET.lash if (x[n] > 0) == (m > 0)]; e = U(x[g]); q = np.clip((x[g] - m) / hw, -1.04, 1.04); h = np.column_stack([m + q * hw, arc(q) - .006 + np.clip(.9 * (y[g] - e), -.003, .0065) * (1 - .55 * np.abs(q) ** 3), X0[g, 2]]) - c; z2 = (R * 1.135) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; h[:, 2] = np.where(z2 > 0, np.sqrt(np.maximum(z2, 0)), h[:, 2]); D[g] = c + h - X0[g]
         return D
     def make(s, name):
