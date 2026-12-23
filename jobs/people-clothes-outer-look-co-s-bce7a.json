@@ -1,0 +1,12 @@
+{
+ "id": "1798048822",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-s5",
+  "jacket:coat+neck:scarf,jacket:puffer+neck:knitscarf,jacket:blazer+neck:tie,jacket:waistcoat+neck:bowtie,jacket:labcoat+neck:stethoscope,jacket:hivis+neck:lanyard,jacket:denim+neck:neckerchief,jacket:bomber+neck:headphones_neck,jacket:coat+neck:shawl,jacket:waistcoat+neck:tape,jacket:uniform+neck:whistle,jacket:raincoat+neck:scarf",
+  "views=woman/20/idle@0,man/180/idle@0,heavy/325/idle@0",
+  "near=torso",
+  "px=.9"
+ ]
+}
