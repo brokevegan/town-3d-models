@@ -1,0 +1,14 @@
+{
+ "id": "1798019452",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "view",
+  "halfup",
+  "longcurly",
+  "wavy",
+  "out=n2",
+  "shot=bust",
+  "turn=0,40,90,180",
+  "look=fem"
+ ]
+}
