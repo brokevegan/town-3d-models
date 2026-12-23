@@ -1,0 +1,14 @@
+{
+ "id": "1798046803",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "fears2",
+  "style:cornrows+earrings:pencil,style:cornrows+earrings:aid,style:cornrows+earrings:cuff",
+  "who=woman,heavy,child",
+  "turn=-60,-130",
+  "q=0",
+  "w=230",
+  "zoom=.75"
+ ]
+}
