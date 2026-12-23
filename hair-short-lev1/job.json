@@ -1,0 +1,11 @@
+{
+ "name": "hair-short-lev1",
+ "id": "1798017521",
+ "exit": 0,
+ "seconds": 105,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/hair_short_lev_0.jpg",
+  "design/blender/people/out/hair_short_lev_1.jpg"
+ ]
+}
