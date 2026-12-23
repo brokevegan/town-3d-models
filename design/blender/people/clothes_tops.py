@@ -355,7 +355,7 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
     m.own = "arms" if arms else "neck"
     if q > 1 and g is None or q > 2 and not arms: return m      # (level 3 cuts no necklines)
     r = dip(B, .205, .05, .03); foot = lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), 0)[1]; val = lambda p: float(max(g(p) if g else -9, r(p) if p[1] > 4.4 else -9)); Z = app_zone(B); margin = (.10 if q == 1 else .12 + .03 * (q > 0)) if arms else .22 + .03 * (q > 0)
-    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.06 if q == 0 else .08) or arms and q > 1 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < .64) or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
+    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.10 if q == 0 else .08) or arms and q > 1 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < .64) or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
     f = [B.F[i] for i, z in enumerate(Z) if want(i, z) and max(val(B.V[j]) for j in B.F[i]) > -margin]
     if not f: return m
     if not hasattr(B, "_nn"): B._nn = np.array(B.as_mesh().orient().normals())
@@ -768,7 +768,7 @@ def turtle(B, q):
     if q == 0: crumple(m, [(1.08, .18, .011, 7), (1.70, .12, .008, 9)], .4)
     E = rims(m)
     for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .13 if s == "hem" else .12, tight=.004, gap=.006, tone=.97) if q < 3 else None
-    ends_at(m, B, q); neckring(m, B, [(lambda a: -.030 - .026 * gauss(a - .55, .30), lambda a: .016 - .008 * gauss(a - .55, .30)), (.150, .020), (.172, .034), (.150, .050), (.030, .052), (.024, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
+    ends_at(m, B, q); neckring(m, B, [(-.060, .004), (-.012, .017), (.150, .020), (.172, .034), (.150, .050), (.030, .052), (.024, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
     return done(m, TRUNK + LONG + ("collar",) * (q < 2), mats={"top": ["knit", .88]}, sheet=("knit", "sleeve"))
 def jumper(B, q, body, sleeve, seed, plain_back=True):
     m = shell(B, q, hem=(3.12, 3.12, 3.12, 2.97)[q], sl=(1.78, 1.78, 1.78, 1.92)[q], body=body, sleeve=sleeve, drape=.85, soft=6)

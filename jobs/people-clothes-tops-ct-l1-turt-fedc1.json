@@ -1,0 +1,14 @@
+{
+ "id": "1798058570",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-l1",
+  "turtle",
+  "views=slim/20/idle@0.1,woman/335/idle@0.1,heavy/90/idle@0.1,child/200/idle@0.1",
+  "near=neck",
+  "lift=-.02",
+  "zoom=.9",
+  "size=1.4",
+  "hair=0"
+ ]
+}
