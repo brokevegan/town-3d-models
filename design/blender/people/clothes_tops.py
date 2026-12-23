@@ -34,6 +34,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     if q < 2: m.relax(soft if q == 0 else 1, .5, lambda p: abs(p[0]) < .95 and 4.15 < dn(p[1]) < ((5.1 if q == 0 else 4.8) if abs(p[0]) > .10 else 4.7))
     m.orient(); keep = up(3.50) if tuck else -9; short = .5 < sl < .95; ends = {i: m.v[i].copy() for i in (armpoints(m) if sl else ()) if arm_at(m.v[i])[0] > sl - .02}
     B.lift(m, least[q], only=lambda p: p[1] > keep)
+    if q == 3 and not tuck and slot != "white": B.lift(m, .088, only=lambda p: p[2] < -.05 and p[1] < up(3.55))      # the seat: one long face would cut through the trousers
     if q < 2 and slot != "white" and sl: B.lift(m, (.032, .038)[q], only=lambda p: abs(p[0]) > .30 and p[1] > 4.45)
     if q < 2 and slot != "white":
         for i, p in enumerate(m.v):
@@ -353,17 +354,17 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
     g: the function of the cut. Under the cloth the piece sinks away; round the foot of the neck and on the upper arm it runs on a little under the skin of the body."""
     m.own = "arms" if arms else "neck"
     if q > 1 and g is None: return m
-    r = dip(B, .205, .05, .03); foot = lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), 0)[1]; val = lambda p: float(max(g(p) if g else -9, r(p) if p[1] > 4.4 else -9)); Z = app_zone(B); margin = (.05 if q == 1 else .12 + .03 * (q > 0)) if arms else .22 + .03 * (q > 0)
-    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.03 if q == 0 else .08) or arms and q > 1 and z == "uparmA" and arm_at(B.C[i])[0] < .20 or arms and q < 2 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < (.56 if q == 0 else .62))
+    r = dip(B, .205, .05, .03); foot = lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), 0)[1]; val = lambda p: float(max(g(p) if g else -9, r(p) if p[1] > 4.4 else -9)); Z = app_zone(B); margin = (.10 if q == 1 else .12 + .03 * (q > 0)) if arms else .22 + .03 * (q > 0)
+    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.03 if q == 0 else .08) or arms and q > 1 and z == "uparmA" and arm_at(B.C[i])[0] < .20 or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
     f = [B.F[i] for i, z in enumerate(Z) if want(i, z) and max(val(B.V[j]) for j in B.F[i]) > -margin]
     if not f: return m
     if not hasattr(B, "_nn"): B._nn = np.array(B.as_mesh().orient().normals())
     u = sorted({i for t in f for i in t}); at = {j: i for i, j in enumerate(u)}; s = Mesh(); s.v = [B.V[i].copy() for i in u]; s.w = [B.W[i].copy() for i in u]; s.f = [tuple(at[i] for i in t) for t in f]; s.a = [("skin", 1.0, "torso")] * len(f)
-    if sum(len(t) - 2 for t in f) > most[q]: s = fewer(s, most[q], keep=lambda p: .8 if p[1] > 4.5 and abs(p[0]) < .30 or arms and abs(p[0]) > .8 else 0)
+    if sum(len(t) - 2 for t in f) > most[q]: s = fewer(s, most[q], keep=lambda p: (1.0 if .50 < abs(p[0]) < .86 else .4) if arms and q < 2 and abs(p[0]) > .30 else .8 if p[1] > 4.5 and abs(p[0]) < .30 or arms and abs(p[0]) > .8 else 0); s.w = [B.weights(p) for p in s.v]
     s.v = [np.array(B.near(p)[0]) for p in s.v]; X = B.V[u]; NN = B._nn[u]; NN = NN * np.sign((NN * (X - X.mean(axis=0) * V3(0, 1, 0))).sum() or 1); o = len(m.v); m.nn = getattr(m, "nn", {}); d = .007 if q == 0 else .010
     for i, p in enumerate(s.v):
-        n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = (.030, .040, .055, .060)[q] * (smooth(-.02, -.8 * margin, val(p)) if q != 1 else smooth(.0, -.5 * margin, val(p))) + (d * (smooth(-.056, -.034, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
-        if arms and abs(p[0]) > .55: k += d * smooth(.48, .54, arm_at(p)[0]) if q < 2 else .014 * smooth(-.04, .06, arm_at(p)[0])
+        n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = (.030, .052, .060, .065)[q] * (smooth(-.02, -.8 * margin, val(p)) if q != 1 else smooth(.0, -.5 * margin, val(p))) + (d * (smooth(-.056, -.034, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
+        if arms and abs(p[0]) > .55: k += 0 if q < 2 else .014 * smooth(-.04, .06, arm_at(p)[0])
         s.v[i] = p - n * k; m.nn[o + i] = n
     # (core.py knows six regions only and turns unknown ones into "body"; a jacket never covers the region "leg" of a top)
     s.a = [("skin", 1.0, "leg_" if abs(x) < .46 or not arms else "armL" if x > 0 else "armR") for x in (float(np.mean([s.v[i][0] for i in f])) for f in s.f)]
@@ -429,6 +430,29 @@ def cap(m, most, keep=None, floor=0):
     for t, w in ((C, True), (S, False)): ks = [k for k, g in enumerate(give) if g == w]; u = sorted({i for k in ks for i in m.f[k]}); at = {j: i for i, j in enumerate(u)}; t.v = [m.v[i] for i in u]; t.w = [m.w[i] for i in u]; t.f = [tuple(at[i] for i in m.f[k]) for k in ks]; t.a = [m.a[k] for k in ks]; t.u = u
     e = {}; [e.__setitem__(frozenset((f[k - 1], f[k])), e.get(frozenset((f[k - 1], f[k])), 0) + 1) for f in C.f for k in range(len(f))]; edge = {tuple(np.round(C.v[i], 5)) for k, c in e.items() if c == 1 for i in k}; sl = {}; [sl.setdefault(i, set()).add(a[0]) for f, a in zip(C.f, C.a) for i in f]; edge |= {tuple(np.round(C.v[i], 5)) for i, k in sl.items() if len(k) > 1}; kp = (1.0 if floor else .7)
     nc = sum(len(f) - 2 for f in C.f); r = fewer(C, max(most - (n - nc), int(floor * nc)), keep=lambda p: kp if tuple(np.round(p, 5)) in edge else keep(p) if keep else 0); nn = getattr(m, "nn", {}); o = len(r.v); r.nn = {o + i: nn[j] for i, j in enumerate(S.u) if j in nn}; r.add(S) if S.f else None; r.own = getattr(m, "own", False); return r
+def weld(m, d):
+    """Far levels: two points of the cloth closer than d become one, if no edge, no seam of colour and no face suffers. Slivers would turn over at the shoulder and draw dark lines."""
+    ks = [k for k, a in enumerate(m.a) if a[0] != "skin" and a[2] in ("torso", "armL", "armR")]; E, kinds, at = {}, {}, {}
+    for k in ks:
+        f = m.f[k]
+        for x in range(len(f)): e = frozenset((f[x - 1], f[x])); E[e] = E.get(e, 0) + 1; kinds.setdefault(f[x], set()).add((m.a[k][0], m.a[k][1])); at.setdefault(f[x], set()).add(k)
+    for k, (f, a) in enumerate(zip(m.f, m.a)):
+        if a[0] == "skin" or a[2] not in ("torso", "armL", "armR"): [kinds.setdefault(i, set()).add("other") for i in f]
+    hard = {i for e, c in E.items() if c == 1 for i in e} | {i for i, k in kinds.items() if len(k) > 1}; nrm = lambda f: sum(np.cross(np.asarray(m.v[f[i]]) - m.v[f[0]], np.asarray(m.v[f[i + 1]]) - m.v[f[0]]) for i in range(1, len(f) - 1)); dead, gone = set(), set()
+    for l, e in sorted(((float(np.linalg.norm(np.asarray(m.v[a]) - m.v[b])), (a, b)) for a, b in (tuple(e) for e, c in E.items() if c == 2)), key=lambda t: t[0]):
+        if l > d: break
+        a, b = e
+        if a in gone or b in gone or a in hard and b in hard: continue
+        if a in hard: a, b = b, a      # a goes, b stays
+        A, C = at[a] - dead, at[b] - dead; nb = lambda K, i: {j for k in K for j in m.f[k]} - {i}
+        if len(nb(A, a) & nb(C, b)) > 2: continue
+        p0, w0 = m.v[b], m.w[b]; olds = {k: nrm(m.f[k]) for k in A | C}; new = {k: tuple(b if i == a else i for i in m.f[k]) for k in A if b not in m.f[k]}; drop = {k for k in A if b in m.f[k] and len(m.f[k]) == 3}; quad = {k: tuple(i for i in m.f[k] if i != a) for k in A if b in m.f[k] and len(m.f[k]) > 3}
+        if b not in hard: m.v[b], m.w[b] = (np.asarray(m.v[a]) + m.v[b]) / 2, (np.asarray(m.w[a]) + m.w[b]) / 2
+        t = {**{k: m.f[k] for k in C - drop}, **new, **quad}
+        if any(np.dot(x, olds[k]) < .6 * np.linalg.norm(x) * np.linalg.norm(olds[k]) or np.linalg.norm(x) < 1e-9 for k, x in ((k, nrm(g)) for k, g in t.items())): m.v[b], m.w[b] = p0, w0; continue
+        for k, g in {**new, **quad}.items(): m.f[k] = g; at[b].add(k)
+        dead |= drop; gone.add(a)
+    m.f, m.a = [f for k, f in enumerate(m.f) if k not in dead], [a for k, a in enumerate(m.a) if k not in dead]; return m
 def crisp(m):
     """Far levels fold an edge over in one step: there the outside and the inside get points of their own (same place), or the light on the edge is the average of both and makes a dark rim. No more triangles."""
     N = []; at = {}; nn = getattr(m, "nn", {})
@@ -480,7 +504,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" and q < 2 else ())
-    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 520, 310, 192), (9999, 560, 310, 196))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); m.orient()
+    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 520, 310, 192), (9999, 560, 310, 196))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); (weld(m, (0, .070, .085, .10)[q]) if q else None); m.orient()
     if q: room(m, .012, .022, 3); follow(m)
     if any(a[2][:3] == "arm" and a[0] != "skin" for a in m.a): settle(m, B)
     for t in todo: sewn(m, B, *t)
@@ -733,7 +757,7 @@ def cable_(B, q):
         t = m.bvh(); lo = up(3.27); n0 = len(m.f)
         if q == 0: plait(m, B, t, 0, y - .20, lo, 5, per=4); plait(m, B, t, 0, up(4.70), lo, 5, z=-1, per=4); [ridge(m, B, t, lambda v, s=s_: s * lerp(.135, .150, smooth(lo, y, v)), y - (.10 if z > 0 else .26), lo, z, 5) for s_ in (1, -1) for z in (1, -1)]; [armrib(m, B, t, s_, e) for s_ in (1, -1) for e in (.32, -.32)]
         elif q == 1: [strip(m, B, t, [(s_ * w_, v) for v in np.linspace(a, lo, 5)], .055, z, .022, off=.014, tone=1.04) for a, z in ((y - .20, 1), (up(4.66), -1)) for s_, w_ in ((1, .042), (-1, .042), (1, .160), (-1, .160))]
-        else: [strip(m, B, t, [(s_ * .075, v) for v in np.linspace(a, lo, 3)], .070, z, .024, off=.026, tone=1.05) for a, z in ((y - .24, 1), (up(4.60), -1)) for s_ in (1, -1)]
+        else: [strip(m, B, t, [(s_ * .075, v) for v in np.linspace(a, lo, 4)], .070, z, .026, off=.036, tone=1.05) for a, z in ((y - .24, 1), (up(4.60), -1)) for s_ in (1, -1)]
         behind(m, n0)
     ends_at(m, B, q)
     if q < 3: neckring(m, B, [(-.05, .024), (.05, .026), (.150, .050), (.155, .100), (.070, .128), (-.015, .112), (-.034, .070)] if q == 0 else [(-.05, .026), (.140, .050), (.120, .115), (-.02, .110), (-.03, .050)] if q == 1 else [(.0, .030), (.150, .070), (-.03, .125)], (28, 14, 9)[q], reg="under", tone=RIB)
@@ -874,10 +898,10 @@ def peter(B, q):
     E = rims(m)
     for s in "LR": cuff(m, B, q, E[s], .10, .010, button=False, slot="top2") if q < 3 else None
     # the collar lies flat on chest and shoulders; its two halves are round in front
-    n = (30, 14, 14, 10)[q]; w = .185; A = [lerp(.045, TAU - .045, i / n) for i in range(n + 1)]; fr = lambda a: min(a, TAU - a); wide = lambda a: w * math.sqrt(max(0, 1 - (max(0, .52 - fr(a)) / .50) ** 2)) + .012; R = []
+    n = (30, 14, 18, 14)[q]; w = .185; A = [lerp(.045, TAU - .045, i / n) for i in range(n + 1)]; fr = lambda a: min(a, TAU - a); wide = lambda a: w * math.sqrt(max(0, 1 - (max(0, .52 - fr(a)) / .50) ** 2)) + .012; R = []
     if q < 2: cut(m, dip(B, .250, .075, .060))
     tr = m.bvh(); wide_ = lambda a: wide(a) * (1 - .22 * gauss(fr(a) - 1.55, .5))
-    for k, o, h in ((-.045, .008, 0), (.0, .042, .024), (.35, .040, .034), (.72, .036, .030), (.97, .030, .027), (1.0, .016, .002)) if q == 0 else ((-.03, .030, .010), (.4, .040, .022), (1.0, .030 + FAR[q], .016 + FAR[q] * .8)): P = [down(B, a, k * wide_(a) if k > 0 else k, o) for a in A]; P = P if k < 0 else outside(tr, P, h); R.append(m.ring(P, wt(B, P)))
+    for k, o, h in ((-.045, .008, 0), (.0, .042, .024), (.35, .040, .034), (.72, .036, .030), (.97, .030, .027), (1.0, .016, .002)) if q == 0 else ((-.03, .030, .010), (.4, .040, .022), (1.0, .034 + FAR[q], .018 + FAR[q] * (1.2 if q == 2 else 1.5))): P = [down(B, a, k * wide_(a) if k > 0 else k, o) for a in A]; P = P if k < 0 else outside(tr, P, h); R.append(m.ring(P, wt(B, P)))
     n0 = len(m.f); [m.bridge(a, b, closed=False, slot="top2", reg="collar") for a, b in zip(R, R[1:])]
     m.a = [(*t[:2], "under") if i >= n0 and abs(np.mean([m.v[j][0] for j in f])) > .25 else t for i, (f, t) in enumerate(zip(m.f, m.a))]      # a jacket hides it beside the neck
     if q < 2: placket(m, B, q, pit(B) - .03, up(3.50), .058, 0)
@@ -945,7 +969,7 @@ def clearof(tree, P, least):
     return P
 def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020, crease=0.0):
     """A flat band round the waist between two heights."""
-    R = []; tr_ = m.bvh(); tone = EVEN; o += (0, .012, .014, .006)[q]; T = o + thick; e = (y1 - y0) / 4
+    R = []; tr_ = m.bvh(); tone = EVEN; o += (0, .018, .022, .016)[q]; T = o + thick; e = (y1 - y0) / 4
     for y, d in ([(y0, o - .004), (y0 + .004, T * .97)] + ([(y0 + e, T), (y0 + 2 * e, T - crease)] + [(y1 - e, T)] if y1 - y0 > .08 else []) + [(y1 - .004, T * .97), (y1, o - .006)]) if q == 0 else ((y0, o - .004), (y0 + .004, T), (y1 - .004, T), (y1, o - .006)) if q == 1 else ((y0, o + .024), (y1, o + .020)):
         bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .014, .016, .016)[q]) if q and d > o else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="torso", tone=tone)
@@ -966,7 +990,7 @@ def sundress(B, q):
     """A summer dress: narrow straps, a straight gathered bodice, a wide skirt in two tiers, each with its own frill of folds."""
     m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up(4.22); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); snug(m, B, 3.98, 4.20, (.022, .028, .044, .052)); B.lift(m, (.020, .026, .044, .052)[q], only=lambda p: p[1] > up(4.05))
     if q < 2: P = clear(B, soften(necklace(m, 44 if q == 0 else 20), 1), .024); bind(m, B, P, [(-.040, .002), (-.035, .015), (.006, .017), (.012, .004), (.004, -.010)], tone=1.03, into=V3(0, 5.3, 0), on=TRUNK_) if q == 0 else later(m, "neck", [(-.040, .003), (.006, .016), (.008, -.008)], "top", 1.0, V3(0, 5.3, 0), TRUNK_)
-    bare(m, B, q, lambda p: g(p) * 3, arms=True, most=(420, 190, 60, 32))
+    bare(m, B, q, lambda p: g(p) * (1.2 if q == 1 else 3), arms=True, most=(420, 190, 60, 32))
     for k in (1, -1): A, N = over(B, k * .262, -7, 206, (15, 8, 5, 4)[q], .006 + .02 * (q > 0)); ribbon(m, A, N, .062, "top", h=.012, ws=wt(B, A)) if q < 3 else m.bridge(*(m.ring([a + V3(e, 0, 0) for a in A], wt(B, A)) for e in (-.035, .035)), closed=False, slot="top", reg="torso")
     n = (36, 16, 14, 10)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.525, .030, "top", thick=.012)
     skirt(m, B, q, [(3.50, .030, 0, 0), (3.36, .050, .0, .0), (3.12, .046, .000, .005), (2.84, .046, .004, .024), (2.60, .064, .032, .086), (2.575, .040, .034, .088), (2.53, .096, .040, .096), (2.24, .078, .090, .140), (1.84, .062, .150, .190)] if q < 2 else [(3.50, .030, 0, 0), (3.0, .052, .0, .03), (2.60, .050, .030, .084), (2.52, .090, .040, .096), (1.84, .060, .150, .190)], n, ph=3.0, folds=(9, 5, 4, 3)[q], deep=(.062, .05, .045, .03)[q])
@@ -984,7 +1008,7 @@ def tunic(B, q):
     else: lips(m, B, q)
     if q < 2: P = necklace(m, 56 if q == 0 else 24); bind(m, B, P, [(-.040, .002), (-.035, .013), (.003, .014), (.008, -.008)], "top2") if q == 0 else later(m, "neck", [(-.040, .003), (.003, .014), (.006, -.008)], "top2", 1.0, None)
     if q == 0: t = m.bvh(); [stud(m, *(lambda h: (h[0][0], h[1][0]))(hits(t, [(s * x, v)])), .016, None, "acc", k=5) for s in (1, -1) for x, v in [(.098, y - .06 - .075 * i) for i in range(5)] + [(.045, y - .40)]]; m.w = [w if w.sum() > 0 else B.weights(p, SKIN) for p, w in zip(m.v, m.w)]
-    bare(m, B, q, g)
+    bare(m, B, q, g if q < 3 else None)
     return done(m, TRUNK + LONG)
 
 # ====================================================================== pictures ======================================================================
@@ -1119,6 +1143,18 @@ def look(B, name, ids, opt):
             if q: nn = B.as_mesh().orient().normals(); b.v = [p - nn[i] * (.030 if q == 1 else .040) if abs(p[0]) < .62 and 4.5 < p[1] < B.neck(math.atan2(p[0], p[2] + .01), 0)[1] else p for i, p in enumerate(b.v)]
             zn = [z for z in Z_ if z not in hide]; cols["lash"] = "#19E04A"
             b.a = [("lash", 1, "") if z in ("chest", "belly", "hips", "collar") else ("bottom", 1, "") if z[:5] in ("thigh", "shinA") and not n.endswith("dress") else ("black" if B.slot[f[0]] == "eye" and np.linalg.norm(np.array(B.V[list(f)].mean(axis=0))[:2] - (math.copysign(.126, B.V[f[0]][0]), 5.59)) < .030 else "eye" if B.slot[f[0]] == "eye" else "skin", 1.0, "") for f, z in zip(b.f, zn)]
+            if q < 2:      # fitted(skin, cloth) of figure.js: the skin goes under the cloth
+                cl = [get(x) for x in ps if x.split(":")[0] in ("top", "bottom", "jacket")]; CP = []
+                for m0, kw0 in cl: us = {i for f, a in zip(m0.f, m0.a) if a[0] != "skin" for i in f}; nn0 = kw0.get("normals"); nn0 = m0.normals() if nn0 is None or len(nn0) != len(m0.v) else nn0; CP += [(m0.v[i], nn0[i]) for i in us]
+                if CP:
+                    kd0 = KDTree(len(CP)); [kd0.insert(Vector(p), i) for i, (p, _) in enumerate(CP)]; kd0.balance(); bn = B.as_mesh().orient().normals(); b.v = list(b.v)
+                    for i in {i for f in b.f for i in f}:
+                        p = np.asarray(b.v[i])
+                        if p[1] > 4.95 and abs(p[0]) < .36: continue
+                        c_ = next((c for c in kd0.find_n(Vector(p), 12) if c[2] < .15 and float(np.dot(CP[c[1]][1], bn[i])) >= .3), None)
+                        if not c_: continue
+                        u_ = np.asarray(CP[c_[1]][1], float); u_ = u_ / (np.linalg.norm(u_) or 1); s_ = float(np.dot(p - CP[c_[1]][0], u_)); of = math.sqrt(max(0, c_[2] ** 2 - s_ * s_))
+                        if -.035 < s_ <= .075: b.v[i] = p - u_ * min(.08, s_ + .035) * (1 - smooth(.05, .12, of))
             shp = lambda P, Wt: B.shaped(P, Wt, mix, face); V_ = lambda P, Wt: posed(B, shp(P, Wt), Wt, mix, goals(spec)); obs = [draw(V_(b.v, b.w), b, cols)]; obs[0].visible_shadow = False
             for x in ps + (["style:" + sty] if opt.get("hair", "1") == "1" else []):
                 m0, kw = get(x, 2 if x.startswith("style") else q); m = m0.copy(); m.rest = [np.array(v) for v in m.v]; over_ = dict(bottom=("top", "jacket"), top=("jacket",)).get(x.split(":")[0], ()); gone = {c for y in ps if y.split(":")[0] in over_ for c in get(y)[1].get("meta", {}).get("covers", ())}; keep = [i for i, t in enumerate(m.a) if t[2] not in gone and t[2][:3] not in gone]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]
