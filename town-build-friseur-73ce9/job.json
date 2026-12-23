@@ -1,0 +1,11 @@
+{
+ "name": "town-build-friseur-73ce9",
+ "id": "1797991904",
+ "exit": 0,
+ "seconds": 20,
+ "files": [
+  "js/town/assets/town/friseur.bin",
+  "js/town/assets/town/friseur.near.bin",
+  "js/town/assets/town/index.json"
+ ]
+}

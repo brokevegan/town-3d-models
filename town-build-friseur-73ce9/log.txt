@@ -1,0 +1,5 @@
+  friseur          triangles near/middle/far [[19330, 3854, 647]]  near 152 KB, rest 50 KB, height 3.128, 4 s
+index: 57 models, 113 KB; middle and far 50 KB, near 152 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
