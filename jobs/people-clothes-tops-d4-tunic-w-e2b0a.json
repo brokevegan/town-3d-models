@@ -1,0 +1,15 @@
+{
+ "id": "1798015638",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "d4",
+  "tunic",
+  "who=woman,man",
+  "turn=20,75,160",
+  "near=body",
+  "zoom=.45",
+  "lift=.02",
+  "size=2",
+  "hair=0"
+ ]
+}
