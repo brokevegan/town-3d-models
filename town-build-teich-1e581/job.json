@@ -1,0 +1,12 @@
+{
+ "name": "town-build-teich-1e581",
+ "id": "1797994557",
+ "exit": 0,
+ "seconds": 11,
+ "files": [
+  "design/blender/town/heads/teich.json",
+  "js/town/assets/town/teich.near.bin",
+  "js/town/assets/town/teich.bin",
+  "js/town/assets/town/index.json"
+ ]
+}
