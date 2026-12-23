@@ -5,7 +5,8 @@
 #   3. H.lock lays single thick locks on it, arched and pointed, given in the coordinates of the flow: they can never leave it or cut through it.
 #   Levels 2 and 3 are the same flows with fewer points and without locks, so the outline is the same.
 #   python design/blender/any.py --online design/blender/people/hair_long.py view shoulder bun q=0      quick pictures without the app (out/view-hl-*.png)
-import sys, os
+import sys, os, time
+T0 = time.time()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from hair import *
 AX = Hair.AX
@@ -274,28 +275,38 @@ def bun(H, q):
     H.knob(c, ax, .160, tall=.80); H.band(B.at_ph(*to, .070), ax, .085, .020, reg="updo")
     for sd in (1, -1): wisps(H, [[(sd * .93, .70, .012), (sd * 1.02, .60, .030), (sd * 1.08, .45, .030), (sd * 1.05, .28, .035), (sd * .98, .17, .030)], [(sd * 2.5, .16, .010), (sd * 2.42, .08, .03), (sd * 2.30, -.02, .035)]], .055, rows=6)
 
-# ---------- quick pictures ----------
-def view(ids, q=0, views=(0, 40, 90, 180), out="view-hl", look_=None, size=460, tall=460, shot="head", col=(.23, .115, .06)):
+# ---------- quick pictures (Cycles, needs no graphics chip) ----------
+def view(ids, q=0, views=(0, 40, 90, 180), out="view-hl", look_=None, size=440, shot="head", col=(.23, .115, .06), samples=20):
     import bpy, clothes, base
     from mathutils import Matrix
-    B = base.load(); sc = bpy.context.scene; sc.render.engine = "BLENDER_WORKBENCH"; sh = sc.display.shading; sh.light = "STUDIO"; sh.color_type = "VERTEX"; sh.show_cavity = False; sh.show_shadows = False; sc.display.render_aa = "8"; sc.view_settings.view_transform = "Standard"; top, kw = clothes.PARTS["top:shirt"](B, 1); hide = set(kw["meta"]["hide"]); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "thighA", "thighB", "shinA"); rows = []
+    B = base.load(); sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = samples; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 12; sc.view_settings.view_transform = "Standard"
+    top, kw = clothes.PARTS["top:shirt"](B, 1); hide = set(kw["meta"]["hide"]); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "thighA", "thighB", "shinA"); rows = []; Bl = lambda v: (v[0], -v[2], v[1])
+    n = 512; t, s_, o = sheets.hair(n); px = np.ones((n, n, 4), "f4"); px[..., 0], px[..., 1], px[..., 2] = t, s_ * .5 + .5, o; img = bpy.data.images.new("strands", n, n, float_buffer=False); img.colorspace_settings.name = "Non-Color"; img.pixels.foreach_set(px[::-1].ravel()); img.update(); print("strands", round(time.time() - T0, 1), flush=True)
+    def material(name, hair):
+        mt = bpy.data.materials.new(name); mt.use_nodes = True; nt = mt.node_tree; bs = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"); at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "Col"; bs.inputs["Roughness"].default_value = .45 if hair else .7
+        if not hair: nt.links.new(at.outputs["Color"], bs.inputs["Base Color"]); return mt
+        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img; se = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(tx.outputs["Color"], se.inputs[0]); ma = nt.nodes.new("ShaderNodeMath"); ma.operation = "MULTIPLY_ADD"; ma.inputs[1].default_value = 1.15; ma.inputs[2].default_value = .42; nt.links.new(se.outputs[0], ma.inputs[0]); mu = nt.nodes.new("ShaderNodeVectorMath"); mu.operation = "SCALE"; nt.links.new(at.outputs["Color"], mu.inputs[0]); nt.links.new(ma.outputs[0], mu.inputs["Scale"]); nt.links.new(mu.outputs[0], bs.inputs["Base Color"])
+        st = nt.nodes.new("ShaderNodeMath"); st.operation = "GREATER_THAN"; st.inputs[1].default_value = .4; nt.links.new(se.outputs[2], st.inputs[0]); nt.links.new(st.outputs[0], bs.inputs["Alpha"]); return mt
+    M0, M1 = material("cloth", False), material("hair", q < 2); w_ = bpy.data.worlds.new("w"); w_.use_nodes = True; bg = next(x for x in w_.node_tree.nodes if x.type == "BACKGROUND"); bg.inputs[0].default_value = (.62, .72, .82, 1); bg.inputs[1].default_value = .75; sc.world = w_
     for name in ids:
-        for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-        m, k = PARTS["style:" + name](B, q); print(name, sum(len(f) - 2 for f in m.f), "triangles", len(m.v), "points", {r: sum(len(f) - 2 for f, a in zip(m.f, m.a) if a[2] == r) for r in {a[2] for a in m.a}}, flush=True); b = B.as_mesh([z for z in ZONES if z not in hide]); zones = [z for z in B.zone if z not in hide]; b.a = [("dark" if z in SUIT else B.slot[f[0]], 1, "") for f, z in zip(b.f, zones)]
+        for ob in list(bpy.data.objects): bpy.data.objects.remove(ob)
+        m, k = PARTS["style:" + name](B, q); print(name, sum(len(f) - 2 for f in m.f), "triangles", len(m.v), "points", {r: sum(len(f) - 2 for f, a in zip(m.f, m.a) if a[2] == r) for r in {a[2] for a in m.a}}, round(time.time() - T0, 1), "s", flush=True); b = B.as_mesh([z for z in ZONES if z not in hide]); zones = [z for z in B.zone if z not in hide]; slots = [B.slot[f[0]] for f in B.F]; slots = [x for x, z in zip(slots, B.zone) if z not in hide]; b.a = [("dark" if z in SUIT else x, 1, "") for x, z in zip(slots, zones)]
         AO = bake_ao(m, k["normals"], k["ao"], dist=k["aodist"]) if q < 3 else np.ones(len(m.v))
         for x, N, A in ((b, None, None), (top, None, None), (m, k["normals"], AO)):
-            V = np.array(x.v) if not look_ else B.shaped(x.v, x.w, {n: 1.0 for n in look_.split(",")}); me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in V], [], [list(f) for f in x.f]); C = {"skin": (.86, .62, .48), "hair": col, "top": (.88, .87, .82), "acc": (.95, .65, .2), "eye": (.95, .95, .95), "dark": (.15, .15, .18)}; at = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER"); data = []
+            V = np.array(x.v) if not look_ else B.shaped(x.v, x.w, {n_: 1.0 for n_ in look_.split(",")}); me = bpy.data.meshes.new("p"); me.from_pydata([Bl(p) for p in V], [], [list(f) for f in x.f]); C = {"skin": (.78, .50, .36), "hair": col, "top": (.80, .79, .74), "acc": (.90, .50, .12), "eye": (.9, .9, .9), "dark": (.10, .10, .12)}; at = me.color_attributes.new("Col", "FLOAT_COLOR", "CORNER"); data = []
             for f, a in zip(x.f, x.a):
                 for i in f: t = a[1] * (A[i] if A is not None else 1); data += [*(c * t for c in C.get(a[0], (.6, .6, .6))), 1]
-            at.data.foreach_set("color", data); me.color_attributes.active_color = at; me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-            if N is not None: me.normals_split_custom_set_from_vertices([(n[0], -n[2], n[1]) for n in N])
+            at.data.foreach_set("color", data); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.materials.append(M1 if N is not None else M0)
+            if N is not None:
+                uv = me.uv_layers.new(name="UV"); uv.data.foreach_set("uv", [y for c in k["corner"] for u, v in c for y in (u, 1 - v)]); me.normals_split_custom_set_from_vertices([Bl(n_) for n_ in N])
             ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob)
-        ims = []; ctr, h = {"head": ((0, 5.60, 0), 1.5), "bust": ((0, 5.10, 0), 2.6)}[shot]; w, hh = size, tall; sc.render.resolution_x, sc.render.resolution_y = w, hh; cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.ortho_scale = h; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co
+        ims = []; ctr, h = {"head": ((0, 5.62, 0), 1.45), "bust": ((0, 5.05, 0), 2.7)}[shot]; w = size; sc.render.resolution_x = sc.render.resolution_y = w; cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.ortho_scale = h; co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co
+        l = bpy.data.lights.new("sun", "SUN"); l.energy = 3.0; l.angle = .05; lo = bpy.data.objects.new("sun", l); bpy.context.collection.objects.link(lo); d = unit(V3(2.6, 3.6, 3.0)); lo.rotation_mode = "QUATERNION"; lo.rotation_quaternion = Vector(Bl(d)).to_track_quat("Z", "Y")
         for a in views:
-            r = math.radians(a); el = math.radians(8); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = V3(*ctr) + d * 20; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bl = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bl(x)[i], Bl(y)[i], Bl(d)[i], Bl(e)[i]] for i in range(3)] + [[0, 0, 0, 1]])
-            sc.render.filepath = os.path.join(OUT, "_v.png"); sc.render.image_settings.file_format = "PNG"; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(sc.render.filepath); a_ = np.empty(w * hh * 4, "f4"); im.pixels.foreach_get(a_); ims.append(a_.reshape(hh, w, 4)); bpy.data.images.remove(im)
-        rows.append(np.concatenate(ims, axis=1))
-    os.remove(os.path.join(OUT, "_v.png")); A = np.concatenate(rows[::-1], axis=0); A[..., 3] = 1; im = bpy.data.images.new("o", A.shape[1], A.shape[0]); im.pixels.foreach_set(A.ravel()); im.filepath_raw = os.path.join(OUT, out + ".png"); im.file_format = "PNG"; im.save(); print("picture", out)
+            r = math.radians(a); el = math.radians(8); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = V3(*ctr) + d * 20; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); co.matrix_world = Matrix([[Bl(x)[i], Bl(y)[i], Bl(d)[i], Bl(e)[i]] for i in range(3)] + [[0, 0, 0, 1]])
+            f_ = os.path.join(OUT, "_v.png"); sc.render.filepath = f_; sc.render.image_settings.file_format = "PNG"; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(f_); a_ = np.empty(w * w * 4, "f4"); im.pixels.foreach_get(a_); ims.append(a_.reshape(w, w, 4)); bpy.data.images.remove(im)
+        rows.append(np.concatenate(ims, axis=1)); print("  drawn", round(time.time() - T0, 1), flush=True)
+    os.remove(f_); A = np.concatenate(rows[::-1], axis=0); A[..., 3] = 1; im = bpy.data.images.new("o", A.shape[1], A.shape[0]); im.pixels.foreach_set(A.ravel()); im.filepath_raw = os.path.join(OUT, out + ".png"); im.file_format = "PNG"; im.save(); print("picture", out)
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x and x != "view"] or [n[6:] for n in PARTS if OWNER.get(n) == __name__]
     os.makedirs(OUT, exist_ok=True); view(ids, int(opt.get("q", 0)), tuple(int(x) for x in opt.get("turn", "0,40,90,180").split(",")), opt.get("out", "view-hl"), opt.get("look"), shot=opt.get("shot", "head"))
