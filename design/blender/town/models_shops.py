@@ -393,7 +393,7 @@ def gasthaus(k):
     Level 2: a pergola with hops, a second table, lamps. Level 3: a gabled bay in the roof and a long balcony full of geraniums."""
     calm(k)
     plas, fill, wood, sand, green = "#D6C29A", "#E8DEC8", "#523D2F", "#F6ECD8", "#4C6552"; X, Z, bw, bd, H, U, rise, J = -.325, -.30, 1.65, 1.20, 1.18, .76, .96, .05; f = Z + bd / 2; T1 = H + U; WX, WZ, ww, wd, WH = .825, -.36, .67, 1.02, 1.0
-    k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "gravel", .012); k.patch(k.rectpts(-.23, .23, f, .97), "paving", .022)
+    k.patch(k.rectpts(-1.47, 1.47, -.96, .97), "gravel", .012, cell=.20); k.patch(k.rectpts(-.23, .23, f, .97), "paving", .022)
     k.plinth(bw, bd, .17, x=X, z=Z); k.plinth(ww, wd, .10, x=WX, z=WZ)
     # ground floor
     sh = dict(trim=sand, shutters=green, bars=(2, 2), leaf="heart")
@@ -439,7 +439,7 @@ def gasthaus(k):
         k.wall(-uw / 2, uw / 2, H, T1, fill, [k.win(x, wy, .24, wh, None, bars=(2, 1), sill=None) for x in (-.5, .0, .5)], ground=False, corners=0); b(-uw / 2, H + .03, uw / 2, H + .03, .060); b(-uw / 2, T1 - .02, uw / 2, T1 - .02, .046)
         if not k.far: b(-uw / 2, wy - .022, uw / 2, wy - .022, .040); [b(x, H + .06, x, T1 - .04, .040) for x in (-.80, -.64, -.36, -.14, .14, .36, .64, .80)]; b(-.33, H + .28, -.17, T1 - .05, .034); b(.33, H + .28, .17, T1 - .05, .034)
     with plainback(k): k.gable(uw, ud, T1, rise, "roof", x=UX, z=UZ, barge=wood, over=.13, ends=.12, rafters=wood, rafter_gap=.33, pipes=[(uw / 2 - .05, -T1 + 1.0)])
-    k.chimney(-.86, T1 + .44, UZ - .24, .68, .18, .16, pots=1)
+    with plain(k): k.chimney(-.86, T1 + .44, UZ - .24, .68, .18, .16, pots=1)
     # the cellar wing: field stones, a round gate, a low roof
     with side(k, "f", WX, WZ, ww, wd):
         k.wall(-ww / 2, ww / 2, 0, WH, "#FFFFFF", [k.door(.01, .030, .44, .74, "#6B4B34", arch=.20, trim=sand, frame="#4A3A2C", step=1, lamp=False, glass=False, name=None, kind="board", surf="timber")], surf="stonewall", ground=False)
