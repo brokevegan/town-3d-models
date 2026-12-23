@@ -1,5 +1,5 @@
   idle: 5.0 s, legs too short by 0.000, step at the seam 0.5 degrees (largest inside 0.5)
-  walk: 1.12 s, legs too short by 0.053, step at the seam 7.9 degrees (largest inside 21.9)
+  walk: 1.12 s, legs too short by 0.002, step at the seam 13.1 degrees (largest inside 15.0)
 written kB 10
 time 0.2
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
