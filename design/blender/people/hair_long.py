@@ -74,22 +74,34 @@ def holds(B, V, at):
 
 BODIES = (({}, None), (dict(fem=1), "oval"), (dict(masc=1), "square"), (dict(masc=1, heavy=.9), "jowl"), (dict(kid=1, masc=.1), "round"), (dict(fem=1, elder=1), "thin"), (dict(masc=1, slim=.5), "diamond"), (dict(fem=1), "long"))
 def rest(B): return getattr(B, "rest_", B.shaped)      # the body as it stands still: the sheet mode `pose=` bends B.shaped
+RUFF = ((-.15, .120), (-.06, .125), (.02, .122), (.09, .114), (.15, .098), (.21, .074), (.27, .050), (.33, .032))      # height over the foot of the neck, distance from the skin: every collar of the shirts and jackets has room below it
+def hull(B, m, more=.050):
+    """What hanging hair lies on: the shirt of the kit, further out by the thickness of a jacket, and a funnel round the neck that holds the collars. A shape of its own, so that the hair does not depend on the clothes of other files."""
+    from core import Mesh as M_
+    keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; V = np.array(m.v); N = np.zeros_like(V)
+    for f in keep:
+        for i in range(1, len(f) - 1): a, b, c = V[f[0]], V[f[i]], V[f[i + 1]]; n = np.cross(b - a, c - a); N[f[0]] += n; N[f[i]] += n; N[f[i + 1]] += n
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); P = [p + n * more for p, n in zip(V, N)]; W_ = list(m.w); F_ = [tuple(f) for f in keep]; k = 28; o = len(P)
+    for h, off in RUFF: Q = [B.neck(pi2 * i / k, h, off) for i in range(k)]; P += Q; W_ += [B.weights(q, ("head", "neck", "torso")) for q in Q]
+    ring = [(o + j * k + i, o + j * k + (i + 1) % k, o + (j + 1) * k + (i + 1) % k, o + (j + 1) * k + i) for j in range(len(RUFF) - 1) for i in range(k)]; f = ring[0]; n = np.cross(P[f[1]] - P[f[0]], P[f[2]] - P[f[0]])
+    if n[2] < 0: ring = [r_[::-1] for r_ in ring]      # the first one lies in front of the neck
+    return np.array(P), np.array(W_), F_ + ring
 def bodies(B):
-    """Skin of head and neck and the shirt of the kit on every kind of body, as trees that know the distance to them."""
+    """Skin of head and neck, the shirt of the kit and the hull for hanging hair on every kind of body, as trees that know the distance to them."""
     if not hasattr(B, "skins_"):
         import clothes
         m = clothes.shirt(B, 1)[0]      # the kit's own shirt: clothes_tops.py puts another one under the same name into PARTS, and the hair must not depend on which file was loaded first
-        ids = [i for i, x in enumerate(B.reg) if x in ("head", "neck")]; tr = lambda V, F_: BVHTree.FromPolygons([Vector(p) for p in V], [tuple(int(i) for i in f) for f in F_]); keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; B.skins_ = []
-        for mix, face in BODIES: face = face if face in B.heads else None; B.skins_.append(((mix, face), tr(rest(B)(B.V, B.W, mix, face), [B.F[i] for i in ids]), tr(rest(B)(np.array(m.v), np.array(m.w), mix, face), keep)))
+        ids = [i for i, x in enumerate(B.reg) if x in ("head", "neck")]; tr = lambda V, F_: BVHTree.FromPolygons([Vector(p) for p in V], [tuple(int(i) for i in f) for f in F_]); keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; B.skins_ = []; HV, HW, HF = hull(B, m)
+        for mix, face in BODIES: face = face if face in B.heads else None; B.skins_.append(((mix, face), tr(rest(B)(B.V, B.W, mix, face), [B.F[i] for i in ids]), tr(rest(B)(np.array(m.v), np.array(m.w), mix, face), keep), tr(rest(B)(HV, HW, mix, face), HF)))
     return B.skins_
 def lack(tree, p, need, way):
     """What is missing until p lies `need` outside the head: a ray outwards tells whether it is inside (the folds of the flattened ears have no reliable normals)."""
     h = tree.ray_cast(Vector(p), Vector(way), .16)
     if h[0] is not None: return h[3] + need
     q, _, _, d = tree.find_nearest(Vector(p), max(need, 1e-4)); return need - d if q is not None else 0
-def over(tree, p, need):
+def over(tree, p, need, reach=.08):
     """The same for clothes, along their normal; next to an open edge the normal says nothing."""
-    q, n, i, d = tree.find_nearest(Vector(p), max(need, .08))
+    q, n, i, d = tree.find_nearest(Vector(p), max(need, reach))
     if q is None or d < 1e-6: return 0, None
     n = np.array(n); c = float(np.dot(np.array(p) - np.array(q), n)) / d; return (need - d * (1 if c > 0 else -1), n) if abs(c) > .8 and d * (1 if c > 0 else -1) < need else (0, None)
 
@@ -113,7 +125,7 @@ class SoftMesh(Mesh):
     def bvh(s): return SoftTree(super().bvh(), [k for f, k in zip(s.f, s.soft) for _ in range(len(f) - 2)], [s.v[i] for i in sorted({i for f, k in zip(s.f, s.soft) if k for i in f})])
 
 class Long(Hair):
-    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin, s.inner = {}, None, [], []; s.locks, s.is_lock = set(), False; s.vol = lambda t, ph: .05
+    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin, s.inner = {}, None, [], []; s.locks, s.is_lock, s.hung = set(), False, set(); s.vol = lambda t, ph: .05
     def out(s, p): return unit(V3(p[0], (p[1] - s.B.SC[1]) * smooth(-.15, .20, p[1] - s.B.SC[1]), p[2] - lerp(AX, s.B.SC[2], smooth(-.1, .2, p[1] - s.B.SC[1]))))
     def wt(s, p, sway=0.0):
         """What lies on the shoulders stays there when the head turns; `sway`: the part that swings after the head."""
@@ -121,20 +133,22 @@ class Long(Hair):
     def pt(s, p, n, w=None, at=None):
         """at: the place on the hair or head this point goes with when body and face change shape (s.on: one place for everything that follows, such as a bun)."""
         s.N.append(unit(n)); i = s.m.vert(p, s.wt(p, .22) if w is None else w(p) if callable(w) else w); s.hold[i] = s.on if s.on is not None else p if at is None else at; return i
+    def hangs(s, F_): return F_.G[:, -1, 1] < CHIN - .10      # strands that end below the chin lie on collars and jackets, tied ones stay close to the neck
     def lie(s, F_, skin=.016, cloth=.060, root=0.0, most=.075):
         """Lifts a flow off the head, the neck and the clothes, on every kind of body. root: how much of the distance counts at the very beginning."""
         G = s_ = F_.G.copy(); n, m = G.shape[:2]; W_ = np.array([s.wt(p, .22) for p in G.reshape(-1, 3)]); rt = np.broadcast_to(np.array(root, float), (n,)).copy(); F_.root = rt; k = np.array([lerp(rt, 1, smooth(0, .14, j / (m - 1))) for j in range(m)]).T.ravel()
-        for _ in range(3):
+        fall = s.hangs(F_); hg = np.repeat(fall, m); most = np.where(fall, .19, most)[:, None, None]
+        for _ in range(6 if fall.any() else 3):
             P = G.reshape(-1, 3); U = np.zeros_like(P); best = np.zeros(len(P))
-            for mix, sk, sh in bodies(s.B):
+            for mix, sk, sh, hu in bodies(s.B):
                 Q = rest(s.B)(P, W_, *mix) if mix[0] else P
                 for i, p in enumerate(Q):
                     y = p[1] - CHIN
                     if y > -.15:      # the neck fold of heavy people needs room for the surface and the locks over it
                         w = s.out(p); l = lack(sk, p, skin * k[i] + .026 * k[i] * gauss(P[i][1] - CHIN - .30, .16) * smooth(1.7, 2.4, abs(math.atan2(P[i][0], P[i][2] - AX))), w) * min(1, k[i] * 2)
                         if l > best[i]: best[i] = l; U[i] = w * l
-                    if y < .10:
-                        l, w = over(sh, p, cloth * smooth(.10, -.06, y))
+                    if y < (.24 if hg[i] else .10):
+                        l, w = over(hu, p, .034 * smooth(.24, -.02, y), .24) if hg[i] else over(sh, p, cloth * smooth(.10, -.06, y))
                         if l > best[i]: best[i] = l; U[i] = w * l
             if best.max() < .002: break
             U = U.reshape(n, m, 3); V = U.copy(); V[1:-1] = np.where(np.linalg.norm(U[1:-1], axis=2, keepdims=True) > 1e-6, U[1:-1], (U[:-2] + U[2:]) / 3); V[:, 1:-1] = V[:, 1:-1] * .6 + (V[:, :-2] + V[:, 2:]) * .25; G = G + V; X = G - s_; l_ = np.linalg.norm(X, axis=2, keepdims=True); G = s_ + X * np.minimum(1, most / np.maximum(l_, 1e-9))
@@ -147,17 +161,18 @@ class Long(Hair):
         """The surfaces: no face cuts through skin or shirt between its corners. Coarse levels are lifted more, their faces are large."""
         if not s.skin: return
         ids = sorted({i for f, _ in s.skin for i in f}); at = {j: i for i, j in enumerate(ids)}; need = dict(x for _, d in s.skin for x in d.items()); T = np.array([[at[i] for i in t] for f, _ in s.skin for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]), (f[0], f[1], f[3]), (f[1], f[2], f[3])) if len(set(t)) == 3]); K = np.array([need[i] for i in ids]); P = P0 = np.array([s.m.v[i] for i in ids]); W_ = np.array([s.m.w[i] for i in ids]); least, cloth = ((.007, .030), (.012, .035), (.016, .050), (.018, .055))[s.q]
-        A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [rest(s.B)(P, W_, *mix) - P if mix[0] else 0 for mix, _, _ in bodies(s.B)]; KN = K[T] @ A.T
+        A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [rest(s.B)(P, W_, *mix) - P if mix[0] else 0 for mix, _, _, _ in bodies(s.B)]; KN = K[T] @ A.T
         for _ in range(4 if s.q < 2 else 6):
             U = np.zeros_like(P); best = np.zeros(len(P)); O = [s.out(p) for p in P]      # each corner is lifted straight up: the halves beside a parting must not move apart
-            for (mix, sk, sh), d in zip(bodies(s.B), D):
+            for (mix, sk, sh, hu), d in zip(bodies(s.B), D):
                 Q = np.einsum("tcx,ac->tax", (P + d)[T], A)
                 for t in range(len(T)):
+                    hg = all(ids[i] in s.hung for i in T[t])
                     for a in range(len(A)):
                         p = Q[t, a]; y = p[1] - CHIN
                         for on_skin in (True, False):
                             if on_skin and y > -.12: w = s.out(p); l = lack(sk, p, least * KN[t, a], w) * min(1, KN[t, a] * 1.5)
-                            elif not on_skin and y < .08: l, w = over(sh, p, cloth * smooth(.08, -.08, y))
+                            elif not on_skin and y < (.20 if hg else .08): l, w = over(hu, p, cloth * .5 * smooth(.20, -.04, y), .14) if hg else over(sh, p, cloth * smooth(.08, -.08, y))
                             else: continue
                             if l <= .0005: continue
                             b = A[a]; b = b / (b @ b)
@@ -183,7 +198,7 @@ class Long(Hair):
                 if e: p2, _ = F.at(x + e * .6, v); sd = unit(p2 - p) if np.linalg.norm(p2 - p) > 1e-4 else V3(0, 0, 0); k = smooth(0, .12, v); p = p + sd * edge * .30 * k; d_ = lerp(d_, d_ - edge, k); n = unit(n * .2 - sd)
                 if v < .001 and F.root[min(int(round(x)), F.n - 1)] > .3: p = p - unit(F.at(x, .06)[0] - p) * (.008, .010, .012, .014)[s.q]
                 col.append(s.pt(p + n * d_ if not e else p + F.at(x, v)[1] * d_, -n if inside else n, wt, o))
-            I.append(col); s.inner += col if inside else []
+            I.append(col); s.inner += col if inside else []; s.hung |= set(col) if F.G[min(int(round(x)), F.n - 1), -1, 1] < CHIN - .10 else set()
         n = len(cols)
         for i in range(n if F.closed else n - 1):
             k = (i + 1) % n; u = (a, b) if i % 2 else (b, a)
