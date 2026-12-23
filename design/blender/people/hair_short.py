@@ -200,12 +200,12 @@ def turned(d, u, a): return d + np.cross(u, d) * a
 def nape_room(t, ph, k=.012):
     """A little more height where the back of the head bends in to the neck: skin must not come through there on any head."""
     return k * smooth(2.0, 2.6, abs(wrap(t))) * smooth(1.55, 2.0, ph)
-def stubble(H, n, inside, way, long=.060, w=.050, seed=17, tone=(.93, 1.05), lift=.0085):
+def stubble(H, n, inside, way, long=.060, w=.050, seed=17, tone=(.95, 1.02), lift=.0074):
     """Clipped hair: small flat tufts, one triangle each, that end in single hairs and lean a little differently. They break the smooth light of the volume, which otherwise looks like a rubber cap."""
     if H.q: return
     r = np.random.default_rng(seed); k_ = 1
     for t, y, ph in scatter(H, n, inside, seed, 5):
-        u = drc(t, ph); d = np.array(way(u, 0), float); d = unit(d - u * np.dot(d, u)); d = unit(d + np.cross(u, d) * r.uniform(-.28, .28)); s = np.cross(d, u); R = .36; a, b = H._strip("short"); x0 = r.uniform(0, .45); ua_, ub_ = lerp(a, b, x0 + .02), lerp(a, b, x0 + .53); tn = r.uniform(*tone); N = unit(u + s * r.uniform(-.14, .14) + d * r.uniform(-.10, .06)); hw = w * k_ * r.uniform(.8, 1.2) / 2 / R
+        u = drc(t, ph); d = np.array(way(u, 0), float); d = unit(d - u * np.dot(d, u)); d = unit(d + np.cross(u, d) * r.uniform(-.28, .28)); s = np.cross(d, u); R = .36; a, b = H._strip("short"); x0 = r.uniform(0, .45); ua_, ub_ = lerp(a, b, x0 + .02), lerp(a, b, x0 + .53); tn = r.uniform(*tone); N = unit(u + s * r.uniform(-.07, .07)); hw = w * k_ * r.uniform(.8, 1.2) / 2 / R
         I = [H._v(on(H, unit(u + s * hw), .0065), H.B, n=unit(N + s * .25)), H._v(on(H, unit(u - s * hw), .0065), H.B, n=unit(N - s * .25)), H._v(on(H, unit(u + d * long * k_ * r.uniform(.8, 1.25) / R), lift), H.B, n=N)]
         H.m.face(tuple(I), slot="hair", tone=tn); H.uv.append([(ua_, .42), (ub_, .42), ((ua_ + ub_) / 2, .99)])
 def egg(H, rx, ry, rb, rf, least=.016):
@@ -375,13 +375,13 @@ def bangs(H):
         for i in range(cnt(H, 9, (1, .55))): c = cnt(H, 9, (1, .55)); s = lerp(-1, 1, (i + .5) / c); lock(H, stream(H, (pi + s * 1.0, .40), DOWN, .24, curve(-.004, .006, .010), 6, stop=lambda t: ln(t)), .13 * f * VARY[(i * 5) % 6], .012, LEAF, "short", .90, n=5)      # the clipped nape
     c = cnt(H, 17, (1, .65, .5, .18)); w = curve(.36, .70, .95, 1.0, .94, .62)
     for i in range(c):      # round the back and over the ears
-        g = VARY[(i * 5) % 6] if H.q < 3 else 1; t = pi + lerp(-2.22, 2.22, (i + .5 + r.uniform(-.12, .12)) / c); a = abs(wrap(t)); ye = lerp(.590, .37, smooth(1.7, 2.7, a)); P = arc(H, (t, .975), (t - .10, ye + r.uniform(-.045, .012)), curve(-.018, .003, .010, .018 + (1 - g) * .016, .025 + (1 - g) * .02), sway=.05, n=12); lock(H, P, .205 * f * g, .018, w, tone=(.97, 1.02, 1.0, 1.04, .95)[i % 5], n=8, stand=.45, point=False, v=(.05, .80))
+        g = VARY[(i * 5) % 6] if H.q < 3 else 1; t = pi + lerp(-2.22, 2.22, (i + .5 + r.uniform(-.12, .12)) / c); a = abs(wrap(t)); ye = lerp(.590, .37, smooth(1.7, 2.7, a)); P = arc(H, (t, .975), (t - .10, ye + r.uniform(-.045, .012)), curve(-.020, .000, .008, .016 + (1 - g) * .014, .023 + (1 - g) * .02), sway=.05, n=12); lock(H, P, .205 * f * g, .018, w, tone=(.97, 1.02, 1.0, 1.04, .95)[i % 5], n=8, stand=.45, point=False, v=(.05, .80))
     if H.q < 2:
         for sd in (1, -1):      # joins fringe and sides
             for a, e, d in ((.0, .0, .0), (-.12, .045, .008), (.12, -.01, .004))[:3 if H.q == 0 else 2]: sweep(H, [(sd * (.60 + a), .985, .055), (sd * (.86 + a), .90, .064 + d), (sd * (.97 + a), .76, .050 + d), (sd * (1.03 + a), .64 + e, .034 + d), (sd * (1.06 + a), .565 + e, .026 + d)], .16 * f, tone=1.0 + d, shape=w, n=7, point=False, v=(.05, .74))
     c = cnt(H, 12, (1, .65, .45, .24))
     for i in range(c):      # the fringe
-        s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * .98, .975), lambda u, k: V3(s * .30, -.4 - .6 * k, 1.0 - .8 * k), .50, curve(.055, .080, .074, .050, .034, .028), 12, skin=True), .640 - .030 * s * s + r.uniform(-.026, .014)), .145 * f * (VARY[(i * 5) % 6] if H.q < 2 else 1), .020, curve(.40, .75, .98, 1.0, .90, .42), tone=(1.03, .97, 1.0)[i % 3], n=8, stand=.5, point=False, v=(.05, .84))
+        s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * .98, .975), lambda u, k: V3(s * .30, -.4 - .6 * k, 1.0 - .8 * k), .50, curve(.044, .064, .066, .048, .034, .028), 12, skin=True), .640 - .030 * s * s + r.uniform(-.026, .014)), .145 * f * (VARY[(i * 5) % 6] if H.q < 2 else 1), .020, curve(.40, .75, .98, 1.0, .90, .42), tone=(1.03, .97, 1.0)[i % 3], n=8, stand=.5, point=False, v=(.05, .84))
 
 @cut("undercut", seed=12)
 def undercut(H):
@@ -463,7 +463,7 @@ def bob(H):
     """To the jaw, a little longer in front, parted at the side and swept over the forehead, round at the back, the ends turned in."""
     r = H.r; ln = hairline(); lo = hairline(burn=.12, ear=.10, back=.02); H.meta["noears"] = 1; px = .13; f = fat(H, (1, 1.4, 1.9, 2.7)); eg = egg(H, .360, .432, .440, .470, .030); X = lambda t, ph: math.sin(ph) * math.sin(t) * .345
     brow = toward((-.45, 1.0), .34, .026); shell(H, ln, lambda t, ph: eg(t, ph) + brow(t, ph) - (eg(t, ph) - .010) * .75 * gauss(X(t, ph) - px, .032) * smooth(-.4, 0, math.cos(t) * math.sin(ph)), body=lambda t: lerp(ln(t), lo(t), smooth(.80, 1.05, abs(t))), round_=.36)
-    end = lambda t: lerp(-.030, .110, smooth(1.2, 2.7, abs(wrap(t)))); fr = table([(-.40, 1.02), (-.10, 1.00), (.10, 1.04), (.30, 1.04), (.46, .97), (.7, .90)]); hk = dict(bulge=.027, tuck=.088, gap=.047, close=.55); mantle(H, lambda t: end(t) + .015, fr, bulge=.018, tuck=.085, gap=.038, close=.55)
+    end = lambda t: lerp(-.030, .110, smooth(1.2, 2.7, abs(wrap(t)))); fr = table([(-.40, 1.02), (-.10, 1.00), (.10, 1.04), (.30, 1.04), (.46, .97), (.7, .90)]); hk = dict(bulge=.026, tuck=.090, gap=.044, close=.68); mantle(H, lambda t: end(t) + .015, fr, bulge=.018, tuck=.085, gap=.038, close=.55)
     parted(H, px, .235, -.17, end, .62, .52, ((.004, .96, 0, .205, 8), (.016, 1.03, .5, .125, 6)), f, t0=1.20, t1=2.9, hk=hk, v=(.05, .80)); behind(H, .100, f, hk=hk, v=(.05, .80), w=.19); w = curve(.50, .92, 1.05, 1.0, .82, .28)
     for j, (d, wd_, tn) in enumerate(((0, .150, .98), (.007, .120, 1.02), (.013, .100, 1.0), (.005, .085, .97))):      # from the parting over the forehead to both temples
         if j > (3, 2, 1, 0)[H.q]: continue
@@ -475,7 +475,7 @@ def bob(H):
 def bluntbob(H):
     """The page-boy cut: one straight line round the head at the jaw, a full straight fringe, the ends rolled in."""
     r = H.r; ln = hairline(); lo = hairline(burn=.12, ear=.10, back=.02); H.meta["noears"] = 1; f = fat(H, (1, 1.45, 2.0, 3.2)); shell(H, ln, egg(H, .362, .425, .438, .472, .030), tone=.92, body=lambda t: lerp(ln(t), lo(t), smooth(.80, 1.05, abs(t))), round_=.34); end = lambda t: .035
-    fr = table([(-.40, .98), (.0, .97), (.30, .97), (.46, .93), (.7, .88)]); mantle(H, lambda t: .045, fr, bulge=.022, tuck=.107, gap=.036, tip=.72, close=.6, inset=.006, tone=.84); w = curve(.40, .75, .95, 1.0, 1.0, .92); hk = dict(bulge=.028, tuck=.112, gap=.040, close=.6); c = cnt(H, 18, (1, .67, .5, .23))
+    fr = table([(-.40, .98), (.0, .97), (.30, .97), (.46, .93), (.7, .88)]); mantle(H, lambda t: .045, fr, bulge=.020, tuck=.109, gap=.032, tip=.72, close=.80, inset=.006, tone=.84); w = curve(.40, .75, .95, 1.0, 1.0, .92); hk = dict(bulge=.026, tuck=.114, gap=.036, close=.80); c = cnt(H, 18, (1, .67, .5, .23))
     for i in range(c): g = VARY[(i * 5) % 6] if H.q < 3 else 1; t = pi + lerp(-2.18, 2.18, (i + .5 + r.uniform(-.12, .12)) / c); P = arc(H, (t, .992), (t, .55), curve(-.012, .008, .010 + (1 - g) * .010, .008 + (1 - g) * .012), sway=.02, n=10); lock(H, hang(H, P, end(t) + r.uniform(-.014, .008), **hk), .212 * f * lerp(1, g, .6), .015, curve(.62, .85, 1.0, 1.0, 1.0, .94), tone=(.97, 1.02, .99, 1.03, .96)[i % 5], n=10 if H.q < 2 else 8, stand=.45, point=False, v=(.06, .74))
     if H.q < 3:
         for sd in (1, -1):      # between fringe and side: closes the temple
