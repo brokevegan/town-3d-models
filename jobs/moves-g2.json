@@ -1,0 +1,15 @@
+{
+ "id": "1798032403",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "greet,wave,nod,bigwave,bow,highfive,heart",
+  "n=11",
+  "who=woman",
+  "turn=25",
+  "cw=3.6",
+  "ch=8.4",
+  "out=g2",
+  "px=165"
+ ]
+}

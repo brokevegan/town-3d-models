@@ -109,8 +109,8 @@ class Long(Hair):
                 Q = s.B.shaped(P, W_, *mix) if mix[0] else P
                 for i, p in enumerate(Q):
                     y = p[1] - CHIN
-                    if y > -.15:
-                        w = s.out(p); l = lack(sk, p, skin * k[i], w) * min(1, k[i] * 2)
+                    if y > -.15:      # the neck fold of heavy people needs room for the surface and the locks over it
+                        w = s.out(p); l = lack(sk, p, skin * k[i] + .024 * k[i] * gauss(y - .20, .15) * smooth(1.7, 2.4, abs(math.atan2(p[0], p[2] - AX))), w) * min(1, k[i] * 2)
                         if l > best[i]: best[i] = l; U[i] = w * l
                     if y < .10:
                         l, w = over(sh, p, cloth * smooth(.10, -.06, y))
@@ -125,7 +125,7 @@ class Long(Hair):
         ids = sorted({i for f, _ in s.skin for i in f}); at = {j: i for i, j in enumerate(ids)}; need = dict(x for _, d in s.skin for x in d.items()); T = np.array([[at[i] for i in t] for f, _ in s.skin for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]), (f[0], f[1], f[3]), (f[1], f[2], f[3])) if len(set(t)) == 3]); K = np.array([need[i] for i in ids]); P = P0 = np.array([s.m.v[i] for i in ids]); W_ = np.array([s.m.w[i] for i in ids]); least, cloth = ((.007, .030), (.012, .035), (.016, .050), (.018, .055))[s.q]
         A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [s.B.shaped(P, W_, *mix) - P if mix[0] else 0 for mix, _, _ in bodies(s.B)]; KN = K[T] @ A.T
         for _ in range(4 if s.q < 2 else 6):
-            U = np.zeros_like(P); best = np.zeros(len(P))
+            U = np.zeros_like(P); best = np.zeros(len(P)); O = [s.out(p) for p in P]      # each corner is lifted straight up: the halves beside a parting must not move apart
             for (mix, sk, sh), d in zip(bodies(s.B), D):
                 Q = np.einsum("tcx,ac->tax", (P + d)[T], A)
                 for t in range(len(T)):
@@ -139,7 +139,7 @@ class Long(Hair):
                             b = A[a]; b = b / (b @ b)
                             for c in range(3):
                                 z = l * min(b[c], 1.0); i = T[t][c]
-                                if b[c] and z > best[i] and K[i] > .02: best[i] = z; U[i] = w * z
+                                if b[c] and z > best[i] and K[i] > .02: best[i] = z; U[i] = O[i] * z / max(.6, float(O[i] @ w)) if on_skin else w * z
             if best.max() < .001: break
             P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, (.04, .05, .08, .11)[s.q] / np.maximum(l_, 1e-9))
         for i, j in enumerate(ids): s.m.v[j] = P[i]
