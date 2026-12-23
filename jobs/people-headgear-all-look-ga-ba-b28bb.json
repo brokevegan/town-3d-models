@@ -1,0 +1,14 @@
+{
+ "id": "1797998116",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "gA",
+  "bag:backpack,bag:shoulder,bag:postbag,bag:toolbelt,bag:beltbag",
+  "who=heavy,child,old",
+  "turn=20,-60,180",
+  "near=torso",
+  "pose=idle@0",
+  "sun=cam"
+ ]
+}
