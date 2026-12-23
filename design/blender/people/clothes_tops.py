@@ -37,7 +37,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
         for i, p in enumerate(m.v):
             t = smooth(.0, -.08, p[2]) * smooth(.08, .26, abs(p[0])) * smooth(.90, .72, abs(p[0])) * smooth(4.30, 4.58, p[1]) * smooth(5.04, 4.88, p[1])
             if t > .02: k, n, d, _ = B.near(p); e = lerp(.020, (.042, .056)[q], t); m.v[i] = k + n * e if d < e else p
-    if q == 0 and short: B.lift(m, .056, only=lambda p: .34 < arm_at(p)[0] < .95 and abs(p[0]) > .75 and math.cos(arm_at(p)[1]) < -.25); B.lift(m, .044, only=lambda p: .34 < arm_at(p)[0] < .95 and abs(p[0]) > .85)
+    if short: B.lift(m, .056, only=lambda p: .34 < arm_at(p)[0] < .95 and abs(p[0]) > .75 and math.cos(arm_at(p)[1]) < -.25); B.lift(m, .044, only=lambda p: .34 < arm_at(p)[0] < .95 and abs(p[0]) > .85)
     for i, p in ends.items(): ax = ARM_DIR * V3(1 if p[0] > 0 else -1, 1, 1); m.v[i] = m.v[i] - ax * np.dot(m.v[i] - p, ax)      # the sleeve ends in one plane
     if q < 2 and short:
         for sd in (1, -1):
@@ -87,12 +87,17 @@ def unfold(m, times=6):
     B = shell.now[0]; m.orient(); E, C = {}, {}
     for f in m.f:
         for k in range(len(f)): a, b = f[k - 1], f[k]; E.setdefault(a, set()).add(b); E.setdefault(b, set()).add(a); C[frozenset((a, b))] = C.get(frozenset((a, b)), 0) + 1
-    edge = {i for e, c in C.items() if c == 1 for i in e}
+    edge = {i for e, c in C.items() if c == 1 for i in e}; S = {}
+    for k, f in enumerate(m.f): [S.setdefault(frozenset((f[x - 1], f[x])), []).append(k) for x in range(len(f))]
     for _ in range(times):
-        bad = set()
-        for f, a in zip(m.f, m.a):
-            P = [m.v[i] for i in f]; n = np.cross(P[1] - P[0], P[2] - P[0]); c = np.mean(P, axis=0)
-            if np.linalg.norm(n) > 1e-9 and c[1] < up(4.84) and np.dot(unit(n), B.near(c, (a[2],) if a[2] in ("armL", "armR") else SKIN)[1]) < .30: bad |= set(f)
+        bad, FN = set(), []
+        for f in m.f: P = [m.v[i] for i in f]; n = np.cross(P[1] - P[0], P[2] - P[0]); FN.append(unit(n) if np.linalg.norm(n) > 1e-12 else V3(0, 0, 0))
+        for k, (f, a) in enumerate(zip(m.f, m.a)):
+            c = np.mean([m.v[i] for i in f], axis=0)
+            if c[1] > up(4.84): continue
+            if np.dot(FN[k], B.near(c, (a[2],) if a[2] in ("armL", "armR") else SKIN)[1]) < .30: bad |= set(f); continue
+            if c[2] < -.10 and abs(c[0]) < .50 and up(3.0) < c[1] < up(4.4):      # the smooth lower back: no ledges between neighbours
+                if min([1.0] + [float(np.dot(FN[k], FN[j])) for x in range(len(f)) for j in S[frozenset((f[x - 1], f[x]))] if j != k]) < .80: bad |= set(f)
         bad -= edge
         if not bad: break
         new = {i: lerp(m.v[i], np.mean([m.v[j] for j in E[i]], axis=0), .6) for i in bad}
@@ -204,7 +209,7 @@ def tail(m, B, ring, rows, n=None, slot="top", rib=0.0, tone=1.0, reg=None, leas
     if n != len(P): P = even(P, n)
     c = np.mean(P, axis=0); O = [unit(p - c - ax * np.dot(p - c, ax)) for p in P]; R = []
     for j, (al, out) in enumerate(rows):
-        Q = [p + ax * al + o * (out + (rib * (1 if i % 2 else -1) if 0 < j < len(rows) - 1 else 0) + (shape(i / n, j) if shape else 0)) for i, (p, o) in enumerate(zip(P, O))]; Q = clear(B, Q, least, regs); Q = Q if sd or own else soften(Q, 3, fix={i for i, p in enumerate(Q) if p[2] > -.05 or abs(p[0]) > .26}); w = [m.w[i].copy() for i in ring] if own and n == len(ring) else [B.weights(p, regs) for p in Q]
+        Q = [p + ax * al + o * (out + (rib * (1 if i % 2 else -1) if 0 < j < len(rows) - 1 else 0) + (shape(i / n, j) if shape else 0)) for i, (p, o) in enumerate(zip(P, O))]; Q = clear(B, Q, least, regs); Q = Q if sd or own or shell.now[1] else soften(Q, 3, fix={i for i, p in enumerate(Q) if p[2] > -.05 or abs(p[0]) > .26}); w = [m.w[i].copy() for i in ring] if own and n == len(ring) else [B.weights(p, regs) for p in Q]
         if sd and not own: k = np.mean(w, axis=0); w = [wmix(v, k, .6) for v in w]
         R.append(m.ring(Q, w))
     for j, (a, b) in enumerate(zip(R, R[1:])): m.bridge(a, b, slot=slot, reg=reg, tone=tones[j] if tones else tone)
