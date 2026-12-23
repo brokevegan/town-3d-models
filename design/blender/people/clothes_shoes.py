@@ -129,19 +129,26 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
     return slim(m, n[q]) if count(m) > n[q] else m
 _LEGS = {}
 def under(B, q, m, gap=.011):
-    """Boots and socks fit under long trousers: what stands off the leg further than the cloth of the straight jeans of the same level is pressed
-    together softly (laces and straps keep their order). m: the left shoe."""
+    """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
+    straight jeans of the same level, all layers move in together, so that they never cross each other. m: the left shoe."""
     if q not in _LEGS: _LEGS[q] = PARTS["bottom:jeans"](B, q)[0].bvh()
-    t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y])
+    t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
     for i, p in enumerate(m.v):
         if not .27 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = t.ray_cast(Vector(c), Vector(d), 1.0); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
-        if h[0] is None or k[0] is None: continue
-        s = 1 - k[3]; room = h[3] - gap - s if q == 3 and h[3] - gap - s < .005 else max(.005, h[3] - gap - s); o = l - s; f = smooth(-.3, .5, d[2]); w = lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
-        if room < .005: m.v[i] = p + d * min(0, room - o) * w
-        elif o > .5 * room: m.v[i] = p + d * (.5 * room * (2 - math.exp(-(o - .5 * room) / (.5 * room))) - o) * w
+        if h[0] is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h[3] - gap - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .27) / .06))
+    G = np.zeros((22, 16))
+    for i, d, o, room, a, y in K:
+        for y_ in (int(y), int(y) + 1):
+            for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
+    G = np.max([np.roll(G, r, 1) for r in (-1, 0, 1)], axis=0); G = np.max([G, np.vstack([G[1:], G[-1:]]), np.vstack([G[:1], G[:-1]])], axis=0)
+    for _ in range(2): G = .5 * G + .25 * np.roll(G, 1, 1) + .25 * np.roll(G, -1, 1); G = .5 * G + .25 * np.vstack([G[1:], G[-1:]]) + .25 * np.vstack([G[:1], G[:-1]])
+    for i, d, o, room, a, y in K:
+        j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o - max(0, top - room)
+        if x < .006 and q < 3: x = min(o, .006 - .012 * (1 - math.exp((x - .006) / .012)))      # the inner layers go a little under the skin, the outer one stays above it
+        p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
     """How far a shoe comes through the straight jeans of the same level (above the hem): (points, worst)."""
