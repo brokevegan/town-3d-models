@@ -1,0 +1,10 @@
+{
+ "name": "hair-short-look",
+ "id": "1798012324",
+ "exit": 0,
+ "seconds": 73,
+ "files": [
+  "design/blender/people/out/hair_short_all_0.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
