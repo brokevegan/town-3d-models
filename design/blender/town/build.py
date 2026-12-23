@@ -2,7 +2,7 @@
   python design/blender/run.py design/blender/town/build.py <id> [<id> ...] | group:<name> | all | index
 Every model gives js/town/assets/town/<id>.bin (middle and far), <id>.near.bin (near) and design/blender/town/heads/<id>.json;
 all heads together are js/town/assets/town/index.json. Nothing in here depends on the computer: only on the files in this folder."""
-import sys, os, math, json, gzip, time, importlib
+import sys, os, math, json, gzip, time, importlib, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np
 from mathutils.bvhtree import BVHTree
@@ -76,12 +76,86 @@ def occlusion(tree, p, n, reach, R):
             if left <= 0: break
     return occ / len(R)
 
+# ---------- what nobody can see, and what is too small to matter ----------
+MOVES = lambda k, n: bool(k.nodes[n].get("anim")) or n.startswith("door")
+DIRS = [((r := math.sqrt(max(0, 1 - z * z))) * math.cos(i * 2.39996), r * math.sin(i * 2.39996), z) for i in range(52) for z in ((i + .35) / 52,)]
+OUT14 = [Vector(q).normalized() for q in ((1, .02, 0), (-1, .02, 0), (0, .02, 1), (0, .02, -1), (1, .02, 1), (-1, .02, 1), (1, .02, -1), (-1, .02, -1), (0, 1, 0), (1, 1, 0), (-1, 1, 0), (0, 1, 1), (0, 1, -1), (.5, .3, 1))]
+def unseen(k, polys, ground):
+    """Leaves out faces that no camera outside the model can see: backs of boards on walls, what stands inside something else, undersides close to
+    the ground. A face stays when from any of its test points a line reaches the open air, or a place where a camera could be. Moving parts always stay and hide nothing."""
+    rng = lambda q: tuple(k.nodes[q[0]]["lv"]); fronts = {}; anyside = {}
+    for r in {rng(q) for q in polys}:
+        vs, fs = [], []
+        for q in polys:
+            lo, hi = rng(q)
+            if not q[7] or q[1] in ("leaf", "cut") or lo > r[0] or hi < r[1] or MOVES(k, q[0]): continue
+            b = len(vs); vs += q[2]; fs.append(tuple(range(b, b + len(q[2]))))
+        fronts[r] = BVHTree.FromPolygons(vs, fs) if fs else None
+    def outside(t, C, memo):
+        key = tuple(round(c * 12) for c in C)
+        if key not in memo: memo[key] = any(t.ray_cast(C, d, 40)[0] is None for d in OUT14)
+        return memo[key]
+    memo = {r: {} for r in fronts}; keep = []; X_ = random.Random(4)
+    for q in polys:
+        r = rng(q); t = fronts[r]
+        if t is None or q[1] in ("leaf", "cut") or MOVES(k, q[0]): keep.append(q); continue
+        P = [Vector(p) for p in q[2]]; n = len(P); nv = Vector((0, 0, 0))
+        for a, b in zip(P[1:], P[2:]): nv += (a - P[0]).cross(b - P[0])
+        area = nv.length / 2
+        if area < 1e-9: continue   # a line
+        nv.normalize(); m = sum(P, Vector((0, 0, 0))) / n; pts = [m] + [p + (m - p) * .05 for p in P] + [(a + b) / 2 + (m - (a + b) / 2) * .05 for a, b in zip(P, P[1:] + P[:1])]
+        for _ in range(min(60, int(area / .006))): i = X_.randrange(1, n - 1); u, v = sorted((X_.random(), X_.random())); pts.append(P[0] * u + P[i] * (v - u) + P[i + 1] * (1 - v))
+        ux = nv.cross(Vector((0, 1, 0)) if abs(nv.y) < .9 else Vector((1, 0, 0))).normalized(); vx = nv.cross(ux); D_ = [ux * a + vx * b + nv * c for a, b, c in DIRS]
+        def sees(o):
+            for d in D_:
+                left = 40; at = o; go = 0; stop = False
+                for _ in range(8):   # faces seen from behind are not drawn: look through them
+                    hit, hn, idx, dist = t.ray_cast(at, d, left)
+                    if hit is None: break
+                    go += dist
+                    if hn.dot(d) > 0: stop = True; break
+                    at = hit + d * .0008; go += .0008; left -= dist + .0008
+                if ground and d.y < 0:
+                    g = (o.y - .10) / -d.y   # the camera is never lower than this
+                    if g < go or not stop: go, stop = min(g, go) if stop else g, True
+                if not stop: return True
+                if go > .16 and outside(t, o + d * min(go - .03, .55), memo[r]): return True
+            return False
+        if any(sees(p + nv * .0004) for p in pts): keep.append(q)
+    return keep
+def trimmed(k, polys, limit):
+    """Leaves out the smallest separate pieces (hinges, twigs, bottles ...) until no level has more triangles than `limit`: for the views from afar."""
+    top = max(n["lv"][0] for n in k.nodes.values()); tri = lambda q: len(q[2]) - 2; count = lambda Q, L: sum(tri(q) for q in Q if k.nodes[q[0]]["lv"][0] <= L <= k.nodes[q[0]]["lv"][1])
+    if max(count(polys, L) for L in range(1, top + 1)) <= limit: return polys
+    par = list(range(len(polys)))
+    def find(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    at = {}
+    for i, q in enumerate(polys):
+        for p in q[2]: key = (q[0], q[1], q[5], *(round(c * 2000) for c in p)); j = at.setdefault(key, i); a, b = find(i), find(j); par[a] = b
+    G = {}
+    for i in range(len(polys)): G.setdefault(find(i), []).append(i)
+    def size(I):
+        V = [p for i in I for p in polys[i][2]]; return sum((max(p[c] for p in V) - min(p[c] for p in V)) ** 2 for c in range(3)) ** .5 * (1.6 if polys[I[0]][1] == "leaf" else 1) + (9 if polys[I[0]][1] in ("windows", "shops", "boards") else 0)
+    order = sorted((size(I), I) for I in G.values()); gone = set()
+    for L in range(1, top + 1):
+        n = count([q for i, q in enumerate(polys) if i not in gone], L)
+        for z, I in order:
+            if n <= limit: break
+            lo, hi = k.nodes[polys[I[0]][0]]["lv"]
+            if I[0] in gone or not lo <= L <= hi: continue
+            gone |= set(I); n -= sum(tri(polys[i]) for i in I); big = z
+        else:
+            if n > limit: print(f"!! level {L}: still {n} triangles, limit {limit}")
+    print(f"  small pieces left out for the limit of {limit}: {len(gone)} faces, up to {big:.2f} long", flush=True); return [q for i, q in enumerate(polys) if i not in gone]
+LIMIT = {"near": 20000, 1: 4000, 2: 700}
 def bake(k, a, lod):
-    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
+    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); whole = polys; polys = unseen(k, polys, a["ground"]); polys = trimmed(k, polys, LIMIT[lod]) if lod else polys; print(f"  detail {lod}: {len(whole) - len(polys)} of {len(whole)} faces left out", flush=True); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
     levels = sorted({n["lv"][0] for n in k.nodes.values()}); trees = {}
     for L in levels:
         vs, fs = [], []
-        for q in polys:
+        for q in whole:
             lo, hi = k.nodes[q[0]]["lv"]
             if not q[7] or not (lo <= L <= hi) or k.nodes[q[0]].get("anim", {}).get("k") == "spin": continue
             b = len(vs); vs += q[2]; fs.append(tuple(range(b, b + len(q[2]))))
