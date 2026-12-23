@@ -1031,7 +1031,10 @@ def huehnerstall(k):
     with k.at(X, 0, Z + d): k.walllamp(-.075, F + .47, .70)
     # ---- the run
     x0, x1, z0, z1, h = -.30, .915, -.17, .885, .62; G = (.02, .36)
-    mesh_fence(k, (x0, z1), (G[0], z1), h, posts=2, seed=1); mesh_fence(k, (G[1], z1), (x1, z1), h, posts=3, seed=2); mesh_fence(k, (x1, z1), (x1, z0), h, posts=4, seed=3); mesh_fence(k, (x1, z0), (X + w + .02, z0), h, posts=3, seed=4); mesh_fence(k, (x0, z1), (x0, Z + d + .0), h, posts=4, seed=5)
+    mesh_fence(k, (x0, z1), (G[0], z1), h, posts=2, seed=1); mesh_fence(k, (G[1], z1), (x1, z1), h, posts=3, seed=2); mesh_fence(k, (x1, z1), (x1, z0), h, posts=4, seed=3); mesh_fence(k, (x0, z1), (x0, Z + d + .0), h, posts=4, seed=5)
+    with k.level(1, 2): mesh_fence(k, (x1, z0), (X + w + .02, z0), h, posts=3, seed=4)
+    with k.level(3):   # an opening in the wire for the ramp of the second house
+        mesh_fence(k, (x1, z0), (.670, z0), h, posts=2, seed=4); mesh_fence(k, (.462, z0), (X + w + .02, z0), h, posts=2, seed=6); mesh_fence(k, (.670, z0), (.462, z0), h, y=.31, posts=0, seed=7); lite(k, (.462, .31, z0), (.670, .31, z0), .024, .024, OAK2, keep=True)
     k.block(*G, z1 - .02, z1 + .02)
     if not k.far:   # the gate to the run: a frame with a diagonal
         a, b = G[0] + .022, G[1] - .022; [strut(k, (x, .04, z1), (x, h - .02, z1), .028, .024, "#A08B6E", (0, 0, 1), True) for x in (a, b)]; [strut(k, (a, y, z1), (b, y, z1), .028, .024, "#A08B6E", (0, 0, 1), True) for y in (.055, h - .03)]; strut(k, (a, .06, z1), (b, h - .04, z1), .022, .018, "#A08B6E", (0, 0, 1)); [k.pic(a + (b - a) * (i + .5) / 2, .05 + (h - .08) * j / 3, (b - a) / 2, (h - .08) / 3, "wire", z1 - .008, "#8D918C", "cut", two=True, n=(0, 0, 1)) for i in range(2) for j in range(3)]; k.box(.034, .012, .012, IRON, b - .01, .34, z1 + .016, b=0)
