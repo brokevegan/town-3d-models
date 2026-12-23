@@ -78,6 +78,7 @@ class Shell:
         if q > 1: m.relax(1, .45, lambda p: abs(p[0]) > .40 and dn(p[1]) > 4.55)
         s.y, s.L, s.R, s.hemv, s.nk, s.arm = T[:, 0] - 1, T[:, 1] > .7, T[:, 2] > .7, T[:, 3] > .7, T[:, 4] > .7, T[:, 5] > .5
         for i in np.nonzero(s.arm)[0]: s.y[i] = along(m.v[i])
+        for i in np.nonzero((T[:, 5] > 1e-6) & ~s.arm)[0]: s.y[i] = dn(m.v[i][1])      # between trunk and sleeve: the height, not a mean of height and distance along the arm
         if adisp is None and arms and q == 0: adisp = lambda d, a: (.013 * gauss(d - 1.12, .24) * math.sin(TAU * 2.7 * d + 1.4 * math.sin(a)) + .009 * gauss(d - 1.72, .20) * math.sin(TAU * 3.1 * d + 1.2 * math.sin(a + 1))) * (.6 + .4 * math.cos(a - 1.5)) * (d < 1.86) * fold
         if disp or adisp or shape:
             m.orient(); N = m.normals()
@@ -864,6 +865,18 @@ def slim(m, q=0):
 def without(m, skip):
     """The mesh without the groups that a layer over it hides (as figure.js does it)."""
     o = Mesh(); keep = [i for i, a in enumerate(m.a) if not any((a[2][:3] == "arm" if k == "arm" else a[2] == k) for k in skip)]; o.v, o.w = m.v, m.w; o.f = [m.f[i] for i in keep]; o.a = [m.a[i] for i in keep]; return o
+def pictures_():
+    """The weave tiles and the fold sheets of sheets.py as pictures for the preview: slope across, slope up, shade."""
+    import bpy, sheets as S_; out = {"micro": {}, "fold": {}}
+    def img(name, nx, ny, sh): n = nx.shape[0]; im = bpy.data.images.new(name, n, n, float_buffer=True); im.colorspace_settings.name = "Non-Color"; px = np.ones((n, n, 4), "f4"); px[..., 0], px[..., 1], px[..., 2] = nx[::-1] * .5 + .5, ny[::-1] * .5 + .5, sh[::-1]; im.pixels.foreach_set(px.ravel()); im.update(); return im
+    for k, (h, sh, a) in zip(MICRO, S_.micro()):
+        T = (*S_.slopes(h - h.mean(), 2.6 * a), np.clip(sh * np.ones_like(h), 0, 1.25) / 1.25)
+        if k in S_.PHOTO:
+            try: T = S_.photo(*S_.PHOTO[k])
+            except Exception as e: print("no photo", k, repr(e)[:120])
+        out["micro"][k] = img("m" + k, *T)
+    for k, c in zip(SHEETS, S_.folds()): c.h = S_.blur(c.h, 1.6, False); nx, ny = S_.slopes(c.h, c.n / (c.box[1] - c.box[0]), False)[0], S_.slopes(c.h, c.n / (c.box[3] - c.box[2]), False)[1]; px = c.n / (c.box[1] - c.box[0]); low = S_.blur(c.h, .10 * px, False); out["fold"][k] = img("f" + k, nx, ny, np.clip(1 + (c.h - low) * 9, .55, 1.12) / 1.25)
+    return out
 def look(B, name, want, opt):
     """A sheet: one row per part (a+b = worn together), one column per person, moment and direction."""
     import bpy; from mathutils import Matrix
@@ -872,27 +885,46 @@ def look(B, name, want, opt):
     def part_(n, q=q):
         if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
         return made[(n, q)]
-    near = opt.get("near", "body"); W_, H_ = {"body": (260, 580), "torso": (440, 520), "legs": (360, 560), "bust": (520, 460)}[near]; k_ = float(opt.get("px", 1)); W_, H_ = int(W_ * k_), int(H_ * k_); who = opt.get("who", "woman,man").split(","); turns = [float(x) for x in opt.get("turn", "30").split(",")]; rows = [w.split("+") for w in want]; extra = [x for x in opt.get("with", "top:shirt+bottom:jeans").split("+") if x]; poses = opt.get("pose", "idle").split(",")
+    near = opt.get("near", "body"); W_, H_ = {"body": (260, 580), "torso": (440, 520), "legs": (360, 560), "bust": (520, 460)}[near]; k_ = float(opt.get("px", 1)); W_, H_ = int(W_ * k_), int(H_ * k_); who = opt.get("who", "woman,man").split(","); turns = [float(x) for x in opt.get("turn", "30").split(",")]; rows = [w.split("+") for w in want]; extra = [x for x in opt.get("with", "top:shirt+bottom:jeans+shoes:sneakers").split("+") if x]; poses = opt.get("pose", "idle").split(","); views = [tuple(v.split("/")) for v in opt["views"].split(",")] if "views" in opt else [(w, t, p) for w in who for p in poses for t in turns]; group = []      # views=woman/25/idle@0,heavy/180/sit
+    for w, t, p in views: (group[-1][2].append(float(t)) if group and group[-1][:2] == [w, p] else group.append([w, p, [float(t)]]))
     sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
-    sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.0; sun.angle = .08; sun.color = (1, .94, .86); so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; mats = {}
-    def mat(ro, me):
-        k = (round(ro, 2), round(me, 2))
-        if k not in mats: mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; nt.links.new(at.outputs[0], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt
-        return mats[k]
-    def draw(P, m, cols, sf):
-        me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [list(f) for f in m.f]); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), "f4"); keys, li = {}, 0
+    sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.0; sun.angle = .08; sun.color = (1, .94, .86); so = bpy.data.objects.new("s", sun); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co; mats = {}; PIC = pictures_() if opt.get("app", "1") == "1" else None
+    def mat(ro, me, mic="plain", fold=None):
+        """The surface as figure.js draws it: weave and folds bend the light and darken their hollows."""
+        k = (round(ro, 2), round(me, 2), mic, fold)
+        if k in mats: return mats[k]
+        mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = ro; bs.inputs["Metallic"].default_value = me; mats[k] = mt; col = at.outputs[0]
+        if PIC:
+            N_ = nt.nodes.new; ln = nt.links.new; uv = N_("ShaderNodeUVMap").outputs[0]; slope = None
+            def mth(op, a, b=None):
+                n = N_("ShaderNodeVectorMath"); n.operation = op
+                for i, v in enumerate((a, b)):
+                    if v is None: continue
+                    if isinstance(v, tuple): n.inputs[i].default_value = v
+                    else: ln(v, n.inputs[i])
+                return n.outputs["Value"] if op == "DOT_PRODUCT" else n.outputs[0]
+            for im, off, size, amp, dark in ((PIC["micro"].get(mic), (0, 0, 0), (MICRO_SIZE[MICRO.index(mic)],) * 2, 2.0, .85), (PIC["fold"].get(fold), (SHEET_BOX[fold][0], SHEET_BOX[fold][2], 0) if fold else 0, (SHEET_BOX[fold][1] - SHEET_BOX[fold][0], SHEET_BOX[fold][3] - SHEET_BOX[fold][2]) if fold else 0, 2.4, .75)):
+                if im is None: continue
+                t = N_("ShaderNodeTexImage"); t.image = im; ln(mth("DIVIDE", mth("SUBTRACT", uv, off), (*size, 1.0)), t.inputs[0]); sl = mth("MULTIPLY", mth("SUBTRACT", t.outputs[0], (.5, .5, 0)), (amp, amp, 0)); slope = sl if slope is None else mth("ADD", slope, sl)
+                sp = N_("ShaderNodeSeparateColor"); ln(t.outputs[0], sp.inputs[0]); mm = N_("ShaderNodeMath"); mm.operation = "MULTIPLY_ADD"; ln(sp.outputs[2], mm.inputs[0]); mm.inputs[1].default_value = 1.25 * dark; mm.inputs[2].default_value = 1 - dark; col = mth("MULTIPLY", col, mm.outputs[0])
+            if slope is not None:
+                d2 = mth("DOT_PRODUCT", slope, slope); a = N_("ShaderNodeMath"); a.operation = "MINIMUM"; ln(d2, a.inputs[0]); a.inputs[1].default_value = .95; b = N_("ShaderNodeMath"); b.operation = "SUBTRACT"; b.inputs[0].default_value = 1; ln(a.outputs[0], b.inputs[1]); c = N_("ShaderNodeMath"); c.operation = "SQRT"; ln(b.outputs[0], c.inputs[0]); cb = N_("ShaderNodeCombineXYZ"); ln(c.outputs[0], cb.inputs[2]); full = mth("ADD", mth("MULTIPLY", mth("ADD", slope, cb.outputs[0]), (.5, .5, .5)), (.5, .5, .5)); nm = N_("ShaderNodeNormalMap"); ln(full, nm.inputs["Color"]); ln(nm.outputs[0], bs.inputs["Normal"])
+        nt.links.new(col, bs.inputs["Base Color"]); return mt
+    def draw(P, m, cols, sf, kw=None):
+        me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [list(f) for f in m.f]); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), "f4"); keys, li = {}, 0; uvf, sh_ = (kw or {}).get("uv"), (kw or {}).get("sheet"); uvl = me.uv_layers.new(name="u") if uvf and PIC else None; ub = np.zeros((len(me.loops), 2), "f4")
         for i, (f, a) in enumerate(zip(m.f, m.a)):
-            buf[li:li + len(f), :3] = lin(cols.get(a[0], "#ff00ff")) * a[1]; li += len(f); z = sf.get(a[0]) or SLOT[a[0]]; k = (z[1], z[2] if len(z) > 2 else SLOT[a[0]][2] if a[0] not in sf else 0)
+            if uvl: fc = np.mean([m.v[j] for j in f], axis=0); ub[li:li + len(f)] = [uvf(m.v[j], a, fc) for j in f]
+            buf[li:li + len(f), :3] = lin(cols.get(a[0], "#ff00ff")) * a[1]; li += len(f); z = sf.get(a[0]) or SLOT[a[0]]; k = (z[1], z[2] if len(z) > 2 else SLOT[a[0]][2] if a[0] not in sf else 0, *((z[0], sh_(a) if callable(sh_) else sh_) if uvl else ()))
             if k not in keys: keys[k] = len(me.materials); me.materials.append(mat(*k))
             me.polygons[i].material_index = keys[k]
-        ca.data.foreach_set("color", buf.ravel()); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob); return ob
-    sheet = np.ones((H_ * len(rows), W_ * len(who) * len(turns) * len(poses), 4), "f4"); tmp = os.path.join(OUT, "_v.png"); os.makedirs(OUT, exist_ok=True); order = {"bottom": ("top", "jacket"), "top": ("jacket",)}
+        ca.data.foreach_set("color", buf.ravel()); (uvl.data.foreach_set("uv", ub.ravel()) if uvl else None); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob); return ob
+    sheet = np.ones((H_ * len(rows), W_ * len(views), 4), "f4"); tmp = os.path.join(OUT, "_v.png"); os.makedirs(OUT, exist_ok=True); order = {"bottom": ("top", "jacket"), "top": ("jacket",)}
     for ri, row in enumerate(rows):
         ci = 0
-        for w in who:
+        for w, spec, turns in group:
             skin, hc, style_, face = FACE[w]; mix = WHO[w]; have = {n.split(":")[0] for n in row}; ps = row + [x for x in extra if x.split(":")[0] not in have]; hide, noears, cov = set(), False, {}
             for n in ps: mt = part_(n)[1].get("meta", {}); hide |= set(mt.get("hide", ())); noears |= bool(mt.get("noears")); cov[n.split(":")[0]] = mt.get("covers", ())
-            for spec in poses:
+            for spec in (spec,):
                 obs = []; b = B.as_mesh([z for z in ZONES if z not in hide]); SUIT = ("collar", "chest", "belly", "hips", "uparmA", "uparmB", "thighA", "thighB"); zn = [z for z in B.zone if z not in hide]; rg = [r for r, z in zip(B.reg, B.zone) if z not in hide]; cols = {**PAL, "skin": skin, "hair": hc}
                 b.a = [("bottom" if z[:5] == "thigh" or z == "hips" else "top", 1, r) if z in SUIT else ("eye" if B.slot[f[0]] == "eye" and np.linalg.norm(np.array(B.V[list(f)].mean(axis=0))[:2] - (math.copysign(.126, B.V[f[0]][0]), 5.59)) > .030 else "black" if B.slot[f[0]] == "eye" else "skin", 1.0, r) for f, z, r in zip(b.f, zn, rg)]; b.f, b.a = zip(*[(f, a) for f, a in zip(b.f, b.a) if a[2] != "ear" or B.near(B.V[list(f)].mean(axis=0), ("head",))[2] > .006])
                 obs.append(draw(posed(B, b.v, b.w, mix, spec, face), b, cols, {}))
@@ -900,7 +932,7 @@ def look(B, name, want, opt):
                     sty = n[:6] == "style:"; m, kw = part_(n, 2 if sty else q) or (Mesh(), {}); sl, id = n.split(":"); own = OWN.get(id, "#8A6A5A"); c2 = dict(cols); m = without(m, {k for o in order.get(sl, ()) for k in cov.get(o, ())}); o = hx(own); two = to(o * .78 if lum(o) > .6 else o + (1 - o) * .22)
                     if sl in ("jacket", "neck"): c2[sl] = own; c2[sl + "2"] = two
                     if sl == "neck": c2["neck"] = own
-                    if len(m.f): obs.append(draw(posed(B, slim(m, q) if sl == "top" and "jacket" in cov else np.array(m.v), m.w, mix, spec, face), m, c2, kw.get("meta", {}).get("mats", {})))
+                    if len(m.f): obs.append(draw(posed(B, slim(m, q) if sl == "top" and "jacket" in cov else np.array(m.v), m.w, mix, spec, face), m, c2, kw.get("meta", {}).get("mats", {}), kw))
                 hd = posed(B, np.array([B.SC]), [W(head=1)], mix, spec)[0]; tgt, dist, wide = {"legs": (V3(0, 1.45, 0), 10.0, 3.4), "body": (V3(hd[0] * .5, hd[1] * .52, hd[2] * .5), 16.0, hd[1] * 1.16), "torso": (V3(hd[0], hd[1] * .72, hd[2] * .7), 10.0, 2.9), "bust": (hd - V3(0, .62, 0), 8.0, 2.0)}[near]; wide *= float(opt.get("zoom", 1)); cam.angle = 2 * math.atan(max(1, W_ / H_) * wide / 2 / dist)
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(float(opt.get("up", 6))); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); so.rotation_euler = (math.radians(50), 0, math.radians(38) + r)
