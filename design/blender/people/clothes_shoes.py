@@ -218,11 +218,11 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
 def calf(B, q, m):
     """From very far the shaft of a tall shoe is thinner than the calf (the trousers have so few corners there). The body's own shin, whose long triangles
     would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to the knee, inside every trouser leg."""
-    t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [PARTS["bottom:leggings"](B, q)[0].bvh()]; x = Mesh(); R = []
+    t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [PARTS["bottom:" + n](B, q)[0].bvh() for n in ("leggings", "overalls", "wide")]; x = Mesh(); R = []
     for k, y in enumerate((rim_ - .06, 1.44, 2.04)):
         P = B.leg(y, 0, 5); c = np.mean(np.array(P), axis=0); r = []
         for p in P:
-            d = unit((p - c) * V3(1, 0, 1)); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60) for b in tr) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + .012] + [z - .022 for z in h])
+            d = unit((p - c) * V3(1, 0, 1)); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1] + u, c[2])), Vector(d), .60) for b in tr for u in (-.16, -.08, 0, .08, .16)) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + .012] + [z - .035 for z in h])
             if not k: z = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60); s = min(s, z[3] - .012) if z[0] is not None else s
             r.append(V3(c[0], p[1], c[2]) + d * max(.02, s))
         R.append(x.ring(r, None))
