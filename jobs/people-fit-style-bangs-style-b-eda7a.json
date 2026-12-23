@@ -1,0 +1,9 @@
+{
+ "id": "1798049261",
+ "script": "design/blender/people/fit.py",
+ "args": [
+  "style:bangs",
+  "style:bluntbob",
+  "style:bob"
+ ]
+}
