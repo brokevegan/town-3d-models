@@ -844,7 +844,7 @@ def shawl(B, q):
     """A large shawl round the shoulders: point down the back, ends laid over each other in front and held by a brooch, fringes all round."""
     if q == 3: return None
     s = Neck(B, q); n, r = [(24, 8), (14, 4), (12, 3)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2); A_ = B.arm(.60, e)
-    def over_arm(t): c = math.cos(t) / .5; f = max(-1.2, min(1.2, c)) * 48 / 45 % 8; i = int(f); return lerp(A_[i], A_[(i + 1) % 8], f - i) * V3(1 if math.sin(t) > 0 else -1, 1, 1)
+    def over_arm(t): c = math.cos(t) / .5; f = max(-1.2, min(1.2, c)) * 48 / 45 % 8; i = int(f); return lerp(A_[i % 8], A_[(i + 1) % 8], f - i) * V3(1 if math.sin(t) > 0 else -1, 1, 1)
     for j in range(r + 1):
         v = j / r; v += .055 * math.sin(TAU * v) * (q == 0); row = []
         for i in range(n):
