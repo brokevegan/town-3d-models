@@ -161,7 +161,7 @@ class Long(Hair):
         if not s.skin: return
         ids = sorted({i for f, _ in s.skin for i in f}); at = {j: i for i, j in enumerate(ids)}; need = dict(x for _, d in s.skin for x in d.items()); T = np.array([[at[i] for i in t] for f, _ in s.skin for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]), (f[0], f[1], f[3]), (f[1], f[2], f[3])) if len(set(t)) == 3]); K = np.array([need[i] for i in ids]); P = P0 = np.array([s.m.v[i] for i in ids]); W_ = np.array([s.m.w[i] for i in ids]); least, cloth = ((.007, .030), (.012, .035), (.016, .050), (.018, .055))[s.q]
         A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [rest(s.B)(P, W_, *mix) - P if mix[0] else 0 for mix, _, _, _ in bodies(s.B)]; KN = K[T] @ A.T
-        for _ in range(4 if s.q < 2 else 6):
+        for _ in range((4, 9, 10, 10)[s.q]):
             U = np.zeros_like(P); best = np.zeros(len(P)); O = [s.out(p) for p in P]      # each corner is lifted straight up: the halves beside a parting must not move apart
             for (mix, sk, sh, hu), d in zip(bodies(s.B), D):
                 Q = np.einsum("tcx,ac->tax", (P + d)[T], A)
@@ -179,7 +179,7 @@ class Long(Hair):
                                 i = T[t][c]; z = l * min(b[c], 1.0) * (1 if s.q < 2 else min(1, max(.2, K[i] * 1.5)))
                                 if b[c] and z > best[i] and K[i] > .02: best[i] = z; U[i] = O[i] * z / max(.6, float(O[i] @ w)) if on_skin else w * z
             if best.max() < .001: break
-            P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, (.04, .05, .08, .11)[s.q] / np.maximum(l_, 1e-9))
+            P = P + U; X = P - P0; l_ = np.linalg.norm(X, axis=1, keepdims=True); P = P0 + X * np.minimum(1, (.04, .10, .12, .16)[s.q] / np.maximum(l_, 1e-9))
         for i, j in enumerate(ids): s.m.v[j] = P[i]
     def settle(s):
         """The outermost tips bend down on to the shoulder; lifted like the rest they would stand off as stiff corners."""
@@ -192,7 +192,7 @@ class Long(Hair):
         V = {i: s.m.v[i] for i in s.inner}; super().clear(least)
         for i, p in V.items(): s.m.v[i] = p
     # ---------- laying hair on a flow
-    def sheet(s, F, A, rows, d=-.010, end=1.0, v0=0.0, tone=.92, reg="under", kind="straight", wt=None, edge=0.0, uv=(.41, .70), slot="hair", inside=False, cover=True, rim=.25):
+    def sheet(s, F, A, rows, d=-.010, end=1.0, v0=0.0, tone=.92, reg="under", kind="straight", wt=None, edge=0.0, uv=(.41, .70), slot="hair", inside=False, cover=True, rim=.25, last=None):
         """The closed surface. A: which guides; rows: how many; d: height over the flow (number or f(v)); edge: its open sides are rolled in by this much."""
         fd = d if callable(d) else (lambda v: d); a, b = s._strip(kind); a, b = lerp(a, b, .27), lerp(a, b, .73); V = F.steps(rows, v0, end); I = []; A = list(A); cols = [(x, 0) for x in A]
         if edge: cols = [(A[0], 1)] + cols + [(A[-1], -1)]
@@ -209,7 +209,7 @@ class Long(Hair):
             k = (i + 1) % n; u = (a, b) if i % 2 else (b, a)
             for j in range(rows - 1):
                 f = [I[i][j], I[k][j], I[k][j + 1], I[i][j + 1]]; g = lambda y: lerp(uv[0], uv[1], y / (rows - 1)); c = [(u[0], g(j)), (u[1], g(j)), (u[1], g(j + 1)), (u[0], g(j + 1))]; s._face(f, c, slot, tone, reg)
-                if cover and not inside and s.on is None: s.skin.append((f, {i_: lerp(max(.01, float(F.root[min(int(round(cols[c_][0])), F.n - 1)])), 1, smooth(0, .12, V[z_])) * (rim if s.q > 1 and not F.closed and (c_ == 0 or c_ == n - 1) else 1) for i_, c_, z_ in zip(f, (i, k, k, i), (j, j, j + 1, j + 1))}))
+                if cover and not inside and s.on is None: s.skin.append((f, {i_: lerp(max(.01, float(F.root[min(int(round(cols[c_][0])), F.n - 1)])), 1, smooth(0, .12, V[z_])) * ((rim if c_ == 0 or last is None else last) if s.q > 1 and not F.closed and (c_ == 0 or c_ == n - 1) else 1) for i_, c_, z_ in zip(f, (i, k, k, i), (j, j, j + 1, j + 1))}))
         return I
     def _face(s, f, c, slot, tone, reg):
         P = [s.m.v[i] for i in f]; g = np.cross(P[2] - P[0], P[-1] - P[1]) if len(f) == 4 else np.cross(P[1] - P[0], P[2] - P[0])
@@ -265,10 +265,9 @@ class Long(Hair):
         for _ in range(4): R = [R[0]] + [max(low[i - 1] - .012, (R[i - 1] + 2 * R[i] + R[min(i + 1, len(R) - 1)]) / 4) for i in range(1, len(R))]
         n = len(Y); R = [r - curl * smooth(.55, 1, (i + 1) / n) ** 1.5 for i, r in enumerate(R[1:])]; return list(P) + [V3(math.sin(a) * r, CHIN + y, AX + math.cos(a) * r) for a, y, r in zip(A, Y, R)]
     def down(s, end, vol, front, part=0.0, behind=0.0, t0=(.92, .92), y1=(.66, .50), sag=(0, 0), bump=(0, 0), split=None, crown=.40, M=30, soft=2, turn=None, **k):
-        s.loose = True
         """Hair that falls from a parting to both sides. part: angle of the parting at the hairline; t0: how far in front the hair passes the temple (its left, right); sag: how low it swings over the forehead;
         bump: height next to the parting; end(side, g): length, front(side, y): front edge beside the face as an angle; g = 0 at that edge, 1 at the back. split: long hair parts at the shoulders. behind: the parting starts this far behind the hairline."""
-        B = s.B; s.vol = vol; U0 = dr(part, B.ph_of(part, s.ln(part) - .006) - behind); U1 = dr(pi, crown); s.K = K = COMB[0]; G = []
+        s.loose = True; B = s.B; s.vol = vol; U0 = dr(part, B.ph_of(part, s.ln(part) - .006) - behind); U1 = dr(pi, crown); s.K = K = COMB[0]; G = []
         for sd, ks in ((1, K), (-1, K[-2::-1])):
             x = 0 if sd > 0 else 1; a00 = None
             for k_, probe in [(0, True)] + [(k_, False) for k_ in ks]:      # first measured only: the front edge of this side
@@ -620,7 +619,7 @@ def braids(H, q):
     H.ln = hairline(burn=.46); B = H.B; G_ = (2.08, .16)
     for sd, F_ in H.parted(0, {s_: [(s_ * .82, .67), (s_ * 1.42, .69), (s_ * 1.92, .52), (s_ * G_[0], G_[1])] for s_ in (1, -1)}, low_front(H, pulled(.052, .042, .014)), sag=(.018, .018), bump=(.012, .012), whole=True).items():
         F_ = H.edged(F_, 1, .030, .16, both=(1, 0), late=.35); stray(H, F_, 6 if q == 0 else 1, sides=(1,), out=.020 * sd)
-        H.sheet(F_, H.pick[q], (9, 6, 5, 4)[q], d=(-.002, -.002, .008, .012)[q], edge=.035 if q < 3 else 0); layers(H, F_, [(9, (.0, .05), (.94, 1.0), .150, (-.002, .012, .012, .006), .96, dict(fit=.7, rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (8, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(fit=.8, rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))]); drape(H, sd, G_, -.82, .125)
+        H.sheet(F_, H.pick[q], (9, 6, 5, 4)[q], d=(-.002, -.002, .008, .012)[q], edge=.035 if q < 3 else 0, last=1); layers(H, F_, [(9, (.0, .05), (.94, 1.0), .150, (-.002, .012, .012, .006), .96, dict(fit=.7, rows=11, phase=.2, lean=.3, at=.55, shape=(.7, 1, .9, .40), h=.22)), (8, (0, .04), (.55, .86), .125, (-.002, .020, .024, .014), 1.03, dict(fit=.8, rows=10, phase=.6, lean=.4, at=.45, shape=(.6, 1, .9, .5), h=.22))]); drape(H, sd, G_, -.82, .125)
         wisps(H, [[(sd * .84, .70, .022), (sd * 1.02, .54, .046), (sd * 1.05, .36, .040), (sd * .98, .20, .032)]], .055, rows=7)
 
 @look("crownbraid")
