@@ -10,7 +10,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
 from body import torso_w
-from headgear_all import slim, count, BUDGET, leaf, orient, over
+from headgear_all import slim, count, BUDGET, leaf, orient, over, FAR
 from math import pi
 TAU = 2 * pi
 OFF = .098      # outside of straps and belts: over a jacket; their inner side reaches down to a shirt
@@ -20,11 +20,11 @@ def bag(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                m, meta = fn(B, min(q, 1), n); b = BUDGET["bag"][q]
+                FAR[0] = q > 1; m, meta = fn(B, min(q, 1), n); FAR[0] = False; b = BUDGET["bag"][q]
                 if q < 2 and count(m) > b: print(f"  bag:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 if q: m = orient(slim(m, b))
-                if n in ("backpack", "shoulder", "postbag", "beltbag", "toolbelt"): m = over(B, q, m, (.006, .012, .026, .034)[q], least=.055)
+                if n in ("backpack", "shoulder", "postbag", "beltbag", "toolbelt"): m = over(B, q, m, (.006, .012, .024, .032)[q], least=.055 if q < 2 else -1.0)
                 return m, dict(uv=lambda p, a, c: (p[0] * .8 + p[2] * .8, p[1]), noao=q > 1, meta=meta)
             PARTS["bag:" + n] = go; OWNER["bag:" + n] = fn.__module__; BAGS[n] = go
         return fn
@@ -79,11 +79,11 @@ def loop(B, c, u, off, n, regs=("torso", "neck", "legL", "legR"), v=V3(0, 0, 1),
     C = np.vstack([X, X[:1]]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; i0 = int(np.argmax(X[:, 0])); s0 = L[i0]; S = [(s0 + L[-1] * k / n) % L[-1] for k in range(n)]; Y = np.array([[np.interp(x, L, C[:, 0]), np.interp(x, L, C[:, 1])] for x in S]); Y = (np.roll(Y, 1, 0) + 2 * Y + np.roll(Y, -1, 0)) / 4; T = np.roll(Y, -1, 0) - np.roll(Y, 1, 0); N = np.column_stack([T[:, 1], -T[:, 0]]); N /= np.linalg.norm(N, axis=1)[:, None]
     return [c + u * a + v * b for a, b in Y], [u * a + v * b for a, b in N]
 def strap(m, P, N, w, thick, slot, wts, closed=False, tone=1.0, edge=.010, all_=False):
-    """A strap: outside along P, `thick` towards the body, soft edges."""
-    n = len(P); R = []
+    """A strap: outside along P, `thick` towards the body, soft edges. From afar a flat band."""
+    n = len(P); R = []; flat = FAR[0] and thick > .03
     for i in range(n):
-        t = unit((P[(i + 1) % n] - P[i - 1]) if closed else (P[min(i + 1, n - 1)] - P[max(i - 1, 0)])); s_ = unit(np.cross(t, N[i])); a = w(i / (n - 1)) if callable(w) else w; q = [P[i] - s_ * a / 2 - N[i] * thick, P[i] - s_ * a / 2 - N[i] * edge, P[i] - s_ * (a / 2 - edge), P[i] + s_ * (a / 2 - edge), P[i] + s_ * a / 2 - N[i] * edge, P[i] + s_ * a / 2 - N[i] * thick]; R.append(m.ring(q, [wts(x) for x in q] if callable(wts) else wts))
-    for i in range(n if closed else n - 1): m.bridge(R[i], R[(i + 1) % n], closed=all_, slot=slot, reg="torso", tone=tone)
+        t = unit((P[(i + 1) % n] - P[i - 1]) if closed else (P[min(i + 1, n - 1)] - P[max(i - 1, 0)])); s_ = unit(np.cross(t, N[i])); a = w(i / (n - 1)) if callable(w) else w; q = [P[i] - s_ * a / 2 - N[i] * thick, P[i] - s_ * a / 2 - N[i] * edge, P[i] - s_ * (a / 2 - edge), P[i] + s_ * (a / 2 - edge), P[i] + s_ * a / 2 - N[i] * edge, P[i] + s_ * a / 2 - N[i] * thick]; q = [P[i] - s_ * a / 2 - N[i] * edge, P[i], P[i] + s_ * a / 2 - N[i] * edge] if flat else q; R.append(m.ring(q, [wts(x) for x in q] if callable(wts) else wts))
+    for i in range(n if closed else n - 1): m.bridge(R[i], R[(i + 1) % n], closed=all_ and not flat, slot=slot, reg="torso", tone=tone)
     return R
 tw_ = lambda p: torso_w(p[1], p[0])
 def back_z(B, x, y, side=-1):

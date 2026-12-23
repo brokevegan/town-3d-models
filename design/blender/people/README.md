@@ -9,6 +9,7 @@
   - Clothes: `m.relax(4, .5, where)` smooths the pinch where neck, shoulder and armpit meet (see `shirt`). A top with `covers=["waist"]` hides
     the trousers above pattern height 3.15, so it must reach down to 3.00.
   - The edge between face and neck is closed for every body; the head for people far away is a new clean net. No rebuild needed for either.
+  - `fit.py` measures brimmed hats, hood and hijab at the head and no longer at the edge of the brim, and long hair only above the ears.
 - **21:35, SKELETON DONE.** Shoulders, leg length, torso and hem are final; nothing in `core.py` (J, SH, UPPER, FORE, `up()`) moves any more.
   Please rebuild every file of yours once now (hats, shoes, bags, props that are worn). Real heights in body units: crotch 2.97, hips 3.38,
   waist 3.92, chest 4.25, shoulder joint 4.81 at .598 to the side, base of the neck 5.11, chin 5.20. A top ends below pattern height 3.15,

@@ -208,7 +208,7 @@ def cap_(B, q, id):
     inner = Mesh(); cloth(inner, B, round_(24), ln, lambda t, s: off(t, s) - .004, [.2, .45, .7, .9, 1.0]); sweatband(m, B, T if q else round_(20), ln, ro); ball(B.at_ph(0, .001, off(0, 0)) + V3(0, .004, 0), (.024, .013, .024), [8, 6][q], 4, m=m, w="head", slot="hat", reg="flat")
     S = Seat(B, ln, ro); visor(m, S, 1.04, .245, .292, .070, .060, [6, 4][q], [3, 1][q], back=bk, stitch={1: .93})
     if not q:
-        for i in range(6): t = tw(TAU * (i + .5) / 6); p = B.at_ph(t, B.ph_of(t, ln(t)) * .52, off(t, .52)); disc(m, p + outward(B, p) * .0008, outward(B, p), V3(0, 1, 0), .010, "hat", 6, 0, .45)
+        for i in range(6): t = tw(TAU * (i + .5) / 6); p = B.at_ph(t, B.ph_of(t, ln(t)) * .52, off(t, .52)); disc(m, p + outward(B, p) * .0008, outward(B, p), V3(0, 1, 0), .010, "hat", 6, 0); m.a[-1] = ("hat", .45, "flat")      # eyelets in the colour of the cloth
         if not bk: p, nn = on_mesh(m, V3(0, 5.915, 1.2), V3(0, 5.90, 0)); disc(m, p, nn, V3(0, 1, 0), .056, "cream", 14, .007); star(m, p + nn * .007, nn, V3(0, 1, 0), .044, "gold", 8, .55, .012)      # a little embroidered sun
     if bk:      # the strap with its slider
         k = [9, 5][q]; P = [B.on_head(t, ln(t) + .030, ro(t) + .006) for t in np.linspace(-gap_ - .04, gap_ + .04, k)]; N = [unit((p - B.SC) * V3(1, .3, 1)) for p in P]; R = [m.ring([p - V3(0, .024, 0), p - V3(0, .024, 0) + n * .007, p + V3(0, .024, 0) + n * .007, p + V3(0, .024, 0)], "head") for p, n in zip(P, N)]; [m.bridge(a, b, slot="hat", reg="cuff", tone=.88) for a, b in zip(R, R[1:])]
