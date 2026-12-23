@@ -1,0 +1,11 @@
+{
+ "id": "1798047361",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "out=f",
+  "page=60",
+  "see=folk",
+  "cols=12",
+  "hair=brown,black,blond,red,grey"
+ ]
+}
