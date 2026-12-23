@@ -1,0 +1,15 @@
+{
+ "id": "1798031861",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "x2",
+  "wavy,long,longbangs,longcurly,crownbraid,bunlow",
+  "who=heavy,woman",
+  "turn=30,180",
+  "q=1,2",
+  "w=230",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
