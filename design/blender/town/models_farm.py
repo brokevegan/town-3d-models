@@ -697,6 +697,7 @@ def logs(k, x0, x1, y0, y1, holes=(), color="#8D6A4A", r=.037, over=.062, seed=1
     for H in holes:
         xa, xb, ya, yb, d = H["x"] - H["w"] / 2, H["x"] + H["w"] / 2, H["y"], H["y"] + H["h"], -H["depth"] - .012; f1 = r - base + .006
         for f, nn in (([(xa, ya, f1), (xa, ya, d), (xa, yb, d), (xa, yb, f1)], (1, 0, 0)), ([(xb, ya, d), (xb, ya, f1), (xb, yb, f1), (xb, yb, d)], (-1, 0, 0)), ([(xa, yb, d), (xb, yb, d), (xb, yb, f1), (xa, yb, f1)], (0, -1, 0)), ([(xa, ya, f1), (xb, ya, f1), (xb, ya, d), (xa, ya, d)], (0, 1, 0))): k.poly(f, [(0, 0), (.1, 0), (.1, .3), (0, .3)], color + "*.8", "timber", nn, ao=.65)
+        k.poly([(xa - .05, yb - .004, -.005), (xb + .05, yb - .004, -.005), (xb + .05, min(y1, yb + st * 1.3), -.005), (xa - .05, min(y1, yb + st * 1.3), -.005)], [(0, 0), (.3, 0), (.3, .1), (0, .1)], "#3B2A1E", "timber", (0, 0, 1))      # behind the joint over an opening
         H["make"](k)
 def birdhouse(k, x, y, z, ry=0, s=1, wall="#9A7A58", roof="#7A4B3D", rx=0):
     """A nest box with a round hole and a perch."""
