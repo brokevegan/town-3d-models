@@ -1,0 +1,15 @@
+{
+ "id": "1798032362",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "run9",
+  "skirt+top:tee,pleated+top:shirt,pinafore+top:longsleeve,shorts+top:tee,culottes+top:blouse",
+  "q=0,1",
+  "who=man,woman",
+  "turn=20,110,200",
+  "pose=run@.3,run@.6",
+  "near=body",
+  "size=.62"
+ ]
+}
