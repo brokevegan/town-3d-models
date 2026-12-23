@@ -1,0 +1,27 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py:832: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; sc.render.engine = "CYCLES"; sc.cycles.samples = int(opt.get("spp", 12)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = W_, H_; wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#a9bccb"), 1); wd.node_tree.nodes["Background"].inputs[1].default_value = .75
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 879, in <module>
+    for g in " ".join(a[1:]).split(" then "): g = g.split(); look(B, *(lambda r: (r[0], r[1].split(",")))([x for x in g if "=" not in x]), dict(x.split("=", 1) for x in g if "=" in x))
+                                                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 856, in look
+    for n in ps: mt = part_(n)[1].get("meta", {}); hide |= set(mt.get("hide", ())); noears |= bool(mt.get("noears"))
+                      ~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 829, in part_
+    if (n, q) not in made: made[(n, q)] = ALL[n](B, q)
+                                          ~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 87, in go
+    _BODY[0] = B; FAR[0] = q > 1; m, o = fn(B, min(q, 1), n); FAR[0] = False; o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); SEATS["hat:" + n] = line; b = BUDGET["hat"][q]
+                                         ~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 530, in hijab
+    over(B, q, m, [.018, .024][q]); above(B, q, m, [.012, .016][q]); hem = m.ring([m.v[i] - V3(0, .026, 0) - B.near(m.v[i], ("neck", "torso", "armL", "armR"))[1] * .034 for i in L[-1]], [m.w[i] for i in L[-1]]); D.build(m, [L[-1], hem], tone=.75)
+                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 741, in above
+    for i in m.f[h[2]]:
+             ~~~^^^^^^
+IndexError: list index out of range
+
+Error: script failed, file: 'design/blender/people/headgear_all.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
