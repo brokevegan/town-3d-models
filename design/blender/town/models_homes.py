@@ -907,7 +907,7 @@ def altbau(k):
             L = [fen(k, q * .24, .42, .24, .38, (2, 6)[q > 0] if s > 0 else (7, 5)[q > 0], **win) for q in (-1, 1)]; wand(k, -bd / 2, bd / 2, .12, H1, FU, L, surf="ashlar", ground=False); bossen(k, -bd / 2, bd / 2, P + .012, H1 - .03, L)
             wand(k, -bd / 2, bd / 2, H1, H3, "wall", [fen(k, q * .24, 1.28, .23, .42, (4, 3)[q > 0] if s > 0 else (6, 0)[q > 0], hood=True, **win) for q in (-1, 1)] + [fen(k, q * .24, 2.07, .22, .34, (5, 0)[q > 0] if s > 0 else (4, 1)[q > 0], **win) for q in (-1, 1)], ground=False, detail=(.30, .7, 9)[k.lod])
     with k.on("-z", -(Z - bd / 2)), low(k):
-        L = [fen(k, -.36, .42, .24, .38, 5, **win), tuer(k, .30, .08, .32, .76, trim=SAND)]; wand(k, -bw / 2, bw / 2, .12, H1, FU, L, surf="ashlar", ground=False); bossen(k, -bw / 2, bw / 2, P + .012, H1 - .03, L); wand(k, -bw / 2, bw / 2, H1, H3, "wall", [fen(k, -.40, 1.28, .23, .42, 3, **win), fen(k, -.40, 2.07, .22, .34, 1, **win), fen(k, .30, 1.10, .30, .62, 5, frame=TV, trim=SAND, bars=(2, 3), sill=None), fen(k, .30, 1.90, .30, .54, 0, frame=TV, trim=SAND, bars=(2, 3), sill=None), fen(k, -.06, 1.62, .17, .40, "lead", arch=.08, **win)], ground=False)
+        L = [fen(k, -.36, .42, .24, .38, 5, **win), tuer(k, .30, .08, .32, .76, trim=SAND)]; wand(k, -bw / 2, bw / 2, .12, H1, FU, L, surf="ashlar", ground=False); bossen(k, -bw / 2, bw / 2, P + .012, H1 - .03, L); wand(k, -bw / 2, bw / 2, H1, H3, "wall", [fen(k, -.40, 1.28, .23, .42, 3, **win), fen(k, -.40, 2.07, .22, .34, 1, **win), fen(k, .30, 1.10, .30, .62, 5, frame=TV, trim=SAND, bars=(2, 3), sill=None), fen(k, .30, 1.90, .30, .54, 0, frame=TV, trim=SAND, bars=(2, 3), sill=None), fen(k, -.125, 1.735, .15, .30, "lead", arch=.07, **win)], ground=False)
         for y in (1.045, 1.845):   # the back of a town house: iron balconies, one above the other
             slab(k, .60, .036, .22, CONC_, .30, y, .11, "plaster", .006, "-z", keep=True); ironrail(k, (.005, .215), (.595, .215), y + .036, .19); [ironrail(k, (.30 + q * .295, .005), (.30 + q * .295, .215), y + .036, .19) for q in (-1, 1) if k.near]
             if not k.far: [k.tube([(.30 + q * .24, y - .13, .01), (.30 + q * .24, y - .01, .17)], .009, IRON, 5 if k.near else 3, keep=True) for q in (-1, 1)]; balconybox(k, .30 + (.12 if y < 1.5 else -.10), y + .115, .245, .30)
@@ -974,11 +974,11 @@ def bungalow(k):
     # the terrace: wooden deck, parasol, two deck chairs, a small table
     k.box(.90, .050, .52, "#A98B69", .43, 0, f + .29, surf="planks", b=.006, hide="-y", keep=True); parasol(k, .74, .50, .92, .36, ("#C9694A", "#EFE6D2")); deckchair(k, .19, .44, .15, "#7E9AA6", .05); deckchair(k, .47, .46, -.12, "#C9A24B", .05)
     if not k.far: k.lathe([(.055, 0), (.050, .008), (.010, .02), (.010, .13), (.075, .140), (.078, .150), (.070, .154)], WOOD2, 10, .335, .050, .40, surf="timber"); k.lathe([(.013, 0), (.017, .040), (.015, .040)], "#D9A441", 7, .320, .204, .40); k.lathe([(.012, 0), (.015, .036), (.013, .036)], "#C95F4A", 7, .355, .204, .415)
-    tub(k, .84, f + .10, "lavender", 1.05, .05); tub(k, .845, f + .50, "leafy", 1.0, .05); swing(k, -.10, .76); grill(k, -.02, .33)
+    tub(k, .84, f + .10, "lavender", 1.05, .05); tub(k, .845, f + .50, "leafy", 1.0, .05); swing(k, -.10, .84); grill(k, -.02, .33)
     # the garden
     hedge(k, -.94, .94, -.98, -.87, .42, seed=5); treelet(k, -.86, .68, 1.72, .34, 6, ("linden", "beech0"), n=52, size=.24); shrub(k, .84, .80, .22, .26, "shrub", 11, seed=29)
     [shrub(k, -.86, .24 + .22 * i, .20, .22, ("leafy", "shrub", "fern", "rose")[i], 9, seed=20 + i) for i in range(4)]; beds(k, .36, .66, .80, .93, ("tulip", "daisy", "lavender"), seed=3)
-    postbox(k, -.35, .93, "#5A5650")
+    postbox(k, -.765, .955, "#5A5650")
     k.anchor("work", .02, 0, .52); k.seam(bw + .04, bd + .04, 0, Z, skip=[(-.75, .95, 0, .5)]); k.tufts([(-.72, .97), (-.38, .96), (.2, .97), (-.95, -.4), (.95, .3), (.96, -.5), (-.94, .98)])
 
 def parasol(k, x, z, h=.90, r=.34, colors=("#C9694A", "#EFE6D2"), y=.05):
