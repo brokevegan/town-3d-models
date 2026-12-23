@@ -642,7 +642,7 @@ def folk(name, rows, opt):
     """Many people, bodies, jackets and moments of a movement in one picture: hair_coils.look draws, this adds the movement. rows: 'long+jacket:puffer', ...; who=, turn=, q= as there; pose=walk@.25"""
     import base, hair_coils, rig, clips; B = base.load(); opt = dict(opt); opt["from"] = "hair_long,clothes_outer,clothes_tops"; put = opt.pop("pose", None); shaped = B.shaped
     if put:
-        n, t = (put.split("@") + ["0"])[:2]; T_, hp, _ = rig.solve(clips.CLIPS[n]["fn"](float(t)))
+        n, t = (put.split("@") + ["0"])[:2]; n in clips.CLIPS or __import__("clips_moves"); T_, hp, _ = rig.solve(clips.CLIPS[n]["fn"](float(t)))
         def moved(P, Wt, mix, head=None):
             V = shaped(P, Wt, mix, head); Wt = np.asarray(Wt, float); Q = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}; out = np.zeros_like(V)
             for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (Q[b] - Q[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ T_.get(b, np.eye(3))
