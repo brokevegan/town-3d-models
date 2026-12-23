@@ -856,8 +856,7 @@ def look(B, name, ids, opt):
     import bpy, importlib, hair, rig, clips; from mathutils import Matrix
     lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c); lum = lambda h: float(np.dot(hx(h), (.3, .59, .11)))
     q, made = int(opt.get("q", 0)), {}
-    if "jacket:" in opt.get("with", ""): import clothes_outer
-    import clothes_bottoms
+    if opt.get("with"): import clothes_outer, clothes_bottoms
     def get(n, lv=q):
         if (n, lv) not in made: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv)
         return made[(n, lv)]

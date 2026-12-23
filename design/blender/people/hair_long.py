@@ -649,13 +649,13 @@ if __name__ == "__main__":
                 print("  %5.2f" % y, " ".join(row))
         sys.exit(0)
     if ids[:1] == ["hit"]:      # what is seen from behind, ray by ray: hit STYLE q x0,x1 y0,y1
-        import base; B = base.load(); q = int(ids[2]); m, _ = PARTS["style:" + ids[1]](B, q); X, Y = ([float(z) for z in s_.split(",")] for s_ in ids[3:5]); from mathutils.bvhtree import BVHTree; ln = getattr(m, "inner_", ())
-        for name, mix, face in (("base", {}, None), ("heavy", dict(masc=1, heavy=1), "jowl"), ("heavy9", dict(masc=1, heavy=.9), "round")):
-            V = B.shaped(np.array(m.v), np.array(m.w), mix, face if face in B.heads else None) if mix else np.array(m.v); T_ = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(f) for f in m.f]); S_ = B.shaped(B.V, B.W, mix, face if face in B.heads else None) if mix else B.V; K_ = BVHTree.FromPolygons([tuple(p) for p in S_], [tuple(f) for f in B.F]); print(name)
-            for y in np.linspace(Y[0], Y[1], 9):
+        import base; B = base.load(); q = int(ids[2]); m, kw = PARTS["style:" + ids[1]](B, q); A_ = bake_ao(m, np.asarray(kw["normals"]), dist=.24); A_ = [float(np.mean([A_[i] for i in f])) for f in m.f]; X, Y = ([float(z) for z in s_.split(",")] for s_ in ids[3:5]); from mathutils.bvhtree import BVHTree; top = max(p[1] for p in m.v)
+        for name, mix, face in (("base", {}, None), ("heavy", dict(masc=1, heavy=.9), "jowl")):
+            V = B.shaped(np.array(m.v), np.array(m.w), mix, face if face in B.heads else None) if mix else np.array(m.v); T_ = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(f) for f in m.f]); S_ = B.shaped(B.V, B.W, mix, face if face in B.heads else None) if mix else B.V; K_ = BVHTree.FromPolygons([tuple(p) for p in S_], [tuple(f) for f in B.F]); rise = max(p[1] for p in V) - top; print(name, "head higher by", round(rise, 3))
+            for y in np.linspace(Y[0], Y[1], 17):
                 row = []
-                for x in np.linspace(X[0], X[1], 7):
-                    o = Vector((x, CHIN + y, -4)); h = T_.ray_cast(o, Vector((0, 0, 1))); k = K_.ray_cast(o, Vector((0, 0, 1))); row.append("%5d %s%.2f %+.3f" % (h[2], m.a[h[2]][2][:1] or "-", m.a[h[2]][1], (k[3] if k[0] is not None else 9) - h[3]) if h[0] is not None else "      -        ")
+                for x in np.linspace(X[0], X[1], 9):
+                    o = Vector((x, CHIN + y + rise, -4)); h = T_.ray_cast(o, Vector((0, 0, 1))); k = K_.ray_cast(o, Vector((0, 0, 1))); row.append("%4d%s%.2f/%.2f%+.2f" % (h[2], m.a[h[2]][2][:1] or "-", m.a[h[2]][1], A_[h[2]], (k[3] if k[0] is not None else 9) - h[3]) if h[0] is not None else "      -        ")
                 print("  %5.2f" % y, " | ".join(row))
         sys.exit(0)
     if "probe" in opt:
