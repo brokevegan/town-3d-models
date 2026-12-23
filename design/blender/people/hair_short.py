@@ -378,10 +378,10 @@ def bangs(H):
         g = VARY[(i * 5) % 6] if H.q < 3 else 1; t = pi + lerp(-2.22, 2.22, (i + .5 + r.uniform(-.12, .12)) / c); a = abs(wrap(t)); ye = lerp(.590, .37, smooth(1.7, 2.7, a)); P = arc(H, (t, .975), (t - .10, ye + r.uniform(-.045, .012)), curve(-.020, .000, .008, .016 + (1 - g) * .014, .023 + (1 - g) * .02), sway=.05, n=12); lock(H, P, .205 * f * g, .018, w, tone=(.97, 1.02, 1.0, 1.04, .95)[i % 5], n=8, stand=.45, point=False, v=(.05, .80))
     if H.q < 2:
         for sd in (1, -1):      # joins fringe and sides
-            for a, e, d in ((.0, .0, .0), (-.12, .045, .008), (.12, -.01, .004))[:3 if H.q == 0 else 2]: sweep(H, [(sd * (.60 + a), .985, .055), (sd * (.86 + a), .90, .064 + d), (sd * (.97 + a), .76, .050 + d), (sd * (1.03 + a), .64 + e, .034 + d), (sd * (1.06 + a), .565 + e, .026 + d)], .16 * f, tone=1.0 + d, shape=w, n=7, point=False, v=(.05, .74))
+            for a, e, d in ((.0, .0, .0), (-.12, .045, .008), (.12, -.01, .004))[:3 if H.q == 0 else 2]: sweep(H, [(sd * (.60 + a), .985, .042), (sd * (.86 + a), .90, .046 + d), (sd * (.97 + a), .76, .042 + d), (sd * (1.03 + a), .64 + e, .032 + d), (sd * (1.06 + a), .565 + e, .026 + d)], .16 * f, tone=1.0 + d, shape=w, n=7, point=False, v=(.05, .74))
     c = cnt(H, 12, (1, .65, .45, .24))
     for i in range(c):      # the fringe
-        s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * .98, .975), lambda u, k: V3(s * .30, -.4 - .6 * k, 1.0 - .8 * k), .50, curve(.044, .064, .066, .048, .034, .028), 12, skin=True), .640 - .030 * s * s + r.uniform(-.026, .014)), .145 * f * (VARY[(i * 5) % 6] if H.q < 2 else 1), .020, curve(.40, .75, .98, 1.0, .90, .42), tone=(1.03, .97, 1.0)[i % 3], n=8, stand=.5, point=False, v=(.05, .84))
+        s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * .98, .975), lambda u, k: V3(s * .30, -.4 - .6 * k, 1.0 - .8 * k), .50, curve(.044, .064, .066, .046, .030, .021), 12, skin=True), .640 - .030 * s * s + r.uniform(-.026, .014)), .145 * f * (VARY[(i * 5) % 6] if H.q < 2 else 1), .020, curve(.40, .75, .98, 1.0, .90, .42), tone=(1.03, .97, 1.0)[i % 3], n=8, stand=.5, point=False, v=(.05, .84))
 
 @cut("undercut", seed=12)
 def undercut(H):
@@ -479,7 +479,7 @@ def bluntbob(H):
     for i in range(c): g = VARY[(i * 5) % 6] if H.q < 3 else 1; t = pi + lerp(-2.18, 2.18, (i + .5 + r.uniform(-.12, .12)) / c); P = arc(H, (t, .992), (t, .55), curve(-.012, .008, .010 + (1 - g) * .010, .008 + (1 - g) * .012), sway=.02, n=10); lock(H, hang(H, P, end(t) + r.uniform(-.014, .008), **hk), .212 * f * lerp(1, g, .6), .015, curve(.62, .85, 1.0, 1.0, 1.0, .94), tone=(.97, 1.02, .99, 1.03, .96)[i % 5], n=10 if H.q < 2 else 8, stand=.45, point=False, v=(.06, .74))
     if H.q < 3:
         for sd in (1, -1):      # between fringe and side: closes the temple
-            for a, d in ((.0, .0), (-.10, .012))[::1 if H.q < 2 else 2]: sweep(H, [(sd * (.52 + a), .985, .055), (sd * (.80 + a), .90, .072 + d), (sd * (.92 + a), .76, .064 + d), (sd * (.97 + a * .6), .63, .054 + d), (sd * (.99 + a * .4), .54, .048 + d)], .150 * f, end(0), 1.0, w, n=9, hk=hk, point=False, v=(.06, .74), h=.018)
+            for a, d in ((.0, .0), (-.10, .012))[::1 if H.q < 2 else 2]: sweep(H, [(sd * (.52 + a), .985, .055), (sd * (.80 + a), .90, .072 + d), (sd * (.92 + a), .76, .060 + d * .7), (sd * (.97 + a * .6), .63, .046 + d * .5), (sd * (.99 + a * .4), .54, .036 + d * .4)], .150 * f, end(0), 1.0, w, n=9, hk=dict(hk, bulge=.016, tuck=.122, gap=.026, close=.92), point=False, v=(.06, .74), h=.018)
     c = cnt(H, 12, (1, .60, .40, .18))
     for i in range(c): s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * 1.00, .972), lambda u, k: V3(s * .25, -.4 - .7 * k, 1.0 - .9 * k), .52, curve(.050, .072, .070, .054, .042, .036), 13, skin=True), .610 + r.uniform(-.012, .008)), .145 * f * (VARY[(i * 5) % 6] if H.q < 2 else 1), .020, curve(.40, .75, .98, 1.0, .97, .80), tone=(1.02, .97, 1.0)[i % 3], n=9 if H.q < 2 else 7, stand=.5, point=False, v=(.06, .80))
 
