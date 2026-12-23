@@ -1,0 +1,8 @@
+{
+ "id": "1798008996",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "room:garten",
+  "waschbecken"
+ ]
+}
