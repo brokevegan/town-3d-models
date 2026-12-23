@@ -180,6 +180,9 @@ def shoe(*names):
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q: m = orient(slim(seen(m), b))
+                if q > 1:
+                    for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
+                        if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
                 under(B, q, m)
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
