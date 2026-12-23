@@ -39,7 +39,7 @@ def shirt(B, q):
     """Example garment: a button-up shirt with collar, placket, cuffs, a pocket and a curved hem."""
     T = [3.00, 3.11, 3.25, 3.42, 3.62, 3.85, 4.08, 4.30, 4.52, 4.72] if q < 2 else [3.02, 3.32, 3.68, 4.08, 4.30, 4.52, 4.72] if q < 3 else [3.03, 3.62, 4.30, 4.52, 4.72]
     A = [.05, .20, .42, .66, .86, 1.02, 1.12, 1.24, 1.44, 1.66, 1.84, 1.93] if q < 2 else [.05, .5, 1.02, 1.3, 1.9] if q < 3 else [.05, 1.0, 1.9]
-    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.070, .050, smooth(3.00, 3.45, y)) if y < 3.7 else lerp(.050, .022, smooth(3.7, 4.5, y)), aoff=lambda d: lerp(.012, .034, smooth(.2, 1.1, d)) if d < 1.86 else .028, neckoff=lambda y: .024, slot="top", drape=.5)
+    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.080, .056, smooth(3.00, 3.45, y)) if y < 3.7 else lerp(.050, .022, smooth(3.7, 4.5, y)), aoff=lambda d: lerp(.012, .034, smooth(.2, 1.1, d)) if d < 1.86 else .028, neckoff=lambda y: .024, slot="top", drape=.5)
     m.map(lambda p: V3(p[0], p[1] - .055 * smooth(.42, .05, abs(p[0])) * smooth(3.18, 3.00, dn(p[1])), p[2]) if dn(p[1]) < 3.18 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .018 if q < 2 else .026)
@@ -69,7 +69,7 @@ def jeans(B, q):
     m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .098, smooth(1.9, .4, y)), slot="bottom", drape=0, crotch=2.84)
     if q == 0: m = m.subdiv(); m.even_weights(1)
     m.map(lambda p: p + V3(0, .100 * smooth(-.06, .20, p[2]) * smooth(.62, .26, p[1]), .012 * smooth(.6, .3, p[1])))      # the hem lies on the shoe: higher in front, lower at the heel
-    B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.26 and a[2] == "torso" else a[2]))
+    B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.15 and a[2] == "torso" else a[2]))
     if q < 2: m.hem(.016, .05)
     if q == 0:
         for s in (1, -1):

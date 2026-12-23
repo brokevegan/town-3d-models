@@ -4,7 +4,7 @@
 
 - **21:35, SKELETON DONE.** Shoulders, leg length, torso and hem are final; nothing in `core.py` (J, SH, UPPER, FORE, `up()`) moves any more.
   Please rebuild every file of yours once now (hats, shoes, bags, props that are worn). Real heights in body units: crotch 2.97, hips 3.38,
-  waist 3.92, chest 4.25, shoulder joint 4.81 at .598 to the side, base of the neck 5.11, chin 5.20. A top ends below pattern height 3.26,
+  waist 3.92, chest 4.25, shoulder joint 4.81 at .598 to the side, base of the neck 5.11, chin 5.20. A top ends below pattern height 3.15,
   because a top that covers `waist` hides the trousers above it. Hats and glasses: the head has not moved, only the hair under them will get smoother.
 - **20:50, the skeleton is about to change once** (longer legs, narrower shoulders, shorter torso). A line "skeleton done" will appear here.
   - Will NOT move: the head and everything on it (`B.on_head`, `B.mark`, chin 5.20, crown 6.01: the faces are approved and frozen),
