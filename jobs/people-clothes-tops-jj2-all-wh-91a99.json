@@ -1,0 +1,15 @@
+{
+ "id": "1798044778",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "jj2",
+  "all",
+  "who=heavy,child",
+  "turn=25,200",
+  "q=1",
+  "near=torso",
+  "size=.8",
+  "hair=0",
+  "with=bottom:chinos+jacket:cardigan"
+ ]
+}
