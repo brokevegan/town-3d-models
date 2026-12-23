@@ -1,0 +1,10 @@
+{
+ "id": "1798013424",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "c2",
+  "turtle,sweater,cable,hoodie,shirt,shirt_rolled,shirt_open,mandarin,blouse",
+  "who=woman,man",
+  "turn=25,180"
+ ]
+}
