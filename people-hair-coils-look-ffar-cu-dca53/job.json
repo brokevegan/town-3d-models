@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-ffar-cu-dca53",
+ "id": "1798046330",
+ "exit": 0,
+ "seconds": 90,
+ "files": [
+  "design/blender/people/out/coils-ffar.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
