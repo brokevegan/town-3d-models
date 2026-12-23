@@ -42,7 +42,7 @@ def shirt(B, q):
     m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.080, .056, smooth(3.00, 3.45, y)) if y < 3.7 else lerp(.050, .022, smooth(3.7, 4.5, y)), aoff=lambda d: lerp(.012, .034, smooth(.2, 1.1, d)) if d < 1.86 else .028, neckoff=lambda y: .024, slot="top", drape=.5)
     m.map(lambda p: V3(p[0], p[1] - .055 * smooth(.42, .05, abs(p[0])) * smooth(3.18, 3.00, dn(p[1])), p[2]) if dn(p[1]) < 3.18 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
-    m.relax(4, .5, lambda p: .10 < abs(p[0]) < .95 and 4.15 < dn(p[1]) < 5.1)      # no pinch where the neck, the shoulder and the armpit meet
+    m.relax(4, .5, lambda p: abs(p[0]) < .95 and 4.15 < dn(p[1]) < (5.1 if abs(p[0]) > .10 else 4.7))      # no pinch where the neck, the shoulder and the armpit meet
     B.lift(m, .018 if q < 2 else .026)
     if q < 2: m.hem(.016, .06, keep=lambda p: dn(p[1]) > 4.8)
     opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"] + ["collar"] * (q < 2), covers=["waist"]))
@@ -53,7 +53,7 @@ def shirt(B, q):
         return m, opt
     # collar: a stand round the neck and two leaves folded over it
     n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
-    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
+    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): side = lambda a: gauss(fr(a) - 1.55, .55) * smooth(.05, .07, off); P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k + .034 * side(a) * k, off + .012 * k - .020 * side(a)) for a in A_]      # over the shoulders the leaves lie close; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
     ys = np.linspace(B.neck(0, .0)[1], up(3.03) - .040, 14 if q == 0 else 9); P, N = zip(*[on_front(B, m, y, 0, .002 if q == 0 else .010) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)
