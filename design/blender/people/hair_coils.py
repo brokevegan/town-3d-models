@@ -263,6 +263,19 @@ def ropes_far(H, q, end):
     """A cap for the front and over it a curtain in folds from the crown to the ends."""
     z = q - 2; H.q = 1; H.shell(hairline(), lambda t, ph: (.040, .070)[z], n=(0, (8, 5)[z]), kind="straight", tone=1.0, reg=""); m = len(H.m.v); H.veil(end, (.055, .075)[z], n=(0, (20, 10)[z]), K=(0, (5, 4)[z]), front=FARSIDES, fold=(.034, .040)[z], reg="", tone=1.0, top=.93, close=.55, over=(.036, .050)[z]); H.q = q; H.smooth_normals(.45); plain(H); H.noao = False; H.ao = .05; nk = (5, 4)[z] + 1
     dark = {tuple(np.round(p, 3)): .55 * ((i // nk + 1) % 2) * min(1, .4 + i % nk) for i, p in enumerate(H.m.v[m:])}; top = {tuple(np.round(p, 3)): .30 * (i % 2) for i, p in enumerate(H.m.v[:m])}; dark.update({k: v for k, v in top.items() if k not in dark}); H.deep = lambda p: min(((round(float(np.abs(np.array(k) - p).sum()), 4), v) for k, v in dark.items()))[1]
+SIDES = table([(-.7, .95), (-.15, 1.05), (.12, 1.14), (.30, 1.14), (.46, 1.05), (.7, .98)])      # how far forward hanging hair comes beside the face
+def hanging(H, c, w, end, lifts=((.022, 0), (.050, .5)), part=.0, front=4, back=.8, y=(.66, .50), wild=.06):
+    """The lines of ropes and plaits that hang to both sides of a parting (x = part): -> (points, half width, layer, place from front 0 to back 1).
+    The first `front` ones on each side start on the hairline, the one at the temple falls furthest forward: no bare edge at the forehead."""
+    r = H.r; ln = hairline(); f = front / c
+    for sd in (1, -1):
+        for lay_, (lift, off) in enumerate(lifts):
+            for i in range(c):
+                k = min(1, (i + off) / (c - .5)); g = max(0, (k - f) / (1 - f)); t1 = sd * (lerp(1.02, 1.34, k / f) if k < f else lerp(1.34, 3.10, g ** .92)); y1 = lerp(*y, smooth(0, .25, k))
+                if k < f: t0 = lerp(.86, .13, k / f); root = (sd * t0 + part * 1.5 * (k / f), ln(t0) + .024 + .03 * lay_)
+                else: root = H.parting(part + sd * (.022 if not lay_ else .050) * (1 if k < back else .5), lerp(.27, -.27, g ** .95))
+                P = H.over(root, (t1, y1), lift, start=-.006, rise=.12, sway=sd * .05 * (1 - k)); yield H.drop(P, end(abs(t1)) + R_(r, -wild, wild), .036 + lift * .7, close=.5, curl=-.01), w * R_(r, .90, 1.10), lay_, k
+length = lambda P: float(sum(np.linalg.norm(b - a) for a, b in zip(P, P[1:])))
 BRAID_END, LOC_END, LOCS_END = (lambda t: lerp(-.50, -.88, smooth(1.0, 2.6, abs(t)))), (lambda t: lerp(-.44, -.92, smooth(1.0, 2.6, abs(t)))), (lambda t: lerp(.10, -.06, smooth(1.2, 2.4, abs(t))))
 @coils("boxbraids", far=lambda H, q, id: (H.meta.update(noears=1), ropes_far(H, q, BRAID_END)))
 def boxbraids(H, q, id):
