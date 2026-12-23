@@ -1,9 +1,10 @@
 {
  "name": "people-props-all-measure-f8ffe",
- "id": "1797993899",
- "exit": -6,
- "seconds": 45,
+ "id": "1797994036",
+ "exit": 0,
+ "seconds": 39,
  "files": [
+  "design/blender/people/out/props-hand.jpg",
   "design/blender/people/out/base.cache"
  ]
 }
