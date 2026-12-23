@@ -1,0 +1,13 @@
+{
+ "name": "people-clips-moves-look-greet-c30b2",
+ "id": "1798046123",
+ "exit": 0,
+ "seconds": 273,
+ "files": [
+  "design/blender/people/out/moves-z-sit-turn.jpg",
+  "design/blender/people/out/moves-z-emotes.jpg",
+  "design/blender/people/out/moves-z-greet-1.jpg",
+  "design/blender/people/out/moves-z-greet-2.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
