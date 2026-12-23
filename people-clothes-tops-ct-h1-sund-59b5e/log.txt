@@ -1,0 +1,13 @@
+00:53.134  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:58.762  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:13.348  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:sundress triangles 2438
+01:29.467  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:35.057  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:49.955  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:tank triangles 1853
+picture (1056, 1824, 4)
+time 104.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
