@@ -1,0 +1,13 @@
+{
+ "id": "1798026871",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "cs3",
+  "shoes:sneakers,shoes:hightops,shoes:boots,shoes:ankleboots,shoes:wellies,shoes:hiking",
+  "near=legs",
+  "zoom=.62",
+  "who=woman@35/90/180,heavy@20",
+  "px=.8"
+ ]
+}

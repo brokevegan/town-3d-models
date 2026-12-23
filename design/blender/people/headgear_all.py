@@ -809,7 +809,8 @@ def look(B, name, want, opt):
 if __name__ == "__main__":
     import base, time
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
-    if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+    if a[0] == "look":      # several sheets in one job: look NAME parts options / NAME parts options …
+        for g in " ".join(a[1:]).split(" / "): g = g.split(); look(B, *(lambda r: (r[0], r[1].split(",")))([x for x in g if "=" not in x]), dict(x.split("=", 1) for x in g if "=" in x))
     if a[0] == "seat": import headgear_all as me; [me.PARTS[n](B, 1) for n in me.PARTS if n.startswith("hat:")]; me.seat(B)
     if a[0] == "through": through(B, rest)
     if a[0] == "check": check(B, rest[0].split(","))
