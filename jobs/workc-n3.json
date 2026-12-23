@@ -1,9 +1,9 @@
 {
- "id": "1798046882",
+ "id": "1798047146",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "check",
-  "sweep,eat,feed,harvest,stir,phone,read,write,saw,serve,drink,pet,pick_up,give,take",
+  "read,write,give,fish,phone,feed,harvest",
   "who=woman,man,kid,heavy,old",
   "n=20"
  ]
