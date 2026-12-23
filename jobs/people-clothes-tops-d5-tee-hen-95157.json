@@ -1,0 +1,14 @@
+{
+ "id": "1798015654",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "d5",
+  "tee,henley,scoop,polo,ruffle,peter,wrap,dress,sundress",
+  "who=slim,child",
+  "turn=20,150",
+  "near=dress",
+  "zoom=.75",
+  "lift=.09",
+  "size=1.05"
+ ]
+}
