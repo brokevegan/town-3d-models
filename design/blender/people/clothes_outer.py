@@ -616,7 +616,7 @@ def smock(B, q):
         for g in (1, -1): s.patch(g * .72, 2.86, .38, .36, h=.018, n=n4(q, (4, 3), (2, 1)), shape=soft, h2=lambda a_, b: .014 + .024 * (1 - a_ * a_) * (b > .3), tone=1.03)
     if q < 3:
         for t, y, r, c, sd in ((.30, 3.62, .070, "red", 1), (-.42, 3.95, .052, "blue", 2), (.10, 3.20, .046, "yellow", 3), (.86, 2.90, .050, "yellow", 4), (-.62, 2.80, .062, "red", 5), (-.22, 2.62, .045, "green", 6), (.50, 4.10, .034, "green", 7), (-.10, 3.70, .028, "yellow", 8))[:n4(q, 8, 5, 3)]:
-            k = n4(q, 13, 7, 5); r *= n4(q, 1.05, 1.1, 1.4); h_ = n4(q, .017, .024, .034); lay = lambda x, z, h: s.on(t + x / .55, dn(up(y) + z), h)[0]; rad = lambda a: r * (1 + .17 * math.sin(2 * a + sd) + .12 * math.sin(5 * a + 2.1 * sd)); I = s.m.ring([lay(math.cos(a) * rad(a), math.sin(a) * rad(a), h_) for a in [TAU * i / k for i in range(k)]], s.w(lay(0, 0, 0))); c0 = s.m.vert(lay(0, 0, h_), s.m.w[I[0]]); [s.m.face((I[i], I[(i + 1) % k], c0), slot=c, reg="torso") for i in range(k)]
+            k = n4(q, 13, 7, 5); r *= n4(q, 1.05, 1.1, 1.4); h_ = n4(q, .017, .024, .034); lay = lambda x, z, h: s.on(t + x / .55, dn(up(y) + z), h)[0]; rad = lambda a: r * (1 + .17 * math.sin(2 * a + sd) + .12 * math.sin(5 * a + 2.1 * sd)); I = s.m.ring([lay(math.cos(a) * rad(a), math.sin(a) * rad(a), h_) for a in [TAU * i / k for i in range(k)]], s.w(lay(0, 0, 0))); c0 = s.m.vert(lay(0, 0, h_ + .010), s.m.w[I[0]]); [s.m.face((I[i], I[(i + 1) % k], c0), slot=c, reg="torso") for i in range(k)]
     return s.m, opts(q=q, uv=cuv(turn=False, start=4.26), sheet=jsheet(), mats={"jacket": ["canvas", .88], "red": ["plain", .42], "blue": ["plain", .42], "yellow": ["plain", .42], "green": ["plain", .42]})
 
 @part("jacket:hivis")
@@ -786,7 +786,7 @@ def tie(B, q):
 
 def necklace_path(s, y, side=.20, off=OVER, top=.030, t0=1.35, away=.105):
     """A cord from the nape over the shoulders to a point in front at pattern height y: (half of it, from behind to the front)."""
-    e = MORE[s.q]; N_ = s.B.neck; return [N_(pi, top, away - .010 + e), N_(2.35, top, away + e), N_(t0, top - .035, away + .010 + e), s.front(side + .035, up(4.70), off - .012), s.front(side * .82, up(4.45), off), s.front(side * .45, lerp(up(4.45), up(y), .52), off), s.front(.012, up(y), off)]
+    e = MORE[s.q] + .034 * (s.q == 2); N_ = s.B.neck; return [N_(pi, top, away - .010 + e), N_(2.35, top, away + e), N_(t0, top - .035, away + .010 + e), s.front(side + .035, up(4.70), off - .012), s.front(side * .82, up(4.45), off), s.front(side * .45, lerp(up(4.45), up(y), .52), off), s.front(.012, up(y), off)]
 
 @part("neck:lanyard")
 def lanyard(B, q):
@@ -843,16 +843,16 @@ def headphones(B, q):
 def shawl(B, q):
     """A large shawl round the shoulders: point down the back, ends laid over each other in front and held by a brooch, fringes all round."""
     if q == 3: return None
-    s = Neck(B, q); n, r = [(24, 8), (14, 4), (10, 2)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2); A_ = B.arm(.60, e - .02)
-    def over_arm(t): c = math.cos(t) / .5; f = max(-1.2, min(1.2, c)) * 66 / 45 % 8; i = int(f); return lerp(A_[i], A_[(i + 1) % 8], f - i) * V3(1 if math.sin(t) > 0 else -1, 1, 1)
+    s = Neck(B, q); n, r = [(24, 8), (14, 4), (12, 3)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2); A_ = B.arm(.60, e)
+    def over_arm(t): c = math.cos(t) / .5; f = max(-1.2, min(1.2, c)) * 48 / 45 % 8; i = int(f); return lerp(A_[i], A_[(i + 1) % 8], f - i) * V3(1 if math.sin(t) > 0 else -1, 1, 1)
     for j in range(r + 1):
         v = j / r; v += .055 * math.sin(TAU * v) * (q == 0); row = []
         for i in range(n):
-            t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(1.9, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, math.cos(t) * R_[2] - .03), over_arm(t), smooth(.62, .90, wx)); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
+            t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(2.0, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, math.cos(t) * R_[2] - .03), over_arm(t), smooth(.52, .99, wx)); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
     sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax((5, 3, 3)[q], .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.80))({key3(sm.v[i]) for i in R[-1]} if q < 2 else set())); B.lift(sm, e - .02, REG); (sm.relax(5, .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.76) and abs(p[0]) > .36)({key3(sm.v[i]) for i in R[-1]})), B.lift(sm, e - .036, REG)) if q < 2 else None
     for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.074, .108, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0))
-    for _ in range(4 if q else 0): # large triangles: their middles have to clear the shoulders too
+    for _ in range(4 if q else 3): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
             for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]:
                 c = np.mean([sm.v[i] for i in K], axis=0); _, nn, d, _ = B.near(c, REG)
