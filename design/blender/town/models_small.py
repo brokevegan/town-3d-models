@@ -154,7 +154,7 @@ def fleck(k, p, n, size, pic, roll, c, ao, color, wind=(.1, .4), tilt=.45, wd=1.
     P = lambda u, v: add(p, add(mul(X, u * w), add(mul(d, size * (v - .5)), mul(Z, -bend * size * ((v - .4) ** 2 * 2 + .35 * u * u)))))
     for i in range(segs):
         a, b = i / segs, (i + 1) / segs; q = [(-1, a), (1, a), (1, b), (-1, b)]; V = [P(*e) for e in q]; k.poly(V, [(cl[0][0] if u < 0 else cl[1][0], cl[0][1] + (cl[3][1] - cl[0][1]) * v) for u, v in q], color, "leaf", [add(norm(sub(e, c)), add(mul(n, .5), (0, .15, 0))) for e in V], ao=[ao[0] + (ao[1] - ao[0]) * v for _, v in q], wind=[wind[0] + (wind[1] - wind[0]) * v for _, v in q])
-def cushions(k, lobes, pics, size, mid, tone=(.82, 1.10), color="leaf", count=24, seed=1, low=-.55, wind=.5, loose=.18, wd=1.0, floor=0, segs=1, grow=(1, 1.5, 2.3), keep=(1, .42, .15)):
+def cushions(k, lobes, pics, size, mid, tone=(.82, 1.10), color="leaf", count=24, seed=1, low=-.55, wind=.5, loose=.18, wd=1.0, floor=0, segs=1, grow=(1, 1.5, 2.6), keep=(1, .42, .10)):
     """Foliage in cushions: each lobe (x, y, z, r) carries its own coat of twigs, so that the bush has lumps, light and gaps. loose: how
     many twigs stick out of the coat."""
     r = random.Random(seed); hi = max(l[1] + l[3] for l in lobes); R0 = sum(l[3] ** 2 for l in lobes); far = max(math.dist(l[:3], mid) + l[3] for l in lobes)
@@ -590,12 +590,12 @@ def beerenstrauch(k):
     def berries(lo, hi, cols, s):
         for i in range(lo, hi):
             r = random.Random(i * 7 + 1); l = L[i % len(L)]; a = i * 2.39996 + .8; t = r.uniform(-.30, .75); e = math.sqrt(1 - t * t); o = l[3] * 1.02; c = (l[0] + math.sin(a) * e * o, l[1] + t * o, l[2] + math.cos(a) * e * o)
-            for q in range(3 if k.near else 1): k.ball(s * r.uniform(.85, 1.1), cols[(i + q) % len(cols)], c[0] + s * 1.5 * math.sin(q * 2.1 + i) * (k.near), c[1] - s * .9 * q, c[2] + s * 1.5 * math.cos(q * 2.1 + i) * (k.near), seg=5, surf="plaster", keep=k.near or i % 3 == 0)
+            for q in range(2 if k.near else 1): k.ball(s * r.uniform(.9, 1.15), cols[(i + q) % len(cols)], c[0] + s * 1.5 * math.sin(q * 2.1 + i) * (k.near), c[1] - s * .9 * q, c[2] + s * 1.5 * math.cos(q * 2.1 + i) * (k.near), seg=5, surf="plaster", keep=k.near or i % 3 == 0)
     if not k.far:
         with k.level(1, 1): berries(0, 9, ("#8FA05C", "#A98A78"), .0105)
-        with k.level(2): berries(0, 12, ("#343C5E", "#414A70", "#2C3250"), .0135)
+        with k.level(2): berries(0, 11, ("#343C5E", "#414A70", "#2C3250"), .0135)
         with k.level(3):
-            berries(12, 27, ("#343C5E", "#414A70", "#2C3250"), .0135); basket(k, .32, .30, .068, .060, .5); [k.ball(.0135, ("#343C5E", "#414A70")[i % 2], .32 + math.sin(i * 2.4) * .0145 * i ** .55, .046 + .007 * (i < 4), .30 + math.cos(i * 2.4) * .0145 * i ** .55, seg=5, surf="plaster") for i in range(11 if k.near else 0)]; k.disc(.056, "#2C3250", .32, .042, .30, 8, surf="plaster")
+            berries(11, 23, ("#343C5E", "#414A70", "#2C3250"), .0135); basket(k, .32, .30, .068, .060, .5); [k.ball(.0135, ("#343C5E", "#414A70")[i % 2], .32 + math.sin(i * 2.4) * .0145 * i ** .55, .046 + .007 * (i < 4), .30 + math.cos(i * 2.4) * .0145 * i ** .55, seg=5, surf="plaster") for i in range(11 if k.near else 0)]; k.disc(.056, "#2C3250", .32, .042, .30, 8, surf="plaster")
     for i, (x, z) in enumerate(((-.30, .30), (.34, -.24), (-.34, -.20))[:3 if k.near else 1 if k.lod else 0]): r = random.Random(i); tuft3(k, "fern", x, .004, z, .20, .13, r, 2, (.95, 1.15), "#FFFFFF", .45)
     k.tufts([(.10, .33), (-.16, -.33)], h=.08)
 def cep(k, x, z, s, y=0, tilt=0, seed=0):
@@ -664,9 +664,9 @@ def brunnen(k):
     with k.having(moss=1.7, dirt=1.2):
         prism(k, [(.495, -.02), (.495, .030), (.480, .040)], 8, "#E6DFD2", cap=True)
         prism(k, [(.425, .038), (.418, .060), (.400, .075), (.400, .178), (.424, .192), (.440, .205), (.440, .238), (.430, .247), (.368, .247), (.360, .238), (.360, .150)] if not k.far else [(.420, .038), (.405, .19), (.440, .205), (.440, .247), (.360, .247), (.360, .19)], 8, ST, cap=False, wear=.35)
-    with k.having(finish="glass", dirt=0, moss=0): k.disc(.372, "#A9C8C4", 0, .205, 0, 8, pic="water", exact=True)
+    with k.having(finish="glass", dirt=0, moss=0): k.disc(.372, "#9C9A88", 0, .205, 0, 8, pic="water", exact=True)
     with k.having(moss=.8, dirt=.8):
-        prism(k, [(.110, .15), (.110, .262), (.092, .282), (.076, .292)], 8, ST, cap=False, wear=.3); k.lathe([(.066, .285), (.060, .33), (.058, .42), (.062, .485), (.070, .50), (.070, .512), (.084, .528), (.092, .548), (.092, .560), (.064, .574), (.040, .582), (.036, .592)], ST, 14, surf="plaster", cap=True, keep=True, rough=.02)
+        prism(k, [(.110, .15), (.110, .262), (.092, .282), (.076, .292)], 8, ST, cap=False, wear=.3); k.lathe([(.066, .285), (.060, .33), (.058, .42), (.062, .485), (.070, .50), (.070, .512), (.084, .528), (.092, .548), (.092, .560), (.064, .574), (.040, .582), (.036, .592)], "#B3A182", 14, surf="plaster", cap=True, keep=True, rough=.02)
     for i in range(4):       # rosette, spout, a thin arc of water
         a = i * math.pi / 2; c, q = math.sin(a), math.cos(a)
         with k.at(0, 0, 0, ry=a):
@@ -701,10 +701,10 @@ def shield(k, x, y, z, s, name, crop, edge):
 def wreath(k, y, R, n, seed, ribbons=6, ln=.34):
     """A fir wreath that hangs level round the pole on ribbons, with more ribbons below it."""
     r = random.Random(seed); m = (n, n // 2, 6)[k.lod]; pt = lambda a: (math.sin(a) * R, y + .012 * math.sin(a * 2 + seed), math.cos(a) * R)
-    if not k.far: k.tube([pt(6.2832 * i / 14) for i in range(15)], .030, "#3E5638", 5, "bark", closed=True, keep=True)
+    if not k.far: k.tube([pt(6.2832 * i / 14) for i in range(15)], .017, "#55703F", 5, "bark", closed=True, keep=True)
     for i in range(m):
         a = 6.2832 * i / m
-        for q in range(2 if k.near else 1): p = pt(a + .2 * q); b = a + math.pi / 2 + .25; d = (math.sin(b) + math.sin(a) * (.35 if q else -.1), (.28, -.45)[q], math.cos(b) + math.cos(a) * (.35 if q else -.1)); k.spray(p, d, .235 * (1, 1.3, 1.9)[k.lod], "fir", r.uniform(-.6, .6) + (1.57 if q else 0), .2, .60, (p[0] * .8, y - .06, p[2] * .8), (.60, 1), tint("#FFFFFF", r.uniform(.85, 1.15)), (0, .2), 1)
+        for q in range(2 if k.near else 1): p = pt(a + .2 * q); b = a + math.pi / 2 + .25; d = (math.sin(b) + math.sin(a) * (.35 if q else -.1), (.42, -.55)[q], math.cos(b) + math.cos(a) * (.35 if q else -.1)); k.spray(p, d, .235 * (1, 1.3, 1.9)[k.lod], "fir", r.uniform(-.6, .6) + (1.57 if q else 0), .2, .60, (p[0] * .8, y - .06, p[2] * .8), (.60, 1), tint("#FFFFFF", r.uniform(.85, 1.15)), (0, .2), 1)
     if k.far: return
     S = LAYERS["painted"]["size"]; cols = ("#3F6DA8", "#E6E1D4", "#B8463A", "#D3A640")
     for i in range(4): a = i * math.pi / 2 + .4; k.tube([(math.sin(a) * .036, y + R * 1.05, math.cos(a) * .036), pt(a)], .0045, cols[i % 2], 4, "painted")
@@ -728,7 +728,7 @@ def maibaum(k):
         k.bar((-w, y, 0), (w, y, 0), .030, .034, "#7C6448", "timber", (0, 1, 0), .006, .002, .3, keep=True, caps="flat")
         for sx, nm in ((-1, a), (1, b)): shield(k, sx * (w - .115), y - .055, 0, .205, nm, E_[nm], {"friseur": "#C9A65A", "gasthaus": "#C9A65A", "schule": "#E3DCC8"}.get(nm, "#7A4A2C"))
         if k.near: [k.ball(.020, "#4672A6", sx * (w + .012), y, 0, seg=7) for sx in (-1, 1)]
-    wreath(k, 1.50, .20, 15, 3, 6, .30); wreath(k, 3.42, .27, 19, 5, 8, .38)
+    wreath(k, 1.50, .20, 19, 3, 6, .30); wreath(k, 3.42, .27, 24, 5, 8, .38)
     tiers = ((3.70, .30, 7), (3.84, .25, 6), (3.98, .20, 6), (4.12, .145, 5), (4.24, .10, 4)) if k.near else ((3.72, .32, 5), (3.95, .24, 4), (4.16, .15, 3)) if k.lod == 1 else ((3.75, .34, 4), (4.05, .24, 3))
     if not k.far: k.tube([(0, H - .20, 0), (0, 4.34, 0)], [.022, .006], "#6B563F", 5, "bark", keep=True)
     for t, (y, ln, n) in enumerate(tiers): [k.spray((0, y + .02 * (i % 2), 0), (math.sin(a), .30 + .12 * t, math.cos(a)), ln * r.uniform(.9, 1.12), "fir", .15, -.30, .85, (0, y - .25, 0), (.50, 1), tint("#FFFFFF", r.uniform(.85, 1.15)), (.1, .4), 1) for i in range(n) for a in (6.2832 * (i + .5 * (t % 2)) / n + r.uniform(-.15, .15),)]
@@ -764,15 +764,15 @@ def schild(k):
 @asset("wegweiser", 1, 1, "small", seed=84, kind="prop")
 def wegweiser(k):
     """A finger post: four arms with places of the town."""
-    k.wob = .003; k.block(-.05, .05, -.05, .05); prism(k, [(.036, -.02), (.034, 1.06)], 8, "#8D7657", "timber", cap=not k.far); r = random.Random(1)
+    k.wob = .003; k.block(-.05, .05, -.05, .05); k.bar((0, -.03, 0), (0, 1.06, 0), .060, .060, "#8D7657", "timber", (0, 0, 1), .014, .004, .3, caps="flat", keep=True); r = random.Random(1)
     if not k.far: k.lathe([(.046, 1.055), (.046, 1.070), (.018, 1.115), (.012, 1.122)], ZINC, 8, cap=False, smooth=False); k.ball(.018, GOLD, 0, 1.135, 0, seg=8); k.lathe([(.090, -.01), (.084, .055), (.060, .075), (.034, .080)], "#FFFFFF", 8, surf="ashlar", cap=False, smooth=False, rough=.05)
     arms = (("rathaus", (.16, .19, .84, .81), .335, .95, .10, "#E9DAB4"), ("bahnhof", (.19, .20, .81, .80), .325, .835, 2.55, "#3D66A0"), ("markt", (.075, .20, .925, .80), .440, .725, -.55, "#E9DAB4"), ("muehle", (.20, .18, .80, .82), .275, .615, 3.60, "#E9DAB4"))
     for nm, c, w, y, ry, col in arms:
-        h, t, x0 = .086, .012, .026
+        h, t, x0 = .086, .012, .028; w += .028
         with k.at(0, y, 0, ry=ry, rz=r.uniform(-.025, .025)):
             O = [(x0, -h / 2), (x0 + w + .012, -h / 2), (x0 + w + .062, 0), (x0 + w + .012, h / 2), (x0, h / 2)]
             for sg in (1, -1):
-                k.poly([(x, yy, sg * t / 2) for x, yy in O], [(x, yy) for x, yy in O], col, "painted", (0, 0, sg)); q = [(x0 + .006, -h * .43), (x0 + w + .004, -h * .43), (x0 + w + .004, h * .43), (x0 + .006, h * .43)]; q = q if sg > 0 else [q[1], q[0], q[3], q[2]]; k.poly([(x, yy, sg * (t / 2 + .003)) for x, yy in q], k.cell("sign:" + nm, *c), "#FFFFFF", "art", (0, 0, sg))
+                k.poly([(x, yy, sg * t / 2) for x, yy in O], [(x, yy) for x, yy in O], col, "painted", (0, 0, sg)); q = [(x0 + .034, -h * .43), (x0 + w + .004, -h * .43), (x0 + w + .012, h * .43), (x0 + .034, h * .43)]; q = q if sg > 0 else [q[1], q[0], q[3], q[2]]; k.poly([(x, yy, sg * (t / 2 + .003)) for x, yy in q], k.cell("sign:" + nm, *c), "#FFFFFF", "art", (0, 0, sg))
             if not k.far:
                 for (a, b), (c_, d) in zip(O, O[1:] + O[:1]): k.poly([(a, b, t / 2), (a, b, -t / 2), (c_, d, -t / 2), (c_, d, t / 2)], [(0, 0), (.02, 0), (.02, .3), (0, .3)], "#6B4A33", "timber", norm((d - b, a - c_, 0)))
                 [k.box(.012, .024, t + .010, IRON, x0 + .016, dy - .012, 0, b=0) for dy in (-.022, .022)] if k.near else None
@@ -818,7 +818,7 @@ def bruecke(k):
     """A wooden footbridge, 2.4 long and .78 wide, with the game's own curve of the deck: y = .1 + .16 cos(pi x / 2.4)."""
     k.wob = .004; S_ = 2.4; Y = lambda x: .1 + .16 * math.cos(math.pi * max(-S_ / 2, min(S_ / 2, x)) / S_); r = random.Random(7); n = (19, 12, 6)[k.lod]; g = S_ / n
     for i in range(n):       # every plank a little different
-        x = -S_ / 2 + g * (i + .5); a = math.atan2(Y(x + .05) - Y(x - .05), .1); e = r.uniform(-.012, .012); up = (-math.sin(a), math.cos(a), 0); c = (x, Y(x) - .016, 0); k.bar(add(c, (0, r.uniform(-.002, .002), -.395 + e)), add(c, (0, r.uniform(-.002, .002), .395 + e)), g * (.90 if k.near else .97), .030, ("#9A8263", "#8C7557", "#A48D6E", "#93795A")[int(r.random() * 4)], "timber", up, .006, .003, .26, keep=True, caps="flat", hide="" if k.near else "-z")
+        x = -S_ / 2 + g * (i + .5); a = math.atan2(Y(x + .05) - Y(x - .05), .1); e = r.uniform(-.012, .012); up = (-math.sin(a), math.cos(a), 0); c = (x, Y(x) - .016, 0); k.bar(add(c, (0, r.uniform(-.002, .002), -.395 + e)), add(c, (0, r.uniform(-.002, .002), .395 + e)), g * (.90 if k.near else .97), .030, ("#9A8263", "#8C7557", "#A48D6E", "#93795A")[int(r.random() * 4)], "timber", up, .006, .003, .42, keep=True, caps="flat", hide="" if k.near else "-z")
     m = (8, 5, 3)[k.lod]; X = [-S_ / 2 + S_ * i / m for i in range(m + 1)]
     for sz in (-1, 1):
         for a, b in zip(X, X[1:]): k.bar((a, Y(a) - .075, sz * .335), (b, Y(b) - .075, sz * .335), .060, .090, "#7C664B", "timber", (0, 1, 0), .008, .002, .4, keep=True, caps=False)
