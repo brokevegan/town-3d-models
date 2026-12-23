@@ -33,7 +33,7 @@ written kB 77 168
   mouth  moustache:pencil      line hidden   0 % (smile)   lower lip hidden   0 % (smile)
   mouth  moustache:horseshoe   line hidden  15 % (sad)   lower lip hidden  18 % (smile)
   mouth  moustache:soft        line hidden   0 % (smile)   lower lip hidden   0 % (smile)
-time 30.7
+time 41.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
