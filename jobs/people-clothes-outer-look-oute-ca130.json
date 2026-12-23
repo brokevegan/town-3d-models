@@ -1,0 +1,15 @@
+{
+ "id": "1798020316",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-o2",
+  "top:hoodie+jacket:denim,top:hoodie+jacket:coat,top:cable+jacket:blazer,top:cable+jacket:leather,top:turtle+jacket:waistcoat,top:dress+jacket:cardigan,top:dress+jacket:coat,top:tunic+jacket:leather,top:wrap+jacket:bomber,top:blouse+jacket:robe",
+  "near=body",
+  "px=.55",
+  "q=0",
+  "who=woman,heavy",
+  "turn=30,160",
+  "spp=8"
+ ]
+}
