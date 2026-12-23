@@ -77,7 +77,7 @@ def holds(B, V, at):
         B.bind = bind
     B.hold_ = {key(p): at[i] for i, p in enumerate(V) if i in at}
 
-BODIES = (({}, None), (dict(fem=1), "oval"), (dict(masc=1), "square"), (dict(masc=1, heavy=.9), "jowl"), (dict(kid=1, masc=.1), "round"), (dict(fem=1, elder=1), "thin"), (dict(masc=1, slim=.5), "diamond"), (dict(fem=1), "long"))
+BODIES = (({}, None), (dict(fem=1), "oval"), (dict(masc=1), "square"), (dict(masc=1, heavy=.9), "jowl"), (dict(kid=1, masc=.1), "round"), (dict(fem=1, elder=1), "thin"), (dict(masc=1, slim=.5), "diamond"), (dict(fem=1), "long"), (dict(fem=1, elder=1, heavy=.4), "soft"), (dict(fem=1, heavy=.8), "round"))
 def rest(B): return getattr(B, "rest_", B.shaped)      # the body as it stands still: the sheet mode `pose=` bends B.shaped
 RUFF = ((-.15, .120), (-.06, .125), (.02, .122), (.09, .114), (.15, .098), (.21, .074), (.27, .050), (.33, .032))      # height over the foot of the neck, distance from the skin: every collar of the shirts and jackets has room below it
 def hull(B, m, more=.050):
@@ -152,7 +152,7 @@ class Long(Hair):
                         w = s.out(p); l = lack(sk, p, skin * k[i] + .026 * k[i] * gauss(P[i][1] - CHIN - .30, .16) * smooth(1.7, 2.4, abs(math.atan2(P[i][0], P[i][2] - AX))), w) * min(1, k[i] * 2)
                         if l > best[i]: best[i] = l; U[i] = w * l
                     if y < (.24 if hg[i] else .10):
-                        l, w = over(hu, p, .034 * smooth(.24, -.02, y), .24) if hg[i] else over(sh, p, cloth * smooth(.10, -.06, y))
+                        l, w = over(hu, p, .046 * smooth(.24, -.02, y), .24) if hg[i] else over(sh, p, cloth * smooth(.10, -.06, y))
                         if l > best[i]: best[i] = l; U[i] = w * l
             if best.max() < .002: break
             U = U.reshape(n, m, 3); V = U.copy(); V[1:-1] = np.where(np.linalg.norm(U[1:-1], axis=2, keepdims=True) > 1e-6, U[1:-1], (U[:-2] + U[2:]) / 3); V[:, 1:-1] = V[:, 1:-1] * .6 + (V[:, :-2] + V[:, 2:]) * .25; G = G + V; X = G - s_; l_ = np.linalg.norm(X, axis=2, keepdims=True); G = s_ + X * np.minimum(1, most / np.maximum(l_, 1e-9))
