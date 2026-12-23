@@ -43,7 +43,7 @@ STONE, STONE2, WOOD, DARKWOOD, OLDWOOD, WHITE, CLAY, SOOT = "#C9BEA8", "#A79E8E"
 BRICK = "#FFFFFF"      # stone, brick, soil and so on have their own colours: white = as painted
 METALS = {IRON: 4, ZINC: 5, LEAD: 5, GOLD: 6}      # finish of the metal colours
 FINISH = dict(dull=0, satin=1, varnish=2, glass=3, iron=4, zinc=5, brass=6, wet=7)
-NODARK = {"art", "cut", "leaf", "windows", "shops"}
+NODARK = {"art", "boards", "cut", "leaf", "windows", "shops"}
 
 class Kit:
     def __init__(k, lod=0, seed=1):
@@ -89,6 +89,7 @@ class Kit:
         """pts anticlockwise seen from the front. uv: repeats of the surface (x right, y up), or pixels of a drawn sheet.
         n: one normal, or one per point. wear: 0..1 (or a list) how much the point sits on a rubbed edge. wind: how far leaves move."""
         if len(pts) < 3: print("!! a face with fewer than 3 points was left out"); return
+        if surf == "art" and min(u for u, _ in uv) >= 1024: surf, uv = "boards", [(u - 1024, v) for u, v in uv]   # the second sheet of signs
         P = [k.m.p(p) for p in pts]
         if n is None:
             f = (0, 0, 0)

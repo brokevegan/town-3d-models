@@ -40,7 +40,10 @@ SIGN = {  # board, rim, letters, font, size, little emblem
     "bauernhof": ("#A8402F", "#F3E3C4", "#FFF2D6", "Georgia", 29, None), "spielplatz": ("#F6C94F", "#3B7FB5", "#2B5E8A", "Segoe Print", 27, None),
     "sandwichladen": ("#E9D9AE", "#2F5B45", "#24513C", "Candara", 27, "brot"), "biergarten": ("#2C5240", "#C9A24A", "#F3E6C6", "Georgia", 31, "krug"), "blumen": ("#E6E3D2", "#56705C", "#3E5A45", "Gabriola", 47, "blume"),
     "obst": ("#3F5A3E", "#D9C38A", "#F4EBCF", "Georgia", 25, None), "kaese": ("#EBD9A6", "#7A4A2E", "#5A3018", "Georgia", 25, None), "baustelle": ("#EDB32E", "#2B2926", "#1F1D1B", "Candara", 34, None),
-    "wald": ("#5E6B45", "#4B3019", "#F6ECCB", "Georgia", 33, None), "verkauf": ("#EFE2C4", "#7A451F", "#8A2F25", "Candara", 35, None)}
+    "wald": ("#5E6B45", "#4B3019", "#F6ECCB", "Georgia", 33, None), "verkauf": ("#EFE2C4", "#7A451F", "#8A2F25", "Candara", 35, None),
+    # the farm: painted by hand on cream or bare wood
+    "eier": ("#EBDDBB", "#8A6A42", "#4A2A12", "Segoe Print", 23, None), "kuh": ("#C9A877", "#6E4F30", "#3E2410", "Segoe Print", 32, None), "schaf": ("#EFE4C8", "#7C6040", "#4A2A12", "Segoe Print", 28, None),
+    "obstgarten": ("#CDAF80", "#6E4F30", "#3E2410", "Segoe Print", 27, None), "huehner": ("#E9D8B2", "#8A5A36", "#4A2A12", "Segoe Print", 26, None), "milch": ("#F1E8D2", "#6F5A45", "#4A2A12", "Segoe Print", 22, None), "hofkaese": ("#D8BC8A", "#7A5230", "#3E2410", "Segoe Print", 34, None)}
 def emblem(k, x, y, c, c2):
     if k == "brezel": return f'<g transform="translate({x-21} {y-19}) scale(.35)">' + line("M89 69C80 64.6 68 53 60 47C52.8 41.6 47.5 26 38.5 26C28.5 26 21 42 21 60C21 82 37 101 60 101C83 101 99 82 99 60C99 42 91.5 26 81.5 26C72.5 26 67.2 41.6 60 47C52 53 40 64.6 31 69", c, 12) + "</g>"
     if k == "tasse": return path(f"M{x-13} {y-5}h22v8q0 9-11 9t-11-9z", c) + line(f"M{x+9} {y-2}q8 0 7 5t-8 4", c, 3) + line(f"M{x-15} {y+15}h27", c, 3) + line(f"M{x-6} {y-11}q-3-4 0-7M{x+2} {y-11}q-3-4 0-7", c, 2.4)
@@ -243,6 +246,12 @@ def atlas_b():
     for k, label in layout.CROPS: o += cell(lay[f"crop:{k}"], croplabel(label))
     return o
 
+def atlas_b2():
+    """The second sheet of signs (places are written with x + 1024)."""
+    o = rect(0, 0, 1024, 1024, "#A58A62")
+    for k, label in layout.SIGNS2: x, y, w, h = layout.B[f"sign:{k}"]; o += cell((x - 1024, y, w, h), f'<g transform="scale({w / 256})">{sign(k, label)}</g>')
+    return o
+
 # ---------- atlas L: leaves ----------
 def leaf(x, y, ln, wd, a, c, vein=True):
     s = f'<g transform="translate({x:.1f} {y:.1f}) rotate({a:.0f})">' + path(f"M0 0C{wd:.1f} {-ln*.25:.1f} {wd*.9:.1f} {-ln*.72:.1f} 0 {-ln:.1f}C{-wd*.9:.1f} {-ln*.72:.1f} {-wd:.1f} {-ln*.25:.1f} 0 0Z", c)
@@ -368,6 +377,7 @@ def dilate(pre, a, n=24):
     out[~known] = (.3, .4, .25); return np.clip(out, 0, 1)
 which = ["b"]
 if "b" in which:
+    save(os.path.join(OUT, "town-b2.webp"), np.clip(render("town-b2", atlas_b2())[0], 0, 1), quality=88)
     pre, a = render("town-b", atlas_b()); c = dilate(pre, a); save(os.path.join(OUT, "town-b.webp"), c, a, 86)
     e = np.zeros_like(c)
     for n, (x, y, w, h) in layout.B.items():

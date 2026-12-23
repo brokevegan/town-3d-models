@@ -9,6 +9,9 @@ SIGNS = [("baeckerei", "Bäckerei"), ("cafe", "Café"), ("eisdiele", "Eisdiele")
 CROPS = [("weizen", "Weizen"), ("karotte", "Karotten"), ("salat", "Salat"), ("kartoffel", "Kartoffeln"), ("tomate", "Tomaten"), ("erdbeere", "Erdbeeren"), ("mais", "Mais"), ("kohl", "Kohl"), ("hafer", "Hafer"),
          ("sonnenblume", "Sonnenblumen"), ("kuerbis", "Kürbisse")]   # little labels for the beds and fields, without a frame
 B = {f"sign:{k}": ((i % 3) * 304, (i // 3) * 76, 304, 76) for i, (k, _) in enumerate(SIGNS)}
+# The second sheet of boards (layer "boards", town-b2.webp, 1024 x 1024). Its places are written with x + 1024; k.poly sends such faces to that layer by itself.
+SIGNS2 = [("eier", "Frische Eier"), ("kuh", "Kuhweide"), ("schaf", "Schafweide"), ("obstgarten", "Obstgarten"), ("huehner", "Hühnerstall"), ("milch", "Frische Milch"), ("hofkaese", "Käse")]
+for i, (k, _) in enumerate(SIGNS2): B[f"sign:{k}"] = (1024 + (i % 3) * 304, (i // 3) * 76, 304, 76)
 for i, (n, h) in enumerate((("menu:eis", 128), ("menu:friseur", 128), ("offen", 64), ("menu:kiosk", 128))): B[n] = (920, (0, 130, 260, 326)[i], 96, h)
 for i, (k, _) in enumerate(CROPS): B[f"crop:{k}"] = (i * 88, 608, 88, 32)
 # Rooms behind the windows (interiors.py): the layers "windows" and "shops", 1024 x 1024 each. The opening is the middle 80 % of its

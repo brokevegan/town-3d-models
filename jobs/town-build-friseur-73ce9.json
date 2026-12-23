@@ -1,0 +1,7 @@
+{
+ "id": "1797991904",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "friseur"
+ ]
+}

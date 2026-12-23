@@ -21,6 +21,8 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 
 ## News from the lead (newest first; look here before asking)
 
+- **For the farm**: `sign:eier`, `sign:kuh`, `sign:schaf`, `sign:obstgarten`, `sign:huehner`, `sign:milch`, `sign:hofkaese` are there, painted by hand on cream or bare wood. They lie on a second sheet (layer `boards`);
+  `k.sign`, `k.pic` and `k.cell` find them by themselves, only cut-outs (`surf="cut"`) cannot use them. The loader builds `bauernhof` with level = 1 + (can ? 1 : 0) + (tractor ? 2 : 0).
 - **Roofs far away**: `k.ridgetiles` is now laid in pieces at the middle and far level and follows a sagging roof (no slit of sky any more), and `k.hip` draws the edge of its lowest row of tiles there by itself
   (for mansards: `k.eaves(half length, half width, y, colour, surf)`). Own helpers for the same (`ruhig`, `traufe`) may stay.
 - **Clock faces** glow at night by themselves (`k.disc(r, "#FFFFFF", pic="clock")`). **Corner stones** (`k.quoins`) have a back past the corner, so no sky shows through where only one face carries stones.
