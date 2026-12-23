@@ -551,12 +551,6 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if todo: m.orient()
     if q in (1, 2): crisp(m)
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
-    if q == 0:      # the lower edges of button strips and cables look a little forward, or figure.js leaves them where they are when it moves the rest under an open jacket
-        for i in {i for f, a in zip(m.f, m.a) if a[2] in ("torso", "under") and a[0] != "skin" for i in f}:
-            p = m.v[i]
-            if p[2] > .05 and abs(p[0]) < .36 and up(2.75) < p[1] < up(4.40):
-                b = B.near(p, SKIN)[1]; d = float(np.dot(N[i], b))
-                if -.5 < d < .60: N[i] = unit(N[i] - b * d) * .78 + b * .625
     if q < 2: unseen(m, B)
     m.a = [(a, t if t in (RIB, EVEN) else 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
     m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees: a quarter less to download
@@ -1181,7 +1175,7 @@ def look(B, name, ids, opt):
             if kk not in keys: keys[kk] = len(me.materials); me.materials.append(mat(*kk))
             me.polygons[i].material_index = keys[kk]
         ca.data.foreach_set("color", buf.ravel()); (uvl.data.foreach_set("uv", ub.ravel()) if uvl else None); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); ob = bpy.data.objects.new("p", me); bpy.context.collection.objects.link(ob)
-        nn = kw.get("normals"); Z = kw.get("turned")
+        nn = kw.get("normals"); Z = kw.get("turned") if opt.get("own", "1") == "1" else None
         if Z is not None and len(Z) == len(P): me.normals_split_custom_set_from_vertices([(z[0], -z[2], z[1]) for z in Z]); return ob
         if nn is not None and opt.get("own", "1") == "1" and len(P) == len(nn) and getattr(m, "rest", None) is not None:      # the normals the file brings with it, turned with the cloth
             u = Mesh(); u.v, u.f, u.a = m.rest, m.f, m.a; A0, A1 = np.array(u.normals()), None; u.v = list(P); A1 = np.array(u.normals()); D = np.asarray(nn) - A0; Z = A1 + D; Z /= np.maximum(np.linalg.norm(Z, axis=1), 1e-9)[:, None]; me.normals_split_custom_set_from_vertices([(z[0], -z[2], z[1]) for z in Z])
