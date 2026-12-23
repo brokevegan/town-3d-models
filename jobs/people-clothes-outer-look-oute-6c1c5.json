@@ -1,0 +1,15 @@
+{
+ "id": "1798016427",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-f2",
+  "jacket:cardigan,jacket:longcardigan,jacket:blazer,jacket:denim,jacket:leather,jacket:bomber,jacket:puffer,jacket:raincoat,jacket:coat,jacket:waistcoat",
+  "near=body",
+  "px=.62",
+  "q=2",
+  "who=woman,heavy",
+  "turn=25,170",
+  "spp=8"
+ ]
+}
