@@ -1,18 +1,19 @@
 {
- "id": "1798046263",
+ "id": "1798047151",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "look",
-  "hammer,saw,paint,sweep,bake,stir,fish,read,write,phone,drink,water,sow,feed",
+  "read,write,fish,phone",
   "who=kid,old",
-  "turn=25,-65",
-  "at=.17,.1,.65,.45,.52,.8,.18,.55,.75,.45,.13,.1,.9,.45",
+  "turn=25,-60",
+  "at=.1,.2,.4,.2",
   "n=1",
   "per=8",
-  "cw=3.5",
-  "ch=3.3",
-  "low=-2.1",
-  "px=235",
+  "cw=2.9",
+  "ch=3.4",
+  "low=-2.4",
+  "px=260",
+  "ink=.2",
   "aid=0",
   "out=c-n2"
  ]
