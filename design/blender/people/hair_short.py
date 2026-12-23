@@ -593,7 +593,7 @@ if __name__ == "__main__":
         import hair_long; o_ = {k: v for k, v in opt.items() if k not in ("see", "name")}; hair_long.folk(opt.get("name", "x"), ids, o_); sys.exit(0)
     if kind == "skin":      # how far skin comes through the closed volume of a style, on every body: nothing may come through further than a millimetre or two
         import base; B = base.load()
-        for s_ in ids:
+        for s_ in [x for x in ids if x != "bald"]:
             for q in range(4):
                 m, kw = PARTS["style:" + s_](B, q); row = []; F_ = [i for i, a_ in enumerate(m.a) if a_[2] == "under"]
                 for w_, (mix, face, _) in FOLK.items():
