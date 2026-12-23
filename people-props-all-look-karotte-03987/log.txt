@@ -1,0 +1,9 @@
+karotte triangles 1477  uncut 1568 points 1403 colours 6 size cm [29.8 34.6 28.9]
+kohlroulade triangles 1476  uncut 1600 points 1214 colours 10 size cm [27.   8.  26.9]
+brezel triangles 1450  uncut 1620 points 1708 colours 8 size cm [28.6 17.9 28.1]
+kaesespaetzle triangles 1478  uncut 1590 points 1961 colours 8 size cm [26.1  8.4 18.9]
+00:10.758  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/critic-7.jpg'
+picture design/blender/people/out/critic-7.jpg
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
