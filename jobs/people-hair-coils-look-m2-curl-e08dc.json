@@ -1,0 +1,14 @@
+{
+ "id": "1798042985",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "m2",
+  "curly,coily,afro,hightop,twists,locs,longlocs,boxbraids,cornrows,puffs",
+  "who=woman",
+  "turn=30,180",
+  "q=2,3",
+  "w=230",
+  "near=bust"
+ ]
+}
