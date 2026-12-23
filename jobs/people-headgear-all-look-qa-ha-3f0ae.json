@@ -1,0 +1,14 @@
+{
+ "id": "1798011595",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "qA",
+  "hat:hijab,hat:hood,hat:fedora,hat:sunhat",
+  "with=top:shirt",
+  "who=woman,heavy",
+  "near=torso",
+  "turn=30,180",
+  "q=2"
+ ]
+}

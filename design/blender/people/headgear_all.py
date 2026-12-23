@@ -79,17 +79,18 @@ def press_map(B, inner, line, below=.016, grow=.28, gap=.010, nt=32, np_=24, mos
             else: out = skin + min(cap, below + .20 * max(0, edge_ - ph - .06)) if cap < 1 else 9; R[j, i] = min(out, h[3] + .15 - gap) if h[0] is not None else out
             if tf and ph <= edge_ - .04: R[j, i] = min(R[j, i], max(skin + .007, roof(a, ph) - (.014 if far else .010)))
     return dict(t=nt, p=np_, max=most, r=[round(float(x), 3) for x in R.ravel()])
+FAR = [False]      # True while a part is made for the levels 2 and 3: small things are left out, ribbons lie further out
 def hat(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                _BODY[0] = B; m, o = fn(B, min(q, 1), n); o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); SEATS["hat:" + n] = line; b = BUDGET["hat"][q]
+                _BODY[0] = B; FAR[0] = q > 1; m, o = fn(B, min(q, 1), n); FAR[0] = False; o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); SEATS["hat:" + n] = line; b = BUDGET["hat"][q]
                 if q < 2 and count(m) > b: print(f"  hat:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 far = o.pop("far", ())      # small things that are left out from afar
                 if q > 1 and far: k = [i for i, a in enumerate(m.a) if a[0] not in far]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]
                 if q: m = orient(slim(m, b))
-                if q > 1 and "lift" in o: m = lift_off(B, m, o["lift"])
+                if q > 1 and "lift" in o: m = over(B, q, lift_off(B, m, o["lift"]), .020)
                 elif q > 1: m = lift_off(B, m, .028, it=8, only=lambda p: (lambda d, a: math.acos(max(-1, min(1, d[1] / np.linalg.norm(d)))) < B.ph_of(a, line(a)) - .02)(p - B.SC, math.atan2(p[0] - B.SC[0], p[2] - B.SC[2])))
                 o.pop("lift", 0)
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, final=m, far=q > 1, **soft), **meta), **o)
@@ -207,7 +208,7 @@ def cap_(B, q, id):
     inner = Mesh(); cloth(inner, B, round_(24), ln, lambda t, s: off(t, s) - .004, [.2, .45, .7, .9, 1.0]); sweatband(m, B, T if q else round_(20), ln, ro); ball(B.at_ph(0, .001, off(0, 0)) + V3(0, .004, 0), (.024, .013, .024), [8, 6][q], 4, m=m, w="head", slot="hat", reg="flat")
     S = Seat(B, ln, ro); visor(m, S, 1.04, .245, .292, .070, .060, [6, 4][q], [3, 1][q], back=bk, stitch={1: .93})
     if not q:
-        for i in range(6): t = tw(TAU * (i + .5) / 6); p = B.at_ph(t, B.ph_of(t, ln(t)) * .52, off(t, .52)); disc(m, p + outward(B, p) * .0015, outward(B, p), V3(0, 1, 0), .010, "dark", 6, 0)
+        for i in range(6): t = tw(TAU * (i + .5) / 6); p = B.at_ph(t, B.ph_of(t, ln(t)) * .52, off(t, .52)); disc(m, p + outward(B, p) * .0008, outward(B, p), V3(0, 1, 0), .010, "hat", 6, 0, .45)
         if not bk: p, nn = on_mesh(m, V3(0, 5.915, 1.2), V3(0, 5.90, 0)); disc(m, p, nn, V3(0, 1, 0), .056, "cream", 14, .007); star(m, p + nn * .007, nn, V3(0, 1, 0), .044, "gold", 8, .55, .012)      # a little embroidered sun
     if bk:      # the strap with its slider
         k = [9, 5][q]; P = [B.on_head(t, ln(t) + .030, ro(t) + .006) for t in np.linspace(-gap_ - .04, gap_ + .04, k)]; N = [unit((p - B.SC) * V3(1, .3, 1)) for p in P]; R = [m.ring([p - V3(0, .024, 0), p - V3(0, .024, 0) + n * .007, p + V3(0, .024, 0) + n * .007, p + V3(0, .024, 0)], "head") for p, n in zip(P, N)]; [m.bridge(a, b, slot="hat", reg="cuff", tone=.88) for a, b in zip(R, R[1:])]
@@ -252,10 +253,10 @@ def on_crown(S, tr, t, h, d=0.0):
     p, n = best or (S.at(t, 1, h), unit(S.on(t) - S.o)); return p + n * d, n
 def ribbon_round(m, S, T, on, h0, h1, d=.009, slot="hat2", tone=1.0):
     """A band round the foot of a crown: it lies on the crown `on` itself, so that nothing shows through."""
-    tr = on.bvh(); R = [[on_crown(S, tr, t, h, d)[0] for t in T] for h in (h0, h1)]; a, b, c = m.ring(R[0], "head"), m.ring(R[1], "head"), m.ring([p + unit(S.o - p) * .016 + S.U * .002 for p in R[1]], "head"); m.bridge(a, b, slot=slot, reg="cuff", tone=tone); m.bridge(b, c, slot=slot, reg="cuff", tone=tone * .8)
+    tr = on.bvh(); d = d + .013 * FAR[0]; R = [[on_crown(S, tr, t, h, d)[0] for t in T] for h in (h0, h1)]; a, b, c = m.ring(R[0], "head"), m.ring(R[1], "head"), m.ring([p + unit(S.o - p) * .016 + S.U * .002 for p in R[1]], "head"); m.bridge(a, b, slot=slot, reg="cuff", tone=tone); m.bridge(b, c, slot=slot, reg="cuff", tone=tone * .8)
 def bow_flat(m, S, t, h, q, on, w=.036, slot="hat2", big=1.0):
     """The flat bow of a hat ribbon."""
-    c, nn = on_crown(S, on.bvh(), t, h, .011); x = np.cross(S.U, nn)
+    c, nn = on_crown(S, on.bvh(), t, h, .011 + .014 * FAR[0]); x = np.cross(S.U, nn)
     w *= big
     for a, b, w_ in ((-.055 * big, .075 * big, w),) + (((-.012 * big, .016 * big, w * 1.25),) if not q else ()):
         thin = w_ == w; P = [c + x * lerp(a, b, i / 3) - nn * .010 * (lerp(a, b, i / 3) / .07) ** 2 + nn * (0 if thin else .004) for i in range(4)]; k = lambda i: 1 + .25 * abs(i - 1.5) * thin; R = [m.ring([p - S.U * w_ * k(i), p - S.U * w_ * .95 * k(i) + nn * .010, p + S.U * w_ * .95 * k(i) + nn * .010, p + S.U * w_ * k(i)], "head") for i, p in enumerate(P)]; [m.bridge(u, v, closed=False, slot=slot, reg="cuff", tone=1.06) for u, v in zip(R, R[1:])]; m.face(R[0], slot=slot, reg="cuff"); m.face(R[-1], slot=slot, reg="cuff")
@@ -334,7 +335,7 @@ def kitchen(B, q, id):
             c = np.mean([m.v[j] for j in f], axis=0) - S.o; u = (math.atan2(np.dot(c, S.X), np.dot(c, S.F)) / TAU * n) % 3; h = float(np.dot(c, S.U))
             if m.a[i][2] in ("side", "top") and h > (.19 if tall else .10): m.a[i] = (m.a[i][0], m.a[i][1] * (.86 if u > 2 else .95 if u < 1 else 1.0), m.a[i][2])
     sweatband(m, B, round_(20), ln, ro)
-    return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["cotton", .86]}))
+    return m, dict(inner=inner, line=ln, press=dict(cap=.030, gap=.014), meta=dict(mats={"hat": ["cotton", .86]}))
 
 # ---------- helmets ----------
 @hat("hardhat")
@@ -510,11 +511,11 @@ def hijab(B, q, id):
 @hat("hood")
 def hood(B, q, id):
     """The hood of a jumper, worn up: wide and soft, a turned hem round the face with two cords, it comes together under the chin and lies round the neck."""
-    D = Drape(B, 1.06, .835, -.10, .34, n=(5, 9) if not q else (4, 7)); m = Mesh(); ab = lambda t: abs(tw(t))
+    D = Drape(B, 1.06, .835, -.10, .34, n=(5, 9) if not q else (4, 7)); D.back = 4.95; m = Mesh(); ab = lambda t: abs(tw(t))
     off = lambda t, k: .092 + .020 * gauss(k - 1, .25) * smooth(1.2, .2, ab(t)) + .070 * smooth(2.0, pi, ab(t)) * gauss(k - .62, .30) + .055 * smooth(1.3, 2.4, ab(t)) * smooth(.6, 1, k) + .012 * math.sin(6 * ab(t) + 9 * k) * smooth(.9, 1.6, ab(t)) * smooth(.4, .8, k)
     up_ = D.upper(m, off, [.16, .34, .52, .70, .86, 1.0] if not q else [.22, .50, .76, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), lerp(.030, .092, 1 - D.oval(t))) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: .020 * math.sin(13 * k + 1.5 * math.cos(2 * t)) * smooth(0, .3, k) * smooth(1.0, .75, k) + .045 * math.sin(pi * k)
-    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.3, .62, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L); lift_off(B, m, .070, only=lambda p: p[1] > 5.55); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05)); inner = m.copy()
+    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.3, .62, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L, it=9); lift_off(B, m, .070, only=lambda p: p[1] > 5.55); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05)); inner = m.copy()
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh()
     for h, g in ((-.012, .070), (.014, .062), (.022, .025), (.016, -.004), (-.006, -.010), (-.022, .020)) if not q else ((-.006, .06), (.018, .04), (.004, -.010), (-.020, .02)):
         r = []
@@ -647,6 +648,30 @@ def lift_off(B, m, gap, it=6, only=None):
                 if x > .001:
                     for i in f:
                         if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = n * min(x, .04)
+        if not D: break
+        for i, v in D.items(): m.v[i] = m.v[i] + v
+    return m
+_TOP = {}
+def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
+    """What lies on a top (straps, belts, the hem of a scarf) stays outside the shirt of the same level: from afar a shirt has few corners and is wider.
+    least: only faces whose corners all stand off the skin that far (the inner side of a strap may stay under the cloth)."""
+    if q not in _TOP:
+        import clothes; S = clothes.PARTS["top:shirt"](B, q)[0]; k = [i for i, a in enumerate(S.a) if a[2][:3] != "arm"]; S.f, S.a = [S.f[i] for i in k], [S.a[i] for i in k]; _TOP[q] = S.bvh()
+    t = _TOP[q]
+    def need(p):
+        if not 2.9 < p[1] < top: return None
+        a, n, d, _ = B.near(p, ("torso", "neck"))
+        if not least < d < .28: return None
+        h = t.ray_cast(Vector(a + n * .30), Vector(-n), .33); return (n, .30 - h[3] + gap - d) if h[0] is not None else None
+    for _ in range(it):
+        D, K = {}, [need(p) for p in m.v]
+        for f in m.f:
+            if least > 0 and any(K[i] is None for i in f): continue
+            P = [m.v[i] for i in f]
+            for x in [need(np.mean(P, axis=0))] + [K[i] for i in f] + [need((P[i - 1] + P[i]) / 2) for i in range(len(P))]:
+                if x and x[1] > .001:
+                    for i in f:
+                        if x[1] > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = x[0] * min(x[1], .04)
         if not D: break
         for i, v in D.items(): m.v[i] = m.v[i] + v
     return m

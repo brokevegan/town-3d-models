@@ -8,7 +8,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
-from headgear_all import slim, count, BUDGET, leaf, orient
+from headgear_all import slim, count, BUDGET, leaf, orient, FAR
 from math import pi
 TAU = 2 * pi
 TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .128), (.60, .156), (.73, .164), (.84, .150), (.92, .117), (.975, .064), (1, 0)],
@@ -128,7 +128,7 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
         m.face(g, slot="skin", reg="shoe")
     return slim(m, n[q]) if count(m) > n[q] else m
 _LEGS = {}
-def under(B, q, m, gap=.011):
+def under(B, q, m, gap=.014):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     straight jeans of the same level, all layers move in together, so that they never cross each other. m: the left shoe."""
     if q not in _LEGS: _LEGS[q] = PARTS["bottom:jeans"](B, q)[0].bvh()
@@ -173,7 +173,7 @@ def shoe(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                m, meta = fn(B, min(q, 1), n); b = BUDGET["shoes"][q] // 2
+                FAR[0] = q > 1; m, meta = fn(B, min(q, 1), n); FAR[0] = False; b = BUDGET["shoes"][q] // 2
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
                 m = orient(m)
                 if q > 1:      # from afar the skin stays well inside the shoe
@@ -283,7 +283,7 @@ def flats(B, q, id):
     """A ballerina: thin sole, low cut with a bound edge and a small bow."""
     s = Shoe(B, q, "round", (-.222, .682), .98, heel=.014, base=.020, toe=.018); s.boxy = .088; s.top = top_((0, 0, .190, -.206), (.05, .044, .182, -.196), (.13, .080, .158, -.156), (.28, .100, .122, -.050), (.45, .112, .098, .105), (.62, .124, .104, .270), (.76, .108, .124, .375), (.88, .066, .146, .428), (1, 0, .154, .444))
     s.plate([(0, -.014), (.004, -.005), (.004, -.005), (.018, -.002), (.021, -.012)] if not q else [(0, -.012), (.018, -.002), (.021, -.012)]); s.heel(-.05, .95) if not q else None; rows = [0, .14, .32, .52, .72, .88, 1.0] if not q else [0, .35, .7, 1.0]
-    R = s.shell(rows); s.rim(R[-1], lip=.006, deep=.04, inside="cream", dark=.8); tube([s.on(t, 1.0, .000)[0] for t in s.T[::1]] + [s.on(0, 1.0)[0]], .0065, [4, 3][q], m=s.m, slot="shoes2", reg="shoe", caps=(False, False))
+    R = s.shell(rows); s.rim(R[-1], lip=.006, deep=.04, inside="cream", dark=.8); FAR[0] or tube([s.on(t, 1.0, .000)[0] for t in s.T[::1]] + [s.on(0, 1.0)[0]], .0065, [4, 3][q], m=s.m, slot="shoes2", reg="shoe", caps=(False, False))
     if not q: bow(s, pi, .97, .85, q)
     f_ = lambda z: s.lift(z) + .012
     return s.done(s.tuck(bare(B, f_, .86, (390, 160), q, keep=lambda c: c[1] > .05 and c[2] < .50), f_)), dict(mats={"shoes": ["suede", .85], "shoes2": ["twill", .6], "cream": ["leather", .7]})
@@ -319,7 +319,9 @@ def sandals(B, q, id):
     return s.done(F_), dict(mats={"shoes": ["leather", .55], "leather": ["suede", .9], "sole": ["plain", .75]})
 def mule(s, uc, rows, slot="shoes", q=0, trim=None, tone=1.0):
     """The front part of a shoe without a heel: from the side at uc over the toe to the other side."""
-    a = math.acos(1 - 2 * uc); n = [21, 13][q]; T = list(np.linspace(a, TAU - a, n)); s.shell(rows, slot=slot, T=T, tone=tone); s.lining(T, [1.0, .75, .45], .016, trim[1] if trim else slot, .72); P = [s.on(t, 1.0, -.006)[0] for t in T]; tube(P, trim[0] if trim else .009, [7, 4][q], m=s.m, slot=trim[1] if trim else "shoes2", reg="shoe"); return T
+    a = math.acos(1 - 2 * uc); n = [21, 13][q]; T = list(np.linspace(a, TAU - a, n)); s.shell(rows, slot=slot, T=T, tone=tone)
+    if FAR[0]: return T
+    s.lining(T, [1.0, .75, .45], .016, trim[1] if trim else slot, .72); P = [s.on(t, 1.0, -.006)[0] for t in T]; tube(P, trim[0] if trim else .009, [7, 4][q], m=s.m, slot=trim[1] if trim else "shoes2", reg="shoe"); return T
 @shoe("clogs")
 def clogs(B, q, id):
     """A clog: one-piece wooden sole with a heel, leather nailed to it, open behind."""

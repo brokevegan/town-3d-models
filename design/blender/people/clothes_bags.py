@@ -10,7 +10,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
 from body import torso_w
-from headgear_all import slim, count, BUDGET, leaf, orient
+from headgear_all import slim, count, BUDGET, leaf, orient, over
 from math import pi
 TAU = 2 * pi
 OFF = .098      # outside of straps and belts: over a jacket; their inner side reaches down to a shirt
@@ -24,6 +24,7 @@ def bag(*names):
                 if q < 2 and count(m) > b: print(f"  bag:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 if q: m = orient(slim(m, b))
+                if n in ("backpack", "shoulder", "postbag", "beltbag", "toolbelt"): m = over(B, q, m, (.006, .012, .026, .034)[q], least=.055)
                 return m, dict(uv=lambda p, a, c: (p[0] * .8 + p[2] * .8, p[1]), noao=q > 1, meta=meta)
             PARTS["bag:" + n] = go; OWNER["bag:" + n] = fn.__module__; BAGS[n] = go
         return fn
