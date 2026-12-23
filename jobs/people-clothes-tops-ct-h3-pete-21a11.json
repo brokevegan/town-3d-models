@@ -1,0 +1,13 @@
+{
+ "id": "1798053932",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-h3",
+  "peter,cable,wrap,tank,sundress,tunic",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1",
+  "q=2",
+  "per=2",
+  "size=1.2",
+  "hair=0"
+ ]
+}
