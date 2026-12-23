@@ -82,7 +82,7 @@ def strap(m, P, N, w, thick, slot, wts, closed=False, tone=1.0, edge=.010, all_=
     """A strap: outside along P, `thick` towards the body, soft edges. From afar a flat band."""
     n = len(P); R = []; flat = FAR[0] and thick > .03
     for i in range(n):
-        t = unit((P[(i + 1) % n] - P[i - 1]) if closed else (P[min(i + 1, n - 1)] - P[max(i - 1, 0)])); s_ = unit(np.cross(t, N[i])); a = w(i / (n - 1)) if callable(w) else w; q = [P[i] - s_ * a / 2 - N[i] * thick, P[i] - s_ * a / 2 - N[i] * edge, P[i] - s_ * (a / 2 - edge), P[i] + s_ * (a / 2 - edge), P[i] + s_ * a / 2 - N[i] * edge, P[i] + s_ * a / 2 - N[i] * thick]; q = [P[i] - s_ * a / 2 - N[i] * edge, P[i], P[i] + s_ * a / 2 - N[i] * edge] if flat else q; R.append(m.ring(q, [wts(x) for x in q] if callable(wts) else wts))
+        t = unit((P[(i + 1) % n] - P[i - 1]) if closed else (P[min(i + 1, n - 1)] - P[max(i - 1, 0)])); s_ = unit(np.cross(t, N[i])); a = w(i / (n - 1)) if callable(w) else w; q = [P[i] - s_ * a / 2 - N[i] * thick, P[i] - s_ * a / 2 - N[i] * edge, P[i] - s_ * (a / 2 - edge), P[i] + s_ * (a / 2 - edge), P[i] + s_ * a / 2 - N[i] * edge, P[i] + s_ * a / 2 - N[i] * thick]; q = [P[i] - s_ * a / 2 - N[i] * .034, P[i], P[i] + s_ * a / 2 - N[i] * .034] if flat else q; R.append(m.ring(q, [wts(x) for x in q] if callable(wts) else wts))
     for i in range(n if closed else n - 1): m.bridge(R[i], R[(i + 1) % n], closed=all_ and not flat, slot=slot, reg="torso", tone=tone)
     return R
 tw_ = lambda p: torso_w(p[1], p[0])
