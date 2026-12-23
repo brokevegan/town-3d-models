@@ -171,12 +171,12 @@ JOG_T, JOG_V = .816, 10.9        # 2.45 steps a second, 4.45 body units a step
 def run(t):
     """Fast: the body leans into it, the knee comes up in front, the heel behind, arms bent at a right angle and pulled well back."""
     return runner(t, RUN_V, RUN_T, duty=.235, front=1.02, y=-.20, rise=.075, lean=.24, strike=-.08, push=1.02, width=-.205, yaw=.20, twist=.30, roll=.05, sway=.02, swing=[(.20, -22, 72), (.42, 14, 108), (.64, 50, 92), (.84, 50, 48)],
-                  arms=lambda a, e, w, b: natural(**hang(.72 * a - .20, .26 + .16 * max(0, -a) - .06 * max(0, a), 1.66 + .22 * e, lerp(.20, .52, smooth(-.35, .95, a)), wrist=(.05 - .12 * w, 0, 0), curl=(.85, .74, .45), clav=(.05 + .03 * b, .20 * a))))
+                  arms=lambda a, e, w, b: natural(**hang(.72 * a - .20, .26 + .16 * max(0, -a) - .06 * max(0, a), 1.66 + .22 * e, lerp(.46, .54, smooth(-.35, .95, a)), wrist=(.05 - .12 * w, 0, 0), curl=(.85, .74, .45), clav=(.05 + .03 * b, .20 * a))))
 @clip("jog", JOG_T, fps=30, v=JOG_V, step=round(JOG_V * JOG_T / 2, 3))
 def jog(t):
     """How the player gets about: upright, light and unhurried; low knees, loose shoulders, half-open hands."""
     return runner(t, JOG_V, JOG_T, duty=.300, front=.92, y=-.165, rise=.070, lean=.115, strike=-.20, push=.98, width=-.175, yaw=.15, twist=.22, roll=.045, sway=.035, swing=[(.20, -20, 52), (.42, 6, 78), (.64, 33, 68), (.84, 37, 38)],
-                  arms=lambda a, e, w, b: natural(**hang(.50 * a - .12, .25 + .14 * max(0, -a) - .05 * max(0, a), 1.42 + .20 * e, lerp(.16, .50, smooth(-.35, .95, a)), wrist=(.10 - .16 * w, 0, 0), curl=(.58, .62, .35), clav=(-.06 + .03 * b, .14 * a))))
+                  arms=lambda a, e, w, b: natural(**hang(.50 * a - .12, .25 + .14 * max(0, -a) - .05 * max(0, a), 1.42 + .20 * e, lerp(.44, .52, smooth(-.35, .95, a)), wrist=(.10 - .16 * w, 0, 0), curl=(.58, .62, .35), clav=(-.06 + .03 * b, .14 * a))))
 
 # ====================================================================== walking with character ======================================================================
 def swinging(t, sw, flex, ab, cl=0.0, curl=(.40, .46, .3), turn=.10, inw=(.06, .36)):
@@ -202,7 +202,7 @@ def walk_bouncy(t):
 @clip("walk_hurry", HURRY_T, fps=30, v=HURRY_V, step=round(HURRY_V * HURRY_T / 2, 3))
 def walk_hurry(t):
     """Late for something: the body leans ahead of the feet, long flat steps, bent arms that pump, the chin in front."""
-    def ar(t): return {"arm" + s: natural(**hang(.50 * a - .10, .24 + .12 * max(0, -a) - .05 * max(0, a), 1.30 + .16 * e, lerp(.14, .48, smooth(-.35, .95, a)), wrist=(.10 - .14 * w, 0, 0), curl=(.70, .72, .45), clav=(-.02, .12 * a))) for s, sg in (("L", -1), ("R", 1)) for a, e, w in [(sg * cos(tau * (t - .03)), sg * cos(tau * (t - .09)), sg * cos(tau * (t - .15)))]}
+    def ar(t): return {"arm" + s: natural(**hang(.50 * a - .10, .24 + .12 * max(0, -a) - .05 * max(0, a), 1.30 + .16 * e, lerp(.38, .50, smooth(-.35, .95, a)), wrist=(.10 - .14 * w, 0, 0), curl=(.70, .72, .45), clav=(-.02, .12 * a))) for s, sg in (("L", -1), ("R", 1)) for a, e, w in [(sg * cos(tau * (t - .03)), sg * cos(tau * (t - .09)), sg * cos(tau * (t - .15)))]}
     o = gait(t, HURRY_V, HURRY_T, stance=.565, lift=.26, y=-.262, bob=.050, bobph=.02, sway=.025, roll=.050, lean=.17, twist=.16, yaw=.20, strike=-.30, push=.76, headb=.7, ahead=.43, width=-.18, arms=ar); o["neck"] = (.10, *o["neck"][1:]); o["head"] = (o["head"][0] - .05, *o["head"][1:]); return o
 
 # ====================================================================== standing with character ======================================================================
@@ -293,7 +293,7 @@ act("listen2", 5.0, (0, dict(hips=(-.09, 0, .02), hipsR=(-.02, -.06, -.060), spi
     (3.00, dict(head=(.0, .05, .04), chest=HOLD, hips=(-.08, 0, .04))), (3.40, dict(head=(.17, .05, .04))), (3.72, dict(head=(-.02, .04, .03))), (4.02, dict(head=(.13, .03, .0), chest=(.0, .02, .03))), loop=True, fps=12, add=_l2)
 
 # ====================================================================== small emotions ======================================================================
-VUP = arm((1.27, 6.47, .14), (1, -.1, -.5), (.42, 1, .0), (.55, -.1, -.85), curl=FIST, index=(1.18, .66), clav=(.03, 0)); PUMP = arm((1.02, 5.62, .46), (1, -.7, -.4), (.05, 1, .10), (.60, -.05, -.80), curl=FIST, index=(1.18, .66)); DOWN = arm((.74, 4.34, .82), (.6, -1, -.5), (-.05, .35, 1), (.75, .60, -.1), curl=(.5, .55, .3)); TAKE = arm((.78, 4.75, .98), (.8, -1, -.4), (.0, 1, .7), (.7, .2, -.7), curl=FIST, index=(1.18, .66))
+VUP = arm((1.52, 6.42, .10), (1, -.2, -.4), (.46, .88, .05), (.42, -.22, -.88), curl=FIST, index=(1.18, .66), clav=(.03, 0)); PUMP = arm((1.02, 5.62, .46), (1, -.7, -.4), (.05, 1, .10), (.60, -.05, -.80), curl=FIST, index=(1.18, .66)); DOWN = arm((.74, 4.34, .82), (.6, -1, -.5), (-.05, .35, 1), (.75, .60, -.1), curl=(.5, .55, .3)); TAKE = arm((.78, 4.75, .98), (.8, -1, -.4), (.0, 1, .7), (.7, .2, -.7), curl=FIST, index=(1.18, .66))
 act("cheer", 2.2, (.24, dict(hips=(.02, .52, -.10), hipsR=(.26, 0, .01), spine=(.14, 0, 0), chest=(.16, 0, 0), neck=(-.05, 0, 0), head=(-.22, 0, 0), **both(hung(-.62, .24, .62, curl=FIST, index=(1.18, .66))))),
     (.33, both(hung(.30, .20, 1.0, curl=FIST, index=(1.18, .66)))), (.44, dict(hips=(0, .0, .06), hipsR=(-.05, 0, 0), spine=(-.05, 0, 0), chest=(-.12, 0, 0), head=(-.12, 0, 0), footL=foot(-.02, 0, .14, pitch=.85), footR=foot(-.02, .10, .20, pitch=.85), **both(TAKE))),
     (.62, dict(hips=(0, .06, .04), footL=foot(.0, -.10, .14, y=.62, pitch=.75, toe=.10), footR=foot(.0, -.22, .16, y=.66, pitch=.95, toe=.10), chest=(-.16, 0, 0), head=(-.20, 0, 0), **both(VUP))),
