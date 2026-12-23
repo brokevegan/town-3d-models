@@ -421,7 +421,7 @@ def pillow(k, x, y, z, w=.20, h=.075, d=.125, ry=0, rz=0, color=FLOUR, seed=1, t
 def upright(k, x, z, h=.20, r=.062, ry=0, color=FLOUR, seed=1, y=0, tied=True):
     """A full sack that stands, tied at the neck."""
     if k.far: k.lathe([(r * 1.05, 0), (r * 1.1, h * .5), (r * .4, h)], color, 5, x, y, z, surf="plaster", keep=True, cap=False); return
-    m = 12 if k.near else 6; P = [(.86, 0), (1.16, .10), (1.20, .32), (1.08, .56), (.80, .74), (.40, .83), (.34, .86), (.58, .95), (.66, 1.0)] if k.near else [(1.0, 0), (1.2, .3), (.80, .74), (.36, .85), (.62, 1.0)]; V, F = [], []
+    m = 12 if k.near else 5; P = [(.86, 0), (1.16, .10), (1.20, .32), (1.08, .56), (.80, .74), (.40, .83), (.34, .86), (.58, .95), (.66, 1.0)] if k.near else [(1.0, 0), (1.2, .3), (.76, .76), (.42, .87), (.62, 1.0)]; V, F = [], []
     for i, (q, t) in enumerate(P):
         for j in range(m): a = 2 * PI * j / m; f = 1 + (.05 * math.cos(3 * a + t * 5 + seed) + (.10 * math.cos(m / 2 * a) if t > .7 else .02 * math.cos(5 * a + seed)) if k.near else 0); V.append((math.sin(a) * r * q * f * 1.08 + .014 * t * math.sin(seed), h * t, math.cos(a) * r * q * f * .90))
     n = len(P); F = [[i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j] for i in range(n - 1) for j in range(m)] + [[(n - 1) * m + j for j in range(m)]]
@@ -712,7 +712,7 @@ def straws(k, x, z, r, n, seed=1, y=.012):
 def cheese(k, x, y, z, r=.055, h=.032, color="#D9A94E", cut=False, ry=0):
     """A wheel of cheese; cut: a wedge is missing."""
     with k.at(x, y, z, ry=ry):
-        if not cut or not k.near: k.lathe([(r * .94, 0), (r, h * .2), (r, h * .8), (r * .94, h)], color, 14, surf="plaster", keep=not k.far); return
+        if not cut or not k.near: k.lathe([(r * .94, 0), (r, h * .2), (r, h * .8), (r * .94, h)] if k.near else [(r, 0), (r * .98, h)], color, 14, surf="plaster", keep=not k.far); return
         n = 11; A = [.45 + (2 * PI - .9) * i / n for i in range(n + 1)]; P = lambda a, yy: (math.sin(a) * r, yy, math.cos(a) * r)
         for a, b in zip(A, A[1:]): k.poly([P(a, 0), P(b, 0), P(b, h), P(a, h)], [(a * .1, 0), (b * .1, 0), (b * .1, .03), (a * .1, .03)], color, "plaster", [(math.sin(a), 0, math.cos(a)), (math.sin(b), 0, math.cos(b)), (math.sin(b), 0, math.cos(b)), (math.sin(a), 0, math.cos(a))]); k.poly([(0, h, 0), P(a, h), P(b, h)], [(0, 0), (.1, 0), (.1, .05)], color, "plaster", (0, 1, 0))
         for a in (A[0], A[-1]): k.poly([(0, 0, 0), P(a, 0), P(a, h), (0, h, 0)], [(0, 0), (.1, 0), (.1, .05), (0, .05)], "#F0D68C", "plaster", None, two=True)
@@ -762,7 +762,7 @@ def woolsack(k, x, z, ry=0, h=.24, r=.085, seed=1):
     """An open sack full of fleece."""
     sack(k, x, z, h, r, ry, None, "#B9A078", seed)
     if k.far: return
-    q = random.Random(seed); [k.ball(r * q.uniform(.40, .56), tone("#EDE6D6", q, .92, 1.04), x + math.sin(i * 2.4) * r * .42 * (i > 0), h * (.94 + .06 * (i == 0)), z + math.cos(i * 2.4) * r * .38 * (i > 0), sy=.8, seg=7, surf="plaster", rough=.16, seed=i) for i in range(6 if k.near else 2)]
+    q = random.Random(seed); [k.ball(r * q.uniform(.40, .56), tone("#EDE6D6", q, .92, 1.04), x + math.sin(i * 2.4) * r * .42 * (i > 0), h * (.94 + .06 * (i == 0)), z + math.cos(i * 2.4) * r * .38 * (i > 0), sy=.8, seg=7, surf="plaster", rough=.16, seed=i) for i in range(6 if k.near else 1)]
 def shroom(k, x, z, s=1, color="#8E5B3A", y=0, dots=False):
     if k.far: return
     k.lathe([(.011 * s, 0), (.013 * s, .010 * s), (.009 * s, .034 * s)], "#E8DFCC", 7, x, y, z, surf="plaster", cap=False); k.lathe([(.010 * s, .030 * s), (.029 * s, .032 * s), (.027 * s, .044 * s), (.014 * s, .056 * s), (0, .059 * s)], color, 9, x, y, z, surf="plaster", cap=False)
@@ -927,7 +927,7 @@ def muehle(k):
     # ---- the gallery
     for i in range(16 if not k.far else 0):
         with k.at(ry=i * PI / 8):
-            f = SEC8 if i % 2 else 1; lite(k, (0, H1 + .004, .44 * f), (0, H1 + .004, (G - .015) * f), .036, .046, OAK2, up=(0, 1, 0), hide="+z", keep=True); strut(k, (0, H1 - (.25 if i else .135), A * f + (.010 if not i % 2 else .02) + (.03 if not i else 0)), (0, H1 - .02, (G - .075) * f), .034, .034, OAK2, keep=k.near)
+            f = SEC8 if i % 2 else 1; None if i % 2 and not k.near else lite(k, (0, H1 + .004, .44 * f), (0, H1 + .004, (G - .015) * f), .036, .046, OAK2, up=(0, 1, 0), hide="+z", keep=True); strut(k, (0, H1 - (.25 if i else .135), A * f + (.010 if not i % 2 else .02) + (.03 if not i else 0)), (0, H1 - .02, (G - .075) * f), .034, .034, OAK2, keep=k.near)
             if k.near and i: k.box(.040, .10, .024, OAK2, 0, H1 - .31, A * f + .014, b=0, surf="timber", vert=True)      # the corbel under it
     for i in range(8):
         with k.at(ry=i * PI / 4):
@@ -1004,7 +1004,7 @@ def muehle(k):
                 for i, (x, c) in enumerate(((.575, "#E9DDC2"), (.632, "#D9C49A"), (.688, "#E9DDC2"))): upright(k, x, .070, .085, .024, i, c, i + 2, y=.284)
                 for i, c in enumerate(("#C9962E", "#D0A03A", "#C08A28")): k.lathe([(.014, 0), (.016, .004), (.016, .050), (.007, .062), (.007, .076), (.009, .078), (.009, .086), (0, .087)] if k.near else [(.016, 0), (.016, .052), (.008, .064), (.008, .086)], c, 9, .76 + .042 * i, .284, .060 + .010 * (i % 2), surf="painted")
         k.anchor("shelf", .71, .30, .36)
-    with k.level(3): handcart(k, -.60, .64, 2.55, load=lambda k: [pillow(k, -.08, 0, 0, .21, .075, .125, 1.45, 0, FLOUR, 3), pillow(k, .07, 0, .005, .21, .075, .125, 1.62, 0, "#CDBB98", 7), pillow(k, -.01, .062, 0, .21, .070, .125, 1.5, 0, FLOUR, 11)])
+    with k.level(3): handcart(k, -.60, .64, 2.55, load=lambda k: None if k.far else [pillow(k, -.08, 0, 0, .21, .075, .125, 1.45, 0, FLOUR, 3), pillow(k, .07, 0, .005, .21, .075, .125, 1.62, 0, "#CDBB98", 7), pillow(k, -.01, .062, 0, .21, .070, .125, 1.5, 0, FLOUR, 11)])
     # ---- on the ground
     k.patch([(-.20, .99), (.20, .99), (.24, .60), (-.24, .60)], "cobble", .014); k.patch([(.22, .82), (.62, .80), (.66, .42), (.36, .46), (.22, .62)], "gravel", .010)
     millstone(k, -.335, 0, .585, .165, .052, -.62, .24)
@@ -1081,7 +1081,7 @@ def bauernhof(k):
     hayheap(k, -.815, 0, .56, .150, .135, 3, "#8A6B4C", 1.0, 1.15); fork(k, (-.775, .09, .575), (-.63, .52, .47)); k.block(-.97, -.66, .40, .74)
     if not k.far: [slab(k, l, .055, .018, GREY, x, 0, z, "timber", keep=True) if not ry else None for l, x, z, ry in ((.33, -.815, .745, 0),)]
     trough(k, .345, .70, .40, .17, .150, 0, True); pump(k, .345, .575, 0)
-    for i, (x, z) in enumerate(((.235, .345), (.325, .355))): churn(k, x, z, 0, 1.0 + .08 * i)
+    for i, (x, z) in enumerate(((.235, .345), (.325, .355))[:1 if k.far else 2]): churn(k, x, z, 0, 1.0 + .08 * i)
     k.block(.19, .37, .30, .41); bucket(k, .115, .715, fill=None)
     with k.level(2, 2): can(k, .515, .885, .5)
     with k.level(4, 4): can(k, .085, .600, 2.4)
@@ -1248,7 +1248,7 @@ def kuhweide(k):
         k.block(-.22, .22, -.09, .09); slab(k, .44, .026, .17, "#A28E74", 0, .150, 0, "planks", keep=True); [slab(k, .030, .15, .14, OAK2, s * .17, 0, 0, "timber", hide="+y-y", keep=not k.far) for s in (-1, 1)]; [churn(k, a, b, .176, c) for a, b, c in ((-.125, .005, 1), (.0, -.01, 1.06), (.135, .012, .92)) if not k.far or a == 0]
     k.anchor("work", -.80, 0, .40); bucket(k, -.505, .60, ry=.6)
     trough(k, .62, -.760, .50, .15, .135, .02); pump(k, .64, -.862, 0, .42); salt(k, 1.27, .66)
-    with k.at(1.06, 0, -.56): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.80, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.42, tones=(.84, 1.14), density=.54, roots=.7)
+    with k.at(1.06, 0, -.56): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.80, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.42, tones=(.84, 1.14), density=(.54, .40, .54)[k.lod], roots=.7)
     # ---- the meadow is used: a trodden track, molehills, cow pats, a boulder to rub against
     k.patch([(-.13, .60), (.14, .58), (.16, .36), (.02, .20), (-.22, .10), (-.52, .08), (-.66, .02), (-.66, .16), (-.46, .24), (-.24, .34)], "soil", .007, "#DCCBAA", wobble=.035) if not k.far else None
     if not k.far:
@@ -1280,7 +1280,7 @@ def kuhweide(k):
     with k.level(3):
         x0, x1, zb, zf = .31, .76, -.80, -.42
         with k.at(.535, 0, -.50):
-            k.block(-.215, .235, -.12, .14); slab(k, .43, .026, .23, "#B39873", 0, .335, 0, "planks", keep=True); k._flat(0, .19, .41, .29, 0, "wall", "planks", .085, 0, True); [k.box(.036, .815 if q < 0 else .72, .036, OAK2, s * .205, 0, q * .115, b=.004 if k.near else 0, surf="timber", vert=True, keep=True) for s in (-1, 1) for q in (-1, 1)]
+            k.block(-.215, .235, -.12, .14); slab(k, .43, .026, .23, "#B39873", 0, .335, 0, "planks", keep=True); k._flat(0, .19, .41, .29, 0, "wall", "planks", .085, 0, True); [k.box(.036, .815 if q < 0 else .72, .036, OAK2, s * .205, 0, q * .115, b=.004 if k.near else 0, surf="timber", vert=True, keep=q > 0 or not k.far) for s in (-1, 1) for q in (-1, 1)]
             k.awning(0, .84, .50, .36, ["door", "#E6DCC6"], drop=.13, z=-.135); slab(k, .39, .018, .10, "#A58B68", 0, .565, -.075, "planks", keep=not k.far); k._flat(0, .58, .40, .46, 0, "#A08B70", "planks", -.128, 0, True); plank_board(k, "hofkaese", 0, .235, .36, .088, .012)
             if not k.far:
                 for x, y, z, r, c, cut in ((-.135, .361, .01, .058, "#D9A94E", False), (-.135, .394, .012, .052, "#E0BB6A", False), (.0, .361, .025, .062, "#C98A3C", True), (.135, .361, .0, .050, "#E9D9A8", False), (.135, .394, .004, .046, "#D9A94E", False)): cheese(k, x, y, z, r, .032, c, cut, 2.6)
@@ -1331,7 +1331,7 @@ def schafweide(k):
     with k.at(X, 0, Z), k.on("+x", w): climber(k, [(-.20, .04), (-.205, .40), (-.17, .74)], "ivy", .14, .075, .035, seed=6)
     woolsack(k, -.115, -.62, .3, .25, .088, 2); woolsack(k, -.09, -.43, 1.2, .21, .080, 5); k.block(-.19, -.02, -.71, -.35)
     trough(k, .745, .06, .42, .16, .125, PI / 2 + .04); hayheap(k, .74, 0, -.26, .115, .085, 4) ; bucket(k, .60, -.12)
-    with k.at(.630, 0, .56): broadleaf(k, 19, 1.72, .064, first=.36, lean=.24, limbs=8, R=.60, angle=(1.25, .40), pics=("beech1", "linden"), size=.33, tones=(.86, 1.18), density=.66, roots=.6)
+    with k.at(.630, 0, .56): broadleaf(k, 19, 1.72, .064, first=.36, lean=.24, limbs=8, R=.60, angle=(1.25, .40), pics=("beech1", "linden"), size=.33, tones=(.86, 1.18), density=(.62, .46, .62)[k.lod], roots=.6)
     k.anchor("work", .02, 0, -.40, -PI / 2)
     # ---- level 2: the porch where the wool is spun
     with k.level(2):
@@ -1495,15 +1495,15 @@ def foersterhaus(k):
         with k.at(-.725, 0, .70, ry=.08):   # the store: four posts, a shingled roof, logs to the top
             x0, x1 = -.215, .215; k.block(x0, x1, -.13, .13)
             for x in (x0 + .015, x1 - .015):
-                for z, h in ((-.12, .74), (.12, .62)): k.box(.034, h, .034, OAK2, x, 0, z, b=.004 if k.near else 0, surf="timber", vert=True, keep=True)
+                for z, h in ((-.12, .74), (.12, .62))[1 if k.far else 0:]: k.box(.034, h, .034, OAK2, x, 0, z, b=.004 if k.near else 0, surf="timber", vert=True, keep=True)
             k.slope((x0 - .06, .60, .205), (x1 + .06, .60, .205), (x1 + .06, .785, -.185), (x0 - .06, .785, -.185), "roof", .016, "shingle"); lite(k, (x0 - .02, .615, .12), (x1 + .02, .615, .12), .030, .034, OAK2, keep=True); k.box(x1 - x0, .022, .24, OAK2, 0, .03, 0, b=0, surf="timber")
             with k.on("-z", .115): [k.bar((-x1 + .01, y, 0), (-x0 - .01, y, 0), .070, .012, tone("#8E8273", k.R, .85, 1.1), "timber", (0, 0, 1), 0, 0, 9, "", False, True) for y in ((.12, .215, .31, .405, .50) if not k.far else (.30,))]
             with k.on("+z", .0): woodpile(k, x0 + .035, x1 - .035, .052, .44, .095, 9)
             with k.on("+z", -.10): holzseiten(k, x0 + .035, x1 - .035, .052, .43, .19)
         with k.at(.78, 0, .80, ry=.35): k.block(-.16, .16, -.07, .07); sawhorse(k) if False else None
         # bundles of firewood, tied, ready to be fetched
-        for i, (x, y, z, ry) in enumerate(((.60, .055, .84, .25), (.74, .055, .80, .15), (.67, .150, .82, .2))):
-            with k.at(x, y, z, ry=ry):
+        for i, (x, y, z, ry) in enumerate(((.60, .055, .84, .25), (.74, .055, .80, .15), (.67, .150, .82, .2))[2 if k.far else 0:]):
+            with k.at(x, y if not k.far else .08, z, ry=ry, s=1.6 if k.far else 1):
                 for j in range(7 if k.near else 1): a = j * 2 * PI / 6; o = (.036 * math.sin(a), .036 * math.cos(a)) if j < 6 else (0, 0); r = .0186 if k.near else .052; k.tube([(o[0], o[1], -.095), (o[0], o[1], .095)], r, ("#D8C6AE", "#C9A67A", "#CDB79A")[j % 3], 6 if k.near else 7, "bark" if j % 2 or not k.near else "timber", keep=not k.far); [k.poly([(o[0] + math.sin(b) * r, o[1] + math.cos(b) * r, z_) for b in (2 * PI * t / 6 for t in range(6))], [(math.sin(t) * .02, math.cos(t) * .02) for t in range(6)], "#D2B793", "timber", (0, 0, s_)) for z_, s_ in ((.0955, 1), (-.0955, -1))]
                 if k.near: [k.lathe([(.0600, z_), (.0600, z_ + .010)], "#B0905C", 10, 0, 0, 0, surf="straw", cap=False) if False else k.tube([(math.sin(b) * .0585, math.cos(b) * .0585, z_) for b in (2 * PI * t / 10 for t in range(11))], .0045, "#B0905C", 4, "straw", keep=True) for z_ in (-.045, .045)]
         k.block(.52, .82, .70, .92); k.anchor("shelf", .67, .20, .82)
