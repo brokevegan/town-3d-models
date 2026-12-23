@@ -125,7 +125,7 @@ def letterbox(k, x, y, color="#4B5A50", news=True):
     if news: k.tube([(x - .052, y - .080, .030), (x + .052, y - .080, .030)], .013, "#D9D5C8", 7, "plaster"); k.tube([(x, y - .080, .030), (x + .004, y - .080, .030)], .0138, "#B5483C", 7)
 def woodpile(k, x0, x1, y0, h, z=0, seed=1):
     """Stacked firewood: cut ends with a rim of bark, round, halved and quartered logs (in the frame of a wall)."""
-    r = random.Random(seed); s = (.064, .11, .2)[k.lod]; dy = s * .86; rows = max(1, int(h / dy)); w = x1 - x0; cols = max(1, round(w / s)); k.poly([(x0, y0, z - .03), (x1, y0, z - .03), (x1, y0 + rows * dy, z - .03), (x0, y0 + rows * dy, z - .03)], [(0, 0), (.5, 0), (.5, .5), (0, .5)], "#B79C82", "bark", (0, 0, 1), ao=.55)
+    r = random.Random(seed); s = (.064, .11, .15)[k.lod]; dy = s * .86; rows = max(1, int(h / dy)); w = x1 - x0; cols = max(1, round(w / s)); k.poly([(x0, y0, z - .03), (x1, y0, z - .03), (x1, y0 + rows * dy, z - .03), (x0, y0 + rows * dy, z - .03)], [(0, 0), (.5, 0), (.5, .5), (0, .5)], *(("#B79C82", "bark") if k.near else ("#6E5643", "timber")), (0, 0, 1), ao=.55 if k.near else .8)
     for j in range(rows):
         odd = j % 2; c = cols - odd * 1
         for i in range(c):
@@ -303,9 +303,9 @@ def holzseiten(k, x0, x1, y0, h, z1):
     """The two sides and the top of a pile of firewood: the logs lie across, from the wall (z = 0) to z1."""
     n = (6, 3, 1)[k.lod]; d = h / n
     for x, s in ((x0, -1), (x1, 1)):
-        k.poly([(x, y0, 0), (x, y0, z1), (x, y0 + h, z1), (x, y0 + h, 0)], [(0, 0), (.5, 0), (.5, 1), (0, 1)], "#D8C0A6*1.3", "bark", (s, 0, 0), ao=.6)
+        k.poly([(x, y0, 0), (x, y0, z1), (x, y0 + h, z1), (x, y0 + h, 0)], [(0, 0), (.5, 0), (.5, 1), (0, 1)], *(("#D8C0A6*1.3", "bark") if k.near else ("#8F7258", "timber")), (s, 0, 0), ao=.6 if k.near else .9)
         for i in range(n if k.near else 0): k.tube([(x - s * .010, y0 + d * (i + .5), .004), (x - s * .012, y0 + d * (i + .5), z1 - .004)], d * .50, ("#E6CDB2*1.4", "#EFD8BE*1.4", "#D6BB9F*1.4")[i % 3], 6, "bark")
-    k.poly([(x0, y0 + h, z1), (x1, y0 + h, z1), (x1, y0 + h, 0), (x0, y0 + h, 0)], [(0, 0), (0, 1), (.5, 1), (.5, 0)], "#E6CDB2*1.3", "bark", (0, 1, 0), ao=.85)
+    k.poly([(x0, y0 + h, z1), (x1, y0 + h, z1), (x1, y0 + h, 0), (x0, y0 + h, 0)], [(0, 0), (0, 1), (.5, 1), (.5, 0)], *(("#E6CDB2*1.3", "bark") if k.near else ("#9A7D62", "timber")), (0, 1, 0), ao=.85 if k.near else .95)
 def tor(k, *a, double=False, slot=True, **o):
     """k.door with real joinery: grooves and beads around the panels, a weather bar and a letter slot; double: two leaves with a cover strip.
     Far away it stands a little more in front of the wall, which is one large and not quite even face there."""
@@ -579,7 +579,7 @@ def fachwerk(k):
         a, b = (x0, x1) if flip > 0 else (x1, x0); T_((a, lo), (b, hi), w=.040)
     with k.on("+z", f):
         wand(k, -w / 2, w / 2, y0, y1, "wall", [fen(k, -.33, sy, .245, .34, 3, box="red", **win), fen(k, .33, sy, .245, .34, 0, box="red", **win), fen(k, 0, H2 + .20, .22, .28, 5, **win), fen(k, 0, H2 + .635, .13, .15, look="dark", frame=OAK, bars=(1, 1), sill=None, depth=.03)], gable=(0, y1 + rise, w / 2), ground=False, corners=.010)
-        k.bar((-w / 2 - .030, y0 + .035, .015), (w / 2 + .030, y0 + .035, .015), .075, .030, OAK, "timber", (0, 0, 1), .005, .002, .27, "-z", "flat", keep=True); T_((-w / 2 - .010, y1 - .035), (w / 2 + .010, y1 - .035), w=.062, t=.016); T_((-w / 2, y1 + .035), (w / 2, y1 + .035), w=.062, t=.032); [k._flat(q * .20, y1 + .33, .050, .54, .016, OAK, "timber", 0, 0, True) for q in (-1, 1)] if k.far else None
+        k.bar((-w / 2 - .030, y0 + .035, .015), (w / 2 + .030, y0 + .035, .015), .075, .030, OAK, "timber", (0, 0, 1), .005, .002, .27, "-z", "flat", keep=True); (T_((-w / 2 - .010, y1), (w / 2 + .010, y1), w=.130, t=.030), None) if k.far else (T_((-w / 2 - .010, y1 - .035), (w / 2 + .010, y1 - .035), w=.062, t=.016), T_((-w / 2, y1 + .035), (w / 2, y1 + .035), w=.062, t=.032)); [k._flat(q * .20, y1 + .33, .050, .54, .016, OAK, "timber", 0, 0, True) for q in (-1, 1)] if k.far else None
         for x in (-.655, -.478, -.182, .182, .478, .655): T_((x, y0 + .07), (x, y1 - .065), w=.050)
         T_((0, y0 + .07), (0, y1 - .065), w=.054)
         for s in (-1, 1):
@@ -729,7 +729,7 @@ def rathaus(k):
         k.anim("fahne", "sway", "y", .35, .8)
     # ---- the square in front
     for s in (-1, 1):
-        k.block(s * .62 - .05, s * .62 + .05, .93, 1.03); (k.lathe([(.050, 0), (.046, .045), (.022, .060)], "#FFFFFF", 9, s * .62, .012, .98, surf="ashlar") if not k.far else None); k.tube([(s * .62, .05, .98), (s * .62, 1.2, .98), (s * .62, 2.40, .98)], [.0165, .0135, .009], "#E8E4DA", 7, keep=True); k.ball(.024, GOLD, s * .62, 2.42, .98, seg=8) if k.near else None
+        k.block(s * .62 - .05, s * .62 + .05, .93, 1.03); (k.lathe([(.050, 0), (.046, .045), (.022, .060)], "#FFFFFF", 9, s * .62, .012, .98, surf="ashlar") if not k.far else None); k.tube([(s * .62, .05, .98), (s * .62, 1.2, .98), (s * .62, 2.40, .98)][::1 if not k.far else 2], [.0165, .0135, .009][::1 if not k.far else 2], "#E8E4DA", 7, keep=True); k.ball(.024, GOLD, s * .62, 2.42, .98, seg=8) if k.near else None
         with k.part("flagge" + ("1" if s < 0 else "2"), (s * .62, 2.3, .98)): k.tube([(s * .62, 2.335, .98), (s * .62 + s * .250, 2.335, .98)], .006, IRON, 5); flag(k, s)
         k.anim("flagge" + ("1" if s < 0 else "2"), "sway", "y", .9, .16, s)
         (parkbench(k, s * 1.02, .60, -s * .12), stonetub(k, s * .46, .60)) if not k.far else None
@@ -1368,7 +1368,7 @@ def buecherei(k):
                     k.bar(add(p0, mul(n, -.018)), add(p1, mul(n, -.018)), .066, .022, TV, "painted", (sx, 0, 0), .005 if k.near else 0, 0, 9, "", True if not k.near else "flat", keep=True)
             if q > 0: k.pipe(L - .06, -e * sl + .006, hw + e + .020, hw + .022, -H + .02)
             gaube(k, -.02, .10, kx + .176, .36, .27, .38, "wall", "roof", 4 if q > 0 else 0, trim=TV, frame=TV, trimsurf="plaster", rise=.16)
-    k.ridgetiles((0, H + top + .04, Z + L + .004), (0, H + top + .04, Z - L - .004), "roof"); schlot(k, .26, H + ky + .02, Z - .26, .56, .15, pots=2); slab(k, .13, .05, .13, SAND, 0, H + top + .055, f + .055, b=.010, keep=not k.far); owl(k, 0, H + top + .10, f + .055, 1.25)
+    k.ridgetiles((0, H + top + .04, Z + L + .004), (0, H + top + .04, Z - L - .004), "roof"); schlot(k, .26, H + ky + .02, Z - .26, .56, .15, pots=2); slab(k, .13, .05, .13, SAND, 0, H + top + .055, f + .055, b=.010, keep=True); owl(k, 0, H + top + .10, f + .055, 1.25)
     # outside: a cart with books, the bookcase where everybody may take one, benches, a bicycle
     x, z = -.60, f + .20; k.block(x - .17, x + .17, z - .08, z + .09)
     with k.at(x, 0, z, ry=.12):
