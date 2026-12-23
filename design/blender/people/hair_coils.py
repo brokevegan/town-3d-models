@@ -5,7 +5,11 @@
 # How this hair is made: always real shapes, the strand picture only adds the fine lines.
 #   H.shell(...)     the closed volume. A square net laid over the head like a cloth (no pole at the crown), with soft lobes; it may roll over
 #                    the hairline (ov), so that no hard edge shows. It answers H.vol, so all locks of the kit lie on it.
-#   H.curl(...)      a corkscrew lock with body: a tapering strand wound round a line
+#   H.cover(...)     the volume is laid out with whorls: small flat curls, each wound from a dark middle outwards, tilted so that they lie over each
+#                    other like scales and make an uneven outline. This, not the strand picture, is what makes afro, coils and puffs look curly.
+#   H.ringlet(...)   a corkscrew lock: a rounded ribbon wound round a line
+#   s.hold(...)      points that belong together (a whorl, one ring of a loc) hang on the same places of the skin: they keep their shape on every
+#                    head, and the file gets about a fifth smaller (deflate finds the same numbers again)
 #   H.rope(...)      twists (two strands: a flat section that turns), locs (round, uneven), plaits (three strands: weave=True lays them in Vs)
 #   H.tufts(...)     little open ends that stand on the volume and break its outline
 #   H.pom(...)       a round volume away from the head (puffs)
@@ -25,13 +29,27 @@ class Deep:
     def ray_cast(s, o, d, dist):
         if s.k != tuple(o): s.k = tuple(o); s.v = float(s.f(np.array(o)))
         return (o, d, 0, dist * (1 - s.v)) if s.v > .01 else (None,) * 4
+class Shade:
+    """Like Deep, with a darkness for single points: dark = {index: 0…1}."""
+    def __init__(s, m, N, dark, dist, deep=None): s.d, s.k, s.v, s.deep = dist, None, 0, deep; s.t = {tuple(Vector(m.v[i] + N[i] * .014)): v for i, v in dark.items()}
+    def ray_cast(s, o, d, dist):
+        if s.k != tuple(o): s.k = tuple(o); s.v = s.t.get(s.k); s.v = (float(s.deep(np.array(o))) if s.deep else 0) if s.v is None else s.v
+        return (o, d, 0, dist * (1 - s.v)) if s.v > .01 else (None,) * 4
+def tied(B, m, hold):
+    """The points i of m hang on the skin where hold[i] does: a small thing keeps its shape on every head instead of being drawn out point by point."""
+    if not hasattr(B, "_tie"):
+        B._tie = {}; old = B.bind; B.bind = lambda P: old(np.array([B._tie.get(p.tobytes(), p) for p in np.asarray(P, float)]))
+    for i, c in hold.items(): B._tie[np.asarray(m.v[i], float).tobytes()] = np.array(c, float)
 class Coils(Hair):
     ao = .10
+    grid = 6      # points lie on a grid of 6 / 32767 of 7 units: less than half a millimetre
     noao = True
     deep = None      # deep(point) 0…1: how dark it is there, because hair lies over it
     def roots(s, low, high, most=.8):
         """Dark at the volume, light at the ends: between low and high above the skin."""
         s.deep = lambda p: most * smooth(high, low, s.B.where(p)[2]) if p[1] > s.B.SC[1] - .30 else 0.0
+    def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.held, s.dark = {}, {}
+    def hold(s, i0, c): s.held.update({i: c for i in range(i0, len(s.m.v))})      # everything made since point i0
     # ---- places
     def dir(s, t, ph): return V3(math.sin(ph) * math.sin(t), math.cos(ph), math.sin(ph) * math.cos(t))
     def flow(s, t, ph, swirl=0.0): return V3(math.cos(ph) * math.sin(t), -math.sin(ph), math.cos(ph) * math.cos(t)) + V3(math.cos(t), 0, -math.sin(t)) * swirl      # away from the crown, down the head
@@ -47,8 +65,9 @@ class Coils(Hair):
         def f(d): c = np.sort(np.arccos(np.clip(D @ d, -1, 1)) - w * .6)[:2]; return min(1, (c[1] - c[0]) * math.sqrt(n) * .42) ** sharp - .5
         return f
     # ---- the volume
-    def shell(s, line, lift, n=(24, 12), ov=0.0, bump=None, kind="coil", tone=.86, tile=.055, round_=.40, u=(.36, .64), radial=False, shade=None, slit=None, reg="under"):
-        """lift(t, ph): thickness; ov(t): how far (angle) it hangs over the hairline; bump(direction): added to the thickness;
+    def shell(s, line, lift, n=(24, 12), ov=0.0, bump=None, kind="coil", tone=.86, tile=.055, round_=.40, u=(.36, .64), radial=False, shade=None, slit=None, reg="under", flow=0):
+        """flow: the strands run from the crown down to the hairline, with so many partings between them (short, brushed hair); 0: they run across, for curls.
+        lift(t, ph): thickness; ov(t): how far (angle) it hangs over the hairline; bump(direction): added to the thickness;
         shade(t, ph): tone of a face; slit: (half width, how far back -1…1) opens the volume along the middle, so that a parting shows the skin."""
         n = n[min(s.q, len(n) - 1)]; B = s.B; E = s.rim(line); ov = F(ov); lf = lift if callable(lift) else (lambda t, ph: lift); u0, u1 = sheets.STRIPS[kind if kind in sheets.STRIPS else kind + "0"]; a, b = lerp(u0, u1, u[0]), lerp(u0, u1, u[1])
         def thick(t, ph): e = (E(t) + ov(t) - ph) / round_; g = min(1, max(0, e)); k = 1 - (1 - g) ** 2.4; return lf(t, ph) * (k if ov(t) <= .02 else lerp(.50, 1, k)) + (bump(s.dir(t, ph)) * min(1, g * 3) if bump else 0)
@@ -60,6 +79,7 @@ class Coils(Hair):
                 x, t = square(i, j, n); P[i, j] = (x, t); ph = (E(t) + ov(t)) * x; I[i, j] = s._v(at(t, ph, thick(t, ph) + (.006 if x < .999 or ov(t) > .02 else .003)), B)
                 if slit and i * 2 == n and j * 2 / n - 1 > slit[1]: p = s.m.v[I[i, j]].copy(); s.m.v[I[i, j]] = p - V3(slit[0], .006, 0); J_[i, j] = s._v(p + V3(slit[0], -.006, 0), B)      # the right side of the parting has points of its own
         L = tile * 12; wave = lambda v: .33 + .42 * abs((v / .42) % 2 - 1); h = 1.35 / n
+        if flow: tri = lambda v: abs((v / pi * flow) % 2 - 1); uv_ = lambda c, h, L: (lerp(a, b, lerp(.5, tri(P[c][1]), smooth(.15, .45, P[c][0]))), lerp(.30, .955, P[c][0] ** 1.3) - .05 * (P[c][0] > .99) * (sum(c) % 2))
         for i in range(n):
             for j in range(n):
                 f = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
@@ -82,10 +102,10 @@ class Coils(Hair):
         for i in range(len(s.N)): v = N[i] if np.dot(N[i], s.N[i]) >= 0 else -N[i]; s.N[i] = unit(lerp(v, s.N[i], keep))
     # ---- locks
     def _face(s, f, uv, tone, slot="hair", reg=""): s.m.face(f, slot=slot, tone=round(tone, 2), reg=reg); s.uv.append(uv)
-    def ringlet(s, P, r, w, turns, phase=0.0, hand=1, seg=7, tone=1.0, v=(.05, .97), tip=.6, out=.45, reg=""):
-        """A tiny coil: a flat ribbon wound round P (two points a step)."""
+    def ringlet(s, P, r, w, turns, phase=0.0, hand=1, seg=7, tone=1.0, v=(.05, .97), tip=.6, out=.45, reg="", round_=0.0, shade=0.0):
+        """A coil: a ribbon wound round P (two points a step). round_: its light is that of a rounded strand; shade: how dark its inner side is."""
         n = max(4, int(round(seg * turns))); Q = spline(P, n + 1); fr = frames(Q, up=unit(Q[0] - s.B.SC)); a, b = s._strip("straight"); R = []; s.pts += Q
-        for i in range(n + 1): x = i / n; t, sd, up_ = fr[i]; th = phase + hand * TAU * turns * x; d = up_ * math.cos(th) + sd * math.sin(th); p = Q[i] + d * r * lerp(.4, 1, smooth(0, .3, x)); hw = w / 2 * lerp(1, tip, x); nn = unit(d * (1 - out) + unit(Q[i] - s.B.SC) * out); R.append([s._v(p - t * hw, s.B, n=nn), s._v(p + t * hw, s.B, n=nn)])
+        for i in range(n + 1): x = i / n; t, sd, up_ = fr[i]; th = phase + hand * TAU * turns * x; d = up_ * math.cos(th) + sd * math.sin(th); p = Q[i] + d * r * lerp(.4, 1, smooth(0, .3, x)) * lerp(1, .55, smooth(.7, 1, x)); hw = w / 2 * lerp(.6, 1, smooth(0, .2, x)) * lerp(1, tip, smooth(.5, 1, x)); o_ = unit(Q[i] - s.B.SC); nn = d * (1 - out) + o_ * out; i0 = len(s.m.v); R.append([s._v(p - t * hw, s.B, n=unit(nn - t * round_)), s._v(p + t * hw, s.B, n=unit(nn + t * round_))]); s.hold(i0, Q[i]); s.dark.update({j: shade * smooth(.35, -.9, float(np.dot(d, o_))) for j in R[-1]})
         for i in range(n): g = lambda k: lerp(v[0], v[1], k / n); s._face((R[i][0], R[i][1], R[i + 1][1], R[i + 1][0]), [(a, g(i)), (b, g(i)), (b, g(i + 1)), (a, g(i + 1))], tone, reg=reg)
     def curl(s, P, r, thick, turns, phase=0.0, hand=1, per=7, arc=3, kind="straight", tone=1.0, tip=.30, v=(.04, .97), reg="", bone=None):
         """A strand of half width `thick` wound round the line P at the distance r, tapering to its tip."""
@@ -100,9 +120,10 @@ class Coils(Hair):
         for i in range(n + 1):
             x = i / n; t, _, _ = fr[i]; o = unit(Q[i] - (s.B.SC + V3(0, min(0, Q[i][1] - s.B.SC[1] + .25), 0))); o = unit(o - t * np.dot(o, t)) if up_ is None else fr[i][2]; sd = np.cross(t, o); rr = r(x); wa, wb = rr if isinstance(rr, tuple) else (rr, rr); ring = []
             if spin: c_, s_ = math.cos(spin(x)), math.sin(spin(x)); o, sd = o * c_ + sd * s_, sd * c_ - o * s_
+            i0 = len(s.m.v)
             for g in A: k, sh = form(x, g) if form else (1, 0); q = Q[i] + sd * (math.sin(g) * wa * k + sh * wa) + o * math.cos(g) * wb * k; ring.append(s._v(q, s.B, n=unit(sd * math.sin(g) / max(wa, 1e-6) + o * math.cos(g) / max(wb, 1e-6))))
             if bone: [s.m.w.__setitem__(j, bone(Q[i])) for j in ring]
-            R.append(ring)
+            s.hold(i0, Q[i]); R.append(ring)
         U = [lerp(a, b, lerp(u[0], u[1], (1 - abs(2 * k / arc - 1)) if closed else k / (arc - 1))) for k in range(arc + 1)]; g = lambda i: lerp(v[0], v[1], i / n); T = tone if callable(tone) else (lambda x: tone)
         for i in range(n):
             if weave:      # each step is one crossing: a strand runs from the edge at one step to the middle at the next, its picture from border to border (all points shared)
@@ -112,6 +133,21 @@ class Coils(Hair):
             for k in range(arc if closed else arc - 1): j = (k + 1) % arc; s._face((R[i][k], R[i][j], R[i + 1][j], R[i + 1][k]), [(U[k], g(i)), (U[k + 1], g(i)), (U[k + 1], g(i + 1)), (U[k], g(i + 1))], T(i / n), slot=slot, reg=reg)
         if cap: c = s._v(Q[-1] + fr[-1][0] * (r(1)[1] if isinstance(r(1), tuple) else r(1)) * .9, s.B, n=fr[-1][0]); bone and s.m.w.__setitem__(c, bone(Q[-1])); [s._face((R[-1][k], R[-1][(k + 1) % arc], c), [(U[k], v[1]), (U[k + 1], v[1]), ((U[k] + U[k + 1]) / 2, v[1])], T(1) * .9, slot=slot, reg=reg) for k in range(arc if closed else arc - 1)]
         return R
+    WHORL = table([(0, .34, .15, .34), (.25, .48, .27, .30), (.6, .58, .31, .16), (.85, .66, .24, .08), (1, .80, .08, .16)])      # along the winding: how far out, how wide (half), how high, all as shares of its radius
+    def whorl(s, c, n, r, seg, turns=1.2, hand=1, start=0.0, tone=1.0, reg="", far=.0):
+        """A small curl seen from above: a ribbon wound outwards round c, its light made round by the directions of its points; the middle is dark, the end lies free."""
+        x_ = unit(np.cross(n, V3(.31, .22, .93))); y_ = np.cross(n, x_); a, b = s._strip("straight"); a, b = lerp(a, b, .14), lerp(a, b, .86); R = []; i0 = len(s.m.v); s.pts.append(c)
+        for i in range(seg + 1):
+            k = i / seg; o, w, h = s.WHORL(k); t = start + hand * TAU * turns * k; d = x_ * math.cos(t) + y_ * math.sin(t); R.append((s._v(c + d * r * (o - w) + n * r * (h + .10), s.B, n=unit(n - d * .55)), s._v(c + d * r * (o + w) + n * r * (h - .14), s.B, n=unit(n * .62 + d * .9)))); s.dark[R[-1][0]] = lerp(.92, .30, smooth(0, .75, k)); s.dark[R[-1][1]] = lerp(.34, .10, k)
+        for i in range(seg): v = lambda j: lerp(.10, .97, j / seg); s._face((R[i][0], R[i][1], R[i + 1][1], R[i + 1][0]), [(a, v(i)), (b, v(i)), (b, v(i + 1)), (a, v(i + 1))], tone, reg=reg)
+        s.hold(i0, c)
+    def nrm(s, t, ph):
+        """The direction in which the volume looks."""
+        e = .05; f = lambda t, ph: s.at(t, ph, s.vol(t, ph)); n = np.cross(f(t, ph + e) - f(t, max(.01, ph - e)), f(t + e / max(.2, math.sin(ph)), ph) - f(t - e / max(.2, math.sin(ph)), ph)); n = unit(n); return n if np.dot(n, s.dir(t, ph)) > 0 else -n
+    def cover(s, k, r, seg=(6, 4), lo=0.0, hi=1.0, tilt=.55, up=.10, size=lambda t, x: 1.0, most=lambda t, x, ph: True, tone=(.88, 1.12), rim=(0, 0), rima=1.05, rimx=.985, rimr=.85, turns=(1.2, 1.05)):
+        """k (level 0, level 1) whorls spread over the volume made last; rim: more of them along the front hairline up to the angle rima."""
+        q = min(s.q, 1); g = s.r; L = [(t, ph, x, 1) for t, ph, x in s.spots(k[q], lo, hi, .35) if most(wrap(t), x, ph)] + [(t, (s.E(t) + s.ov(t)) * rimx * g.uniform(.975, 1.01), 1, rimr) for t in (lerp(-rima, rima, (i + g.uniform(.25, .75)) / max(1, rim[q])) for i in range(rim[q]))]; r = F(r[q] if isinstance(r, tuple) else r)
+        for t, ph, x, m in L: rr = r(x) * m * size(wrap(t), x) * g.uniform(.82, 1.20); n = s.nrm(t, ph); e = unit(np.cross(n, g.normal(0, 1, 3))); s.whorl(s.at(t, ph, s.vol(t, ph) + rr * up), unit(n + e * g.uniform(.2, 1) * tilt), rr, seg[q], turns[q], 1 if g.random() < .5 else -1, g.uniform(0, TAU), g.uniform(*tone))
     def tuft(s, p, n, d, long, wide, turn=0.0, kind="coil", tone=1.0, v=(.80, .995), reg="", bone=None):
         """One small open end: a strip of two triangles from p in direction d; it takes the light of the volume (n)."""
         a, b = s._strip(kind); sd = unit(np.cross(d, n + V3(.013, .02, .031))); e = np.cross(sd, d); sd = sd * math.cos(turn) + e * math.sin(turn); I = [s._v(q, s.B, n=n) for q in (p - sd * wide / 2, p + sd * wide / 2, p + d * long + sd * wide / 2, p + d * long - sd * wide / 2)]
@@ -148,8 +184,9 @@ class Coils(Hair):
         G = lambda f: (lambda P: sum((np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1)), V3(0, 0, 0)))([s.m.v[i] for i in f])
         for k, f in enumerate(s.m.f):      # from both sides visible, but the light needs to know the outside
             if np.dot(G(f), sum(s.N[i] for i in f)) < 0: s.m.f[k] = tuple(reversed(f)); s.uv[k] = s.uv[k][::-1]
-        s.m.v = [np.round(p / 7 * 32767 / 4) * 4 * 7 / 32767 for p in s.m.v]; N = [np.round(n * 16) / 16 for n in s.N]; s.uv = [[(round(a * 512) / 512, round(b * 256) / 256) for a, b in c] for c in s.uv]
-        return s.m, dict(corner=s.uv, normals=N, asis=True, noao=q == 3 and s.noao, aodist=s.ao, ao=[Deep(s.deep, s.ao)] if s.deep else (), meta=s.meta)
+        s.m.v = [np.round(p / 7 * 32767 / s.grid) * s.grid * 7 / 32767 for p in s.m.v]; N = [np.round(n * 16) / 16 for n in s.N]; s.uv = [[(round(a * 512) / 512, round(b * 256) / 256) for a, b in c] for c in s.uv]
+        if s.held: tied(s.B, s.m, {i: np.round(c, 4) for i, c in s.held.items()})
+        return s.m, dict(corner=s.uv, normals=N, asis=True, noao=q == 3 and s.noao, aodist=s.ao, ao=[Shade(s.m, N, s.dark, s.ao, s.deep)] if s.dark else [Deep(s.deep, s.ao)] if s.deep else (), meta=s.meta)
 def coils(*names, far=None):
     """@coils("curly"): fn(H, q, id) builds the levels 0 and 1. far(H, q, id) the levels 2 and 3; without it the kit draws one shape round the locks."""
     def deco(fn):
