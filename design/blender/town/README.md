@@ -31,6 +31,11 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 - **Light slits**: every opening now gets a dark joint behind its frame by itself (holes without a frame: pass `joint=False` in the hole). Where two walls meet in an INNER corner (porch against a wing), the
   wall that lies BEHIND must run on behind the one in front: `k.wall(pw / 2 - .05, bw / 2, ..., corners=(0, .016))`; walls that only touch open a slit in which sky and grass show. Look for thin
   white-over-green lines in your pictures, also with the camera close to the wall. Keep corner stones clear of window surrounds: `k.quoins(..., w=.11)`.
+- **For homes, open fault**: `wohnhaus` (version with the new porch roof) has a hole in the roof between the porch and the dormer; from the street, camera (1.6, .9, 2.4) looking at (-.15, 1.05, .3), you see the sky
+  through it. A narrow column of tiles hangs there alone. Please close it and check `wohnhaus2` for the same.
+- **Curtains** are a layer of their own close behind the glass (lower half of town-w-d.webp / town-s-d.webp; `cloth()` in interiors.py). Only walls, counters, sills and `card()` boards give a room its depth;
+  small things count as painted on them. That is why nothing tears any more when you look in at a slant. To check a window: `T.angles(id, {level: 1}, "town2-x.jpg", [x, y, z of the window], turn)` in assets-test.html.
+- **Corner stones** need both faces of a corner; on one face alone they look loose from the side.
 - **Panes stay flat** (build.py), so that the room behind the glass does not jump. Please build each of your models once more at the end, so that it gets the flat panes and the dark joints.
 - **Narrow room windows**: a "shop:" window that is narrower than 1.3 times its height shows a part of the room in the right proportions, not the whole room squashed.
 - **Clocks**: `k.disc(r, pic="clock")` has no hands; add `k.clockhands(r)` in front (`name=` when a tower has several faces, e.g. "uhr1", "uhr2"). In the game they show the time.

@@ -150,7 +150,7 @@ def canon(p):
     a = math.degrees(math.atan2(p[0], p[2] + .035)); e = NET.eye_c[0]; ea = math.degrees(math.atan2(e[0], X0[NET.balls[0][0]][2] + .035)); y = float(np.interp(p[1], [-.3, 0, NET.mouth_y, NET.nose_base, e[1], NET.brow_y, 1.1], [-.3, 0, .205, .300, .488, .580, 1.1])); return math.copysign(float(np.interp(abs(a), [0, ea, 90, 180], [0, 30.7, 90, 180])), a), y
 def pic(p): a, y = canon(p); return (.5 + max(-1, min(1, a / 90)) * .5, min(.794, (1 - (y - PIC_Y[0]) / (PIC_Y[1] - PIC_Y[0])) * PIC_H))
 def net_uv():
-    U = np.array([pic(p) for p in X0]); maw = {i for f, s in NET.faces if s == "maw" for i in f if i in NET.inner or i in NET.tongue}
+    U = np.array([pic(p) for p in X0]); maw = {i for f, s in NET.faces if s == "maw" for i in f if i in NET.inner or i in NET.tongue or X0[i, 2] < .27}
     for i in maw: U[i] = (.40, .90)
     U[NET.lash] = (.47, .90)
     for g in NET.tth: Y = X0[g]; lo, hi = Y.min(axis=0), Y.max(axis=0); U[g] = np.column_stack([.23 + .10 * (Y[:, 0] - lo[0]) / (hi[0] - lo[0]), .83 + .14 * (hi[1] - Y[:, 1]) / (hi[1] - lo[1])])

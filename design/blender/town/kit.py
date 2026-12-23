@@ -77,6 +77,7 @@ class Kit:
     def poly(k, pts, uv, color, surf="plaster", n=None, ao=None, two=False, wear=0, wind=None):
         """pts anticlockwise seen from the front. uv: repeats of the surface (x right, y up), or pixels of a drawn sheet.
         n: one normal, or one per point. wear: 0..1 (or a list) how much the point sits on a rubbed edge. wind: how far leaves move."""
+        if len(pts) < 3: print("!! a face with fewer than 3 points was left out"); return
         P = [k.m.p(p) for p in pts]
         if n is None:
             f = (0, 0, 0)
