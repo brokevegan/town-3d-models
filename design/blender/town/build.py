@@ -123,8 +123,9 @@ def unseen(k, polys, ground):
             return False
         if any(sees(p + nv * .0004) for p in pts): keep.append(q)
     return keep
-def trimmed(k, polys, limit):
-    """Leaves out the smallest separate pieces (hinges, twigs, bottles ...) until no level has more triangles than `limit`: for the views from afar."""
+def trimmed(k, polys, limit, near=False):
+    """Leaves out the smallest separate pieces (hinges, twigs, bottles ...) until no level has more triangles than `limit`.
+    near: a piece that is too much at level 3 stays at the levels before it (its node gets a twin that ends there, "lv1~2")."""
     top = max(n["lv"][0] for n in k.nodes.values()); tri = lambda q: len(q[2]) - 2; count = lambda Q, L: sum(tri(q) for q in Q if k.nodes[q[0]]["lv"][0] <= L <= k.nodes[q[0]]["lv"][1])
     if max(count(polys, L) for L in range(1, top + 1)) <= limit: return polys
     par = list(range(len(polys)))
@@ -138,20 +139,24 @@ def trimmed(k, polys, limit):
     for i in range(len(polys)): G.setdefault(find(i), []).append(i)
     def size(I):
         V = [p for i in I for p in polys[i][2]]; return sum((max(p[c] for p in V) - min(p[c] for p in V)) ** 2 for c in range(3)) ** .5 * (1.6 if polys[I[0]][1] == "leaf" else 1) + (9 if polys[I[0]][1] in ("windows", "shops", "boards") else 0)
-    order = sorted((size(I), I) for I in G.values()); gone = set()
+    order = sorted((size(I), I) for I in G.values()); gone = set(); big = part = 0; polys = list(polys)
     for L in range(1, top + 1):
         n = count([q for i, q in enumerate(polys) if i not in gone], L)
         for z, I in order:
             if n <= limit: break
             lo, hi = k.nodes[polys[I[0]][0]]["lv"]
-            if I[0] in gone or not lo <= L <= hi: continue
-            gone |= set(I); n -= sum(tri(polys[i]) for i in I); big = z
+            if I[0] in gone or not lo <= L <= hi or (near and MOVES(k, polys[I[0]][0])): continue
+            if near and lo < L:
+                n0 = polys[I[0]][0]; twin = f"{n0}~{L - 1}"; k.nodes.setdefault(twin, dict(k.nodes[n0], lv=(lo, L - 1)))
+                for i in I: polys[i] = (twin, *polys[i][1:])
+                n -= sum(tri(polys[i]) for i in I); big = max(big, z); part += len(I); continue
+            gone |= set(I); n -= sum(tri(polys[i]) for i in I); big = max(big, z)
         else:
             if n > limit: print(f"!! level {L}: still {n} triangles, limit {limit}")
-    print(f"  small pieces left out for the limit of {limit}: {len(gone)} faces, up to {big:.2f} long", flush=True); return [q for i, q in enumerate(polys) if i not in gone]
+    print(f"  small pieces left out for the limit of {limit}: {len(gone)} faces{f', and {part} at the higher levels' if part else ''}, up to {big:.2f} long", flush=True); return [q for i, q in enumerate(polys) if i not in gone]
 LIMIT = {0: 20000, 1: 4000, 2: 700}   # triangles for near, middle and far, at every level of a building (near for small things: 4000)
 def bake(k, a, lod):
-    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); whole = polys; polys = unseen(k, polys, a["ground"]); polys = trimmed(k, polys, 4000 if not lod and a["group"] == "small" else LIMIT[lod]); print(f"  detail {lod}: {len(whole) - len(polys)} of {len(whole)} faces left out", flush=True); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
+    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; polys = shown(polys); whole = polys; polys = unseen(k, polys, a["ground"]); polys = trimmed(k, polys, 4000 if not lod and a["group"] == "small" else LIMIT[lod], not lod); print(f"  detail {lod}: {len(whole) - len(polys)} of {len(whole)} faces left out", flush=True); R = rays((30, 24, 20)[lod]); n3 = kit.noise3
     levels = sorted({n["lv"][0] for n in k.nodes.values()}); trees = {}
     for L in levels:
         vs, fs = [], []

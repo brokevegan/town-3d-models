@@ -1,0 +1,9 @@
+{
+ "id": "1797998434",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "baeckerei",
+  "cafe",
+  "gasthaus"
+ ]
+}
