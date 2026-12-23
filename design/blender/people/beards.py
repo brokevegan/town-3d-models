@@ -217,7 +217,8 @@ def far(name, q, B):
     """One still shape for people further away, in body units; it stands a little further off, because the far head is coarser."""
     import base; b = near(name, q); m = Mesh(); P = np.array(b.p); f = np.array(b.f); keep = np.array(b.sl) >= 0
     if not len(P): return None
-    n = np.array(b.n); m.v = [base.head_at(p + k * (.010 if q == 2 else .016)) for p, k in zip(P, n)]; m.w = [W(head=1)] * len(P); m.f = [tuple(x) for x in f]; m.a = [("metal" if b.sl[x[0]] else "hair", float(np.mean([b.tone[i] for i in x])), "") for x in f]; u0, u1 = sheets.STRIPS["straight0"]
+    n = np.array(b.n); flip = (np.cross(P[f[:, 1]] - P[f[:, 0]], P[f[:, 2]] - P[f[:, 0]]) * n[f].sum(axis=1)).sum(axis=1) < 0; f[flip] = f[flip][:, ::-1]      # every face looks the way its normals do
+    m.v = [base.head_at(p + k * (.010 if q == 2 else .016)) for p, k in zip(P, n)]; m.w = [W(head=1)] * len(P); m.f = [tuple(x) for x in f]; m.a = [("metal" if b.sl[x[0]] else "hair", float(np.mean([b.tone[i] for i in x])), "") for x in f]; u0, u1 = sheets.STRIPS["straight0"]
     return m, dict(corner=[[(lerp(u0, u1, .3 + .4 * (j % 2)), .3) for j in range(3)] for _ in m.f], normals=n, asis=True, noao=True, meta=dict(card=1))
 
 if __name__ == "__main__":
