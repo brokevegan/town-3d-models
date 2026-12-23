@@ -1,0 +1,16 @@
+{
+ "id": "1798054555",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "fb2",
+  "skirt,longskirt,pleated,overalls,pinafore",
+  "who=woman,child,heavy,man,old",
+  "turn=30,180,270",
+  "near=body",
+  "q=0",
+  "size=.9",
+  "with=top:tee+shoes:sneakers",
+  "spp=10"
+ ]
+}
