@@ -1,0 +1,6 @@
+  feld-weizen      triangles near/middle/far [[966, 198, 2], [914, 266, 14], [1668, 334, 58], [1838, 422, 58]]  near 37 KB, rest 12 KB, height 0.478, 0 s
+  busch            triangles near/middle/far [[722, 186, 46]]  near 9 KB, rest 4 KB, height 0.83, 0 s
+index: 33 models, 87 KB; middle and far 15 KB, near 45 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

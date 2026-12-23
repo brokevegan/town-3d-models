@@ -1,0 +1,15 @@
+{
+ "name": "town-build-feld-weizen-busch-53ff9",
+ "id": "1797990485",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "design/blender/town/heads/busch.json",
+  "design/blender/town/heads/feld-weizen.json",
+  "js/town/assets/town/feld-weizen.bin",
+  "js/town/assets/town/busch.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/feld-weizen.near.bin",
+  "js/town/assets/town/busch.near.bin"
+ ]
+}
