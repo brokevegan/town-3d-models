@@ -1,9 +1,13 @@
 {
- "id": "1798016554",
+ "id": "1798025664",
  "script": "design/blender/people/clothes_bottoms.py",
  "args": [
-  "check",
-  "all",
-  "pose=idle,sit,walk@.05,walk@.3,walk@.55,walk@.8,run@.1,run@.35,run@.6,run@.85"
+  "look",
+  "behind2",
+  "skirt+top:blouse,skirt+top:longsleeve,longskirt+top:tee,pleated+top:peter,pleated+top:longsleeve,wide+top:peter,trousers+top:shirt,shorts+top:tee",
+  "who=woman,man,child,old",
+  "turn=180,30",
+  "near=hips",
+  "size=.8"
  ]
 }
