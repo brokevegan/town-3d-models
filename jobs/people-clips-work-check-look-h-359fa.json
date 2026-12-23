@@ -1,0 +1,12 @@
+{
+ "id": "1798030354",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check+look",
+  "hammer,sweep,pick_up",
+  "n=8",
+  "who=man",
+  "turn=35",
+  "out=a1"
+ ]
+}
