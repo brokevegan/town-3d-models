@@ -1,0 +1,25 @@
+{
+ "name": "rooms-build-room-garten-shell-893bd",
+ "id": "1798007958",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "js/town/assets/rooms/gartentisch.bin",
+  "js/town/assets/rooms/gartenbank.bin",
+  "js/town/assets/rooms/haengematte.bin",
+  "js/town/assets/rooms/dusche.bin",
+  "js/town/assets/rooms/planschbecken.bin",
+  "js/town/assets/rooms/waschbecken.bin",
+  "js/town/assets/rooms/schaukel.bin",
+  "js/town/assets/rooms/badewanne.bin",
+  "js/town/assets/rooms/vogelhaus.bin",
+  "js/town/assets/rooms/trampolin.bin",
+  "js/town/assets/rooms/shell-bad.bin",
+  "js/town/assets/rooms/handtuch.bin",
+  "js/town/assets/rooms/shell-garten.bin",
+  "js/town/assets/rooms/gemuesebeet.bin",
+  "js/town/assets/rooms/waschmaschine.bin",
+  "js/town/assets/rooms/grill.bin",
+  "js/town/assets/rooms/blumenbeet.bin"
+ ]
+}

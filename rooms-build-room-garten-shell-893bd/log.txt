@@ -1,0 +1,22 @@
+  shell-garten       10461 triangles, 14461 points, 3 parts, 226 colours, 78 KB, box [[-1.475, -0.105, -1.097], [1.275, 1.55, 1.082]], 0 + 1 s
+  gartenbank         1914 triangles, 1831 points, 1 parts, 8 colours, 11 KB, box [[-0.69, -0.005, -1.018], [-0.15, 0.46, -0.688]], 0 + 0 s
+  gartentisch        7156 triangles, 6380 points, 3 parts, 37 colours, 31 KB, box [[0.06, -0.006, -0.84], [1.14, 0.622, -0.4]], 0 + 1 s
+  grill              5090 triangles, 5436 points, 2 parts, 21 colours, 36 KB, box [[0.683, -0.001, -0.518], [1.15, 0.643, -0.056]], 0 + 0 s
+  trampolin          4926 triangles, 3968 points, 1 parts, 12 colours, 23 KB, box [[-0.375, -0.006, 0.005], [0.512, 0.392, 0.758]], 0 + 0 s
+  planschbecken      4789 triangles, 3540 points, 2 parts, 14 colours, 22 KB, box [[-0.334, -0.003, 0.047], [0.374, 0.28, 0.713]], 0 + 0 s
+  haengematte        2820 triangles, 2387 points, 3 parts, 9 colours, 16 KB, box [[-1.112, 0.394, -0.739], [-0.728, 0.752, 0.279]], 0 + 0 s
+  schaukel           1640 triangles, 1530 points, 2 parts, 39 colours, 10 KB, box [[-0.934, 0.342, -0.26], [-0.258, 1.338, 0.703]], 0 + 0 s
+  vogelhaus          1886 triangles, 2193 points, 1 parts, 33 colours, 11 KB, box [[-0.908, 0.49, -0.767], [-0.694, 0.734, -0.593]], 0 + 0 s
+  blumenbeet         2312 triangles, 3431 points, 3 parts, 9 colours, 28 KB, box [[-1.18, -0.018, 0.453], [-0.898, 0.519, 0.986]], 0 + 0 s
+  gemuesebeet        2671 triangles, 3199 points, 3 parts, 62 colours, 11 KB, box [[0.599, 0.0, 0.3], [1.125, 0.581, 0.86]], 0 + 0 s
+  shell-bad          4058 triangles, 4449 points, 4 parts, 60 colours, 23 KB, box [[-1.28, -0.099, -1.13], [1.212, 1.35, 1.012]], 0 + 1 s
+  waschbecken        6631 triangles, 5499 points, 1 parts, 20 colours, 29 KB, box [[-1.2, 0.0, -0.545], [-0.861, 1.057, -0.055]], 0 + 1 s
+  badewanne          6918 triangles, 6058 points, 2 parts, 16 colours, 34 KB, box [[0.109, -0.0, -1.02], [1.158, 0.544, -0.46]], 0 + 1 s
+!! badewanne: goes through a wall or the floor: [[0.109, -0.0, -1.02], [1.158, 0.544, -0.46]]
+  dusche             4202 triangles, 3960 points, 3 parts, 15 colours, 21 KB, box [[0.57, 0.0, -1.0], [1.19, 1.155, -0.366]], 0 + 0 s
+  handtuch           1010 triangles, 825 points, 3 parts, 2 colours, 7 KB, box [[-0.431, 0.4, -0.983], [-0.164, 0.903, -0.915]], 0 + 0 s
+!! handtuch: a piece should have 1,500 to 9,000 triangles
+  waschmaschine      5254 triangles, 4520 points, 3 parts, 29 colours, 29 KB, box [[-1.16, 0.0, -0.995], [-0.443, 0.662, -0.547]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
