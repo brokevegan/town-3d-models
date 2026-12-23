@@ -1,7 +1,21 @@
-  shell-wohnzimmer   7656 triangles, 6855 points, 4 parts, 28 colours, 32 KB, box [[-1.33, 0.0, -1.08], [1.2, 1.35, 1.0]], 0 + 1 s
-  sofa               9728 triangles, 7206 points, 3 parts, 15 colours, 46 KB, box [[-0.21, -0.002, -0.977], [0.823, 0.493, -0.489]], 2 + 1 s
-!! sofa: a piece should have 1,500 to 9,000 triangles
-  buecherregal       5320 triangles, 6275 points, 3 parts, 74 colours, 28 KB, box [[-0.82, 0.0, -0.992], [-0.28, 1.188, -0.747]], 0 + 1 s
+  shell-wohnzimmer   7796 triangles, 7036 points, 4 parts, 29 colours, 32 KB, box [[-1.33, -0.099, -1.08], [1.212, 1.35, 1.012]], 0 + 1 s
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/build.py", line 111, in main
+    try: build(P[i])
+         ~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/build.py", line 90, in build
+    with k.at(x, y, z, ry): a["fn"](k)
+                            ~~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/rooms_base.py", line 37, in sofa
+    arm = curve([(-.038, 0), (.038, 0), (.041, .08), (.043, .145), (.053, .192), (.050, .232), (.029, .258), (0, .265), (-.029, .258), (-.050, .232), (-.053, .192), (-.043, .145), (-.041, .08), (-.038, 0)], 2)[2:-1]; arm = [(-.038, 0), *[p for p in arm if p[1] >= 0]]
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/rooms/rkit.py", line 40, in curve
+    q = [add(pts[0], sub(pts[0], pts[1]))] + list(pts) + [add(pts[-1], sub(pts[-1], pts[-2]))]; out = []
+                     ~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/town/kit.py", line 15, in sub
+    def sub(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+                                                     ~^^^
+IndexError: tuple index out of range
+!! sofa failed
+  buecherregal       5320 triangles, 6319 points, 3 parts, 74 colours, 28 KB, box [[-0.82, 0.0, -0.992], [-0.28, 1.188, -0.747]], 0 + 1 s
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
-
-Blender quit
