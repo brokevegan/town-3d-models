@@ -1,0 +1,15 @@
+{
+ "id": "1798046075",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "oo1",
+  "wrap",
+  "who=woman,bigwoman,man,old",
+  "turn=0,180,215",
+  "q=0",
+  "near=torso",
+  "size=.9",
+  "hair=0",
+  "with=bottom:trousers"
+ ]
+}
