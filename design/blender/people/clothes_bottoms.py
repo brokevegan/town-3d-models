@@ -698,6 +698,16 @@ def profile(B, want, opt):
         print(" " * 26, *[f"{y:.2f} " for y in Y]); line("body", B.shaped(B.V, B.W, mix), [f for f in B.F]); q0 = qs[0]; sh = shirt_of(B, q0)[0]; line("shirt", B.shaped(sh.v, sh.w, mix), [f for f, _ in sh.tris()])
         for n in want:
             for q in qs: m, _ = PARTS[full(n)](B, q); line(full(n) + f" {q}", B.shaped(m.v, m.w, mix), [f for f, a in m.tris() if a[2][:3] != "arm" or "over" not in n])
+def hems(B, opt):
+    """How far every top that is worn below a bib stands from the middle, by level, height and direction."""
+    U = body_of(B)
+    for q in [int(x) for x in opt.get("q", "0,1,2,3").split(",")]:
+        real_tops(B, q); TT = _TOPS[(id(B), q)]
+        for y in (2.98, 3.03, 3.10, 3.25, 3.45, 3.70):
+            for a in (0, 45, 90, -45, -90):
+                d = V3(math.cos(rad(a)), 0, math.sin(rad(a))); o = U.MID(y) + d * 1.2; r = []
+                for t in TT: h = t.ray_cast(Vector(o), Vector(-d), 1.2); r.append(1.2 - h[3] if h[0] is not None else 0)
+                print(q, y, f"{a:4d} body {U.trunk(y, a * math.pi / 180, .9):.3f} |", *[f"{x:.3f}" if x else "  -  " for x in r], flush=True)
 def measure(B):
     U = body_of(B); f = lambda x: round(float(x), 3)
     for y in (2.7, 2.4, 2.0, 1.8, 1.64, 1.4, 1.1, .8, .5, .35): print("leg", y, "real", f(up(y)), "axis z", f(U.axis(y)[2]), "out/front/in/back", [f(U.leg(y, a)) for a in (0, pi / 2, pi, 3 * pi / 2)])
@@ -712,5 +722,6 @@ if __name__ == "__main__":
     if a[0] == "check": me.check(B, names(rest[0]), opt)
     if a[0] == "gaps": me.gaps(B, names(rest[0]))
     if a[0] == "measure": me.measure(B)
+    if a[0] == "hems": me.hems(B, opt)
     if a[0] == "profile": me.profile(B, names(rest[0]), opt)
     print("time", round(time.time() - t0, 1))
