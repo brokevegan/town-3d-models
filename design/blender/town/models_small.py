@@ -18,11 +18,12 @@ def stand(k, name, x, z, w, h, ry, lean=(0, 0), color="#FFFFFF", y=0, segs=None,
         for s, t in zip(S_, T_): P.append((x + X[0] * s * hw + lean[0] * h * t * t, y + h * t * (1 - .35 * (lean[0] ** 2 + lean[1] ** 2) * t), z + X[2] * s * hw + lean[1] * h * t * t)); U.append((c[0][0] + (c[1][0] - c[0][0]) * (s + 1) / 2, c[0][1] + (c[3][1] - c[0][1]) * t)); N.append((X[0] * s * spread + F[0] * .2 + lean[0] * .5, up, X[2] * s * spread + F[2] * .2 + lean[1] * .5))
         k.poly(P, U, color, "leaf", N, ao=[ao[0] + (ao[1] - ao[0]) * t ** .8 for t in T_], wind=[wind[0] + (wind[1] - wind[0]) * t for t in T_])
 # single leaves in the sheet: cell, foot of the leaf, tip, half its width (pixels in the cell, y down)
-LEAF = {"broad": ("linden", (159, 360), (158, 281), 30), "light": ("linden", (305, 101), (316, 40), 24), "dark": ("beech1", (342, 379), (340, 290), 28), "lime": ("beech1", (222, 426), (241, 346), 23), "sun": ("sunflower", (102, 437), (27, 429), 25), "kohl": ("cabbage", (163, 186), (228, 184), 22), "kohl2": ("cabbage", (96, 172), (31, 171), 23), "kohl3": ("cabbage", (150, 200), (243, 200), 30)}
+LEAF = {"broad": ("linden", (159, 360), (158, 281), 30), "light": ("linden", (305, 101), (316, 40), 24), "dark": ("beech1", (342, 379), (340, 290), 28), "lime": ("beech1", (222, 426), (241, 346), 23), "sun": ("sunflower", (102, 437), (27, 429), 25), "kohl": ("cabbage", (163, 186), (228, 184), 22), "kohl2": ("cabbage", (96, 172), (31, 171), 23), "kohl3": ("cabbage", (150, 200), (243, 200), 30), "fanl": ("cabbage", (100, 176), (12, 180), 64), "fanr": ("cabbage", (156, 176), (253, 182), 64)}
 OVAL = {2: (0, 1, 0), 3: (0, .95, .72, 0), 4: (0, .88, 1, .66, 0)}
 def leaf3(k, p, d, ln, wd, pic="broad", bend=.35, fold=.25, color="#FFFFFF", ao=(.6, 1), wind=(0, .3), n=3, shape=None, mid=None, roll=0, frill=0):
     """One leaf as a bent, folded shape of its own: from p along d, falling over by `bend`."""
-    if k.lod: n = 2; shape = None
+    if k.lod and not (shape and shape[-1] >= .99): n = 2; shape = None
+    elif k.lod: n = 1; shape = (1, 1)
     cell, a, b, hw = LEAF[pic]; ox, oy = layout.L[cell][:2]; a, b = (ox + a[0], oy + a[1]), (ox + b[0], oy + b[1]); g = (b[0] - a[0], b[1] - a[1]); l = math.hypot(*g); q = (-g[1] / l * hw, g[0] / l * hw)
     d = norm(d); ref = (0, 1, 0) if abs(d[1]) < .95 else (1, 0, 0); X = norm(cross(d, ref)); Z = cross(X, d); c, s = math.cos(roll), math.sin(roll); X, Z = add(mul(X, c), mul(Z, s)), add(mul(X, -s), mul(Z, c)); sh = shape or OVAL[n]
     rib = lambda t: add(p, add(mul(d, ln * t * (1 - .25 * bend * t)), (0, -bend * ln * t * t, 0))); w = lambda t, i: wd * .5 * sh[i]
@@ -71,7 +72,7 @@ def label(k, crop, x=.80, z=.86, ry=-.12):
     with k.at(x, 0, z, ry=ry, rz=.03):
         k.bar((0, -.02, -.012), (0, .255, -.012), .026, .016, "#8D7B63", "timber", (0, 0, 1), .004, keep=True); w = .185
         with k.at(0, .150, 0, rx=-.12):
-            k.box(w, .150, .014, "#A58D6C", 0, 0, 0, b=.004, surf="timber", keep=True, wob=0); named = "crop:" + crop in layout.B; y0 = .046 if named else .012; ph = .138 - y0; pw = w - .022; k.poly([(-pw / 2, y0, .0078), (pw / 2, y0, .0078), (pw / 2, y0 + ph, .0078), (-pw / 2, y0 + ph, .0078)], k.cell("white", .3, .3, .7, .7), "#E9DFC4", "art", (0, 0, 1))
+            k.box(w, .150, .014, "#A58D6C", 0, 0, 0, b=.004, surf="timber", keep=True, wob=0); named = "crop:" + crop in layout.B; y0 = .046 if named else .012; ph = .138 - y0; pw = w - .022; k.poly([(-pw / 2, y0, .0078), (pw / 2, y0, .0078), (pw / 2, y0 + ph, .0078), (-pw / 2, y0 + ph, .0078)], k.cell("white", .3, .3, .7, .7), "#E9DFC4" if crop not in ("weizen", "hafer") else "#71805C", "art", (0, 0, 1))
             q = PICT.get(crop); m = .0095
             if crop == "kuerbis": k.ball(.040, "#C9701F", 0, y0 + ph * .47, .004, sx=1.15, sy=.92, sz=.34, seg=10, surf="plaster", keep=True); k.bar((0, y0 + ph * .47 + .034, .008), (.008, y0 + ph * .47 + .050, .010), .008, .008, "#6F7A3C", "timber", keep=True)
             elif isinstance(q, str): f = min(pw, ph * 1.55); k.poly([(-f / 2, y0 + .006, m), (f / 2, y0 + .006, m), (f / 2, y0 + ph - .006, m), (-f / 2, y0 + ph - .006, m)], k.cell(q, 0, 0, .62, .40), "#FFFFFF", "art", (0, 0, 1))
@@ -186,13 +187,18 @@ def carrot(k, x, y, z, ry=0, s=1, top=True):
     with k.at(x, y + .013 * s, z, ry=ry, rz=-math.pi / 2):
         k.lathe([(.003, -.10 * s), (.010 * s, -.055 * s), (.0145 * s, -.01 * s), (.0150 * s, .012 * s), (.006 * s, .020 * s)], "#CC6A22", 6, surf="plaster", cap=False, keep=k.near, rough=.12)
         if top and not k.far: [k.spray((0, .012 * s, 0), (math.sin(a) * .25, 1, math.cos(a) * .25), .115 * s, "leafy", a, .3, .55, None, (.6, 1), "leaf*1.05", (0, .1), 1) for a in ((.4, 2.0) if k.near else (.4,))]
-def sack(k, x, z, h=.17, r=.070, ry=0, fill=None, color="#B49A6C"):
-    """A jute sack with its edge rolled down."""
+def sack(k, x, z, h=.18, r=.066, ry=0, fill=None, color="#B9A078", seed=3):
+    """A jute sack that has slumped, with folds and a rolled edge."""
     if k.far: return
-    with k.at(x, 0, z, ry=ry), k.having(dirt=.6, moss=0):
-        k.lathe([(r * .80, -.004), (r * 1.08, h * .16), (r * 1.10, h * .42), (r * .96, h * .74), (r * .98, h * .84), (r * 1.10, h * .88), (r * 1.10, h * .97), (r * .98, h), (r * .84, h * .95), (r * .80, h * .86)], color, 12, surf="straw" if False else "plaster", cap=False, keep=True, rough=.13, sx=1.08, sz=.92)
-        if fill: k.disc(r * .82, "#FFFFFF", 0, h * .88, 0, 10, surf="soil"); [fill(math.sin(i * 2.4) * r * .55 * (i > 0), h * .88, math.cos(i * 2.4) * r * .5 * (i > 0), i) for i in range(7 if k.near else 3)]
-def basket(k, x, z, r=.075, h=.075, ry=0, handle=True, color="#A67A45", y=0):
+    m = 14 if k.near else 8; prof = ((.80, -.004), (1.14, .10), (1.20, .30), (1.06, .55), (.94, .74), (1.02, .84), (1.14, .90), (1.10, .985), (.92, .96), (.84, .84)); V, F = [], []
+    for i, (q, t) in enumerate(prof):
+        for j in range(m): a = 6.2832 * j / m; f = 1 + .055 * math.cos(3 * a + t * 5 + seed) + .06 * t * math.cos(7 * a + seed) * (1 if k.near else 0); V.append((math.sin(a) * r * q * f * 1.10 + .012 * t, h * t * (1 + .05 * math.sin(a + 1) * t), math.cos(a) * r * q * f * .88))
+    for i in range(len(prof) - 1):
+        for j in range(m): b = (j + 1) % m; F.append([i * m + j, i * m + b, (i + 1) * m + b, (i + 1) * m + j])
+    with k.at(x, 0, z, ry=ry), k.having(dirt=.7, moss=0):
+        k.mesh(V, F, color, "plaster", 75, 2.0)
+        if fill: k.disc(r * .86, "#FFFFFF", .012, h * .86, 0, 10, surf="soil"); [fill(.012 + math.sin(i * 2.4) * r * .55 * (i > 0), h * .86, math.cos(i * 2.4) * r * .5 * (i > 0), i) for i in range(7 if k.near else 3)]
+def basket(k, x, z, r=.075, h=.075, ry=0, handle=True, color="#FFE4B8*1.15", y=0):
     """A round willow basket."""
     if k.far: return
     with k.at(x, y, z, ry=ry), k.having(dirt=.4, moss=0):
@@ -217,55 +223,57 @@ def feld_karotte(k):
                 if lv == 4 and x > .60 and z > .18 and not k.far: continue       # the first ones are out already
                 tuft3(k, "leafy", x, h(x, z), z, w * (1, 1.5, 3)[k.lod], hh, r, m, tone, lean=.35)
                 if lv == 4 and k.near and i % 5 < 3:
-                    for q in range(1): xx, zz = x + r.uniform(-.035, .035), z + r.uniform(.035, .06); k.lathe([(.0165, -.010), (.0165, .012), (.010, .020), (0, .021)], "#CC6A22", 6, xx, h(xx, zz), zz, surf="plaster", cap=False)
+                    for q in range(1): xx, zz = x + r.uniform(-.035, .035), z + r.uniform(.035, .06); k.lathe([(.0165, -.010), (.0165, .006), (.0095, .0145), (0, .0150)], "#CC6A22", 6, xx, h(xx, zz), zz, surf="plaster", cap=False)
     with k.level(4):
         k.crate(-.60, .0, .87, "karotte", .24, .16, .10, .12); r = random.Random(2)
         for i in range(7): carrot(k, .60 + (i % 4) * .040 + r.uniform(-.01, .01), h(.66, .3) - .012 + .018 * (i > 3), .30 + r.uniform(-.03, .05), 1.5 + r.uniform(-.25, .25), r.uniform(.85, 1.15))
         spade(k, .70, .56, 2.6, .12, True)
 
-def rosette(k, x, y, z, r0, rings, pics, r, color="#FFFFFF", tone=(.9, 1.1), frill=0, bend=.55, fold=.30, shape=(.28, 1, .62), wind=.12):
-    """Lettuce and cabbage: rings of single, bent leaves. rings: (number, how flat 0..1, length, width)."""
-    for ri, (n, flat, ln, wd) in enumerate(rings):
-        n = max(3, round(n * (1, .6)[min(1, k.lod)])); a0 = r.uniform(0, 6)
+def rosette(k, x, y, z, r0, rings, r, color="#FFFFFF", tone=(.9, 1.1), bend=.55, fold=.22, wind=.12, frill=.10, wd=1.45, lift=.05):
+    """Lettuce and cabbage: rings of ruffled leaves that overlap. rings: (number, how flat 0..1, length)."""
+    for ri, (n, flat, ln) in enumerate(rings):
+        a0 = r.uniform(0, 6)
+        if k.lod and ri > 1: continue
         for i in range(n):
-            a = a0 + 6.2832 * i / n + r.uniform(-.18, .18); e = flat * 1.45 + r.uniform(-.10, .10); d = (math.sin(a) * math.sin(e), math.cos(e), math.cos(a) * math.sin(e)); l = r0 * ln * r.uniform(.88, 1.14) * (1 if k.near else 1.15)
-            leaf3(k, (x + d[0] * r0 * .10, y - .004, z + d[2] * r0 * .10), d, l, r0 * wd * r.uniform(.9, 1.12) * (1 if k.near else 1.3), pics[(i + ri) % len(pics)], bend * (.4 + flat), fold, tint(color, r.uniform(*tone) * (.88 + .16 * ri)), (.42 + .16 * ri, .92 + .06 * ri), (0, wind), 2, shape, mid=(x, y - r0 * .3, z), frill=frill)
+            a = a0 + 6.2832 * i / n + r.uniform(-.2, .2); e = flat * 1.45 + r.uniform(-.10, .10); d = (math.sin(a) * math.sin(e), math.cos(e), math.cos(a) * math.sin(e)); l = r0 * ln * r.uniform(.90, 1.14)
+            leaf3(k, (x + d[0] * r0 * .16, y + r0 * lift * ri, z + d[2] * r0 * .16), d, l, l * wd * r.uniform(.92, 1.10), ("fanl", "fanr")[(i + ri) % 2], bend * (.4 + flat), fold, tint(color, r.uniform(*tone) * (.90 + .13 * ri)), (.40 + .18 * ri, .94 + .05 * ri), (0, wind), 2, (1, 1, 1), mid=(x, y - r0 * .3, z), frill=frill if k.near else 0)
 def seen_from_above(k, name, x, y, z, w, r, color, crop=(.02, .03, .98, .68)):
     """Far away: a cabbage is one lying and one standing picture."""
     c = k.cell(name, *crop); a = r.uniform(0, 6); C, S = math.cos(a) * w / 2, math.sin(a) * w / 2; k.poly([(x - C + S, y, z - S - C), (x + C + S, y, z + S - C), (x + C - S, y, z + S + C), (x - C - S, y, z - S + C)][::-1], c, color, "leaf", (0, 1, 0), ao=.9); stand(k, name, x, z, w * 1.1, w * .62, a, (0, 0), color, y - w * .28, 1, (.6, 1), crop, (0, 0))
+GREEN, RED, HEART, BLUE = "#E2F79C", "#F78FA0*1.35", "#E9F8D0", "#D8F0E2"
 def heads(k, kind, lv, R_, h, n, size, seed):
     r = random.Random(seed * 3 + lv)
-    for x, z, i in plants(R_, n, seed, jx=.02, jz=.13, miss=.02):
-        row = min(range(len(R_)), key=lambda q: abs(R_[q] - x)); y = h(x, z); s = size * r.uniform(.86, 1.12); red = kind == "salat" and row % 2
-        if kind == "salat": col, tone, pics = ("#B8705C", (.80, 1.05), ("kohl", "kohl2")) if red else ("#D9F29A", (.98, 1.22), ("kohl", "kohl2"))
-        else: col, tone, pics = "#D3EAE4", (.86, 1.06), ("kohl", "kohl2", "kohl3")
-        if k.far: seen_from_above(k, "cabbage", x, y + s * .50, z, s * 2.0, r, tint(col, sum(tone) / 2)); continue
-        if kind == "salat": rosette(k, x, y, z, s, ((6, .92, 1.05, .82), (5, .60, .90, .84), (3, .26, .72, .70)) if lv > 2 else ((4, .75, 1.0, .62), (2, .3, .7, .5)), pics, r, col, tone, frill=.22 if red else .13, bend=.50)
-        elif lv < 4: rosette(k, x, y, z, s, ((6, .85, 1.1, .74), (4, .45, .9, .66)) if lv > 2 else ((4, .78, 1.0, .55), (2, .35, .7, .45)), pics, r, col, tone, bend=.35)
+    for x, z, i in plants(R_, n, seed, jx=.02, jz=.11, miss=.02):
+        row = min(range(len(R_)), key=lambda q: abs(R_[q] - x)); y = h(x, z) - .004; s = size * r.uniform(.88, 1.12); red = kind == "salat" and row % 2; tone = (1.0, 1.25) if kind == "salat" else (.90, 1.12)
+        if k.far: seen_from_above(k, "cabbage", x, y + s * .50, z, s * 2.1, r, (RED if red else GREEN) if kind == "salat" else BLUE); continue
+        if kind == "salat":
+            c = RED.split("*")[0] if red else GREEN; tone = (1.30, 1.65) if red else tone; rosette(k, x, y, z, s, ((5, .86, 1.0), (4, .52, .86), (3, .22, .66)) if lv > 2 else ((3, .72, 1.0), (2, .25, .7)), r, c, tone, .50, frill=.24 if red else .15)
+            if red and k.near and lv > 2: rosette(k, x, y + s * .16, z, s, ((3, .30, .50),), r, GREEN, (.95, 1.1), .3)
+        elif lv < 4: rosette(k, x, y, z, s, ((5, .80, 1.05), (3, .42, .86)) if lv > 2 else ((3, .74, 1.0), (2, .32, .7)), r, BLUE, tone, .35)
         else:
-            rosette(k, x, y, z, s, ((7, 1.02, 1.32, .92),), pics, r, col, tone, frill=.10, bend=.12, fold=.35); k.ball(s * .60, tint("#B7CBA0", r.uniform(.92, 1.08)), x, y + s * .50, z, sy=.86, seg=9 if k.near else 8, surf="plaster", rough=.05, seed=i, keep=True)
-            rosette(k, x, y + s * .06, z, s, ((4, .62, 1.02, .98),), pics, r, "#E4F2D2", (.92, 1.08), bend=-.30, fold=.42)
+            rosette(k, x, y, z, s, ((5, 1.0, 1.28),), r, BLUE, tone, .14, fold=.30); k.ball(s * .60, tint("#B4C89E", r.uniform(.94, 1.08)), x, y + s * .52, z, sy=.88, seg=8, surf="plaster", rough=.05, seed=i, keep=True)
+            if k.near: rosette(k, x, y + s * .04, z, s, ((4, .60, 1.00),), r, HEART, (.95, 1.10), -.34, fold=.46, wd=1.25)
 
 @asset("feld-salat", 2, 2, "small", seed=15, kind="prop")
 def feld_salat(k):
     k.wob = .004; R_, h = soil(k, 5, .030, .7, seed=15); fringe(k, 15, 22); label(k, "salat")
     with k.level(1, 1): pegs(k, R_[1], .66, R_[1], -.86); pegs(k, R_[3], .66, R_[3], -.86)
-    with k.level(2, 2): heads(k, "salat", 2, R_, h, 6, .058, 15)
-    with k.level(3, 3): heads(k, "salat", 3, R_, h, 6, .096, 15)
+    with k.level(2, 2): heads(k, "salat", 2, R_, h, 6, .075, 15)
+    with k.level(3, 3): heads(k, "salat", 3, R_, h, 6, .122, 15)
     with k.level(4, 4):
-        heads(k, "salat", 4, R_, h, 6, .138, 15); k.crate(-.62, 0, .87, None, .24, .17, .09, .10); r = random.Random(4)
-        if not k.far: [rosette(k, -.62 + dx, .045, .87 + dz, .075, ((5, .7, .95, .8), (3, .3, .8, .7)), ("kohl", "kohl2"), r, c, (1, 1.2), .15) for dx, dz, c in ((-.06, .02, "#D9F29A"), (.055, -.01, "#B8705C"))]
+        heads(k, "salat", 4, R_, h, 6, .165, 15); k.crate(-.62, 0, .87, None, .24, .17, .09, .10); r = random.Random(4)
+        if not k.far: [rosette(k, -.62 + dx, .040, .87 + dz, .090, ((4, .62, .95), (3, .25, .8)), r, c, t, .15) for dx, dz, c, t in ((-.055, .02, GREEN, (1.1, 1.3)), (.055, -.01, "#F78FA0", (1.3, 1.6)))]
 @asset("feld-kohl", 2, 2, "small", seed=16, kind="prop")
 def feld_kohl(k):
     k.wob = .004; R_, h = soil(k, 5, .042, .9, seed=16); fringe(k, 16, 22); label(k, "kohl")
     with k.level(1, 1): pegs(k, R_[0], .66, R_[0], -.86); pegs(k, R_[4], .66, R_[4], -.86)
-    with k.level(2, 2): heads(k, "kohl", 2, R_, h, 5, .066, 16)
-    with k.level(3, 3): heads(k, "kohl", 3, R_, h, 5, .118, 16)
+    with k.level(2, 2): heads(k, "kohl", 2, R_, h, 5, .080, 16)
+    with k.level(3, 3): heads(k, "kohl", 3, R_, h, 5, .132, 16)
     with k.level(4, 4):
         heads(k, "kohl", 4, R_, h, 5, .134, 16); k.crate(-.60, 0, .87, None, .27, .19, .09, -.10)
         if not k.far:
             r = random.Random(4)
-            for dx, dz in ((-.07, .02), (.07, -.02)): k.ball(.060, tint("#B7CBA0", 1), -.60 + dx, .085, .87 + dz, sy=.88, seg=9, surf="plaster", rough=.05, seed=dx, keep=True); rosette(k, -.60 + dx, .035, .87 + dz, .10, ((4, .55, 1.0, 1.0),), ("kohl", "kohl2"), r, "#E4F2D2", (.95, 1.1), bend=-.3, fold=.42)
+            for dx, dz in ((-.07, .02), (.07, -.02)): k.ball(.060, tint("#B7CBA0", 1), -.60 + dx, .085, .87 + dz, sy=.88, seg=9, surf="plaster", rough=.05, seed=dx, keep=True); rosette(k, -.60 + dx, .035, .87 + dz, .10, ((4, .58, 1.0),), r, HEART, (.95, 1.1), -.34, fold=.46, wd=1.25)
 
 @asset("feld-kartoffel", 2, 2, "small", seed=17, kind="prop")
 def feld_kartoffel(k):
@@ -279,7 +287,7 @@ def feld_kartoffel(k):
             r = random.Random(lv * 7)
             for x, z, i in plants(R_, (n, 5, 2)[k.lod], 17 + lv):
                 if lv == 4 and x > .55 and z > -.02 and not k.far: continue
-                tuft3(k, "potato", x, h(x, z), z, w * (1, 1.2, 3)[k.lod], hh, r, m, (.92, 1.16) if lv < 4 else (.95, 1.20), "leaf" if lv < 4 else ("#E3D27E" if i % 3 else "#FFE9A0"), .42 if lv < 4 else .62, (0, 0, 1, .62 if lv != 3 else 1), .42)
+                tuft3(k, "potato", x, h(x, z), z, w * (1, 1.2, 3)[k.lod], hh, r, m, (1.0, 1.25) if lv < 4 else (1.35, 1.75), "#F4FFC8" if lv < 4 else ("#FFE27C" if i % 3 else "#FFD070"), .42 if lv < 4 else .62, (0, 0, 1, .62 if lv != 3 or i % 3 else 1), .42)
     with k.level(4):
         r = random.Random(5); spade(k, .80, .20, -1.2, .16, True)
         for i in range(17 if k.near else 6 if k.lod == 1 else 0): x, z = R_[4] + r.uniform(-.13, .10), r.uniform(.02, .62); tuber(k, x, h(x, z) - .006, z, r.uniform(.8, 1.25), r.uniform(0, 3), ("#B58D5E", "#C49C6A", "#A67C50")[i % 3])
@@ -289,7 +297,7 @@ def feld_kartoffel(k):
 def feld_tomate(k):
     k.wob = .004; R_, h = soil(k, 4, .036, .8, seed=18); fringe(k, 18, 22); label(k, "tomate"); r = random.Random(3); P = plants(R_, 5, 18, jx=.012, jz=.08, miss=0)
     if not k.far:
-        for x, z, i in P: k.bar((x, -.02, z - .012), (x + r.uniform(-.012, .012), .63 + r.uniform(-.03, .03), z - .012 + r.uniform(-.012, .012)), .017, .017, ("#A48A66", "#95805F", "#B0966E")[i % 3], "timber", (0, 0, 1), .003, .003, .32, caps="flat", keep=True)
+        for x, z, i in P: k.bar((x, -.02, z - .012), (x + r.uniform(-.012, .012), .63 + r.uniform(-.03, .03), z - .012 + r.uniform(-.012, .012)), .017, .017, ("#A48A66", "#95805F", "#B0966E")[i % 3], "timber", (0, 0, 1), .003, .003, 9, caps="flat" if k.near else False, keep=True)
         for x in R_: [k.tube([(x + .009, y, .60), (x + .009, y - .010, -.10), (x + .009, y, -.80)], .0026, "#C9BB98", 3, "plaster", keep=k.near) for y in (.30, .56)]
     with k.level(1, 1): pegs(k, (R_[1] + R_[2]) / 2, .64, (R_[1] + R_[2]) / 2, -.8)
     for lv in (2, 3, 4):
@@ -297,14 +305,14 @@ def feld_tomate(k):
             r = random.Random(lv)
             for x, z, i in P:
                 y = h(x, z)
-                if lv == 2: tuft3(k, "tomato", x, y, z, .17 * (1, 1, 1.4)[k.lod], .19, r, 3, (1.0, 1.25), "#8FE07A", .3, (.10, .60, .90, .92), .5)
+                if lv == 2: tuft3(k, "tomato", x, y, z, .17 * (1, 1, 1.4)[k.lod], .19, r, 3, (1.0, 1.25), "#D2F29A", .3, (.10, .60, .90, .92), .5)
                 elif lv == 3:
                     for j in range(2 if k.near else 1): tuft3(k, "potato", x + r.uniform(-.02, .02), y + .02 + j * .17, z, .25 * (1, 1.05, 1.3)[k.lod], .25 if k.near else .42, r, 3, (.95, 1.15), "#F2F08C", .30, (0, 0, 1, 1), .45 + .2 * j)
                     if k.near: [k.ball(.017, "#93A84E", x + math.sin(i + q * 2.2) * .075, y + .16 + q * .10, z + math.cos(i + q * 2.2) * .075, seg=6) for q in range(2)]
                 else:
-                    tuft3(k, "tomato", x, y, z, .27 * (1, 1.05, 1.15)[k.lod], .64 * r.uniform(.94, 1.06), r, 4, (.92, 1.16), "leaf", .10, (0, .02, 1, .92), .5); a = r.uniform(0, 6)
+                    tuft3(k, "tomato", x, y, z, .27 * (1, 1.05, 1.15)[k.lod], .64 * r.uniform(.94, 1.06), r, 3, (1.05, 1.30), "#F0FFC4", .10, (0, .02, 1, .92), .5); a = r.uniform(0, 6)
                     if k.near:
-                        for q in range(4): b = a + q * 1.75; rr = r.uniform(.055, .085); col = ("#B0281C", "#B0281C", "#C4502A", "#A32318")[(i + q) % 4]; X, Y, Z = x + math.sin(b) * rr, y + .13 + q * .095 + r.uniform(-.02, .02), z + math.cos(b) * rr; k.ball(r.uniform(.022, .028), col, X, Y, Z, sy=.88, seg=7, surf="painted")
+                        for q in range(2 + i % 2): b = a + q * 2.3; rr = r.uniform(.055, .085); col = ("#B0281C", "#B0281C", "#C4502A", "#A32318")[(i + q) % 4]; X, Y, Z = x + math.sin(b) * rr, y + .14 + q * .13 + r.uniform(-.03, .03), z + math.cos(b) * rr; k.ball(r.uniform(.022, .028), col, X, Y, Z, sy=.88, seg=6, surf="painted")
     with k.level(4): k.crate(-.60, 0, .87, "tomate", .24, .17, .10, .12); basket(k, -.30, .88, .070, .07)
     with k.level(4):
         if k.near: [k.ball(.024, "#B0281C", -.30 + math.sin(i * 2.4) * .034 * (i > 0), .062 + .012 * (i < 1), .88 + math.cos(i * 2.4) * .034 * (i > 0), sy=.88, seg=7) for i in range(5)]
@@ -317,21 +325,22 @@ def feld_erdbeere(k):
     with k.having(moss=0, dirt=.5):       # straw between the rows keeps the berries clean: seen from the first day on
         for i, x in enumerate([R_[0] - p * .46] + [q + p / 2 for q in R_]):
             if k.far: continue
-            w = .085 if 0 < i < 5 else .055; wv = lambda z, sd: .016 * noise3(z * 5, i, sd, 7); zs = [-.86 + 1.50 * j / (7 if k.near else 2) for j in range((7 if k.near else 2) + 1)]; H_ = lambda a, z: h(a, z) + .012 + .006 * noise3(a * 20, 1, z * 14, i)
+            w = .082 if 0 < i < 5 else .050; N_ = 10 if k.near else 3; wv = lambda z, sd: .040 * noise3(z * 7, i * 3.1, sd, 7) + .018 * noise3(z * 19, i, sd, 3) if k.near else 0; zs = [-.87 + 1.52 * j / N_ + (.03 * noise3(j, i, 1) if 0 < j < N_ else .05 * noise3(j, i, 5)) for j in range(N_ + 1)]; H_ = lambda a, z: h(a, z) + .010 + .010 * noise3(a * 20, 1, z * 14, i)
             for a, b in zip(zs, zs[1:]):
-                for u, v in ((-1, 0), (0, 1)): q = [(x + u * w + wv(b, u) * abs(u), b), (x + v * w + wv(b, v) * abs(v), b), (x + v * w + wv(a, v) * abs(v), a), (x + u * w + wv(a, u) * abs(u), a)]; k.poly([(X, H_(X, Z) - (.014 if abs(e) else -.004), Z) for (X, Z), e in zip(q, (u, v, v, u))], [(Z / .6, X / .6) for X, Z in q], "#F7E2A8*1.1", "straw", (0, 1, 0))
+                for u, v in ((-1, 0), (0, 1)): q = [(x + u * w + wv(b, u) * abs(u), b), (x + v * w + wv(b, v) * abs(v), b), (x + v * w + wv(a, v) * abs(v), a), (x + u * w + wv(a, u) * abs(u), a)]; k.poly([(X, H_(X, Z) - (.018 if abs(e) else -.006), Z) for (X, Z), e in zip(q, (u, v, v, u))], [(Z / .6 + i * .37, X / .6) for X, Z in q], "#E9EEFF*1.55", "straw", (0, 1, 0))
+            if k.near: [stand(k, "grass0", x + r_.uniform(-.09, .09), z_, r_.uniform(.09, .15), .045, r_.uniform(0, 3), (r_.uniform(-.9, .9), r_.uniform(-.9, .9)), "#FFE9A8*1.9", h(x, z_) + .006, 1, (.8, 1), (0, 0, 1, .9), (0, .1)) for r_ in [random.Random(i)] for z_ in [r_.uniform(-.82, .60) for _ in range(5)]]
     for lv, n, w, hh, m in ((2, 7, .110, .055, 2), (3, 8, .190, .115, 3), (4, 8, .215, .130, 3)):
         with k.level(lv, lv):
             r = random.Random(lv * 11)
             for x, z, i in plants(R_, (n, 6, 3)[k.lod], 19 + lv):
-                y = h(x, z); tuft3(k, ("potato", "potato", "berry")[lv - 2], x, y, z, w * (1, 1.25, 2.4)[k.lod], hh, r, m, (1.0, 1.25), "leaf", .55, (0, 0, 1, .60 if lv == 2 else 1 if lv == 3 else .92), .45, 1, .25)
+                y = h(x, z); tuft3(k, ("potato", "potato", "berry")[lv - 2], x, y, z, w * (1, 1.25, 2.4)[k.lod], hh, r, m, (1.05, 1.32), "#F4FFC4", .55, (0, 0, 1, .60 if lv == 2 else 1 if lv == 3 else .92), .45, 1, .25)
                 if k.near and lv > 2:
-                    for q in range(3): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * .35, z), (math.sin(a), .75, math.cos(a)), hh * 1.0, hh * .80, ("broad", "light", "dark")[q], .8, .3, tint("leaf", r.uniform(1.0, 1.3)), (.6, 1), (0, .2), 2, (.2, 1, .35))
-                    if lv == 4 and i % 5 < 4: s = 1 if r.random() < .5 else -1; X, Z = x + s * r.uniform(.085, .115), z + r.uniform(-.05, .05); strawberry(k, X, h(X, Z) + .010, Z, r.uniform(1.0, 1.35), r.uniform(0, 6), "#B02025" if r.random() < .8 else "#C9544A")
+                    for q in range(2): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * .35, z), (math.sin(a), .75, math.cos(a)), hh * 1.0, hh * .80, ("broad", "light", "dark")[q], .8, .3, tint("leaf", r.uniform(1.0, 1.3)), (.6, 1), (0, .2), 2, (.2, 1, .35))
+                    if lv == 4 and i % 5 < 4: s = 1 if r.random() < .5 else -1; X, Z = x + s * r.uniform(.095, .125), z + r.uniform(-.05, .05); strawberry(k, X, h(X, Z) + .012, Z, r.uniform(1.15, 1.5), r.uniform(0, 6), "#B02025" if r.random() < .8 else "#C9544A")
     with k.level(4):
         for x, z in ((-.64, .86), (-.44, .89)):
             basket(k, x, z, .072, .062, x * 3)
-            if not k.far: r = random.Random(x); [strawberry(k, x + math.sin(i * 2.4) * .016 * i ** .6, .046 + .012 * (i < 4), z + math.cos(i * 2.4) * .016 * i ** .6, 1.15, i, ("#B02025", "#BC2C2C")[i % 2]) for i in range(11 if k.near else 4)]
+            if not k.far: r = random.Random(x); [strawberry(k, x + math.sin(i * 2.4) * .016 * i ** .6, .046 + .012 * (i < 4), z + math.cos(i * 2.4) * .016 * i ** .6, 1.15, i, ("#B02025", "#BC2C2C")[i % 2]) for i in range(8 if k.near else 4)]
 
 @asset("feld-mais", 2, 2, "small", seed=20, kind="prop")
 def feld_mais(k):
@@ -345,11 +354,11 @@ def feld_mais(k):
             y = h(x, z)
             if k.far: stand(k, "grass1", x, z, .22, .13, r.uniform(0, 3), (0, 0), "#C9EE80*1.1", y, 1); continue
             a0 = r.uniform(0, 3.1)
-            for q in range(5 if k.near else 3): a = a0 + (math.pi if q % 2 else 0) + r.uniform(-.4, .4); leaf3(k, (x, y + .012 * q, z), (math.sin(a) * .55, 1, math.cos(a) * .55), .150 - .012 * q, .030, ("light", "lime")[q % 2], 1.0, .5, tint("#E6F7A8", r.uniform(1.0, 1.2)), (.5, 1), (0, .35), 3 if k.near else 2, (0, .9, .7, 0))
-    for lv, H, col, tone in ((3, .60, "#A9DB8C", (.95, 1.18)), (4, .96, "#FFFFFF", (.88, 1.14))):
+            for q in range(5 if k.near else 3): a = a0 + (math.pi if q % 2 else 0) + r.uniform(-.4, .4); leaf3(k, (x, y + .012 * q, z), (math.sin(a) * .55, 1, math.cos(a) * .55), .150 - .012 * q, .030, ("light", "lime")[q % 2], 1.0, .5, tint("#DDEB9C", r.uniform(.90, 1.08)), (.5, 1), (0, .35), 3 if k.near else 2, (0, .9, .7, 0))
+    for lv, H, col, tone in ((3, .60, "#C9E39A", (1.0, 1.25)), (4, .96, "#FFFFFF", (.92, 1.18))):
         with k.level(lv, lv):
             r = random.Random(lv * 3)
-            for x, z, i in plants(R_, (8, 6, 3)[k.lod], 20 + lv, jz=.2):
+            for x, z, i in plants(R_, (7, 6, 3)[k.lod], 20 + lv, jz=.2):
                 y = h(x, z); hh = H * r.uniform(.88, 1.08); tuft3(k, "corn", x, y, z, hh * .50 * (1, 1.1, 1.5)[k.lod], hh, r, 4, tone, col, .07, (0, 0, 1, .80 if lv == 3 else 1), .38, None, .7)
                 if k.near:
                     for q in range(3): a = r.uniform(0, 6.28); leaf3(k, (x, y + hh * (.10 + .16 * q), z), (math.sin(a) * .8, 1, math.cos(a) * .8), hh * .34, .040, ("dark", "broad", "light")[q], 1.1, .5, tint("leaf", r.uniform(1.0, 1.25)), (.45, .95), (.1, .5), 3, (0, 1, .7, 0))
@@ -382,10 +391,12 @@ def feld_sonnenblume(k):
                     stand(k, "sunflower", x, z, .26 * (hh / .5 if lv < 4 else 1), hh, r.uniform(-.6, .6), (0, 0), tint("#FFFFFF", r.uniform(.9, 1.1)), y, 1, (.4, 1), (0, .08, 1, .56))
                     if lv == 4: flowerface(k, add(at_(1), (0, 0, .03)), (.25, .1, 1), .085)
                     continue
-                if lv > 2: k.tube([at_(0), at_(.5), at_(1)], [.0115, .0095, .007], "#7D9150", 4 if k.near else 3, "plaster", keep=True, wind=None)
-                m = {2: 4, 3: 6, 4: 7}[lv] if k.near else 3; a0 = r.uniform(0, 6)
+                if lv > 2:
+                    k.tube([at_(0), at_(.5), at_(1)], [.0115, .0095, .007], "#7D9150", 4 if k.near else 3, "plaster", keep=True, wind=None); a = r.uniform(0, 3)
+                    for q in range(2 if k.near else 1): stand(k, "sunflower", x, z, (.36 if lv > 3 else .30) * (1 if k.near else 1.2), hh * .92, a + 1.57 * q, (lx * .5 / hh, lz * .5 / hh), tint("#F2FFCC", r.uniform(1.05, 1.30)), y, 1 if k.lod else 2, (.40, 1), (0, .08, 1, .555), (0, .5))
+                m = {2: 4, 3: 3, 4: 4}[lv] if k.near else (3 if lv == 2 else 1); a0 = r.uniform(0, 6)
                 for q in range(m):
-                    t = .25 + .62 * q / m if lv > 2 else .5 + .1 * q; a = a0 + q * 2.4; s = (.17 * math.sin(math.pi * min(1, t * .8 + .15)) if lv > 2 else .078) * r.uniform(.9, 1.15) * (1 if k.near else 1.6); p = at_(t); leaf3(k, p if lv > 2 else (x, y + .02 + .012 * q, z), (math.sin(a), .55 if lv > 2 else .7, math.cos(a)), s, s * .86, ("sun", "broad", "sun")[q % 3], .75, .22, tint("leaf", r.uniform(1.0, 1.25)), (.5, 1), (.1, .55), 2, (.25, 1, .30) if k.near else None)
+                    t = .28 + .52 * q / max(1, m - 1) if lv > 2 else .5 + .1 * q; a = a0 + q * 2.4; s = ((.20 - .05 * t) if lv > 2 else .085) * r.uniform(.9, 1.15) * (1 if k.near else 1.4); p = at_(t); leaf3(k, p if lv > 2 else (x, y + .02 + .012 * q, z), (math.sin(a), .55 if lv > 2 else .7, math.cos(a)), s, s * .90, ("sun", "broad", "sun")[q % 3], .75, .22, tint("#F2FFCC", r.uniform(1.05, 1.32)), (.5, 1), (.1, .55), 2, (.25, 1, .30) if k.near else None)
                 n_ = (.22 + r.uniform(-.22, .22), -.12 + r.uniform(-.18, .18), 1); c = add(at_(1), (0, .008, .022))
                 if lv == 4: flowerface(k, c, n_, r.uniform(.070, .092), petal=("#FFFFFF", r.uniform(.95, 1.12)))
                 if lv == 3: k.ball(.026, "#8FA653", at_(1)[0], at_(1)[1] + .010, at_(1)[2], sy=.8, seg=6, surf="plaster", keep=True); [leaf3(k, add(at_(1), (0, .010, 0)), (math.sin(b), 1.1, math.cos(b)), .042, .016, "light", -.4, .4, "#E8C23A*1.3" if q % 2 else "leaf*1.2", (.8, 1), (.4, .5), 2) for q, b in enumerate((.3, 1.3, 2.3, 3.4, 4.4, 5.5))] if k.near else None
@@ -395,14 +406,14 @@ def feld_sonnenblume(k):
 
 def lobed(k, p, d, r0, r, color, rise=.0):
     """A pumpkin leaf: round, with five blunt lobes, a little cupped, lying across the view from above."""
-    n = 9 if k.near else 5; d = norm(d); X = norm(cross(d, (0, 0, 1) if abs(d[2]) < .9 else (1, 0, 0))); Y = cross(d, X); cell, a, b, hw = LEAF["sun"]; ox, oy = layout.L[cell][:2]; cx, cy = ox + 66, oy + 434; ph = r.uniform(0, 6); pts, uv, N = [], [], []
+    n = 8 if k.near else 5; d = norm(d); X = norm(cross(d, (0, 0, 1) if abs(d[2]) < .9 else (1, 0, 0))); Y = cross(d, X); cell, a, b, hw = LEAF["sun"]; ox, oy = layout.L[cell][:2]; cx, cy = ox + 66, oy + 434; ph = r.uniform(0, 6); pts, uv, N = [], [], []
     for i in range(n): t = 6.2832 * i / n; q = r0 * (.80 + .20 * math.cos(t * (5 if k.near else 2))) * (.60 if i == 0 else 1); w = math.cos(t + ph), math.sin(t + ph); pts.append(add(p, add(add(mul(X, w[0] * q), mul(Y, w[1] * q)), mul(d, r0 * .12 * math.sin(t * 3 + ph))))); uv.append((cx + math.cos(t) * 27, cy + math.sin(t) * 19)); N.append(add(d, mul(sub(pts[-1], p), 2.5)))
     m = sub(p, mul(d, r0 * .16))
     for i in range(n): j = (i + 1) % n; k.poly([m, pts[i], pts[j]], [(cx, cy), uv[i], uv[j]], color, "leaf", [d, N[i], N[j]], ao=[.62, 1, 1], wind=[.05, .2, .2])
 def pumpkin(k, x, y, z, r0, color="#C8691C", tilt=0, ry=0, seed=0):
     """Ribbed, never quite round, with a dry stalk."""
     with k.at(x, y, z, ry=ry, rz=tilt), k.having(moss=.2, dirt=.6):
-        m, R = ((20, 6), (10, 4), (6, 2))[k.lod]; sq = .74 + .12 * rnd(seed); P = {}; V = []; F = []
+        m, R = ((15, 5), (9, 3), (5, 2))[k.lod]; sq = .74 + .12 * rnd(seed); P = {}; V = []; F = []
         for i in range(R + 1):
             t = math.pi * (.06 + .88 * i / R)
             for j in range(m): a = 6.2832 * j / m; rib = 1 - (.085 * (1 - abs(math.cos(a * 5 + .3))) ** 1.6 * 1.0 if k.near else 0); q = math.sin(t) * rib * (1 + .05 * noise3(math.sin(a), i * .5, math.cos(a), seed)); dip = .16 * (1 - math.sin(t)) ** 2; V.append((math.sin(a) * q * r0, r0 * sq * (1 - math.cos(t) * (1 - dip)) * (1 + .03 * math.sin(a + seed)), math.cos(a) * q * r0))
@@ -424,10 +435,10 @@ def feld_kuerbis(k):
                 if lv == 2: [lobed(k, (a + math.sin(q * 1.6 + i) * .055, h(a, b) + .045 + .008 * q, b + math.cos(q * 1.6 + i) * .055), (math.sin(q * 1.6 + i) * .45, 1, math.cos(q * 1.6 + i) * .45), .062, r, tint("leaf", r.uniform(1.05, 1.3))) for q in range(5 if k.near else 3)]; continue
                 if not k.far:
                     pts = [ins(vine(i, t / 6)) for t in range(7)]; k.tube([(x, h(x, z) + .012, z) for x, z in pts], [.011, .010, .009, .008, .007, .006, .004], "#7F9450", 4, "plaster", keep=k.near)
-                n = (13 if lv == 4 else 11, 7, 3)[k.lod]
+                n = (22 if lv == 4 else 20, 9, 3)[k.lod]
                 for q in range(n):
-                    t = (q + r.random()) / n; x, z = vine(i, t); sd = 1 if q % 2 else -1; x, z = ins((x + sd * r.uniform(.03, .15) * math.cos(i * 1.9), z + sd * r.uniform(.03, .15) * math.sin(i * 1.9 + 2))); y = h(x, z) + r.uniform(.055, .150); s = r.uniform(.075, .108) * (1, 1.3, 2.0)[k.lod]; lobed(k, (x, y, z), (r.uniform(-.45, .45), 1, r.uniform(-.25, .55)), s, r, tint("leaf" if lv == 3 or q % 4 else "#F2E08A", r.uniform(.92, 1.25)))
-                    if k.near and q % 3 == 0: k.tube([(x, h(x, z), z), (x, y - .01, z)], .0045, "#8FA25E", 3, "plaster", keep=True)
+                    t = (q + r.random()) / n; x, z = vine(i, t); sd = 1 if q % 2 else -1; x, z = ins((x + sd * r.uniform(.02, .20) * math.cos(i * 1.9), z + sd * r.uniform(.02, .20) * math.sin(i * 1.9 + 2))); y = h(x, z) + r.uniform(.055, .150); s = r.uniform(.085, .122) * (1, 1.35, 2.0)[k.lod]; lobed(k, (x, y, z), (r.uniform(-.45, .45), 1, r.uniform(-.25, .55)), s, r, tint("#F0FFC4" if lv == 3 or q % 4 else "#FFE690", r.uniform(1.0, 1.35)))
+                    if k.near and q % 5 == 0: k.tube([(x, h(x, z), z), (x, y - .01, z)], .0045, "#8FA25E", 3, "plaster", keep=True)
             G = [(-.30, .50, .120), (.34, .52, .135), (.74, .26, .100), (-.74, .20, .105), (.08, .06, .115), (-.46, -.30, .125), (.62, -.40, .130), (-.10, -.66, .105), (.10, -.36, .085)]
             if lv == 3:
                 for i, (x, z, s) in enumerate(G[:7] if not k.far else G[:4]): pumpkin(k, x, h(x, z) - .008, z, s * .52, ("#7E8F45", "#94983F")[i % 2], .1, i, i)

@@ -1,0 +1,16 @@
+{
+ "id": "1797991358",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "busch",
+  "feld-karotte",
+  "feld-salat",
+  "feld-kohl",
+  "feld-kartoffel",
+  "feld-tomate",
+  "feld-erdbeere",
+  "feld-mais",
+  "feld-sonnenblume",
+  "feld-kuerbis"
+ ]
+}
