@@ -1,0 +1,22 @@
+  shell-kueche       10666 triangles, 10858 points, 4 parts, 74 colours, 56 KB, box [[-1.28, -0.099, -1.13], [1.212, 1.38, 1.012]], 0 + 2 s
+  herd               5336 triangles, 5046 points, 3 parts, 17 colours, 23 KB, box [[-0.67, 0.0, -0.996], [-0.194, 0.67, -0.553]], 0 + 1 s
+  spuele             3820 triangles, 3351 points, 1 parts, 16 colours, 19 KB, box [[-0.12, 0.068, -0.99], [0.32, 0.71, -0.558]], 0 + 0 s
+  kaffeemaschine     3638 triangles, 3335 points, 1 parts, 12 colours, 18 KB, box [[0.659, 0.48, -0.93], [0.995, 0.809, -0.675]], 0 + 0 s
+  esstisch           7698 triangles, 6619 points, 3 parts, 26 colours, 35 KB, box [[-0.497, -0.002, 0.048], [0.997, 0.666, 0.672]], 0 + 1 s
+  obstschale         4342 triangles, 3449 points, 2 parts, 16 colours, 18 KB, box [[0.121, 0.484, 0.23], [0.388, 0.628, 0.49]], 0 + 0 s
+  uhr                1088 triangles, 846 points, 1 parts, 4 colours, 5 KB, box [[-1.2, 0.85, 0.32], [-1.162, 1.134, 0.58]], 0 + 0 s
+!! uhr: a piece should have 1,500 to 9,000 triangles
+  shell-bad          4058 triangles, 4449 points, 4 parts, 60 colours, 23 KB, box [[-1.28, -0.099, -1.13], [1.212, 1.35, 1.012]], 0 + 1 s
+  badewanne          5574 triangles, 4565 points, 2 parts, 16 colours, 30 KB, box [[0.109, -0.0, -1.02], [1.158, 0.544, -0.46]], 0 + 1 s
+!! badewanne: goes through a wall or the floor: [[0.109, -0.0, -1.02], [1.158, 0.544, -0.46]]
+  dusche             4202 triangles, 3960 points, 3 parts, 15 colours, 21 KB, box [[0.57, 0.0, -1.0], [1.19, 1.155, -0.366]], 0 + 1 s
+  waschbecken        6599 triangles, 5517 points, 1 parts, 17 colours, 29 KB, box [[-1.2, 0.0, -0.545], [-0.861, 1.057, -0.055]], 0 + 1 s
+  toilette           3560 triangles, 3062 points, 2 parts, 17 colours, 20 KB, box [[-1.2, 0.0, 0.026], [-0.758, 0.691, 0.735]], 0 + 0 s
+  waschmaschine      5050 triangles, 4532 points, 3 parts, 25 colours, 28 KB, box [[-1.16, 0.0, -0.995], [-0.443, 0.662, -0.547]], 0 + 1 s
+  handtuch           1010 triangles, 825 points, 3 parts, 2 colours, 7 KB, box [[-0.431, 0.4, -0.983], [-0.164, 0.903, -0.915]], 0 + 0 s
+!! handtuch: a piece should have 1,500 to 9,000 triangles
+  badematte          1988 triangles, 1888 points, 1 parts, 3 colours, 6 KB, box [[0.337, 0.0, -0.363], [0.903, 0.023, -0.037]], 0 + 0 s
+  badeente           3304 triangles, 2519 points, 1 parts, 7 colours, 16 KB, box [[0.443, 0.297, -0.817], [0.772, 0.426, -0.645]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
