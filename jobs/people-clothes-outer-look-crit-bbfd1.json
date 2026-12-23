@@ -1,0 +1,10 @@
+{
+ "id": "1798043782",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "critout-d",
+  "jacket:labcoat,jacket:smock,jacket:hivis,jacket:robe",
+  "views=woman/25/idle@0,heavy/95/idle@0,man/180/idle@0,child/205/walk@0.1"
+ ]
+}
