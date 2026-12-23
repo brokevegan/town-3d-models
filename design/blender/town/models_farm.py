@@ -120,10 +120,10 @@ def oldtree(k, x, z, seed, H, r0, first, R, lobes, pics, size, tone=(.84, 1.18),
         with k.having(moss=1.2, dirt=.5): k.tube(T_ if not k.far else T_[::4] + [T_[9]], [rad(i) for i in (range(10) if not k.far else (0, 4, 8, 9))], bark, 9, "bark", flare=fl if k.lod < 2 else None, keep=True, wind=[.1 * (i / 9) ** 2 for i in (range(10) if not k.far else (0, 4, 8, 9))])
         if lime and not k.far:      # old whitewash: thin, dirty, with a ragged edge where the rain has washed it off
             m = lime / H / .78 * 9; at = lambda t: lerp(T_[min(8, int(t))], T_[min(8, int(t)) + 1], t - min(8, int(t))); ts = [.12, m * .4, m * .78, m, m * 1.12]
-            with k.having(moss=.9, dirt=1.1): k.tube([at(t) for t in ts], [rad(t) * f for t, f in zip(ts, (1.10, 1.07, 1.05, 1.03, .97))], "#D2CAB8", 9, "plaster", flare=lambda a, i: fl(a, ts[min(4, i)]) * (1 + (0, 0, .02, .05, .09)[min(4, i)] * math.sin(3 * a + ph) + (0, 0, .015, .05, .08)[min(4, i)] * math.sin(7 * a + 2 * ph)), keep=True)
+            with k.having(moss=.9, dirt=1.1): k.tube([at(t) for t in ts], [rad(t) * f for t, f in zip(ts, (1.10, 1.07, 1.05, 1.03, .97))], "#BFB7A6", 9, "plaster", flare=lambda a, i: fl(a, ts[min(4, i)]) * (1 + (0, 0, .02, .05, .09)[min(4, i)] * math.sin(3 * a + ph) + (0, 0, .015, .05, .08)[min(4, i)] * math.sin(7 * a + 2 * ph)), keep=True)
         L = []; a0 = r.uniform(0, 6)
         for i in range(lobes):
-            f = i / max(1, lobes - 1); y0 = first + (H * .76 - first) * f ** 1.15; t = min(.98, max(0, y0 / (H * .78))); q = int(t * 9); p = lerp(T_[min(8, q)], T_[min(9, q + 1)], t * 9 - q); a = a0 + i * 2.39996 + r.uniform(-.2, .2); e = inc[0] + (inc[1] - inc[0]) * f; d = (math.sin(a) * math.sin(e), math.cos(e), math.cos(a) * math.sin(e)); ln = R * (1 - .52 * f) * r.uniform(.88, 1.08); P = pathway(r, p, d, ln * .82, 5, .35, .8); br = r0 * (.52 - .26 * f) * wood
+            f = i / max(1, lobes - 1); y0 = first + (H * .76 - first) * f ** 1.15; t = min(.98, max(0, y0 / (H * .78))); q = int(t * 9); p = lerp(T_[min(8, q)], T_[min(9, q + 1)], t * 9 - q); a = a0 + i * 2.39996 + r.uniform(-.2, .2); e = inc[0] + (inc[1] - inc[0]) * f; d = (math.sin(a) * math.sin(e), math.cos(e), math.cos(a) * math.sin(e)); ln = R * (1 - .34 * f) * r.uniform(.80, 1.12); P = pathway(r, p, d, ln * .82, 5, .35, .8); br = r0 * (.52 - .26 * f) * wood
             if not k.far:
                 with k.having(moss=1.0): k.tube(P, [br, br * .74, br * .54, br * .38, br * .22, br * .10], bark, 6, "bark", wind=[.1, .2, .3, .35, .4, .5])
             L.append((P[5][0], P[5][1] + .02, P[5][2], R * (.42 - .08 * f) * r.uniform(.9, 1.12)))
@@ -139,7 +139,7 @@ def hang(k, L, fruit, n, seed=1, low=-.80, high=.45):
         if min(math.dist(c, q[:3]) / q[3] for q in L if q is not l) < .95: continue
         fruit(k, *c, m, r); m += 1
 def apple(k, x, y, z, i, r, tones=("#8E2620", "#9A3524", "#7E2222", "#A9622E"), s=1):
-    k.ball(.0245 * s * r.uniform(.86, 1.08) * (1 if k.near else 1.4), tones[i % len(tones)], x, y, z, sy=.90, seg=7 if k.near else 6, surf="painted", keep=True)
+    with k.glazed("satin"): k.ball(.0245 * s * r.uniform(.86, 1.08) * (1 if k.near else 1.4), tones[i % len(tones)], x, y, z, sy=.90, seg=8 if k.near else 5, surf="painted", keep=True)
 def pollard(k, x, z, H=.60, r0=.082, R=.66, rods=34, seed=5, to=(.4, .4)):
     """A pollard willow (Kopfweide), as they stand at every village pond: a short thick trunk, a gnarled head that has been cut back again
     and again, and a fan of long rods with narrow leaves that bend over at their ends."""
@@ -151,11 +151,11 @@ def pollard(k, x, z, H=.60, r0=.082, R=.66, rods=34, seed=5, to=(.4, .4)):
         with k.having(moss=1.6, dirt=.9): k.ball(r0 * 1.42, "#E8DCCB", c[0], c[1], c[2], sy=.80, seg=12, surf="bark", rough=.34, seed=seed, keep=True); [k.ball(r0 * r.uniform(.42, .66), "#E8DCCB", c[0] + math.sin(a) * r0 * 1.25, c[1] + r.uniform(-.05, .05), c[2] + math.cos(a) * r0 * 1.25, seg=8, surf="bark", rough=.4, seed=i) for i, a in enumerate((.5, 1.7, 2.9, 4.1, 5.2))]
         n = (rods, round(rods * .5), 11)[k.lod]; m = 4 if k.near else 2; mid = add(c, (0, R * .45, 0))
         for i in range(n):
-            f = (i + .5) / n; a = i * 2.39996 + r.uniform(-.25, .25); e = .10 + 1.42 * f ** .66; L = R * (1.12 - .26 * f) * r.uniform(.74, 1.14); d = norm((math.sin(a) * math.sin(e), math.cos(e) + .16, math.cos(a) * math.sin(e))); dr = .22 + 1.05 * f * r.uniform(.6, 1.3); at = lambda t: add(add(c, mul(d, r0 * .8)), add(mul(d, L * t), (0, -dr * L * .62 * t ** 2.4, 0))); P = [at(j / m) for j in range(m + 1)]
+            f = (i + .5) / n; a = i * 2.39996 + r.uniform(-.25, .25); e = .06 + 1.24 * f ** .60; L = R * (1.10 - .20 * f) * r.uniform(.78, 1.12); d = norm((math.sin(a) * math.sin(e), math.cos(e) + .16, math.cos(a) * math.sin(e))); dr = .06 + .50 * f * f * r.uniform(.4, 1.5); at = lambda t: add(add(c, mul(d, r0 * .8)), add(mul(d, L * t), (0, -dr * L * .62 * t ** 2.4, 0))); P = [at(j / m) for j in range(m + 1)]
             if not k.far: k.tube(P, [.0095, .0075, .0055, .0034, .0012] if k.near else [.010, .006, .002], "#B7A35E", 4 if k.near else 3, "bark", keep=k.near, wind=[.1 + .6 * j / m for j in range(m + 1)])
-            tw = (6, 3, 2)[k.lod]; ln = R * (.40, .60, 1.05)[k.lod]; wd = (.50, .62, .95)[k.lod]      # narrow twigs: the leaves of a willow are long and slim
+            tw = (7, 3, 2)[k.lod]; ln = R * (.40, .60, 1.05)[k.lod]; wd = (.50, .62, .95)[k.lod]      # narrow twigs: the leaves of a willow are long and slim
             for j in range(tw):
-                t = .26 + .74 * (j + r.uniform(.1, .7)) / tw; p = at(t); u = norm(sub(at(min(1.08, t + .1)), at(t - .1))); sd = norm((math.cos(a), r.uniform(-.4, .4), -math.sin(a))); sg = 1 if j % 2 else -1; dd = norm(add(u, add(mul(sd, sg * r.uniform(.15, .70) * (j < tw - 1)), (0, r.uniform(-.45, .10) * f, 0)))); q = math.dist(p, mid) / R; ao = min(1, .34 + .62 * q) * (.72 + .28 * (1 - f) + .10 * t)
+                t = .16 + .84 * (j + r.uniform(.1, .7)) / tw; p = at(t); u = norm(sub(at(min(1.08, t + .1)), at(t - .1))); sd = norm((math.cos(a), r.uniform(-.4, .4), -math.sin(a))); sg = 1 if j % 2 else -1; dd = norm(add(u, add(mul(sd, sg * r.uniform(.15, .70) * (j < tw - 1)), (0, r.uniform(-.45, .10) * f, 0)))); q = math.dist(p, mid) / R; ao = min(1, .34 + .62 * q) * (.72 + .28 * (1 - f) + .10 * t)
                 k.spray(add(p, mul(dd, -ln * .12)), dd, ln * r.uniform(.80, 1.18), "shrub", r.uniform(-1.2, 1.2), r.uniform(.05, .30), wd, mid, (ao * .72, min(1, ao * 1.12)), tint("leaf", r.uniform(1.12, 1.52)), (.15 + .5 * t, .45 + .55 * t), segs=1, soft=.5)
 def pickets(k, a, b, h=.33, color="#A2978A", gap=.084, posts=(1, 1), w=.047, seed=1):
     """A garden fence of split pales between two points (about 220 triangles per unit)."""
@@ -539,32 +539,51 @@ def ladder(k, p, q, w=.13, color="#A08560", n=None, r=.0095):
     if abs(u[1]) < .97 and abs(s[1]) > .3: s = (1, 0, 0)
     for g in (-1, 1): k.tube([add(p, mul(s, g * w / 2)), add(q, mul(s, g * w * .42))], [r * 1.15, r], color, 6, "timber", keep=not k.far)
     for i in range(n if not k.far else 0): t = (i + .6) / n; m = lerp(p, q, t); h = w / 2 * (1 - .16 * t); k.tube([sub(m, mul(s, h)), add(m, mul(s, h))], .0065, color, 5, "timber")
-def stones(k, pts, h=.20, t=.11, seed=1, cap=True, gaps=()):
-    """A dry-stone wall along pts (x, z): a rough core of courses and loose boulders and flat stones on top, bellied and uneven."""
-    r = random.Random(seed); S = LAYERS["stonewall"]["size"]; run = 0
-    for s, (a, b) in enumerate(zip(pts, pts[1:])):
-        if s in gaps: continue
-        L = math.dist(a, b); n = max(1, round(L / (.16, .5, 1.2)[k.lod])); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); v = (-u[1], u[0]); k.block(min(a[0], b[0]) - t * .5, max(a[0], b[0]) + t * .5, min(a[1], b[1]) - t * .5, max(a[1], b[1]) + t * .5)
-        H = lambda d: h * (1 + .13 * noise3((run + d) * 3.1, seed, 0, 2) + .06 * noise3((run + d) * 9, seed, 4, 5)); X = lambda d, o, y: (a[0] + u[0] * d + v[0] * o, y, a[1] + u[1] * d + v[1] * o); ends = (s == 0 or s - 1 in gaps, s == len(pts) - 2 or s + 1 in gaps)
-        for i in range(n):
-            d0, d1 = L * i / n, L * (i + 1) / n; e0, e1 = i == 0 and not ends[0], i == n - 1 and not ends[1]; M = lambda d, o: d + t * (o + .06) * ((e1 and d == d1) - (e0 and d == d0))      # mitred corners
+def stones(k, pts, h=.20, t=.11, seed=1, cap=True, dips=(), bend=.13):
+    """A dry-stone wall along pts (x, z): bellied, a little crooked, round at its corners, wide at the foot, with stones on edge along its
+    top. dips: how far along the wall (in units) it has crumbled; the fallen stones lie in the grass before it."""
+    r = random.Random(seed); S = LAYERS["stonewall"]["size"]; Q = [pts[0]]
+    for p, c, n in zip(pts, pts[1:], pts[2:]):      # the corners
+        u, v = [((a[0] - c[0]) / math.dist(a, c), (a[1] - c[1]) / math.dist(a, c)) for a in (p, n)]; A, B = (c[0] + u[0] * bend, c[1] + u[1] * bend), (c[0] + v[0] * bend, c[1] + v[1] * bend); m = (4, 2, 1)[k.lod]; Q += [tuple(A[j] * (1 - w) ** 2 + 2 * c[j] * w * (1 - w) + B[j] * w * w for j in (0, 1)) for w in (i / m for i in range(m + 1))]
+    Q.append(pts[-1]); P = [Q[0]]
+    for a, b in zip(Q, Q[1:]): n = max(1, round(math.dist(a, b) / (.13, .5, 1.3)[k.lod])); P += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(1, n + 1)]
+    for a, b in zip(pts, pts[1:]): k.block(min(a[0], b[0]) - t * .5, max(a[0], b[0]) + t * .5, min(a[1], b[1]) - t * .5, max(a[1], b[1]) + t * .5)
+    R_ = [0]
+    for a, b in zip(P, P[1:]): R_.append(R_[-1] + math.dist(a, b))
+    V = []
+    for i in range(len(P)): a, b = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]; l = math.dist(a, b); V.append((-(b[1] - a[1]) / l, (b[0] - a[0]) / l))
+    if k.near: P = [(p[0] + v[0] * .012 * noise3(d * 2.3, seed, 1, 7), p[1] + v[1] * .012 * noise3(d * 2.3, seed, 1, 7)) for p, v, d in zip(P, V, R_)]
+    H = lambda d: h * (1 + .15 * noise3(d * 3.1, seed, 0, 2) + .07 * noise3(d * 9, seed, 4, 5)) * (1 - sum(.42 * math.exp(-((d - e) / .13) ** 2) for e in dips)); lv = ((0, .60), (.22, .52), (.62, .46), (1, .37)) if k.near else ((0, .56), (1, .38)); X = lambda i, o, y: (P[i][0] + V[i][0] * o, y, P[i][1] + V[i][1] * o)
+    B = lambda i, sg, o, y: X(i, sg * t * (o + (.075 * noise3(R_[i] * 8, y * 9, sg, 3) if k.near else 0)), -.02 if y == 0 else H(R_[i]) * y); n = len(P)
+    with k.having(moss=1.3, dirt=.5):
+        for i in range(n - 1):
+            j = i + 1
             for sg in (1, -1):
-                lv = ((0, .52), (.45, .47), (1, .36)) if k.near else ((0, .52), (1, .38))
-                for (y0, o0), (y1, o1) in zip(lv, lv[1:]):
-                    B = lambda d, o, y: X(M(d, o), sg * t * (o + (.06 * noise3((run + d) * 7, y * 9, sg, 3) if k.near else 0)), -.02 if y == 0 else H(d) * y); q = [B(d0, o0, y0), B(d1, o0, y0), B(d1, o1, y1), B(d0, o1, y1)]; nn = (v[0] * sg, .18, v[1] * sg); w = [((run + d) / S + sg * .3, y * h / S) for d, y in ((d0, y0), (d1, y0), (d1, y1), (d0, y1))]; k.poly(q, w, "#FFFFFF", "stonewall", nn)
-            k.poly([X(M(d0, .38), t * .38, H(d0)), X(M(d1, .38), t * .38, H(d1)), X(M(d1, .38), -t * .38, H(d1)), X(M(d0, .38), -t * .38, H(d0))], [((run + d0) / S, 0), ((run + d1) / S, 0), ((run + d1) / S, t / S), ((run + d0) / S, t / S)], "#FFFFFF", "stonewall", (0, 1, 0))
-        for e, d, sg in ((ends[0], 0, -1), (ends[1], L, 1)):
-            if e: k.poly([X(d, -t * .5, -.02), X(d, t * .5, -.02), X(d, t * .36, H(d)), X(d, -t * .36, H(d))], [(0, 0), (t / S, 0), (t / S, h / S), (0, h / S)], "#FFFFFF", "stonewall", (u[0] * sg, .1, u[1] * sg))
-        if cap and not k.far:   # flat stones laid on top, no two alike
-            d = r.uniform(.0, .03)
-            while d < L - .03:
-                w = r.uniform(.07, .17) * (1 if k.near else 1.9); m = min(L, d + w / 2); hh = r.uniform(.026, .048); wd = t * r.uniform(.84, 1.22); yy = H(m) - .008
-                with k.at(*X(m, r.uniform(-.008, .008), yy), ry=-math.atan2(u[1], u[0]) + r.uniform(-.16, .16), rz=r.uniform(-.07, .07), rx=r.uniform(-.08, .08)): stone(k, w * .98, hh, wd, r)
-                d += w * r.uniform(.94, 1.08)
-        run += L
-def stone(k, w, h, d, r, color="#FFFFFF", surf="rock", y=0):
+                for (y0, o0), (y1, o1) in zip(lv, lv[1:]): q = [B(i, sg, o0, y0), B(j, sg, o0, y0), B(j, sg, o1, y1), B(i, sg, o1, y1)]; ao = [.62 if y0 == 0 else 1] * 2 + [1, 1]; k.poly(q, [(R_[e] / S + sg * .3, y * h / S) for e, y in ((i, y0), (j, y0), (j, y1), (i, y1))], "#FFFFFF", "stonewall", [(V[e][0] * sg, .15, V[e][1] * sg) for e in (i, j, j, i)], ao=ao)
+            k.poly([X(i, t * .38, H(R_[i])), X(j, t * .38, H(R_[j])), X(j, -t * .38, H(R_[j])), X(i, -t * .38, H(R_[i]))], [(R_[i] / S, 0), (R_[j] / S, 0), (R_[j] / S, t / S), (R_[i] / S, t / S)], "#E8DCC8", "stonewall", (0, 1, 0), ao=.6)
+        for i, sg in ((0, -1), (n - 1, 1)): u = (V[i][1] * sg, .1, -V[i][0] * sg); k.poly([X(i, -t * .55, -.02), X(i, t * .55, -.02), X(i, t * .38, H(R_[i])), X(i, -t * .38, H(R_[i]))], [(0, 0), (t / S, 0), (t / S, h / S), (0, h / S)], "#FFFFFF", "stonewall", u)
+    if k.far: return
+    def at(d): i = max(j for j in range(n - 1) if R_[j] <= d); f = min(1, (d - R_[i]) / max(1e-6, R_[i + 1] - R_[i])); a, b = P[i], P[i + 1]; return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f), V[i] if f < .5 else V[i + 1]
+    WARM = ("#F2E2C6", "#E6D4B6", "#D8CBB4", "#EADBC4*.9"); d = .012
+    while cap and d < R_[-1] - .02:      # stones on top, close to each other, some flat, some on edge
+        edge = r.random() < .55; w = (r.uniform(.034, .060) if edge else r.uniform(.080, .150)) * (1 if k.near else 2.6); hh = r.uniform(.050, .078) if edge else r.uniform(.028, .044); m = min(R_[-1], d + w / 2); (px, pz), v = at(m); low_ = any(abs(m - e) < .10 for e in dips)
+        if not low_:
+            with k.at(px, H(m) - .012, pz, ry=math.atan2(v[0], v[1]) + r.uniform(-.13, .13), rz=r.uniform(-.16, .16) if edge else r.uniform(-.05, .05), rx=r.uniform(-.06, .06)): stone(k, w * 1.10, hh, t * r.uniform(.86, 1.14), r, r.choice(WARM), boxy=.42)
+        d += w * r.uniform(.97, 1.04)
+    if not k.near: return
+    d = r.uniform(.05, .2)
+    while d < R_[-1] - .06:      # the largest stones lie at the foot, weeds between them
+        (px, pz), v = at(d); sg = r.choice((1, 1, -1)); o = sg * t * r.uniform(.52, .70); w = r.uniform(.07, .15)
+        if r.random() < .55:
+            with k.at(px + v[0] * o, -.012, pz + v[1] * o, ry=math.atan2(v[0], v[1]) + r.uniform(-.2, .2), rx=r.uniform(-.1, .1)): stone(k, w, r.uniform(.035, .075), r.uniform(.05, .08), r, r.choice(WARM), boxy=.5)
+        if r.random() < .8: g = r.choice((1, 1, -1)); e = g * (t * .62 + r.uniform(.0, .03)); s_ = r.uniform(.06, .15); k.plant(r.choice(("grass0", "grass1", "grass0", "grass2")), px + v[0] * e + v[1] * r.uniform(-.06, .06), 0, pz + v[1] * e - v[0] * r.uniform(-.06, .06), s_ * 1.3, s_, n=2, wind=.7)
+        d += r.uniform(.10, .24)
+    for e in dips:
+        (px, pz), v = at(e)
+        for i in range(6): w = r.uniform(.045, .100); o = t * .6 + abs(r.gauss(.05, .05)); f = r.gauss(0, .075); k.rock(px + v[0] * o + v[1] * f, 0, pz + v[1] * o - v[0] * f, w, w * r.uniform(.45, .7), w * r.uniform(.6, .9), r.choice(WARM), i, sub_=2)
+def stone(k, w, h, d, r, color="#FFFFFF", surf="rock", y=0, boxy=.72):
     """One flat field stone: a six-cornered slab with worn edges (about 24 triangles)."""
-    n = 7 if k.near else 5; a0 = r.uniform(0, 6); R0 = [r.uniform(.82, 1.08) for _ in range(n)]; sq = lambda c: math.copysign(abs(c) ** .72, c); ring = lambda f, yy: [(sq(math.cos(a0 + 2 * PI * i / n)) * w / 2 * R0[i] * f, y + yy, sq(math.sin(a0 + 2 * PI * i / n)) * d / 2 * R0[i] * f) for i in range(n)]
+    n = 7 if k.near else 5; a0 = r.uniform(0, 6); R0 = [r.uniform(.82, 1.08) for _ in range(n)]; sq = lambda c: math.copysign(abs(c) ** boxy, c); ring = lambda f, yy: [(sq(math.cos(a0 + 2 * PI * i / n)) * w / 2 * R0[i] * f, y + yy, sq(math.sin(a0 + 2 * PI * i / n)) * d / 2 * R0[i] * f) for i in range(n)]
     V = ring(.96, 0) + ring(1.0, h * .62) + ring(.80, h); F = [[j, (j + 1) % n, n + (j + 1) % n, n + j][::-1] for j in range(n)] + [[n + j, n + (j + 1) % n, 2 * n + (j + 1) % n, 2 * n + j][::-1] for j in range(n)] + [[2 * n + j for j in range(n)][::-1]]; k.mesh(V, F, tone(color, r, .84, 1.10), surf, 50, 1.0)
 def plank_board(k, name, x, y, w, z=.0, t=.018, h=None, wood="#8B7456"):
     """A painted board. Without a finished picture: bare wood and an anchor, so that the game can write on it."""
@@ -1251,7 +1270,7 @@ def schafweide(k):
     """A paddock inside a dry-stone wall, with the shepherd's little stone house. Level 2: a porch with the spinning wheel and dyed yarn.
     Level 3: the shepherd's hut on wheels with his cheeses. The sheep belong to the animals: the middle stays free."""
     calm(k); T_ = lambda *a, **o: tim(k, *a, **o); e = .905; g = .20
-    stones(k, [(-g, e), (-e, e - .02), (-e - .01, -e), (e, -e - .01), (e, e - .01), (g, e)], .215, .115, 3)
+    stones(k, [(-g, e), (-e, e - .02), (-e - .01, -e), (e, -e - .01), (e, e - .01), (g, e)], .215, .115, 3, dips=(2.55, 5.42))
     for s in (-1, 1): k.box(.058, .40, .058, OAK2, s * (g - .015), 0, e, b=.006 if k.near else 0, surf="timber", vert=True, wob=.003, keep=True)
     fieldgate(k, -g + .02, e, .34, .26, 1.95); k.patch([(-.19, 1.0), (.19, 1.0), (.15, .45), (-.17, .45)], "gravel", .008, wobble=.03); signpost(k, "schaf", -.62, .985, .46, .235, 0) if False else None
     with k.at(-.565, 0, e + .063): k.sign("schaf", 0, .125, .46, .0) if have("sign:schaf") else None
@@ -1267,7 +1286,7 @@ def schafweide(k):
     climb = [(.30 - .56, .05)]
     with k.at(X, 0, Z), k.on("+x", w): climber(k, [(-.20, .04), (-.205, .40), (-.17, .74)], "ivy", .14, .075, .035, seed=6)
     woolsack(k, -.115, -.62, .3, .25, .088, 2); woolsack(k, -.09, -.43, 1.2, .21, .080, 5); k.block(-.19, -.02, -.71, -.35)
-    trough(k, .745, .06, .42, .16, .125, PI / 2 + .04); treelet(k, .655, .60, 1.50, .43, 9, ("birch", "linden"), 92, .23, None, .034, .46); hayheap(k, .74, 0, -.26, .115, .085, 4) ; bucket(k, .60, -.12)
+    trough(k, .745, .06, .42, .16, .125, PI / 2 + .04); oldtree(k, .640, .56, 44, 1.66, .062, .66, .60, 8, ("linden", "birch", "beech0"), .235, (.86, 1.18), 32, lean=.42, inc=(1.2, .45), keep=(1, .30, .09)); hayheap(k, .74, 0, -.26, .115, .085, 4) ; bucket(k, .60, -.12)
     k.anchor("work", .02, 0, -.40, -PI / 2)
     # ---- level 2: the porch where the wool is spun
     with k.level(2):
@@ -1312,10 +1331,10 @@ def press(k, x, z, ry=0):
 def obstgarten(k):
     """A meadow with five old fruit trees (whitewashed trunks), a ladder, bee hives, baskets. The apples ripen at once, the cherries from
     level 2, the plums from level 3, when the fruit press stands by the gate."""
-    calm(k); K = (1, .34, .085)
+    calm(k); K = (1, .26, .070)
     a = oldtree(k, -.55, -.50, 6, 1.42, .068, .46, .56, 8, ("beech1", "linden", "beech0"), .225, (.84, 1.16), 27, lean=.34, lime=.30, keep=K)      # low, wide, crooked
-    b = oldtree(k, .10, -.62, 9, 1.86, .078, .60, .58, 9, ("linden", "beech1", "beech0"), .235, (.80, 1.10), 27, lean=.18, inc=(1.15, .35), lime=.34, keep=K)      # the oldest
-    c = oldtree(k, .66, -.45, 15, 1.74, .054, .62, .44, 7, ("birch", "beech0", "birch"), .205, (.90, 1.20), 25, bark="#D9B9A6", lean=.14, inc=(.85, .28), keep=K)      # the cherry tree: slim, its limbs climb steeply
+    b = oldtree(k, .10, -.60, 9, 1.76, .078, .58, .68, 9, ("linden", "beech1", "beech0"), .235, (.80, 1.10), 27, lean=.18, inc=(1.15, .35), lime=.34, keep=K)      # the oldest
+    c = oldtree(k, .64, -.42, 15, 1.66, .054, .60, .50, 7, ("birch", "beech0", "birch"), .205, (.90, 1.20), 25, bark="#D9B9A6", lean=.14, inc=(.85, .28), keep=K)      # the cherry tree: slim, its limbs climb steeply
     d = oldtree(k, -.68, .16, 23, 1.22, .043, .42, .40, 6, ("beech0", "birch"), .185, (.76, 1.02), 24, lean=.42, inc=(1.0, .45), lime=.24, keep=K)      # the plum tree
     e = oldtree(k, .64, .16, 31, 1.08, .024, .50, .27, 5, ("beech0", "beech1"), .165, (.98, 1.26), 20, lean=.10, inc=(.95, .4), keep=K, wood=.8)      # a young one, tied to its stake
     k.tube([(.715, -.02, .175), (.708, .66, .165)], .015, "#9A8262", 7, "timber", keep=not k.far)
@@ -1325,7 +1344,7 @@ def obstgarten(k):
         if not k.near: k.ball(.026, "#8A1C28", x, y, z, seg=5, surf="painted", keep=True); return
         for o in (-1, 1): k.ball(.0150, ("#8A1C28", "#A3222C", "#6E1622")[i % 3], x + o * .0145, y - .042 + .006 * o, z, seg=5, surf="painted", keep=True); k.tube([(x, y, z), (x + o * .0145, y - .034, z)], .0020, "#6D7F45", 3, keep=True)
     with k.level(2): hang(k, c, cherry, 26, 4)
-    with k.level(3): hang(k, d, lambda k, x, y, z, i, r: k.ball(.0205 * (1 if k.near else 1.5), ("#4B3A5E", "#5A3F62", "#3F3654")[i % 3], x, y, z, sy=1.25, seg=6, surf="painted", keep=True), 18, 5)
+    with k.level(3), k.glazed("satin"): hang(k, d, lambda k, x, y, z, i, r: k.ball(.0185 * (1 if k.near else 1.5), ("#4B3A5E", "#5A3F62", "#3F3654")[i % 3], x, y, z, sy=1.25, seg=8 if k.near else 5, surf="painted", keep=True), 18, 5)
     windfall(k, [(-.40, -.28), (-.30, -.42), (-.66, -.24), (.24, -.36), (-.05, -.42), (.14, -.44), (.00, -.30)], "#9A3524", .021, 3); windfall(k, [(.50, .30), (.76, .33)], "#A3A544", .021, 4)
     # ---- the gate with the name over it, the fence
     for i, (x, z, w, d, ry) in enumerate(((0, .80, .17, .12, .2), (.02, .60, .15, .12, 1.1), (-.03, .41, .16, .11, .4), (.01, .22, .14, .12, 2.0), (-.02, .04, .15, .11, .9), (.03, -.14, .13, .11, .1))):
