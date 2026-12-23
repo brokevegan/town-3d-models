@@ -1,23 +1,23 @@
-  style:shoulder: 1831 / 591 / 179 / 64 triangles, 12.5 s
-  style:wavy: 2227 / 699 / 235 / 80 triangles, 11.0 s
+  style:shoulder: 1831 / 591 / 179 / 64 triangles, 12.6 s
+  style:wavy: 2227 / 699 / 235 / 80 triangles, 11.1 s
   style:long: 1991 / 637 / 235 / 96 triangles, 10.1 s
-  style:longbangs: 2371 / 739 / 283 / 104 triangles, 11.3 s
+  style:longbangs: 2371 / 739 / 283 / 104 triangles, 11.4 s
   style:sweptlong: 2029 / 659 / 235 / 96 triangles, 10.1 s
-  style:longcurly: 3411 / 963 / 235 / 80 triangles, 11.3 s
-  style:halfup: 2535 / 857 / 303 / 104 triangles, 11.9 s
-  style:pony: 2552 / 780 / 208 / 78 triangles, 8.2 s
-  style:highpony: 2644 / 808 / 208 / 86 triangles, 8.2 s
-  style:bun: 1672 / 568 / 160 / 78 triangles, 7.8 s
-  style:messybun: 2148 / 674 / 160 / 78 triangles, 8.0 s
-  style:bunlow: 1997 / 697 / 215 / 92 triangles, 13.8 s
-  style:manbun: 1702 / 544 / 160 / 78 triangles, 7.9 s
-  style:spacebuns: 2630 / 936 / 288 / 104 triangles, 14.0 s
-  style:braid: 2497 / 817 / 251 / 98 triangles, 14.2 s
-  style:braids: 3392 / 1092 / 304 / 108 triangles, 13.2 s
-  style:crownbraid: 2298 / 632 / 208 / 102 triangles, 8.0 s
-  style:pigtails: 3182 / 1022 / 320 / 108 triangles, 14.4 s
-written kB [253, 528]
-time 212.0
+  style:longcurly: 3391 / 957 / 235 / 80 triangles, 11.3 s
+  style:halfup: 2535 / 857 / 303 / 104 triangles, 12.0 s
+  style:pony: 2552 / 780 / 208 / 78 triangles, 8.3 s
+  style:highpony: 2644 / 808 / 208 / 86 triangles, 8.3 s
+  style:bun: 1672 / 568 / 160 / 78 triangles, 7.9 s
+  style:messybun: 2148 / 674 / 160 / 78 triangles, 7.6 s
+  style:bunlow: 1997 / 697 / 215 / 92 triangles, 14.1 s
+  style:manbun: 1702 / 544 / 160 / 78 triangles, 8.0 s
+  style:spacebuns: 2626 / 936 / 288 / 104 triangles, 14.2 s
+  style:braid: 2497 / 817 / 251 / 98 triangles, 14.5 s
+  style:braids: 3392 / 1092 / 304 / 108 triangles, 13.5 s
+  style:crownbraid: 2298 / 632 / 208 / 102 triangles, 8.1 s
+  style:pigtails: 3182 / 1022 / 320 / 108 triangles, 14.6 s
+written kB [264, 544]
+time 214.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
