@@ -1,0 +1,16 @@
+{
+ "id": "1798017802",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "i2",
+  "hoodie,shirt_open,chef,wrap,dress,sundress,tunic,ruffle",
+  "who=child,heavy",
+  "pose=walk@.3,sit",
+  "turn=150",
+  "near=body",
+  "size=1.25",
+  "zoom=.95",
+  "lift=.02",
+  "hair=0"
+ ]
+}
