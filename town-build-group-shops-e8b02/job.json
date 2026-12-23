@@ -1,8 +1,8 @@
 {
  "name": "town-build-group-shops-e8b02",
- "id": "1797990217",
+ "id": "1797990516",
  "exit": 0,
- "seconds": 34,
+ "seconds": 36,
  "files": [
   "js/town/assets/town/friseur.bin",
   "js/town/assets/town/cafe.bin",
