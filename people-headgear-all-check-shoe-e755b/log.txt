@@ -1,0 +1,28 @@
+  shoes:sneakers level 1: 912 triangles, budget 840
+shoes:sneakers  2990/840/258/170    L0:white 8f 0.36 at 0.41,0.31,0.34  L0:white 8f 0.37 at 0.41,0.33,0.28  L0:white 8f 0.51 at 0.42,0.34,0.23  L0:shoes 12f 0.38 at 0.41,0.39,0.18  L0:white 8f 0.36 at -0.41,0.31,0.34  L0:white 8f 0.37 at -0.41,0.33,0.28
+  shoes:hightops level 1: 1000 triangles, budget 840
+shoes:hightops  2990/840/260/170    L0:white 80f 0.49 at 0.38,0.75,-0.03  L0:white 8f 0.37 at 0.41,0.32,0.28  L0:white 80f 0.49 at -0.38,0.75,-0.03  L0:white 8f 0.37 at -0.41,0.32,0.28  L2:white 25f 0.44 at 0.38,0.75,-0.02  L2:white 25f 0.44 at -0.38,0.75,-0.02
+  shoes:hiking level 1: 1000 triangles, budget 840
+shoes:hiking  2984/840/258/170    L0:red 8f 0.37 at 0.41,0.29,0.37  L0:red 8f 0.37 at 0.41,0.33,0.28  L0:red 8f 0.37 at 0.41,0.32,0.28  L0:red 8f 0.50 at 0.40,0.36,0.20  L0:metal 12f 0.47 at 0.41,0.49,0.14  L0:red 8f 0.37 at -0.41,0.29,0.37
+  shoes:ankleboots level 1: 910 triangles, budget 840
+shoes:ankleboots  2986/838/260/168    L2:sole 6f 0.50 at 0.37,0.03,-0.14
+  shoes:boots level 1: 910 triangles, budget 840
+shoes:boots  2942/838/260/168    L0:shoes2 60f 0.47 at 0.39,0.37,0.03  L0:shoes2 60f 0.47 at -0.39,0.37,0.03  L2:sole 6f 0.48 at 0.37,0.03,-0.14  L3: 5 points 0.063 through the jeans
+  shoes:wellies level 1: 864 triangles, budget 840
+shoes:wellies  2972/840/260/170    L0:shoes2 60f 0.36 at 0.38,1.12,-0.04  L0:metal 16f 0.36 at 0.57,0.85,0.02  L0:metal 12f 0.50 at 0.57,0.85,0.02  L0:shoes2 60f 0.36 at -0.38,1.12,-0.04  L0:metal 16f 0.36 at -0.57,0.85,0.02  L0:metal 12f 0.50 at -0.57,0.85,0.02
+  shoes:loafers level 1: 854 triangles, budget 840
+shoes:loafers  2950/838/258/170    L0:skin 157f 0.36 at 0.39,0.24,0.06  L0:skin 157f 0.36 at -0.39,0.24,0.06  L1:skin 83f 0.37 at 0.39,0.24,0.06  L1:skin 83f 0.37 at -0.39,0.24,0.06
+  shoes:flats level 1: 1054 triangles, budget 840
+shoes:flats  2978/840/258/170    L0:shoes2 24f 0.37 at 0.40,0.16,0.45  L0:shoes2 24f 0.37 at -0.40,0.16,0.45  L3:shoes 5f 0.36 at 0.38,0.06,0.18  L3:shoes 5f 0.36 at -0.38,0.06,0.18
+  shoes:heels level 1: 950 triangles, budget 840
+shoes:heels  2478/840/260/170    L0:skin 325f 0.37 at 0.42,0.17,0.26  L0:skin 325f 0.37 at -0.42,0.17,0.26  L1:skin 139f 0.43 at 0.42,0.17,0.25  L1:skin 139f 0.43 at -0.42,0.17,0.25
+  shoes:sandals level 1: 928 triangles, budget 840
+shoes:sandals  2692/840/258/170    L0:leather 112f 0.36 at 0.38,0.06,0.24  L0:shoes 36f 0.44 at 0.40,0.15,0.42  L0:shoes 36f 0.44 at 0.41,0.17,0.21  L0:skin 466f 0.47 at 0.41,0.15,0.36  L0:leather 112f 0.36 at -0.38,0.06,0.24  L0:shoes 36f 0.44 at -0.40,0.15,0.42
+  shoes:clogs level 1: 936 triangles, budget 840
+shoes:clogs  3000/840/260/170    L0:wood 196f 0.47 at 0.38,0.07,0.22  L0:gold 12f 0.36 at 0.52,0.11,0.08  L0:gold 12f 0.44 at 0.28,0.11,0.08  L0:skin 153f 0.47 at 0.39,0.25,0.06  L0:wood 196f 0.47 at -0.38,0.07,0.22  L0:gold 12f 0.36 at -0.52,0.11,0.08
+  shoes:slippers level 1: 922 triangles, budget 840
+shoes:slippers  2916/840/258/170    L0:shoes 140f 0.39 at 0.38,0.05,0.22  L0:skin 212f 0.38 at 0.40,0.19,0.05  L0:shoes 140f 0.39 at -0.38,0.05,0.22  L0:skin 212f 0.38 at -0.40,0.19,0.05  L1:skin 96f 0.45 at 0.40,0.21,0.05  L1:skin 96f 0.45 at -0.40,0.21,0.05
+time 35.9
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
