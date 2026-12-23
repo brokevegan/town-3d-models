@@ -178,9 +178,6 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
-        if k[0] is None and q == 0: k = next((z for z in (sk.ray_cast(Vector(c + unit(d + V3(u, 0, -u))), Vector(unit(d + V3(u, 0, -u)) * -1), 1.0) for u in (.004, -.004, .012)) if z[0] is not None), k)      # (a ray that slips through between two faces)
-        if h is None and q == 0: h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(unit(d + V3(u, 0, -u))), .60) for t in tr for u in (.004, -.004, .012)) if x[0] is not None), default=None); print(f"  under: {V3(*p).round(3)} no trousers there: {h}")
-        if h is None or k[0] is None: print(f"  under: left out {V3(*p).round(3)} level {q}: trousers {h}, skin {k[3]}") if q == 0 and p[1] > .5 else None
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide, more = {}, {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
@@ -210,12 +207,14 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
     for _ in range(2): G = .5 * G + .25 * np.roll(G, 1, 1) + .25 * np.roll(G, -1, 1); G = .5 * G + .25 * np.vstack([G[1:], G[-1:]]) + .25 * np.vstack([G[:1], G[:-1]])
     for i, d, o, room, a, y in K:
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o
-        if top > room:      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
+        if tall and q == 0:      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other. (At the top all round, also where there is room, or the rim gets a step)
+            x = float(np.interp(o + more[i], [-.014, .024, mid_, max(top + more[i], mid_ + .014)], [-.014, .000, max(.016, wide[i] + .004) + ease, max(min(room, top), .024, wide[i] + .011) + ease])); x = min(x, -.004) if i in deep else x
+            x = lerp(o, x, max(smooth(-.014, 0, top - room), smooth(.70, .95, m.v[i][1])))
+        elif top > room:      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
             r = room - .035 if free else max(room, .008)      # (trousers from very far have few corners and do not follow the calf)
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-            if tall and q == 0: x = float(np.interp(o + more[i], [-.014, .024, mid_, max(top + more[i], mid_ + .014)], [-.014, .000, max(.016, wide[i] + .004) + ease, max(room, .024, wide[i] + .011) + ease])); x = min(x, -.004) if i in deep else x      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def calf(B, q, m):
