@@ -1,0 +1,15 @@
+   weld: level 1 still upside down at [0.21, 4.83, 0.17] edges [0.13, 0.09, 0.06, 0.16]
+   weld: level 1 still upside down at [-0.21, 4.83, 0.17] edges [0.09, 0.13, 0.16, 0.06]
+   weld: 2 faces upside down, 2 left
+00:37.173  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:45.532  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+00:53.269  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:01.007  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:08.726  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:16.408  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:tunic triangles 599
+picture (572, 1518, 4)
+time 73.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
