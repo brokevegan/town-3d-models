@@ -676,16 +676,16 @@ class Neck(Shell):
 def scarf(B, q):
     """A soft scarf wound once round the neck, its two short ends in front, with fringes."""
     if q == 3: return None
-    s = Neck(B, q); s.wound(*[(24, 8), (13, 5), (8, 3)][q], out=.108, h=.036, groove=.22)
-    for g, x0, x1, y1 in ((1, .09, .16, 4.02), (-1, .01, -.13, 3.84)): G, _ = s.hang(x0, x1, 4.80, y1, OVER + (.022 if g > 0 else 0), (5, 3, 2)[q], wide=lambda t: lerp(.15, .215, smooth(0, .6, t)), thick=.034, m_=(4, 2, 1)[q]); s.fringe(G, 6, m_=4) if q == 0 else None
+    s = Neck(B, q); s.wound(*[(24, 8), (13, 5), (7, 3)][q], out=.108, h=.036, groove=.22)
+    for g, x0, x1, y1 in ((1, .09, .16, 4.02), (-1, .01, -.13, 3.84)): G, _ = s.hang(x0, x1, 4.80, y1, OVER + (.022 if g > 0 else 0), (5, 3, 3)[q], bulge=(0, 0, .035)[q], wide=lambda t: lerp(.15, .215, smooth(0, .6, t)), thick=.034, m_=(4, 2, 1)[q]); s.fringe(G, 6, m_=4) if q == 0 else None
     return s.m, nopts({"neck": ["wool", .95]})
 
 @part("neck:knitscarf")
 def knitscarf(B, q):
     """A very long thick knitted scarf with broad stripes: one end hangs in front to the hip, the other is thrown over the shoulder and hangs down the back."""
     if q == 3: return None
-    s = Neck(B, q); s.wound(*[(20, 7), (11, 4), (8, 2)][q], r=(.092, .118), out=.120, h=.040, folds=.9, groove=.24)
-    st = lambda k: [1.12 if (i // max(1, k // 6)) % 2 else .74 for i in range(k)]; k = (10, 6, 3)[q]; G, _ = s.hang(-.09, -.15, 4.80, 3.14, OVER, k, wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st(k), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
+    s = Neck(B, q); s.wound(*[(20, 7), (11, 4), (7, 2)][q], r=(.092, .118), out=.120, h=.040, folds=.9, groove=.24)
+    st = lambda k: [1.12 if (i // max(1, k // 6)) % 2 else .74 for i in range(k)]; k = (10, 6, 4)[q]; G, _ = s.hang(-.09, -.15, 4.80, 3.14, OVER, k, bulge=(0, 0, .035)[q], wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st(k), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
     G, _ = s.hang(.17, .22, 4.62, 3.50, OVER - .018, (8, 5, 3)[q], z=-1, start=B.neck(2.55, .10, .125 + MORE[q]), wide=lambda t: lerp(.20, .27, smooth(0, .4, t)), thick=.046, tones=st((8, 5, 3)[q] + 0), m_=(4, 2, 1)[q]); s.fringe(G, 5, .10) if q == 0 else None
     return s.m, nopts({"neck": ["knit", .95]})
 
@@ -694,10 +694,10 @@ def neckerchief(B, q):
     """A cotton square folded to a triangle: rolled edge round the neck, point down the back, knot with two tips in front."""
     if q == 3: return None
     s = Neck(B, q); s.wound(*[(20, 6), (11, 4), (7, 2)][q], r=(.036, .048), out=.080, h=.028, dip=.045, folds=.9, turn_=3)
-    n, r = (12, 5) if q == 0 else (6, 3) if q == 1 else (4, 2); te = 1.05; G = []; low = s.front(0, up(4.34), OVER - .010, -1); T = [lerp(te, TAU - te, i / n) for i in range(n + 1)]
+    n, r = (12, 5) if q == 0 else (6, 3) if q == 1 else (4, 2); te = 1.05; G = []; low = s.front(0, up(4.34), OVER + .022, -1); T = [lerp(te, TAU - te, i / n) for i in range(n + 1)]
     for j in range(r + 1):
         v = j / r; row = []
-        for t in T: a = B.neck(t, .012, .090 + MORE[q]); u = (t - pi) / (pi - te); p = lerp(a, low - V3(math.sin(pi * u * .5) * .02, 0, 0), v); x = p[0] * (1 + .10 * math.sin(pi * v)); b, nn, d, _ = B.near(V3(x, p[1], p[2]), ("torso", "neck")); e = lerp(.095, OVER - .012, min(1, v * 2)) + MORE[q] + .010 * math.sin(u * 7) * v * (1 - v) * 4; row.append(V3(x, p[1], p[2]) if d > e else b + nn * e)
+        for t in T: a = B.neck(t, .012, .090 + MORE[q]); u = (t - pi) / (pi - te); p = lerp(a, low - V3(math.sin(pi * u * .5) * .02, 0, 0), v); x = p[0] * (1 + .10 * math.sin(pi * v)); b, nn, d, _ = B.near(V3(x, p[1], p[2]), ("torso", "neck")); e = lerp(.118, OVER + .026, min(1, v * 1.5)) + .022 * gauss(v - .28, .2) + MORE[q] + .010 * math.sin(u * 7) * v * (1 - v) * 4; row.append(V3(x, p[1], p[2]) if d > e else b + nn * e)
         G.append(row)
     s.grid(G, "neck"); s.grid([[p for p in r_] for r_ in [[a - V3(0, .0, 0) for a in G[-1]], [a + V3(0, .006, .012) for a in G[-1]]]], "neck", .8) if q == 0 else None
     p = B.neck(0, -.035, .125 + MORE[q]); s.t = None
@@ -798,6 +798,7 @@ def shawl(B, q):
             t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(4.02), lerp(up(4.38), up(3.52), smooth(1.9, pi, f)), smooth(.2, 1.3, f)); R_ = V3(.92, 0, .46 if math.cos(t) > 0 else .44); o = V3(math.sin(t) * R_[0], 0, math.cos(t) * R_[2] - .03); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], yl, v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
     sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax(3, .5, lambda p: p[1] < up(4.80)); B.lift(sm, e - .02, REG)
+    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.072, .078, .070)[q] * gauss(abs(p[0]) - .33, .21) * gauss(dn(p[1]) - 4.38, .26) * (p[2] > 0))
     for _ in range(4 if q else 0): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
             for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]:
