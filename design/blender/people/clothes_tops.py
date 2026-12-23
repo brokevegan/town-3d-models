@@ -21,7 +21,7 @@ def arm_at(p):
 ROW = ([3.22, 3.50, 3.80, 4.07, 4.30, 4.52, 4.72], [3.22, 3.48, 3.80, 4.07, 4.30, 4.52, 4.72], [3.30, 3.86, 4.30, 4.52, 4.72], [3.62, 4.30, 4.52, 4.72])
 ARM = ([.05, .22, .46, .76, 1.02, 1.22, 1.50], [.05, .34, .70, 1.04, 1.30, 1.64], [.05, .56, 1.08], [.05, 1.0])
 NECK_ = ([4.85, (-.03, .024), (.02, .020)], [4.85, (-.03, .024), (.02, .020)], [(.012, .026)], [(.014, .028)])
-TUCK = ([(3.400, .000), (3.470, .008), (3.436, .040), (3.474, .066), (3.560, .070)], [(3.41, .000), (3.437, .046), (3.52, .070)], [(3.38, .016), (3.46, .062)], [(3.42, .050)])
+TUCK = ([(3.08, .000), (3.400, .000), (3.470, .008), (3.436, .040), (3.474, .066), (3.560, .070)], [(3.08, .000), (3.41, .000), (3.437, .046), (3.52, .070)], [(3.38, .016), (3.46, .062)], [(3.42, .050)])
 def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056), (4.5, .022)), sleeve=((0, .012), (1.1, .034), (1.93, .028)), drape=.5, tuck=False, slot="top", arm_slot=None, soft=4, least=(.018, .024, .044, .054)):
     """body: how far the cloth stands off by pattern height; sleeve: the same along the arm; sl: where the sleeve ends (0 = no arms); tuck: worn inside the trousers and falling over the waistband."""
     if slot != "white": shell.now = (B, q)
@@ -303,7 +303,8 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
         n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = (.030, .040, .055, .060)[q] * smooth(-.02, -.8 * margin, val(p)) + (d * (smooth(-.060, -.030, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
         if arms and abs(p[0]) > .6: k += d * smooth(.48, .54, arm_at(p)[0])
         s.v[i] = p - n * k; m.nn[o + i] = n
-    s.a = [("skin", 1.0, "skin" if abs(x) < .46 or not arms else "armL" if x > 0 else "armR") for x in (float(np.mean([s.v[i][0] for i in f])) for f in s.f)]
+    # (core.py knows six regions only and turns unknown ones into "body"; a jacket never covers the region "leg" of a top)
+    s.a = [("skin", 1.0, "leg_" if abs(x) < .46 or not arms else "armL" if x > 0 else "armR") for x in (float(np.mean([s.v[i][0] for i in f])) for f in s.f)]
     m.add(s); return m
 def plain(w):
     """Weights in steps of 1/51, at most four, adding up to 1."""
@@ -816,7 +817,7 @@ def dress(B, q):
     if q == 0: thin(m, 3.48, .72)
     if q < 3: cut(m, g)
     lips(m, B, q, "L R"); bound(m, B, q, (30, 16)); bare(m, B, q, g)
-    skirt(m, B, q, [(3.50, .034, 0, 0), (3.34, .046, .0, .0), (3.12, .046, .000, .012), (2.84, .044, .004, .045), (2.52, .046, .028, .085), (2.16, .056, .080, .120), (1.78, .060, .125, .150)] if q < 2 else [(3.50, .034, 0, 0), (2.95, .046, .0, .03), (1.78, .060, .125, .150)], (32, 16, 12, 8)[q], folds=(7, 5, 4, 3)[q], deep=(.055, .050, .045, .03)[q])
+    skirt(m, B, q, [(3.50, .034, 0, 0), (3.34, .046, .0, .0), (3.12, .042, .000, .003), (2.84, .040, .002, .018), (2.52, .046, .026, .070), (2.16, .056, .080, .120), (1.78, .060, .125, .150)] if q < 2 else [(3.50, .034, 0, 0), (2.95, .046, .0, .03), (1.78, .060, .125, .150)], (32, 16, 12, 8)[q], folds=(7, 5, 4, 3)[q], deep=(.055, .050, .045, .03)[q])
     n = (30, 16, 12, 8)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.545, .036, "acc")
     if q == 0: (p,), (nn,) = hits(m.bvh(), [(0, up(3.50))]); w = B.weights(p, SKIN); x, y = V3(1, 0, 0), V3(0, 1, 0); L = [p + nn * .010 + x * .058 * math.cos(a) + y * .046 * math.sin(a) for a in [TAU * i / 8 for i in range(9)]]; tube(L, .0085, 4, m=m, slot="metal", reg="torso", w=w, caps=(False, False))
     return done(m, TRUNK + ("uparmA", "thighA"), covers=(), mats={"acc": ["leather", .55]})
@@ -828,7 +829,7 @@ def sundress(B, q):
     bare(m, B, q, lambda p: g(p) * 3, arms=True, most=(420, 190, 84, 40))
     for k in (1, -1): A, N = over(B, k * .262, -7, 206, (15, 8, 5, 4)[q], .006 + .02 * (q > 0)); ribbon(m, A, N, .062, "top", h=.012, ws=wt(B, A)) if q < 3 else m.bridge(*(m.ring([a + V3(e, 0, 0) for a in A], wt(B, A)) for e in (-.035, .035)), closed=False, slot="top", reg="torso")
     n = (36, 16, 12, 8)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.525, .030, "top", .95, .014)
-    skirt(m, B, q, [(3.50, .030, 0, 0), (3.36, .050, .0, .0), (3.12, .052, .002, .014), (2.84, .054, .010, .052), (2.60, .064, .032, .086), (2.575, .040, .034, .088), (2.53, .096, .040, .096), (2.24, .078, .090, .140), (1.84, .062, .150, .190)] if q < 2 else [(3.50, .030, 0, 0), (3.0, .052, .0, .03), (2.60, .050, .030, .084), (2.52, .090, .040, .096), (1.84, .060, .150, .190)], n, ph=3.0, folds=(9, 5, 4, 3)[q], deep=(.062, .05, .045, .03)[q])
+    skirt(m, B, q, [(3.50, .030, 0, 0), (3.36, .050, .0, .0), (3.12, .046, .000, .005), (2.84, .046, .004, .024), (2.60, .064, .032, .086), (2.575, .040, .034, .088), (2.53, .096, .040, .096), (2.24, .078, .090, .140), (1.84, .062, .150, .190)] if q < 2 else [(3.50, .030, 0, 0), (3.0, .052, .0, .03), (2.60, .050, .030, .084), (2.52, .090, .040, .096), (1.84, .060, .150, .190)], n, ph=3.0, folds=(9, 5, 4, 3)[q], deep=(.062, .05, .045, .03)[q])
     return done(m, TRUNK + ("thighA",), covers=())
 @part("top:tunic")
 def tunic(B, q):
@@ -856,6 +857,7 @@ def look(B, name, ids, opt):
     lin = lambda h: np.array([(lambda c: c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)]); hx = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]); to = lambda c: "#" + "".join(f"{int(round(max(0, min(1, x)) * 255)):02x}" for x in c); lum = lambda h: float(np.dot(hx(h), (.3, .59, .11)))
     q, made = int(opt.get("q", 0)), {}
     if "jacket:" in opt.get("with", ""): import clothes_outer
+    import clothes_bottoms
     def get(n, lv=q):
         if (n, lv) not in made: made[(n, lv)] = {**hair.PARTS, **PARTS}[n](B, lv)
         return made[(n, lv)]
