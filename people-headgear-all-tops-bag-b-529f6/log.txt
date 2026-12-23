@@ -1,0 +1,22 @@
+L0 jacket:cardigan      backpack 30% 0.057 off 0.000 | shoulder 0% 0.000 off 0.044 | postbag 0% 0.000 off 0.043 | toolbelt 8% 0.002 off 0.043 | beltbag 8% 0.003 off 0.039
+L0 jacket:longcardigan  backpack 38% 0.053 off 0.000 | shoulder 0% 0.000 off 0.043 | postbag 0% 0.000 off 0.043 | toolbelt 10% 0.021 off 0.052 | beltbag 11% 0.004 off 0.037
+L0 jacket:blazer        backpack 30% 0.045 off 0.000 | shoulder 0% 0.000 off 0.046 | postbag 0% 0.000 off 0.046 | toolbelt 5% 0.000 off 0.053 | beltbag 3% 0.000 off 0.042
+L0 jacket:denim         backpack 38% 0.050 off 0.000 | shoulder 1% 0.000 off 0.043 | postbag 0% 0.000 off 0.043 | toolbelt 10% 0.004 off 0.040 | beltbag 8% 0.000 off 0.032
+L0 jacket:leather       backpack 30% 0.046 off 0.000 | shoulder 0% 0.000 off 0.043 | postbag 0% 0.000 off 0.044 | toolbelt 9% 0.006 off 0.052 | beltbag 8% 0.000 off 0.041
+L0 jacket:bomber        backpack 30% 0.062 off 0.000 | shoulder 0% 0.000 off 0.039 | postbag 0% 0.000 off 0.039 | toolbelt 16% 0.019 off 0.020 | beltbag 17% 0.012 off 0.011
+L0 jacket:puffer        backpack 50% 0.070 off 0.000 | shoulder 18% 0.015 off 0.027 | postbag 14% 0.018 off 0.025 | toolbelt 18% 0.022 off 0.034 | beltbag 14% 0.007 off 0.033
+L0 jacket:raincoat      backpack 30% 0.063 off 0.000 | shoulder 4% 0.000 off 0.038 | postbag 4% 0.000 off 0.039 | toolbelt 7% 0.003 off 0.044 | beltbag 8% 0.004 off 0.039
+L0 jacket:coat          backpack 30% 0.045 off 0.000 | shoulder 0% 0.000 off 0.045 | postbag 0% 0.000 off 0.044 | toolbelt 9% 0.006 off 0.054 | beltbag 6% 0.000 off 0.042
+L0 jacket:waistcoat     backpack 27% 0.054 off 0.009 | shoulder 0% 0.000 off 0.048 | postbag 0% 0.000 off 0.047 | toolbelt 4% 0.000 off 0.053 | beltbag 0% 0.000 off 0.045
+L0 jacket:puffervest    backpack 31% 0.077 off 0.000 | shoulder 24% 0.037 off 0.029 | postbag 23% 0.037 off 0.029 | toolbelt 22% 0.023 off 0.022 | beltbag 31% 0.023 off 0.010
+L0 jacket:fleece        backpack 38% 0.076 off 0.000 | shoulder 0% 0.000 off 0.035 | postbag 0% 0.000 off 0.035 | toolbelt 9% 0.005 off 0.039 | beltbag 8% 0.007 off 0.031
+L0 jacket:uniform       backpack 30% 0.054 off 0.000 | shoulder 4% 0.000 off 0.047 | postbag 0% 0.000 off 0.043 | toolbelt 9% 0.006 off 0.055 | beltbag 1% 0.000 off 0.046
+L0 jacket:labcoat       backpack 30% 0.069 off 0.000 | shoulder 0% 0.000 off 0.039 | postbag 0% 0.000 off 0.041 | toolbelt 11% 0.017 off 0.045 | beltbag 16% 0.012 off 0.039
+L0 jacket:smock         backpack 30% 0.099 off 0.000 | shoulder 15% 0.007 off 0.029 | postbag 14% 0.005 off 0.030 | toolbelt 19% 0.036 off 0.027 | beltbag 33% 0.032 off 0.016
+L0 jacket:hivis         backpack 41% 0.073 off 0.000 | shoulder 14% 0.013 off 0.021 | postbag 9% 0.001 off 0.021 | toolbelt 22% 0.031 off 0.027 | beltbag 15% 0.023 off 0.021
+L0 jacket:robe          backpack 30% 0.060 off 0.000 | shoulder 6% 0.000 off 0.035 | postbag 4% 0.000 off 0.036 | toolbelt 9% 0.008 off 0.049 | beltbag 8% 0.000 off 0.038
+L0 jacket:apron         backpack 65% 0.038 off 0.000 | shoulder 0% 0.000 off 0.029 | postbag 0% 0.000 off 0.031 | toolbelt 0% 0.000 off 0.054 | beltbag 0% 0.000 off 0.047
+time 39.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
