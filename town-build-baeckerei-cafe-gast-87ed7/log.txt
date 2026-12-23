@@ -1,0 +1,68 @@
+  small pieces left out for the limit of 20000: 330 faces, and 1860 at the higher levels, up to 0.13 long
+  detail 0: 1704 of 12909 faces left out
+  small pieces left out for the limit of 4000: 665 faces, up to 0.18 long
+  detail 1: 840 of 2806 faces left out
+  small pieces left out for the limit of 700: 358 faces, up to 0.26 long
+  detail 2: 445 of 798 faces left out
+  near 188 KB: once more with 4000 steps per unit (.65 mm instead of .37)
+  small pieces left out for the limit of 20000: 330 faces, and 1860 at the higher levels, up to 0.13 long
+  detail 0: 1704 of 12909 faces left out
+  small pieces left out for the limit of 4000: 665 faces, up to 0.18 long
+  detail 1: 840 of 2806 faces left out
+  small pieces left out for the limit of 700: 358 faces, up to 0.26 long
+  detail 2: 445 of 798 faces left out
+  baeckerei        triangles near/middle/far [[19523, 2995, 413], [19996, 3310, 437], [19924, 3986, 697]]  near 181 KB, rest 51 KB, height 2.878, 7 s
+  small pieces left out for the limit of 20000: 512 faces, and 1290 at the higher levels, up to 0.11 long
+  detail 0: 1276 of 14229 faces left out
+  small pieces left out for the limit of 4000: 597 faces, up to 0.14 long
+  detail 1: 701 of 3070 faces left out
+  small pieces left out for the limit of 700: 249 faces, up to 0.50 long
+  detail 2: 277 of 757 faces left out
+  near 220 KB: once more with 4000 steps per unit (.65 mm instead of .37)
+  small pieces left out for the limit of 20000: 512 faces, and 1290 at the higher levels, up to 0.11 long
+  detail 0: 1276 of 14229 faces left out
+  small pieces left out for the limit of 4000: 597 faces, up to 0.14 long
+  detail 1: 701 of 3070 faces left out
+  small pieces left out for the limit of 700: 249 faces, up to 0.50 long
+  detail 2: 277 of 757 faces left out
+  cafe             triangles near/middle/far [[16452, 2747, 458], [19180, 3161, 454], [19996, 3913, 690]]  near 213 KB, rest 64 KB, height 3.037, 7 s
+  small pieces left out for the limit of 20000: 402 faces, and 1727 at the higher levels, up to 0.19 long
+  detail 0: 985 of 12325 faces left out
+  small pieces left out for the limit of 4000: 456 faces, up to 0.19 long
+  detail 1: 539 of 2540 faces left out
+  small pieces left out for the limit of 700: 123 faces, up to 0.47 long
+  detail 2: 134 of 492 faces left out
+  near 211 KB: once more with 4000 steps per unit (.65 mm instead of .37)
+  small pieces left out for the limit of 20000: 402 faces, and 1727 at the higher levels, up to 0.19 long
+  detail 0: 985 of 12325 faces left out
+  small pieces left out for the limit of 4000: 456 faces, up to 0.19 long
+  detail 1: 539 of 2540 faces left out
+  small pieces left out for the limit of 700: 123 faces, up to 0.47 long
+  detail 2: 134 of 492 faces left out
+  gasthaus         triangles near/middle/far [[19328, 2995, 440], [19990, 3453, 558], [19984, 3995, 698]]  near 203 KB, rest 56 KB, height 3.123, 7 s
+  detail 0: 313 of 10484 faces left out
+  detail 1: 44 of 2186 faces left out
+  small pieces left out for the limit of 700: 36 faces, up to 0.23 long
+  detail 2: 48 of 450 faces left out
+  near 181 KB: once more with 4000 steps per unit (.65 mm instead of .37)
+  detail 0: 313 of 10484 faces left out
+  detail 1: 44 of 2186 faces left out
+  small pieces left out for the limit of 700: 36 faces, up to 0.23 long
+  detail 2: 48 of 450 faces left out
+  kuhweide         triangles near/middle/far [[15916, 3276, 615], [17615, 3512, 633], [18914, 3892, 693]]  near 176 KB, rest 60 KB, height 2.503, 4 s
+  detail 0: 422 of 9476 faces left out
+  small pieces left out for the limit of 4000: 216 faces, up to 0.12 long
+  detail 1: 276 of 2355 faces left out
+  small pieces left out for the limit of 700: 13 faces, up to 0.23 long
+  detail 2: 17 of 382 faces left out
+  near 187 KB: once more with 4000 steps per unit (.65 mm instead of .37)
+  detail 0: 422 of 9476 faces left out
+  small pieces left out for the limit of 4000: 216 faces, up to 0.12 long
+  detail 1: 276 of 2355 faces left out
+  small pieces left out for the limit of 700: 13 faces, up to 0.23 long
+  detail 2: 17 of 382 faces left out
+  muehle           triangles near/middle/far [[14059, 3307, 521], [15263, 3569, 595], [18323, 3998, 697]]  near 181 KB, rest 63 KB, height 3.634, 5 s
+index: 71 models, 166 KB; middle and far 294 KB, near 954 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
