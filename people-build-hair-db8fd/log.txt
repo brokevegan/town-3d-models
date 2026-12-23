@@ -1,27 +1,7 @@
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 83, in <module>
-    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
-                                                                                           ~~~~~~~~~~~^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 23, in build_parts
-    r = fn(B, q)
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 25, in go
-    H = Hair(B, q if q < 2 else 0); fn(H, H.q); H.clear(); return H.done() if q < 2 else H.far(q)
-                                    ~~^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 165, in shoulder
-    H.curtain(end, .046, front=table([(-.40, .98), (-.15, 1.01), (.12, 1.10), (.30, 1.10), (.46, .98), (.7, .90)]), close=.45)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 55, in curtain
-    t = wrap(lerp(a0, 2 * pi - a0, i / n)); P = [s.B.on_head(t, y, s.vol(t, s.B.ph_of(t, y)) + lerp(-.012, .004, smooth(top, .62, y))) for y in np.linspace(top, .50, 5)]; P = s.drop(P, end(t), lift, close, curl=curl); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; C.append(np.column_stack([np.interp(np.linspace(0, L[-1], K + 1), L, np.array(P)[:, c]) for c in range(3)]))
-                                                                                                                                                                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair.py", line 103, in drop
-    return list(P) + [V3(math.sin(a) * (r - curl * smooth(.6, 1, (i + 1) / n)), CHIN + y, s.AX + math.cos(a) * (r - curl * smooth(.6, 1, (i + 1) / n))) for i, (a, y, r) in enumerate(L)]
-                      ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/core.py", line 21, in <lambda>
-    V3 = lambda *a: np.array(a, dtype=float)
-                    ~~~~~~~~^^^^^^^^^^^^^^^^
-ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part.
-
-Error: script failed, file: 'design/blender/people/build.py', exiting.
+  style:shoulder: 5908 / 1440 / 340 / 108 triangles, 2.4 s
+  style:side: 4960 / 1148 / 340 / 108 triangles, 1.9 s
+written kB [67, 163]
+time 18.9
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
