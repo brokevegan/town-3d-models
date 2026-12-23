@@ -64,6 +64,27 @@ def blossom(m, c, ax, r, slot, q, n=5, turn=0.0, eye="yellow", layers=1, w="head
             elif q == 2: m.face((at(.08, 0, 0), at(.88, -.75, .15), at(1.0, 0, .15), at(.88, .75, .15)), slot, tone)
             else: m.face((at(0, 0, 0), at(.95, -1, .1), at(.95, 1, .1)), slot, tone)
     if q < 2: lathe([(r * .27, r * .10), (r * .24, r * .24), (0, r * .32)] if q == 0 else [(r * .28, r * .12), (0, r * .32)], (8, 5)[q], eye, m, at=c, ax=ax, w=w)
+def ear(B):
+    """The left ear as it stands off the head: lobe (its surface, where an earring goes in), out (which way it looks), low, top, rim (outer edge), hole."""
+    if "earfit" not in B._h:
+        ids = {i for f, r in zip(B.F, B.reg) if r == "ear" for i in f}; P = np.array([B.V[i] for i in ids if B.V[i][0] > 0]); P = P[[B.near(p, ("head",))[2] > .010 for p in P]]; y0, y1 = P[:, 1].min(), P[:, 1].max(); low = P[P[:, 1] < y0 + .035]; T = B.tree(("ear",))[0]
+        def hit(y, z): h = T.ray_cast(Vector((1.2, y, z)), Vector((-1, 0, 0)), 1.2); return (np.array(h[0]), np.array(h[1]) * (1 if h[1][0] > 0 else -1)) if h[0] is not None else (None, None)
+        z = low[:, 2].mean(); s, n = None, None
+        for dy, dz in ((.026, 0), (.032, 0), (.026, .01), (.026, -.01), (.04, 0), (.05, 0)):
+            s, n = hit(y0 + dy, z + dz)
+            if s is not None: break
+        if s is None: s, n = low[np.argmax(low[:, 0])], V3(1, 0, 0)
+        E_ = P[[B.near(p, ("head",))[2] > .045 for p in P]]; E_ = E_ if len(E_) > 6 else P; c = P.mean(axis=0); h, hn = hit(lerp(y0, y1, .44), lerp(P[:, 2].min(), P[:, 2].max(), .66)); top = P[np.argmax(P[:, 1])]; B._h["earfit"] = dict(P=P, lobe=s, out=unit(n * V3(1, .3, 1)), low=low[np.argmin(low[:, 1])], top=top, free=E_, back=E_[:, 2].min(), front=P[:, 2].max(), y0=y0, y1=y1, c=c, hole=h if h is not None else c, hit=hit)
+    return B._h["earfit"]
+def rigid(B, m, C, r=9.0):
+    """Every point nearer than r to one of the places C hangs on the skin as that place does: a ring, a bead or a blossom keeps its shape on every head and body."""
+    if not hasattr(B, "_tie"):
+        B._tie = {}; old = B.bind; B.bind = lambda P: old(np.array([B._tie.get(p.tobytes(), p) for p in np.asarray(P, float)]))
+    C = np.round(np.array(C, float), 4)
+    for p in m.v:
+        d = np.linalg.norm(C - p, axis=1); i = int(np.argmin(d))
+        if d[i] < r: B._tie[np.asarray(p, float).tobytes()] = C[i]
+    return m
 both = lambda p: [np.array(p, float), np.array(p, float) * V3(-1, 1, 1)]
 def small(B, m, **k): return m, dict(uv=hat_uv(B), noao=k.pop("noao", True), meta=k)
 
@@ -197,6 +218,14 @@ def flowercrown(B, q, id):
             for s_ in ((1, -1) if q < 2 else (1,)): b = at(t + tn, 0, .020); C.append(b); bx = frame_at(B, b); u = unit(bx[1] * s_ + bx[0] * (.45 if i % 2 else -.45)); leaf(.098, .056, m, b - u * .010, (u, np.cross(bx[2], u), bx[2]), q, tone=.90 + .16 * ((i + s_) % 3) / 2)
         blossom(m, c, ax, .088 if i % 2 == 0 else .068, ("acc", "white", "red")[i % 3], q, 5, i * .7, eye="yellow" if i % 3 else "leather")
     return worn(B, rigid(B, m, C, .13), None, mats={"acc": ["suede", .75, 0], "white": ["suede", .75, 0], "red": ["suede", .75, 0], "green": ["leather", .6, 0]})
+def over_top(B, a, tilt, off): d = unit(V3(math.sin(a), math.cos(a), tilt)); t, ph = math.atan2(d[0], d[2]), math.acos(d[1]); return B.at_ph(t, ph, off)
+def hoop_band(B, q, m, end, tilt, off, wide, thick, slot, n=(25, 15, 10, 7), tone=1.0, seg=(8, 5, 4, 3)):
+    """A band over the head from ear to ear: end = how far down (angle), wide / thick = f(0 at the middle … 1 at the ends)."""
+    n, seg = n[q], seg[q]; R = []
+    for i in range(n):
+        a = lerp(-end, end, i / (n - 1)); k = abs(a) / end; p = over_top(B, a, tilt, off(k)); p1, p0 = over_top(B, a + .02, tilt, off(k)), over_top(B, a - .02, tilt, off(k)); tg = unit(p1 - p0); o = unit(p - B.SC); o = unit(o - tg * np.dot(o, tg)); s = np.cross(tg, o); R.append(m.ring([p + s * math.cos(g) * wide(k) + o * math.sin(g) * thick(k) for g in [TAU * j / seg for j in range(seg)]], "head"))
+    for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, tone=tone)
+    m.cap(R[0], slot=slot); m.cap(R[-1], slot=slot); return R
 @acc("headband")
 def headband(B, q, id):
     """A padded hairband that ends behind the ears."""
