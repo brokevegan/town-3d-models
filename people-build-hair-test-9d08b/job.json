@@ -1,0 +1,12 @@
+{
+ "name": "people-build-hair-test-9d08b",
+ "id": "1798011385",
+ "exit": 0,
+ "seconds": 19,
+ "files": [
+  "design/blender/people/out/people-hair_test-hi.bin",
+  "design/blender/people/out/hair_test.cache",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-hair_test.bin"
+ ]
+}

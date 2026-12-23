@@ -1,0 +1,6 @@
+  style:wavy: 5696 / 1400 / 340 / 108 triangles, 1.7 s
+written kB [34, 79]
+time 12.2
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
