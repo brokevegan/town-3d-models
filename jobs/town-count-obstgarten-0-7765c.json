@@ -1,0 +1,8 @@
+{
+ "id": "1797994991",
+ "script": "design/blender/town/count.py",
+ "args": [
+  "obstgarten",
+  "0"
+ ]
+}
