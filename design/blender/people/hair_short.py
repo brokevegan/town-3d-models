@@ -414,7 +414,7 @@ def perm(H):
     shell(H, ln, lambda t, ph: eg(t, ph) * (1.08 if far else .92) * lerp(1, .30, smooth(1.85, 2.35, ph)) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 3, 2, 2, 3), (2, 2, 1, 1, 1))[H.q], rows=(6, 5, 6, 4)[H.q])
     if far: speckle(H, 9, .74, 1.20); return      # from far the curls are bumps and spots of light
     for t, y, ph in scatter(H, (62, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .02, .30) and ph < 2.05, 21):      # every curl is a small shell: wide outside, narrow where it rolls in, so its inner side never crosses itself
-        lock(H, curl(H, (t, y), .084 * f * r.uniform(.88, 1.1), 1.12, r.uniform(0, 6.3), (-.006, .030, .048, .052), 11, 1 if r.random() < .5 else -1), .096 * f, .046, curve(.55, .95, 1, .80, .52, .20), "wavy", r.uniform(.94, 1.06), n=9, stand=.30, v=(.1, .6), tilt=1.0)
+        lock(H, curl(H, (t, y), .084 * f * r.uniform(.88, 1.1), 1.12, r.uniform(0, 6.3), (-.014, .026, .044, .046), 11, 1 if r.random() < .5 else -1), .100 * f, .046, curve(.22, .80, 1, .84, .55, .20), "wavy", r.uniform(.94, 1.06), n=9, stand=.30, v=(.1, .6), tilt=1.0)
 
 def track(H, pts, n=14):
     """A line through chosen places (t, y, how far off the skin), never under the volume."""
