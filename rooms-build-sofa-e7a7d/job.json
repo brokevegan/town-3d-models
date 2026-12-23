@@ -1,0 +1,9 @@
+{
+ "name": "rooms-build-sofa-e7a7d",
+ "id": "1797996265",
+ "exit": 0,
+ "seconds": 10,
+ "files": [
+  "js/town/assets/rooms/sofa.bin"
+ ]
+}
