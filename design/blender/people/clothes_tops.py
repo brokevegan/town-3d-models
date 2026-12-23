@@ -537,6 +537,20 @@ def behind_(m, B, d):
     """Levels 1 and 2: the few points at the seat stand off a little more, or the trousers come through between them when somebody sits down."""
     ids = {i for f, a in zip(m.f, m.a) if a[2] == "torso" and a[0] != "skin" for i in f}
     for i in ids: p = m.v[i]; w = smooth(-.02, -.13, p[2]) * smooth(up(3.80), up(3.45), p[1]); m.v[i] = p + unit(V3(p[0], 0, p[2] - .03)) * d * w; k = smooth(up(3.22), up(3.0), p[1]) * smooth(-.02, -.13, p[2]); m.w[i] = wmix(m.w[i], skirt_w(B, m.v[i]), k) if k > .02 else m.w[i]
+def straight(m, B, N):
+    """Levels 1 to 3: where a hem folds over, the light on a corner came from the average of outside and inside and made a dark wedge beside the neck. There the outer faces alone decide."""
+    at = {}
+    for f, a in zip(m.f, m.a):
+        if a[0] == "skin": continue
+        P = [np.asarray(m.v[i]) for i in f]; n = sum(np.cross(P[k] - P[0], P[k + 1] - P[0]) for k in range(1, len(P) - 1)); l = np.linalg.norm(n)
+        if l > 1e-9: [at.setdefault(i, []).append((n, n / l)) for i in f]
+    c = 0
+    for i, F_ in at.items():
+        b = B.near(m.v[i], SKIN)[1]; O = [(n, u) for n, u in F_ if float(np.dot(u, b)) > .25]
+        if O and min(float(np.dot(N[i], u)) for _, u in O) < .45:
+            s = unit(sum(n for n, _ in O))
+            if min(float(np.dot(s, u)) for _, u in O) > min(float(np.dot(N[i], u)) for _, u in O): N[i] = s; c += 1
+    return c
 def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **meta):
     """The finished garment with what the app has to know about it."""
     B, q = shell.now; sk = any(a[2] == "skirt" for a in m.a)
@@ -552,6 +566,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if todo: m.orient()
     if q in (1, 2): crisp(m)
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
+    if q: straight(m, B, N)
     if q < 2: unseen(m, B)
     m.a = [(a, t if t in (RIB, EVEN) else 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
     m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees: a quarter less to download
