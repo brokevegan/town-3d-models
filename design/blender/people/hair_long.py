@@ -238,7 +238,7 @@ class Long(Hair):
     def lock(s, F_, a, v0, v1, w, lift=(0, .016, .012), lean=0.0, rows=8, wave=None, h=.23, tone=None, shape=(.45, 1, .92, .55), far=False, **k):
         """A lock on a flow, from height v0 to v1 (over 1: longer than the sheet) at guide a. lean: how many guides it drifts to the side; wave(r) -> (sideways, off the head)."""
         if s.q > 1 and not far: return
-        if s.q == 1 and v0 < .5: lift, h = [lift[0]] + [z + .013 for z in lift[1:]], h * .78
+        if s.q == 1 and v0 < .5: lift, h = [lift[0]] + [z + (.013 if F_.cut or v0 > .2 else .003) for z in lift[1:]], h * .78
         a, lean = F_.keep(a, lean); k.setdefault("calm", 1.0 if v0 > .12 or k.get("root") else .22)
         n = max(4, int(rows * .82 + .5)) if s.q == 0 else max(4, int(rows * .5 + .5)); C, N, on = [], [], []; V = F_.steps(n, v0, v1, a)
         for i in range(n): r = (V[i] - v0) / (v1 - v0); p, nn = F_.at(a + lean * smooth(0, 1, r), V[i]); on.append(p); C.append(p + nn * float(np.interp(r, np.linspace(0, 1, len(lift)), lift))); N.append(nn)
@@ -339,12 +339,12 @@ class Long(Hair):
                 for i, q in enumerate(L):
                     r = i / (M - 1); q = unit(q - V3(0, sag[i_] * math.sin(pi * min(1, r / .45)) * (1 - smooth(0, .30, k)) * (r < .45), 0)); t, ph = tp_of(q); y = (B.SC[1] + math.cos(ph) * B.radius(t, ph) - CHIN) / CROWN
                     if i and 1.12 < abs(t) < (3.2 if whole else 2.3) and y < ln(t) + .03: ph = B.ph_of(t, ln(t) + .03 * smooth(0, .3, r))
-                    s_ = r * full; rt = lerp(.034 if whole else lerp(.006, .020, smooth(0, .10, k)), vol(t, ph) * (.6 if whole else .85), smooth(.28, .60, k) * (smooth(1.0, .85, k) if whole else 1)); P.append(B.at_ph(t, ph, lerp(rt, vol(t, ph), smooth(0, .11, s_)) + bump[i_] * smooth(0, .05, s_) * smooth(.30, .10, s_) * (1 - smooth(.25, .75, k)) + up_ * smooth(.8, 1, r) ** 2))
+                    s_ = r * full; rt = lerp((.034 if s.q < 2 else .058) if whole else lerp(.006, .020, smooth(0, .10, k)), vol(t, ph) * (.6 if whole else .85), smooth(.28, .60, k) * (smooth(1.0, .85, k) if whole else 1)); P.append(B.at_ph(t, ph, lerp(rt, vol(t, ph), smooth(0, .11, s_)) + bump[i_] * smooth(0, .05, s_) * smooth(.30, .10, s_) * (1 - smooth(.25, .75, k)) + up_ * smooth(.8, 1, r) ** 2))
                 G[sd].append(even(P, M))
         s.half = 0; s.wide = 9; out = lambda p: unit(p - B.SC)
         if whole:
             R = {sd: s.lie(Flow(spaced(soften(np.array(g), 3 * soft, False), 15), out), root=1) for sd, g in G.items()}
-            s.pick = ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [0, 2, 4, 6, 8, 10, 12, 14], [0, 2, 5, 8, 11, 14], [0, 3, 6, 10, 14])
+            s.pick = ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], [0, 2, 4, 6, 8, 10, 12, 14], [0, 2, 5, 8, 11, 14], [0, 4, 9, 14])
             return R
         g = soften(np.array(G[1] + G[-1][-2::-1]), 3 * soft, False); g = np.concatenate([spaced(g[:41], 14), spaced(g[40:], 14)[1:]]); s.comb = lambda q: [list(range(27)), [0, 2, 4, 6, 8, 10, 13, 16, 18, 20, 22, 24, 26], [0, 2, 4, 6, 8, 10, 13, 16, 18, 20, 22, 24, 26], [0, 4, 8, 13, 18, 22, 26]][q]; return s.lie(Flow(g, out), root=.4)
     def crown(s, F_, rows=(9, 5, 5, 4), tone=.92, **k):
@@ -637,7 +637,7 @@ def drape(H, sd, at, end, w, turn=((.06, 1.86), (-.06, 1.46), (-.18, 1.10), (-.3
     R = [max(H.around(f(y), y) + lerp(.075, .105, smooth(.05, -.15, y)) + w * .30, 0) for y in Y_]; R = [R0] + [max(r, lerp(R0, r, smooth(0, .25, y0 - y))) for r, y in zip(R, Y_)]
     for _ in range(3): R = [R[0]] + [max(R[i], (R[i - 1] + 2 * R[i] + R[min(i + 1, len(R) - 1)]) / 4) for i in range(1, len(R))]
     P += [V3(math.sin(f(y)) * r, CHIN + y, AX + math.cos(f(y)) * r) for y, r in zip(Y_, R[1:])]; Q = spline(P, 40); cut = int(39 * tie); wt = lambda p: H.wt(p, .16); out = lambda p: unit(V3(p[0], .10 + .5 * smooth(-.1, -.4, p[1] - CHIN) * smooth(.25, .45, abs(p[0])), p[2] - AX))
-    T0_ = H.tail([Q[0] - (Q[3] - Q[0]) * .7, Q[0], Q[2], Q[5]], lambda v: w * float(np.interp(v, (0, .35, .7, 1), (.34, .52, .50, .36))), n=10, M=8, flat=.80); H.q < 3 and H.sheet(T0_, [10 * i / c_ for c_ in ((8, 6, 4, 3)[H.q],) for i in range(c_)], (5, 4, 3, 2)[H.q], d=0, tone=.98, reg="body", wt=wt, cover=False)      # the hair runs together into the braid
+    T0_ = H.tail([Q[0] - (Q[3] - Q[0]) * .7, Q[0], Q[2], Q[5]], lambda v: w * float(np.interp(v, (0, .35, .7, 1), (.34, .52, .50, .36))), n=10, M=8, flat=.80); H.q < 3 and H.sheet(T0_, [10 * i / c_ for c_ in ((8, 6, 4, 3)[H.q],) for i in range(c_)], (5, 4, 2, 2)[H.q], d=0, tone=.98, reg="body", wt=wt, cover=False)      # the hair runs together into the braid
     H.plait(Q[:cut + 1], out, lambda v: w * float(np.interp(v, (0, .12, .6, 1), (.90, 1.0, .94, .72))), wt=wt); e, d = Q[cut], unit(Q[-1] - Q[cut - 2]); T_ = H.tail([e - d * .01, e + d * .05, e + d * .11, e + d * .17], lambda v: w * float(np.interp(v, (0, .35, 1), (.26, .42, .12))), n=10, M=8, flat=.8)
     H.bundle(T_, 7, w * .46, wt=wt, reg="body", rows=(4, 3, 3, 3), cols=(8, 6, 4, 3), ends=(.85, 1.2), lrows=5); H.band(e, d, w * .27, .015, wt=wt)
 
