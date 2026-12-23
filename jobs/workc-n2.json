@@ -1,17 +1,24 @@
 {
- "id": "1798048589",
+ "id": "1798048788",
  "script": "design/blender/people/clips_work.py",
  "args": [
   "look",
-  "serve,fish",
-  "who=kid",
-  "turn=180",
-  "from=0",
-  "to=1",
-  "n=14",
-  "per=1",
-  "px=145",
-  "cw=3.4",
-  "out=c-n2"
+  "all",
+  "who=woman",
+  "n=6",
+  "per=2",
+  "px=112",
+  "out=s-all",
+  "then",
+  "look",
+  "all",
+  "who=woman,kid,heavy",
+  "at=.42,.2,.47,.42,.45,.56,.27,.3,.42,.28,.35,.14,.3,.31,.5,.35,.3,.175,.3,.5,.5,.2,.5,.3,.13",
+  "n=1",
+  "per=15",
+  "cw=3.8",
+  "px=46",
+  "ink=.6",
+  "out=s-small"
  ]
 }
