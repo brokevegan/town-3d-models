@@ -715,35 +715,32 @@ def over(B, q, m, gap, least=-1.0, top=5.02, it=8):
     return m
 _FULL = {}
 BODIES = [{}, dict(fem=1), dict(masc=1, heavy=.9), dict(fem=1, elder=1), dict(masc=1), dict(kid=1, masc=.1)]
-def above(B, q, m, gap, low=4.35, it=5):
-    """Cloth that lies on the shoulders stays outside the whole shirt, sleeves and all, on every kind of body (a shirt and a scarf hang on different bones and move
-    a little against each other when the body changes): where a point of the shirt comes through, the face over it is lifted."""
+def above(B, q, m, gap, low=4.35, it=6, most=.050):
+    """The back and the shoulders of a scarf stay outside the whole shirt, sleeves and all, on every kind of body (a shirt and a scarf hang on different bones and
+    move a little against each other when the body changes): where a point of the shirt comes through, the face over it is lifted off the skin."""
     if q not in _FULL:
-        import clothes; S = clothes.shirt(B, q)[0]; F_ = [f for f in S.f if low < np.mean([S.v[i][1] for i in f]) < 5.14]; L = []
-        for mix in BODIES:
-            V = B.shaped(np.array(S.v), S.w, mix, "oval"); X = {}
-            for f in F_:
-                P = [V[i] for i in f]
-                for p in [np.mean(P, axis=0), *P, *[(P[k - 1] + P[k]) / 2 for k in range(len(P))]]: X[tuple(np.round(p, 4))] = p
-            N = S.normals(); N1 = {}
-            for f in F_:
-                for i in f: N1[i] = N[i]
-            K = list(N1); KV = np.array([V[i] for i in K]); L.append([(p, N1[K[int(np.argmin(((KV - p) ** 2).sum(axis=1)))]]) for p in X.values()])
-        _FULL[q] = L
-    sg = 1 if np.mean([np.dot(n, p - V3(0, 4.7, 0)) for p, n in _FULL[q][0]]) > 0 else -1
+        import clothes; S = clothes.shirt(B, q)[0]; X = {}      # points of the shirt as (corners of the face, their shares), so that they can be followed on every body
+        for f in S.f:
+            c = np.mean([S.v[i] for i in f], axis=0)
+            if not (low < c[1] < 5.02 and c[2] < .10): continue
+            k = len(f); X[tuple(sorted(f))] = (f, np.full(k, 1 / k))
+            for a, b in zip(f, f[1:] + f[:1]): X[(a,)] = ([a], np.ones(1)); X[(min(a, b), max(a, b))] = ([a, b], np.full(2, .5))
+        P0 = np.array(S.v); N = [B.near((P0[list(f)] * w[:, None]).sum(axis=0), ("torso", "neck", "armL", "armR"))[1] for f, w in X.values()]
+        _FULL[q] = [[((V[list(f)] * w[:, None]).sum(axis=0), n) for (f, w), n in zip(X.values(), N)] for V in (B.shaped(P0, S.w, mix, "oval") for mix in BODIES)]
+    M = np.zeros((len(m.v), 3)); P0 = np.array(m.v)
     for _ in range(it):
         D = {}
         for mix, L in zip(BODIES, _FULL[q]):
-            c = Mesh(); c.v = list(B.shaped(np.array(m.v), m.w, mix, "oval")); c.w, c.f, c.a = m.w, m.f, m.a; t = c.bvh(); TR = [f for f, _ in c.tris()]
+            c = Mesh(); c.v = list(B.shaped(P0 + M, m.w, mix, "oval")); c.w, c.f, c.a = m.w, m.f, m.a; t = c.bvh(); TR = [f for f, _ in c.tris()]
             for p, n in L:
-                n = n * sg; h = t.ray_cast(Vector(p + n * .20), Vector(-n), .28)
-                if h[0] is None or .20 - h[3] >= gap: continue
-                x = min(gap - .20 + h[3], .05)
+                h = t.ray_cast(Vector(p + n * .16), Vector(-n), .24)
+                if h[0] is None or .16 - h[3] >= gap: continue
+                x = min(gap - .16 + h[3], .03)
                 for i in TR[h[2]]:
                     if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = n * x
         if not D: break
-        for i, v in D.items(): m.v[i] = m.v[i] + v
-    return m
+        for i, v in D.items(): M[i] += v; M[i] *= min(1, most / max(1e-9, np.linalg.norm(M[i])))
+    m.v = [p for p in P0 + M]; return m
 def clear(B, q, P, gap, it=6):
     """The middle line of a strap led round the shirt: every point and every half way stays `gap` outside it."""
     if q not in _TOP: over(B, q, Mesh(), 0)
@@ -819,9 +816,12 @@ def tops(B, want, levels, kinds=("top", "jacket"), y1=4.70, out=0.0):
                 if not D: row.append(f"{w[4:]} -"); continue
                 x = np.array(D); under = x[:, 0] > 0; row.append(f"{w[4:]} {100 * x[under, 1].sum() / x[:, 1].sum():.0f}% {max(0, np.percentile(x[:, 0], 95)):.3f} off {max(0, -np.median(x[:, 0])):.3f}")
             print(f"L{q} {g:20s}", " | ".join(row), flush=True)
+def tucked(B, m, d):
+    """What figure.js would add to the points of a hijab or a hood worn with a jacket: from the shoulders down it goes inside the collar."""
+    return np.array([-B.near(p, ("neck", "torso", "armL", "armR"))[1] * d * smooth(5.16, 5.02, p[1]) if p[1] < 5.16 else V3(0, 0, 0) for p in m.v])
 def look(B, name, want, opt):
     """A sheet of pictures: one row per part, one column per person and direction. Hair is drawn as one closed shape, pressed into the hat as the app does it.
-    out=.05: bags as if the app moved them outwards over a jacket."""
+    out=.05: bags as if the app moved them outwards over a jacket. tuck=.08: hijab and hood as if the app put them inside the collar of a jacket."""
     import bpy, importlib, colorsys; from mathutils import Matrix
     for f in sorted(os.listdir(HERE)):
         if f.endswith(".py") and f[:-3].split("_")[0] in ("clothes", "hair") : importlib.import_module(f[:-3])
@@ -865,7 +865,7 @@ def look(B, name, want, opt):
                     if key: c2[key] = own if n != "glasses:round" else cols["frame"]; o = hx(own); c2[key + "2"] = to(o * (.78 if key != "bag" else .75)) if lum(o) > .6 or key == "bag" else to(o + (1 - o) * (.3 if key == "hat" else .18))
                     if key == "shoes": c2["sole"] = "#4A3428" if n.split(":")[1] in ("loafers", "ankleboots", "boots", "heels") else to(hx(own) * .6) if n.split(":")[1] in ("wellies", "flats", "slippers") else cols["sole"]
                     if key == "frame" and own == "#8A6A5A": c2["frame"] = cols["frame"]
-                    P = np.array(m.v) + (m.normals() * (float(opt["out"]) * np.clip((5.2 - np.array(m.v)[:, 1]) / .15, 0, 1))[:, None] if (s == "bag" or n in ("hat:hijab", "hat:hood")) and "out" in opt else 0); P = pressed(P, lim) if sty and lim else P; f = [i for i, a in enumerate(m.a) if not (sty and lim and a[2] == "updo")]; mm = Mesh(); mm.f = [m.f[i] for i in f]; mm.a = [m.a[i] for i in f]; obs.append(draw(V_(P, m.w), mm, c2, kw.get("meta", {}).get("mats", {})))
+                    P = np.array(m.v) + (m.normals() * float(opt["out"]) if s == "bag" and "out" in opt else tucked(B, m, float(opt["tuck"])) if n in ("hat:hijab", "hat:hood") and "tuck" in opt else 0); P = pressed(P, lim) if sty and lim else P; f = [i for i, a in enumerate(m.a) if not (sty and lim and a[2] == "updo")]; mm = Mesh(); mm.f = [m.f[i] for i in f]; mm.a = [m.a[i] for i in f]; obs.append(draw(V_(P, m.w), mm, c2, kw.get("meta", {}).get("mats", {})))
                 hd = V_(np.array([B.SC]), [W(head=1)])[0]; tgt, dist, wide = {"head": (hd + V3(0, .03 + float(opt.get("lift", 0)), .02), 6.0, 1.62), "face": (hd + V3(0, -.05, .1), 5.0, .95), "feet": (V3(0, .36, .16), 6.0, 1.45), "legs": (V3(0, 1.0, .0), 9.0, 2.6), "body": (V3(0, hd[1] * .52, 0), 16.0, hd[1] * 1.16), "torso": (V3(0, hd[1] * .68, 0), 10.0, 3.3)}[near]; wide *= float(opt.get("zoom", 1)); cam.angle = 2 * math.atan(max(1, W_ / H_) * wide / 2 / dist)
                 for tr in turns:
                     r, el = math.radians(tr), math.radians(up_deg); d = V3(math.sin(r) * math.cos(el), math.sin(el), math.cos(r) * math.cos(el)); e = tgt + d * dist; x = unit(np.cross(V3(0, 1, 0), d)); y = np.cross(d, x); Bx = lambda v: (v[0], -v[2], v[1]); co.matrix_world = Matrix([[Bx(x)[i], Bx(y)[i], Bx(d)[i], Bx(e)[i]] for i in range(3)] + [[0, 0, 0, 1]]); so.rotation_euler = (math.radians(50), 0, math.radians(38) + (r if opt.get("sun") == "cam" else 0))

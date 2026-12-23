@@ -34,7 +34,7 @@ def turn_to(a, b, k):
 def amix(a, b, k):
     """An arm between two arms: it swings round the shoulder instead of cutting through it."""
     a, b = np.array(a, float), np.array(b, float); b = b.copy(); b[7:11] *= 1 if a[7:11] @ b[7:11] >= 0 else -1; m = a + (b - a) * k; m[:3] = turn_to(a[:3], b[:3], k); m[4:7] = turn_to(a[4:7], b[4:7], k); return m
-def hung(sw=0.0, ab=.075, flex=.20, inw=.34, **k): return arm(**hang(sw, ab, flex, inw, **k))
+def hung(sw=0.0, ab=.075, flex=.20, inw=.34, index=None, **k): return arm(**hang(sw, ab, flex, inw, **k), index=index)
 def foot(x=0.0, z=0.0, yaw=.13, y=0.0, pitch=0.0, toe=None, roll=0.0):
     """Where the sole stands. pitch > 0 lifts the heel (the ball stays where it is and the toes stay flat), < 0 lifts the toes. toe: bend of the toes in the air."""
     return np.array([x, y, z, yaw, pitch, 9 if toe is None else toe, roll], float)
@@ -415,11 +415,18 @@ def check(P, names, o):
                 if on.any(): dd = b[on] - a[on]; dd[:, 2] += v * S["leg"] * dt; dd[:, 0] += turn_ * dt * a[on][:, 2]; dd[:, 2] -= turn_ * dt * a[on][:, 0]; slide.append(float(np.linalg.norm(dd[:, [0, 2]], axis=1).mean() / dt))
             sl = sorted(slide) or [0]; res.append(f"{w}: lowest {low:.3f}, standing soles slide {sl[len(sl) // 2]:.2f}, at worst {sl[-1]:.2f} a second" + (f" ({sl[len(sl) // 2] / (v * S['leg']) * 100:.0f} and {sl[-1] / (v * S['leg']) * 100:.0f} %)" if v else "") + (f", arm {deep[0]:.2f} in the body ({deep[1]})" if deep[0] > .03 else ""))
         print("   " + "\n   ".join(res), flush=True)
-if __name__ == "__main__":
-    import clips_moves as me, time; a = sys.argv[sys.argv.index("--") + 1:]; t_ = time.time(); opt = dict(x.split("=", 1) for x in a if "=" in x); do, names = a[0].split("+"), a[1].split(","); P_ = me.People(int(opt.get("q", 1)), [x for x in opt.get("beard", "").split(",") if x]); print("people ready", round(time.time() - t_, 1), flush=True); names = [n for n in me.CLIPS if OWNER["clip:" + n] == "clips_moves"] if names == ["all"] else names
-    if "hands" in do:      # finger bends close up
-        HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .2, 1), (1, .05, .05), curl=c, index=i) for c, i in ((me.FIST, None), ((1.0, 1.0, .75), None), ((1.2, 1.15, 1.5), None), (me.THUMB, (1.0, 1.0)), ((1.12, 1.08, -.5), (1.0, 1.0)), ((1.12, 1.08, -1.6), (1.0, 1.0)), ((1.05, 1.0, .85), ONE), ((1.05, 1.0, 1.3), ONE), (FLAT, None), (SOFTH, None))]
-        CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,180,90", px=190, text=.12, out="hands"), **opt})
-    if "check" in do: me.check(P_, names, opt); print("checked", round(time.time() - t_, 1), flush=True)
-    if "look" in do: me.look(P_, names, opt)
-    print("time", round(time.time() - t_, 1))
+if __name__ == "__main__":      # check NAMES | look NAMES options | hands x; several one after the other with "/" between them; NAMES: ids with commas, or all
+    import clips_moves as me, time, traceback; a = sys.argv[sys.argv.index("--") + 1:]; t_ = time.time(); jobs = [[]]
+    for x in a: jobs.append([]) if x == "/" else jobs[-1].append(x)
+    ob_ = lambda j: dict(x.split("=", 1) for x in j if "=" in x); P_ = me.People(int(ob_(a).get("q", 1)), sorted({x for j in jobs for x in ob_(j).get("beard", "").split(",") if x})); print("people ready", round(time.time() - t_, 1), flush=True); bad = 0
+    for j in jobs:
+        try:
+            opt, names = ob_(j), j[1].split(","); names = [n for n in me.CLIPS if OWNER["clip:" + n] == "clips_moves"] if names == ["all"] else names
+            if j[0] == "hands":      # finger bends close up
+                HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None))]
+                CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90", px=190, text=.12, out="hands"), **opt})
+            elif j[0] == "check": me.check(P_, names, opt)
+            else: me.look(P_, names, opt)
+        except Exception: traceback.print_exc(); bad = 1
+        print("time", round(time.time() - t_, 1), flush=True)
+    if bad: sys.exit(1)
