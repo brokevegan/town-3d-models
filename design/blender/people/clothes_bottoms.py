@@ -324,7 +324,7 @@ def enclose(m, B, q, margin=(.018, .018, .024, .018)):
                 if 2.70 < y < 3.9 and nb[i]: g = rad_[list(nb[i])].mean() - rad_[i] - .010; m.v[i] = X[i] + (unit((X[i] - axis(X[i][1])) * V3(1, 0, 1)) * g * .35 if 0 < g < .1 else 0)
         if most < .0015: break
     return m
-def along(m, B, q, lo=2.62, hi=2.92, top=3.5):
+def along(m, B, q, lo=2.45, hi=2.76, top=3.5):
     """Hips and lower bib take the bone weights of the tops below them (they reach down to 2.93), so a leg that steps forward does not push cloth of the top out."""
     for i, p in enumerate(m.v):
         y = dn(p[1])
@@ -501,7 +501,7 @@ def cargo(B, q):
         if q == 0:
             for sg in (1, -1): strip(m, [on.leg(sg, 2.10, pi / 2 + u) for u in np.linspace(-.79, .79, 5)], .022, "bottom", .86, LEG_(sg), .006)
             front_pockets(m, on, ((3.34, .70), (3.20, .80), (3.07, 1.02), (3.02, 1.32)), .030, 1.10); fly(m, on); loops(m, on, [rad(d) for d in (55, 125, 180, 235, 305, 0)], w=.05); waist_button(m, on, slot="metal")
-        if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.18, 3.07, 2.90), tip=0, flap=.055); split_waist(m)
+        if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.24, 3.12, 2.95), tip=0, flap=.070); split_waist(m)
     m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["canvas", .9], "bottom2": ["canvas", .9]}, on=on)
 
 @part("bottom:leggings")
@@ -625,7 +625,7 @@ def overalls(B, q):
         patch(m, grid(lambda u, y: on.trunk(y - (.035 * (1 - abs(u) / .42) if y < 3.8 else 0), pi / 2 + u), np.linspace(-.42, .42, 5 if q == 0 else 3), (4.10, 3.93, 3.74) if q == 0 else (4.10, 3.72)), .012, tone=1.06)      # pocket on the bib
         if q == 0:
             seat_pockets(m, on, q, C15(1, 2, 3), (3.20, 3.10, 3.00, 2.88))
-            front_pockets(m, on, ((3.40, .66), (3.26, .72), (3.14, .88), (3.07, 1.10), (3.05, 1.34)), .030, 1.12, .009); seam(m, on, rows, .034, 1.09, .006, ends=(0, -4)); strip(m, [on.trunk(y, pi / 2) for y in (3.36, 3.2, 3.05, 2.92)], .016, tone=.82, h=.005); strip(m, [on.trunk(3.42, pi / 2 + a) for a in np.linspace(0, TAU, 25)], .050, tone=1.10, h=.008)
+            front_pockets(m, on, ((3.40, .66), (3.26, .72), (3.14, .88), (3.07, 1.10), (3.05, 1.34)), .030, 1.12, .009); seam(m, on, rows, .034, 1.09, .006, ends=(0, -4)); strip(m, [on.trunk(y, pi / 2) for y in (3.36, 3.2, 3.05, 2.92)], .016, tone=.82, h=.005); strip(m, [on.trunk(3.42, pi / 2 + a) for a in np.linspace(0, TAU, 25)], .050, tone=1.10, h=.014)
             for sg in (1, -1):
                 for y in (3.30, 3.42): p, n, w = on.trunk(y, pi / 2 - sg * 1.42); stud(m, p, n, .028, w, "gold", "")
     under_jackets(m); return finish(m, B, q, "jeans", mats={"bottom": ["denim", .88]}, on=on)
@@ -805,6 +805,17 @@ def under(B, want, opt):
                             L = np.linalg.norm(a - c); d = (a - c) / max(L, 1e-6); h = t.ray_cast(Vector(c), Vector(d), L)
                             if h[0] is not None and L - h[3] > bad.get((tn, spec.split("@")[0]), (0,))[0]: k = int(np.argmin(np.linalg.norm(MV - p, axis=1))); say = lambda ww: " ".join(f"{BONES[b]}{ww[b]:.2f}" for b in np.argsort(-ww)[:4] if ww[b] > .02); bad[(tn, spec.split("@")[0])] = (round(float(L - h[3]), 3), w + " " + spec, [round(float(z), 2) for z in (p[0], dn(p[1]), p[2])], say(wt_), "bottom:", [round(float(z), 2) for z in (MV[k][0], dn(MV[k][1]), MV[k][2])], say(m.w[k]))
             print(n, q, *[f"\n   {a[0]} {a[1]} {b}" for a, b in sorted(bad.items(), key=lambda z: -z[1][0]) if b[0] > .004][:int(opt.get("most", 14))], flush=True)
+def jackets(B, opt):
+    """Lowest points and radii of the jackets that hide a bib (those that cover "arm")."""
+    import clothes_outer; U = body_of(B)
+    for q in [int(x) for x in opt.get("q", "0,1").split(",")]:
+        for n in sorted(k for k in PARTS if k[:7] == "jacket:"):
+            m, kw = PARTS[n](B, q); cv = kw.get("meta", {}).get("covers") or []
+            if "arm" not in cv and "armL" not in cv: continue
+            k = [i for i, a in enumerate(m.a) if a[2][:3] != "arm"]; F_ = [list(m.f[i]) for i in k]; V = [m.v[i] for i in {i for f in F_ for i in f}]; t = BVHTree.FromPolygons([Vector(p) for p in m.v], F_); low = lambda a: min((dn(p[1]) for p in V if abs((math.atan2(p[2], p[0]) - rad(a) + pi) % TAU - pi) < .30), default=9); rr = []
+            for y in (2.90, 2.96, 3.02):
+                for a in (0, 90, -90): d = V3(math.cos(rad(a)), 0, math.sin(rad(a))); h = t.ray_cast(Vector(U.MID(y)), Vector(d), 1.5); rr.append(f"{h[3]:.3f}" if h[0] is not None else "  -  ")
+            print(q, f"{n:20}", "lowest side/front/back", *[f"{low(a):.2f}" for a in (0, 70, -90)], "| radius at 2.90 2.96 3.02 (side front back)", *rr, flush=True)
 def measure(B):
     U = body_of(B); f = lambda x: round(float(x), 3)
     for y in (2.7, 2.4, 2.0, 1.8, 1.64, 1.4, 1.1, .8, .5, .35): print("leg", y, "real", f(up(y)), "axis z", f(U.axis(y)[2]), "out/front/in/back", [f(U.leg(y, a)) for a in (0, pi / 2, pi, 3 * pi / 2)])
@@ -820,6 +831,7 @@ if __name__ == "__main__":
     if a[0] == "gaps": me.gaps(B, names(rest[0]))
     if a[0] == "measure": me.measure(B)
     if a[0] == "hems": me.hems(B, opt)
+    if a[0] == "jackets": me.jackets(B, opt)
     if a[0] == "under": me.under(B, names(rest[0]), opt)
     if a[0] == "profile": me.profile(B, names(rest[0]), opt)
     print("time", round(time.time() - t0, 1))
