@@ -1,0 +1,15 @@
+{
+ "id": "1798018430",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "qM",
+  "bag:shoulder,bag:postbag",
+  "with=top:shirt_open",
+  "who=woman,heavy",
+  "near=torso",
+  "turn=180,-150,-100,-50",
+  "q=0",
+  "pose=idle@0"
+ ]
+}
