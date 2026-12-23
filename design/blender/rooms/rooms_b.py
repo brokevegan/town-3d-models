@@ -626,7 +626,7 @@ def garten(k):
         def side(P, n, N):
             for i in range(n):
                 a, b = P(i / n), P((i + 1) / n); u0, u1 = a[3], b[3]
-                for y0, y1, o0, o1, col, sf, w in ((-.105, -.030, -.004, 0, "#FFFFFF", "soil", 0), (-.030 , .001, .006, .004, "#D9DEC4", "grass", .3)):
+                for y0, y1, o0, o1, col, sf, w in ((-.105, -.030, -.004, 0, "#FFFFFF", "soil", 0), (-.030, .0, .006, 0, "#D9DEC4", "grass", .3)):
                     q = lambda p, y, o, j=0: (p[0] + N[0] * o, y + (e(p[3] + j) if y == -.030 else 0), p[2] + N[2] * o); k.poly([q(a, y0, o0), q(b, y0, o0), q(b, y1, o1), q(a, y1, o1)], [(u0 / S, y0 / S), (u1 / S, y0 / S), (u1 / S, y1 / S), (u0 / S, y1 / S)], col, sf, N, ao=[.7, .7, .95, .95])
         side(lambda t: (X0 + (X1 - X0) * t, 0, 1.0, (X1 - X0) * t), 26, (0, 0, 1)); side(lambda t: (X1, 0, 1.0 - 2.085 * t, 3 + 2.085 * t), 20, (1, 0, 0))
         for i in range(9): t = rnd(i * 3.3); k.rock(X0 + .1 + (X1 - X0 - .2) * ((i + t) / 9), -.080 + .025 * rnd(i * 7), 1.0, .050 + .03 * t, .035, .020, "#FFFFFF", seed=i, surf="ashlar", sub_=2)
@@ -705,7 +705,7 @@ def sunflower(k, a, b, r, face, stem=.0032, leaves=1):
 @piece("grill", "garten", at=(1.00, 0, -.22, 0))
 def grill(k):
     B, S = "#2F3236", STEEL; y0 = .335
-    for i in range(3): a = i * TAU / 3 + 1.1; k.tube([(math.cos(a) * .150, .012 if i else .030, math.sin(a) * .150), (math.cos(a) * .075, y0 - .050, math.sin(a) * .075)], .0085, S, 8, "metal"); i or None
+    for i in range(3): a = i * TAU / 3 + 1.1; k.tube([(math.cos(a) * .150, .012 if i else .030, math.sin(a) * .150), (math.cos(a) * .075, y0 - .050, math.sin(a) * .075)], .0085, S, 8, "metal")
     for i in (1, 2): a = i * TAU / 3 + 1.1; k.ball(.0135, B, math.cos(a) * .152, .012, math.sin(a) * .152, seg=8)
     for s in (-1, 1):   # two little wheels
         with k.at(math.cos(1.1) * .150 + s * .030, .030, math.sin(1.1) * .150, rz=math.pi / 2, ry=0): k.lathe([(.030, -.007), (.030, .007), (.022, .009), (.010, .008), (0, .009)], B, 14, cap=False); k.lathe([(0, -.009), (.022, -.009), (.030, -.007)], B, 14, cap=False)
@@ -714,7 +714,7 @@ def grill(k):
         k.lathe([(.030, y0 - .098), (.085, y0 - .080), (.128, y0 - .040), (.146, y0), (.150, y0 + .006), (.147, y0 + .012), (.141, y0 + .008), (.132, y0 - .028)], B, 30, cap=False)
         with k.at(0, y0 + .012, -.146, rx=-1.62): k.lathe([(.149, .0), (.151, .006), (.142, .046), (.112, .082), (.062, .104), (.018, .110), (0, .110)], "#8E3B34", 30, z=.146, cap=False); k.lathe([(.143, .004), (.108, .070), (.060, .092), (0, .098)][::-1], "#3A3532", 24, z=.146, cap=False); k.lathe([(.149, 0), (.143, .004)][::-1], "#6B332D", 30, z=.146, cap=False); k.tube(curve([(-.040, .100, .146), (-.036, .134, .146), (.036, .134, .146), (.040, .100, .146)], 3), .0075, WALNUT, 7, "timber")
     k.disc(.134, "#2A2623", 0, y0 - .024, 0, 24, surf="soil")
-    for i in range(26): a = i * 2.4; q = .122 * math.sqrt((i + .5) / 26); hot = i % 3 != 2; k.having; k.rock(math.cos(a) * q, y0 - .028, math.sin(a) * q, .030, .022, .028, "#E07A33" if hot else "#4A4542", seed=i, surf="painted", sub_=2) if not hot else hotcoal(k, math.cos(a) * q, y0 - .022, math.sin(a) * q, i)
+    for i in range(26): a = i * 2.4; q = .122 * math.sqrt((i + .5) / 26); hot = i % 3 != 2; k.rock(math.cos(a) * q, y0 - .028, math.sin(a) * q, .030, .022, .028, "#E07A33" if hot else "#4A4542", seed=i, surf="painted", sub_=2) if not hot else hotcoal(k, math.cos(a) * q, y0 - .022, math.sin(a) * q, i)
     for i in range(11): x = -.125 + i * .025; h = math.sqrt(.140 ** 2 - x * x); k.tube([(x, y0 + .010, -h), (x, y0 + .010, h)], .0024, S, 4, "metal")
     k.ring(0, y0 + .010, 0, .140, .0034, S, seg=28, tube=5, surf="metal")
     G = y0 + .013
@@ -768,7 +768,7 @@ def planschbecken(k):
     with k.at(.085, .200, -.060, rx=.4, rz=-.5): k.lathe([(max(1e-6, .056 * math.sin(math.pi * i / 12)), -.056 * math.cos(math.pi * i / 12)) for i in range(13)], "#FFFFFF", 22, pic="ball", cap=False)
     with k.at(-.105, .183, .085, rx=.10, rz=-.06), k.having(finish="varnish"):   # swim ring in sections
         for i in range(8): P = [(math.cos(TAU * (i + q / 3) / 8) * .062, 0, -math.sin(TAU * (i + q / 3) / 8) * .062) for q in range(4)]; k.tube(P, .0225, ("#E9E2D0", "#C0604A")[i % 2], 10, keep=True, closed=True)
-    with k.at(.225, .180, .120, ry=2.4), k.having(finish="varnish"):   # a little boat
+    with k.at(-.010, .180, -.165, ry=1.1), k.having(finish="varnish"):   # a little boat
         r = lambda s, y, l=1: [(a, y, b) for a, b in [(p * (1 - .35 * max(0, -q / .06)), q) for p, q in oval(.050 * s, .110 * l, 14, 2.4)]]; loft(k, [r(.55, -.012, .8), r(.92, .006, .96), r(1, .020), r(.90, .020, .95), r(.80, .010, .88)], "#A97C4E", "timber", 50, cap1=True); k.tube([(0, .010, -.008), (0, .100, -.008)], .0026, "#7A5A40", 5, "timber"); k.poly([(0, .026, -.006), (0, .026, .044), (0, .092, -.006)], [(0, 0), (.1, 0), (0, .2)], "#EFE8D8", "linen", (1, 0, 0), two=True)
     with k.at(.330, 0, .150, ry=.6): k.lathe([(.032, 0), (.040, .062), (.043, .064), (.043, .070), (.038, .070), (.032, .012), (0, .012)], "#C69B48", 16, cap=False); k.tube(curve([(-.041, .066, 0), (-.030, .092, .026), (.030, .092, .026), (.041, .066, 0)], 3), .0030, "#EFE8D8", 5); k.tube([(.010, .020, .010), (.020, .100, -.016)], .0042, "#A5463B", 6)
 
@@ -784,14 +784,13 @@ def haengematte(k):
         k.ring(0, .735, zt, .010, .0032, STEEL, axis="x", seg=12, tube=5, surf="metal"); ct = (-.45 if s < 0 else .45); k.tube([(math.sin(TAU * i / 14) * .054, .742 + .004 * math.sin(i), ct + math.cos(TAU * i / 14) * .054) for i in range(15)], .0062, "#D3C5A2", 6, "wool", closed=True); k.tube([(0, .735, zt), (0, .742, ct - s * .054)], .0052, "#D3C5A2", 6, "wool")
     k.pillow(.215, .150, "#EDE6D6", 0, .495, z0 + .100, t=.075, n=7, surf="linen", rx=-1.05, piping="#A94F42")
     with k.at(.030, .425, .075, ry=.5, rx=.05, rz=.05): k.box(.110, .007, .078, "#3F6650", 0, 0, 0, b=.002); [k.softbox(.052, .009, .074, "#EFE7D4", s * .027, .006, 0, r=.004, puff=.001, surf="painted", n=1, cs=1, hide="-y", rz=-s * .12) for s in (-1, 1)]
-    D2 = "#5E8090"; Q = [[(-.155 + .150 * j / 8 + .004 * math.sin(i * 1.3), yy(.73 + .05 * j / 8) + .010 + .05 * abs(-.155 + .150 * j / 8) / .16 * (1 if j < 2 else .3) - max(0, i - 6) * .052 * (0) , .080 + .150 * i / 9) for j in range(9)] for i in range(10)]
 
 @piece("schaukel", "garten", at=(-.55, 0, .22, 0))
 def schaukel(k):
-    br = curve([(-.350, .900, .004), (-.240, .985, .006), (-.110, 1.020, 0), (.060, 1.030, -.004), (.180, 1.055, .004)], 3); k.tube(br, [.036, .034, .031, .030, .029, .028, .027, .026, .025, .022, .018, .014, .010], "#FFFFFF", 9, "bark"); k.tube(curve([(.020, 1.030, 0), (.075, 1.085, .045), (.105, 1.130, .085)], 3), [.013, .010, .008, .005], "#FFFFFF", 6, "bark")
-    for x, y, z, r, n in ((.185, 1.085, .010, .105, 20), (.100, 1.140, .085, .085, 13)): crown(k, x, y, z, r, r * .8, r, n, ("beech1", "birch", "beech0"), .140)
+    br = curve([(-.355, .880, -.010), (-.250, .965, -.075), (-.115, 1.005, -.165), (-.015, 1.018, -.135), (.002, 1.024, 0), (.000, 1.020, .125), (.030, 1.045, .235)], 3); k.tube(br, [.040, .038, .036, .034, .033, .032, .031, .031, .030, .030, .029, .029, .028, .027, .026, .024, .020, .015, .010], "#FFFFFF", 9, "bark"); k.tube(curve([(-.100, 1.005, -.165), (-.020, 1.060, -.235), (.050, 1.110, -.270)], 3), [.016, .012, .009, .006], "#FFFFFF", 6, "bark")   # a crooked bough
+    for x, y, z, r, n in ((.045, 1.085, .250, .105, 20), (.060, 1.130, -.260, .100, 18)): crown(k, x, y, z, r, r * .8, r, n, ("beech1", "birch", "beech0"), .140)
     for s in (-1, 1):
-        z = s * .120; by = 1.026; k.tube([(math.sin(TAU * i / 12) * .032 + .003 * math.sin(i * 2), by + math.cos(TAU * i / 12) * .031, z + .010 * (i / 12 - .5)) for i in range(13)], .0066, "#D3C5A2", 6, "wool", closed=True); k.tube([(math.sin(TAU * i / 12) * .031, by + math.cos(TAU * i / 12) * .030, z + .013 + .008 * (i / 12 - .5)) for i in range(13)], .0062, "#C9BA95", 6, "wool", closed=True)
+        z = s * .120; by = 1.020; k.tube([(math.sin(TAU * i / 12) * .032 + .003 * math.sin(i * 2), by + math.cos(TAU * i / 12) * .031, z + .010 * (i / 12 - .5)) for i in range(13)], .0066, "#D3C5A2", 6, "wool", closed=True); k.tube([(math.sin(TAU * i / 12) * .031, by + math.cos(TAU * i / 12) * .030, z + .013 + .008 * (i / 12 - .5)) for i in range(13)], .0062, "#C9BA95", 6, "wool", closed=True)
         rope(k, [(0, by - .028, z), (.002, .800, z * 1.01), (0, .620, z), (0, .398, z * .98)], .0066, knots=[(0, by - .046, z), (0, .392, z * .98)]); k.tube([(0, .395, z * .98), (.004, .365, z * .98 + .004), (-.003, .345, z * .98)], [.005, .008, .010], "#D9CBA8", 6, "wool")
     k.board(.145, .022, .310, "#96413A", 0, .416, 0, b=.007, surf="painted"); [k.board(.128, .016, .026, "#7A3A33", 0, .401, q * .118, b=.004, surf="painted") for q in (-1, 1)]
     with k.at(0, .4385, .010): k.lathe([(.050, 0), (.046, .006), (0, .007)], "#7F9466", 14, surf="wool", cap=False, sx=1.1, sz=1.7)   # a little cushion
@@ -825,7 +824,7 @@ def bluetit(k, x, y, z, ry=0, s=1):
 @piece("blumenbeet", "garten", at=(-1.04, 0, .72, 0))
 def blumenbeet(k):
     w, d = .240, .500; k.patch(k.rectpts(-w / 2 + .02, w / 2 - .02, -d / 2 + .02, d / 2 - .02), "soil", .040, wobble=.004, skirt=False)
-    r = lambda t: (max(-w / 2, min(w / 2, 0)), 0); per = [(-w / 2 + .02 + (w - .04) * i / 4, s * (d / 2 - .018)) for s in (-1, 1) for i in range(5)] + [(s * (w / 2 - .018), -d / 2 + .02 + (d - .04) * i / 8) for s in (-1, 1) for i in range(9)]
+    per = [(-w / 2 + .02 + (w - .04) * i / 4, s * (d / 2 - .018)) for s in (-1, 1) for i in range(5)] + [(s * (w / 2 - .018), -d / 2 + .02 + (d - .04) * i / 8) for s in (-1, 1) for i in range(9)]
     for i, (x, z) in enumerate(per): k.rock(x, 0, z, .058 + .014 * rnd(i), .058 + .016 * rnd(i * 3), .052 + .012 * rnd(i * 5), "#FFFFFF", seed=i, surf="ashlar", sub_=2, sink=.12)
     for z, h, f in ((-.135, .470, (1, .15, .35)), (.020, .400, (1, .05, .75)), (.130, .445, (.9, .10, .60))): sunflower(k, (-.070, .035, z), (-.060, h, z + .012), .050, f, .0058, 3)
     A = [("tulip", -.02, -.170, .130), ("daisy", .045, -.110, .100), ("lavender", -.015, -.045, .135), ("poppy", .050, .030, .120), ("daisy", .000, .085, .095), ("tulip", .045, .135, .125), ("lavender", -.035, .185, .125), ("poppy", .055, -.185, .105)]
@@ -848,5 +847,5 @@ def gemuesebeet(k):
         x, z = -.170 + i * .085, 0; k.lathe([(.0135, -.012), (.0150, .010), (.0110, .020), (0, .021)], "#CF7A35", 9, x, .124, z, cap=False); k.plant("leafy", x, .140, z, .062, .098, n=3, ao0=.7)
     for s in (-1, 1):   # tomatoes on stakes
         x, z = s * .125, .165; k.tube([(x, .100, z), (x + .004, .560, z)], .0070, "#B58C5C", 6, "timber"); k.plant("tomato", x, .115, z + .004, .200, .420, n=4, lean=.05, ao0=.6, wind=.4); [k.ball(.0165, ("#B5402F", "#B5402F", "#CF7A35")[q % 3], x + math.cos(q * 2.2) * .052, .200 + q * .052, z + math.sin(q * 2.2) * .045 + .012, seg=9) for q in range(6)]; k.ring(x + .002, .330, z, .012, .0018, "#D9CBA8", seg=8, tube=4, surf="wool")
-    with k.at(.215, .138, .060, ry=.5): k.tube([(0, .010, -.030), (0, .012, .040)], .0075, "#96413A", 7); k.tube([(0, .012, .040), (0, .010, .062)], .0040, STEEL, 6, "metal"); loft(k, [[(a, .008 + .004 * abs(a) / .017, .062 + q) for a, b in ()] for q in ()] or [[(-.015 * f, .012, .060 + t * .055), (0, .006, .060 + t * .055), (.015 * f, .012, .060 + t * .055)] for t, f in ((0, .8), (.4, 1), (.8, .8), (1, .15))], STEEL, "metal", closed=False, two=True)
-    with k.at(-.245, .125, -.170, rz=.06): k.board(.004, .070, .014, "#B58C5C", 0, 0, 0, b=0); k.pic(0, .040, .050, .036, "label0", .004) if False else k.box(.005, .034, .050, "#E9E2D0", .002, .046, 0, b=.002)
+    with k.at(.215, .138, .060, ry=.5): k.tube([(0, .010, -.030), (0, .012, .040)], .0075, "#96413A", 7); k.tube([(0, .012, .040), (0, .010, .062)], .0040, STEEL, 6, "metal"); loft(k, [[(-.015 * f, .012, .060 + t * .055), (0, .006, .060 + t * .055), (.015 * f, .012, .060 + t * .055)] for t, f in ((0, .8), (.4, 1), (.8, .8), (1, .15))], STEEL, "metal", closed=False, two=True)
+    with k.at(-.245, .125, -.170, rz=.06): k.board(.004, .070, .014, "#B58C5C", 0, 0, 0, b=0); k.box(.005, .034, .050, "#E9E2D0", .002, .046, 0, b=.002)
