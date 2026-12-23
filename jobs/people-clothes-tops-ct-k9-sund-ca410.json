@@ -1,0 +1,14 @@
+{
+ "id": "1798058074",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-k9",
+  "sundress",
+  "views=woman/180/idle@0.1,woman/150/idle@0.1,child/160/walk@0.2",
+  "near=dress",
+  "lift=-.14",
+  "zoom=.55",
+  "size=1.6",
+  "hair=0"
+ ]
+}
