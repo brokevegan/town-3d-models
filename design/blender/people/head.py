@@ -125,7 +125,7 @@ class Net:
             for i in range(BS if q else 1): t = 2 * pi * i / BS; b = 1 + .050 * (1 - smooth(9, 29, a)); o.append(c2 + V3(math.sin(rad(a)) * math.cos(t), math.sin(rad(a)) * math.sin(t), math.cos(rad(a))) * r * EYE_K * b)
         return np.array(o)
     def with_balls(s, P):
-        X = (P[s.src] - O) / HEAD_K + s.own; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - .038; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+        X = (P[s.src] - O) / HEAD_K + s.own; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - .064; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
     def moves(s, tweak):
         """What a mixture of changes does to every point (head units)."""
         own = {k: w for k, w in tweak.items() if k in ("smile", "smirk")}
@@ -174,7 +174,7 @@ class Net:
         ri = nose[(nose[:, 1] > s.eye_c[0][1] + .02) & (nose[:, 1] < s.eye_c[0][1] + .2)]; s.brow_y = float(s.eye_c[0][1] + .104)
         z = lambda y: np.interp(y, [v for v, _ in sorted((v[1], v[2]) for v in nose)], [v for _, v in sorted((v[1], v[2]) for v in nose)]); s.zfront = z
 NET = Net(); X0 = NET.X0
-TEETH = np.array([0, 0, .026])
+TEETH = np.array([0, 0, .052])
 class Smile:
     """Smiles shaped by hand. The whole line of the lips takes part in one shallow curve: the corners move about twice as far outwards as up,
     round the teeth, and the cheeks, the fold beside the nose and the lower lids go with them. The upper lids stay where they are."""
@@ -218,7 +218,7 @@ class Smile:
             q = (x[i] - m) / hw; arc = cy + .005 - .015 * np.minimum(q * q, 1.5); eu, el = U(x[i]), L_(x[i]); side = np.clip((1.5 - np.abs(q)) / .45, 0, 1); side = side * side * (3 - 2 * side); v = X0[i] - c; d0 = np.linalg.norm(v, axis=1); front = (NET.N[i] * v).sum(axis=1) / d0 > .45; up = y[i] > (eu + el) / 2
             d = np.where(up, y[i] - eu, el - y[i]); f = np.where(d < 0, 1, np.exp(-(d / np.where(up, .040, .055)) ** 2)) * side; ny = y[i] + f * np.where(up, arc - .0012 - eu, arc + .0012 - el);
             w = v.copy(); w[:, 1] = ny - c[1]; rad_ = np.where(front, np.maximum(d0, R * np.where(up, 1.10, 1.06)), d0); z2 = rad_ ** 2 - w[:, 0] ** 2 - w[:, 1] ** 2; w[:, 2] = np.where((z2 > 0) & (np.abs(q) < 1.05), lerp(w[:, 2], np.sqrt(np.maximum(z2, 0)), f), w[:, 2])      # the lid keeps its distance from the ball
-            hid_ = (~front) & (d0 < R * 1.12) & (np.abs(q) < .90); t = np.column_stack([w[:, 0], arc - c[1], np.sqrt(np.maximum((R * .97) ** 2 - w[:, 0] ** 2 - (arc - c[1]) ** 2, 1e-6))]); w[hid_] = t[hid_]; D[i] = c + w - X0[i]      # the inner side of the lids lies out of sight
+            hid_ = (~front) & (d0 < R * 1.14) & (np.abs(q) < 1.12); rh = R * (.97 + .075 * np.clip((np.abs(q) - .72) / .2, 0, 1)); t = np.column_stack([w[:, 0], arc - c[1], np.sqrt(np.maximum(rh ** 2 - w[:, 0] ** 2 - (arc - c[1]) ** 2, 1e-6))]); w[hid_] = t[hid_]; D[i] = c + w - X0[i]      # the inner side of the lids lies out of sight
             g = [j for j in NET.lash if (X0[j, 0] > 0) == (m > 0)]; e = U(x[g]); ar = cy + .005 - .015 * np.minimum(((x[g] - m) / hw) ** 2, 1.5); D[g, 1] = ar - .8 * (y[g] - e) - y[g]; h = X0[g] + D[g] - c; h2 = (R * 1.16) ** 2 - h[:, 0] ** 2 - h[:, 1] ** 2; D[g, 2] = np.where(h2 > 0, np.maximum(0, np.sqrt(np.maximum(h2, 0)) - h[:, 2]), 0)
         return D
     def make(s, name):
