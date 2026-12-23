@@ -2,18 +2,10 @@
   skin 1 2137
   skin 2 762
   skin 3 268
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 112, in <module>
-    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
-    ~~~~~~~~~~^^
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 62, in build_body
-    r = far_head(tree, hv, hf, nk, rim, lv); pk.part("farhead", r, lv, uv=lambda p, a, c: head.pic((np.array(p) - head.O) / base.HEAD_K), noao=True); print("  far head", lv, len(r.f))
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 67, in far_head
-    C = base.head_at((0, .50, .02)); pi = math.pi
-        ^^^^
-NameError: name 'base' is not defined. Did you mean: 'False'?
-
-Error: script failed, file: 'design/blender/people/build.py', exiting.
+  far head 2 506
+  far head 3 156
+written kB [450, 92] face sets 80 triangles [6818, 3578]
+time 37.0
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
