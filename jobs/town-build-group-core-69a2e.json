@@ -1,0 +1,7 @@
+{
+ "id": "1797992299",
+ "script": "design/blender/town/build.py",
+ "args": [
+  "group:core"
+ ]
+}
