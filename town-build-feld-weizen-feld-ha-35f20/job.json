@@ -1,0 +1,15 @@
+{
+ "name": "town-build-feld-weizen-feld-ha-35f20",
+ "id": "1798013131",
+ "exit": 0,
+ "seconds": 10,
+ "files": [
+  "design/blender/town/heads/feld-hafer.json",
+  "design/blender/town/heads/feld-weizen.json",
+  "js/town/assets/town/feld-hafer.near.bin",
+  "js/town/assets/town/feld-hafer.bin",
+  "js/town/assets/town/feld-weizen.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/feld-weizen.near.bin"
+ ]
+}
