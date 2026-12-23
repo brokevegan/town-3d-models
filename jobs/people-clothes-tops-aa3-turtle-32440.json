@@ -1,0 +1,15 @@
+{
+ "id": "1798039257",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "aa3",
+  "turtle,sweater,cable,hoodie,tank,mandarin",
+  "who=woman,heavy",
+  "turn=25,200",
+  "q=3",
+  "near=torso",
+  "size=.7",
+  "hair=0",
+  "with=bottom:chinos"
+ ]
+}
