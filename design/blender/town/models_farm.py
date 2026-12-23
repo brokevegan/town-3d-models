@@ -82,7 +82,7 @@ def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size
     r = random.Random(seed)
     with k.at(x, 0, z):
         k.block(-r0 * 1.3, r0 * 1.3, -r0 * 1.3, r0 * 1.3); top = H - R * flat; hs = max(.34, min(.62, first)) * H * .92; P = pathway(r, (0, -.02, 0), (r.uniform(-.16, .16), 1, r.uniform(-.16, .16)), top + R * .15, 6, .3, .45)
-        k.tube(P, [r0 * (1.45, 1.08, .95, .82, .64, .44, .2)[i] for i in range(7)], bark, 8, "bark", keep=True, flare=(lambda a, i: 1 + .22 * math.cos(3 * a + seed) * math.exp(-1.3 * i)) if k.near else None); (k.tube([(P[0][0], -.02, P[0][2]), lerp(P[0], P[1], .35), P[1], P[2]], [r0 * 1.92, r0 * 1.42, r0 * 1.17, r0 * 1.02], "#E6E0D2", 8, "plaster") if lime and not k.far else None); c = (P[5][0], top, P[5][2]); m = 7 if R > .36 else 6; B = [(add(c, (0, R * flat * .52, 0)), .50)]
+        k.tube(P, [r0 * (1.45, 1.08, .95, .82, .64, .44, .2)[i] for i in range(7)], bark, 8, "bark", keep=True, flare=(lambda a, i: 1 + .22 * math.cos(3 * a + seed) * math.exp(-1.3 * i)) if k.near else None); (k.tube([(P[0][0], -.02, P[0][2]), lerp(P[0], P[1], .35), P[1], P[2]], [r0 * 2.15, r0 * 1.66, r0 * 1.22, r0 * 1.03], "#E6E0D2", 8, "plaster") if lime and not k.far else None); c = (P[5][0], top, P[5][2]); m = 7 if R > .36 else 6; B = [(add(c, (0, R * flat * .52, 0)), .50)]
         for i in range(m):
             a = i * 2.39996 + seed + r.uniform(-.25, .25); lv = (i + .5) / m; e = add(c, (math.sin(a) * R * r.uniform(.50, .66) * (1.05 - .30 * lv), R * flat * (-.42 + .66 * lv) + r.uniform(-.03, .03), math.cos(a) * R * r.uniform(.50, .66) * (1.05 - .30 * lv))); B.append((e, r.uniform(.40, .52)))
             t = min(.95, (hs + (e[1] - hs) * .30) / (top + R * .15)); p, _ = along(P, max(.3, t)); (k.tube([p, add(lerp(p, e, .45), (r.uniform(-.02, .02), -R * .05, r.uniform(-.02, .02))), add(e, (0, -R * .06, 0))], [r0 * .56, r0 * .38, r0 * .14], bark, 5, "bark") if not k.far else None)
@@ -632,7 +632,7 @@ def fruits(k, crown, color, r=.024, n=14, seed=1, sy=.94, pairs=False):
     if k.far: return
     q = random.Random(seed)
     for i in range(n if k.near else n // 3):
-        e, R = crown[1 + i % (len(crown) - 1)]; a, v = q.uniform(0, 6.28), q.uniform(-.75, .35); s = math.sqrt(1 - v * v); p = add(e, (math.sin(a) * s * R * 1.02, v * R * .92, math.cos(a) * s * R * 1.02)); g = r * q.uniform(.88, 1.1) * (1 if k.near else 1.5)
+        e, R = crown[1 + i % (len(crown) - 1)]; a, v = q.uniform(0, 6.28), q.uniform(-.75, .35); s = math.sqrt(1 - v * v); p = add(e, (math.sin(a) * s * R * 1.12, v * R * .98, math.cos(a) * s * R * 1.12)); g = r * q.uniform(.88, 1.1) * (1 if k.near else 1.5)
         if pairs and k.near:
             for o in (-1, 1): b = add(p, (o * r * .95, -.052 + .006 * o, 0)); k.ball(g, tone(color, q, .8, 1.15), *b, seg=5, keep=True); k.tube([p, b], .0022, "#6D7F45", 3, keep=True)
         else:
@@ -1222,7 +1222,7 @@ def press(k, x, z, ry=0):
         k.block(-.13, .13, -.11, .16); [strut(k, (s * .095, 0, q * .085), (s * .075, .135, q * .065), .028, .028, OAK2, keep=not k.far) for s in (-1, 1) for q in (-1, 1)]; k.lathe([(.120, .130), (.128, .136), (.128, .160), (.118, .160), (.116, .146)], "#8E6E4E", 14, surf="timber", cap=False, keep=True); k.disc(.118, "#7A4A2C", 0, .148, 0, 12, surf="painted", up=1); n = 15 if k.near else 8
         if k.far: k.lathe([(.085, .15), (.085, .32)], "#A9845C", 8, surf="planks", keep=True); return
         for i in range(n): a = 2 * PI * i / n; k.bar((math.sin(a) * .088, .150, math.cos(a) * .088), (math.sin(a) * .088, .320, math.cos(a) * .088), .028 * 15 / n, .010, tone("#A9845C", k.R, .86, 1.12), "timber", (math.sin(a), 0, math.cos(a)), 0, 0, 9, "", False, True)
-        for y in (.185, .285): k.lathe([(.0945, 0), (.0945, .016)], IRON, 14, 0, y, 0, surf="metal", cap=False, keep=True)
+        for y in (.185, .285): k.lathe([(.0975, 0), (.0975, .016)], IRON, 14, 0, y, 0, surf="metal", cap=False, keep=True)
         k.disc(.080, "#5A2F1E", 0, .30, 0, 10, surf="soil", up=1); k.lathe([(.076, 0), (.076, .024)], "#8E6E4E", 12, 0, .305, 0, surf="timber"); k.tube([(0, .32, 0), (0, .470, 0)], .011, IRON, 7, "metal", keep=True); k.lathe([(.022, 0), (.026, .010), (.022, .026)], IRON, 9, 0, .385, 0, surf="metal"); k.tube([(-.125, .400, .03), (.125, .400, -.03)], .0085, "#8E6E4E", 6, "timber", keep=True); k.tube([(0, .142, .12), (0, .138, .158)], .010, "#8E6E4E", 6, "timber")
         k.lathe([(.030, 0), (.040, .012), (.040, .052), (.022, .080), (.024, .094), (.019, .094)], "#C9BBA0", 11, 0, 0, .165, surf="painted", cap=False)
 @asset("obstgarten", 2, 2, "farm", seed=43, colors=dict(wall="#B4A58C", roof="#7F6A58", door="#6B7F5E"))
@@ -1232,7 +1232,7 @@ def obstgarten(k):
     calm(k); T = {}
     for n, x, z, H, R, s, pics, tn in (("a", -.56, -.55, 1.52, .43, 4, ("beech0", "linden"), (.82, 1.10)), ("b", .06, -.63, 1.62, .45, 8, ("linden", "beech1"), (.86, 1.16)), ("c", .63, -.52, 1.55, .42, 12, ("beech1", "birch"), (.74, 1.0)), ("d", -.64, .13, 1.42, .39, 17, ("birch", "beech0"), (.76, 1.02)), ("e", .62, .13, 1.46, .41, 22, ("linden", "beech0"), (.90, 1.20))): T[n] = treelet(k, x, z, H, R, s, pics, 92, .225, None, .036, .42, tn, lime=True)
     fruits(k, T["a"], "#B5402F", .026, 17, 1); fruits(k, T["b"], "#C0503A", .026, 19, 2); fruits(k, T["e"], "#A9B04A", .026, 15, 3)
-    with k.level(2): fruits(k, T["c"], "#9C1F2C", .0165, 24, 4, pairs=True)
+    with k.level(2): fruits(k, T["c"], "#A8202E", .0195, 30, 4, pairs=True)
     with k.level(3): fruits(k, T["d"], "#5E4668", .022, 20, 5, 1.22)
     windfall(k, [(-.42, -.30), (-.33, -.44), (-.70, -.28), (.22, -.36), (-.05, -.40), (.14, -.44)], "#B5402F", .023, 3); windfall(k, [(.46, .34), (.72, .37), (.50, -.06)], "#A9B04A", .023, 4)
     # ---- the gate with the name over it, the fence
