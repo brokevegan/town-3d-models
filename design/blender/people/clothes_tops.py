@@ -349,13 +349,13 @@ def app_zone(B):
     if not hasattr(B, "_az"):
         f = lambda c: B.neck(math.atan2(c[0], c[2] + .01), -.045)[1]; B._az = [("neck" if c[1] > f(c) else "collar") if z in ("neck", "collar") and abs(c[0]) < .5 else z for z, c in zip(B.zone, B.C)]
     return B._az
-def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
+def bare(m, B, q, g=None, arms=False, most=(280, 72, 46, 26)):
     """The skin a neckline shows. The app has none for the chest, and the shoulders of the body would come through the cloth as soon as an arm goes up: so the garment brings its own piece of skin and hides the zone "collar" (arms: the zone "uparmA" as well, for straps and wide armholes).
     g: the function of the cut. Under the cloth the piece sinks away; round the foot of the neck and on the upper arm it runs on a little under the skin of the body."""
     m.own = "arms" if arms else "neck"
     if q > 1 and g is None or q > 2 and not arms: return m      # (level 3 cuts no necklines)
     r = dip(B, .205, .05, .03); foot = lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), 0)[1]; val = lambda p: float(max(g(p) if g else -9, r(p) if p[1] > 4.4 else -9)); Z = app_zone(B); margin = (.10 if q == 1 else .12 + .03 * (q > 0)) if arms else .22 + .03 * (q > 0)
-    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.10 if q == 0 else .08) or arms and q > 1 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < .64) or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
+    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.08 if q else .10 if B.C[i][2] > 0 else .03) or arms and q > 1 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < .64) or arms and q < 2 and z == "uparmA" and arm_at(B.C[i])[0] < .32
     f = [B.F[i] for i, z in enumerate(Z) if want(i, z) and max(val(B.V[j]) for j in B.F[i]) > -margin]
     if not f: return m
     if not hasattr(B, "_nn"): B._nn = np.array(B.as_mesh().orient().normals())
@@ -768,7 +768,7 @@ def turtle(B, q):
     if q == 0: crumple(m, [(1.08, .18, .011, 7), (1.70, .12, .008, 9)], .4)
     E = rims(m)
     for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .13 if s == "hem" else .12, tight=.004, gap=.006, tone=.97) if q < 3 else None
-    ends_at(m, B, q); neckring(m, B, [(-.060, .004), (-.012, .017), (.150, .020), (.172, .034), (.150, .050), (.030, .052), (.024, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
+    ends_at(m, B, q, .022); neckring(m, B, [(-.03, .016), (.150, .020), (.172, .034), (.150, .050), (.030, .052), (.024, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
     return done(m, TRUNK + LONG + ("collar",) * (q < 2), mats={"top": ["knit", .88]}, sheet=("knit", "sleeve"))
 def jumper(B, q, body, sleeve, seed, plain_back=True):
     m = shell(B, q, hem=(3.12, 3.12, 3.12, 2.97)[q], sl=(1.78, 1.78, 1.78, 1.92)[q], body=body, sleeve=sleeve, drape=.85, soft=6)
@@ -895,7 +895,7 @@ def mandarin(B, q):
     if q == 0: crumple(m, [(1.08, .20, .015, 5.5)], 2.6); wave(m, 2.85, .010, 4); rim(m, .015, keep=lambda p: dn(p[1]) > 4.6)
     else: lips(m, B, q)
     y = pit(B)
-    if q < 2: ends_at(m, B, q); g = .022; neckring(m, B, [(-.030, .022), (-.022, .032), (.10, .036), (.112, .030), (.100, .020), (.0, .018)] if q == 0 else [(-.036, .030), (.108, .034), (.03, .018)], 26 if q == 0 else 14, gap=g); placket(m, B, q, y - .01, up(3.24), .060, 0)
+    if q < 2: ends_at(m, B, q, .020); g = .022; neckring(m, B, [(-.030, .022), (-.022, .032), (.10, .036), (.112, .030), (.100, .020), (.0, .018)] if q == 0 else [(-.036, .030), (.108, .034), (.03, .018)], 26 if q == 0 else 14, gap=g); placket(m, B, q, y - .01, up(3.24), .060, 0)
     else: far_collar(m, B, q, [(-.02, .034), (.105, .036)] + [(.03, .016)] * (q == 2))
     if q < 2: buttons(m, B, np.linspace(y - .05, up(3.31), 7), 0, .021, q=q)
     if q == 0: E = rims(m); tail(m, B, E["L"], [(-.110, -.012), (-.104, .022), (-.002, .020), (.004, -.004)], 16) if "L" in E else None; tail(m, B, E["R"], [(-.110, -.012), (-.104, .022), (-.002, .020), (.004, -.004)], 16) if "R" in E else None
@@ -951,7 +951,7 @@ def chef(B, q):
     if q == 0: crumple(m, [(1.08, .22, .017, 5)], 1.9); wave(m, 2.95, .007, 4)
     lips(m, B, q, "hem", thick=.018); E = rims(m)
     for s in "LR": tail(m, B, E[s], [(.0, -.016), (.006, .004), (.002, .022), (-.175, .030), (-.182, .020), (-.17, .002)] if q == 0 else [(.0, -.014), (.002, .022), (-.175, .026), (-.17, .0)] if q == 1 else [(.0, .012), (-.17, .020)]) if q < 3 else None
-    if q < 2: ends_at(m, B, q); neckring(m, B, [(-.030, .028), (-.020, .042), (.10, .046), (.114, .038), (.100, .026), (.0, .022)] if q == 0 else [(-.036, .038), (.110, .042), (.03, .022)], 26 if q == 0 else 14, gap=.012)
+    if q < 2: ends_at(m, B, q, .020); neckring(m, B, [(-.030, .028), (-.020, .042), (.10, .046), (.114, .038), (.100, .026), (.0, .022)] if q == 0 else [(-.036, .038), (.110, .042), (.03, .022)], 26 if q == 0 else 14, gap=.012)
     else: far_collar(m, B, q, [(-.02, .040), (.108, .044)] + [(.03, .020)] * (q == 2))
     if q < 3:
         t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (24, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96, off=.002 + .014 * q) if q < 2 else None

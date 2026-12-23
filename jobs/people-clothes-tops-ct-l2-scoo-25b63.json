@@ -1,0 +1,14 @@
+{
+ "id": "1798058950",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-l2",
+  "scoop,boat,longsleeve,dress,tee,raglan",
+  "views=man/200/idle@0.1,woman/20/idle@0.1,child/340/walk@0.3,old/160/idle@0.1",
+  "near=neck",
+  "lift=-.02",
+  "zoom=.8",
+  "size=1.1",
+  "hair=0"
+ ]
+}
