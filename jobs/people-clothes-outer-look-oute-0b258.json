@@ -1,0 +1,14 @@
+{
+ "id": "1798014875",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-c2",
+  "jacket:bomber,jacket:puffer,jacket:raincoat,jacket:coat,jacket:waistcoat",
+  "near=torso",
+  "px=.72",
+  "who=woman,man",
+  "turn=15,180",
+  "pose=idle,sit"
+ ]
+}
