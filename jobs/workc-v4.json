@@ -1,0 +1,14 @@
+{
+ "id": "1798046090",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "look",
+  "carry,push,read,write,phone,drink,eat",
+  "who=old",
+  "turn=0,90,180",
+  "n=4",
+  "per=3",
+  "px=130",
+  "out=c-v4"
+ ]
+}
