@@ -1,0 +1,21 @@
+{
+ "id": "1798028031",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "n1",
+  "hat:beanie,hat:bobble,hat:headwrap",
+  "near=head",
+  "sun=cam",
+  "who=woman@0/90/180,heavy@150,child@-45,old@-90",
+  "C:/Program Files/Git/",
+  "n2",
+  "hat:hijab,hat:hood",
+  "near=head",
+  "zoom=1.3",
+  "lift=-.32",
+  "with=top:shirt",
+  "sun=cam",
+  "who=woman@0/90/180,heavy@150,child@-45,old@-110"
+ ]
+}
