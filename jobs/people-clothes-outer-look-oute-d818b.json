@@ -1,0 +1,15 @@
+{
+ "id": "1798035528",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-z2",
+  "neck:scarf,neck:knitscarf,neck:neckerchief,neck:shawl,neck:scarf+jacket:coat,neck:shawl+jacket:coat",
+  "near=torso",
+  "px=.5",
+  "q=2",
+  "who=woman,heavy",
+  "turn=25,185",
+  "spp=8"
+ ]
+}
