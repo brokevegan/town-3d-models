@@ -1,0 +1,17 @@
+people ready 12.1
+00:34.568  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-c8.jpg'
+picture moves-c8.jpg 1530 2009
+time 31.8
+00:46.525  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-c9.jpg'
+picture moves-c9.jpg 1760 1040
+time 43.8
+00:51.018  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-c10.jpg'
+picture moves-c10.jpg 1140 721
+time 48.2
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_moves.py", line 462, in <module>
+    opt, names = ob_(j), j[1].split(","); names = [n for n in me.CLIPS if OWNER["clip:" + n] == "clips_moves"] if names == ["all"] else names
+                                                                          ~~~~~^^^^^^^^^^^^^
+KeyError: 'clip:hands'
+time 48.2
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
