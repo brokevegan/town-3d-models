@@ -543,7 +543,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
     todo, arm_g = getattr(m, "todo", []), getattr(m, "arm_g", None); m.orient(); m = cap(m, ((9999, 600, 310, 192), (9999, 760, 350, 198))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); (weld(m, B, (0, .070, .060, .060)[q]) if q and not arm_g else None); m.orient()
-    if q in (1, 2) and not sk and not getattr(m, "tucked", False): behind_(m, B, getattr(m, "behind", (0, .012, .036))[q])
+    if q in (1, 2) and not sk and not getattr(m, "tucked", False): behind_(m, B, (0, .012, .036)[q])
     if q: room(m, .012, .022, 3); follow(m)
     if any(a[2][:3] == "arm" and a[0] != "skin" for a in m.a): settle(m, B)
     if q == 1 and arm_g: under_arm(m, B, arm_g)
@@ -895,7 +895,8 @@ def shirt_open(B, q):
 @part("top:mandarin")
 def mandarin(B, q):
     """A long, straight shirt with a small standing collar: slits at the sides, wide sleeve ends, a narrow row of buttons."""
-    m = shell(B, q, hem=2.80, sl=1.86, body=((2.80, .122), (3.2, .100), (3.45, .070), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .012), (.5, .028), (1.1, .040), (1.86, .066)), drape=.8); m.behind = (0, .030, .056)
+    m = shell(B, q, hem=3.34 if q in (1, 2) else 2.80, sl=1.86, body=((2.80, .122), (3.2, .100), (3.45, .070), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .012), (.5, .028), (1.1, .040), (1.86, .066)), drape=.8)
+    if q in (1, 2): extend(m, B, q, rims(m)["hem"], [(3.06, .112, .000, .026), (2.80, .112, .004, .030)])      # with rows of their own the few points follow the thighs when somebody sits down
     if q < 2: cut(m, slit(3.10, 2.80, .06))
     if q == 0: crumple(m, [(1.08, .20, .015, 5.5)], 2.6); wave(m, 2.85, .010, 4); rim(m, .015, keep=lambda p: dn(p[1]) > 4.6)
     else: lips(m, B, q)
