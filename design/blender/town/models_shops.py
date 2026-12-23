@@ -395,8 +395,8 @@ def gasthaus(k):
     x0, x1, z0, z1 = X - bw / 2 - J, X + bw / 2, Z - bd / 2, f + J; UX, UZ, uw, ud = (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0; wy, wh = H + .27, .34; b = beams(k, wood)
     k.box(uw, .012, ud, OLDWOOD, UX, H - .004, UZ, b=0, surf="planks", hide="+y", keep=True)
     if not k.far:
-        for i in range(11): k.box(.044, .046, .085, wood, x0 + .06 + (uw - .12) * i / 10, H - .046, f + .012, b=0 if k.lod else .006, surf="timber", hide="-z+y", keep=True)
-        for i in range(8): k.box(.085, .046, .044, wood, X - bw / 2 - .012, H - .046, z0 + .08 + (ud - .16) * i / 7, b=0 if k.lod else .006, surf="timber", hide="+x+y", keep=True)
+        for i in range(11): k.box(.044, .046, .085, wood, x0 + .06 + (uw - .12) * i / 10, H - .046, f + .012, b=0, surf="timber", hide="-z+y", keep=True)
+        for i in range(8): k.box(.085, .046, .044, wood, X - bw / 2 - .012, H - .046, z0 + .08 + (ud - .16) * i / 7, b=0, surf="timber", hide="+x+y", keep=True)
     wins = (-.53, .01, .54); bx = dict(box="red", bars=(2, 2), frame="#E9E3D4", sill=None)
     with side(k, "f", UX, UZ, uw, ud):
         k.wall(-uw / 2, uw / 2, H, T1, fill, [k.win(x, wy, .26, wh, (4, 6, 3)[i], **bx) for i, x in enumerate(wins)], ground=False, corners=0); L, Rr = -uw / 2, uw / 2
@@ -427,16 +427,16 @@ def gasthaus(k):
     # the cellar wing: field stones, a round gate, a low roof
     with side(k, "f", WX, WZ, ww, wd):
         k.wall(-ww / 2, ww / 2, 0, WH, "#FFFFFF", [k.door(.01, .030, .44, .74, "#6B4B34", arch=.20, trim=sand, frame="#4A3A2C", step=1, lamp=False, glass=False, name=None, kind="board", surf="timber")], surf="stonewall", ground=False)
-        k.near and [k.plaque(.01 - .160 + .064 * i, .300, .060, .505, .0075, ("#6B4B34", "#745238", "#64452F")[i * 2 % 3], b=.003, surf="timber", z=-.0535, vert=True, wob=0, caps="flat") for i in range(6)]   # its boards
+        k.near and [k.plaque(.01 - .160 + .064 * i, .300, .060, .505, .0075, ("#6B4B34", "#745238", "#64452F")[i * 2 % 3], b=0, surf="timber", z=-.0535, vert=True, wob=0, caps="flat") for i in range(6)]   # its boards
     with side(k, "r", WX, WZ, ww, wd), plain(k): k.wall(-wd / 2, wd / 2, 0, WH, "#FFFFFF", [k.win(0, .50, .22, .22, 6, trim=sand, bars=(3, 1))], surf="stonewall", gable=(0, WH + .60, wd / 2), ground=False); b(-wd / 2 + .06, WH + .02, wd / 2 - .06, WH + .02, .05) if not k.far else None
     with side(k, "b", WX, WZ, ww, wd), plain(k): k.wall(-ww / 2, ww / 2, 0, WH, "#FFFFFF", [k.win(0, .50, .22, .22, 6, trim=sand, bars=(3, 1))], surf="stonewall", ground=False)
     with plainback(k): k.gable(ww, wd, WH, .60, "roof", x=WX, z=WZ, barge=wood, over=.11, ends=.10, rafters=None, sag=.02, pipes=[(ww / 2 - .03, -WH + .02)])
     # yard
     barrel(k, .60, .016, .30, .070, .19); barrel(k, 1.09, .016, .30, .078, .20, .4)
-    beerset(k, -.90, .665, mugs=3, cloth="#A8453C"); yardtree(k, 1.20, .60, 2.45, .58, .058, .58, 7, 80, seed=6)
+    beerset(k, -.90, .665, mugs=3, cloth="#A8453C"); yardtree(k, 1.20, .60, 2.45, .58, .058, .58, 7, 70, seed=6)
     ballplant(k, -.30, f + .12, 1.0); ballplant(k, .29, f + .12, .95); aboard(k, -.36, .86, .25, "menu2", wood)
     k.anchor("queue", 0, 0, f + .52, PI); k.anchor("work", .30, 0, f + .22); k.anchor("shelf", -.90, .30, .665)
-    k.seam(bw + .04, bd + .04, X, Z, gap=.14, skip=[(-.26, .26, f - .1, f + .3)]); k.seam(ww + .04, wd + .04, WX, WZ, gap=.14, skip=[(.55, 1.1, .0, .3)]); k.tufts([(-1.45, .90), (-1.44, -.40), (1.30, .74), (1.12, .74), (1.42, -.9), (-.40, .95), (.50, .96), (1.45, .95), (-1.44, .35)])
+    k.seam(bw + .04, bd + .04, X, Z, gap=.14, skip=[(-.26, .26, f - .1, f + .3)]); k.seam(ww + .04, wd + .04, WX, WZ, gap=.20, skip=[(.55, 1.1, .0, .3)]); k.tufts([(-1.45, .90), (-1.44, -.40), (1.30, .74), (1.12, .74), (1.42, -.9), (-.40, .95), (.50, .96), (1.45, .95), (-1.44, .35)])
     with side(k, "l", UX, UZ, uw, ud):
         def mug(k): k.lathe([(.034, -.052), (.036, -.048), (.036, .016)], "#D09A34", 10, sz=.30); k.lathe([(.040, .010), (.043, .024), (.036, .036), (.018, .044), (0, .046)], "#F4EBD6", 10, sz=.36, cap=False); k.tube([(.034, .004, .004), (.062, .000, .004), (.062, -.034, .004), (.034, -.040, .004)], .0055, "#D09A34", 5)
     with side(k, "l", X, Z, bw, bd): bsign(k, "schild", bd / 2 - .10, 1.03, mug, .20, .20, "gasthaus", "#3E5F4C")
