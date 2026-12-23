@@ -1,0 +1,14 @@
+{
+ "id": "1798016219",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "e3",
+  "tunic,wrap,sundress",
+  "who=woman,heavy",
+  "turn=20,75,160",
+  "near=body",
+  "zoom=.62",
+  "lift=.05",
+  "size=1.3"
+ ]
+}
