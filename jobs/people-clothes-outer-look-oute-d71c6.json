@@ -1,0 +1,16 @@
+{
+ "id": "1798019522",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-k3",
+  "jacket:blazer,jacket:coat",
+  "near=bust",
+  "px=1",
+  "zoom=.6",
+  "q=1",
+  "who=heavy,woman",
+  "turn=30,60",
+  "spp=10"
+ ]
+}
