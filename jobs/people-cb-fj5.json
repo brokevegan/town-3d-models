@@ -1,0 +1,16 @@
+{
+ "id": "1798054532",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "fb5",
+  "overalls+top:hoodie,overalls+top:cable,overalls+top:polo,overalls+jacket:cardigan,overalls+jacket:denim,pinafore+top:hoodie,pinafore+top:turtle,pinafore+top:blouse,pinafore+jacket:denim,pinafore+jacket:blazer",
+  "who=woman,heavy,child",
+  "turn=20,180,270",
+  "near=body",
+  "q=0",
+  "size=.8",
+  "with=top:tee+shoes:sneakers",
+  "spp=8"
+ ]
+}
