@@ -1,0 +1,54 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:338: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*lin("#a9bccb"), 1); bg.inputs[1].default_value = .85; sun = bpy.data.lights.new("s", "SUN"); sun.energy = 3.2; sun.angle = .06; so = bpy.data.objects.new("s", sun); so.rotation_euler = (math.radians(50), 0, math.radians(38)); bpy.context.collection.objects.link(so); cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); bpy.context.collection.objects.link(co); sc.camera = co
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py:342: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; bs.inputs["Roughness"].default_value = k[1]; bs.inputs["Metallic"].default_value = k[2]; bs.inputs["Specular IOR Level"].default_value = .15 if k[0] else .5
+00:20.245  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:20.401  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:20.518  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:21.274  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:21.424  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:21.565  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:22.256  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:22.397  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:22.534  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+body 14.6
+style:curly level 1: 1204 triangles, 845 points, 17.0 kB
+style:curly level 2: 338 triangles, 196 points, 4.5 kB
+style:curly level 3: 98 triangles, 64 points, 1.4 kB
+00:23.771  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:23.927  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:24.069  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:24.814  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:24.958  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:25.113  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:25.790  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:25.929  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+00:26.081  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_c.png'
+style:puffs level 1: 712 triangles, 723 points, 14.2 kB
+style:puffs level 2: 312 triangles, 233 points, 4.7 kB
+style:puffs level 3: 136 triangles, 99 points, 2.1 kB
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 381, in <module>
+    if a[0] == "look": look(B, rest[0], [x if ":" in x else "style:" + x for x in rest[1].split(",")], opt)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 366, in look
+    skin, hc, face = LOOKS[w]; hc = "#" + opt["hair"] if "hair" in opt else hc; mix = WHO[w]; cols = {**PAL, "skin": skin, "hair": hc}; ps = row.split("+") + ["top:shirt"]; noears = any(part_(n, q)[1].get("meta", {}).get("noears") for n in ps); hide = {z for n in ps for z in part_(n, q)[1].get("meta", {}).get("hide", ())}; b = B.as_mesh([z for z in ZONES if z not in hide]); zn = [z for z in B.zone if z not in hide]; rg = [r for r, z in zip(B.reg, B.zone) if z not in hide]
+                                                                                                                                                                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 366, in <genexpr>
+    skin, hc, face = LOOKS[w]; hc = "#" + opt["hair"] if "hair" in opt else hc; mix = WHO[w]; cols = {**PAL, "skin": skin, "hair": hc}; ps = row.split("+") + ["top:shirt"]; noears = any(part_(n, q)[1].get("meta", {}).get("noears") for n in ps); hide = {z for n in ps for z in part_(n, q)[1].get("meta", {}).get("hide", ())}; b = B.as_mesh([z for z in ZONES if z not in hide]); zn = [z for z in B.zone if z not in hide]; rg = [r for r, z in zip(B.reg, B.zone) if z not in hide]
+                                                                                                                                                                                          ~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 335, in part_
+    if (n, q) not in made: made[n, q] = ALL[n](B, q)
+                                        ~~~~~~^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 158, in go
+    H = Coils(B, q if q < 2 or far else 0); (fn if q < 2 or not far else far)(H, q, n); H.clear()
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_coils.py", line 271, in boxbraids
+    H.shell(ln, lambda t, ph: .020, n=(14, 8), kind="straight", tone=.66, slit=(.013, -.3), u=(.26, .74)); veil(H, lambda t: -.60 if abs(t) > 1.9 else -.38, .030, front=SIDES, close=.55, tone=.60)
+                                                                                                                                                                         ^^^^^
+NameError: name 'SIDES' is not defined
+
+Error: script failed, file: 'design/blender/people/hair_coils.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
