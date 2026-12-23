@@ -213,10 +213,11 @@ def index():
     j = dict(surfaces=[dict(n=n, size=L["size"], hi=L.get("hi", 512), **({"tint": means.get(n, [.5, .5, .5])} if L.get("tint") else {}), **({k: 1 for k in ("drawn", "half") if L.get(k)})) for n, L in LAYERS.items()], models=head); t = json.dumps(j, separators=(",", ":"), ensure_ascii=False); open(os.path.join(OUT, "index.json"), "w", encoding="utf-8").write(t)
     size = lambda *e: sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.endswith(e)); n = size(".near.bin"); print(f"index: {len(head)} models, {len(t) // 1024} KB; middle and far {(size('.bin') - n) // 1024} KB, near {n // 1024} KB")
 
-def build(a):
-    global POS; POS = 7000; t0 = time.time(); H = dict(w=a["w"], d=a["d"], parts=[], nodes=[], pal=[], tris=[]); names = []; blobs = {}; 
+def build(a, steps=7000):
+    global POS; POS = steps; t0 = time.time(); H = dict(w=a["w"], d=a["d"], parts=[], nodes=[], pal=[], tris=[]); names = []; blobs = {}; 
     if a["colors"]: H["colors"] = a["colors"]
     if a["kind"] != "building": H["kind"] = a["kind"]
+    if steps != 7000: H["q"] = steps
     for lod in (0, 1, 2):
         k = kit.Kit(lod, a["seed"]); a["fn"](k); parts, pal = bake(k, a, lod); far = max(abs(c) for p in parts.values() for v in p["V"] for c in v[0])
         if lod and far > 32700: print("!!", a["id"], "level of detail", lod, "is much larger than the near shape")
@@ -230,7 +231,9 @@ def build(a):
             H["parts"].append([names.index(node), kind, lod, len(p["V"]), len(p["I"])]); blob += pack(p)
         blobs[lod] = blob
     top = max(n["lv"][0] for n in H["nodes"]); H["tris"] = [[sum(p[4] for p in H["parts"] if p[2] == lod and H["nodes"][p[0]]["lv"][0] <= L <= H["nodes"][p[0]]["lv"][1]) // 3 for lod in (0, 1, 2)] for L in range(1, 1 + top)]
-    z = [gzip.compress(b, 9, mtime=0) for b in (blobs[1] + blobs[2], blobs[0])]; open(os.path.join(OUT, a["id"] + ".bin"), "wb").write(z[0]); open(os.path.join(OUT, a["id"] + ".near.bin"), "wb").write(z[1]); H["kb"] = [round(len(b) / 1024) for b in z]
+    z = [gzip.compress(b, 9, mtime=0) for b in (blobs[1] + blobs[2], blobs[0])]
+    if len(z[1]) > 180 * 1024 and POS == 7000: print(f"  near {len(z[1]) // 1024} KB: once more with 4000 steps per unit (.65 mm instead of .37)", flush=True); return build(a, 4000)
+    open(os.path.join(OUT, a["id"] + ".bin"), "wb").write(z[0]); open(os.path.join(OUT, a["id"] + ".near.bin"), "wb").write(z[1]); H["kb"] = [round(len(b) / 1024) for b in z]
     json.dump(H, open(os.path.join(HEADS, a["id"] + ".json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False); print(f"  {a['id']:16s} triangles near/middle/far {H['tris']}  near {H['kb'][1]} KB, rest {H['kb'][0]} KB, height {H['h']}, {time.time() - t0:.0f} s", flush=True)
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
