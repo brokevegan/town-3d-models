@@ -156,8 +156,8 @@ def under(B, q, m, gap=.014, free=False):
     for i, d, o, room, a, y in K:
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o
         if top > room:      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
-            r = room if free and (q == 3 or dn(m.v[i][1]) < .92) else max(room, .009); x = o * r / top if r >= .009 else o - top + r
-            if r is not room: x = min(o, max(min(o, .007), x))
+            deep = free and (q == 3 or dn(m.v[i][1]) < .92); r = room if deep else max(room, .009); x = o * r / top if r >= .009 else o - top + r
+            if not deep: x = min(o, max(min(o, .007), x))
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
