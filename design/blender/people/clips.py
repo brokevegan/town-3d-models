@@ -15,7 +15,7 @@ def feet(l=(0, 0, 0), r=(0, 0, 0), yl=.16, yr=.16): return dict(footL=dict(at=l,
 def idle(t):
     """Example of a quiet clip: weight on one leg and slowly over to the other; hips lead, chest, arms and head follow later."""
     br = S1(t, 2); sh = S1(t, 1); lag = S1(t, 1, -.08); lg2 = S1(t, 1, -.14); lb = S1(t, 2, -.07)
-    return dict(hips=(.045 + .055 * sh, -.050 + .008 * br, .01), hipsR=(.01, .05 + .03 * sh, .035 + .025 * sh), spine=(.03 - .010 * br, -.03 - .02 * sh, -.030 - .018 * sh), chest=(-.05 - .020 * br, -.02 - .02 * lag, -.018 - .020 * lag),
+    return dict(hips=(.045 + .055 * sh, -.050 + .008 * br, .01), hipsR=(-.075, .05 + .03 * sh, .035 + .025 * sh), spine=(.075 - .010 * br, -.03 - .02 * sh, -.030 - .018 * sh), chest=(-.015 - .020 * br, -.02 - .02 * lag, -.018 - .020 * lag),
                 neck=(.08, .02 * lg2, .010 * lag), head=(-.05 + .012 * lb, .05 + .07 * lg2, .015 - .016 * lg2), tail=(.02 * lb, 0, .03 * lag),
                 armL=hang(-.03 + .03 * lg2, .20 - .012 * lb, .34 + .04 * lb, inw=.32, clav=(.018 * br, 0)), armR=hang(.02 - .025 * lg2, .19 - .012 * lb, .40 + .04 * lb, inw=.32, clav=(.018 * br, 0)), footL=dict(at=(.0, 0, -.05), yaw=.14), footR=dict(at=(.05, 0, .12), yaw=.30))
 

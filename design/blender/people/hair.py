@@ -31,7 +31,7 @@ class Hair:
     def under(s, line, lift=.014, kind="straight", tone=.62):
         """The opaque under-layer. Its edge ends in painted tips."""
         n, rows = [(44, 7), (28, 5), (20, 4), (10, 3)][s.q]; B = s.B; G = []; T = [2 * pi * i / n for i in range(n)] if s.q else [x for a, b, k in ((0, .84, 6), (.84, 1.30, 10), (1.30, 1.84, 5), (1.84, 2.14, 4), (2.14, pi, 7)) for x in np.linspace(a, b, k, endpoint=False)]; T = T if s.q else T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .28), lerp(u0, u1, .72)
-        for k in range(rows + 1): G.append([s._v(B.at_ph(t, max(.03, B.ph_of(t, line(t)) * (k / rows) ** .85), lift if k < rows else .004), B, t) for t in T])
+        for k in range(rows + 1): G.append([s._v(B.at_ph(t, max(.03, B.ph_of(t, line(t)) * (k / rows) ** .85), (lift * lerp(1, .45, gauss(abs(wrap(t)) - 1.08, .16) * smooth(.45, .8, k / rows))) if k < rows else .004), B, t) for t in T])
         top = s._v(B.at_ph(0, 0.0) + V3(0, lift * 1.1, 0), B, 0)
         for i in range(n): u = (a, b) if i % 2 else (b, a); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .06), (u[1], .06)])
         for k in range(rows):

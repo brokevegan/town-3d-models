@@ -39,7 +39,7 @@ def shirt(B, q):
     """Example garment: a button-up shirt with collar, placket, cuffs, a pocket and a curved hem."""
     T = [3.04, 3.14, 3.28, 3.45, 3.64, 3.86, 4.08, 4.30, 4.52, 4.72] if q < 2 else [3.06, 3.36, 3.70, 4.08, 4.30, 4.52, 4.72] if q < 3 else [3.08, 3.62, 4.30, 4.52, 4.72]
     A = [.05, .20, .42, .66, .86, 1.02, 1.12, 1.24, 1.44, 1.66, 1.84, 1.93] if q < 2 else [.05, .5, 1.02, 1.3, 1.9] if q < 3 else [.05, 1.0, 1.9]
-    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: .055 if y < 3.7 else lerp(.055, .034, smooth(3.7, 4.6, y)), aoff=lambda d: .046 if d < 1.86 else .030, neckoff=lambda y: .024, slot="top", drape=.5)
+    m = cage(B, torso=T, neck=[4.85, (-.03, .024), (.02, .020)] if q < 3 else [(-.01, .03)], arms=A, off=lambda y: lerp(.080, .055, smooth(3.05, 3.45, y)) if y < 3.7 else lerp(.055, .034, smooth(3.7, 4.6, y)), aoff=lambda d: .046 if d < 1.86 else .030, neckoff=lambda y: .024, slot="top", drape=.5)
     m.map(lambda p: V3(p[0], p[1] - .10 * smooth(.42, .05, abs(p[0])) * smooth(3.22, 3.04, dn(p[1])), p[2]) if dn(p[1]) < 3.22 and abs(p[0]) < .8 else p)     # the hem hangs lower in front and behind
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .018 if q < 2 else .026)
