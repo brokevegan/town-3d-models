@@ -1,0 +1,30 @@
+  shell-garten       11503 triangles, 15494 points, 3 parts, 252 colours, 85 KB, box [[-1.475, -0.105, -1.085], [1.275, 1.498, 1.049]], 0 + 1 s
+  gartenbank         4126 triangles, 3301 points, 1 parts, 15 colours, 17 KB, box [[-0.69, -0.001, -1.026], [-0.15, 0.473, -0.675]], 0 + 0 s
+  gartentisch        7156 triangles, 6372 points, 3 parts, 37 colours, 31 KB, box [[0.06, -0.006, -0.84], [1.14, 0.622, -0.4]], 0 + 1 s
+  grill              5280 triangles, 5585 points, 2 parts, 21 colours, 35 KB, box [[0.683, -0.001, -0.518], [1.154, 0.643, -0.056]], 0 + 0 s
+  trampolin          4926 triangles, 3965 points, 1 parts, 12 colours, 23 KB, box [[-0.375, -0.006, 0.005], [0.512, 0.392, 0.758]], 0 + 0 s
+  haengematte        3504 triangles, 3036 points, 4 parts, 42 colours, 22 KB, box [[-1.136, -0.025, -0.859], [-0.728, 1.295, 0.437]], 0 + 0 s
+  schaukel           2042 triangles, 2048 points, 2 parts, 75 colours, 15 KB, box [[-1.166, -0.023, -0.196], [-0.32, 1.36, 0.624]], 0 + 0 s
+  vogelhaus          1970 triangles, 2367 points, 2 parts, 36 colours, 12 KB, box [[-0.88, 0.0, -0.767], [-0.694, 0.734, -0.593]], 0 + 0 s
+  blumenbeet         2312 triangles, 3431 points, 3 parts, 9 colours, 28 KB, box [[-1.18, -0.018, 0.453], [-0.898, 0.519, 0.986]], 0 + 0 s
+  gemuesebeet        3427 triangles, 3347 points, 3 parts, 28 colours, 17 KB, box [[0.599, 0.0, 0.3], [1.125, 0.576, 0.86]], 0 + 0 s
+  planschbecken      5575 triangles, 3728 points, 2 parts, 21 colours, 17 KB, box [[-0.334, -0.0, 0.046], [0.374, 0.28, 0.713]], 0 + 0 s
+  traktor            13545 triangles, 14368 points, 2 parts, 51 colours, 73 KB, box [[-0.4, -0.017, -1.352], [0.4, 0.835, 1.206]], 0 + 1 s
+!! traktor: a piece should have 1,500 to 9,000 triangles
+  giesskanne         2644 triangles, 2147 points, 1 parts, 10 colours, 12 KB, box [[-0.089, 0.0, -0.065], [0.215, 0.232, 0.132]], 0 + 0 s
+  vogelscheuche      5999 triangles, 5994 points, 3 parts, 76 colours, 40 KB, box [[-0.407, -0.016, -0.154], [0.403, 0.89, 0.14]], 0 + 1 s
+  lieferrad          6870 triangles, 6620 points, 3 parts, 33 colours, 33 KB, box [[-0.177, 0.0, -0.498], [0.141, 0.661, 0.56]], 0 + 1 s
+  handwagen          6578 triangles, 7186 points, 2 parts, 65 colours, 34 KB, box [[-0.189, -0.002, -0.352], [0.195, 0.414, 0.555]], 0 + 1 s
+  lieferwagen        11112 triangles, 10586 points, 2 parts, 84 colours, 50 KB, box [[-0.502, 0.004, -0.973], [0.502, 1.245, 0.981]], 0 + 1 s
+!! lieferwagen: a piece should have 1,500 to 9,000 triangles
+  herd               5692 triangles, 5333 points, 3 parts, 18 colours, 24 KB, box [[-0.67, 0.0, -0.996], [-0.194, 0.67, -0.553]], 0 + 0 s
+  spuele             5350 triangles, 5073 points, 1 parts, 17 colours, 24 KB, box [[-0.12, 0.068, -0.99], [0.32, 0.71, -0.558]], 0 + 0 s
+  kaffeemaschine     3638 triangles, 3335 points, 1 parts, 12 colours, 18 KB, box [[0.659, 0.48, -0.93], [0.995, 0.809, -0.692]], 0 + 0 s
+  esstisch           8122 triangles, 7055 points, 3 parts, 27 colours, 38 KB, box [[-0.497, -0.002, 0.048], [0.997, 0.666, 0.672]], 0 + 1 s
+  obstschale         5364 triangles, 4152 points, 2 parts, 16 colours, 20 KB, box [[0.12, 0.484, 0.23], [0.39, 0.628, 0.49]], 0 + 0 s
+  waschbecken        6083 triangles, 5439 points, 1 parts, 48 colours, 30 KB, box [[-1.2, 0.0, -0.545], [-0.861, 1.057, -0.055]], 0 + 0 s
+  waschmaschine      6616 triangles, 5510 points, 3 parts, 29 colours, 39 KB, box [[-1.16, 0.0, -0.995], [-0.443, 0.662, -0.547]], 0 + 1 s
+  badeente           3696 triangles, 2720 points, 1 parts, 8 colours, 17 KB, box [[0.447, 0.297, -0.812], [0.775, 0.426, -0.645]], 0 + 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
