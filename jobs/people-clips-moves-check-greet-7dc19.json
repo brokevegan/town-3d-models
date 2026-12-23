@@ -1,0 +1,8 @@
+{
+ "id": "1798044273",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "check",
+  "greet,wave,bigwave,bow,highfive,heart,cheer,thumbs,point,clap,laugh,sad,talk,talk2,listen,listen2"
+ ]
+}
