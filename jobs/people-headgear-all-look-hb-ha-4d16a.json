@@ -1,0 +1,15 @@
+{
+ "id": "1797998155",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "hB",
+  "hat:hijab,hat:hood",
+  "near=head",
+  "who=woman,heavy,old",
+  "turn=0,45,90,180",
+  "zoom=.85",
+  "lift=-.18",
+  "sun=cam"
+ ]
+}
