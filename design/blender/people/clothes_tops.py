@@ -280,7 +280,10 @@ def collar(m, B, q, gap=.09, stand=.118, fall=.114, tip=.125, at=.30, wide=.26, 
     Z = None
     for h, o, k in rows:
         P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - pt(a) * k + .034 * side(a) * k * s_, o + flare * k + spread * k * gauss(fr(a) - at, .5) - .020 * side(a) * (k > 0) * s_) for a in A]
-        if Z and k == 1 and q == 0 and o < .066: P = [p if np.linalg.norm(p - z) < .045 else z - unit(V3(z[0], 0, z[2] + .01)) * .016 + V3(0, .006, 0) for p, z in zip(P, Z)]      # below the foot of the neck the body's radius jumps out to the shoulder: the underside stays right behind the leaf
+        if Z and k == 1 and q == 0:      # just below the foot of the neck the body's radius jumps out to the shoulder: beside the neck the leaf and its underside stay close to the row above
+            for i, (p, z, a) in enumerate(zip(P, Z, A)):
+                r, r0 = math.hypot(p[0], p[2] + .01), math.hypot(z[0], z[2] + .01); most = r0 + (.055 if o > .06 else -.012)
+                if .95 < fr(a) < 2.3 and r > most: P[i] = V3(p[0] * most / r, p[1], (p[2] + .01) * most / r - .01)
         R.append(m.ring(P, wt(B, P))); Z = P
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot=slot, reg="collar")
     return R
