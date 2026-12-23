@@ -60,7 +60,7 @@ def room(W, H, wall="#CDB88F", floor="#7A5B40", deep=1.5, low=-.45, high=.30, wi
     OPEN[0] = W; x = W * wide / 2; y0, y1 = low, H + high; z = -deep
     for vs, c in (([(-x, y0, .02), (x, y0, .02), (x, y0, z), (-x, y0, z)], floor), ([(-x, y0, z), (x, y0, z), (x, y1, z), (-x, y1, z)], back or wall), ([(-x, y0, .02), (-x, y0, z), (-x, y1, z), (-x, y1, .02)], wall), ([(x, y0, z), (x, y0, .02), (x, y1, .02), (x, y1, z)], wall), ([(-x, y1, z), (x, y1, z), (x, y1, .02), (-x, y1, .02)], "#D8D0BF")): obj(mesh(vs, [(0, 1, 2, 3)]), c, rough=.9)["shape"] = 1
     if dado: box(0, y0, z + .01, 2 * x, dado[0], .02, dado[1], .004)
-    if sill: box(0, -.045, -.10, 2 * x, .04, .22, "#CFC6B2", .006)["shape"] = 1
+    if sill: box(0, -.045, -.10, 2 * x, .04, .22, "#CFC6B2", .006)["shape"] = 1; box(0, y0, -.10, 2 * x, -.045 - y0, .19, wall, .004)["shape"] = 1   # and the wall below it, or you look under the sill from above
     lamp(0, y1 - .04, -deep * .55, power, W * .5)
 def book(x, y, z, h, w, c, lean=0): box(x, y, z, w, h, .15 + R.random() * .03, c, .004, rz=lean, rough=.65)
 BOOKS = ["#7A2E2A", "#2F4A5E", "#8A6A32", "#3F5A3E", "#5B3A55", "#B49A6A", "#A5502F", "#30363F", "#C7B58A", "#476B73"]
@@ -109,7 +109,7 @@ def win_7():
 SW = 1.5
 def tray(x, y, z, w, d, c="#8A6844"): box(x, y, z, w, .018, d, c, .004); box(x, y, z + d / 2, w, .035, .012, c, .003)
 def shop_brot():
-    card(-.01, .105, -.20); card(.105, .25, -.46)
+    card(-.01, .11, -.16); card(-.01, .25, -.41)
     room(SW, H, "#C2A06E", power=26, deep=1.3, low=-.2, sill=False); C = ("#9A5F2C", "#B27A3E", "#83502A", "#C08F52")
     shelf(2.1, [.33, .66, .95], -1.12, .26, "#7A5636", h=1.3); box(0, -.2, -.34, 2.1, .20, .46, "#7A5636")
     for y in (.33, .66): [bread(-.89 + i * .178, y, -1.08, .165, .056, C[(i * 7 + int(y * 9)) % 4], R.uniform(-.2, .2)) for i in range(11)]
@@ -205,7 +205,7 @@ def main():
         for n, (x, y, w, h) in layout.W.items():
             q = os.path.join(DIR, n.replace(":", "_"))
             if not n.startswith(pre) or not os.path.exists(q + "-d.png"): continue
-            p = np.clip(load(q + ".png")[..., :3], 0, None) ** (1 / 2.2); p = p * .42 / max(.02, p.mean());   # 16-bit pictures load as linear light
+            p = np.clip(load(q + ".png")[..., :3], 0, None) ** .64; p = p * .40 / max(.02, p.mean());   # 16-bit pictures load as linear light; a little more contrast than exact, because glass takes some away
             img[y:y + h, x:x + w] = p / (1 + p ** 4) ** .25; d = load(q + "-d.png")[..., 0]; dep[y:y + h, x:x + w] = shell(d)[..., None]   # all rooms equally bright
         save(os.path.join(OUT, f + ".webp"), img, quality=80); save(os.path.join(OUT, f + "-d.webp"), down2(dep), quality=93)
 if __name__ == "__main__":

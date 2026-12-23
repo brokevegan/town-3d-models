@@ -153,8 +153,8 @@ def cc0():
     for k in range(2): b0 = N.balls[k][0]; F += [tuple(i - b0 + n + k * m for i in f) for f, s_ in N.faces if s_ == "eye" and b0 <= f[0] < b0 + m]
     m1 = len(F); F += [tuple(at[i] + n + 2 * m for i in f) for f in D["groups"]["body"] if all(i in at for i in f)]; slot += ["eye"] * (2 * m) + ["skin"] * len(ear); Wt = np.vstack([W_, np.tile(W(head=1), (2 * m, 1)), W_[ear]])
     reg = [region(int(np.argmax(Wt[list(f)].sum(axis=0)))) if k < m0 else "head" if k < m1 else "ear" for k, f in enumerate(F)]; P, _ = mh.people()["mean"]; b = Body(pts(P), F, Wt, reg, slot, first=[int(src[i]) for i in N.rim])
-    X = N.X0; br = min((i for i in N.nb if abs(X[i, 0]) < .003 and X[i, 2] > .2), key=lambda i: abs(X[i, 1] - (N.eye_c[0][1] + .012))); b.bridge = br; top = max((i for i in N.ears if X[i, 0] > 0 and any(j not in N.ears for j in N.nb[i])), key=lambda i: X[i, 1])
-    b.mark = {"eyeL": head_at(X[N.balls[0][0]]), "bridge": head_at(X[br]), "earL": head_at(X[top]), "chin": P[mh.head_marks()["chin"]], "crown": b.SC + V3(0, b.radius(0, 0), 0)}
+    X = N.X0; br = min((i for i in N.nb if abs(X[i, 0]) < .003 and X[i, 2] > .2), key=lambda i: abs(X[i, 1] - (N.eye_c[0][1] + .012))); b.bridge = br; E = X[[i for i in N.ears if X[i, 0] > 0 and np.linalg.norm(N.flat_ears()[i]) > .012]]; hi = E[:, 1].max(); E = E[E[:, 1] > hi - .05]; root = V3(E[:, 0].min(), hi - .028, E[:, 2].mean())
+    b.mark = {"eyeL": head_at(X[N.balls[0][0]]), "bridge": head_at(X[br]), "earL": head_at(root), "chin": P[mh.head_marks()["chin"]], "crown": b.SC + V3(0, b.radius(0, 0), 0)}
     for k in SHAPES: Q, J2 = mh.people()[k]; b.add_shape(k, pts(Q), J2, N.person(k)[0])
     for k, t in head.FACE_SHAPES.items(): d = mh.delta(t) * mh.BU * mh.HU; hw = np.clip((D["W"][:, BI["head"]] + D["W"][:, BI["tail"]]) * 4, 0, 1); d = d * hw[:, None]; b.heads[k] = np.vstack([d[:n], np.zeros((2 * m, 3)), d[ear]])[b.cp]
     return b

@@ -44,8 +44,12 @@ def shirt(B, q):
     if q == 0: m = m.subdiv(); m.even_weights(1)
     B.lift(m, .018 if q < 2 else .026)
     if q < 2: m.hem(.016, .06, keep=lambda p: dn(p[1]) > 4.8)
-    opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "collar"], covers=["waist"]))
-    if q > 1: return m, opt
+    opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"] + ["collar"] * (q < 2), covers=["waist"]))
+    if q > 1:      # from afar: a closed collar in one piece
+        k = 10 if q == 2 else 6; R = []
+        for h, off in ((.0, .020), (.105, .030), (.110, .046), (.0, .070)): P = [B.neck(a, h - .10 * gauss(min(a, pi2 - a), .35) * (off > .06), off) for a in (pi2 * i / k for i in range(k))]; R.append(m.ring(P, wt(B, P)))
+        for a, b in zip(R[1:] if q == 3 else R, R[2:] if q == 3 else R[1:]): m.bridge(a, b, slot="top", reg="collar")
+        return m, opt
     # collar: a stand round the neck and two leaves folded over it
     n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
     for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
@@ -111,7 +115,7 @@ def upper(m, n, rows, top, y0=.085, puff=1.0, inset=.010, slots=None, lip=.014):
 @part("shoes:sneakers")
 def sneakers(B, q):
     """Example shoe: a low lace-up trainer with a flat-sided rubber sole, a toe cap, a heel tab, a padded edge, a tongue and laces."""
-    m = Mesh(); n = [32, 20, 12, 8][q]; tp = table([(0, 0, .425, -.262), (.03, .050, .420, -.250), (.10, .098, .385, -.185), (.22, .112, .345, -.085), (.34, .098, .350, .010), (.44, .074, .352, .070), (.56, .062, .318, .145), (.70, .055, .275, .225), (.84, .038, .248, .278), (1, 0, .240, .292)]); top = lambda u: tuple(tp(u))
+    m = Mesh(); n = [28, 20, 12, 8][q]; tp = table([(0, 0, .425, -.262), (.03, .050, .420, -.250), (.10, .098, .385, -.185), (.22, .112, .345, -.085), (.34, .098, .350, .010), (.44, .074, .352, .070), (.56, .062, .318, .145), (.70, .055, .275, .225), (.84, .038, .248, .278), (1, 0, .240, .292)]); top = lambda u: tuple(tp(u))
     sole(m, n, [(.004, -.022), (.014, .004), (.014, .004), (.044, .008), (.044, .008), (.049, .002), (.054, .008), (.054, .008), (.094, .002), (.094, .002), (.098, -.012)] if q == 0 else [(.004, -.018), (.014, .004), (.014, .004), (.094, .004), (.094, .004), (.098, -.012)] if q == 1 else [(.004, 0), (.094, 0)])
     slots = lambda u, s: "shoes2" if (u > .86 and s < .50) or (u < .07 and s > .40) or (.36 < u < .90 and s > .80) else "shoes"
     C = upper(m, n, [0, .10, .24, .42, .60, .80, .80, .93, 1] if q == 0 else [0, .22, .50, .80, 1] if q == 1 else [0, .45, 1], top, slots=slots if q < 2 else None)

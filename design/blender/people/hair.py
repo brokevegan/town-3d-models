@@ -18,7 +18,7 @@ import sheets, sdf
 PARTS = {}; pi = math.pi
 def make(fn):
     def go(B, q):
-        H = Hair(B, q if q < 2 else 0); fn(H, H.q); return H.done() if q < 2 else H.far(q)
+        H = Hair(B, q if q < 2 else 0); fn(H, H.q); H.clear(); return H.done() if q < 2 else H.far(q)
     return go
 def style(*names):
     def deco(fn):
@@ -26,16 +26,16 @@ def style(*names):
         return fn
     return deco
 def wrap(t): return (t + pi) % (2 * pi) - pi
-def hairline(front=.825, temple=.72, burn=.40, ear=.66, back=.10):
+def hairline(front=.825, temple=.72, burn=.40, ear=.625, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
-    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.13, burn + .01), (1.18, lerp(burn, ear, .75)), (1.26, ear), (1.60, ear - .01), (1.85, ear - .09), (2.0, .44), (2.12, .33), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
+    f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.15, burn + .005), (1.18, burn + .04), (1.22, lerp(burn, ear, .75)), (1.27, ear), (1.60, ear), (1.78, ear - .05), (1.90, .50), (2.0, .39), (2.12, .29), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
 class Hair:
     def __init__(s, B, q, seed=1): s.B, s.q, s.m, s.uv, s.N, s.r, s.pts, s.meta = B, q, Mesh(), [], [], np.random.default_rng(seed), [], dict(card=1)
     def _strip(s, kind): k = [n for n in sheets.STRIPS if n.rstrip("0123456789") == kind]; return sheets.STRIPS[k[int(s.r.integers(len(k)))]]
     def under(s, line, lift=.014, kind="straight", tone=.62):
         """The opaque under-layer. Its edge ends in painted tips."""
         n, rows = [(44, 7), (28, 5), (20, 4), (10, 3)][s.q]; B = s.B; G = []; T = [2 * pi * i / n for i in range(n)] if s.q else [x for a, b, k in ((0, .84, 6), (.84, 1.30, 10), (1.30, 1.84, 5), (1.84, 2.14, 4), (2.14, pi, 7)) for x in np.linspace(a, b, k, endpoint=False)]; T = T if s.q else T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T); u0, u1 = sheets.STRIPS[kind + "0"]; a, b = lerp(u0, u1, .28), lerp(u0, u1, .72)
-        for k in range(rows + 1): G.append([s._v(B.at_ph(t, max(.03, B.ph_of(t, line(t)) * (k / rows) ** .85), (lift * lerp(1, .45, gauss(abs(wrap(t)) - 1.08, .16) * smooth(.45, .8, k / rows))) if k < rows else .004), B, t) for t in T])
+        for k in range(rows + 1): G.append([s._v(B.at_ph(t, max(.03, B.ph_of(t, line(t)) * (k / rows) ** .85), (lift * lerp(1, .70, gauss(abs(wrap(t)) - 1.08, .16) * smooth(.45, .8, k / rows))) if k < rows else .004), B, t) for t in T])
         top = s._v(B.at_ph(0, 0.0) + V3(0, lift * 1.1, 0), B, 0)
         for i in range(n): u = (a, b) if i % 2 else (b, a); s.m.face((top, G[0][i], G[0][(i + 1) % n]), slot="hair", tone=tone, reg="under"); s.uv.append([(u[0], .02), (u[0], .06), (u[1], .06)])
         for k in range(rows):
@@ -88,13 +88,25 @@ class Hair:
         for i in range(n): t = lerp(-a, a, (i + s.r.uniform(.1, .9)) / n); s.card(s.lay((t - .05 * np.sign(way(t)[0]), line(t) + s.r.uniform(.05, .10)), way(t), s.r.uniform(.07, .11), (.014, .006), 3), .040, "short", tone * s.r.uniform(.85, 1.1))
     def card(s, P, width, kind="straight", tone=1.0, reg="", bone=None, tip=1.0, face=None, fine=True):
         """Lays a card along points P. width: a number or a function of 0 root … 1 tip. face: direction its flat side looks (default: away from the head). fine=False: a lower layer that is hardly seen (a third of the triangles)."""
-        n = max(3, [min(len(P), 12) if fine else min(len(P), 6), 5, 4, 3][s.q]); Q = spline(P, n) if len(P) < 15 or s.q > 1 else spline(P[:11], (12 if fine else 6, 4)[s.q])[:-1] + spline(P[10:], (7 if fine else 5, 3)[s.q]); n = len(Q); B = s.B; s.pts += Q; w = F(width); a, b = s._strip(kind); fr = []; side0 = None
+        n = max(3, [min(len(P), 9) if fine else min(len(P), 5), 5, 4, 3][s.q]); Q = spline(P, n) if len(P) < 15 or s.q > 1 else spline(P[:11], (9 if fine else 5, 4)[s.q])[:-1] + spline(P[10:], (6 if fine else 4, 3)[s.q]); n = len(Q); B = s.B; s.pts += Q; w = F(width); a, b = s._strip(kind); fr = []; side0 = None
         for i, p in enumerate(Q):
             t = unit(Q[min(i + 1, n - 1)] - Q[max(i - 1, 0)]); c = B.SC + V3(0, min(0, p[1] - B.SC[1] + .25), 0); o = unit(p - c) if face is None else np.array(face, float); sd = np.cross(t, o); sd = unit(sd) if np.linalg.norm(sd) > .05 else side0; sd = -sd if side0 is not None and np.dot(sd, side0) < 0 else sd; side0 = sd; fr.append((unit(np.cross(sd, t)) if np.dot(np.cross(sd, t), o) > 0 else -unit(np.cross(sd, t)), sd))
         cols = [(-1, 0), (0, 1), (1, 0)] if s.q == 0 and fine else [(-1, 0), (1, 0)]; R = []
         for i, p in enumerate(Q): k = i / (n - 1); h = w(k); o, sd = fr[i]; R.append([s._v(p + sd * h * x / 2 + o * h * .16 * c, B, n=unit(o * 1.0 + sd * x * .55)) for x, c in cols]); [s.m.w.__setitem__(j, bone(p) if callable(bone) else W(**{bone: 1})) for j in R[-1] if bone]
         for i in range(n - 1):
             for j in range(len(cols) - 1): f = lambda jj: lerp(a, b, jj / (len(cols) - 1)); g = lambda ii: ii / (n - 1) * tip; s.m.face((R[i][j], R[i][j + 1], R[i + 1][j + 1], R[i + 1][j]), slot="hair", tone=tone * lerp(.74, 1.0, smooth(0, .35, (i + .5) / n)), reg=reg); s.uv.append([(f(j), g(i)), (f(j + 1), g(i)), (f(j + 1), g(i + 1)), (f(j), g(i + 1))])
+    def clear(s, least=.007):
+        """Nothing sinks into the skin: corners and the middles of all faces stay `least` off the head."""
+        head_ = lambda p: s.B.near(p, ("head", "neck"))
+        for i, p in enumerate(s.m.v):
+            q, n, d, _ = head_(p)
+            if d < least: s.m.v[i] = q + n * least
+        for _ in range(2):
+            for f, a in zip(s.m.f, s.m.a):
+                if a[2] != "under": continue
+                c = np.mean([s.m.v[i] for i in f], axis=0); q, n, d, _ = head_(c)
+                if d < least * .7:
+                    for i in f: s.m.v[i] = s.m.v[i] + n * (least - d) * .8
     def done(s): return s.m, dict(corner=s.uv, normals=s.N, asis=True, noao=True, meta=s.meta)
     def far(s, q):
         """Levels 2 and 3: one closed shape drawn over all cards of level 0. Columns run from the crown down to where the hair ends."""

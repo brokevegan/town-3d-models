@@ -51,12 +51,12 @@ def rim(P, r, m, slot="frame", seg=6):
     n = len(P); c = np.mean(P, axis=0); R = []
     for i in range(n): t = unit(P[(i + 1) % n] - P[i - 1]); o = unit(P[i] - c - t * np.dot(P[i] - c, t)); b = np.cross(t, o); R.append(m.ring([P[i] + (o * math.cos(a) + b * math.sin(a)) * r for a in [2 * pi * k / seg for k in range(seg)]], "head"))
     for i in range(n): m.bridge(R[i], R[(i + 1) % n], slot=slot, reg="glasses")
-def spectacles(B, q, shape, wire=.0085, lens=True):
-    """Glasses from the shape of one lens (function of an angle -> x, y in body units, x away from the nose)."""
+def spectacles(B, q, shape, wire=.0085, lens=None):
+    """Glasses from the shape of one lens (function of an angle -> x, y in body units, x away from the nose). lens: the slot of tinted lenses; clear ones are not drawn."""
     m = Mesh(); seg = [6, 4, 3, 3][q]; n = [26, 14, 8, 6][q]; e, br, ear = B.mark["eyeL"], B.mark["bridge"], B.mark["earL"]; z0 = br[2] + .012; cx, cy = e[0], e[1] - .012; bow = lambda x: -.30 * x * x  # the front follows the curve of the face
     L = [(lambda x, y: V3(cx + x, cy + y, z0 + bow(cx + x)))(*shape(2 * pi * i / n)) for i in range(n)]; rim(L, wire, m, seg=seg)
-    if lens: c = m.vert(np.mean(L, axis=0) + V3(0, 0, .008), "head"); r = m.ring(L, "head"); [m.face((r[i], r[(i + 1) % n], c), slot="glass", reg="glass") for i in range(n)]
-    out = max(L, key=lambda p: p[0] - abs(p[1] - cy - .03)); hinge = V3(out[0] + .010, out[1] + .012, out[2] - .010); side = V3(max(ear[0] + .010, hinge[0]), ear[1], ear[2]); P = spline([out, hinge, lerp(hinge, side, .5) + V3(.012, .006, 0), side, side + V3(-.016, -.060, -.075)], [12, 7, 4, 3][q]); tube(P, lambda t: (wire * .75, wire * 1.25), seg, m=m, w="head", slot="frame", reg="glasses", up=V3(0, 1, 0))
+    if lens: c = m.vert(np.mean(L, axis=0) + V3(0, 0, .008), "head"); r = m.ring(L, "head"); [m.face((r[i], r[(i + 1) % n], c), slot=lens, reg="glass") for i in range(n)]
+    out = max(L, key=lambda p: p[0] - .8 * abs(p[1] - cy - .058)); hinge = V3(out[0] + .010, out[1] + .012, out[2] - .010); side = V3(max(ear[0] + .010, hinge[0]), ear[1], ear[2]); P = spline([out, hinge, lerp(hinge, side, .5) + V3(.012, .006, 0), side, side + V3(-.012, -.070, -.085)], [12, 7, 4, 3][q]); P = [p if p[2] > z0 - .05 else (lambda q_, n_, d, f: q_ + n_ * max(d, wire + .003))(*B.near(p, ("head",))) for p in P]; tube(P, lambda t: (wire * .75, wire * 1.25), seg, m=m, w="head", slot="frame", reg="glasses", up=V3(0, 1, 0))
     m = m.both(); inn = min(L, key=lambda p: p[0] + abs(p[1] - cy - .02) * .5); B0 = spline([inn, V3(0, inn[1] + .012, z0 + .004), inn * V3(-1, 1, 1)], [9, 5, 3, 3][q]); tube(B0, wire * .95, seg, m=m, w="head", slot="frame", reg="glasses", up=V3(0, 0, 1))
     if q == 0: # pads that rest on the sides of the nose
         for s in (1, -1): p = V3(s * (inn[0] - .010), inn[1] - .030, z0 - .020); ball(p, (.008, .018, .012), 8, 5, w="head", m=m, slot="glass", reg="glasses"); tube([p + V3(0, 0, .008), inn * V3(s, 1, 1) + V3(0, -.012, 0)], .003, 4, m=m, w="head", slot="metal", reg="glasses")

@@ -42,6 +42,12 @@ def board(f, P):
     def g(p):
         u, v = (p[a] - lo[a]) / max(1e-6, hi[a] - lo[a]), (p[1] - lo[1]) / max(1e-6, hi[1] - lo[1]); return tuple(p[i] + (K[0, 0][i] * (1 - u) + K[1, 0][i] * u) * (1 - v) + (K[0, 1][i] * (1 - u) + K[1, 1][i] * u) * v for i in range(3))
     return g
+def flat(P):
+    """Window panes stay flat when the house bends: the room behind the glass would jump where two triangles of a bent pane meet."""
+    n = len(P); m = [sum(p[i] for p in P) / n for i in range(3)]; N = [0, 0, 0]
+    for a, b in zip(P, P[1:] + P[:1]):
+        for i in range(3): N[i] += (a[(i + 1) % 3] - m[(i + 1) % 3]) * (b[(i + 2) % 3] - m[(i + 2) % 3]) - (a[(i + 2) % 3] - m[(i + 2) % 3]) * (b[(i + 1) % 3] - m[(i + 1) % 3])
+    l = math.sqrt(sum(v * v for v in N)) or 1; N = [v / l for v in N]; return [tuple(p[i] - sum((p[j] - m[j]) * N[j] for j in range(3)) * N[i] for i in range(3)) for p in P]
 def rays(n): return [((r := math.sqrt((i + .5) / n)) * math.cos(i * 2.39996), r * math.sin(i * 2.39996), math.sqrt(1 - r * r)) for i in range(n)]
 def occlusion(tree, p, n, reach, R):
     nv = Vector(n); u = nv.cross(Vector((0, 1, 0)) if abs(n[1]) < .9 else Vector((1, 0, 0))).normalized(); v = nv.cross(u); o = Vector(p) + nv * .004; occ = 0
@@ -56,7 +62,7 @@ def occlusion(tree, p, n, reach, R):
     return occ / len(R)
 
 def bake(k, a, lod):
-    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; R = rays((30, 24, 20)[lod]); n3 = kit.noise3
+    seed, reach = a["seed"], a["reach"]; f = bend(k, seed, k.wob); stiff = {n: board(f, [p for q in k.polys if q[0] == n for p in q[2]]) for n, d in k.nodes.items() if n.startswith("door") and any(q[0] == n for q in k.polys)}; polys = [(q[0], q[1], [stiff.get(q[0], f)(p) for p in q[2]], *q[3:]) for q in k.polys]; polys = [(q[0], q[1], flat(q[2]), *q[3:]) if q[1] in ("windows", "shops") else q for q in polys]; R = rays((30, 24, 20)[lod]); n3 = kit.noise3
     levels = sorted({n["lv"][0] for n in k.nodes.values()}); trees = {}
     for L in levels:
         vs, fs = [], []
