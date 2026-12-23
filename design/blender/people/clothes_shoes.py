@@ -362,9 +362,9 @@ def boots(B, q, id):
 @shoe("wellies")
 def wellies(B, q, id):
     """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and toe, and a band at the top."""
-    s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .272, -.200), (.05, .051, .276, -.189), (.13, .094, .290, -.152), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.07, .050)]; s.even = q == 0; s.wr = crease(.008); back = s.cap(0, .84, .85, .12)
+    s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .272, -.200), (.05, .051, .276, -.189), (.13, .094, .290, -.152), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.07, .048)]; s.even = q == 0; s.wr = crease(.008); back = s.cap(0, .84, .85, .12)
     s.plate([(0, -.014), (.004, .000), (.004, .000), (.040, .007), (.040, .007), (.046, .012), (.073, .012), (.073, .012), (.083, .001, "sole", 1.1), (.086, -.012)] if not q else [(0, -.010), (.006, .004), (.006, .004), (.074, .012), (.086, -.012)])
-    rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.14, 1.32, 1.52, 1.74, 1.91, 1.91, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.91 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.014, deep=.05, slot="shoes2", inside="shoes", reg="legL")
+    rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.14, 1.32, 1.52, 1.74, 1.91, 1.91, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.91 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], slot="shoes2", reg="legL")
     if not q:
         s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17)
     return s.done(), dict(ease=.001, hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
