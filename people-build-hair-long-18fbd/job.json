@@ -1,10 +1,12 @@
 {
  "name": "people-build-hair-long-18fbd",
- "id": "1798025050",
- "exit": 1,
- "seconds": 101,
+ "id": "1798025264",
+ "exit": 0,
+ "seconds": 196,
  "files": [
-  "design/blender/people/out/base.cache",
-  "design/blender/people/out/hair_long.cache"
+  "design/blender/people/out/people-hair_long-hi.bin",
+  "design/blender/people/out/hair_long.cache",
+  "design/blender/people/out/people-hair_long.bin",
+  "design/blender/people/out/base.cache"
  ]
 }
