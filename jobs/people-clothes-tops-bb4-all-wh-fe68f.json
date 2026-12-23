@@ -1,0 +1,15 @@
+{
+ "id": "1798039690",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "bb4",
+  "all",
+  "who=heavy",
+  "turn=25,200",
+  "q=3",
+  "near=torso",
+  "size=.7",
+  "hair=0",
+  "with=bottom:chinos"
+ ]
+}
