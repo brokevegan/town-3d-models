@@ -1,0 +1,15 @@
+{
+ "id": "1798043006",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ee1",
+  "raglan,shirt_open,longsleeve,turtle,henley,shirt,scrubs,tee",
+  "who=man,bigwoman",
+  "turn=30",
+  "q=0",
+  "near=body",
+  "size=1",
+  "with=bottom:trousers",
+  "pose=walk:.3,sit"
+ ]
+}
