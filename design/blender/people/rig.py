@@ -26,7 +26,7 @@ LU, LF = J["shinL"] - J["legL"], J["footL"] - J["shinL"]
 REST = {"hips": (0, 0, 0), "hipsR": (0, 0, 0), "spine": (0, 0, 0), "chest": (0, 0, 0), "neck": (0, 0, 0), "head": (0, 0, 0), "tail": (0, 0, 0)}
 
 def two_bone(S, T, a, b, pole):
-    d = T - S; L = np.linalg.norm(d); D = min(max(L, abs(a - b) + .02), (a + b) * .9985); dr = unit(d)
+    d = T - S; L = np.linalg.norm(d); D = min(max(L, abs(a - b) + .02), (a + b) * .9995); dr = unit(d)
     p = unit(pole - dr * np.dot(pole, dr)); x = (a * a - b * b + D * D) / (2 * D); h = math.sqrt(max(0, a * a - x * x))
     E = S + dr * x + p * h; T2 = S + dr * D; return E, T2, np.cross(p, dr), L - D
 

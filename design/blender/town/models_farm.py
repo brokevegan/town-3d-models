@@ -90,7 +90,7 @@ def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size
         if k.far: k.ball(R * .52, "#5F7348", *c, sy=flat, seg=9, surf="grass", keep=True)
         for b, (e, q) in enumerate(B):
             for i in range(each):
-                v = 1 - 1.62 * (i + .5) / each; a = i * 2.39996 + b; s = math.sqrt(max(0, 1 - v * v)); d = (s * math.sin(a), v, s * math.cos(a)); f = R * q * r.uniform(.62, 1.0); p = add(e, (d[0] * f, d[1] * f * .86, d[2] * f)); out = sub(p, c); far = min(1, math.sqrt(dot(out, out)) / R); hh = min(1, max(0, (p[1] - low_) / (2 * R * flat))); ao = (.40 + .60 * far ** 1.3) * (.66 + .34 * hh) * (1 - .26 * max(0, v) ** 2); nn = add(d, (r.uniform(-.55, .55), r.uniform(-.15, .75), r.uniform(-.55, .55))); mid = lerp(c, e, .45)
+                v = 1 - 1.62 * (i + .5) / each; a = i * 2.39996 + b; s = math.sqrt(max(0, 1 - v * v)); d = (s * math.sin(a), v, s * math.cos(a)); f = R * q * r.uniform(.62, 1.0) * (.82 if k.far else 1); p = add(e, (d[0] * f, d[1] * f * .86, d[2] * f)); out = sub(p, c); far = min(1, math.sqrt(dot(out, out)) / R); hh = min(1, max(0, (p[1] - low_) / (2 * R * flat))); ao = (.40 + .60 * far ** 1.3) * (.66 + .34 * hh) * (1 - .26 * max(0, v) ** 2); nn = add(d, mul((r.uniform(-.55, .55), r.uniform(-.15, .75), r.uniform(-.55, .55)), .35 if k.far else 1)); mid = lerp(c, e, .45)
                 if i % 4 == 3: k.spray(add(p, mul(d, -g * .30)), norm(add(d, (r.uniform(-.4, .4), .1, r.uniform(-.4, .4)))), g * r.uniform(.85, 1.1), pics[i % len(pics)], r.uniform(0, 6.28), .22, 1, mid, (ao * .62, min(1, ao * 1.05)), f"leaf*{round(r.uniform(*tone), 2)}", (.2, .6), 1, .45)
                 else: fleck(k, p, nn, g * r.uniform(.85, 1.18), pics[(i + b) % len(pics)], r.uniform(0, 6.28), mid, ao, r.uniform(*tone), .45, soft=.40)
         if fruit and not k.far:
@@ -683,9 +683,10 @@ def logs(k, x0, x1, y0, y1, holes=(), color="#8D6A4A", r=.037, over=.062, seed=1
     """A wall of round logs in the frame of a wall; their ends cross the ends of the next wall. lim(y): how far they may stick out at this height (under a sloping roof)."""
     holes = [h for h in holes if h]; q = random.Random(seed); th = math.radians(62); st = 2 * r * math.sin(th); n = max(1, round((y1 - y0) / st)); st = (y1 - y0) / n; r = st / 2 / math.sin(th); base = r * math.cos(th); S = LAYERS["timber"]["size"]; m = (3, 1, 1)[k.lod]
     if k.far: k.wall(x0, x1, y0, y1, color, [h for h in holes], surf="planks", corners=0, ground=False); return
+    C = lambda i: {v for h in holes if h["y"] < y0 + st * (i + .5) < h["y"] + h["h"] for v in (h["x"] - h["w"] / 2, h["x"] + h["w"] / 2)}
     for i in range(n):
-        ya, yb = y0 + st * i, y0 + st * (i + 1); ym = (ya + yb) / 2; cuts = sorted((h["x"] - h["w"] / 2, h["x"] + h["w"] / 2) for h in holes if h["y"] < ym < h["y"] + h["h"]); e = [x0] + [v for c in cuts for v in c] + [x1]; c = tone(color, q, .80, 1.12); o = q.random() * 9
-        for a, b in zip(e[::2], e[1::2]):
+        ya, yb = y0 + st * i, y0 + st * (i + 1); ym = (ya + yb) / 2; more = C(i - 1) | C(i + 1); cuts = sorted((h["x"] - h["w"] / 2, h["x"] + h["w"] / 2) for h in holes if h["y"] < ym < h["y"] + h["h"]); e = [x0] + [v for c in cuts for v in c] + [x1]; c = tone(color, q, .80, 1.12); o = q.random() * 9
+        for a, b in [s for A, B in zip(e[::2], e[1::2]) for v in ([A] + sorted(x for x in more if A + .004 < x < B - .004) + [B],) for s in zip(v, v[1:])]:      # split where the neighbours are cut: no slits where the wall bends
             if b - a < .004: continue
             for j in range(m):
                 tg = th + .10 * (m > 1); t0, t1 = -tg + 2 * tg * j / m, -tg + 2 * tg * (j + 1) / m; P = lambda x, t: (x, ym + math.sin(t) * r, math.cos(t) * r - base) if m > 1 else (x, ym + math.sin(t) * r, r * .35); N = lambda t: (0, math.sin(t), math.cos(t)); u = lambda x, t: (x / S + o, t * r / S + o); k.poly([P(a, t0), P(b, t0), P(b, t1), P(a, t1)], [u(a, t0), u(b, t0), u(b, t1), u(a, t1)], c, "timber", [N(t0), N(t0), N(t1), N(t1)], ao=[.55, .55, 1, 1] if False else None)

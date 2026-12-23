@@ -10,7 +10,7 @@ def hang(sw=0.0, ab=.075, flex=.20, inw=.34, wrist=(.10, 0, 0), curl=(.34, .40, 
     """An arm hanging down: swing forwards, out from the body, bend of the elbow. The shoulders hang too (clav 0 = relaxed)."""
     at, pole = fk_arm(sw, ab, flex, inw); return dict(at=at, pole=pole, wrist=wrist, curl=curl, clav=(clav[0] - .13, clav[1]))
 def feet(l=(0, 0, 0), r=(0, 0, 0), yl=.16, yr=.16): return dict(footL=dict(at=l, yaw=yl), footR=dict(at=r, yaw=yr))
-def stand(x, z, turn, foot, leg="L", k=.9975):
+def stand(x, z, turn, foot, leg="L", k=.9990):
     """Where the hips have to be so that the standing leg is straight (k = 1 would be stretched out completely): (x, height, z)."""
     m = 1 if leg == "L" else -1; o = eul(turn) @ ((J["leg" + leg] - J["hips"])); a = np.array(foot["at"], float) * V3(m, 1, 1) + J["foot" + leg]; d = a - (J["hips"] + V3(x, 0, z) + o); n = (np.linalg.norm(LU) + np.linalg.norm(LF)) * k
     return (x, a[1] + math.sqrt(n * n - d[0] ** 2 - d[2] ** 2) - o[1] - J["hips"][1], z)
