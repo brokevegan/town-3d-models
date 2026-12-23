@@ -236,18 +236,18 @@ def quiff(H):
     for i in range(c): s = lerp(-1, 1, (i + .5) / c); lock(H, arc(H, (s * 2.0, .955), (pi - s * 1.45, lerp(.60, .74, abs(s))), curve(-.01, .022, .022, .004), sway=.05), .15 * f, .022, LEAF, tone=.96, n=6)      # the crown falls to the back
     c = cnt(H, 8, (1, .62, .5, .45))
     for i in range(c):      # the roll
-        s = lerp(-1, 1, (i + .5) / c); t = s * .72 + .04; e = (1 - .38 * (s - .15) ** 2) * r.uniform(.96, 1.04)
-        lock(H, arc(H, (t, ln(t) + .004), (pi - s * .85 + .35, .90 - .03 * abs(s) + r.uniform(-.03, .02)), curve(-.012, .060 * e, .120 * e, .112 * e, .060 * e, -.004), sway=.14 + .05 * s), .178 * f * r.uniform(.92, 1.10), .040, curve(.62, 1.0, 1.05, .92, .62, .12), tone=1.0, cols=5, n=10, stand=.55, v=(.05, .80))
+        s = lerp(-1, 1, (i + .5) / c); t = s * .72 + .04; e = (1 - .38 * (s - .15) ** 2) * (1 - .45 * smooth(-.45, -.95, s)) * r.uniform(.96, 1.04)
+        lock(H, arc(H, (t, ln(t) + .004), (pi - s * .85 + .35, .90 - .03 * abs(s) + r.uniform(-.03, .02)), curve(-.012, .060 * e, .120 * e, .112 * e, .060 * e, -.004), sway=.14 + .05 * s), .178 * f * r.uniform(.92, 1.10), .040, curve(.62, 1.0, 1.05, .92, .62, .12), tone=1.0, cols=5, n=10, stand=lerp(.55, 0, smooth(.45, .85, abs(s))), v=(.05, .80))
     if H.q < 2:
         for t, d, l in ((-.46, .125, .9), (-.22, .155, 1), (.05, .165, 1.0), (.34, .155, .96), (.58, .115, .88))[::1 if H.q == 0 else 2]: lock(H, arc(H, (t, ln(t) + .010), (pi - t * 1.2 + .4, .87), curve(-.01, d * .62, d, d * .86, d * .50, .008), sway=.20), .080 * f, .024, SPIKE, tone=1.07, n=8, stand=.9)
 
 @cut("spiky", seed=9)
 def spiky(H):
     """Brushed up and back with gel: broad tufts that lie over each other at the root and stand off in points, highest over the forehead."""
-    r = H.r; ln = hairline(burn=.45, ear=.64, back=.12); f = fat(H, (1, 1.3, 1.55, 2.0)); shell(H, ln, capped(egg(H, .318, .400, .388, .445), .022, BD(1.25, 1.10)), round_=.24); sides(H, ln, (.70, .60, .49, .39, .29), 14, long=.25, w=.135, lift=(-.010, .006, .022))
+    r = H.r; ln = hairline(burn=.45, ear=.64, back=.12); f = fat(H, (1, 1.3, 1.55, 2.0)); shell(H, ln, capped(egg(H, .318, .400, .388, .445), .022, BD(1.25, 1.10)), round_=.24); sides(H, ln, (.58, .47, .37, .28), 13, long=.25, w=.140, lift=(-.010, .006, .022))
     def way(a): return lambda u, k: V3(u[0] * .75 + a, .95 * smooth(-.35, .45, u[2]) + .25 * abs(u[0]) - .70 * smooth(.0, -.7, u[2]), -1)
     def tuft(t, y, long, up_, w, tn): lock(H, stream(H, (t, y), way(r.uniform(-.25, .25)), long * r.uniform(.88, 1.14), curve(-.014, up_ * .20, up_ * .52, up_ * r.uniform(.92, 1.12)), 7), w * f, .046, THORN, "short", tn * r.uniform(.96, 1.04), n=7, stand=.55, tilt=1.1, solid=H.q < 1)
-    for t, y, ph in scatter(H, (34, 17, 9, 5)[H.q], lambda t, y, ph: ph < BD(.95, 1.22, .6, 1.4)(abs(t)) and y > ln(t) + .07 and not (abs(t) < .75 and ph > .88), 4): fr = smooth(-.5, .5, math.cos(t) * math.sin(ph)); tuft(t, y, lerp(.25, .30, fr), lerp(.105, .175, fr) * lerp(1, .72, smooth(.8, 1.3, abs(math.sin(t)) * ph)), .145, 1.0)
+    for t, y, ph in scatter(H, (29, 16, 9, 5)[H.q], lambda t, y, ph: ph < BD(.95, 1.22, .6, 1.4)(abs(t)) and y > ln(t) + .07 and not (abs(t) < .75 and ph > .88), 4): fr = smooth(-.5, .5, math.cos(t) * math.sin(ph)); tuft(t, y, lerp(.25, .30, fr), lerp(.105, .175, fr) * lerp(1, .72, smooth(.8, 1.3, abs(math.sin(t)) * ph)), .145, 1.0)
     c = cnt(H, 9, (1, .7, .56, .45))
     for i in range(c): s = lerp(-1, 1, (i + .5) / c); t = s * .84; tuft(t, ln(t) + .006, .32 - .06 * abs(s), .200 - .075 * s * s, .135, 1.03)
 
