@@ -1,11 +1,20 @@
-  skin 0 4521
-  skin 1 2132
-  skin 2 761
-  skin 3 266
-  far head 2 586
-  far head 3 169
-written kB [434, 92] face sets 76 triangles [6818, 3578]
-time 32.8
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 83, in <module>
+    build_body() if what == "body" else build_clips(what) if what.startswith("clips") else build_parts(what); print("time", round(time.time() - T0, 1))
+    ~~~~~~~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/build.py", line 33, in build_body
+    import base, head, body, sdf
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/head.py", line 134, in <module>
+    NET = Net(); X0 = NET.X0
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/head.py", line 78, in __init__
+    s.n = base; s.neck = np.append(s.neck, np.zeros(base - len(s.neck))); s.X0 = s.with_balls(P); s._features()
+                                                                                 ~~~~~~~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/head.py", line 86, in with_balls
+    X = (P[s.src] - O) / HEAD_K; t = s.tth[0] + s.tth[1]; c = X[t].mean(axis=0); X[t] = c + (X[t] - c) * [.84, .94, .92]; z = X[t, 2].max(); X[t, 2] = z - (z - X[t, 2]) * .62 - [0, 0, .038]; X[s.tth[0]] -= [0, .024, 0]; X[s.tth[0], 1] += .016 * np.clip(np.abs(X[s.tth[0], 0]) / .115, 0, 1) ** 2; X[s.tth[1]] -= [0, .012, .004]; return np.vstack([X, s.ball(0, P), s.ball(1, P)])
+                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (136,) (3,) 
+
+Error: script failed, file: 'design/blender/people/build.py', exiting.
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
