@@ -1,0 +1,15 @@
+{
+ "id": "1798039591",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "bb1",
+  "peter,polo,dress,scoop,ruffle,jersey",
+  "who=heavy,woman",
+  "turn=25,200",
+  "q=1",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:chinos"
+ ]
+}

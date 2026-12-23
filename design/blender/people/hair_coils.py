@@ -133,7 +133,7 @@ class Coils(Hair):
             for k in range(arc if closed else arc - 1): j = (k + 1) % arc; s._face((R[i][k], R[i][j], R[i + 1][j], R[i + 1][k]), [(U[k], g(i)), (U[k + 1], g(i)), (U[k + 1], g(i + 1)), (U[k], g(i + 1))], T(i / n), slot=slot, reg=reg)
         if cap: c = s._v(Q[-1] + fr[-1][0] * (r(1)[1] if isinstance(r(1), tuple) else r(1)) * .9, s.B, n=fr[-1][0]); bone and s.m.w.__setitem__(c, bone(Q[-1])); [s._face((R[-1][k], R[-1][(k + 1) % arc], c), [(U[k], v[1]), (U[k + 1], v[1]), ((U[k] + U[k + 1]) / 2, v[1])], T(1) * .9, slot=slot, reg=reg) for k in range(arc if closed else arc - 1)]
         return R
-    WHORL = table([(0, .34, .15, .34), (.25, .48, .27, .30), (.6, .58, .31, .16), (.85, .66, .24, .08), (1, .80, .08, .16)])      # along the winding: how far out, how wide (half), how high, all as shares of its radius
+    WHORL = staticmethod(table([(0, .34, .15, .34), (.25, .48, .27, .30), (.6, .58, .31, .16), (.85, .66, .24, .08), (1, .80, .08, .16)]))      # along the winding: how far out, how wide (half), how high, all as shares of its radius
     def whorl(s, c, n, r, seg, turns=1.2, hand=1, start=0.0, tone=1.0, reg="", far=.0):
         """A small curl seen from above: a ribbon wound outwards round c, its light made round by the directions of its points; the middle is dark, the end lies free."""
         x_ = unit(np.cross(n, V3(.31, .22, .93))); y_ = np.cross(n, x_); a, b = s._strip("straight"); a, b = lerp(a, b, .14), lerp(a, b, .86); R = []; i0 = len(s.m.v); s.pts.append(c)
