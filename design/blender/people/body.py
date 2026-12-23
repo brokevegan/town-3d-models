@@ -74,7 +74,7 @@ def cage(B=None, torso=(), neck=(), arms=None, legs=None, off=0.03, aoff=None, l
         lo, mi, hi = R[hole[0]], R[hole[0] + 1], R[hole[0] + 2]
         for s in sides:
             prev = [hi[0], hi[1], mi[1], lo[1], lo[0], lo[11], mi[11], hi[11]] if s == "L" else [hi[6], hi[5], mi[5], lo[5], lo[6], lo[7], mi[7], hi[7]]; mm = V3(1 if s == "L" else -1, 1, 1)
-            for d in arms: r = m.ring([p * mm for p in (B.arm(d, aoff(d)) if B else arm_ring(d, aoff(d)))], arm_w(d, s)); m.bridge(*((r, prev) if s == "L" else (prev, r)), slot=arm_slot or slot, reg="arm" + s); prev = r
+            for d in arms: r = m.ring([p * mm for p in (B.arm(d, aoff(d)) if B else arm_ring(d, aoff(d)))], arm_w(d, s)); m.bridge(*((r, prev) if s == "L" else (prev, r)), slot=arm_slot or slot if d != arms[0] else slot, reg="arm" + s if d != arms[0] else "torso"); prev = r      # the first ring is the shoulder of the garment; the seam of the sleeve lies after it
     if legs:
         bot = R[0]; cr = m.vert(V3(0, (up(crotch) if B else crotch) - off(crotch) * .3, -.03), W(hips=.7, legL=.15, legR=.15))
         for s in sides:

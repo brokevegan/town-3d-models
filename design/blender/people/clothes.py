@@ -47,8 +47,8 @@ def shirt(B, q):
     opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA", "collar"], covers=["waist"]))
     if q > 1: return m, opt
     # collar: a stand round the neck and two leaves folded over it
-    n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); flat = lambda a: smooth(1.6, 2.3, fr(a)) * (B.neck(2.0)[1] - B.neck(a)[1]); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
-    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, flat(a) + h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
+    n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
+    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k, off + .012 * k) for a in A_]; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
     ys = np.linspace(B.neck(0, .0)[1], up(3.08) - .085, 14 if q == 0 else 7); P, N = zip(*[on_front(B, m, y, 0, .002) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)

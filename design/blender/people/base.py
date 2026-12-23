@@ -85,6 +85,7 @@ class Body:
             for i in range(nt): j0 = lo + int(np.argmin(R[lo:lo + 14, i])); j = next((j for j in range(j0, len(Y)) if R[j, i] > R[j0, i] + .055), len(Y) - 1); L.append(Y[j])
             L = np.array(L)
             for _ in range(4): L = (np.roll(L, 1) + 2 * L + np.roll(L, -1)) / 4
+            for i in range(nt): L[i] = lerp(L[i], (L[round(2.0 / (2 * math.pi) * nt)] + L[-round(2.0 / (2 * math.pi) * nt)]) / 2, smooth(1.6, 2.3, min(i, nt - i) * 2 * math.pi / nt))      # straight across the nape, as cloth lies
             s._h["neck"] = (Y, R, L)
         return s._h["neck"]
     def neck(s, t, h=0.0, off=0.0):
