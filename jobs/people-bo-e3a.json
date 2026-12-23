@@ -1,0 +1,14 @@
+{
+ "id": "1798026820",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "running",
+  "culottes+top:tee,shorts+top:tee,pleated+top:shirt,skirt+top:tee,overalls+top:tee",
+  "who=big,man",
+  "turn=150,60",
+  "pose=run@.6,run@.3",
+  "near=body",
+  "size=.8"
+ ]
+}
