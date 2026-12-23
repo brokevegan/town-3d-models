@@ -171,7 +171,7 @@ def pickets(k, a, b, h=.33, color="#A2978A", gap=.084, posts=(1, 1), w=.047, see
     r = random.Random(seed); L = math.dist(a, b); ry = -math.atan2(b[1] - a[1], b[0] - a[0]); n = max(2, round(L / (gap * (1, 1, 1.9)[k.lod]))); w = w * (1, 1.06, 1.7)[k.lod]; S = .7
     with k.at(a[0], 0, a[1], ry=ry):
         k.block(0, L, -.03, .03)
-        for y in (.085, h * .70): lite(k, (0, y, -.014), (L, y, -.014), .016, .028, color + "*.86" if color[0] != "#" else color, "timber", (0, 1, 0), keep=not k.far)
+        for y in (.085, h * .70): lite(k, (0, y, -.014), (L, y, -.014), .016, .028, color + "*.86" if color[0] != "#" else color, "timber", (0, 1, 0), keep=not k.far or y > .1)
         for i in range(n):
             x = L * (i + .5) / n; hh = h * r.uniform(.94, 1.05); ww = w * r.uniform(.86, 1.12); t = .012; o = r.random() * 9; F = [(-ww / 2, .02), (ww / 2, .02), (ww / 2, hh - ww * .5), (0, hh), (-ww / 2, hh - ww * .5)]; tn = f"{color}*{round(r.uniform(.82, 1.12), 2)}"
             with k.at(x, 0, 0, rz=r.uniform(-.03, .03)):
@@ -252,7 +252,7 @@ def fen(k, x, y, w, h, look=0, arch=0, frame="#E9E3D4", trim=None, sill=SAND, sh
             if shutters: [k._flat(x + s * w * .77, y + h / 2, w * .48, h, .014, shutters, "planks", 0, 0, True) for s in (-1, 1)]
             if box: k.pic(x, y - .05, w + .06, .13, "row:" + box, .05, surf="leaf", n=(0, .5, .8))
             return
-        k.pane(H, look, d + .003, finish=finish); fl = lambda xm, ym, ww, hh, z, c, sf="painted", v=None: k._flat(xm, ym, ww, hh, z, c, sf, d, 0, hh > ww if v is None else v)
+        k.pane(H, look, d + .003, finish=finish, color="#857F74" if look == "dark" else "#FFFFFF"); fl = lambda xm, ym, ww, hh, z, c, sf="painted", v=None: k._flat(xm, ym, ww, hh, z, c, sf, d, 0, hh > ww if v is None else v)
         if k.near:   # frame: a face and the side towards the glass
             z = .024
             for s in (-1, 1): k.bar((x + s * (X - t / 2), y, d + z / 2), (x + s * (X - t / 2), Y1, d + z / 2), t, z, frame, "painted", (0, 0, 1), 0, 0, 9, "-z" + ("+y" if s > 0 else "-y"), False, True)
@@ -993,8 +993,8 @@ def muehle(k):
         with k.on("-z", -zb): boarding(k, -x1, -x0, .11, lambda x: slope_y(-x) - .02, "#86725C", (), .070, (), .009, 9)
         k.slope((x1 + .05, eave, zf + .055), (x1 + .05, eave, zb - .055), (.43, top, zb - .055), (.43, top, zf + .055), "roof", .020, "rooftile"); [k.bar((x1 + .045, eave - .004, z), (.45, top - .008, z), .050, .020, OAK2, "timber", (0, 0, 1), 0, 0, 9, "", False, True) for z in (zf + .050, zb - .050)]
         if not k.far: k.tube([(.80, .60, -.36), (.80, .98, -.36)], .026, ZINC, 9, keep=True); k.lathe([(.040, 0), (.0, .035)], ZINC, 9, .80, 1.0, -.36); k.tube([(.80, .97, -.36), (.80, 1.02, -.36)], .008, ZINC, 5, "metal"); k.anchor("smoke", .80, 1.05, -.36)
-        for i, (x, z) in enumerate(((.80, .40), (.915, .47))): staves(k, x, z, 0, .175, .050, 13, ("#8E6E4E", "#9A7A58")[i], .011, i + 1); k.disc(.049, "#8A6E50", x, .166, z, 11, surf="timber", up=1); [k.lathe([(.0585 - .004 * (q > .1), 0), (.0600 - .004 * (q > .1), .012)], IRON, 12, x, q, z, cap=False) for q in (.028, .135)] if k.near else None
-        k.block(.75, .97, .34, .53)
+        for i, (x, z) in enumerate(((.865, .375), (.930, .485))): staves(k, x, z, 0, .175, .050, 13, ("#8E6E4E", "#9A7A58")[i], .011, i + 1); k.disc(.049, "#8A6E50", x, .166, z, 11, surf="timber", up=1); [k.lathe([(.0585 - .004 * (q > .1), 0), (.0600 - .004 * (q > .1), .012)], IRON, 12, x, q, z, cap=False) for q in (.028, .135)] if k.near else None
+        k.block(.81, .985, .32, .54)
         k.anchor("work", .62, 0, .42)
     # ---- level 3: the hatch is a shop now, and the cart brings the flour to town
     with k.level(3):
@@ -1063,6 +1063,7 @@ def bauernhof(k):
             for x in (-w + .025, -.10, .10, .50, w - .025): T_((x, .17), (x, H - .05), w=.050, t=.020)
             boarding(k, -w, w, H + .02, rake, "wall", (), .090, br, .011, 8, (.82, 1.10))
         dach(k, D + 2 * J, W, H, rise, "roof", ry=PI / 2, over=.10, ends=.10, cut=cut, barge=OAK2, rafters=OAK, gap=.22, sag=.036, pipes=[(D / 2 - .02, -H + .02)] if False else (), backlow=False if k.near else True)
+        k.block(-.64, -.24, -d - .14, -d)
         if not k.far:      # behind the barn: firewood under the eaves, a cart wheel that waits for the smith, a scythe
             with k.on("-z", d + .022):
                 woodpile(k, -.62, -.26, .02, .34, .105, 11); holzseiten(k, -.62, -.26, .02, .33, .10); k.tube([(.575, .30, .030), (.590, .96, .030)], .0095, "#9A7A50", 6, "timber"); k.tube([(.575, .955, .032), (.52, .985, .036), (.44, .975, .036), (.385, .935, .034)], [.012, .010, .008, .002], IRON, 5, "metal")
@@ -1092,7 +1093,7 @@ def bauernhof(k):
     rails(k, [(-.96, .40), (-.96, .94), (-.63, .94)], .33, GREY, 2, .5, 3)
     k.anchor("queue", X, 0, .84, PI); k.anchor("work", -.60, 0, .66); k.anchor("work", .10, 0, .52)
     if not k.far: [k.plant(n, x, 0, z, a, b, n=c) for n, x, z, a, b, c in (("poppy", -.93, .30, .18, .2, 2), ("sunflower", .56, -.18, .26, .62, 2), ("sunflower", .55, -.02, .24, .52, 2), ("daisy", .60, .93, .16, .14, 2))]
-    bush(k, -.90, -.90, .62, seed=9, count=13)
+    bush(k, -.80, -.90, .46, seed=9, count=13)
     k.tufts([(-.90, .90), (-.66, .34), (.52, .34), (.94, .90), (.80, .84), (.50, -.80), (-.95, -.05), (.10, -.90), (-.55, -.88), (.46, -.45), (.95, -.30), (-.60, .97)])
 
 # ---------- the hens ----------
@@ -1172,7 +1173,7 @@ def huehnerstall(k):
                 for j in range(3): k.box(.085, .026, .058, ("#A9B0A6", "#B5A99A", "#A9B0A6")[j], .140, .340 + .027 * j, .01 + .004 * j, b=.004 if k.near else 0, surf="plaster", ry=.05 * j)      # boxes of six
                 k.box(.050, .055, .040, "#7D4A3C", .070, .340, .085, b=0, surf="metal"); k.box(.024, .003, .005, "#2A211C", .070, .3955, .085, b=0); [k.crate(x, .12, .0, None, .17, .12, .08) for x in (-.10, .10)] if k.near else None
         k.anchor("shelf", -.655, .36, .60); k.anchor("work", -.655, 0, .86, PI)
-    with k.level(1, 1): k.anchor("work", -.655, 0, .66, PI)
+    with k.level(1, 1): k.anchor("work", .19, 0, .985, PI)
     with k.level(3):   # the little pointed house at the back of the run
         with k.at(.565, 0, -.545, ry=-.06):
             L, hw, hh, y = .56, .25, .60, .10; k.block(-.27, .27, -.28, .28)
@@ -1185,7 +1186,7 @@ def huehnerstall(k):
                         if f > 0: k.pic(0, y + .30, .10, .10, "heart", .013, "#FFFFFF") if False else None; k.bar((0, .012, .30), (0, y + .035, .0), .12, .014, "#9A866C", "planks", (0, 1, .4), 0, 0, 9, "", False, True)
         mesh_fence(k, (.29, z0), (.29, -.52), .40, posts=2, top=False, seed=8) if False else None
     k.anchor("queue", -.62, 0, .93, PI)
-    bush(k, -.84, -.80, .86, seed=3); k.plant("sunflower", -.93, 0, -.10, .24, .62, n=2) if not k.far else None
+    bush(k, -.80, -.80, .74, seed=3); k.plant("sunflower", -.93, 0, -.10, .24, .62, n=2) if not k.far else None
     k.tufts([(-.32, .92), (.44, .93), (.95, .60), (.95, .15), (-.9, .92), (.10, -.24), (-.15, -.80), (-.80, -.10), (.90, -.90), (.70, .94), (-.52, -.80)]); salvia(k, [(.95, .93), (-.38, .95), (.02, -.70), (.95, -.35), (.25, -.92)])
 
 # ---------- the cows ----------
@@ -1248,7 +1249,7 @@ def kuhweide(k):
         k.block(-.22, .22, -.09, .09); slab(k, .44, .026, .17, "#A28E74", 0, .150, 0, "planks", keep=True); [slab(k, .030, .15, .14, OAK2, s * .17, 0, 0, "timber", hide="+y-y", keep=not k.far) for s in (-1, 1)]; [churn(k, a, b, .176, c) for a, b, c in ((-.125, .005, 1), (.0, -.01, 1.06), (.135, .012, .92)) if not k.far or a == 0]
     k.anchor("work", -.80, 0, .40); bucket(k, -.505, .60, ry=.6)
     trough(k, .62, -.760, .50, .15, .135, .02); pump(k, .64, -.862, 0, .42); salt(k, 1.27, .66)
-    with k.at(1.06, 0, -.56): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.80, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.42, tones=(.84, 1.14), density=(.54, .40, .54)[k.lod], roots=.7)
+    with k.at(1.02, 0, -.50): broadleaf(k, 27, 2.15, .092, first=.31, lean=.16, limbs=9, R=.73, angle=(1.30, .42), pics=("linden", "beech0", "linden"), size=.42, tones=(.84, 1.14), density=(.54, .40, .54)[k.lod], roots=.7)
     # ---- the meadow is used: a trodden track, molehills, cow pats, a boulder to rub against
     k.patch([(-.13, .60), (.14, .58), (.16, .36), (.02, .20), (-.22, .10), (-.52, .08), (-.66, .02), (-.66, .16), (-.46, .24), (-.24, .34)], "soil", .007, "#DCCBAA", wobble=.035) if not k.far else None
     if not k.far:
@@ -1260,8 +1261,8 @@ def kuhweide(k):
         with k.at(.10, 0, -.47, s=1.32): handcart(k, 0, 0, .35, load=hay)
         fork(k, (-.23, .01, -.24), (-.30, .52, -.42))
     with k.level(1, 2):
-        for i, (x, y, z, ry) in enumerate(((.42, 0, -.60, .05), (.655, 0, -.585, -.06), (.53, .125, -.60, .02), (.50, 0, -.40, 1.50))): bale(k, x, y, z, .215, .125, .135, ry, HAY if i % 2 else "#EAD8A6*1.10", i + 1)
-        k.block(.31, .77, -.68, -.29)
+        for i, (x, y, z, ry) in enumerate(((.42, 0, -.60, .05), (.655, 0, -.585, -.06), (.53, .125, -.60, .02))): bale(k, x, y, z, .215, .125, .135, ry, HAY if i % 2 else "#EAD8A6*1.10", i + 1)
+        k.block(.31, .77, -.68, -.50)
     # ---- level 2: the milk room
     with k.level(2):
         xm, zm, mw, md, mh, mr = .04, -.55, .52, .60, .80, .36; k.block(xm - mw / 2 - .02, xm + mw / 2 + .02, zm - md / 2 - .02, zm + md / 2 + .02); win = dict(frame="#E3DCCB", trim=SAND, bars=(2, 1), depth=.05)
@@ -1286,7 +1287,7 @@ def kuhweide(k):
                 for x, y, z, r, c, cut in ((-.135, .361, .01, .058, "#D9A94E", False), (-.135, .394, .012, .052, "#E0BB6A", False), (.0, .361, .025, .062, "#C98A3C", True), (.135, .361, .0, .050, "#E9D9A8", False), (.135, .394, .004, .046, "#D9A94E", False)): cheese(k, x, y, z, r, .032, c, cut, 2.6)
                 for i, x in enumerate((-.145, -.05, .05, .145)): cheese(k, x, .583, -.075, .042, .030 + .006 * (i % 2), ("#E0BB6A", "#C98A3C", "#E9D9A8", "#D9A94E")[i])
         trough_x = 0; k.anchor("shelf", .535, .38, -.42); k.anchor("work", .535, 0, -.20, PI)
-    k.anchor("queue", 0, 0, .80, PI); k.anchor("tier", .55, 0, .25, name="kuehe", r=.6)
+    k.anchor("queue", 0, 0, .80, PI); k.anchor("tier", .62, 0, .28, name="kuehe", r=.46)
     k.tufts([(1.30, -.80), (1.33, .20), (-1.33, .30), (-1.30, .82), (.45, .84), (.95, .83), (-.40, .84), (.95, -.82), (.35, -.82), (-1.34, -.02), (1.05, -.48), (.20, .30), (.85, .45), (-.35, .25), (1.18, .12), (-.10, -.12), (.36, .60)]); salvia(k, [(.50, .55), (1.05, .30), (-1.15, .35), (1.2, -.2), (-.55, .82), (.80, .78), (.15, .02)], ("daisy", "daisy", "poppy"), .11)
 
 # ---------- the sheep ----------
@@ -1332,7 +1333,7 @@ def schafweide(k):
     with k.at(X, 0, Z), k.on("+x", w): climber(k, [(-.20, .04), (-.205, .40), (-.17, .74)], "ivy", .14, .075, .035, seed=6)
     woolsack(k, -.115, -.62, .3, .25, .088, 2); woolsack(k, -.09, -.43, 1.2, .21, .080, 5); k.block(-.19, -.02, -.71, -.35)
     trough(k, .745, .06, .42, .16, .125, PI / 2 + .04); hayheap(k, .74, 0, -.26, .115, .085, 4) ; bucket(k, .60, -.12)
-    with k.at(.630, 0, .56): broadleaf(k, 19, 1.72, .064, first=.36, lean=.24, limbs=8, R=.60, angle=(1.25, .40), pics=("beech1", "linden"), size=.33, tones=(.86, 1.18), density=(.62, .46, .62)[k.lod], roots=.6)
+    with k.at(.620, 0, .54): broadleaf(k, 19, 1.72, .064, first=.36, lean=.24, limbs=8, R=.57, angle=(1.25, .40), pics=("beech1", "linden"), size=.33, tones=(.86, 1.18), density=(.62, .46, .62)[k.lod], roots=.6)
     k.anchor("work", .02, 0, -.40, -PI / 2)
     # ---- level 2: the porch where the wool is spun
     with k.level(2):
@@ -1411,7 +1412,7 @@ def obstgarten(k):
     with k.level(3):
         press(k, .665, .62, -.35); k.crate(.43, 0, .665, None, .17, .13, .09, -.2); [k.lathe([(.015, 0), (.017, .004), (.017, .056), (.008, .072), (.008, .088), (0, .089)] if k.near else [(.017, 0), (.017, .056), (.007, .088)], ("#B87A2E", "#8E5A2A", "#C28A3A")[i % 3], 9, .43 + (i % 3 - 1) * .044, .018, .665 + (i // 3 - .5) * .048, surf="painted") for i in range(6 if not k.far else 0)]; k.anchor("shelf", .43, .10, .665); k.block(.34, .52, .59, .74)
     k.bench(-.40, .43, .10, .46) if False else None
-    k.anchor("queue", 0, 0, .74, PI); k.anchor("work", .22, 0, -.10, PI); k.anchor("work", -.40, 0, .28); k.anchor("work", .45, 0, .02)
+    k.anchor("queue", 0, 0, .74, PI); k.anchor("work", .22, 0, -.10, PI); k.anchor("work", -.26, 0, .44, PI); k.anchor("work", .45, 0, .02)
     k.tufts([(-.62, .04), (-.50, -.62), (.12, -.70), (.70, -.46), (.66, .20), (-.90, -.20), (.90, -.76), (-.20, -.86), (.36, -.84), (.90, .50), (-.88, .84), (.86, .84), (-.30, .74), (.34, .82), (-.88, -.84), (.22, .48)]); salvia(k, [(-.30, -.10), (.36, -.12), (-.42, -.84), (.32, -.60), (-.88, -.45), (.86, -.30), (-.16, .62), (.20, .70), (-.34, -.62)], ("daisy", "daisy", "poppy", "lavender"), .12)
 
 # ---------- the forester ----------
@@ -1480,7 +1481,7 @@ def foersterhaus(k):
     # ---- the yard
     stub(k, .69, .43, .155, .092); axe(k, (.700, .163, .425), (.835, .345, .395)); [k.bar((.55 + q * .06, .022, .60 + (q % 2) * .05), (.66 + q * .04, .024, .66 + (q % 2) * .06), .042, .036, ("#C9A67A", "#B88F62", "#D2B793")[q % 3], "timber", (0, 1, .4 * q), 0, 0, 9, "", "flat") for q in range(4)] if not k.far else None
     q_ = random.Random(3); [k.box(.022, .005, .012, "#D9BC90", .69 + q_.uniform(-.20, .20), .004, .47 + q_.uniform(-.14, .20), b=0, surf="timber", ry=q_.uniform(0, 3)) for _ in range(12 if k.near else 0)]
-    for x, z, sd, H_, R, n in ((-.78, -.80, 12, 1.62, .43, 17), (.70, -.79, 25, 1.14, .34, 12), (.90, -.50, 37, .46, .19, 6)):
+    for x, z, sd, H_, R, n in ((-.78, -.78, 12, 1.62, .38, 17), (.70, -.77, 25, 1.14, .30, 12), (.90, -.50, 37, .46, .19, 6)):
         with k.at(x, 0, z): conifer(k, sd, H_, R, .030 * H_ / 1.4, .06, n if not k.far else round(n * .36), droop=.22, ragged=.22, power=.92)
     for x, z, s, c in ((-.80, -.55, 1.2, "#8E5B3A"), (-.75, -.60, .9, "#96643F"), (-.84, -.50, .7, "#8E5B3A"), (.86, -.42, 1.1, "#A34432"), (.92, -.47, .8, "#A34432")): shroom(k, x, z, s, c)
     [k.plant("fern", x, 0, z, s, s * .85, n=4, lean=.35) for x, z, s in ((-.88, -.20, .26), (-.86, .05, .22), (.93, -.30, .24), (.52, .02, .22))] if not k.far else None

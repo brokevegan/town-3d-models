@@ -33,7 +33,7 @@ def sofa(k):
     for sx in (-1, 1):
         for z in (-.17, .175): k.leg(sx * .43, z, .055, WALNUT, .0165, lean=(sx * .008, .008 if z > 0 else -.008))
     k.softbox(.90, .080, .405, B, 0, .048, -.005, r=.016, puff=.003, n=2, cs=1, hide="-z")
-    k.softbox(.985, .355, .105, B, 0, .072, -.172, r=.038, puff=.010, n=2, cs=2, hide="-y-z", shape=lambda x, y, z: (x, y, z - .030 * max(0, y + .05)))
+    k.softbox(.944, .355, .105, B, 0, .072, -.172, r=.038, puff=.010, n=2, cs=2, hide="-y-z", shape=lambda x, y, z: (x, y, z - .030 * max(0, y + .05)))
     arm = curve([(-.038, 0), (.038, 0), (.041, .08), (.043, .145), (.053, .192), (.050, .232), (.029, .258), (0, .265), (-.029, .258), (-.050, .232), (-.053, .192), (-.043, .145), (-.041, .08), (-.038, 0)], 2)[2:-1]; arm = [(-.038, 0), *[p for p in arm if p[1] >= 0]]
     for s in (-1, 1): k.upholster([(q + s * .010 * max(0, y / .26), y) for q, y in arm], .412, B, s * .446, .046, .004, e=.011, puff=.007, piping=D)   # arms, a little rolled outwards at the top
     for s, dent in ((-1, .55), (1, .9)):

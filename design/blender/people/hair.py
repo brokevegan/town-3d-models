@@ -19,6 +19,7 @@
 # Goals: level 0 up to 5000 triangles, 1 up to 1500, 2 about 350, 3 about 90.
 from core import *
 import sheets, sdf
+from base import CROWN
 PARTS = {}; pi = math.pi
 def make(fn):
     def go(B, q):
