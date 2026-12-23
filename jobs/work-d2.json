@@ -1,0 +1,13 @@
+{
+ "id": "1798033985",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check+look",
+  "pick_up,give,take,serve,pay,carry,push",
+  "who=man",
+  "n=8",
+  "px=230",
+  "out=d2",
+  "trace=1"
+ ]
+}
