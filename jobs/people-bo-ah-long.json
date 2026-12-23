@@ -1,0 +1,15 @@
+{
+ "id": "1798042922",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "long9",
+  "longskirt+top:blouse",
+  "q=0,1",
+  "who=woman,heavy",
+  "turn=40,140,200",
+  "pose=run@0,run@.5,run@.1,walk@.1",
+  "near=body",
+  "size=.6"
+ ]
+}
