@@ -1,0 +1,14 @@
+{
+ "id": "1798031675",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "lod8",
+  "overalls+top:tee,overalls+top:hoodie,pinafore+top:longsleeve,pinafore+top:sweater,skirt+top:blouse,pleated+top:shirt",
+  "q=1,2,3",
+  "who=woman,heavy",
+  "turn=35,180",
+  "near=body",
+  "size=.62"
+ ]
+}
