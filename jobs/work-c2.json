@@ -1,0 +1,13 @@
+{
+ "id": "1798032695",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check+look",
+  "harvest,sow,feed,water,fish,pet",
+  "who=man",
+  "n=8",
+  "px=230",
+  "out=c2",
+  "trace=1"
+ ]
+}
