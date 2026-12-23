@@ -184,7 +184,7 @@ GRIP = { # how the fingers close: (fingers, tips, thumb), index finger, where th
     "fist": ((.42, .85, .8), (.25, .95), (.31, 0, .120)), "neck": ((.2, .6, 1.2), (.2, .6), (.30, 0, .165)), "glass": ((.2, .4, 1.7), (.2, .4), (.28, 0, .235)), "flat": ((-.15, -.08, -.7), (-.12, -.06), (.30, 0, .145)), "sheet": ((.10, .30, .9), (.08, .34), (.42, .03, .125)), "pen": ((.7, .6, .5), (.45, .75), (.36, .10, .13))}
 def reach(off, f, th, grip, pole=(.30, -.8, -.7), clav=(0, 0)): g = GRIP[grip]; return dict(at=SH + V3(*off), pole=pole, clav=clav, curl=g[0], index=g[1], **hand(f, th))
 def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at=at, pole=pole, wrist=(.10, 0, 0), curl=(.34, .40, .25))
-SHAFT = unit(V3(-.10, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
+SHAFT = unit(V3(.05, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
 def _over(t): # a long shaft over the shoulder: the hand in front, thumb along the shaft
     return reach((.03, -.46 + s_(t), .56), np.cross((1, 0, .12), SHAFT), SHAFT, "fist", (.5, -1, -.2))
 _side = lambda t: reach((.74 + s_(t), -1.54, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -1.00 + s_(t), .72), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
@@ -403,9 +403,9 @@ def carrot(q, i=0, l=14, tops=4):
     for j in range(k.n(tops, 3, 2)): a = j * 2.4 + i; d = V3(cos(a), 0, sin(a)); k.leaf([(0, -.3, 0), d * 1.6 + V3(0, 4.5, 0), d * 4.6 + V3(0, 8.5 - j * .5, 0)], 2.7, "leaf" if j % 2 else "leaf2", n=k.n(3, 2, 1), fold=.35)
     return k
 @thing("karotte", "side", up=1)
-def karotte(q): # carrots lying across the basket, tips to the outside, greens to the other side
+def karotte(q): # carrots lying across the basket, greens to the outside, tips to the person
     k = basket(Kit(q), 13.5, 12, 23); A = [(-6.6, 14.4, 5.4, 6), (-2.3, 15.0, 6.0, 2), (2.2, 14.8, 5.2, -3), (6.6, 14.3, 5.8, -7)]; B = [(-4.4, 18.0, 5.0, 4), (0, 18.7, 5.6, -2), (4.5, 18.0, 4.8, -5)]
-    for j, (z, y, x, a) in enumerate((A + B) if q < 3 else A[::2] + B[::2]): k.put(carrot(q, j, 18.5, 4 if j < 4 else 3), (x, y, z), rot(0, a, -86 + 5 * (j % 3)), 1.06)
+    for j, (z, y, x, a) in enumerate((A + B) if q < 3 else A[::2] + B[::2]): k.put(carrot(q, j, 18.5, 4 if j < 4 else 3), (-x, y, z), rot(0, a, 86 - 5 * (j % 3)), 1.06)
     return k
 def lettuce(q, i=0, r=8.4, lay=3):
     k = Kit(q)
@@ -612,7 +612,7 @@ def roll(q, i=0):
 def napkin_basket(k, r=13, h=6.5, nc=13):
     """A low bread basket with a checked cloth hanging over its rim. Contents lie at about y = h."""
     basket(k, r, h, 1); n = len(k.f); k.f, k.a, k.u = [[x[j] for j in range(n) if k.v[k.f[j][0]][1] <= h + 1.7 and k.a[j][1] != .72] for x in (k.f, k.a, k.u)]      # (no handle)
-    cloth(k, r - 1.9, h + 2.0, r + 2.6, h * .62, 3.2, n=nc); k.hand, k.hand2 = V3(-7.2, 0, -7), V3(7.2, 0, -7); return k
+    cloth(k, r - 1.9, h + 2.4, r + 2.6, h * .62, 3.2, n=nc); k.hand, k.hand2 = V3(-7.2, 0, -7), V3(7.2, 0, -7); return k
 q_ = lambda k: k.q == 1
 @thing("broetchen", "narrow", up=1)
 def broetchen(q): k = napkin_basket(Kit(q)); return many(k, roll, dome(k.n(7, 6, 5), 8.2, 6.2, 4.6, 2, .06), 14, (.98, 1.1))
@@ -950,15 +950,15 @@ def cabbage_roll(q, i=0, l=12.0, cut=False):
     def P(u, v): t = v * top; a = math.radians(35) + tau * u; e = sin(pi * min(1, max(0, t))) ** .42; r = 3.0 * e * (1 + .17 * u) * f(V3(cos(a), t * 3, sin(a))) * (1 + (.03 * cos(t * 38) if q == 1 else 0) * u); return V3(-l / 2 * cos(pi * t) * (1 if t < .5 else .98), r * cos(a) * .98, r * sin(a) * 1.02)
     k.grid(P, nu, nv, "leafc", lambda u, v: 1.02 if int(v * nv) % 2 else .98); k.grid(lambda u, v: lerp(P(0, v), P(1, v), u), 1, nv, "leafc2")
     if q == 1: [k.line([P(u0 + du * j / 4, .5 * top + s_ * .30 * j / 4) * 1.025 for j in range(5)], .30, "leafc2", up=P(u0, .5) * V3(0, 1, 1)) for u0, du in ((.86, -.10), (.62, -.12)) for s_ in (-1, 1)]
-    if q == 1: k.grid(lambda s_, t: P(.90 + (2 * s_ - 1) * (.075 + .03 * sin(t * 11 + i)) * sin(pi * t) ** .5, .22 + (.52 if cut else .40) * t) * V3(1, 1.03, 1.03), 5, 7, "gravy")
+    if q == 1: k.grid(lambda s_, t: P(.90 + (2 * s_ - 1) * (.075 + .03 * sin(t * 11 + i)) * sin(pi * t) ** .5, .22 + (.52 if cut else .40) * t) * V3(1, 1.03, 1.03), 4, 5, "gravy")
     if cut: O = [(-P(j / nu, 1)[2], P(j / nu, 1)[1]) for j in range(nu)]; k.put(bread(q, O, .15, "leafc2", "meat", .80), (P(0, 1)[0], 0, 0), rot(0, 90)); k.cutline = O
     return k
 @thing("kohlroulade", "flat", up=1)
 def kohlroulade(q): # two rolls in gravy, one of them cut open, potatoes
     k = plate(Kit(q), 13.5, "china", "china2"); k.lathe([(9.4, 1.15), (8.8, 1.45), (0, 1.5)], k.n(20, 8, 6), "gravy", wob=lambda a, r, y: 1 + .07 * sin(a * 3) + .05 * sin(a * 5 + 1)); a = cabbage_roll(q, 0, 13); b = cabbage_roll(q, 1, 13, True)
-    for x in k.n((-2.6, 2.6), (0,), ()): a.rod([V3(x + .3 * sin(b_), 3.42 * cos(b_), 3.42 * sin(b_)) for b_ in [tau * j / k.n(11, 6) for j in range(k.n(12, 7))]], .24, 3, "string", caps=(False, False))
+    for x in k.n((-2.6, 2.6), (0,), ()): a.rod([V3(x + .3 * sin(b_), 3.42 * cos(b_), 3.42 * sin(b_)) for b_ in [tau * j / k.n(9, 6) for j in range(k.n(10, 7))]], .24, 3, "string", caps=(False, False))
     k.put(a, (-.6, 4.2, -4.0), rot(0, -20)); k.put(b, (-1.8, 4.1, 3.0), rot(0, -28)); q < 3 and k.put(bread(q, b.cutline, 1.5, "leafc", "meat", .80), (6.4, 3.0, 5.4), rot(0, 62) @ rot(-52))
-    [k.ball((2.3, 1.8, 1.9), k.n(9, 5, 4), k.n(6, 3, 3), "eggY2", at=p) for p in ((8.6, 2.9, -1.4), (7.4, 2.9, -5.6), (9.6, 2.7, 2.0))[:k.n(3, 3, 2)]]; return sprinkle(k, k.n(20, 5, 0), ((-8, 10), (-7, 7)), 5, CHIVE, .6)
+    [k.ball((2.3, 1.8, 1.9), k.n(9, 5, 4), k.n(6, 3, 3), "eggY2", at=p) for p in ((8.6, 2.9, -1.4), (7.4, 2.9, -5.6), (9.6, 2.7, 2.0))[:k.n(3, 3, 2)]]; return sprinkle(k, k.n(16, 5, 0), ((-8, 10), (-7, 7)), 5, CHIVE, .6)
 def fritter(q, i=0, r=5.4):
     k = Kit(q); wob = lambda a, rr, y: 1 + .06 * sin(a * 3 + i) + (.05 * sin(a * 9 + i * 2) if q == 1 else 0); k.lathe([(r * .93, 0), (r, .6), (r * .9, 1.15, "baked2"), (r * .62, 1.35, "baked"), (0, 1.25, "baked")] if q == 1 else [(r, 0), (r * .95, 1.2, "baked2"), (0, 1.3, "baked")], k.n(18, 8, 6), "baked2", wob=wob); q == 1 and [k.line([V3(c * cos(a) - .9 * cos(b), 1.42, c * sin(a) - .9 * sin(b)), V3(c * cos(a), 1.6, c * sin(a)), V3(c * cos(a) + .9 * cos(b), 1.42, c * sin(a) + .9 * sin(b))], .42, "cheddar" if j % 2 else "baked2", up=V3(0, 1, 0)) for j, (a, b, c) in enumerate([(j * 2.4, j * 1.7 + i, r * .8 * math.sqrt((j + .5) / 12)) for j in range(12)])]; return k
 @thing("kartoffelpuffer", "flat", up=1)
@@ -968,7 +968,7 @@ def pan(k, r=9.5, h=4.6, slot="iron", fill="cheese2"): # a small serving pan wit
     n = k.n(26, 9, 7); k.lathe([(0, 0), (r * .82, 0), (r * .97, h * .8), (r, h), (r * .94, h), (r * .88, h * .7), (0, h * .7, fill)] if k.q == 1 else [(r * .82, 0), (r, h), (r * .92, h * .75), (0, h * .75, fill)], n, slot); [k.rod([(s_ * r * .92, h * .8, -2.4), (s_ * (r + 2.6), h * .95, -1.6), (s_ * (r + 2.6), h * .95, 1.6), (s_ * r * .92, h * .8, 2.4)], .55, k.n(5, 3, 3), slot, n=k.n(7, 4, 3)) for s_ in (-1, 1)]; k.hand = V3(0, 0, 0); return k
 @thing("kaesespaetzle", "flat", up=1)
 def kaesespaetzle(q):
-    k = pan(Kit(q)); k.lathe([(8.2, 3.6), (6.6, 5.4), (3.4, 6.8), (0, 7.2)], k.n(14, 8, 6), "cheddar", .93); noodles(k, (0, 4, 0), k.n(38, 11, 3), 7.8, ("cheese2", "vanilla", "cheddar", "cheese2", "eggY2"), 3, .52)
+    k = pan(Kit(q)); k.lathe([(8.2, 3.6), (6.6, 5.4), (3.4, 6.8), (0, 7.2)], k.n(14, 8, 6), "cheddar", .93); noodles(k, (0, 4, 0), k.n(37, 11, 3), 7.8, ("cheese2", "vanilla", "cheddar", "cheese2", "eggY2"), 3, .52)
     if q < 3: R = random.Random(4); [k.rod([V3(x + 1.4 * cos(b) , 7.4 + .3 * sin(b * 2 + i), z + 1.2 * sin(b)) for b in [tau * j / 6 for j in range(k.n(6, 5))]], .30, 3, "baked2") for i, (x, z) in enumerate(((0, 0), (1.8, 1.0), (-1.4, 1.5), (.4, -1.7), (-2.0, -.6))[:k.n(5, 3)])]
     return sprinkle(k, k.n(22, 5, 0), ((-6, 6), (-6, 6)), 7, CHIVE, .65, "chive")
 @thing("kuerbisauflauf", "front", up=1)

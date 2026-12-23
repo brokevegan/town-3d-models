@@ -1,0 +1,15 @@
+{
+ "id": "1798013959",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "check",
+  "karotte",
+  "hoe",
+  "rake",
+  "broom",
+  "fishingrod",
+  "weizen",
+  "hafer",
+  "basket"
+ ]
+}
