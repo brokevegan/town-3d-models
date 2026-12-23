@@ -193,14 +193,14 @@ class Held:
     def __init__(s, lean=.05):
         import rig, clips; L, hp, _ = rig.solve(clips.CLIPS["idle"]["fn"](0.0)); G, X = rig.fk(L, hp); R = G["handL"]; a = lean; T = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); s.R = R.T @ T; s.o = J["handL"] + ARM_DIR * s.GRIP[0] - unit(V3(1, 1, 0)) * s.GRIP[2]
     def put(s, m): m.v = [s.o + s.R @ p for p in m.v]; m.w = [W(handL=1)] * len(m.v); return m
-def handle(m, z, y, top, r, slot, q, x=0.0, flat=1.0, w=1.0, n=(13, 7)):
-    """A handle from (z, y) over the fist (height `top`) to (-z, y)."""
-    P = spline([V3(x, y, z), V3(x, lerp(y, top, .55), z * .86), V3(x, top - .012, z * .34 * w), V3(x, top, 0), V3(x, top - .012, -z * .34 * w), V3(x, lerp(y, top, .55), -z * .86), V3(x, y, -z)], n[q]); tube(P, r if isinstance(r, tuple) else (r, r * flat), [6, 4][q], m=m, slot=slot, reg="torso", up=V3(1, 0, 0)); return P
+def handle(m, z, y, top, r, slot, q, x=0.0, flat=1.0, w=1.0, n=(13, 7), out=.045):
+    """A handle from (z, y) over the fist (height `top`) to (-z, y); behind the fist it bends round the hip by `out`."""
+    P = spline([V3(x, y, z), V3(x, lerp(y, top, .55), z * .86), V3(x, top - .012, z * .34 * w), V3(x, top, 0), V3(x + out * .4, top - .012, -z * .34 * w), V3(x + out, lerp(y, top, .55), -z * .86), V3(x + out * .2, y, -z)], n[q]); tube(P, r if isinstance(r, tuple) else (r, r * flat), [6, 4][q], m=m, slot=slot, reg="torso", up=V3(1, 0, 0)); return P
 AX = (V3(0, 0, -1), V3(0, 1, 0), V3(1, 0, 0))      # a case with its front turned outwards
 @bag("tote")
 def tote(B, q, id):
     """A cloth bag: two long handles, a turned hem, soft folds, a heart printed on it."""
-    m = Mesh(); H = Held(.06); c = Case((.02, -.98, 0), (.80, .92, .16), AX, 3.0, 9.0, .30, taper=-.04, sag=.45); n = [24, 12][q]; A = [TAU * (i + .5) / n for i in range(n)]; fold = lambda a, v: .014 * math.sin(5 * a + 2 * v) * (1 - .4 * v); rows = [-.985, -.94, -.7, -.3, .1, .5, .80, .80, .96] if not q else [-.97, -.6, .2, .96]; R = []
+    m = Mesh(); H = Held(.10); c = Case((.02, -.98, 0), (.80, .92, .16), AX, 3.0, 9.0, .30, taper=-.04, sag=.45); n = [24, 12][q]; A = [TAU * (i + .5) / n for i in range(n)]; fold = lambda a, v: .014 * math.sin(5 * a + 2 * v) * (1 - .4 * v); rows = [-.985, -.94, -.7, -.3, .1, .5, .80, .80, .96] if not q else [-.97, -.6, .2, .96]; R = []
     for k, v in enumerate(rows): R.append(m.ring([(lambda p, nn: p + nn * (fold(a, v) + (.006 if k > 6 else 0)))(*c.on(a, v)) for a in A], None))
     for k, (a, b) in enumerate(zip(R, R[1:])):
         if rows[k] != rows[k + 1]: m.bridge(b, a, slot="bag", reg="torso", tone=1.0 if k < 6 else .94)
@@ -217,7 +217,7 @@ def tote(B, q, id):
 @bag("handbag")
 def handbag(B, q, id):
     """A small leather bag: rounded flap with a round clasp, stitched edge, stiff handle on rings, feet."""
-    m = Mesh(); H = Held(.06); c = Case((.03, -.62, 0), (.64, .50, .24), AX, 3.2, 3.6, .16, taper=.16, sag=.28); c.mesh(m, [22, 12][q], [-.985, -.92, -.72, -.35, .1, .5, .8, .94, .985] if not q else [-.97, -.7, 0, .7, .97], None); ks, nx = [9, 4][q], [11, 5][q]; G = []
+    m = Mesh(); H = Held(.10); c = Case((.03, -.62, 0), (.64, .50, .24), AX, 3.2, 3.6, .16, taper=.16, sag=.28); c.mesh(m, [22, 12][q], [-.985, -.92, -.72, -.35, .1, .5, .8, .94, .985] if not q else [-.97, -.7, 0, .7, .97], None); ks, nx = [9, 4][q], [11, 5][q]; G = []
     for j in range(ks + 1):
         k = j / ks; row = []
         for i in range(nx):
@@ -236,7 +236,7 @@ def handbag(B, q, id):
 @bag("briefcase")
 def briefcase(B, q, id):
     """A leather case: gusset, wide flap with two straps and locks, stiff handle on a plate."""
-    m = Mesh(); H = Held(.05); c = Case((.03, -.47, 0), (1.00, .68, .22), AX, 7.0, 9.0, .06, sag=.10); c.mesh(m, [20, 12][q], [-.985, -.93, -.5, 0, .5, .93, .985] if not q else [-.97, 0, .97], None, slots=lambda a, v: ("bag2", .95) if abs(math.cos(a)) > .92 else ("bag", 1.0)); ks, nx = [8, 4][q], [9, 5][q]; G = []
+    m = Mesh(); H = Held(.09); c = Case((.03, -.47, 0), (1.00, .68, .22), AX, 7.0, 9.0, .06, sag=.10); c.mesh(m, [20, 12][q], [-.985, -.93, -.5, 0, .5, .93, .985] if not q else [-.97, 0, .97], None, slots=lambda a, v: ("bag2", .95) if abs(math.cos(a)) > .92 else ("bag", 1.0)); ks, nx = [8, 4][q], [9, 5][q]; G = []
     for j in range(ks + 1):
         k = j / ks; row = []
         for i in range(nx):
@@ -255,12 +255,12 @@ def briefcase(B, q, id):
 @bag("basket")
 def basket(B, q, id):
     """A shopping basket of willow with an arched handle, woven rows, a braided rim, apples, bread and greens."""
-    m = Mesh(); H = Held(.16); cy, hh = -.98, .46; n = [28, 14][q]; A = [TAU * i / n for i in range(n)]; shape = lambda k: (lerp(.165, .235, k ** .8), lerp(.29, .395, k ** .8)); cx = .08
+    m = Mesh(); H = Held(.19); cy, hh = -.98, .46; n = [28, 14][q]; A = [TAU * i / n for i in range(n)]; shape = lambda k: (lerp(.165, .235, k ** .8), lerp(.29, .395, k ** .8)); cx = .08
     def ring_(k, d=0.0, wv=0.0): a, b = shape(k); return [V3(cx + (a + d + wv * (1 if i % 2 else -1)) * math.cos(t), cy + hh * k, (b + d + wv * (1 if i % 2 else -1)) * math.sin(t)) for i, t in enumerate(A)]
     rows = [(0, 0, 0)] + [(k / 9, .010 * (1 if k % 2 else -.2), .010 * (1 if k % 2 else -1)) for k in range(1, 9)] + [(1, 0, 0)] if not q else [(0, 0, 0), (.5, .008, 0), (1, 0, 0)]; R = [m.ring(ring_(*r), None) for r in rows]; m.face(R[0], slot="bag", tone=.7, reg="torso")
     for i, (a, b) in enumerate(zip(R, R[1:])): m.bridge(b, a, slot="bag", reg="torso", tone=1.0 if i % 2 else .88)
     rim_ = ring_(1.0, .006); N_ = n * (2 if not q else 1); a, b = shape(1.0); L = [V3(cx + (a + .010 + .010 * math.cos(9 * t)) * math.cos(t), cy + hh + .012 * math.sin(9 * t), (b + .010 + .010 * math.cos(9 * t)) * math.sin(t)) for t in [TAU * i / N_ for i in range(N_ + 1)]]; tube(L, .026, [5, 4][q], m=m, slot="bag2", reg="torso", caps=(False, False), up=V3(0, 1, 0)); fl = m.ring(ring_(.70, -.02), None); m.face(fl[::-1], slot="dark", reg="torso", tone=.8)
-    P = spline([V3(cx, cy + hh * .55, .375), V3(cx, cy + hh + .10, .392), V3(cx * .8, cy + hh + .34, .290), V3(cx * .3, -.035, .115), V3(0, .004, 0), V3(cx * .3, -.035, -.115), V3(cx * .8, cy + hh + .34, -.290), V3(cx, cy + hh + .10, -.392), V3(cx, cy + hh * .55, -.375)], [21, 9][q]); tube(P, lambda t: (.027, .020 + .002 * math.sin(60 * t)), [6, 4][q], m=m, slot="bag2", reg="torso", up=V3(1, 0, 0))
+    P = spline([V3(cx, cy + hh * .55, .375), V3(cx, cy + hh + .10, .392), V3(cx * .8, cy + hh + .34, .290), V3(cx * .3, -.035, .115), V3(0, .004, 0), V3(cx * .3 + .035, -.035, -.115), V3(cx * .8 + .045, cy + hh + .34, -.290), V3(cx, cy + hh + .10, -.392), V3(cx, cy + hh * .55, -.375)], [21, 9][q]); tube(P, lambda t: (.027, .020 + .002 * math.sin(60 * t)), [6, 4][q], m=m, slot="bag2", reg="torso", up=V3(1, 0, 0))
     y = cy + hh
     for x, h, z, r, sl in ((.10, .02, .17, .088, "red"), (.00, .03, .02, .085, "red"), (.17, .025, .02, .082, "yellow")): ball((cx - .06 + x, y + h, z), (r, r * .92, r), [10, 6][q], [6, 4][q], m=m, slot=sl, reg="torso")
     tube(spline([V3(cx - .05, y - .08, -.10), V3(cx - .02, y + .10, -.17), V3(cx + .02, y + .27, -.24)], [5, 3][q]), lambda t: (.058 - .018 * t * t, .052 - .016 * t * t), [8, 5][q], m=m, slot="wood", reg="torso", tone=1.15)

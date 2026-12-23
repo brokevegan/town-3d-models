@@ -1,0 +1,9 @@
+{
+ "id": "1798034612",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "holes",
+  "hat:hijab,hat:hood",
+  "0,1"
+ ]
+}
