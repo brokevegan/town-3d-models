@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_b
 from clothes import *
 from sdf import reduce as fewer
 pi = math.pi; TAU = 2 * pi; UPV = V3(1, 1, 0) / math.sqrt(2); FAR = (0, 0, .028, .034)      # large triangles cut corners: the far levels stand off a little more
+RIB = 1.001      # the tone that marks a knitted band (hem, cuff, collar): done() lays its weave so that it shows upright ribs, without folds and without the pattern of the cloth
 def tb(rows): f = table(rows); return lambda x: float(f(x)[0])
 def wrap_(a): return (a + pi) % TAU - pi
 def arm_at(p):
@@ -21,7 +22,7 @@ def arm_at(p):
 ROW = ([3.22, 3.50, 3.80, 4.07, 4.30, 4.52, 4.72], [3.22, 3.48, 3.80, 4.07, 4.30, 4.52, 4.72], [3.30, 3.86, 4.30, 4.52, 4.72], [3.62, 4.30, 4.52, 4.72])
 ARM = ([.05, .22, .46, .76, 1.02, 1.22, 1.50], [.05, .34, .70, 1.04, 1.30, 1.64], [.05, .56, 1.08], [.05, 1.0])
 NECK_ = ([4.85, (-.03, .024), (.02, .020)], [4.85, (-.03, .024), (.02, .020)], [(.012, .026)], [(.014, .028)])
-TUCK = ([(3.08, .000), (3.400, .000), (3.470, .008), (3.436, .040), (3.474, .066), (3.560, .070)], [(3.08, .000), (3.41, .000), (3.432, .060), (3.52, .078)], [(3.38, .016), (3.46, .072)], [(3.42, .060)])
+TUCK = ([(3.25, .000), (3.400, .000), (3.470, .008), (3.436, .040), (3.474, .066), (3.560, .070)], [(3.08, .000), (3.41, .000), (3.432, .060), (3.52, .078)], [(3.38, .016), (3.46, .072)], [(3.42, .060)])
 def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056), (4.5, .022)), sleeve=((0, .012), (1.1, .034), (1.93, .028)), drape=.5, tuck=False, slot="top", arm_slot=None, soft=4, least=(.018, .024, .044, .054)):
     """body: how far the cloth stands off by pattern height; sleeve: the same along the arm; sl: where the sleeve ends (0 = no arms); tuck: worn inside the trousers and falling over the waistband."""
     if slot != "white": shell.now = (B, q)
@@ -32,7 +33,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     if q < 2: m.relax(soft if q == 0 else 1, .5, lambda p: abs(p[0]) < .95 and 4.15 < dn(p[1]) < ((5.1 if q == 0 else 4.8) if abs(p[0]) > .10 else 4.7))
     m.orient(); keep = up(3.50) if tuck else -9; short = .5 < sl < .95; ends = {i: m.v[i].copy() for i in (armpoints(m) if sl else ()) if arm_at(m.v[i])[0] > sl - .02}
     B.lift(m, least[q], only=lambda p: p[1] > keep)
-    if q < 2 and slot != "white": B.lift(m, (.032, .038)[q], only=lambda p: abs(p[0]) > .30 and p[1] > 4.45)
+    if q < 2 and slot != "white" and sl: B.lift(m, (.032, .038)[q], only=lambda p: abs(p[0]) > .30 and p[1] > 4.45)
     if q < 2 and slot != "white":
         for i, p in enumerate(m.v):
             t = smooth(.0, -.08, p[2]) * smooth(.08, .26, abs(p[0])) * smooth(.90, .72, abs(p[0])) * smooth(4.30, 4.58, p[1]) * smooth(5.04, 4.88, p[1])
@@ -46,7 +47,7 @@ def shell(B, q, hem=3.0, sl=1.93, body=((3.0, .080), (3.45, .056), (3.72, .056),
     m.tucked = tuck
     if tuck and q < 2:
         for i, p in enumerate(m.v):
-            if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, .003 if q == 0 else lerp(-.030, .000, smooth(3.10, 3.35, dn(p[1]))))      # (large triangles: well inside the trousers)
+            if dn(p[1]) < 3.424: k, n, d, _ = B.near(p, SKIN); m.v[i] = k + n * min(d, lerp(-.020, .003, smooth(3.25, 3.40, dn(p[1]))) if q == 0 else lerp(-.030, .000, smooth(3.10, 3.35, dn(p[1]))))      # (large triangles: well inside the trousers)
     return fill(m) if q and slot != "white" else m
 def armpoints(m): return sorted({i for f, a in zip(m.f, m.a) if a[2][:3] == "arm" for i in f})
 def crumple(m, places, seed=0.0, sl=None, back=True, hem=3.0):
@@ -253,8 +254,8 @@ def frill(m, B, P, wide, waves, high=.020, slot="top", reg="torso", closed=True,
     if (sum(np.dot(d, c - p) for d, p in zip(D, P)) < 0) != away: D = [-d for d in D]
     for _ in range(7): D = [unit(D[i - 1] + 2 * D[i] + D[(i + 1) % n]) for i in range(n)] if closed else D
     R = []; w = F(wide)
-    for k, (d, h, v) in enumerate(((-.10, .3, 0), (.10, 1.0, .25), (.55, 1.25, .75), (1.0, 1.0, 1.25))):
-        Q = [p + D[i] * w(i / n) * d + N[i] * (up_ * h + high * v * math.sin(TAU * waves * i / n)) + T[i] * high * .22 * v * math.cos(TAU * waves * i / n) for i, p in enumerate(P)]; Q = outside(tr, clear(B, Q, .012), (.004, .012, .012, .012)[k]); R.append(m.ring(Q, wt(B, Q)))
+    for k, (d, h, v) in enumerate(((-.10, .3, 0), (.10, 1.0, .25), (.55, 1.25, .75), (1.0, 1.0, 1.25)) + ((.985, .45, 1.25),) * (q == 0)):
+        Q = [p + D[i] * w(i / n) * d + N[i] * (up_ * h + high * v * math.sin(TAU * waves * i / n)) + T[i] * high * .22 * v * math.cos(TAU * waves * i / n) for i, p in enumerate(P)]; Q = outside(tr, clear(B, Q, .012), (.004, .012, .012, .012, .004)[k]); R.append(m.ring(Q, wt(B, Q)))
     for k, (a, b) in enumerate(zip(R, R[1:])): m.bridge(a, b, closed=closed, slot=slot, reg=reg, tone=1.0)
     return R
 
@@ -269,7 +270,7 @@ def ends_at(m, B, q, h=-.004):
     """Under a collar with a stand the cloth stops at height h over the foot of the neck."""
     if q < 2: cut(m, lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), h)[1] if abs(p[0]) < .34 and p[1] > 4.6 else -1)
     return m
-def crew(m, B, q, wide=.215, front=.045, back=.018, w=.052, high=.017, slot="top", rib=.0, n=34, tone=.95, pw=2.8):
+def crew(m, B, q, wide=.215, front=.045, back=.018, w=.052, high=.017, slot="top", rib=.0, n=34, tone=RIB, pw=2.8):
     """A round neck: the cloth is cut out and gets a knitted band of width w."""
     if q > 1: return
     cut(m, dip(B, wide, front, back, pw)); bound(m, B, q, (n, 18), slot=slot, tone=tone, rib=rib, rows=[(-w, -.004), (-w + .003, high * .95), (.006, high), (.014, high * .2), (.002, -.012)] if q == 0 else [(-w, .002), (0, high), (.008, -.010)])
@@ -284,11 +285,11 @@ def collar(m, B, q, gap=.09, stand=.118, fall=.114, tip=.125, at=.30, wide=.26, 
         R.append(m.ring(P, wt(B, P)))
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot=slot, reg="collar")
     return R
-def far_collar(m, B, q, rows, slot="top", n=(10, 6), dip=.0):
+def far_collar(m, B, q, rows, slot="top", n=(10, 6), dip=.0, gap=0.0):
     """From afar: a collar in one piece."""
     k = n[q - 2]; R = []; fr = lambda a: min(a, TAU - a)
-    for h, o in rows: P = [B.neck(a, h - dip * gauss(fr(a), .4), o) for a in (TAU * i / k for i in range(k))]; R.append(m.ring(P, wt(B, P)))
-    for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="collar")
+    for h, o in rows: P = [B.neck(a, h - dip * gauss(fr(a), .4), o) for a in (TAU * i / k if not gap else lerp(gap, TAU - gap, i / (k - 1)) for i in range(k))]; R.append(m.ring(P, wt(B, P)))
+    for a, b in zip(R, R[1:]): m.bridge(a, b, closed=not gap, slot=slot, reg="collar")
 _WALK = {}
 def down(B, t, s, off):
     """A point on the skin s away from the foot of the neck in direction t, walking down over chest, shoulder or back."""
@@ -309,15 +310,18 @@ def hits(tree, P, z=1, off=.0):
         if h[0] is None: h = tree.find_nearest(Vector((x, y, .3 * z)))
         n = np.array(h[1]); n = -n if n[2] * z < 0 else n; A.append(np.array(h[0]) + n * off); N.append(n)
     return A, N
+def seat(tree, x, y, r=.022, z=1):
+    """Where a button sits: on the highest spot under it, facing the way the cloth faces there on average."""
+    A, N = hits(tree, [(x, y), (x - r, y), (x + r, y), (x, y - r), (x, y + r)], z); n = unit(np.mean(N, axis=0)); return A[0] + n * max([0.0] + [float(np.dot(a - A[0], n)) for a in A]), n
 def strip(m, B, tree, P, w, z=1, h=.010, slot="top", reg="torso", tone=1.0, off=.002, n=None):
     """A flat strip on the cloth along a drawn line."""
     if n: P = [(p[0], p[1]) for p in even([V3(x, y, 0) for x, y in P], n, closed=False)]
     return lay(m, B, tree, P, w, z, h, slot, reg, tone, off)
 def lay(m, B, tree, P, w, z=1, h=.010, slot="top", reg="torso", tone=1.0, off=.002):
     """The body of a strip: left edge, right edge and the way over it, each point set down on the cloth by itself."""
-    k = len(P); L, R = [], []
-    for i in range(k): d = unit(V3(P[min(i + 1, k - 1)][0], P[min(i + 1, k - 1)][1], 0) - V3(P[max(i - 1, 0)][0], P[max(i - 1, 0)][1], 0)); e = V3(-d[1], d[0], 0) * w / 2; L.append((P[i][0] + e[0], P[i][1] + e[1])); R.append((P[i][0] - e[0], P[i][1] - e[1]))
-    (A, Na), (C, Nc) = hits(tree, L, z), hits(tree, R, z); W1, W2 = wt(B, A), wt(B, C); r = [m.ring([a - m_ * .006 for a, m_ in zip(A, Na)], W1), m.ring([lerp(a, c, .06) + m_ * (h + off) for a, c, m_ in zip(A, C, Na)], W1), m.ring([lerp(c, a, .06) + m_ * (h + off) for a, c, m_ in zip(A, C, Nc)], W2), m.ring([c - m_ * .006 for c, m_ in zip(C, Nc)], W2)]
+    k = len(P); L, R = [], []; w, hh = F(w), F(h); H = [hh(i / (k - 1)) for i in range(k)]
+    for i in range(k): d = unit(V3(P[min(i + 1, k - 1)][0], P[min(i + 1, k - 1)][1], 0) - V3(P[max(i - 1, 0)][0], P[max(i - 1, 0)][1], 0)); e = V3(-d[1], d[0], 0) * w(i / (k - 1)) / 2; L.append((P[i][0] + e[0], P[i][1] + e[1])); R.append((P[i][0] - e[0], P[i][1] - e[1]))
+    (A, Na), (C, Nc) = hits(tree, L, z), hits(tree, R, z); W1, W2 = wt(B, A), wt(B, C); r = [m.ring([a - m_ * .006 for a, m_ in zip(A, Na)], W1), m.ring([lerp(a, c, .06) + m_ * (h + off) for a, c, m_, h in zip(A, C, Na, H)], W1), m.ring([lerp(c, a, .06) + m_ * (h + off) for a, c, m_, h in zip(A, C, Nc, H)], W2), m.ring([c - m_ * .006 for c, m_ in zip(C, Nc)], W2)]
     for a, b in zip(r, r[1:]): m.bridge(a, b, closed=False, slot=slot, reg=reg, tone=tone)
     return m
 def patch(m, B, tree, corners, nx=4, ny=3, z=1, off=.015, slot="top", reg="torso", tone=1.02, puff=.0, lip=.0):
@@ -333,7 +337,7 @@ def placket(m, B, q, y1, y0, w=.085, buttons=7, x=0.0, slot="top", bslot="button
     t = m.bvh(); n = max(6, min(19, int((y1 - y0) / .10) + 2)) if q == 0 else 7; lay(m, B, t, [(x, y) for y in np.linspace(y1, y0, n)], w, 1, .011, slot, "torso", tone, .002 if q == 0 else .010)
     if buttons:
         t = m.bvh()
-        for y in np.linspace(y1 - first, y0 + .10, buttons): (p,), (n_,) = hits(t, [(x, y)]); stud(m, p, n_, r * (1 + .3 * q), B.weights(p, SKIN), bslot, q=q)
+        for y in np.linspace(y1 - first, y0 + .10, buttons): p, n_ = seat(t, x, y, r); stud(m, p, n_, r * (1 + .3 * q), B.weights(p, SKIN), bslot, q=q)
 def app_zone(B):
     """The zones of the skin as build.py cuts them: "collar" ends a little under the foot of the neck."""
     if not hasattr(B, "_az"):
@@ -345,16 +349,16 @@ def bare(m, B, q, g=None, arms=False, most=(240, 72, 46, 26)):
     m.own = "arms" if arms else "neck"
     if q > 1 and g is None: return m
     r = dip(B, .205, .05, .03); foot = lambda p: p[1] - B.neck(math.atan2(p[0], p[2] + .01), 0)[1]; val = lambda p: float(max(g(p) if g else -9, r(p) if p[1] > 4.4 else -9)); Z = app_zone(B); margin = (.12 if arms else .22) + .03 * (q > 0)
-    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.03 if q == 0 else .08) or arms and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < (.56 if q == 0 else .62))
+    def want(i, z): return z in ("chest", "collar") or z == "neck" and foot(B.C[i]) < (.03 if q == 0 else .08) or arms and q > 1 and z == "uparmA" and arm_at(B.C[i])[0] < .20 or arms and q < 2 and (z == "uparmA" or z == "uparmB" and arm_at(B.C[i])[0] < (.56 if q == 0 else .62))
     f = [B.F[i] for i, z in enumerate(Z) if want(i, z) and max(val(B.V[j]) for j in B.F[i]) > -margin]
     if not f: return m
     if not hasattr(B, "_nn"): B._nn = np.array(B.as_mesh().orient().normals())
     u = sorted({i for t in f for i in t}); at = {j: i for i, j in enumerate(u)}; s = Mesh(); s.v = [B.V[i].copy() for i in u]; s.w = [B.W[i].copy() for i in u]; s.f = [tuple(at[i] for i in t) for t in f]; s.a = [("skin", 1.0, "torso")] * len(f)
     if sum(len(t) - 2 for t in f) > most[q]: s = fewer(s, most[q], keep=lambda p: .8 if p[1] > 4.5 and abs(p[0]) < .30 or arms and abs(p[0]) > .8 else 0)
-    s.v = [np.array(B.near(p)[0]) for p in s.v]; X = B.V[u]; NN = B._nn[u]; NN = NN * np.sign((NN * (X - X.mean(axis=0) * V3(0, 1, 0))).sum() or 1); o = len(m.v); m.nn = getattr(m, "nn", {}); d = .0015 if q == 0 else .010
+    s.v = [np.array(B.near(p)[0]) for p in s.v]; X = B.V[u]; NN = B._nn[u]; NN = NN * np.sign((NN * (X - X.mean(axis=0) * V3(0, 1, 0))).sum() or 1); o = len(m.v); m.nn = getattr(m, "nn", {}); d = .007 if q == 0 else .010
     for i, p in enumerate(s.v):
-        n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = (.030, .040, .055, .060)[q] * smooth(-.02, -.8 * margin, val(p)) + (d * (smooth(-.060, -.030, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
-        if arms and abs(p[0]) > .6: k += d * smooth(.48, .54, arm_at(p)[0])
+        n = NN[int(np.argmin(np.linalg.norm(X - p, axis=1)))]; k = (.030, .040, .055, .060)[q] * (smooth(-.02, -.8 * margin, val(p)) if q != 1 else smooth(.0, -.5 * margin, val(p))) + (d * (smooth(-.056, -.034, foot(p)) if q == 0 else smooth(-.01, .03, foot(p))) if p[1] > 4.5 and abs(p[0]) < .34 else 0)
+        if arms and abs(p[0]) > .55: k += d * smooth(.48, .54, arm_at(p)[0]) if q < 2 else .014 * smooth(-.04, .06, arm_at(p)[0])
         s.v[i] = p - n * k; m.nn[o + i] = n
     # (core.py knows six regions only and turns unknown ones into "body"; a jacket never covers the region "leg" of a top)
     s.a = [("skin", 1.0, "leg_" if abs(x) < .46 or not arms else "armL" if x > 0 else "armR") for x in (float(np.mean([s.v[i][0] for i in f])) for f in s.f)]
@@ -396,10 +400,19 @@ def sewn(m, B, ring, rows, slot, tone, into, on=SKIN):
     """Level 1: the binding is sewn on last, along the edge the simplified cloth really has, so that no gap opens between them."""
     t = Mesh(); t.v, t.w = m.v, m.w; ks = [k for k, b in enumerate(largest(m)) if b]; t.f, t.a = [m.f[k] for k in ks], [m.a[k] for k in ks]; R = rims(t)
     if ring not in R: return
+    X = [np.array(m.v[i]) for i in R[ring]]; j = min((k for k in range(len(X)) if X[k][2] > 0), key=lambda k: X[k][1]); u, v = unit(X[j] - X[j - 1]), unit(X[(j + 1) % len(X)] - X[j])
+    for i, p in zip(R[ring], clear(B, soften(X, 2, fix=(j,) if np.dot(u, v) < .55 else ()), .018)): m.v[i] = p      # the edge of the cloth itself runs smoothly
     P = []
     for i in R[ring]:
         if not P or np.linalg.norm(m.v[i] - P[-1]) > .035: P.append(np.array(m.v[i]))
     bind(m, B, P, rows, slot, tone=tone, into=into, base=t.bvh(), on=on)
+def snug(m, B, y0, y1, most=(.016, .026, .038, .046)):
+    """Straps and the edge of a bodice lie close: from height y0 to y1 the cloth comes down to `most` from the skin and moves exactly as the skin under it does."""
+    k = most[shell.now[1]]
+    for i, p in enumerate(m.v):
+        t = smooth(y0, y1, dn(p[1]))
+        if t > 0: s, n, d, _ = B.near(p, SKIN); m.v[i] = s + n * lerp(d, min(d, k), t); m.w[i] = wmix(m.w[i], B.weights(p, SKIN), t)
+    return m
 def cap(m, most, keep=None, floor=0):
     """Not more than `most` triangles. The skin stays as it is; floor > 0: only the cloth itself (the largest connected piece) gives way, down to that share of its faces, collars, strips and buttons stay whole."""
     n = sum(len(f) - 2 for f in m.f)
@@ -422,22 +435,53 @@ def crisp(m):
         j = len(m.v); m.v.append(np.array(m.v[i])); m.w.append(np.array(m.w[i]))
         for k in ks:
             if np.dot(N[k], N[b]) > np.dot(N[k], N[a]): m.f[k] = tuple(j if x == i else x for x in m.f[k])
+def rib_uv(p, a, c, mic):
+    """Knitted bands: the weave is read along ONE row only, so every column of stitches becomes an upright rib, a whole number of them all the way round. (Near height 0 the patterns of figure.js have a gap: stripes, dots and hearts leave the band plain.)"""
+    u, v = cloth_uv(p, a, c); arm = a[2][:3] == "arm"; at = min((2.72, 3.86) if arm else (3.15, 4.95), key=lambda x: abs(x - v)); k = {("knit", 2.72): .39, ("knit", 3.86): .52, ("knit", 3.15): .48, ("knit", 4.95): .27}.get((mic, at), .45); return round(u * k * 2000) / 2000, round((-.0106 + .01 * (v - at)) * 2000) / 2000
+def posed(B, P, Wt, mix, goal):
+    """Points of the shape `mix` in a pose, as figure.js moves them."""
+    import rig
+    L, hp, e = rig.solve(goal); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
+    for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
+    P, Wt = np.asarray(P), np.asarray(Wt); out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
+def settle(m, B, times=10):
+    """When the arms come down, no face at the armpit may turn inside out (from behind it was a black patch): there weights and places are evened out until none does."""
+    import clips
+    ks = [k for k, (f, a) in enumerate(zip(m.f, m.a)) if a[0] != "skin" and a[2] in ("torso", "armL", "armR") and all(.28 < abs(m.v[i][0]) < 1.1 and m.v[i][1] > up(3.9) for i in f)]; E, nb = {}, {}
+    for k in ks:
+        f = m.f[k]
+        for x in range(len(f)): a, b = f[x - 1], f[x]; E.setdefault(frozenset((a, b)), []).append(k); nb.setdefault(a, set()).add(b); nb.setdefault(b, set()).add(a)
+    adj = {k: [j for x in range(len(m.f[k])) for j in E[frozenset((m.f[k][x - 1], m.f[k][x]))] if j != k] for k in ks}; goal = clips.CLIPS["idle"]["fn"](0)
+    def turn(X):
+        N = {}
+        for k in ks: P = [X[i] for i in m.f[k]]; c = sum(np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1)); N[k] = c / (np.linalg.norm(c) or 1)
+        return {k: float(np.dot(N[k], unit(sum(N[j] for j in adj[k]) + 1e-9))) if adj[k] else 1.0 for k in ks}
+    for t in range(times):
+        P, Wt = np.array(m.v), np.array(m.w); r0 = turn(P); bad = set()
+        for mix in ({}, dict(masc=1, heavy=.9), dict(fem=1), dict(kid=1, masc=.1)): r1 = turn(posed(B, B.shaped(P, Wt, mix), Wt, mix, goal)); bad |= {k for k in ks if r0[k] > .2 and r1[k] < -.05}
+        if not bad: break
+        go = {i for k in bad for i in m.f[k]}; new = {i: (lerp(P[i], P[list(nb[i])].mean(axis=0), .3), lerp(Wt[i], Wt[list(nb[i])].mean(axis=0), .6)) for i in go}
+        for i, (p, w) in new.items(): m.v[i], m.w[i] = p, w
+    if bad: print("   armpit: still", len(bad), "faces turn over", flush=True)
+    return m
 def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **meta):
     """The finished garment with what the app has to know about it."""
     B, q = shell.now; sk = any(a[2] == "skirt" for a in m.a)
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
-        hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
+        hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" and q < 2 else ())
     todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 520, 310, 192), (9999, 560, 310, 196))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); m.orient()
     if q: room(m, .012, .022, 3); follow(m)
+    if any(a[2][:3] == "arm" and a[0] != "skin" for a in m.a): settle(m, B)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()
     if q in (1, 2): crisp(m)
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
     if q < 2: unseen(m, B)
-    m.a = [(a, 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
+    m.a = [(a, RIB if t == RIB else 1.0 if r != "under_" and (abs(t - 1) < .13 or t <= .6) else round(t, 1), r) for a, t, r in m.a]
     m.v = [np.round(p * 32767 / 56) * 56 / 32767 for p in m.v]; m.w = [plain(w) for w in m.w]      # steps of half a millimetre, 2 % and 2 degrees: a quarter less to download
-    return m, dict(uv=lambda p, a, c: tuple(round(float(x) * 200) / 200 for x in cloth_uv(p, a, c)), sheet=lambda a: sheet[1] if a[2][:3] == "arm" else "skirt" if a[2] == "skirt" else None if a[0] == "skin" or a[2] not in ("torso", "under") else sheet[0],
+    mic = lambda a: ((mats or {}).get(a[0]) or SLOT[a[0]])[0]
+    return m, dict(uv=lambda p, a, c: rib_uv(p, a, c, mic(a)) if a[1] == RIB else tuple(round(float(x) * 200) / 200 for x in cloth_uv(p, a, c)), sheet=lambda a: None if a[1] == RIB else sheet[1] if a[2][:3] == "arm" else "skirt" if a[2] == "skirt" else None if a[0] == "skin" or a[2] not in ("torso", "under") else sheet[0],
         normals=np.round(N * 28) / 28, asis=True, meta=dict(hide=list(hide), **({"covers": list(covers)} if covers else {}), **({"mats": mats} if mats else {}), **meta))
 TRUNK_ = ("torso", "neck"); TRUNK = ("chest", "belly", "hips"); LONG = ("uparmA", "uparmB", "forearmA")
 
@@ -490,7 +534,7 @@ def rim(m, thick=.015, keep=None):
 def hemband(m, B, q, ring, high=.15, tight=.0, slot="top", tone=.95, gap=.012):
     """A knitted band that goes on from a hem or a sleeve and gathers it."""
     arm = abs(np.mean([m.v[i][0] for i in ring])) > .32; o = -tight; rows = [(-.040, o - .016), (-.022, o + gap * .9), (high, o + gap * .5), (high - .008, o - .016)] if q == 0 else [(-.02, o + .006), (high, o), (high * .6, o - .016)] if q == 1 else [(-.02, o + .004), (high, o)]
-    return tail(m, B, ring, rows, slot=slot, tone=1.0, n=(min(len(ring), 38) if not arm else 18) if q == 0 else None, least=.034 if not arm else .014)
+    return tail(m, B, ring, rows, slot=slot, tone=RIB, n=(min(len(ring), 38) if not arm else 18) if q == 0 else None, least=.034 if not arm else .014)
 def necklace(m, n):
     """The edge of the neckline as n even points, starting from its lowest point in front (the tip of a V)."""
     P = [m.v[i] for i in rims(m)["neck"]]; return even(P, n, at=min((p for p in P if p[2] > 0), key=lambda p: p[1]))
@@ -533,6 +577,11 @@ def plait(m, B, tree, x, y1, y0, turns, w=.050, wide=.040, z=1, per=5, slot="top
 def ridge(m, B, tree, x, y1, y0, z=1, n=6, w=.034, slot="top"):
     """One raised rib of the knit."""
     x = F(x); strip(m, B, tree, [(x(y), y) for y in np.linspace(y1, y0, n)], w, z, .014, slot, tone=.99, off=.010)
+def armrib(m, B, tree, side, a, d0=.10, d1=1.62, n=8, w=.034, h=.013):
+    """A raised rib of the knit along a sleeve, at the angle a from its outer side."""
+    ax = ARM_DIR * V3(side, 1, 1); u = UPV * V3(side, 1, 1); k = u * math.cos(a) + V3(0, 0, 1) * math.sin(a); c = SH * V3(side, 1, 1); A, N = [], []
+    for d in np.linspace(d0, d1, n): o = c + ax * ua(d); x = tree.ray_cast(Vector(o + k * .8), Vector(-k)); p, f = np.array(x[0]), np.array(x[1]); A.append(p + k * .004); N.append(f if np.dot(f, k) > 0 else -f)
+    ribbon(m, A, N, w, "top", "arm" + ("L" if side > 0 else "R"), h, 1.0, [B.weights(p, ("arm" + ("L" if side > 0 else "R"), "torso")) for p in A])
 def extend(m, B, q, ring, rows):
     """The cloth goes on below a hem without a seam: rows = [(pattern height, distance from the body, flare to the side, flare to front and back)]."""
     P = [m.v[i] for i in ring]; A = [math.atan2(p[2] - .03, p[0]) for p in P]; y0 = dn(np.mean([p[1] for p in P])); R0 = [math.hypot(p[0], p[2] - .03) for p in P]; big = R0; prev = ring
@@ -568,16 +617,16 @@ def longsleeve(B, q):
 def henley(B, q):
     """A soft long-sleeved shirt without a collar: a short row of buttons, the top one open, ribbed cuffs, shirt tails."""
     m = shell(B, q, hem=3.06, sl=1.86, body=((3.06, .078), (3.45, .054), (3.75, .050), (4.1, .036), (4.5, .020)), sleeve=((0, .012), (.5, .028), (1.1, .036), (1.7, .042), (1.86, .022)), drape=.6); droop(m, 3.06, tails(.07, .10)); y = pit(B)
-    r = dip(B, .205, .030, .014); moon = lambda p: min(1 - (abs(p[0]) / .25) ** 2.8 - (max(0, y + .24 - p[1]) / .40) ** 2.8, -p[2] * 9) if p[1] > 4 else -1      # a half moon of the second colour inside the back of the neck
+    r = dip(B, .205, .030, .014); moon = lambda p: min(1 - (abs(p[0]) / .205) ** 2.6 - (max(0, y + .24 - p[1]) / .33) ** 2.6, -p[2] * 9) if p[1] > 4 else -1      # a half moon of the second colour inside the back of the neck
     if q < 3: cut(m, r); cut(m, moon, other=lambda a: ("top2", *a[1:]))
     if q == 0: crumple(m, [(1.08, .20, .014, 6), (1.66, .14, .012, 8)], 2.0); wave(m, 3.0, .008, 5)
     lips(m, B, q, "hem"); E = rims(m)
     for s in "LR": hemband(m, B, q, E[s], .10, tight=.004, gap=.010) if q < 3 else None
-    bound(m, B, q, (44, 20), [(-.044, -.004), (-.040, .015), (.004, .016), (.010, .003), (.002, -.010)] if q == 0 else [(-.044, .002), (.004, .015), (.006, -.008)], "top2", k=3)
+    bound(m, B, q, (44, 20), [(-.044, -.004), (-.040, .015), (.004, .016), (.010, .003), (.002, -.010)] if q == 0 else [(-.044, .002), (.004, .015), (.006, -.008)], "top2", tone=RIB, k=3)
     if q < 2: placket(m, B, q, y - .085, y - .52, .110, 0, tone=1.04)
     if q == 0:
         t = m.bvh()
-        for d in (.15, .28, .41): (p,), (n,) = hits(t, [(0, y - d)]); stud(m, p, n, .023, B.weights(p, SKIN))
+        for d in (.15, .28, .41): p, n = seat(t, 0, y - d); stud(m, p, n, .023, B.weights(p, SKIN))
     return done(m, TRUNK + LONG)
 @part("top:scoop")
 def scoop(B, q):
@@ -598,18 +647,18 @@ def boat(B, q):
 @part("top:tank")
 def tank(B, q):
     """A sleeveless top with broad straps, a deep round neckline and large armholes."""
-    m = shell(B, q, hem=3.0, sl=0, body=((3.0, .078), (3.45, .054), (3.75, .046), (4.1, .034), (4.5, .018)), drape=.5); g = dip(B, .285, .27, .16, 2.4); y = up(4.72) + .03; h = lambda p: 1 - (abs(abs(p[0]) - .70) / .285) ** 2.3 - (max(0, y - p[1]) / .50) ** 2.3 if p[1] > 4 else -1; cut(m, g); cut(m, h)
+    m = shell(B, q, hem=3.0, sl=0, body=((3.0, .078), (3.45, .054), (3.75, .046), (4.1, .034), (4.5, .018)), drape=.5); g = dip(B, .285, .27, .16, 2.4); y = up(4.72) + .03; h = lambda p: 1 - (abs(abs(p[0]) - .70) / .285) ** 2.3 - (max(0, y - p[1]) / .50) ** 2.3 if p[1] > 4 else -1; cut(m, g); cut(m, h); snug(m, B, 4.25, 4.52)
     if q == 0: wave(m, 3.0, .010, 5); thin(m, 3.0, 0)
-    lips(m, B, q, "hem"); [bound(m, B, q, n, ring=r) for r, n in (("neck", (36, 18)), ("L", (28, 14)), ("R", (28, 14)))]; bare(m, B, q, lambda p: max(g(p), 1.2 * (1 - (max(0, .70 - abs(p[0])) / .285) ** 2.3 - (max(0, y - p[1]) / .50) ** 2.3) if p[1] > 4 and abs(p[0]) < .80 else -1, 1.0 if abs(p[0]) >= .80 else -1), arms=True, most=(420, 190, 84, 40))
+    lips(m, B, q, "hem"); [bound(m, B, q, n, ring=r) for r, n in (("neck", (36, 18)), ("L", (28, 14)), ("R", (28, 14)))]; bare(m, B, q, lambda p: max(g(p), 1.2 * (1 - (max(0, .70 - abs(p[0])) / .285) ** 2.3 - (max(0, y - p[1]) / .50) ** 2.3) if p[1] > 4 and abs(p[0]) < .80 else -1, 1.0 if abs(p[0]) >= .80 else -1), arms=True, most=(420, 190, 60, 32))
     return done(m, TRUNK)
 @part("top:raglan")
 def raglan(B, q):
     """A baseball shirt: sleeves in a second colour that run up to the neck, three-quarter long, a curved hem."""
     m = shell(B, q, hem=3.06, sl=1.52, body=((3.06, .080), (3.45, .062), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .014), (.5, .036), (1.1, .048), (1.52, .060)), drape=.7); ya, yn = up(4.26), B.neck(pi / 2, 0)[1]; droop(m, 3.06, tails(.09, .11))
     line = lambda p: abs(p[0]) - (lerp(.590, .175, max(0, min(1.2, (p[1] - ya) / (yn - ya))) ** .85) if p[1] > ya else .600 + .5 * (ya - p[1]))
-    cut(m, line, other=lambda a: ("acc", a[1], a[2]))
     if q == 0: crumple(m, [(1.08, .20, .014, 6)], .8); wave(m, 3.0, .009, 5)
-    crew(m, B, q, .205, .030, .014, .042, slot="acc"); lips(m, B, q); m.a = [("acc", *a[1:]) if a[2][:3] == "arm" else a for a in m.a]
+    cut(m, line, other=lambda a: ("acc", a[1], a[2]))      # (last, or the thinning would nibble at the seam)
+    crew(m, B, q, .205, .030, .014, .042, slot="acc"); lips(m, B, q); m.a = [("acc", *a[1:]) if a[2][:3] == "arm" and min(abs(m.v[i][0]) for i in f) > .70 else a for f, a in zip(m.f, m.a)]
     return done(m, TRUNK + ("uparmA", "uparmB"), mats={"acc": ["cotton", .88]})
 @part("top:jersey")
 def jersey(B, q):
@@ -618,7 +667,7 @@ def jersey(B, q):
     if q < 3: cut(m, g)
     if q == 0: wave(m, 2.95, .012, 4); thin(m, 2.95, .88, back=False)
     if q < 3: side = lambda p: .075 - abs(p[2] - .02) if abs(p[0]) > .30 and p[1] < up(4.18) and arm_at(p)[2] > .20 else -1; cut(m, side, other=lambda a: a if a[2][:3] == "arm" else ("top2", *a[1:]))
-    ends = lambda p: arm_at(p)[0] - .76 if abs(p[0]) > .75 else -1; cut(m, ends, other=lambda a: ("top2", *a[1:])) if q < 2 else None; lips(m, B, q); bound(m, B, q, (36, 18), slot="top2", k=1, fix=(0,), rows=[(-.050, -.002), (-.046, .015), (.004, .016), (.010, .004), (.002, -.012)] if q == 0 else None)
+    ends = lambda p: arm_at(p)[0] - .76 if abs(p[0]) > .75 else -1; cut(m, ends, other=lambda a: ("top2", *a[1:])) if q < 2 else None; lips(m, B, q); bound(m, B, q, (36, 18), slot="top2", tone=RIB, k=1, fix=(0,), rows=[(-.050, -.002), (-.046, .015), (.004, .016), (.010, .004), (.002, -.012)] if q == 0 else None)
     n0 = len(m.f)
     if q < 2: t = m.bvh(); number(m, B, t, "15", (0, up(4.05)), .27, 1, q=q); number(m, B, t, "15", (0, up(4.12)), .46, -1, q=q)
     if q == 2: t = m.bvh(); flat(m, B, t, [(.15, up(4.0)), (.15, up(4.25))], .07, -1, "button", off=.02); flat(m, B, t, [(-.06, up(4.0)), (-.06, up(4.25))], .19, -1, "button", off=.02)
@@ -639,18 +688,18 @@ def polo(B, q):
     placket(m, B, q, y - .12, y - .44, .095, 0, tone=1.04)
     if q == 0:
         t = m.bvh()
-        for d in (.20, .32): (p,), (n,) = hits(t, [(0, y - d)]); stud(m, p, n, .022, B.weights(p, SKIN))
+        for d in (.20, .32): p, n = seat(t, 0, y - d); stud(m, p, n, .022, B.weights(p, SKIN))
     bare(m, B, q, v); return done(m, TRUNK + ("uparmA",), mats={"top": ["knit", .84], "top2": ["knit", .84]})
 
 # ---------- knitwear ----------
 @part("top:turtle")
 def turtle(B, q):
     """A fine, close-fitting jumper with a high folded collar."""
-    m = shell(B, q, hem=(3.10, 3.10, 3.10, 2.98)[q], sl=(1.84, 1.84, 1.84, 1.95)[q], body=((3.10, .058), (3.45, .038), (3.72, .034), (4.1, .028), (4.5, .020)), sleeve=((0, .012), (1.1, .024), (1.84, .018)), drape=.4)
+    m = shell(B, q, hem=(3.10, 3.10, 3.10, 2.98)[q], sl=(1.84, 1.84, 1.84, 1.95)[q], body=((3.10, .058 + .02 * (q == 3)), (3.45, .038 + .02 * (q == 3)), (3.72, .034), (4.1, .028), (4.5, .020)), sleeve=((0, .012), (1.1, .024), (1.84, .018)), drape=.4)
     if q == 0: crumple(m, [(1.08, .18, .011, 7), (1.70, .12, .008, 9)], .4)
     E = rims(m)
     for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .13 if s == "hem" else .12, tight=.004, gap=.006, tone=.97) if q < 3 else None
-    ends_at(m, B, q); neckring(m, B, [(-.03, .016), (.150, .020), (.172, .034), (.150, .050), (.034, .052), (.030, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (36, 18, 10, 6)[q], rib=.0032 * (q == 0))
+    ends_at(m, B, q); neckring(m, B, [(-.03, .016), (.150, .020), (.172, .034), (.150, .050), (.034, .052), (.030, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (34, 18, 10, 6)[q], tone=RIB)
     return done(m, TRUNK + LONG + ("collar",) * (q < 2), mats={"top": ["knit", .88]}, sheet=("knit", "sleeve"))
 def jumper(B, q, body, sleeve, seed, plain_back=True):
     m = shell(B, q, hem=(3.12, 3.12, 3.12, 2.97)[q], sl=(1.78, 1.78, 1.78, 1.92)[q], body=body, sleeve=sleeve, drape=.85, soft=6)
@@ -662,22 +711,22 @@ def jumper(B, q, body, sleeve, seed, plain_back=True):
 def sweater(B, q):
     """An easy wool jumper: round ribbed collar, dropped shoulders, cloth that falls over the ribbed hem and cuffs."""
     m = jumper(B, q, ((3.12, .056), (3.25, .090), (3.5, .084), (3.75, .074), (4.1, .054), (4.5, .034)), ((0, .020), (.4, .042), (1.1, .050), (1.6, .056), (1.78, .034)), 1.4)
-    if q < 2: crew(m, B, q, .235, .060, .030, .085, .026, rib=.0045, n=46, tone=.97)
+    if q < 2: crew(m, B, q, .235, .060, .030, .085, .026, n=40)
     if q == 0:      # the pointed knit where a collar is sewn in
         t = m.bvh(); strip(m, B, t, [(-.095, pit(B) - .150), (0, pit(B) - .27), (.095, pit(B) - .150)], .022, 1, .007, tone=.90, n=7)
     return done(m, TRUNK + LONG, mats={"top": ["knit", .93]}, sheet=("knit", "jsleeve"))
 @part("top:cable")
 def cable_(B, q):
-    """A heavy fisherman's jumper: thick plaited cables down the front, the back and the sleeves, a big rolled collar."""
+    """A heavy fisherman's jumper: a thick plaited cable down the front and the back, raised ribs beside it and along the sleeves, a big rolled collar."""
     m = jumper(B, q, ((3.12, .064), (3.25, .096), (3.5, .090), (3.75, .080), (4.1, .060), (4.5, .040)), ((0, .024), (.4, .050), (1.1, .058), (1.6, .062), (1.78, .038)), .2, plain_back=False); y = pit(B)
     if q < 3:
         t = m.bvh(); lo = up(3.27); n0 = len(m.f)
-        if q == 0: plait(m, B, t, 0, y - .20, lo, 5, per=4); plait(m, B, t, 0, up(4.70), lo, 5, z=-1, per=4); [ridge(m, B, t, lambda v, s=s_: s * lerp(.135, .150, smooth(lo, y, v)), y - (.10 if z > 0 else .26), lo, z, 5) for s_ in (1, -1) for z in (1, -1)]
+        if q == 0: plait(m, B, t, 0, y - .20, lo, 5, per=4); plait(m, B, t, 0, up(4.70), lo, 5, z=-1, per=4); [ridge(m, B, t, lambda v, s=s_: s * lerp(.135, .150, smooth(lo, y, v)), y - (.10 if z > 0 else .26), lo, z, 5) for s_ in (1, -1) for z in (1, -1)]; [armrib(m, B, t, s_, e) for s_ in (1, -1) for e in (.32, -.32)]
         elif q == 1: [strip(m, B, t, [(s_ * w_, v) for v in np.linspace(a, lo, 5)], .055, z, .022, off=.014, tone=1.04) for a, z in ((y - .20, 1), (up(4.66), -1)) for s_, w_ in ((1, .042), (-1, .042), (1, .160), (-1, .160))]
         else: [strip(m, B, t, [(s_ * .075, v) for v in np.linspace(a, lo, 3)], .070, z, .024, off=.026, tone=1.05) for a, z in ((y - .24, 1), (up(4.60), -1)) for s_ in (1, -1)]
         behind(m, n0)
     ends_at(m, B, q)
-    if q < 3: neckring(m, B, [(-.05, .024), (.05, .026), (.150, .050), (.155, .100), (.070, .128), (-.015, .112), (-.034, .070)] if q == 0 else [(-.05, .026), (.140, .050), (.120, .115), (-.02, .110), (-.03, .050)] if q == 1 else [(.0, .030), (.150, .070), (-.03, .125)], (28, 14, 9)[q], rib=.0045 * (q == 0), reg="under", tone=.98)
+    if q < 3: neckring(m, B, [(-.05, .024), (.05, .026), (.150, .050), (.155, .100), (.070, .128), (-.015, .112), (-.034, .070)] if q == 0 else [(-.05, .026), (.140, .050), (.120, .115), (-.02, .110), (-.03, .050)] if q == 1 else [(.0, .030), (.150, .070), (-.03, .125)], (28, 14, 9)[q], reg="under", tone=RIB)
     return done(m, TRUNK + LONG, mats={"top": ["knit", .95]}, sheet=("knit", "jsleeve"))
 def outside(tree, P, least):
     """Points moved out of the cloth they lie on: at least `least` above it."""
@@ -716,15 +765,18 @@ def turnup(m, B, q, ring, wide=.13, thick=.030, slot="top"):
     """A sleeve rolled up twice: a thick soft band with a second fold in it."""
     rows = [(-wide, -.012), (-wide * .96, thick), (-wide * .54, thick * 1.10), (-wide * .46, thick * .72), (.008, thick * .95), (.010, -.012)]
     return tail(m, B, ring, rows if q == 0 else [rows[0], rows[2], rows[4], rows[5]] if q == 1 else [rows[0], rows[2], rows[4]], n=18 if q == 0 else None, slot=slot)
-def yoke(m, B, y=4.53, wide=.40, drop=.02):
-    """The seam across the shoulder blades."""
-    strip(m, B, m.bvh(), [(lerp(-wide, wide, i / 7), up(y) - drop * math.cos(pi * (i / 7 - .5))) for i in range(8)], .024, -1, h=.010, tone=.90)
+def yoke(m, B, y=4.53, wide=.55, drop=.02, point=0.0):
+    """The seam across the shoulder blades from armhole to armhole: the upper piece lies over the lower one, with a line of stitches above its edge. point: how far it runs to a point in the middle."""
+    at = lambda x, e=0: (x, up(y) + e - drop * math.cos(pi * x / (2 * wide)) - point * max(0, 1 - abs(x) / .34) + .045 * smooth(.34, wide, abs(x))); X = np.linspace(-wide, wide, 13); strip(m, B, m.bvh(), [at(x) for x in X], .034, -1, h=.011); flat(m, B, m.bvh(), [at(x, .024) for x in X], .008, -1, slot="top", tone=.74, off=.003); return at
+def pleat(m, B, x, y1, y0, w=.05, h=.014, z=-1, n=6, start=1.0):
+    """A soft fold that starts full (start = 1) at a seam and runs out in the cloth."""
+    strip(m, B, m.bvh(), [(x, v) for v in np.linspace(y1, y0, n)], lambda t: w * (1 - .35 * t), z, lambda t: h * lerp(start, 1, smooth(0, .3, t)) * smooth(1.0, .45, t), off=.001)
 def pocket(m, B, x0=.150, x1=.340, y0=4.10, y1=4.35, tip=.025):
     """A chest pocket with a hemmed upper edge and a shallow point."""
     t = m.bvh(); patch(m, B, t, [(x0, up(y0)), (x1, up(y0)), (x1, up(y1)), (x0, up(y1))], 4, 3, off=.013); flat(m, B, m.bvh(), [(x0 + .006, up(y1) - .034), (x1 - .006, up(y1) - .034)], .012, slot="top", tone=.78, off=.004, n=5)
 def buttons(m, B, ys, x=0.0, r=.022, slot="button", q=0):
     t = m.bvh()
-    for y in ys: (p,), (n,) = hits(t, [(x, y)]); stud(m, p, n, r * (1 + .3 * q), B.weights(p, SKIN), slot, q=q)
+    for y in ys: p, n = seat(t, x, y, r); stud(m, p, n, r * (1 + .3 * q), B.weights(p, SKIN), slot, q=q)
 FARC = [(.0, .020), (.105, .034), (.112, .062), (-.02, .104)]
 @part("top:shirt")
 def shirt_(B, q):
@@ -735,7 +787,7 @@ def shirt_(B, q):
     for s in "LR": cuff(m, B, q, E[s], .175, .004) if q < 3 else None
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.10); return done(m, TRUNK + LONG, covers=())
     collar(m, B, q); placket(m, B, q, pit(B), up(3.50), buttons=6 * (q < 2))
-    if q == 0: yoke(m, B)
+    if q == 0: at = yoke(m, B); [pleat(m, B, k * .24, at(.24)[1] - .012, up(3.95), .045, .013) for k in (1, -1)]
     return done(m, TRUNK + LONG, covers=())
 @part("top:shirt_rolled")
 def shirt_rolled(B, q):
@@ -747,7 +799,7 @@ def shirt_rolled(B, q):
     for s in "LR": turnup(m, B, q, E[s]) if q < 3 else None
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.10); return done(m, TRUNK + ("uparmA", "uparmB"))
     collar(m, B, q, gap=.20, stand=.105, tip=.150, at=.42, wide=.24, spread=.016); placket(m, B, q, pit(B) - .12, low(m) + .008, buttons=6 * (q < 2))
-    if q == 0: pocket(m, B); yoke(m, B)
+    if q == 0: pocket(m, B); at = yoke(m, B, 4.50); pleat(m, B, 0, at(0)[1] - .012, up(3.72), .085, .018, n=7); strip(m, B, m.bvh(), [(0, at(0)[1] + e) for e in (.012, -.022, -.058)], .024, -1, .010, tone=.82)
     return done(m, TRUNK + ("uparmA", "uparmB"))
 @part("top:shirt_open")
 def shirt_open(B, q):
@@ -756,9 +808,9 @@ def shirt_open(B, q):
     if q == 0: crumple(m, [(.82, .22, .018, 5.0)], 1.7); wave(m, 3.0, .016, 5)
     if q < 2: rim(m, .016, keep=lambda p: abs(p[0]) > .72 or dn(p[1]) > 4.80)
     E = rims(m); [turnup(m, B, q, E[s], .15, .034) for s in "LR"] if q < 3 else None
-    if q == 0: [strip(m, B, m.bvh(), [(s * (w(y) + .034), up(y)) for y in np.linspace(4.66, 3.0, 12)], .050, h=.008, tone=1.03, off=.010) for s in (1, -1)]; yoke(m, B, wide=.42)
+    if q == 0: [strip(m, B, m.bvh(), [(s * (w(y) + .034), up(y)) for y in np.linspace(4.66, 3.0, 12)], .050, h=.008, tone=1.03, off=.010) for s in (1, -1)]; yoke(m, B, 4.52, point=.105)
     if q < 2: collar(m, B, q, gap=.40, stand=.095, fall=.120, tip=.165, at=.66, wide=.30, spread=.030, flare=.020)
-    else: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.12)
+    else: far_collar(m, B, q, FARC if q == 2 else FARC[1:], n=(11, 7), dip=.12, gap=.62)
     # the T-shirt that shows in the opening
     i = shell(B, q, hem=3.0, sl=0, body=((3.0, .056), (3.45, .036), (3.75, .032), (4.1, .024), (4.5, .014)), drape=.5, slot="white", least=(.012, .012, .020, .024)); cut(i, lambda p: abs(p[0]) - w(dn(p[1])) - lerp(.075, .035, smooth(4.4, 4.65, dn(p[1]))) if p[2] > .0 else 1); m.add(i)
     if q < 2: thin = lambda o: lambda a: o * lerp(1, .35, smooth(.55, 1.0, a)); neckring(m, B, [(-.050, thin(.018)), (-.044, thin(.034)), (.014, thin(.032)), (.020, .010)] if q == 0 else [(-.050, thin(.020)), (.014, thin(.032)), (.020, .010)], 14 if q == 0 else 6, slot="white", arc=1.0)
@@ -779,7 +831,7 @@ def mandarin(B, q):
 @part("top:blouse")
 def blouse(B, q):
     """A soft blouse worn inside the skirt or trousers: open collar with long points, full sleeves gathered into narrow cuffs."""
-    m = shell(B, q, tuck=True, sl=1.80, body=((3.5, .074), (3.75, .066), (4.1, .044), (4.5, .022)), sleeve=((0, .018), (.25, .034), (1.1, .054), (1.60, .092), (1.74, .074), (1.80, .040)), drape=.75); v = vee(B, .140, .24, .0, .9)
+    m = shell(B, q, tuck=True, sl=1.80, body=((3.5, .074), (3.75, .066), (4.1, .044), (4.5, .022)), sleeve=((0, .024), (.18, .052), (.45, .050), (1.1, .066), (1.52, .120), (1.70, .096), (1.80, .040)), drape=.75); v = vee(B, .140, .24, .0, .9)
     if q < 2: cut(m, v)
     if q == 0: crumple(m, [(1.08, .22, .014, 5), (1.66, .13, .020, 6)], 1.2, hem=3.55)
     E = rims(m)
@@ -787,6 +839,7 @@ def blouse(B, q):
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.14); return done(m, TRUNK + LONG, covers=())
     collar(m, B, q, gap=.26, stand=.080, fall=.125, tip=.190, at=.52, wide=.24, spread=.022, flare=.008); placket(m, B, q, pit(B) - .20, up(3.50), .062, 0)
     if q < 2: buttons(m, B, np.linspace(pit(B) - .24, up(3.62), 5), 0, .020, q=q)
+    if q == 0: [pleat(m, B, k * x, up(y1), up(y1 - .36), .030, .012, 1, 5, .3) for k in (1, -1) for x, y1 in ((.23, 4.60), (.31, 4.56), (.39, 4.50))]; at = yoke(m, B, 4.60, drop=.035); [pleat(m, B, x, at(x)[1] - .010, up(4.02 + .5 * abs(x)), .034, .013, n=5) for x in (-.26, -.13, 0, .13, .26)]      # gathered at the shoulders and under a high yoke
     bare(m, B, q, v); return done(m, TRUNK + LONG, covers=(), mats={"button": ["plain", .22]})
 @part("top:ruffle")
 def ruffle(B, q):
@@ -795,7 +848,7 @@ def ruffle(B, q):
     if q < 3: cut(m, g)
     if q == 0: crumple(m, [(.80, .22, .013, 5)], 2.2, hem=3.55)
     n0 = len(m.f)
-    if q < 2: n = 68 if q == 0 else 24; P = soften(necklace(m, n), 1, fix=(0,)); P = soften(P, 2); frill(m, B, P, lambda t: lerp(lerp(.120, .200, smooth(.0, .10, min(t, 1 - t))), .11, smooth(.16, .42, min(t, 1 - t))) * (1 + (.13 * math.sin(TAU * 15 * t + 1.2) if q == 0 else 0)), 15 if q == 0 else 5, .040, away=True, up_=.022, q=q)
+    if q < 2: n = 84 if q == 0 else 30; P = soften(necklace(m, n), 1, fix=(0,)); P = soften(P, 2); frill(m, B, P, lambda t: lerp(lerp(.125, .200, smooth(.0, .10, min(t, 1 - t))), .135, smooth(.16, .42, min(t, 1 - t))) * (1 + (.09 * math.sin(TAU * 11 * t + 1.2) if q == 0 else 0)), 11 if q == 0 else 5, .036, slot="top2", away=True, up_=.022, q=q)
     behind(m, n0, .23); E = rims(m)
     for s in "LR":
         if s in E and q < 3: tail(m, B, E[s], [(-.012, -.012), (.0, .012), (.10, .050), (.23, .085)] if q == 0 else [(-.02, .0), (.18, .055)], n=(26, 12, 6)[q], shape=(lambda u, j: .030 * j / 3 * math.sin(TAU * 7 * u)) if q == 0 else None)
@@ -830,8 +883,8 @@ def chef(B, q):
     else: far_collar(m, B, q, [(-.02, .040), (.108, .044)] + [(.03, .020)] * (q == 2))
     if q < 3:
         t = m.bvh(); Y = np.linspace(4.90, dn(low(m, -.24)) + .05, (12, 6, 4)[q]); strip(m, B, t, [(x(v), up(v)) for v in Y], .030 if q else .024, h=.012, tone=.96) if q < 2 else None
-        if q == 0: flat(m, B, m.bvh(), [(x(v) - .030, up(v)) for v in Y], .014, slot="top2", off=.003)
-        [buttons(m, B, [up(v) for v in (4.32, 4.06, 3.80, 3.54, 3.28)], s * .150, .034, "gold", q) for s in (1, -1)] if q < 2 else [flat(m, B, t, [(s * .150, up(v) - .026), (s * .150, up(v) + .026)], .052, slot="gold", off=.026) for s in (1, -1) for v in (4.28, 3.94, 3.60, 3.26)]
+        if q == 0: strip(m, B, m.bvh(), [(x(v) - .020, up(v)) for v in Y], .016, h=.012, slot="top2", off=.004)
+        [buttons(m, B, [up(v) for v in (4.32, 4.06, 3.80, 3.54, 3.28)], s * .150, .037, "gold", q) for s in (1, -1)] if q < 2 else [flat(m, B, t, [(s * .150, up(v) - .026), (s * .150, up(v) + .026)], .052, slot="gold", off=.026) for s in (1, -1) for v in (4.28, 3.94, 3.60, 3.26)]
     return done(m, TRUNK + LONG, mats={"top": ["twill", .82], "top2": ["twill", .82], "gold": ["plain", .32, .6]}, sheet=("jacket", "jsleeve"))
 @part("top:scrubs")
 def scrubs(B, q):
@@ -855,14 +908,16 @@ def bow(m, B, p, n, size=.13, slot="top", tails_=(.30, .36), q=0):
     ball(at(0, 0, .20), (.030, .034, .026), 6, 4, w=w, m=m, slot=slot, reg="under")
 @part("top:wrap")
 def wrap(B, q):
-    """A wrap top: one half lies over the other, tied with a bow at the side; it is narrow at the waist and swings out below, the sleeves are wide."""
-    m = shell(B, q, hem=2.98, sl=1.48, body=((2.98, .114), (3.25, .076), (3.50, .030), (3.72, .032), (4.1, .032), (4.5, .020)), sleeve=((0, .014), (.5, .030), (1.1, .050), (1.48, .086)), drape=.45); y0, yc, r = pit(B) - .47, B.neck(pi / 2, 0)[1] + .05, dip(B, .205, .02, .03); g = lambda p: lerp(r(p), min(p[0] - lerp(-.205, .07, (yc - p[1]) / (yc - y0)), lerp(.205, .07, (yc - p[1]) / (yc - y0)) - p[0]) * 5, smooth(-.06, .08, p[2]))
+    """A wrap top: its left half lies over the right one, the edge runs from the neck across to the right hip and is tied there with a bow; narrow at the waist, it swings out below, the sleeves are wide."""
+    m = shell(B, q, hem=2.98, sl=1.48, body=((2.98, .114), (3.25, .076), (3.50, .030), (3.72, .032), (4.1, .032), (4.5, .020)), sleeve=((0, .014), (.5, .030), (1.1, .050), (1.48, .086)), drape=.45); y0, yc, r = pit(B) - .47, B.neck(pi / 2, 0)[1] + .05, dip(B, .205, .02, .03); H = yc - y0; g = lambda p: lerp(r(p), min(p[0] - lerp(-.205, -.07, (yc - p[1]) / H), lerp(.205, -.07, (yc - p[1]) / H) - p[0]) * 5, smooth(-.06, .08, p[2]))
     if q < 3: cut(m, g)
     if q == 0: crumple(m, [(1.05, .20, .014, 5)], .9); wave(m, 2.98, .010, 6, top=3.45)
     lips(m, B, q)
-    if q < 2: P = soften(necklace(m, 40 if q == 0 else 18), 1, fix=(0,)); bind(m, B, P, [(-.060, .002), (-.054, .014), (.004, .016), (.010, .004), (.002, -.012)], tone=1.03) if q == 0 else later(m, "neck", [(-.055, .004), (.004, .016), (.006, -.010)], "top", 1.0, None); t = m.bvh(); strip(m, B, t, spline([V3(.060, y0 + .035, 0), V3(.100, y0 - .060, 0), V3(.19, y0 - .23, 0), V3(.30, up(3.76), 0), V3(.40, up(3.56), 0)], 9 if q == 0 else 4), .055, h=.012, tone=1.03)
-    k = (30, 14, 12, 8)[q]; A = [TAU * i / k for i in range(k)]; sash(m, B, q, A, 3.42, 3.56, .040, "top", 1.03 if q else .97)
-    if q < 2: (p,), (n,) = hits(m.bvh(), [(.40, up(3.50))]); bow(m, B, p, n, q=q)
+    if q < 2:
+        P = soften(necklace(m, 40 if q == 0 else 18), 1, fix=(0,)); bind(m, B, P, [(-.060, .002), (-.054, .014), (.004, .016), (.010, .004), (.002, -.012)], tone=1.03) if q == 0 else later(m, "neck", [(-.055, .004), (.004, .016), (.006, -.010)], "top", 1.0, None)
+        L = math.hypot(.275, H); e = lambda t: V3(lerp(.205, -.07, t) + .026 * H / L, lerp(yc, y0, t) - .026 * .275 / L, 0); strip(m, B, m.bvh(), spline([e(.66), e(.84), e(1.02), V3(-.165, y0 - .24, 0), V3(-.285, up(3.78), 0), V3(-.385, up(3.55), 0)], 15 if q == 0 else 6), lambda t: .012 + .046 * smooth(-.02, .16, t), h=lambda t: .002 + .014 * smooth(-.02, .16, t))      # the edge goes on over the other half as one line
+    k = (30, 14, 14, 10)[q]; A = [TAU * i / k for i in range(k)]; sash(m, B, q, A, 3.42, 3.56, .034, "top", crease=.012)
+    if q < 2: (p,), (n,) = hits(m.bvh(), [(-.38, up(3.49))]); bow(m, B, p, n, .165, tails_=(.38, .46), q=q)
     bare(m, B, q, g); return done(m, TRUNK + ("uparmA", "uparmB"))
 def clearof(tree, P, least):
     """A closed ring that stays outside the cloth between its points too."""
@@ -875,11 +930,11 @@ def clearof(tree, P, least):
                 if d < least * .6: need[i] = max(need[i], least * .6 - d); need[(i + 1) % n] = max(need[(i + 1) % n], least * .6 - d)
         P = [p + unit(p * V3(1, 0, 1) - V3(0, 0, .03)) * k for p, k in zip(P, need)]
     return P
-def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020):
+def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020, crease=0.0):
     """A flat band round the waist between two heights."""
-    R = []; tr_ = m.bvh() if q else None; o += (0, .026, .036, .012)[q]
-    for y, d in ((y0, o - .004), (y0 + .004, o + thick + .012 * q), (y1 - .004, o + thick * .8 + .012 * q), (y1, o - .006)) if q < 2 else ((y0, o + .050), (y1, o + .046)):
-        bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .022, .030, .030)[q]) if q else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
+    R = []; tr_ = m.bvh() if q else None; o += (0, .012, .014, .006)[q]; T = o + thick; e = (y1 - y0) / 4
+    for y, d in ([(y0, o - .004), (y0 + .004, T * .97)] + ([(y0 + e, T), (y0 + 2 * e, T - crease)] + [(y1 - e, T)] if y1 - y0 > .08 else []) + [(y1 - .004, T * .97), (y1, o - .006)]) if q == 0 else ((y0, o - .004), (y0 + .004, T), (y1 - .004, T), (y1, o - .006)) if q == 1 else ((y0, o + .024), (y1, o + .020)):
+        bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .014, .016, .016)[q]) if q else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="torso", tone=tone)
     return R
 @part("top:dress")
@@ -890,17 +945,17 @@ def dress(B, q):
     if q < 3: cut(m, g)
     lips(m, B, q, "L R"); bound(m, B, q, (30, 16)); bare(m, B, q, g)
     skirt(m, B, q, [(3.50, .034, 0, 0), (3.34, .046, .0, .0), (3.12, .042, .000, .003), (2.84, .040, .002, .018), (2.52, .046, .026, .070), (2.16, .056, .080, .120), (1.78, .060, .125, .150)] if q < 2 else [(3.50, .034, 0, 0), (2.95, .046, .0, .03), (1.78, .060, .125, .150)], (32, 16, 12, 8)[q], folds=(7, 5, 4, 3)[q], deep=(.055, .050, .045, .03)[q])
-    n = (30, 16, 12, 8)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.545, .036, "acc")
+    n = (30, 16, 14, 10)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.545, .036, "acc")
     if q == 0: (p,), (nn,) = hits(m.bvh(), [(0, up(3.50))]); w = B.weights(p, SKIN); x, y = V3(1, 0, 0), V3(0, 1, 0); L = [p + nn * .010 + x * .058 * math.cos(a) + y * .046 * math.sin(a) for a in [TAU * i / 8 for i in range(9)]]; tube(L, .0085, 4, m=m, slot="metal", reg="torso", w=w, caps=(False, False))
     return done(m, TRUNK + ("uparmA", "thighA"), covers=(), mats={"acc": ["leather", .55]})
 @part("top:sundress")
 def sundress(B, q):
     """A summer dress: narrow straps, a straight gathered bodice, a wide skirt in two tiers, each with its own frill of folds."""
-    m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up(4.22); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); B.lift(m, (.024, .030, .048, .056)[q], only=lambda p: p[1] > up(4.05))
+    m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up(4.22); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); snug(m, B, 3.98, 4.20, (.022, .028, .044, .052)); B.lift(m, (.020, .026, .044, .052)[q], only=lambda p: p[1] > up(4.05))
     if q < 2: P = clear(B, soften(necklace(m, 44 if q == 0 else 20), 1), .024); bind(m, B, P, [(-.040, .002), (-.035, .015), (.006, .017), (.012, .004), (.004, -.010)], tone=1.03, into=V3(0, 5.3, 0), on=TRUNK_) if q == 0 else later(m, "neck", [(-.040, .003), (.006, .016), (.008, -.008)], "top", 1.0, V3(0, 5.3, 0), TRUNK_)
-    bare(m, B, q, lambda p: g(p) * 3, arms=True, most=(420, 190, 84, 40))
+    bare(m, B, q, lambda p: g(p) * 3, arms=True, most=(420, 190, 60, 32))
     for k in (1, -1): A, N = over(B, k * .262, -7, 206, (15, 8, 5, 4)[q], .006 + .02 * (q > 0)); ribbon(m, A, N, .062, "top", h=.012, ws=wt(B, A)) if q < 3 else m.bridge(*(m.ring([a + V3(e, 0, 0) for a in A], wt(B, A)) for e in (-.035, .035)), closed=False, slot="top", reg="torso")
-    n = (36, 16, 12, 8)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.525, .030, "top", .95, .014)
+    n = (36, 16, 14, 10)[q]; sash(m, B, q, [TAU * i / n for i in range(n)], 3.455, 3.525, .030, "top", .95, .014)
     skirt(m, B, q, [(3.50, .030, 0, 0), (3.36, .050, .0, .0), (3.12, .046, .000, .005), (2.84, .046, .004, .024), (2.60, .064, .032, .086), (2.575, .040, .034, .088), (2.53, .096, .040, .096), (2.24, .078, .090, .140), (1.84, .062, .150, .190)] if q < 2 else [(3.50, .030, 0, 0), (3.0, .052, .0, .03), (2.60, .050, .030, .084), (2.52, .090, .040, .096), (1.84, .060, .150, .190)], n, ph=3.0, folds=(9, 5, 4, 3)[q], deep=(.062, .05, .045, .03)[q])
     return done(m, TRUNK + ("thighA",), covers=())
 @part("top:tunic")
@@ -956,6 +1011,23 @@ def pictures_():
         out["micro"][k] = img("m" + k, *T)
     for k, c in zip(SHEETS, S_.folds()): c.h = S_.blur(c.h, 1.6, False); nx, ny = S_.slopes(c.h, c.n / (c.box[1] - c.box[0]), False)[0], S_.slopes(c.h, c.n / (c.box[3] - c.box[2]), False)[1]; px = c.n / (c.box[1] - c.box[0]); low = S_.blur(c.h, .10 * px, False); out["fold"][k] = img("f" + k, nx, ny, np.clip(1 + (c.h - low) * 9, .55, 1.12) / 1.25)
     return out
+def hands(B, ids, opt):
+    """Do hands go through long garments? For every shape and moment: how many points of the hands lie inside, how deep, and where (pattern height, angle round the body: 0 = its left, 90 = front)."""
+    import clips; from mathutils.bvhtree import BVHTree; hb = [BONES.index(b + s) for s in "LR" for b in ("hand", "thumb", "indx", "indt", "fing", "tip")]; I = np.where(B.W[:, hb].sum(axis=1) > .5)[0]; q = int(opt.get("q", 0))
+    for n in ids:
+        m, kw = PARTS[n](B, q); P, Wt = np.array(m.v), np.array(m.w); ks = [k for k, (f, a) in enumerate(zip(m.f, m.a)) if a[2] in ("skirt", "torso", "under") and a[0] != "skin" and max(m.v[i][1] for i in f) < up(3.7)]
+        for w, mix in WHO.items():
+            if w in ("girl", "teen", "oldman"): continue
+            line = []
+            for c, t in [("idle", 0), ("idle", .5)] + [("walk", x / 6) for x in range(6)]:
+                goal = clips.CLIPS[c]["fn"](t); X = posed(B, B.shaped(P, Wt, mix), Wt, mix, goal); hp = posed(B, B.shaped(B.V[I], B.W[I], mix), B.W[I], mix, goal); tr = BVHTree.FromPolygons([Vector(p) for p in X], [m.f[k] for k in ks]); worst, cnt, at = 0, 0, None
+                for j, p in enumerate(hp):
+                    h = tr.find_nearest(Vector(p), .25)
+                    if h[0] is None: continue
+                    k = ks[h[2]]; f = m.f[k]; no = np.array(h[1]); c0 = X[list(f)].mean(axis=0); no = no if np.dot(no, c0 * V3(1, 0, 1)) > 0 else -no; d = float(np.dot(p - np.array(h[0]), no))
+                    if d < -.002: cnt += 1; (worst, at) = min((worst, at), (d, (round(dn(P[list(f)].mean(axis=0)[1]), 2), round(math.degrees(math.atan2(P[f[0]][2], P[f[0]][0]))))), key=lambda z: z[0])
+                if cnt: line.append(f"{c}@{t:.2f}: {cnt} pts {worst:.3f} at {at}")
+            print(n, w, " | ".join(line) or "free", flush=True)
 def look(B, name, ids, opt):
     """A sheet: one row per garment (its id under it), one column per person, moment and direction (views=woman/25/idle@0,heavy/180/sit or who=, turn=, pose=). The cloth is drawn as figure.js draws it: weave, folds, pattern=dots. Bright green = a place without skin in the app (must never show). per=2: two garments side by side."""
     import bpy, importlib, hair, rig, clips; from mathutils import Matrix
@@ -1020,22 +1092,19 @@ def look(B, name, ids, opt):
         if n in clips.CLIPS: return clips.CLIPS[n]["fn"](float(t))
         if n == "sit": return dict(hips=(0, -1.42, -.30), footL=dict(at=(.02, 0, 1.12), yaw=.08, pole=(.05, 1, .6)), footR=dict(at=(.02, 0, 1.12), yaw=.08, pole=(.05, 1, .6)), armL=clips.hang(.45, .14, .85), armR=clips.hang(.45, .14, .85))
         return dict(clips.CLIPS["idle"]["fn"](0), armL=clips.hang(1.5, .5, .4), armR=clips.hang(.1, .1, 1.5))      # reach: one arm up, one bent
-    def posed(P, Wt, mix, spec):
-        L, hp, e = rig.solve(goals(spec)); JJ = B.joints(mix); G, X = {"root": np.eye(3)}, {"root": V3(0, 0, 0)}
-        for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (JJ[b] - JJ[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ L.get(b, np.eye(3))
-        P, Wt = np.asarray(P), np.asarray(Wt); out = np.zeros_like(P); [np.add(out, Wt[:, i:i + 1] * ((P - JJ[b]) @ G[b].T + X[b]), out=out) for i, b in enumerate(BONES)]; return out
     nr = -(-len(ids) // per); sheet = np.ones((H_ * nr, W_ * len(views) * per, 4), "f4"); tmp = os.path.join(OUT, "_t.png"); os.makedirs(OUT, exist_ok=True); extra = [x for x in opt.get("with", "bottom:jeans+shoes:sneakers").split("+") if x]; pats = [x for x in opt.get("pattern", "").split("+") if x]
     for ri, n in enumerate(ids):
-        ci = (ri % per) * len(views); row = ri // per; tint = TINT[(ri + int(opt.get("tint", 0))) % len(TINT)] if "top" not in opt else "#" + opt["top"]; ps = [n] + [x for x in extra if not (x.startswith("bottom") and n in ("top:dress", "top:sundress"))]; hide = set(); [hide.update(get(x)[1].get("meta", {}).get("hide", ())) for x in ps]; pt = (pats[ri % len(pats)], "#" + opt.get("pc", "FBF3E2")) if pats else None
+        ci = (ri % per) * len(views); row = ri // per; tint = TINT[(ri + int(opt.get("tint", 0))) % len(TINT)] if "top" not in opt else "#" + opt["top"]; ps = [n] + [x for x in extra if not (x.startswith("bottom") and n in ("top:dress", "top:sundress"))]; hide = set(); [hide.update(get(x)[1].get("meta", {}).get("hide", ())) for x in ps]; bare_ = q < 2 and any(a[0] == "skin" and any(abs(get(n)[0].v[i][0]) > .8 for i in f) for f, a in zip(get(n)[0].f, get(n)[0].a)); (hide.discard("uparmA") if bare_ else None); pt = (pats[ri % len(pats)], "#" + opt.get("pc", "FBF3E2")) if pats else None
         for w, spec, turns in group:
             skin, hc, sty, face = SKINS[w]; mix = WHO[w]; cols = dict(skin=skin, hair=hc, top=tint, top2=to(hx(tint) * .82) if lum(tint) > .72 else to(hx(tint) * .72 + .28), bottom="#46597A", bottom2="#36455F", button="#B9B2A4" if lum(tint) > .85 else "#EFE9DC", white="#FBF8F1", acc="#F2B33D", metal="#C9CDD6", gold="#E8B437", dark="#3A3340", black="#26232B", eye="#F4F0EA", cream="#F6EBD2", shoes="#F1EDE4", shoes2="#D8D2C6", sole="#EFE8DA", leather="#8C5A34", neck="#D94848", jacket="#4A5A48", jacket2="#6A7A68", bag="#8C5A34", bag2="#6A4228")
             b = B.as_mesh(); Z_ = app_zone(B); b.f = [f for f, z in zip(B.F, Z_) if z not in hide]
             if q: nn = B.as_mesh().orient().normals(); b.v = [p - nn[i] * (.030 if q == 1 else .040) if abs(p[0]) < .62 and 4.5 < p[1] < B.neck(math.atan2(p[0], p[2] + .01), 0)[1] else p for i, p in enumerate(b.v)]
             zn = [z for z in Z_ if z not in hide]; cols["lash"] = "#19E04A"
             b.a = [("lash", 1, "") if z in ("chest", "belly", "hips", "collar") else ("bottom", 1, "") if z[:5] in ("thigh", "shinA") and not n.endswith("dress") else ("black" if B.slot[f[0]] == "eye" and np.linalg.norm(np.array(B.V[list(f)].mean(axis=0))[:2] - (math.copysign(.126, B.V[f[0]][0]), 5.59)) < .030 else "eye" if B.slot[f[0]] == "eye" else "skin", 1.0, "") for f, z in zip(b.f, zn)]
-            shp = lambda P, Wt: B.shaped(P, Wt, mix, face); V_ = lambda P, Wt: posed(shp(P, Wt), Wt, mix, spec); obs = [draw(V_(b.v, b.w), b, cols)]
+            shp = lambda P, Wt: B.shaped(P, Wt, mix, face); V_ = lambda P, Wt: posed(B, shp(P, Wt), Wt, mix, goals(spec)); obs = [draw(V_(b.v, b.w), b, cols)]
             for x in ps + (["style:" + sty] if opt.get("hair", "1") == "1" else []):
                 m0, kw = get(x, 2 if x.startswith("style") else q); m = m0.copy(); m.rest = [np.array(v) for v in m.v]; over_ = dict(bottom=("top", "jacket"), top=("jacket",)).get(x.split(":")[0], ()); gone = {c for y in ps if y.split(":")[0] in over_ for c in get(y)[1].get("meta", {}).get("covers", ())}; keep = [i for i, t in enumerate(m.a) if t[2] not in gone and t[2][:3] not in gone]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]
+                if bare_ and x == n: k_ = [i for i, (f, t) in enumerate(zip(m.f, m.a)) if not (t[0] == "skin" and all(abs(m.v[j][0]) > .7 for j in f))]; m.f = [m.f[i] for i in k_]; m.a = [m.a[i] for i in k_]; N_ = m.normals(); sk_ = {j for f, t in zip(m.f, m.a) if t[0] == "skin" for j in f}; m.v = [v - N_[i] * .014 * smooth(.42, .56, abs(v[0])) if i in sk_ else v for i, v in enumerate(m.v)]      # bareArms() of figure.js
                 if not m.f: continue
                 if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
                 obs.append(draw(V_(m.v, m.w), m, cols, kw, pt if x == n else None))
@@ -1050,5 +1119,6 @@ if __name__ == "__main__":
     import base, time; import clothes_tops as me
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B_ = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); want = [x if ":" in x else "top:" + x for x in a[1].split(",")] if a[1] != "all" else [n for n in PARTS if OWNER.get(n) == "clothes_tops"]
     if opt.get("count"): [print(n, " / ".join(str(sum(len(f) - 2 for f in PARTS[n](B_, q)[0].f)) for q in range(4)), flush=True) for n in want]
+    elif opt.get("hands"): me.hands(B_, want, opt)
     else: me.look(B_, a[0], want, opt)
     print("time", round(time.time() - t0, 1))
