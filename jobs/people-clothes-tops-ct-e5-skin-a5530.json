@@ -1,0 +1,9 @@
+{
+ "id": "1798051609",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-e5",
+  "skin,tee,dress,sundress,tunic,mandarin",
+  "hands=1"
+ ]
+}
