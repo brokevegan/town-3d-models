@@ -857,7 +857,7 @@ def shawl(B, q):
         if f > .004: sm.v[i] = p + unit(V3(math.copysign(.45, p[0]), .35, 1 if p[2] > 0 else -1)) * f      # not along the nearest normal: between arm and body that one points into the arm
     for _ in range(4 if q else 3): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
-            for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]:
+            for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))] + ([(f[0], f[2]), (f[1], f[3])] if len(f) == 4 else []):
                 c = np.mean([sm.v[i] for i in K], axis=0); _, nn, d, _ = B.near(c, REG)
                 if d < e - (.035, .018, .035)[q]:
                     for i in K: sm.v[i] = sm.v[i] + nn * min(.03, e - (.035, .018, .035)[q] - d)
