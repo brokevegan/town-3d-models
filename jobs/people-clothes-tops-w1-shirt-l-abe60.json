@@ -1,0 +1,15 @@
+{
+ "id": "1798034487",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "w1",
+  "shirt,longsleeve,scoop,tank,wrap,peter",
+  "who=woman,old",
+  "turn=25,200",
+  "q=0",
+  "near=torso",
+  "size=1.1",
+  "hair=0",
+  "with=bottom:trousers"
+ ]
+}
