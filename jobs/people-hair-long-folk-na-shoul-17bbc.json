@@ -1,0 +1,15 @@
+{
+ "id": "1798026324",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "nA",
+  "shoulder,wavy,long,longbangs,sweptlong",
+  "who=woman",
+  "q=1,2,3",
+  "turn=30,180",
+  "near=bust",
+  "zoom=.92",
+  "w=280"
+ ]
+}
