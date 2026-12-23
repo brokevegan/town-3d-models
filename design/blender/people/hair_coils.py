@@ -123,6 +123,7 @@ class Coils(Hair):
             i0 = len(s.m.v)
             for g in A: k, sh = form(x, g) if form else (1, 0); q = Q[i] + sd * (math.sin(g) * wa * k + sh * wa) + o * math.cos(g) * wb * k; ring.append(s._v(q, s.B, n=unit(sd * math.sin(g) / max(wa, 1e-6) + o * math.cos(g) / max(wb, 1e-6))))
             if bone: [s.m.w.__setitem__(j, bone(Q[i])) for j in ring]
+            if weave: s.dark.update({ring[0]: (.10, .62)[i % 2], ring[1]: .05, ring[2]: (.62, .10)[i % 2]})      # a strand comes up from one edge, the next from the other
             s.hold(i0, Q[i]); R.append(ring)
         U = [lerp(a, b, lerp(u[0], u[1], (1 - abs(2 * k / arc - 1)) if closed else k / (arc - 1))) for k in range(arc + 1)]; g = lambda i: lerp(v[0], v[1], i / n); T = tone if callable(tone) else (lambda x: tone)
         for i in range(n):
@@ -379,7 +380,7 @@ def rows_far(H, q):
 @coils("puffs", far=lambda H, q, id: puffs(H, q, id))
 def puffs(H, q, id):
     """Hair brushed smooth to both sides of a parting and tied into two round puffs of coils high at the back of the head."""
-    r = H.r; far_ = q > 1; H.q = min(q, 1); ln = hairline(burn=.44, ear=.64, back=.12); B = H.B; H.shell(ln, lambda t, ph: (.026, .036, .048, .105)[q] + .026 * nape(t, ph), n=(14, (10, 8, 5)[max(0, q - 1)]), kind="short", tone=.84, slit=None if far_ else (.012, -.92), u=(.26, .74), reg="under" if not far_ else ""); H.ao = .11
+    r = H.r; far_ = q > 1; H.q = min(q, 1); ln = hairline(burn=.44, ear=.64, back=.12); B = H.B; H.shell(ln, lambda t, ph: (.026, .036, .048, .105 + .030 * smooth(1.7, 2.5, abs(wrap(t))))[q] + .026 * nape(t, ph), n=(14, (10, 8, 5)[max(0, q - 1)]), kind="short", tone=.84, slit=None if far_ else (.012, -.92), u=(.26, .74), reg="under" if not far_ else ""); H.ao = .11
     for sd in (1, -1):
         d = unit(V3(sd * .66, .74, -.10)); t, ph = math.atan2(d[0], d[2]), math.acos(d[1]); root = B.at_ph(t, ph, .03); ax = unit(d * V3(1, 1.0, 1) + V3(0, .12, -.10)); c = root + ax * .165; b1 = H.lobes(18, 11 + sd, .6); at = H.pom(c, ax, .205, (8, 6, 6, 4)[q:q + 1] or (4,), bump=lambda e: .13 * b1(e), tone=.94 if far_ else .62, tile=.04, flat=.90, end=(2.75, 2.75, 2.5, 2.15)[q])
         if not far_:
@@ -428,7 +429,7 @@ def look(B, name, want, opt):
         else: nt.links.new(at.outputs[0], bs.inputs["Base Color"])
         mats[k] = mt; return mt
     def draw(P, m, cols, kw, card, q=0):
-        me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [list(f) for f in m.f]); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), "f4"); keys, li = {}, 0; mt_ = kw.get("meta", {}).get("mats", {}); N = kw.get("normals"); A = bake_ao(m, np.asarray(N) if N is not None else m.normals(), dist=kw.get("aodist", .7)) if kw and not kw.get("noao") else np.ones(len(m.v)); UVS = kw.get("corner") if card else None; uv = me.uv_layers.new() if card else None; ub = np.zeros((len(me.loops), 2), "f4")
+        me = bpy.data.meshes.new("p"); me.from_pydata([(p[0], -p[2], p[1]) for p in P], [], [list(f) for f in m.f]); ca = me.color_attributes.new("col", "FLOAT_COLOR", "CORNER"); buf = np.ones((len(me.loops), 4), "f4"); keys, li = {}, 0; mt_ = kw.get("meta", {}).get("mats", {}); N = kw.get("normals"); A = bake_ao(m, np.asarray(N) if N is not None else m.normals(), kw.get("ao", ()), dist=kw.get("aodist", .7)) if kw and not kw.get("noao") else np.ones(len(m.v)); UVS = kw.get("corner") if card else None; uv = me.uv_layers.new() if card else None; ub = np.zeros((len(me.loops), 2), "f4")
         for i, (f, a) in enumerate(zip(m.f, m.a)):
             c = lin(cols.get(a[0], "#ff00ff")) * a[1]; buf[li:li + len(f), :3] = c[None] * A[list(f)][:, None]
             if UVS: ub[li:li + len(f)] = [(x, 1 - y) for x, y in UVS[i]]
