@@ -143,23 +143,20 @@ def apple(k, x, y, z, i, r, tones=("#8E2620", "#9A3524", "#7E2222", "#A9622E"), 
 def pollard(k, x, z, H=.60, r0=.082, R=.66, rods=34, seed=5, to=(.4, .4)):
     """A pollard willow (Kopfweide), as they stand at every village pond: a short thick trunk, a gnarled head that has been cut back again
     and again, and a fan of long rods with narrow leaves that bend over at their ends."""
-    r = random.Random(seed); cell = k.cell("fern", .37, .02, .63, .99)
+    r = random.Random(seed)
     with k.at(x, 0, z):
         k.block(-r0 * 1.3, r0 * 1.3, -r0 * 1.3, r0 * 1.3); lean = norm((to[0], 0, to[1])); T_ = [(lean[0] * .10 * t * t + .012 * math.sin(t * 7), -.03 + (H + .03) * t, lean[2] * .10 * t * t + .012 * math.cos(t * 5)) for t in (0, .12, .3, .5, .7, .86, 1)]; fl = lambda a, i: 1 + .42 * (.5 + .5 * math.cos(5 * a + 1)) * math.exp(-i * 1.1) + .10 * math.cos(3 * a + i * .7) + .06 * math.cos(7 * a - i * .9)
         with k.having(moss=1.5, dirt=.8): k.tube(T_, [r0 * f for f in (1.35, 1.08, .94, .90, .96, 1.16, 1.02)], "#FFFFFF", 12, "bark", flare=fl if not k.far else None, keep=True)
         c = T_[-1]
         with k.having(moss=1.6, dirt=.9): k.ball(r0 * 1.42, "#E8DCCB", c[0], c[1], c[2], sy=.80, seg=12, surf="bark", rough=.34, seed=seed, keep=True); [k.ball(r0 * r.uniform(.42, .66), "#E8DCCB", c[0] + math.sin(a) * r0 * 1.25, c[1] + r.uniform(-.05, .05), c[2] + math.cos(a) * r0 * 1.25, seg=8, surf="bark", rough=.4, seed=i) for i, a in enumerate((.5, 1.7, 2.9, 4.1, 5.2))]
-        n = (rods, round(rods * .6), 13)[k.lod]; wide = (.125, .19, .42)[k.lod]; m = (4, 2, 1)[k.lod]; mid = add(c, (0, R * .40, 0))
+        n = (rods, round(rods * .5), 11)[k.lod]; m = 4 if k.near else 2; mid = add(c, (0, R * .45, 0))
         for i in range(n):
-            f = (i + .5) / n; a = i * 2.39996 + r.uniform(-.2, .2); e = .16 + 1.30 * f ** .72; L = R * (1.10 - .22 * f) * r.uniform(.80, 1.14); d = norm((math.sin(a) * math.sin(e), math.cos(e) + .10, math.cos(a) * math.sin(e))); dr = .30 + .85 * f * r.uniform(.6, 1.2); P = [add(add(c, mul(d, r0 * .8)), add(mul(d, L * t), (0, -dr * L * .62 * t ** 2.6, 0))) for t in (j / m for j in range(m + 1))]
-            if not k.far: k.tube(P, [.0085, .0070, .0052, .0036, .0018] if k.near else [.009, .006, .003], "#A79A62", 4 if k.near else 3, "bark", keep=k.near, wind=[.1 + .8 * j / m for j in range(m + 1)])
-            tn = tint("leaf", r.uniform(1.0, 1.30)); s0 = .14; roll = r.uniform(0, 3)
-            for g in range(2 if k.near else 1):      # two leafy strips along each rod, one across the other
-                for j in range(m):
-                    p, q = P[j], P[j + 1]; u = norm(sub(q, p)); X = norm(cross(u, (0, 1, 0) if abs(u[1]) < .95 else (1, 0, 0))); Y = cross(X, u); ro = roll + g * 1.5708; X = add(mul(X, math.cos(ro)), mul(Y, math.sin(ro))); w = lambda t: wide / 2 * (1.0 - .35 * t)
-                    if j == 0: p = lerp(p, q, s0 * m)if s0 * m < .9 else p
-                    t0, t1 = (s0 if j == 0 else j / m), (j + 1) / m; V = [sub(p, mul(X, w(t0))), add(p, mul(X, w(t0))), add(q, mul(X, w(t1))), sub(q, mul(X, w(t1)))]; v = lambda t: cell[0][1] + (cell[3][1] - cell[0][1]) * t; ao = lambda t: min(1, (.52 + .50 * t) * (.80 + .22 * (1 - f)))
-                    k.poly(V, [(cell[0][0], v(t0)), (cell[1][0], v(t0)), (cell[1][0], v(t1)), (cell[0][0], v(t1))], tn, "leaf", [norm(add(norm(sub(e_, mid)), (0, .45, 0))) for e_ in V], ao=[ao(t0), ao(t0), ao(t1), ao(t1)], wind=[.1 + .8 * t0] * 2 + [.1 + .8 * t1] * 2)
+            f = (i + .5) / n; a = i * 2.39996 + r.uniform(-.25, .25); e = .10 + 1.42 * f ** .66; L = R * (1.12 - .26 * f) * r.uniform(.74, 1.14); d = norm((math.sin(a) * math.sin(e), math.cos(e) + .16, math.cos(a) * math.sin(e))); dr = .22 + 1.05 * f * r.uniform(.6, 1.3); at = lambda t: add(add(c, mul(d, r0 * .8)), add(mul(d, L * t), (0, -dr * L * .62 * t ** 2.4, 0))); P = [at(j / m) for j in range(m + 1)]
+            if not k.far: k.tube(P, [.0095, .0075, .0055, .0034, .0012] if k.near else [.010, .006, .002], "#B7A35E", 4 if k.near else 3, "bark", keep=k.near, wind=[.1 + .6 * j / m for j in range(m + 1)])
+            tw = (6, 3, 2)[k.lod]; ln = R * (.40, .60, 1.05)[k.lod]; wd = (.50, .62, .95)[k.lod]      # narrow twigs: the leaves of a willow are long and slim
+            for j in range(tw):
+                t = .26 + .74 * (j + r.uniform(.1, .7)) / tw; p = at(t); u = norm(sub(at(min(1.08, t + .1)), at(t - .1))); sd = norm((math.cos(a), r.uniform(-.4, .4), -math.sin(a))); sg = 1 if j % 2 else -1; dd = norm(add(u, add(mul(sd, sg * r.uniform(.15, .70) * (j < tw - 1)), (0, r.uniform(-.45, .10) * f, 0)))); q = math.dist(p, mid) / R; ao = min(1, .34 + .62 * q) * (.72 + .28 * (1 - f) + .10 * t)
+                k.spray(add(p, mul(dd, -ln * .12)), dd, ln * r.uniform(.80, 1.18), "shrub", r.uniform(-1.2, 1.2), r.uniform(.05, .30), wd, mid, (ao * .72, min(1, ao * 1.12)), tint("leaf", r.uniform(1.12, 1.52)), (.15 + .5 * t, .45 + .55 * t), segs=1, soft=.5)
 def pickets(k, a, b, h=.33, color="#A2978A", gap=.084, posts=(1, 1), w=.047, seed=1):
     """A garden fence of split pales between two points (about 220 triangles per unit)."""
     r = random.Random(seed); L = math.dist(a, b); ry = -math.atan2(b[1] - a[1], b[0] - a[0]); n = max(2, round(L / (gap * (1, 1, 1.9)[k.lod]))); w = w * (1, 1.06, 1.7)[k.lod]; S = .7
@@ -348,6 +345,7 @@ def tub(k, x, z, plant="daisy", s=1, y=0, color=CLAY):
     """A flower pot (about 110 triangles; the one of the kit has 250)."""
     if k.far: return
     k.lathe([(.044 * s, 0), (.060 * s, .074 * s), (.071 * s, .080 * s), (.070 * s, .100 * s), (.058 * s, .090 * s)], color, 11, x, y, z, cap=False, surf="plaster"); k.disc(.060 * s, "#FFFFFF", x, y + .090 * s, z, 8, surf="soil"); k.plant(plant, x, y + .085 * s, z, .20 * s, .20 * s, n=3)
+def blend(a, b, t): return "#" + "".join("%02X" % round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t) for i in (1, 3, 5))
 def smooth(t): t = min(1, max(0, t)); return t * t * (3 - 2 * t)
 def tint(c, f): return f"{c}*{round(f * 20) / 20:.2f}"
 def stand(k, name, x, z, w, h, ry, lean=(0, 0), color="#FFFFFF", y=0, segs=None, ao=(.42, 1), crop=(0, 0, 1, 1), wind=(0, .6), up=1.1, spread=.55):
@@ -1475,7 +1473,7 @@ def teich(k):
     # ---- the water: brown and shallow at the edge, dark green in the middle, darkest under the reeds; small waves bend what it mirrors
     WV = ((21, 9, .3, .030), (-13, 24, 1.7, .026), (34, -19, 4.1, .020), (6, 41, 2.6, .018)); wn = lambda x, z: norm((sum(c * u * .0366 * math.cos(u * x + v * z + h) for u, v, h, c in WV), 1, sum(c * v * .0366 * math.cos(u * x + v * z + h) for u, v, h, c in WV)))
     with k.part("wasser", (0, W, 0)), k.having(finish="glass", dirt=0, moss=0):
-        f = ((1.0, .955, .90, .82, .73, .64, .55, .46, .37, .28, .19, .10) if k.near else (1.0, .88, .60) if not k.far else (1.0,)); col = ("#6E6146", "#66613F", "#565A3F", "#4B5640", "#435140", "#3D4D40", "#394A3F", "#37483E", "#36473D", "#36473D", "#36473D", "#36473D") if k.near else ("#66613F", "#465240", "#36473D") if not k.far else ("#3D4D40",); n = N if not k.far else 10; tw = lambda a, t: a + .05 * math.sin(3 * a + t * 9) * (1 - t); R_ = lambda a, t: (math.sin(tw(a, t)) * sh(a) * t, W, math.cos(tw(a, t)) * sh(a) * t)
+        f = ((1.0, .965, .925, .88, .83, .77, .70, .62, .53, .43, .32, .20, .09) if k.near else (1.0, .88, .60) if not k.far else (1.0,)); col = [blend("#3A4B3F", "#5C5940", (t - .34) / .66 if t > .34 else 0) for t in f]; n = N if not k.far else 10; tw = lambda a, t: a + .05 * math.sin(3 * a + t * 9) * (1 - t); R_ = lambda a, t: (math.sin(tw(a, t)) * sh(a) * t, W, math.cos(tw(a, t)) * sh(a) * t)
         for i in range(n):
             a, b = 2 * PI * i / n, 2 * PI * (i + 1) / n
             for j in range(len(f)):
@@ -1489,7 +1487,7 @@ def teich(k):
     if not k.far:
         for a, n, w in ((5.42, 6, .15), (2.02, 4, .14), (3.95, 5, .13), (1.28, 3, .11), (.05, 2, .09), (4.72, 2, .10), (6.10, 2, .08), (2.75, 2, .10))[:8 if k.near else 4]:
             for i in range(n):
-                b = a + (i - (n - 1) / 2) * .115 + q.uniform(-.04, .04); o = q.uniform(-.055, .075); s_ = w * q.uniform(.55, 1.12) * (1.25 if i == n // 2 else .9); x, z = math.sin(b) * (sh(b) + o), math.cos(b) * (sh(b) + o); y = .004 if o < 0 else .020
+                b = a + (i - (n - 1) / 2) * .115 + q.uniform(-.04, .04); o = q.uniform(-.075, .085); s_ = w * (1.35 if i == n // 2 else q.choice((.42, .55, .75, .95))); x, z = math.sin(b) * (sh(b) + o), math.cos(b) * (sh(b) + o); y = .004 if o < 0 else .020
                 if s_ > .13: k.rock(x, y - .02, z, s_ * 1.25, s_ * .85, s_, seed=i + int(a * 9), sub_=4 if k.near else 2)
                 else:
                     with k.at(x, y - .012, z, ry=q.uniform(0, 3), rx=q.uniform(-.16, .16), rz=q.uniform(-.1, .1)): stone(k, s_, s_ * q.uniform(.40, .70), s_ * q.uniform(.62, .92), q)
@@ -1551,7 +1549,7 @@ def teich(k):
     k.bench(-.80, .80, 2.55, .44) if False else None
     # ---- a fishing rod on the landing stage, its float on the water
     if not k.far:
-        k.tube([(.235, .118, .72), (.10, .40, .52), (-.02, .56, .36), (-.10, .60, .25)] if k.near else [(.235, .118, .72), (-.10, .60, .25)], [.0085, .006, .004, .002], "#8A6A3C", 5, "timber", keep=True); k.tube([(.20, .11, .66), (.200, .215, .668)], .006, OAK2, 5, "timber")
+        k.tube([(.235 - .335 * t, .118 + .70 * t - .218 * t ** 3, .72 - .47 * t) for t in (i / 8 for i in range(9))] if k.near else [(.235, .118, .72), (.07, .45, .485), (-.10, .60, .25)], [.0085, .0025], "#8A6A3C", 5, "timber", keep=True); k.tube([(.20, .11, .66), (.200, .215, .668)], .006, OAK2, 5, "timber")
         if k.near: k.tube([(-.10, .60, .25), (-.13, W, .16)], .0012, "#D8D6CC", 3, "painted", keep=True); k.ball(.012, "#A8332A", -.13, W + .008, .16, sy=1.3, seg=7); k.ball(.008, "#EDE6D6", -.13, W + .022, .16, seg=6)
     # ---- the meadow around it
     k.tufts([(.90, .88), (-.90, .84), (.93, .34), (.12, .95), (-.34, .90), (-.92, .30), (.58, .90), (.93, -.30)], ("grass0", "grass1", "grass2"), h=.12); salvia(k, [(-.84, .66), (.92, -.56), (.80, .74), (-.18, .93), (.90, .56), (-.90, -.20)], ("daisy", "poppy", "daisy"), .13)
