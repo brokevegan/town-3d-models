@@ -1,0 +1,49 @@
+people ready 18.0
+sweep: 1.7 s, legs too short 0.000, seam 2.4 (inside 16.1) degrees, quickest foreR 385 degrees a second at 0.71
+   arm L: forearm turned 40 at 0.98, wrist bent 53 at 0.12, sideways 27 at 0.16
+   arm R: forearm turned 124 at 0.48, wrist bent 88 at 0.38, sideways 22 at 0.02, TOO SHORT by 0.32 at 1.00
+   woman: lowest -0.014, thing 0.07 in the body (0.29 y4.6 z0.8), thing lowest -0.00, second hand 0.11 beside the shaft
+   kid: lowest -0.017, thing 0.06 in the body (0.57 y4.2 z0.5), thing lowest -0.00, second hand 0.15 beside the shaft
+   heavy: lowest -0.026, thing lowest -0.00, second hand 0.31 beside the shaft
+   old: lowest -0.037, thing 0.12 in the body (0.57 y4.9 z1.0), thing lowest 0.00, second hand 0.12 beside the shaft
+   tall: lowest -0.020, thing lowest -0.00, second hand 0.31 beside the shaft
+harvest: 2.6 s, legs too short 0.000, seam 20.1 (inside 41.9) degrees, quickest fingL 544 degrees a second at 0.12
+   arm L: forearm turned 70 at 0.45, wrist bent 48 at 0.46, sideways 28 at 0.78, TOO SHORT by 0.02 at 0.05
+   arm R: forearm turned 72 at 0.45, wrist bent 55 at 0.53, sideways 28 at 0.45, TOO SHORT by 0.13 at 0.08
+   woman: lowest -0.022
+   kid: lowest -0.026
+   heavy: lowest -0.026
+   old: lowest -0.059, arm 0.04 in the body (0.29 L y1.9 z0.5)
+   tall: lowest -0.020
+fish: 4.8 s, legs too short 0.000, seam 3.9 (inside 68.9) degrees, quickest armR 689 degrees a second at 0.21
+   arm L: forearm turned 67 at 0.23, wrist bent 48 at 0.23, sideways 18 at 0.61
+   arm R: forearm turned 134 at 0.17, wrist bent 59 at 0.17, sideways 71 at 0.22
+   woman: lowest -0.010, arm 0.10 in the body (0.79 R y3.5 z-0.1), thing lowest 2.84, second hand 0.08 beside the shaft
+   kid: lowest -0.013, arm 0.07 in the body (0.79 R y2.9 z-0.1), thing 0.07 in the body (0.14 y4.2 z0.6), thing lowest 2.18, second hand 0.16 beside the shaft
+   heavy: lowest -0.028, arm 0.08 in the body (0.79 R y3.9 z-0.1), thing lowest 3.15, second hand 0.08 beside the shaft
+   old: lowest -0.034, arm 0.14 in the body (0.86 R y3.5 z-0.1), thing 0.04 in the body (0.50 y2.8 z0.3), thing lowest 2.78, second hand 0.07 beside the shaft
+   tall: lowest -0.027, thing lowest 3.15, second hand 0.08 beside the shaft
+pick_up: 1.6 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreL 908 degrees a second at 0.19
+   arm L: forearm turned 63 at 0.45, wrist bent 52 at 0.40, sideways 56 at 0.41
+   arm R: forearm turned 33 at 0.79, wrist bent 30 at 0.73, sideways 24 at 0.49, TOO SHORT by 0.19 at 0.31
+   woman: lowest -0.025, arm 0.23 in the body (0.15 L y2.2 z0.4)
+   kid: lowest -0.017, arm 0.20 in the body (0.15 L y1.8 z0.3)
+   heavy: lowest -0.039, arm 0.25 in the body (0.15 L y2.3 z0.4)
+   old: lowest -0.094, arm 0.26 in the body (0.00 R y2.6 z0.1)
+   tall: lowest -0.032, arm 0.23 in the body (0.46 L y1.9 z0.8)
+check done 30.9
+01:20.270  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-g3a.jpg'
+picture work-g3a.jpg 1642 1750
+look done 76.9
+01:43.697  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-g3b.jpg'
+picture work-g3b.jpg 782 1571
+look done 100.4
+01:52.488  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-g3c.jpg'
+picture work-g3c.jpg 975 702
+look done 109.1
+01:58.097  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-g3d.jpg'
+picture work-g3d.jpg 1973 213
+look done 114.7
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
