@@ -1,5 +1,5 @@
-  muehle           triangles near/middle/far [[13769, 3485, 699], [15033, 3771, 843], [18590, 4852, 937]]  near 181 KB, rest 76 KB, height 3.634, 3 s
-index: 64 models, 124 KB; middle and far 75 KB, near 181 KB
+  muehle           triangles near/middle/far [[13833, 3485, 699], [15097, 3771, 843], [18654, 4852, 937]]  near 182 KB, rest 76 KB, height 3.634, 5 s
+index: 64 models, 124 KB; middle and far 75 KB, near 182 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
