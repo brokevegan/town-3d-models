@@ -12,7 +12,7 @@ EYE = dict(pupil=(.52, .52), iris=.84, light=(.20, .32)); CARDS = dict(tail=(96,
 GAIN = {"head": 1.35, "bill": 1.5, "billu": 1.2, "wingo": 1.15, "wingi": .25, "footu": 1.0, "footd": .5, "belly": .75, "tailu": 1.0, "taild": .5}
 
 def solids():
-    s = Solid("body"); s.tris = (3500, 940, 280); b = along((0, 0, 1), [("hips", -9), ("chest", .0)], .05)
+    s = Solid("body"); s.tris = (6200, 1850, 270); b = along((0, 0, 1), [("hips", -9), ("chest", .0)], .05)
     s.add(loft([(-.205, .245, .205, .024), (-.17, .259, .176, .054, .1, 2.4), (-.11, .271, .138, .082, .12, 2.6), (-.04, .276, .113, .095, .10, 2.6), (.03, .271, .102, .097, .05, 2.4), (.09, .254, .106, .085, -.1), (.135, .236, .128, .062), (.165, .212, .158, .036)], ends=(.02, .03)), b, .012, "body", (0, .05, -1), soft=.012)
     s.add(tube([(0, .195, .098), (0, .245, .138), (0, .290, .158), (0, .330, .164), (0, .364, .184)], [.062, .043, .0345, .0330, .034]), along((0, .85, .5), [("chest", -9), ("neck1", .232), ("neck2", .305), ("neck3", .350), ("head", .388)], .018), .035, "neck", (0, -1, -.25), soft=.010)
     s.add(loft([(-.022, .010, -.022, .016), (-.004, .031, -.034, .0285), (.020, .040, -.036, .0335, .05), (.042, .036, -.032, .0315, 0), (.060, .021, -.025, .0235), (.072, .010, -.019, .0155)], o=H.o, fwd=H.f, ends=(.016, .006)), "head", .012, "head", H.d(-1, -.25), soft=.006)
@@ -32,7 +32,7 @@ def solids():
     s.add(web, "h4L", .002, "foot", (0, 0, 1), soft=.003); s.sub(lambda P: P[:, 1] - .030, .001)
     s.detail = lambda P: np.clip(ss(.335, .365, P[:, 1]) + .45 * ss(.075, .055, P[:, 1]), 0, 1)
     s.grid = (axis(-.006, .115, .0038, [(-.006, .034, .0019), (.03, .08, .0024)]), axis(.022, .43, .0040, [(.026, .048, .0012), (.342, .395, .0018)]), axis(-.275, .305, .0042, [(.205, .300, .0018), (-.035, .065, .0026)]))
-    w = Solid("wing"); w.tris = (1000, 260, 60); wing(w, (.050, .201, .118), (.024, .240, -.225), .060, .015, -.135, -.62, ("wing1L", "wing2L"), .075, side=(-.66, 1, .12))
+    w = Solid("wing"); w.tris = (1500, 480, 56); wing(w, (.050, .201, .118), (.024, .240, -.225), .060, .015, -.135, -.62, ("wing1L", "wing2L"), .075, side=(-.66, 1, .12))
     w.detail = None; w.grid = (axis(.0, .135, .0036), axis(.12, .31, .0036), axis(-.245, .135, .0044)); w.half = False; return [s, w]
 def chart(q, reg):
     out = []
@@ -50,7 +50,7 @@ def paint(px):
     L = .020 + .016 * ss(.13, -.05, z) - .010 * np.clip(hd + nk * .6, 0, 1) + w * (.004 + .055 * ss(.25, .75, t)) + .040 * px.r("tail"); W_ = L * (.72 - .42 * w * ss(.2, .6, t) - .25 * px.r("tail")); W_ = np.where(hd + nk > .5, L * .55, W_)
     h, s, a, b, r, edge = feathers(px, L, W_, seed=4, amp=.00060); soft = np.clip(hd + .55 * nk, 0, 1); st = skin.strands(P, px.flow, .0021, .012, 3); h = h * (1 - .8 * soft) + st * .00022 * soft; s = mix(s, .74 + .26 * st, soft * .8)
     bill = bill_mask(px); foot = ss(.35, .65, px.r("foot")); ax = np.stack([x, y, z], 1); d = np.linalg.norm(ax - V(*H(.040, .0135, .0268)), axis=1) / .0072; lid = ss(1.24, 1.12, d)
-    spec = w * ss(.42, .45, t + .02 * r) * ss(.60, .57, t + .02 * r) * ss(.45, .8, lo) * ss(.15, .3, a) # the blue bar of the wing
+    spec = w * ss(.40, .46, t + .05 * (r - .5) + .05 * lo) * ss(.66, .58, t + .06 * (r - .5) + .04 * lo) * ss(.42, .80, lo + .10 * (r - .5)) * ss(.05, .22, a) # the blue bar of the wing
     scale_ = skin.cells3(P, (260, 260, 330), 5)[0]; f = np.clip(np.maximum.reduce([bill, foot, lid, spec]), 0, 1); smooth = np.clip(bill + lid, 0, 1)
     bill_s = .92 - .30 * ss(.006, .0, np.linalg.norm(ax - V(*H(.082, .003, .0125)), axis=1)) - .25 * ss(.0065, .003, np.linalg.norm(ax - V(*H(.121, -.012, 0)), axis=1))
     h = h * (1 - np.clip(bill + foot + lid, 0, 1)) + foot * (.00030 * (1 - scale_)); s = s * (1 - np.clip(bill + foot + lid, 0, 1)) + bill * bill_s + foot * (.74 + .24 * (1 - scale_)) + lid * .8
@@ -61,7 +61,7 @@ def feat(v):
     """1 bill, 2 legs and feet, 3 the wing bar"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.select([r == n["bill"], (r == n["leg"]) | (r == n["foot"]), r == n["wing"]], [1, 2, 3], 4)
 VARIANTS = {
-    "erpel": dict(lid="#24503A", c=["#B9B5AC", "#F1EEE6", "#123F2C", "#5B3524", "#6D665E"], f=["#2A1A10", "#C9A63C", "#D9702A", "#2C4C9A", "#24201C"], rag=.25, soft=.05, rough=.62, fuzz=.25, gloss=[.08, .38, .5, .35, .6]),
+    "erpel": dict(lid="#24503A", c=["#B9B5AC", "#F1EEE6", "#123F2C", "#5B3524", "#6D665E"], f=["#2A1A10", "#C9A63C", "#D9702A", "#2C4C9A", "#24201C"], rag=.22, soft=.12, rough=.62, fuzz=.25, gloss=[.08, .38, .5, .35, .6]),
     "stockente": dict(lid="#A98E6A", c=["#A98A63", "#D6C09A", "#E8DCC4", "#6A4B31", "#4A3323"], f=["#2A1A10", "#B8763A", "#D06F30", "#2C4C9A", "#2E241C"], rag=.4, soft=.20, rough=.72, fuzz=.3, gloss=[.08, .42, .5, .35, .6]),
     "weiss": dict(lid="#E4DED2", c=["#F1EFE8", "#F7F3E6", "#FFFFFF", "#E6DDC8", "#D9D3C6"], f=["#25384A", "#E8912D", "#E6862C", "#ECE9E1", "#5A3A22"], rag=.2, soft=.2, rough=.7, fuzz=.35, gloss=[.08, .4, .5, .6, .6]),
 }
@@ -77,7 +77,7 @@ def coat(var, v):
 def locks():
     o = []
     for i, x in enumerate((.0, .018, .034)): # tail feathers
-        a = .20 * i; o.append(dict(pts=[(x * .6, .243 - i * .003, -.205), (x * 1.0 + .002, .256 - i * .004, -.255), (x * 1.45, .266 - i * .006, -.300 + i * .010)], w=(.030, .034, .026), side=(math.cos(a), -.25 * (i > 0), math.sin(a)), card="tail", both=i > 0, bone="tail1", n=(0.1, .95, .1), lod=1 if i == 1 else 0))
+        a = .20 * i; o.append(dict(pts=[(x * .6, .243 - i * .003, -.205), (x * 1.0 + .002, .256 - i * .004, -.255), (x * 1.45, .266 - i * .006, -.300 + i * .010)], w=(.030, .034, .026), side=(math.cos(a), -.25 * (i > 0), math.sin(a)), card="tail", both=i > 0, bone="tail1", fold=.10, n=(0.1, .95, .1), lod=1 if i == 1 else 0))
     for i in range(3): # tips of the long wing feathers, crossed over the back
         o.append(dict(pts=[(.045 - i * .003, .232 + i * .006, -.175 + i * .015), (.030 - i * .003, .243 + i * .006, -.225 + i * .015), (.012 + i * .001, .252 + i * .006, -.272 + i * .022)], w=(.022, .024, .016), side=(.45, .85, .1), card="prim", solid=1, bone="wing2L", n=(.7, .7, 0), lod=0, **{"from": (.04, .235, -.18)}))
     return o

@@ -312,7 +312,14 @@ def fruitball(k, x, y, z, r, color, sy=.92, seg=6, stalk=None, **o):
 # ---------- farm helpers ----------
 def calm(k):
     """Call first in every model. Farther away the nets are coarse: there the building bends less, and its ridge follows the sagging roof in
-    several pieces."""
+    several pieces. Polygons that have shrunk to a line or a point are left out."""
+    real = k.poly
+    def poly(pts, uv, color, surf="plaster", n=None, ao=None, two=False, wear=0, wind=None):
+        q = [tuple(round(c * 2500) for c in p) for p in pts]; keep = [i for i in range(len(q)) if q[i] != q[i - 1]]
+        if len(keep) < 3 or len({q[i] for i in keep}) < len(keep): return
+        if len(keep) < len(q): f = lambda v: [v[i] for i in keep] if isinstance(v, (list, tuple)) and len(v) == len(q) and not isinstance(v, str) else v; pts, uv, ao, wear, wind = f(pts), f(uv), f(ao), f(wear), f(wind); n = f(n) if n is not None and not isinstance(n[0], (int, float)) else n
+        real(pts, uv, color, surf, n, ao, two, wear, wind)
+    k.poly = poly
     if k.near: return
     k.wob *= (1, .55, .22)[k.lod]; full = Kit.ridgetiles
     def tiles(p, q, color, r=.040, surf="plaster"):
@@ -350,7 +357,9 @@ def wheel(k, x, y, z, r, w=.034, spokes=8, color="#7C5A3C", iron=True, ry=0, rz=
     """A wooden cartwheel with an iron tyre; its axle points along z."""
     with k.at(x, y, z, ry=ry, rx=lean, rz=rz):
         if k.far: k.pic(0, -r, 2 * r, 2 * r, "wheel", 0, "#6A5138", "cut", two=True, n=(0, 0, 1)); return
-        n = 16 if k.near else 10; ring = lambda r0, r1, w0, w1, c, sf: [k.poly([(math.cos(a) * ra, math.sin(a) * ra, za) for a, ra, za in q], [(a * r / .7, (ra + za) / .7) for a, ra, za in q], c, sf, nn) for i in range(n) for a0, a1 in ((2 * PI * i / n, 2 * PI * (i + 1) / n),) for am in ((a0 + a1) / 2,) for q, nn in (([(a0, r0, w1), (a0, r1, w1), (a1, r1, w1), (a1, r0, w1)], (0, 0, 1)), ([(a1, r0, w0), (a1, r1, w0), (a0, r1, w0), (a0, r0, w0)], (0, 0, -1)), ([(a0, r1, w1), (a0, r1, w0), (a1, r1, w0), (a1, r1, w1)], [(math.cos(a0), math.sin(a0), 0), (math.cos(a0), math.sin(a0), 0), (math.cos(a1), math.sin(a1), 0), (math.cos(a1), math.sin(a1), 0)]), ([(a0, r0, w0), (a0, r0, w1), (a1, r0, w1), (a1, r0, w0)], (-math.cos(am), -math.sin(am), 0)))]
+        n = 16 if k.near else 9; ring = lambda r0, r1, w0, w1, c, sf: [k.poly([(math.cos(a) * ra, math.sin(a) * ra, za) for a, ra, za in q], [(a * r / .7, (ra + za) / .7) for a, ra, za in q], c, sf, nn) for i in range(n) for a0, a1 in ((2 * PI * i / n, 2 * PI * (i + 1) / n),) for am in ((a0 + a1) / 2,) for q, nn in (([(a0, r0, w1), (a0, r1, w1), (a1, r1, w1), (a1, r0, w1)], (0, 0, 1)), ([(a1, r0, w0), (a1, r1, w0), (a0, r1, w0), (a0, r0, w0)], (0, 0, -1)), ([(a0, r1, w1), (a0, r1, w0), (a1, r1, w0), (a1, r1, w1)], [(math.cos(a0), math.sin(a0), 0), (math.cos(a0), math.sin(a0), 0), (math.cos(a1), math.sin(a1), 0), (math.cos(a1), math.sin(a1), 0)]), ([(a0, r0, w0), (a0, r0, w1), (a1, r0, w1), (a1, r0, w0)], (-math.cos(am), -math.sin(am), 0)))]
+        if not k.near:
+            ring(r * .84, r, -w * .45, w * .45, color, "timber"); [k.bar((math.cos(a) * -r * .86, math.sin(a) * -r * .86, 0), (math.cos(a) * r * .86, math.sin(a) * r * .86, 0), r * .12, w * .4, color, "timber", (0, 0, 1), 0, 0, 9, "", False, True) for a in (.3, .3 + PI / 3, .3 + PI * 2 / 3)]; return
         ring(r * .84, r * .965, -w * .42, w * .42, color, "timber"); ring(r * .965, r, -w * .5, w * .5, "#5B544E" if iron else color, "metal" if iron else "timber")
         for i in range(spokes): a = 2 * PI * (i + .5) / spokes; k.bar((math.cos(a) * r * .14, math.sin(a) * r * .14, 0), (math.cos(a) * r * .86, math.sin(a) * r * .86, 0), r * .085, w * .5, color, "timber", (0, 0, 1), 0, 0, 9, "", False, True, .75)
         with k.at(0, 0, -w * .8, rx=PI / 2): k.lathe([(r * .13, 0), (r * .17, w * .35), (r * .17, w * 1.2), (r * .13, w * 1.65), (0, w * 1.66)], color, 9, surf="timber", keep=True)

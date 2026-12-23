@@ -10,7 +10,7 @@ J = dict(hips=(0, .215, -.045), chest=(0, .210, .040), neck1=(0, .255, .092), ne
 BONES = bird_bones(J); MIRROR = mirror_of(BONES); MARKS = dict(nose=H(.056, -.006), belly=(0, .13, 0), top=(0, .425 + NY + .03 * K, .14))
 REGS = ["body", "neck", "head", "beak", "comb", "tail", "wing", "leg", "foot"]
 HEAD = (H(.008, .002), .17 + .05 * K); FOOT = ((.045, .05, .01), .19)
-EYE = dict(pupil=(.44, .44), iris=.86, light=(.20, .32)); CARDS = dict(tail=(96, 176, "feather"), hackle=(272, 176, "fringe"), sickle=(448, 256, "feather"))
+EYE = dict(pupil=(.44, .44), iris=.86, light=(.20, .32)); CARDS = dict(tail=(96, 176, "feather"), hackle=(272, 176, "hair"), sickle=(448, 256, "feather"))
 GAIN = {"head": 1.5, "comb": 1.3, "beak": 1.5, "wingo": 1.05, "wingi": .25, "footu": 1.1, "footd": .5, "body": .95, "tail": .8}
 
 def comb(P):
@@ -19,7 +19,7 @@ def comb(P):
     saw = np.abs(np.sin(s * math.pi * n)) ** .75; out = .013 + hh * (np.sin(np.clip(s, .02, .98) * math.pi) ** .45) * (.55 + .45 * saw) - (.010 * K) * ss(.25, 0, s); th = .0042 * (1 + .35 * K) * (1 - .55 * np.clip((u - .012) / (hh + .001), 0, 1))
     return (np.maximum.reduce([x - th, u - out, np.maximum(a - t, t - b), .004 - u]) * .62).astype(F)
 def solids():
-    s = Solid("body"); s.tris = (3700, 980, 220) if not ROOSTER else (3500, 960, 220); b = along((0, 0, 1), [("hips", -9), ("chest", -.004)], .045)
+    s = Solid("body"); s.tris = (6400, 1900, 230) if not ROOSTER else (6200, 1900, 230); b = along((0, 0, 1), [("hips", -9), ("chest", -.004)], .045)
     s.add(loft([(-.135, .292, .238, .020), (-.112, .306, .198, .041), (-.075, .300, .160, .064), (-.025, .288, .136, .080, .05, 2.3), (.030, .285, .126, .084, .05, 2.3), (.075, .286, .137, .074), (.106, .278, .164, .056), (.126, .252, .194, .032)], ends=(.018, .024)), b, .014, "body", (0, .02, -1), soft=.012)
     s.add(tube([(0, .230, .084), (0, .290 + NY * .3, .115), (0, .342 + NY * .7, .128), (0, .388 + NY, .138 - .006 * K)], [.064, .0465 - .003 * K, .0325, .0245]), along((0, .9, .43), [("chest", -9), ("neck1", .270), ("neck2", .334 + NY * .4), ("neck3", .376 + NY * .8), ("head", .402 + NY)], .016), .034, "neck", (0, -1, -.35), soft=.010)
     s.add(loft([(-.019, .009, -.015, .014), (-.003, .0195, -.0220, .0205), (.013, .0205, -.0225, .0215), (.027, .0145, -.0190, .0170), (.037, .0075, -.0135, .0110)], o=H.o, fwd=H.f, ends=(.010, .006)), "head", .010, "head", H.d(-1, -.3), soft=.004)
@@ -35,7 +35,7 @@ def solids():
     s.add(cap((.046, .0380, -.006), (.041, .0320, -.030), .0046, .0030), "h4L", .0026, "foot", (0, 0, -1), soft=.002); s.add(cap((.041, .0320, -.030), (.0395, .0284, -.038), .0024, .0008), "h4L", .001, "foot", soft=.0015)
     if ROOSTER: s.add(cap((.0415, .066, -.012), (.0385, .060, -.027), .0040, .0010), "h3L", .002, "foot", soft=.0015) # the spur
     s.sub(lambda P: P[:, 1] - .026, .0008); s.detail = lambda P: np.clip(ss(.355 + NY, .375 + NY, P[:, 1]) * ss(.09, .11, P[:, 2]) + .45 * ss(.10, .08, P[:, 1]), 0, 1); t = .435 + NY + .035 * K
-    s.grid = (axis(-.006, .100, .0036, [(-.006, .030, .0015), (.03, .075, .0024)]), axis(.018, t, .0038, [(.022, .048, .0014), (.350 + NY - .02 * K, t, .0016)]), axis(-.205, .215, .0040, [(.105, .205, .0015), (-.04, .06, .0024)])); w = Solid("wing"); w.tris = (900, 240, 56)
+    s.grid = (axis(-.006, .100, .0036, [(-.006, .030, .0015), (.03, .075, .0024)]), axis(.018, t, .0038, [(.022, .048, .0014), (.350 + NY - .02 * K, t, .0016)]), axis(-.205, .215, .0040, [(.105, .205, .0015), (-.04, .06, .0024)])); w = Solid("wing"); w.tris = (1400, 460, 56)
     wing(w, (.054, .254, .092), (.046, .216, -.125), .052, .015, -.150, -.50, ("wing1L", "wing2L"), .045, side=(-.52, 1, .15)); w.detail = None; w.grid = (axis(.012, .125, .0036), axis(.145, .325, .0036), axis(-.150, .115, .0040)); w.half = False; return [s, w]
 def chart(q, reg):
     out = []
@@ -55,7 +55,7 @@ def paint(px):
 def feat(v):
     """1 beak and legs, 2 comb, wattles and bare face"""
     r = v.Rg.argmax(1); n = {k: i for i, k in enumerate(REGS)}; return np.where((r == n["beak"])  | (r == n["foot"]) | (r == n["leg"]), 1, 2)
-_c = dict(rag=.25, soft=.12, rough=.74, fuzz=.35, gloss=[.08, .42, .48])
+_c = dict(rag=.25, soft=.20, rough=.74, fuzz=.35, gloss=[.08, .42, .48])
 VARIANTS = {
     "bunt": dict(lid="#A8503A", c=["#6E3522", "#18241F", "#BF8C48", "#4E2214", "#10201A"], f=["#B4641E", "#C9A23C", "#B3201C"], **_c),
     "weiss": dict(lid="#D9A89C", c=["#EFECE4", "#F7F4EC", "#F4EAD2", "#D8D0C0", "#D8D0C0"], f=["#B4641E", "#D9A83A", "#B8231E"], **_c),
@@ -80,16 +80,24 @@ def curve(p, n):
     p = np.array(p, float); m = np.gradient(p, axis=0); k = len(p) - 1; out = []
     for t in np.linspace(0, k, n): i = min(int(t), k - 1); u = t - i; out.append((2 * u ** 3 - 3 * u ** 2 + 1) * p[i] + (u ** 3 - 2 * u ** 2 + u) * m[i] + (-2 * u ** 3 + 3 * u ** 2) * p[i + 1] + (u ** 3 - u ** 2) * m[i + 1])
     return np.array(out)
+def collar(y0, z0, rx, rz, a0, a1, n, length, w, drop, bone, frm, card="hackle", lv=(0,), sy=0.0, seed=1):
+    """Long soft feathers lying over the shoulders or the hips: a fringe round part of an ellipse, a: 0 in front .. pi behind."""
+    o = []; rnd = np.random.default_rng(seed)
+    for i in range(n):
+        a = a0 + (a1 - a0) * (i + .5) / n; q = V(math.sin(a), 0, math.cos(a)); p = V(rx * math.sin(a), y0 + sy * (1 - math.cos(a)), z0 + rz * math.cos(a)); l = length * rnd.uniform(.85, 1.2); d = unit(V(q[0] * drop[0], -1, q[2] * drop[0] + drop[1])); e = unit(d * .8 + V(q[0], -.5, q[2]) * .35)
+        o.append(dict(pts=[p - q * .010 - d * .012, p + d * l * .45, p + d * l * .45 + e * l * .55], w=(w * .9, w, w * .75), side=(math.cos(a), 0, -math.sin(a)), card=card, bone=bone, n=unit(V(q[0], .25, q[2])), round=.35, lv=lv, **{"from": frm}))
+    return o
 def locks():
     o = []
     if not ROOSTER:
-        for i, (e, l, x) in enumerate(((1.36, .118, .004), (1.12, .130, .009), (.88, .128, .014), (.64, .112, .019), (.42, .092, .023))): # the fan of the tail, two leaves like a tent
-            d = V(.10 + .05 * i, math.sin(e), -math.cos(e)); d = d / np.linalg.norm(d); p = V(x, .305 - .008 * i, -.128 + .004 * i); o.append(dict(pts=[p, p + d * l * .5 + V(.006, 0, 0), p + d * l], w=(.026, .038, .030), side=np.cross((1, .1, .1), d), card="tail", bone="tail1", n=(.92, .25, -.2), lod=1 if i % 2 == 0 else 0, **{"from": (.01, .335, -.155)}))
-    else:
-        for i, (up, back, dn, x, wd) in enumerate(((.150, .150, .100, .004, .034), (.125, .165, .150, .010, .034), (.095, .150, .170, .017, .032), (.060, .125, .165, .024, .030), (.120, .095, .040, .007, .030), (.085, .090, .075, .014, .030))): # sickle feathers
-            p = V(x * .6, .325, -.135); q = curve([p, p + V(x * .5, up * .72, -back * .22), p + V(x * .9, up, -back * .58), p + V(x * 1.3, up * .86, -back * .92), p + V(x * 1.6, up - dn * .55, -back * 1.10), p + V(x * 1.8, up - dn, -back * 1.14)], 9 if i < 4 else 7); d = np.gradient(q, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True)
-            o.append(dict(pts=q, w=np.interp(np.linspace(0, 1, len(q)), (0, .2, .45, .7, .9, 1), (.6 * wd, wd, 1.08 * wd, wd, .75 * wd, .4 * wd)), side=np.cross((1, 0, 0), d), card="sickle", bone="tail1", n=(.92, .3, -.1), lod=(2, 1, 2, 1, 0, 0)[i], **{"from": (.01, .345, -.160)}))
-        for i in range(3): z = -.070 - i * .022; o.append(dict(pts=[(.046 - i * .008, .285, z), (.064 - i * .008, .252, z - .016), (.066 - i * .008, .205, z - .026)], w=(.034, .042, .036), side=(.15, .1, 1), card="hackle", bone="hips", n=(.95, .2, -.1), **{"from": (.02, .296, -.095)})) # the saddle hangs down
-    for i in range(4 if ROOSTER else 0): # hackle: the long neck feathers lie over the shoulders
-        a = .55 + i * .62; r = .052; p = V(r * math.sin(a), .275 + NY * .4 - .012 * (1 - math.cos(a)), .098 + r * .72 * math.cos(a)); d = V(math.sin(a) * .35, -1, -.32 + .2 * math.cos(a)); d /= np.linalg.norm(d); o.append(dict(pts=[p - d * .012 - V(math.sin(a), 0, math.cos(a)) * .008, p + d * .018, p + d * .046], w=(.034, .042, .038), side=(math.cos(a), 0, -math.sin(a)), card="hackle", bone="neck1", n=(math.sin(a), .25, math.cos(a)), **{"from": (.03, .300 + NY * .3, .115)}))
-    return o
+        for m, lay in enumerate((0, 1)): # the fan of the tail: two layers, like a tent
+            for i, (e, l, x) in enumerate(((1.40, .118, .003), (1.16, .130, .010), (.92, .128, .017), (.68, .114, .024), (.44, .094, .030)) if not lay else ((1.24, .108, .010), (.98, .112, .017), (.72, .102, .025), (.48, .084, .032))):
+                d = unit(V(.10 + .09 * i + .05 * lay, math.sin(e), -math.cos(e))); p = V(x * .6, .303 - .008 * i, -.124 + .004 * i); q = np.cross(d, (1, .1, .1)); o.append(dict(pts=[p, p + d * l * .5 + V(.005, 0, 0), p + d * l + V(-.003, 0, 0)], w=(.026, .040, .031), side=q, card="tail", bone="tail1", fold=.16, two=True, lod=1 if i % 2 == 0 and not lay else 0, **{"from": (.01, .335, -.155)}))
+        return o
+    for i, (up, back, dn, x, wd) in enumerate(((.150, .150, .100, .006, .034), (.125, .165, .150, .016, .034), (.095, .150, .170, .026, .032), (.060, .125, .165, .036, .030), (.120, .095, .040, .012, .030), (.085, .090, .075, .024, .030), (.045, .085, .110, .036, .028))): # sickle feathers, spread to both sides
+        p = V(x * .4, .323 - .004 * i, -.132); q = curve([p, p + V(x * .7, up * .72, -back * .22), p + V(x * 1.2, up, -back * .58), p + V(x * 1.7, up * .86, -back * .92), p + V(x * 2.0, up - dn * .55, -back * 1.10), p + V(x * 2.1, up - dn, -back * 1.14)], 10 if i < 4 else 7); d = np.gradient(q, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True)
+        o.append(dict(pts=q, w=np.interp(np.linspace(0, 1, len(q)), (0, .2, .45, .7, .9, 1), (.6 * wd, wd, 1.08 * wd, wd, .75 * wd, .4 * wd)), side=np.cross(d, (1, .18, 0)), card="sickle", bone="tail1", fold=.24, two=True, lod=(1, 1, 1, 0, 0, 0, 0)[i], **{"from": (.01, .345, -.160)}))
+        if i < 3: o.append(dict(pts=q[::3], w=(.6 * wd, 1.3 * wd, 1.1 * wd, .5 * wd)[:len(q[::3])], side=np.cross(d[::3], (1, .18, 0)), card="sickle", bone="tail1", lv=(2,), **{"from": (.01, .345, -.160)}))
+    o += collar(.296, -.088, .040, .026, .9, 2.9, 5, .058, .030, (.35, -.35), "hips", (.02, .296, -.095), seed=2) + collar(.292, -.066, .050, .030, .9, 2.2, 3, .050, .032, (.35, -.35), "hips", (.02, .296, -.095), seed=3) # the saddle hangs down
+    yn = .285 + NY * .4; o += collar(yn, .100, .050, .046, .05, 3.05, 9, .050, .026, (.45, -.12), "neck1", (.03, .300 + NY * .3, .115), sy=.014, seed=4) + collar(yn + .022, .108, .042, .038, .05, 3.05, 8, .044, .024, (.38, -.10), "neck1", (.03, .312 + NY * .3, .120), sy=.012, seed=5) # the hackle lies over the shoulders
+    return o + collar(yn + .004, .100, .048, .044, .05, 3.05, 4, .056, .050, (.42, -.12), "neck1", (.03, .300 + NY * .3, .115), sy=.014, lv=(1,), seed=6)
