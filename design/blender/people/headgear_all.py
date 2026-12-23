@@ -384,7 +384,7 @@ def helmet(B, q, id):
         P = [hug(p * M_) for p in spline([J_, V3(.17, 5.205, .20), V3(.09, 5.150, .262), V3(0, 5.130, .275)], [8, 5][q])]; N = [unit(B.near(p, ("head", "neck"))[1]) for p in P]; strip(m, P, N, .024, "dark", .005)
         if not q: p = hug(J_ * M_, .010); n_ = B.near(p, ("head", "neck"))[1]; disc(m, p, n_, V3(0, 1, 0), .022, "dark", 8, .008)
         if not q and s > 0: p = hug(V3(.145, 5.185, .222), .012); n_ = B.near(p, ("head", "neck"))[1]; x = unit(np.cross(V3(0, 1, 0), n_)); y = np.cross(n_, x); r = [m.ring([p + x * a * .030 + y * b * .020 + n_ * h for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "head") for h in (-.004, .010)]; m.bridge(r[1], r[0], slot="black", reg="flat"); m.face(r[1], slot="black", reg="flat")
-    return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["plain", .32], "dark": ["plain", .8]}))
+    return m, dict(inner=inner, line=ln, press=dict(below=.005), meta=dict(mats={"hat": ["plain", .32], "dark": ["plain", .8]}))
 def strip(m, P, N, w, slot, h=.006, tone=1.0, wts="head", reg="cuff"):
     """A flat band lying on a surface with normals N."""
     n = len(P); R = []
