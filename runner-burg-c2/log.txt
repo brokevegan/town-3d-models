@@ -1,0 +1,6 @@
+  detail 1: 177 of 1135 faces left out
+  burg           [(860, 1365)] of 1871, 14 KB, 1.7 s
+all: 14 KB, 1 pieces
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

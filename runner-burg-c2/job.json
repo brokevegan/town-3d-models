@@ -1,0 +1,10 @@
+{
+ "name": "runner-burg-c2",
+ "id": "1798028444",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "design/blender/runner/out/world-part.bin",
+  "design/blender/runner/out/world-part.json"
+ ]
+}
