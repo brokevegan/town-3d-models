@@ -1,0 +1,15 @@
+{
+ "id": "1798044806",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "t1",
+  "style:side+hairAcc:earmuffs,style:puffs+earrings:pencil,style:side+hairAcc:shades_up",
+  "from=hair_short",
+  "who=woman",
+  "turn=-60,-100,180",
+  "q=0,1,3",
+  "w=260",
+  "zoom=.8"
+ ]
+}

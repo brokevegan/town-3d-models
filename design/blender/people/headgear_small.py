@@ -135,8 +135,8 @@ def cuff(B, q, id):
 @ear_part("pencil")
 def pencil(B, q, id):
     """A yellow pencil behind the (figure's) right ear: six edges, sharpened, with a rubber."""
-    E = ear(B); m = Mesh(); r = .017; t = E["top"]; a = np.array([lerp(t[0], B.on_head(1.45, .60, 0)[0], .5) + .012, t[1] + .008, t[2]]); d = unit(V3(-.10, .16, 1)); s = lambda z: a + d * z
-    def out(p): q_, n, k, _ = B.near(p, ("head", "ear")); return p + n * max(0, r + OFF - .012 - k)
+    E = ear(B); m = Mesh(); r = .017; t = E["top"]; a = np.array([lerp(t[0], B.on_head(1.45, .60, 0)[0], .5) + .012, t[1] - .012, t[2]]); d = unit(V3(-.10, .16, 1)); s = lambda z: a + d * z
+    def out(p): q_, n, k, _ = B.near(p, ("head", "ear")); return p + n * max(0, r + OFF + .004 - k)
     P0, P1 = out(s(-.24)), out(s(.30)); d = unit(P1 - P0); f = lambda k: lerp(P0, P1, k); seg = 6 if q < 2 else 4; u = unit(np.cross(d, Y)); v = np.cross(u, d)
     ring = lambda k, rr: m.ring([f(k) + (u * math.cos(TAU * i / seg) + v * math.sin(TAU * i / seg)) * rr for i in range(seg)], "head")
     S = [(-.10, .013, "red"), (-.08, r * .95, "red"), (0, r * .95, "steel"), (.0, r * 1.06, "steel"), (.07, r * 1.06, "yellow"), (.07, r, "yellow"), (.86, r, "cream"), (.965, .006, "dark"), (1.0, .0015, "")] if q < 2 else [(-.08, r, "red"), (.03, r, "yellow"), (.86, r, "cream"), (1.0, .003, "")]; R = [ring(k, rr) for k, rr, _ in S]
@@ -249,17 +249,14 @@ def headphones(B, q, id):
     return worn(B, rigid(B, m, both(c), .22), None, noears=1, mats={"acc": ["plain", .38, 0], "dark": ["leather", .7, 0], "steel": ["plain", .3, 1]})
 @acc("earmuffs")
 def earmuffs(B, q, id):
-    """Two fluffy pads on a thin band: a soft round body with short tufts all over."""
-    m = Mesh(); c, ax = cup_axes(B); hoop_band(B, q, m, 1.44, .04, lambda k: OFF + lerp(.026, .014, k), lambda k: .028, lambda k: .014, "acc", tone=.62, n=(21, 13, 9, 7), seg=(6, 4, 3, 3)); nb = len(m.v); r = np.random.default_rng(4); h = Mesh(); seg, rows = ((14, 7), (10, 5), (8, 4), (6, 3))[q]; A = V3(.150, .158, .090); egg = lambda d: d * A + V3(0, 0, .066); R = []
-    for j in range(1, rows): a = pi * (j / rows) ** .9; R.append(h.ring([egg(V3(math.sin(a) * math.cos(TAU * (i + .5 * (j % 2)) / seg), math.sin(a) * math.sin(TAU * (i + .5 * (j % 2)) / seg), -math.cos(a))) for i in range(seg)], "head"))
-    for i, (a, b) in enumerate(zip(R, R[1:])): h.bridge(a, b, slot="acc", tone=lerp(.74, .92, i / max(1, rows - 3)))
-    h.cap(R[0], slot="acc", tone=.7); h.cap(R[-1], lift=.008, slot="acc", tone=.92); k = (84, 40, 0, 0)[q]
-    for i in range(k):
-        z = 1 - 1.55 * (i + .5) / k; g = i * 2.399963; d = V3(math.sqrt(1 - z * z) * math.cos(g), math.sqrt(1 - z * z) * math.sin(g), z); p = egg(d * .95); l = unit(d * .55 + r.normal(0, .55, 3)); u = unit(np.cross(l, V3(.3, .5, .8))); w_ = np.cross(l, u); b = (.046, .062)[q]; t = r.uniform(0, TAU); I = [h.vert(p + (u * math.cos(t + TAU * n / 3) + w_ * math.sin(t + TAU * n / 3)) * b, "head") for n in range(3)] + [h.vert(p + l * (.046, .054)[q] * r.uniform(.8, 1.2), "head")]
-        for n in range(3): h.face((I[n], I[(n + 1) % 3], I[3]), "acc", (1.0, 1.05, .96)[n])
-    put(h, c, ax); m.add(h.both()); N = m.normals()
-    for i in range(nb, len(m.v)): s_ = V3(1 if m.v[i][0] > 0 else -1, 1, 1); d = m.v[i] * s_ - (c + ax[2] * .066); e = V3(d @ ax[0], d @ ax[1], d @ ax[2]) / A ** 2; N[i] = unit(ax[0] * e[0] + ax[1] * e[1] + ax[2] * e[2]) * s_
-    o, kw = worn(B, rigid(B, m, both(c), .30), None, noears=1, mats={"acc": ["fleece", .98, 0]}); return o, dict(kw, normals=N, asis=True)
+    """Two pads of thick wool on a thin band: a full round body with soft swellings, darker between them."""
+    m = Mesh(); c, ax = cup_axes(B); hoop_band(B, q, m, 1.44, .04, lambda k: OFF + lerp(.026, .014, k), lambda k: .028, lambda k: .014, "acc", tone=.62, n=(21, 13, 9, 7), seg=(6, 4, 3, 3)); h = Mesh(); seg, rows = ((22, 11), (13, 7), (8, 4), (6, 3))[q]; A = V3(.158, .166, .096); R = []; M_ = 34; D = [V3(math.sqrt(1 - z * z) * math.cos(i * 2.399963), math.sqrt(1 - z * z) * math.sin(i * 2.399963), z) for i, z in [(i, 1 - (2 * i + 1) / M_) for i in range(M_)]]
+    def puff(d): e = sorted(math.acos(max(-1, min(1, float(d @ x)))) for x in D)[:2]; return min(1, (e[1] - e[0]) * 3.2) ** .6 if q < 2 else .6      # 0 in the furrows, 1 on a swelling
+    for j in range(1, rows):
+        a = pi * j / rows; W_ = [V3(math.sin(a) * math.cos(TAU * (i + .5 * (j % 2)) / seg), math.sin(a) * math.sin(TAU * (i + .5 * (j % 2)) / seg), -math.cos(a)) for i in range(seg)]; R.append((h.ring([d * A * (.93 + .12 * puff(d)) + V3(0, 0, .066) for d in W_], "head"), [puff(d) for d in W_]))
+    for (a, u), (b, w_) in zip(R, R[1:]):
+        for i in range(seg): j = (i + 1) % seg; h.face((a[i], a[j], b[j], b[i]), "acc", lerp(.80, 1.06, (u[i] + u[j] + w_[i] + w_[j]) / 4))
+    h.cap(R[0][0], slot="acc", tone=.7); h.cap(R[-1][0], lift=.010, slot="acc", tone=1.0); put(h, c, ax); m.add(h.both()); return worn(B, rigid(B, m, both(c), .30), None, noears=1, mats={"acc": ["fleece", .98, 0]})
 @acc("shades_up")
 def shades_up(B, q, id):
     """Sunglasses pushed up into the hair."""
@@ -269,7 +266,7 @@ def shades_up(B, q, id):
     ring_(L, .0150, (6, 4, 3, 3)[q], "acc", o); c = o.vert(np.mean(L, axis=0) + unit(np.mean(L, axis=0) - B.SC) * .014, "head"); r = o.ring(L, "head"); [o.face((r[i], r[(i + 1) % n], c), slot="black") for i in range(n)]
     e = B.mark["earL"]; a0, a1 = at(.272, .030, .030), at(.300, .010, .020); d0, d1 = unit(a1 - B.SC), unit(V3(e[0], e[1] + .05, e[2] - .02) - B.SC); w_ = math.acos(float(d0 @ d1)); A_ = [a0, a1]
     for k in (.33, .66, 1): d = (d0 * math.sin((1 - k) * w_) + d1 * math.sin(k * w_)) / math.sin(w_); t1, ph = math.atan2(d[0], d[2]), math.acos(d[1]); A_.append(B.SC + d * (B.radius(t1, ph) + lerp(OFF + .052, .030, k ** 2)))      # straight from the glass to the ear, over the hair
-    tube(spline(A_, (9, 6, 4, 3)[q]), (.010, .024), (6, 4, 3, 3)[q], m=o, w="head", slot="acc", up=V3(1, 0, 0)); m.add(o.both()); tube([at(-.040, .030, .030), at(0, .038, .036), at(.040, .030, .030)], .0110, (6, 4, 3, 3)[q], m=m, w="head", slot="acc", up=V3(0, 0, 1))
+    tube(spline(A_, (9, 6, 4, 2)[q]), (.010, .024), (6, 4, 3, 3)[q], caps=(q < 3, q < 3), m=o, w="head", slot="acc", up=V3(1, 0, 0)); m.add(o.both()); tube([at(-.040, .030, .030), at(0, .038, .036), at(.040, .030, .030)][::1 if q < 3 else 2], .0110, (6, 4, 3, 3)[q], m=m, w="head", slot="acc", up=V3(0, 0, 1))
     return worn(B, m, (0, .93), mats={"acc": ["plain", .28, 0], "black": ["plain", .06, 0]})
 
 # ---------- round the neck ----------
@@ -283,7 +280,7 @@ def neckline(B, drop, n, off=.060, neck_off=.014, h=.030, soft=9):
     P = np.array(P); A = np.array([abs((TAU * i / k + pi) % TAU - pi) for i in range(k)]); low = P[0, 1]
     for _ in range(soft): S = (np.roll(P, 1, 0) + 2 * P + np.roll(P, -1, 0)) / 4; P[A < 1.2] = S[A < 1.2]
     if soft:
-        P[:, 1] -= (P[0, 1] - low) * np.clip(1 - A / 1.2, 0, 1) ** .7
+        P[:, 1] -= (P[0, 1] - low) * np.clip(1 - (A / 1.2) ** 2, 0, 1)
         for i in np.nonzero(A < .95)[0]:      # back onto the chest
             g = T.ray_cast(Vector((P[i, 0], P[i, 1], 2)), Vector((0, 0, -1)), 3)
             if g[0] is not None: P[i] = np.array(g[0]) + unit(np.array(g[1]) * V3(1, .3, 1)) * lerp(neck_off + .012, off, smooth(1.35, .75, A[i]))
