@@ -1,0 +1,11 @@
+{
+ "id": "1798051590",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-e1",
+  "tank,sundress,dress,shirt,shirt_rolled,blouse,hoodie,chef",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1,woman/180/idle@0.1",
+  "per=2",
+  "size=1.2"
+ ]
+}
