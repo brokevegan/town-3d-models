@@ -1,0 +1,10 @@
+{
+ "id": "1798046272",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check",
+  "all",
+  "who=woman,man,kid,heavy,old",
+  "n=20"
+ ]
+}
