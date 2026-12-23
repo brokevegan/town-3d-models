@@ -238,11 +238,11 @@ def ecksofa(k):
         Q = O if s > 0 else (lambda q: q[-2:] + q[:-2])([(-a, b) for a, b in O[::-1]])
         with k.at(x, .070, 0): my_loft(k, Q, [(-.200, 0, 0, 1.10), (-.060, 0, 0, 1.06), (.060, 0, 0, 1.01), (z1, 0, 0, 1.0)], C, "tweed", cord=D, e=.018, puff=.008, turn=True)
         k.cord([(x + s * .0385, .074, z) for z in (-.200, 0, .100, z1 + .004)], .0044, D, "linen", 5, closed=False)
-    for x, dent in ((-.304, .9), (.014, .5)): k.cushion(.316, .092, .335, C, x, .140, .040, surf="tweed", dent=dent, crown=.030, n=5, cord=D, r=.036)
+    for x, dent in ((-.304, .9), (.014, .5)): k.cushion(.316, .092, .335, C, x, .140, .040, surf="tweed", dent=dent, crown=.030, n=4, cord=D, r=.036)
     k.cushion(.340, .092, .765, C, .348, .140, .262, surf="tweed", dent=.5, crown=.026, n=5, cord=D, r=.036)
-    for x, a, tilt, dent, w in ((-.302, .05, 1.24, .8, .318), (.022, -.03, 1.29, .4, .322), (.350, .03, 1.25, .6, .330)): k.cushion(w, .118, .262, tone(C, 1.05), x, .262, -.050, surf="tweed", rx=tilt, ry=a, crown=.046, dent=dent, n=5, cord=D, r=.058, sag=.9)   # loose cushions, higher than the back behind them
+    for x, a, tilt, dent, w in ((-.302, .05, 1.24, .8, .318), (.022, -.03, 1.29, .4, .322), (.350, .03, 1.25, .6, .330)): k.cushion(w, .118, .262, tone(C, 1.05), x, .262, -.050, surf="tweed", rx=tilt, ry=a, crown=.046, dent=dent, n=4, cord=D, r=.058, sag=.9)   # loose cushions, higher than the back behind them
     k.pillow(.200, .195, "#50625B", -.400, .250, .088, t=.110, n=8, surf="corduroy", ry=.42, rx=-.34); k.pillow(.170, .165, "#A98B58", -.262, .250, .122, t=.090, n=8, surf="jersey", ry=.12, rx=-.52); k.pillow(.190, .185, "#FFFFFF", .462, .250, .082, t=.095, n=8, pic="ticking", back="#D8D2C4", ry=-.55, rx=-.36, repeat=2)
-    c = len(k.polys); Q = k.drape(.296, .420, .345, .2715, .550, "#DDD1B8", surf="wool", nx=14, frames=64, stiff=.55, hem=.0042, keep=.0055)
+    c = len(k.polys); Q = k.drape(.296, .420, .345, .2640, .550, "#DDD1B8", surf="wool", nx=14, frames=64, stiff=.7, hem=.0042, keep=.0055, pin=("row=0.70",))
     my_finer(k, c, 1.4); my_tassels(k, Q[0], .026, "#E6DBC4", (0, -1, .10), (0, .35, 1), .0105, True, "wool"); my_tassels(k, Q[-1], .024, "#E6DBC4", (0, -.10, -1), (0, 1, .1), .0105, False, "wool")
 
 @piece("teppich", "wohnzimmer", at=(.25, 0, -.18, 0), flat=True)
@@ -766,7 +766,7 @@ def kuscheltier(k):
 # ---------- the last step for every piece of this file ----------
 SEEN = [(sin(y) * cos(p), sin(p), cos(y) * cos(p)) for y in (-.15, .16, .47, .78, 1.10, 1.41, 1.72) for p in (.28, .48, .68, .88)]   # every direction from which a room (turned .12 to 1.45) or a shop picture shows a point, with some room to spare
 def my_unseen(k):
-    """Leaves out faces that look away from the viewer in every allowed view (undersides, backs of cushions): a third fewer triangles, the same picture. Thin cloth drawn from both sides stays whole."""
+    """Leaves out faces that look away from the viewer in every allowed view (undersides, backs of cushions): about a sixth fewer triangles, the same picture. Thin cloth drawn from both sides stays whole."""
     def seen(q):
         if q[12] & 4 or q[1] in ("leaf", "cut", "glass"): return True
         P = q[2]
