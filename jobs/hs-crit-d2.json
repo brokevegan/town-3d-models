@@ -1,0 +1,16 @@
+{
+ "id": "1798046525",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "see=dress",
+  "name=walk",
+  "pose=walk@.25",
+  "mullet+jacket:puffer",
+  "bob+jacket:blazer",
+  "bluntbob+jacket:coat",
+  "slick+jacket:bomber",
+  "who=tall,old",
+  "turn=60,180",
+  "near=bust"
+ ]
+}

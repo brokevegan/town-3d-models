@@ -271,8 +271,8 @@ def hightop(H, q, id):
 @coils("twists", far=lambda H, q, id: lumps(H, q, hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .092, .02, .034, seed=6, dark=.55))
 def twists(H, q, id):
     """Short two-strand twists that stand off the crown and fall to all sides."""
-    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph), n=(14, 9), kind="short", tone=.66, round_=.3, u=(.24, .76), flow=True, rimv=.84)
-    for t, ph, x in list(H.spots((52, 40)[q], 0, .97, .3)) + [(t, H.E(t) * .46, .46) for t in ((-.60, -.22, .16, .54) if q == 0 else (-.5, 0, .5))] + [(t, H.E(t) * .80, .80) for t in ((-.74, -.40, -.05, .32, .70) if q == 0 else (-.25, .25))]:
+    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph), n=(14, 9), kind="short", tone=.58, round_=.3, u=(.24, .76), flow=True, rimv=.84)
+    for t, ph, x in list(H.spots((48, 40)[q], 0, .97, .3)) + [(t, H.E(t) * x, x) for t, x in (((pi - .12, .26), (pi + .34, .40), (pi - .46, .44), (pi + .04, .60), (1.75, .36), (-1.70, .34), (1.35, .52), (-1.40, .55)) if q == 0 else ((pi, .42), (1.7, .40), (-1.7, .40)))] + [(t, H.E(t) * .46, .46) for t in ((-.60, -.22, .16, .54) if q == 0 else (-.5, 0, .5))] + [(t, H.E(t) * .80, .80) for t in ((-.74, -.40, -.05, .32, .70) if q == 0 else (-.25, .25))]:
         a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x) * lerp(.5, 1, smooth(0, .35, x)); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.24, .24)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
         if x > .85 and 1.15 < a < 2.0: l *= .75
         w = .043 * R_(r, .9, 1.1); m = max(6, int(l / .037)); ph0 = r.uniform(0, pi)
