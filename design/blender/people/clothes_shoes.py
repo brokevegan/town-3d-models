@@ -161,13 +161,13 @@ def trouser_legs(B, q):
     """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
     if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers")]
     return _LEGS[q]
-def under(B, q, m, gap=.014, free=False, least=.022):
+def under(B, q, m, gap=None, free=False, least=.006):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     slim jeans or the smart trousers of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
     Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well.
-    Levels 0 and 1 keep `least` to the skin and a third of their thickness: figure.js itself tucks shoes under the trouser legs that are really worn, but only if most of the shoe lies under them already.
+    Levels 0 and 1: the layers spread evenly between `least` and the room there is (smart trousers leave only .016 on the outer side of the calf).
     free: the shoe hides the skin of the lower shin (zone "shinB"), so its shaft may go in as far as it has to (only from very far: the edge of that zone is ragged)."""
-    tr, sk = trouser_legs(B, q), B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
+    gap = [.004, .006, .014, .014][q] if gap is None else gap; tr, sk = trouser_legs(B, q), B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
     for i, p in enumerate(m.v):
         if not .23 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
@@ -186,7 +186,7 @@ def under(B, q, m, gap=.014, free=False, least=.022):
             r = room - .035 if free else max(room, .014, min(.020, room + .010))      # (trousers from very far have few corners and do not follow the calf)
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
-            if not free and q < 2: lo = least; r = max(room, lo + .32 * (top - lo)); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
+            if not free and q < 2: lo = least; r = max(room, .013); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
