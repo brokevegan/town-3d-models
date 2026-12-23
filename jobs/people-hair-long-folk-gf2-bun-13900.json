@@ -1,0 +1,15 @@
+{
+ "id": "1798042996",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "gf2",
+  "bun,messybun,bunlow,manbun,spacebuns,braid,braids,crownbraid,pigtails",
+  "who=woman,heavy",
+  "q=1,2,3",
+  "turn=30,180",
+  "w=200",
+  "near=bust",
+  "zoom=.92"
+ ]
+}
