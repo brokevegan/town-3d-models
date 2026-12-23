@@ -1,0 +1,87 @@
+00:51.919  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:02.528  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:12.045  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:21.555  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:peter triangles 574
+01:32.003  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:41.562  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+01:51.035  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+02:00.572  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:shirt triangles 598
+02:11.060  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+02:20.516  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+02:30.068  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+02:39.694  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:shirt_rolled triangles 598
+   weld: 2 faces upside down, 0 left
+02:50.383  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+02:59.807  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+03:09.286  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+03:18.833  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:shirt_open triangles 592
+03:29.205  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+03:38.578  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+03:48.051  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+03:57.483  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:mandarin triangles 595
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.13, 0.11, 0.06, 0.18]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.17] edges [0.11, 0.13, 0.18, 0.06]
+   weld: 2 faces upside down, 2 left
+04:08.733  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+04:18.155  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+04:27.762  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+04:37.337  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:jersey triangles 592
+   weld: level 1 still upside down at [0.2, 4.81, 0.19] edges [0.07, 0.1, 0.11]
+   weld: level 1 still upside down at [-0.2, 4.81, 0.19] edges [0.11, 0.1, 0.07]
+   weld: 4 faces upside down, 2 left
+04:47.738  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+04:57.119  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+05:06.544  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+05:16.070  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:raglan triangles 580
+   weld: level 1 still upside down at [-0.19, 4.82, 0.18] edges [0.13, 0.07, 0.1]
+   weld: level 1 still upside down at [0.17, 4.81, 0.19] edges [0.1, 0.18, 0.12]
+   weld: 2 faces upside down, 2 left
+05:25.969  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+05:35.392  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+05:44.954  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+05:54.400  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:wrap triangles 662
+06:04.256  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+06:13.526  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+06:22.914  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+06:32.245  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:dress triangles 723
+   armpit cover: most 0.05
+06:46.602  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+06:58.440  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+07:10.420  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+07:22.298  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:sundress triangles 850
+   weld: level 1 still upside down at [0.21, 4.83, 0.17] edges [0.13, 0.09, 0.06, 0.16]
+   weld: level 1 still upside down at [-0.21, 4.83, 0.17] edges [0.09, 0.13, 0.16, 0.06]
+   weld: 2 faces upside down, 2 left
+07:32.379  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+07:41.780  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+07:51.279  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+08:00.707  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:tunic triangles 599
+08:11.034  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+08:20.471  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+08:30.017  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+08:39.569  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:chef triangles 600
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.06, 0.18, 0.12, 0.12]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.18] edges [0.12, 0.18, 0.06, 0.12]
+   weld: 2 faces upside down, 2 left
+08:49.560  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+08:58.974  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+09:08.382  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+09:17.854  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/_t.png'
+top:scrubs triangles 480
+picture (1862, 1680, 4)
+time 552.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
