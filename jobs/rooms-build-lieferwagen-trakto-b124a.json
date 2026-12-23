@@ -1,0 +1,11 @@
+{
+ "id": "1798014683",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "lieferwagen",
+  "traktor",
+  "badeente",
+  "giesskanne",
+  "handwagen"
+ ]
+}

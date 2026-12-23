@@ -588,8 +588,10 @@ def badeente(k):
             def body(a, b, c): t = max(0, -a - .25); return (a * .066, .030 + b * (.034 if b < 0 else .032) + .052 * t ** 1.4 - (.010 * max(0, a) if b > 0 else 0), c * .049 * (1 - .55 * t))
             ball_(k, body, Y, 20, 11); ball_(k, lambda a, b, c: (.030 + a * .036, .092 + b * .035, c * .034), Y, 20, 11)
             ball_(k, lambda a, b, c: (.069 + a * .019, .0835 + b * (.0072 if b > 0 else .0035) + .0055 * max(0, a) ** 2 - .0016 * c * c, c * .0170 * (1 - .22 * a * a)), O, 14, 7); ball_(k, lambda a, b, c: (.066 + a * .0165, .0805 + b * .0042 + .0030 * max(0, a) ** 2, c * .0138), tone(O, .80), 10, 5)   # a broad bill, a little open
-            for q in (-1, 1):
-                ball_(k, lambda a, b, c: (-.012 + a * .035, .041 + b * .020 * (1 - .30 * max(0, -a)) + .007 * max(0, -a) ** 1.5, q * (.0405 + .009 * abs(c) * (1 if c * q > 0 else .2) - .017 * max(0, -a) ** 2 - .006 * max(0, a) ** 2)), tone(Y, .95), 12, 8)
+            def skin(x, y): a = x / .066; f = max(0, -a - .25); b = y - .030 - .052 * f ** 1.4 + .010 * max(0, a); b /= .034 if b < 0 else .032; return .049 * (1 - .55 * f) * math.sqrt(max(.03, 1 - a * a - b * b))   # how far the body reaches to the side there
+            for q in (-1, 1):   # the wings lie on the body
+                def wing(a, b, c): x, y = -.013 + a * .034, .037 + b * .0165 * (1 - .30 * max(0, -a)) + .010 * max(0, -a) ** 1.5; return (x, y, q * (skin(x, y) + (.0085 * abs(c) if c * q > 0 else -.006) - .0015 + .004 * max(0, -a) ** 3))
+                ball_(k, wing, tone(Y, .95), 14, 8)
                 with k.at(.030, .092, 0, ry=math.atan2(.70, q * .62), rx=-.32): k.ball(.0088, "#F7F4EC", 0, 0, .0325, sz=.38, seg=10); k.ball(.0056, "#2B2622", 0, .0003, .0345, sz=.50, seg=9); k.poly([(.0018 + math.cos(TAU * i / 6) * .0014, .0026 + math.sin(TAU * i / 6) * .0014, .0373) for i in range(6)], [(0, 0)] * 6, "#FFFFFF", "painted", (0, 0, 1))
             if scarf: loop(k, [(.022 + math.cos(TAU * i / 16) * .0295, .063 + .002 * math.sin(i), math.sin(TAU * i / 16) * .0285) for i in range(16)], .0064, scarf, 7, "linen")
     duck(-.14, -.02, 1, -.75, RED); duck(.08, .06, .68, -2.0 + 1.6)
@@ -1058,7 +1060,7 @@ def giesskanne(k):
         for y in (.045, .100): k.tube(r(.1135, .1435, y) + r(.1135, .1435, y)[:1], .0022, tone(C, .86), 4, closed=True)
         sp = curve([(0, .030, .062), (0, .060, .110), (0, .130, .158), (0, .190, .198)], 4); k.tube(sp, [.0200, .0180, .0160, .0145, .0135, .0128, .0120, .0115, .0110, .0106, .0103, .0100, .0100], C, 12); k.tube([(0, .134, .070), (0, .140, .160)], .0045, C, 6)
         with k.at(0, .192, .200, rx=.72): k.lathe([(.0125, -.006), (.0140, .004), (.0290, .020), (.0300, .025), (.0285, .028), (0, .034)], B, 20, cap=False); [k.ball(.0014, "#4E4028", math.cos(i * 2.4) * .0250 * math.sqrt(i / 22), .0335 - .0050 * i / 22, math.sin(i * 2.4) * .0250 * math.sqrt(i / 22), seg=4) for i in range(1, 23)]
-        k.tube(curve([(0, .138, .050), (0, .190, .036), (0, .220, -.012), (0, .200, -.066), (0, .136, -.092), (0, .070, -.088), (0, .036, -.070)], 4), [.0068] * 8 + [.0078] * 10 + [.0066] * 7, C, 8); k.tube(curve([(0, .200, .024), (0, .219, -.012), (0, .206, -.052)], 4), .0098, "#9A744C", 8, "timber")
+        k.tube(curve([(0, .138, .050), (0, .190, .036), (0, .220, -.012), (0, .200, -.066), (0, .136, -.092), (0, .070, -.088), (0, .036, -.070)], 4), [.0068] * 8 + [.0078] * 10 + [.0066] * 7, C, 8); k.tube(curve([(0, .200, .024), (0, .219, -.012), (0, .206, -.052)], 4), .0098, "#8A6440", 8, "painted")
         for p in ((0, .144, .048), (0, .040, -.071)): k.ball(.0095, C, *p, sy=.6, seg=8)
         with k.at(.0565, .070, .010, ry=math.pi / 2): k.disc_(.0230, "#EFE8D8", 0, 0, 0, 16, t=.0015); daisy(k, 0, 0, .0018, .019)   # a hand-painted daisy
 def daisy(k, x, y, z, r, petal="#F2EEE2", heart="#D9A93A", n=9):
@@ -1194,7 +1196,7 @@ def handwagen(k):
         for i in range(9): z = -L / 2 + .024 + (L - .048) * i / 8; k.tube([P(.012, z), P(.138, z)], .0050, tone(W, 1.05), 5, "timber")
         for z in (-L / 2 + .010, L / 2 - .010): k.bar(P(-.018, z), P(.156, z), .018, .016, G, "timber", (0, 0, 1), .003)
         for q, z in ((-1, -L / 2 + .008), (1, L / 2 - .008)): k.board(w + .010, .058, .012, "#7F322B", 0, y + .014, z, b=.003, surf="painted") if s > 0 else k.board(w + .036, .048, .012, "#8A3F34", 0, y + .076, z, b=.003, surf="painted")
-    k.tube(curve([(0, .110, .200), (0, .120, .270), (0, .260, .420), (0, .400, .540)], 3), .0095, W, 8, "timber"); k.tube([(-.055, .404, .545), (.055, .404, .545)], .0100, G, 8, "timber"); k.tube([(-.055, .098, .160), (0, .112, .225), (.055, .098, .160)], .0065, I, 6, "metal"); k.ring(0, .118, .232, .012, .0035, I, axis="x", seg=10, tube=5, surf="metal")
+    k.tube(curve([(0, .110, .200), (0, .120, .270), (0, .260, .420), (0, .400, .540)], 3), .0095, tone(W, .92), 8, "painted"); k.tube([(-.055, .404, .545), (.055, .404, .545)], .0100, G, 8, "painted"); k.tube([(-.055, .098, .160), (0, .112, .225), (.055, .098, .160)], .0065, I, 6, "metal"); k.ring(0, .118, .232, .012, .0035, I, axis="x", seg=10, tube=5, surf="metal")
     # home from the market: pumpkin, cabbage, leeks, a milk can, a check cloth, a rag doll that may ride
     t = y + .014; k.box(w - .02, .040, L - .03, STRAW, 0, t - .006, 0, b=.010, surf="wool"); [strawtuft(k, ((k.R.random() - .5) * .24, t + .034, (k.R.random() - .5) * .42), (k.R.random() - .5, .7, k.R.random() - .5), .055, 3, spread=.7) for _ in range(9)]
     pumpkin(k, -.056, t + .020, .130, .078); pumpkin(k, .078, t + .024, .176, .046, "#D9A24A", 1, 18); milkcan(k, .080, t + .020, .040, .78); t += .024
@@ -1276,7 +1278,7 @@ def outdoors(fn):
     @functools.wraps(fn)
     def made(k):
         n = len(k.polys)
-        with scaled(**({} if fn.__name__ == "garten" else dict(timber=dict(lieferrad=.32, vogelhaus=.32).get(fn.__name__, .52), painted=14 if fn.__name__ in ("traktor", "lieferwagen", "lieferrad", "giesskanne", "planschbecken", "grill") else 4))): fn(k)
+        with scaled(**({} if fn.__name__ == "garten" else dict(timber=dict(lieferrad=.32, vogelhaus=.32, handwagen=.32).get(fn.__name__, .52), painted=14 if fn.__name__ in ("traktor", "lieferwagen", "lieferrad", "giesskanne", "planschbecken", "grill") else 4))): fn(k)
         for i in range(n, len(k.polys)):
             p = k.polys[i]
             if p[1] == "metal" and p[10] in (4, 5) and str(p[5]).startswith("#"): c = [int(p[5][j:j + 2], 16) for j in (1, 3, 5)]; k.polys[i] = (*p[:5], "#%02X%02X%02X" % tuple(min(255, round(v * f)) for v, f in zip(c, (1.10, 1.00, .82))), *p[6:])
