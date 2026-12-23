@@ -265,7 +265,7 @@ class Kit:
                 if r > .004 and not (up < 0 and y + yy < .03): k.disc(r, color, x, y + yy, z, seg, up, surf, sx, sz, exact=True)
         k.finish = of
     def disc(k, r, color, x=0, y=0, z=0, seg=16, up=1, surf="painted", sx=1, sz=1, pic=None, exact=False):
-        seg = seg if exact else max(5, round(seg * (1, .6, .4)[k.lod])); surf, fin = k._surf(color, surf); of = k.finish; k.finish = fin if fin is not None else of; S = k._side(surf); pts = []; uvs = []; o = k.R.random() * 5
+        seg = seg if exact else max(5, round(seg * (1, .6, .4)[k.lod])); surf, fin = k._surf(color, surf); of = k.finish; k.finish = fin if fin is not None else "varnish" if pic == "clock" and of is None else of; S = k._side(surf); pts = []; uvs = []; o = k.R.random() * 5   # a clock face glows at night
         for j in range(seg):
             a = 2 * math.pi * j / seg; s, c = math.sin(a), math.cos(a); pts.append((x + s * r * sx, y, z + c * r * sz))
             if pic: cx, cy, cw, ch = (layout.B if pic in layout.B else layout.L)[pic]; uvs.append((cx + cw / 2 + s * cw * .485, cy + ch / 2 + c * ch * .485))
@@ -588,7 +588,17 @@ class Kit:
                     if gutter and not k.far: k.gutter(-lx + .01, lx - .01, ey - .004 + thick, ez + .020)
                     for px, top in (pipes if f > 0 else ()): k.pipe(px, ey + thick - .02, ez + .020, hw + .022, top)
             if caps: k.ridgetiles((-lx - .004, rise + thick * .8, 0), (lx + .004, rise + thick * .8, 0), color)
+    def eaves(k, lx, lz, y, color, surf="rooftile", z=0):
+        """The front edge of the lowest row of tiles all around a hipped or mansard roof, for the levels without single tiles (k.hip does it itself)."""
+        if k.near: return
+        S = LAYERS[surf]["size"]
+        for ry, w, d in ((0, lx, lz), (math.pi, lx, lz), (math.pi / 2, lz, lx), (-math.pi / 2, lz, lx)):
+            with k.at(0, y, z), k.at(ry=ry): k.poly([(-w - .016, -.014, d + .006), (w + .016, -.014, d + .006), (w + .016, .036, d + .018), (-w - .016, .036, d + .018)], [(0, 0), (2 * w / S, 0), (2 * w / S, .04 / S), (0, .04 / S)], color, surf, (0, .3, 1))
     def ridgetiles(k, p, q, color, r=.040, surf="plaster"):
+        if not k.near and math.dist(p, q) > (.75, .75, 1.8)[k.lod]:   # in pieces, so that it follows a sagging roof: otherwise a slit of sky shows along the ridge
+            n = math.ceil(math.dist(p, q) / (.5, .5, 1.2)[k.lod]); L_ = lambda t: tuple(a + (b - a) * t for a, b in zip(p, q))
+            for i in range(n): k.ridgetiles(L_(i / n), L_((i + 1) / n), color, r, surf)
+            return
         d = sub(q, p); L = math.sqrt(dot(d, d)); X = norm(d); Z = norm(cross(X, (0, 1, 0))); Y = cross(Z, X); old = k.m; k.m = old * M(p, X, Y, Z); S = LAYERS[surf]["size"]
         if not k.near:
             for sg in (1, -1): k.poly([(0, -r * .45, r * sg), (L, -r * .45, r * sg), (L, r * .8, 0), (0, r * .8, 0)][::sg], [(0, 0), (L / S, 0), (L / S, .06), (0, .06)][::sg], color, surf, [(0, .5, sg), (0, .5, sg), (0, 1, sg * .3), (0, 1, sg * .3)][::sg])
@@ -624,6 +634,7 @@ class Kit:
             u = thick * .8
             for a, b in ((A_, P), (B_, Q), (C_, Q), (D_, P)): k.ridgetiles(add(a, (0, u, 0)), add(b, (0, u, 0)), color, .034)
             if r > .03: k.ridgetiles(add(P, (0, u, 0)), add(Q, (0, u, 0)), color)
+            k.eaves(lx, lz, 0, color, surf)
             if gutter and not k.far:
                 for ang, w, d_ in ((0, lx, lz), (math.pi, lx, lz), (math.pi / 2, lz, lx), (-math.pi / 2, lz, lx)):
                     with k.at(ry=ang): k.gutter(-w, w, .020, d_ + .014)

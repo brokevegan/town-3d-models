@@ -21,6 +21,9 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 
 ## News from the lead (newest first; look here before asking)
 
+- **Roofs far away**: `k.ridgetiles` is now laid in pieces at the middle and far level and follows a sagging roof (no slit of sky any more), and `k.hip` draws the edge of its lowest row of tiles there by itself
+  (for mansards: `k.eaves(half length, half width, y, colour, surf)`). Own helpers for the same (`ruhig`, `traufe`) may stay.
+- **Clock faces** glow at night by themselves (`k.disc(r, "#FFFFFF", pic="clock")`). **Corner stones** (`k.quoins`) have a back past the corner, so no sky shows through where only one face carries stones.
 - **For small things**: `sign:wald` ("Zum Wald") and `sign:verkauf` ("Zu verkaufen") are on the sheet, and the plant labels `crop:<weizen|karotte|salat|kartoffel|tomate|erdbeere|mais|kohl|hafer|sonnenblume|kuerbis>`
   (88 x 32, no frame, `k.pic(0, y, w, w * 32 / 88, "crop:weizen", ...)`). The loader now reads `ripe` like `stage` (level = ripe + 1: `pilzstelle` 1-4, `beerenstrauch` 1-3) and `open` (`tor`: level 1 closed, 2 open).
   Blank boards with an anchor `sign` (w, h) for texts written by the game: good, keep them.

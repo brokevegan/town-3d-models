@@ -372,5 +372,6 @@ if "b" in which:
     e = np.zeros_like(c)
     for n, (x, y, w, h) in layout.B.items():
         if n in ("lead", "lamp", "dark"): e[y:y + h, x:x + w] = np.clip(c[y:y + h, x:x + w] * .9 + .1, 0, 1)
+        if n == "clock": e[y:y + h, x:x + w] = .45
     for _ in range(2): e = down2(e)
     save(os.path.join(OUT, "town-b-e.webp"), e, quality=75)
