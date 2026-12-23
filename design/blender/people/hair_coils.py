@@ -343,9 +343,14 @@ def rows_far(H, q):
 @coils("puffs", far=lambda H, q, id: puffs(H, q, id))
 def puffs(H, q, id):
     """Hair brushed smooth to both sides of a parting and tied into two round puffs of coils high at the back of the head."""
-    r = H.r; far_ = q > 1; H.q = min(q, 1); ln = hairline(burn=.44, ear=.64, back=.12); B = H.B; H.shell(ln, lambda t, ph: (.026, .036, .048, .098)[q] + (.026 if q < 3 else 0) * nape(t, ph), n=(14, (10, 8, 4)[max(0, q - 1)]), ov=.03 if q == 3 else 0.0, roll=False, rimk=.24, kind="short", tone=.84, slit=None if far_ else (.012, -.92), u=(.26, .74), reg="under" if not far_ else ""); H.ao = .11
+    r = H.r; far_ = q > 1; H.q = min(q, 1); ln = hairline(burn=.44, ear=.64, back=.12); B = H.B; H.shell(ln, lambda t, ph: (.026, .036, .048, .085)[q] + .026 * nape(t, ph), n=(14, (10, 8, 6)[max(0, q - 1)]), ov=.03 if q == 3 else 0.0, roll=False, rimk=.24, kind="short", tone=.84, slit=None if far_ else (.012, -.92), u=(.26, .74), reg="under" if not far_ else ""); H.ao = .11
     for sd in (1, -1):
-        d = unit(V3(sd * .66, .74, -.10)); t, ph = math.atan2(d[0], d[2]), math.acos(d[1]); root = B.at_ph(t, ph, .03); ax = unit(d * V3(1, 1.0, 1) + V3(0, .12, -.10)); c = root + ax * .165; b1 = H.lobes(18, 11 + sd, .6); at = H.pom(c, ax, .205, (8, 6, 6, 4)[q:q + 1] or (4,), bump=lambda e: .13 * b1(e), tone=.94 if far_ else .62, tile=.04, flat=.90, end=(2.75, 2.75, 2.5, 2.15)[q])
+        d = unit(V3(sd * .66, .74, -.10)); t, ph = math.atan2(d[0], d[2]), math.acos(d[1]); root = B.at_ph(t, ph, .03); ax = unit(d * V3(1, 1.0, 1) + V3(0, .12, -.10)); c = root + ax * .165; b1 = H.lobes(18, 11 + sd, .6)
+        if q == 3:      # from very far: two rings of six and a point
+            x_ = unit(np.cross(Y_, ax)); y_ = np.cross(ax, x_); R = [[H._v(c + (ax * math.cos(p) + (x_ * math.cos(a) + y_ * math.sin(a)) * math.sin(p)) * .215, B, n=ax * math.cos(p) + (x_ * math.cos(a) + y_ * math.sin(a)) * math.sin(p)) for a in [TAU * (i + .5 * k) / 6 for i in range(6)]] for k, p in enumerate((.95, 2.0))]; tp = H._v(c + ax * .20, B, n=ax)
+            for i in range(6): j = (i + 1) % 6; H._face((tp, R[0][i], R[0][j]), [(.02, .3)] * 3, .94, reg="updo"); H._face((R[0][i], R[1][i], R[0][j]), [(.02, .3)] * 3, .94, reg="updo"); H._face((R[1][i], R[1][j], R[0][j]), [(.02, .3)] * 3, .94, reg="updo")
+            continue
+        at = H.pom(c, ax, .205, (8, 6, 6, 4)[q:q + 1] or (4,), bump=lambda e: .13 * b1(e), tone=.94 if far_ else .62, tile=.04, flat=.90, end=(2.75, 2.75, 2.5, 2.15)[q])
         if not far_:
             n = (74, 44)[q]; l_, w_ = ((.128, .076), (.155, .092))[q]
             for i in range(n): p, e = at(math.sqrt((i + .5) / n) * .97, i * 2.399963); H.scale(p, e, unit(r.normal(0, 1, 3)), l_ * R_(r, .8, 1.2), w_ * R_(r, .85, 1.2), R_(r, .86, 1.12), stand=(-.10, .28), reg="updo")
