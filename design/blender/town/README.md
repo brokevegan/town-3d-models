@@ -28,6 +28,8 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 - **Half-size surfaces**: `half=1` in `textures_layout.LAYERS` (brick, bark, painted, metal, straw, grass, soil, gravel) saves the colour at 512 points; the loader keeps them in a second array. The `town-r-*.webp` files are 1024
   wide because they hold FOUR pictures of 512 (slope across, slope down, roughness, shade): do not make them smaller.
 - **Do not mix versions**: the loader refuses a `.bin` whose length does not fit `index.json` (after a build, reload open test pages).
+- **Large near files**: if a `.near.bin` comes out above 180 KB, `build.py` stores the model once more with 4,000 instead of 7,000 steps per unit (0.65 mm; `q` in `index.json`, read by the loader). Today: baeckerei, cafe, gasthaus, kuhweide, muehle.
+- **Small windows**: the loader shows a window that is small on the screen as one calm colour (no room, no curtains), glass-dark by day and lit at night.
 - **New limits (decided 2026-12-22)**. Download: all town files together may be 14 MB (was 12), because the game fetches only the kinds that stand in the player's town, and near files only close up. New near files still aim at
   180 KB, props at 10 KB; `cafe`, `gasthaus` and `baeckerei` may stay as they are. Triangles: see the final limits above. What counts in the end is the street as a whole: 700,000 triangles and 150 draw calls.
 - **Torn triangles across a model** (found by the farm designer, thank you): `build.py` counted points that no triangle uses. Repaired; the build says "n unused points removed". Build your models once more if any looked torn.

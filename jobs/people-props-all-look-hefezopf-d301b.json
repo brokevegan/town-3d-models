@@ -1,0 +1,23 @@
+{
+ "id": "1798012554",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "hefezopf",
+  "waffel",
+  "kohlroulade",
+  "kuerbisauflauf",
+  "ruehrei",
+  "broom",
+  "brennholz",
+  "kaesespaetzle",
+  "krautsalat",
+  "schild",
+  "karotte",
+  "haferkekse",
+  "l=1",
+  "cols=4",
+  "px=480",
+  "out=critic-3"
+ ]
+}
