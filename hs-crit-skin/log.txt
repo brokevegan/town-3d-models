@@ -1,0 +1,86 @@
+  side 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  side 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.004 t -3.1 ph 2.18 | dark 0.000 
+  side 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  side 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  short 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  crop 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  buzz 3 woman 0.000  | man 0.001 t 0.6 ph 1.12 | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  fade 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  fade 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  fade 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  fade 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  slick 3 woman 0.022 t -1.1 ph 1.51 | man 0.008 t -1.1 ph 1.51 | child 0.025 t -1.1 ph 1.51 | old 0.020 t -1.1 ph 1.51 | heavy 0.010 t -1.0 ph 1.39 | dark 0.025 t -1.1 ph 1.55
+  quiff 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  quiff 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  quiff 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  quiff 3 woman 0.000  | man 0.000  | child 0.008 t -1.0 ph 1.39 | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  spiky 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  messy 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  curtain 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  curtain 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  curtain 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  curtain 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bangs 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bangs 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bangs 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bangs 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  undercut 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  undercut 1 woman 0.000  | man 0.000  | child 0.001 t 2.6 ph 1.36 | old 0.000  | heavy 0.000  | dark 0.000 
+  undercut 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  undercut 3 woman 0.011 t -1.1 ph 1.55 | man 0.006 t -1.1 ph 1.55 | child 0.013 t -1.1 ph 1.55 | old 0.013 t -1.1 ph 1.55 | heavy 0.006 t -1.1 ph 1.55 | dark 0.013 t -1.1 ph 1.55
+  mullet 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  mullet 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  mullet 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  mullet 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  receding 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  receding 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  receding 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  receding 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  ring 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  ring 1 woman 0.000  | man 0.001 t -2.1 ph 2.27 | child 0.000  | old 0.000  | heavy 0.002 t -2.1 ph 2.27 | dark 0.000 
+  ring 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.001 t -1.9 ph 1.97
+  ring 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  pixie 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  pixie 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  pixie 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  pixie 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bob 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bob 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bob 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bob 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bluntbob 0 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bluntbob 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bluntbob 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  bluntbob 3 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  perm 0 woman 0.007 t -1.7 ph 2.29 | man 0.006 t -1.7 ph 2.29 | child 0.007 t -1.7 ph 2.29 | old 0.007 t -1.7 ph 2.29 | heavy 0.005 t -1.7 ph 2.29 | dark 0.007 t -1.7 ph 2.29
+  perm 1 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  perm 2 woman 0.000  | man 0.000  | child 0.000  | old 0.000  | heavy 0.000  | dark 0.000 
+  perm 3 woman 0.008 t 1.2 ph 2.12 | man 0.005 t 1.2 ph 2.11 | child 0.016 t 1.2 ph 2.11 | old 0.007 t 1.2 ph 2.12 | heavy 0.005 t 1.2 ph 2.11 | dark 0.010 t 1.2 ph 2.12
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_short.py", line 598, in <module>
+    m, kw = PARTS["style:" + s_](B, q); row = []; F_ = [i for i, a_ in enumerate(m.a) if a_[2] == "under"]
+            ~~~~~^^^^^^^^^^^^^^^
+KeyError: 'style:bald'
+
+Error: script failed, file: 'design/blender/people/hair_short.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
