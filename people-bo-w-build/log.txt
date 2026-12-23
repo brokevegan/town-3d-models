@@ -1,0 +1,18 @@
+  bottom:trousers: 1450 / 568 / 208 / 80 triangles, 1.8 s
+  bottom:chinos: 1478 / 568 / 208 / 80 triangles, 0.8 s
+  bottom:shorts: 1002 / 428 / 112 / 56 triangles, 0.5 s
+  bottom:cargo: 1678 / 608 / 208 / 80 triangles, 0.9 s
+  bottom:leggings: 1312 / 488 / 176 / 80 triangles, 0.6 s
+  bottom:joggers: 1384 / 592 / 208 / 80 triangles, 0.8 s
+  bottom:wide: 1144 / 448 / 176 / 80 triangles, 0.6 s
+  bottom:culottes: 1020 / 408 / 144 / 80 triangles, 0.5 s
+  bottom:skirt: 1112 / 460 / 132 / 40 triangles, 0.7 s
+  bottom:longskirt: 1600 / 604 / 144 / 60 triangles, 0.7 s
+  bottom:pleated: 1008 / 528 / 60 / 32 triangles, 0.6 s
+  bottom:overalls: 1994 / 564 / 220 / 92 triangles, 1.1 s
+  bottom:pinafore: 1836 / 572 / 116 / 60 triangles, 0.8 s
+written kB [153, 291]
+time 27.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
