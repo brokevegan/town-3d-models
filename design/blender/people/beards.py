@@ -141,11 +141,11 @@ def plait(b, sh, long=.30, r=.036, n=6, tuft=.05):
 
 # ---------- the beards ----------
 EAR = 106      # here the beard meets the sideburn, just before the ear
-CHEEK = [(0, .087), (5, .083), (11, .068), (16, .074), (20, .100), (24, .135), (29, .168), (38, .200), (52, .240), (68, .290), (84, .355), (95, .425), (102, .470), (EAR, .478)]; low = T_((0, -64), (30, -60), (60, -50), (85, -40), (98, -16), (EAR, 6))
+CHEEK = [(0, .087), (5, .083), (11, .068), (16, .074), (20, .100), (24, .135), (29, .168), (38, .200), (52, .240), (68, .290), (82, .350), (91, .420), (97, .510), (101, .550), (EAR, .556)]; low = T_((0, -64), (30, -60), (60, -50), (85, -40), (98, -16), (EAR, 6))
 cheek = lambda d=0.0: (lambda g: lambda t: g(t) + d * smooth(24, 45, abs(t)) * smooth(100, 80, abs(t)))(T_(*CHEEK))
 side = lambda mid, ear, burn: T_((0, mid), (30, lerp(mid, ear, .25)), (76, ear), (96, burn), (EAR, burn))
 def full_(b, thick, drop, taper, fwd, locks, width, over, kind="short", stand=0.0, d=0.0, burn=.014, layers=3, ear=.8, nt=(24, 14, 10, 7), nr=(7, 5, 3, 2), lump=None):
-    th = side(thick, thick * ear, burn); f = th if lump is None else (lambda t: th(t) * lump(t)); dr = T_((0, 1), (16, .93), (30, .62), (46, .22), (62, 0), (EAR, 0)); s = Sheet(-EAR, EAR, cheek(d), low, f, lambda t: drop * dr(t), taper, fwd, ends=9); q = b.q; s.build(b, nt[q], nr[q], "short", locks=(locks, round(locks * .42), 0, 0)[q], layers=layers if q == 0 else 2, width=width * (1, 1.7, 1, 1)[q], over=over, lock_kind=kind, stand=stand); return s
+    th = side(thick, thick * ear, burn); f = th if lump is None else (lambda t: th(t) * lump(t)); dr = T_((0, 1), (16, .93), (30, .62), (46, .22), (62, 0), (EAR, 0)); s = Sheet(-EAR, EAR, cheek(d), low, f, lambda t: drop * dr(t), taper, fwd, ends=6); q = b.q; s.build(b, nt[q], nr[q], "short", locks=(locks, round(locks * .42), 0, 0)[q], layers=layers if q == 0 else 2, width=width * (1, 1.7, 1, 1)[q], over=over, lock_kind=kind, stand=stand); return s
 def m_(b, way, hang=0.0, tail=None, locks=9, width=.036, tone=.88, **k): q = b.q; Lock(way, hang, tail).build(b, (7, 4, 3, 2)[q], (4, 3, 2, 2)[q], tone, (locks, round(locks * .45), 0, 0)[q], width * (1, 1.5, 1, 1)[q], **k)
 B_, WITH = {}, {}
 def beard(name, with_=None):
@@ -168,11 +168,11 @@ def goatee(b): q = b.q; s = Sheet(-21, 21, T_((0, .070), (7, .066), (14, .046), 
 @beard("beard:circle", "moustache:_ring")
 def circle(b): q = b.q; s = Sheet(-30, 30, T_((0, .087), (5, .082), (11, .066), (16, .072), (20, .098), (24, .128), (30, .135)), T_((0, -58), (18, -50), (30, -22)), T_((0, .026), (30, .018)), T_((0, .030), (20, .010), (30, 0)), .10, .006, ends=5); s.build(b, (14, 8, 5, 4)[q], (7, 4, 3, 2)[q], locks=(11, 5, 0, 0)[q], layers=3 if q == 0 else 2, width=.040 * (1, 1.5, 1, 1)[q], over=.014)
 @beard("beard:chinstrap")
-def chinstrap(b): q = b.q; s = Sheet(-EAR, EAR, T_((0, .030), (18, .034), (40, .045), (60, .075), (78, .135), (90, .240), (99, .400), (EAR, .478)), T_((0, -60), (30, -55), (60, -42), (85, -30), (98, 0), (EAR, 25)), side(.022, .018, .011), T_((0, .014), (30, .006), (60, 0), (EAR, 0)), ends=7); s.build(b, (24, 14, 10, 7)[q], (5, 4, 3, 2)[q], locks=(38, 14, 0, 0)[q], layers=1, width=.044 * (1, 1.8, 1, 1)[q], over=.010)
+def chinstrap(b): q = b.q; s = Sheet(-EAR, EAR, T_((0, .030), (18, .034), (40, .045), (60, .075), (78, .135), (89, .240), (95, .400), (100, .545), (EAR, .556)), T_((0, -60), (30, -55), (60, -42), (85, -30), (98, 0), (EAR, 25)), side(.022, .018, .011), T_((0, .014), (30, .006), (60, 0), (EAR, 0)), ends=4); s.build(b, (24, 14, 10, 7)[q], (5, 4, 3, 2)[q], locks=(38, 14, 0, 0)[q], layers=1, width=.044 * (1, 1.8, 1, 1)[q], over=.010)
 @beard("beard:chops")
 def chops(b):
     q = b.q
-    for sg in (1, -1): s = Sheet(*sorted((sg * 40, sg * EAR)), T_((40, .125), (48, .175), (62, .235), (78, .310), (92, .405), (102, .470), (EAR, .478)), T_((40, 0), (50, -20), (70, -36), (90, -30), (EAR, 5)), T_((40, .020), (56, .040), (76, .046), (96, .016), (EAR, .014)), T_((40, .008), (60, .020), (84, .010), (EAR, 0)), ends=9); s.build(b, (10, 6, 4, 3)[q], (7, 4, 3, 2)[q], locks=(9, 4, 0, 0)[q], layers=3 if q == 0 else 2, width=.056 * (1, 1.5, 1, 1)[q], over=.026)
+    for sg in (1, -1): s = Sheet(*sorted((sg * 40, sg * EAR)), T_((40, .125), (48, .175), (62, .235), (78, .310), (90, .400), (97, .510), (101, .550), (EAR, .556)), T_((40, 0), (50, -20), (70, -36), (90, -30), (EAR, 5)), T_((40, .020), (56, .040), (76, .046), (96, .016), (EAR, .014)), T_((40, .008), (60, .020), (84, .010), (EAR, 0)), ends=9); s.build(b, (10, 6, 4, 3)[q], (7, 4, 3, 2)[q], locks=(9, 4, 0, 0)[q], layers=3 if q == 0 else 2, width=.056 * (1, 1.5, 1, 1)[q], over=.026)
 # ---------- the moustaches: (t, y, half width, thickness) from the middle outwards ----------
 @beard("moustache:_trim")
 def m_trim(b): m_(b, [(0, .211, .018, .011), (9, .206, .021, .015), (17, .184, .020, .015), (23, .150, .019, .016), (26, .112, .018, .016)], locks=6, width=.030)
