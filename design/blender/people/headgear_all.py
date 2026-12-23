@@ -83,6 +83,8 @@ def hat(*names):
                 if q < 2 and count(m) > b: print(f"  hat:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 if q: m = orient(slim(m, b))
+                if q > 1 and "lift" in o: m = lift_off(B, m, o["lift"])
+                o.pop("lift", 0)
                 return m, dict(uv=o.pop("uv", hat_uv2(B)), noao=q > 1, meta=dict(limit=press_map(B, inner, line, **soft), **meta), **o)
             PARTS["hat:" + n] = go; OWNER["hat:" + n] = fn.__module__
         return fn
@@ -491,12 +493,12 @@ def hijab(B, q, id):
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; k = len(P); r0, r1, r2 = (m.ring([(lambda a, n_, d, f: a + n_ * h + (p - B.SC) * V3(1, 1, 0) * g)(*B.near(p, ("head", "neck"))) for p in P], [m.w[i] for i in ed]) for h, g in ((.016, .026), (.016, -.010), (.002, .0)))
     [m.bridge(a, b, slot="hat", reg="cuff", tone=x) for a, b, x in ((r0, r1, 1.0), (r1, r2, .8))]
     # the end thrown from the right cheek under the chin to the left shoulder
-    P = [(-.98, .16, .030), (-.75, -.03, .040), (-.35, -.13, .055), (.10, -.21, .064), (.50, -.26, .066), (.85, -.28, .052), (1.15, -.27, .030), (1.4, -.26, .018)]; pts = []
+    P = [(-1.10, .17, .030), (-.86, -.01, .046), (-.40, -.12, .058), (.10, -.21, .064), (.50, -.26, .066), (.85, -.28, .052), (1.15, -.27, .030), (1.4, -.26, .018)]; pts = []
     for t, y, d in P: h = D.B.tree(("neck", "torso", "head", "armL", "armR"))[0].ray_cast(Vector((math.sin(t) * 1.2, CHIN + y, D.AX + math.cos(t) * 1.2)), Vector((-math.sin(t), 0, -math.cos(t)))); r = 1.2 - h[3] if h[0] is not None else .42; pts.append(V3(math.sin(t) * (min(r, .46) + d), CHIN + y + (.03 if r > .46 else 0), D.AX + math.cos(t) * (min(r, .46) + d)))
     pts = spline(pts, [12, 7][q]); N = [unit((p - V3(0, p[1] - .1, D.AX)) * V3(1, 1, 1)) for p in pts]; w_ = lambda k: .040 + .120 * math.sin(pi * min(1, .06 + .94 * k)) ; R = []
     for i, p in enumerate(pts): k = i / (len(pts) - 1); t = unit(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]); s = unit(np.cross(t, N[i])); w = w_(k); prof = ((-.5, -.014), (-.40, .018), (-.12, .010), (.10, .026), (.34, .012), (.5, -.014)) if not q else ((-.5, -.012), (-.2, .018), (.25, .018), (.5, -.014)); R.append(m.ring([p + s * w * a + N[i] * b for a, b in prof], D.wt(p)))
     for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="hat", reg="cuff")
-    return m, dict(inner=m.copy(), line=lambda t: -.1, meta=dict(noears=1, mats={"hat": ["cotton", .82]}))
+    return m, dict(lift=.010, inner=m.copy(), line=lambda t: -.1, meta=dict(noears=1, mats={"hat": ["cotton", .82]}))
 @hat("hood")
 def hood(B, q, id):
     """The hood of a jumper, worn up: wide and soft, a turned hem round the face with two cords, it comes together under the chin and lies round the neck."""
@@ -515,7 +517,7 @@ def hood(B, q, id):
         i = min(range(k), key=lambda i: abs(P[i][0] - s * .10) + 9 * (P[i][1] > 5.3)); a = P[i] + V3(0, -.03, .045); Q = [a]
         for y in (.10, .22, .34 + .03 * s): z = on_mesh_z(m, a[0] + s * .02, a[1] - y); Q.append(V3(a[0] + s * .02, a[1] - y, max(z + .012, .1)))
         P_ = spline(Q, [7, 4][q]); tube(P_, .0095, [5, 3][q], m=m, w=lambda p: D.wt(p), slot="white", reg="flat"); d = unit(P_[-1] - P_[-2]); tube([P_[-1], P_[-1] + d * .045], .013, [6, 3][q], m=m, w=lambda p: D.wt(p), slot="metal", reg="flat")
-    return m, dict(inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.052), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
+    return m, dict(lift=.030, inner=inner, line=lambda t: -.1, press=dict(most=2.9, np_=26, cap=.052), meta=dict(noears=1, mats={"hat": ["fleece", .92]}))
 def near_mesh(t, p, c):
     """Nearest point of a mesh, the normal there away from c, distance."""
     a, n, i, d = t.find_nearest(Vector(p)); a, n = np.array(a), np.array(n); return a, (n if np.dot(n, a - c) > 0 else -n), d, i
@@ -618,20 +620,27 @@ PAL = dict(sole="#EFE8DA", metal="#C9CDD6", white="#FBF8F1", dark="#3A3340", lea
 OWN = {"beanie": "#3BA55D", "bobble": "#D94848", "cap": "#2F7BEA", "capback": "#D94848", "beret": "#B23A48", "bucket": "#8FA35A", "sunhat": "#E8C770", "fedora": "#5C4A3A", "flatcap": "#7A6A58", "cowboy": "#A8703C", "postcap": "#F2B62E", "captain": "#27407A", "hardhat": "#F2B33D", "helmet": "#2FB5A0", "toque": "#FFFFFF", "baker": "#F7F7F2", "headwrap": "#E59A0C", "hijab": "#2E9BB8", "turban": "#34406B", "kufi": "#F0EBDD", "kerchief": "#D94848", "hood": "#6C4CF5", "party": "#E0457F", "wizard": "#4E32C9",
     "sneakers": "#F4F1EA", "hightops": "#D94848", "boots": "#6B4A2E", "ankleboots": "#3A2A22", "wellies": "#3BA55D", "hiking": "#8C5A34", "loafers": "#5A3A22", "flats": "#B23A48", "heels": "#5B3A52", "sandals": "#A8703C", "clogs": "#F7F7F2", "slippers": "#8E5BD0",
     "backpack": "#F0642E", "shoulder": "#A8703C", "tote": "#F0EBDD", "postbag": "#F2B62E", "handbag": "#B23A48", "briefcase": "#5A3A22", "basket": "#C99A5A", "toolbelt": "#8C5A34", "beltbag": "#6C4CF5", "aviator": "#C9A24A", "sun": "#2A2A30"}
-def lift_off(B, m, gap, it=5, regs=("neck", "torso", "head", "armL", "armR"), only=None):
-    """Cloth with few triangles cuts corners: every face whose corners, edges or middle come closer to the skin than `gap` is moved out."""
+def lift_off(B, m, gap, it=6, only=None):
+    """Cloth with few triangles cuts corners: every face whose corners, edges or middle come closer to the skin than `gap` is moved out: on the head away from its middle, on the neck straight outwards, on the shoulders upwards."""
+    def need(p):
+        q = p - B.SC; l = np.linalg.norm(q)
+        if p[1] > CHIN + .10 or p[1] > CHIN - .04 and q[2] < -.05:
+            return q / l, B.radius(math.atan2(q[0], q[2]), math.acos(max(-1, min(1, q[1] / l)))) + gap - l
+        if p[1] > 5.04:
+            d = unit(V3(p[0], 0, p[2] + .01)); h = B.tree(("head", "neck", "torso"))[0].ray_cast(Vector(V3(0, p[1], -.01) + d * 1.1), Vector(-d), 1.1); return d, (1.1 - h[3] + gap - math.hypot(p[0], p[2] + .01)) if h[0] is not None else -1
+        a, n, d, _ = B.near(p, ("neck", "torso", "armL", "armR")); return n, gap - d
     for _ in range(it):
         D = {}
         for f in m.f:
             P = [m.v[i] for i in f]; c = np.mean(P, axis=0)
             for p in [c, *P, *[(P[i - 1] + P[i]) / 2 for i in range(len(P))]]:
                 if only and not only(p): continue
-                a, n, d, _ = B.near(p, regs)
-                if d < gap:
+                n, x = need(p)
+                if x > .001:
                     for i in f:
-                        if np.linalg.norm(D.get(i, V3(0, 0, 0))) < gap - d: D[i] = n * (gap - d)
+                        if x > np.linalg.norm(D.get(i, V3(0, 0, 0))): D[i] = n * min(x, .04)
         if not D: break
-        for i, v in D.items(): m.v[i] = m.v[i] + v * .9
+        for i, v in D.items(): m.v[i] = m.v[i] + v
     return m
 def seat(B):
     """fit.py measures the lowest points of a hat, which are the brim or the hem of a scarf. Here: the gap where the hat sits (its seat line) on every head."""
