@@ -1,0 +1,22 @@
+people ready 16.3
+00:30.999  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-greet1.jpg'
+picture moves-f-greet1.jpg 1750 2000
+time 27.8
+00:41.970  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-greet2.jpg'
+picture moves-f-greet2.jpg 1750 2007
+time 38.8
+00:51.072  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-talk.jpg'
+picture moves-f-talk.jpg 1750 1605
+time 47.9
+01:07.070  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-emote.jpg'
+picture moves-f-emote.jpg 1750 2579
+time 63.9
+01:16.538  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-sit.jpg'
+picture moves-f-sit.jpg 1750 1895
+time 73.4
+01:20.199  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-f-far.jpg'
+picture moves-f-far.jpg 460 827
+time 77.0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

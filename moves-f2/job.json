@@ -1,0 +1,15 @@
+{
+ "name": "moves-f2",
+ "id": "1798037719",
+ "exit": 0,
+ "seconds": 85,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/moves-f-greet1.jpg",
+  "design/blender/people/out/moves-f-sit.jpg",
+  "design/blender/people/out/moves-f-far.jpg",
+  "design/blender/people/out/moves-f-emote.jpg",
+  "design/blender/people/out/moves-f-talk.jpg",
+  "design/blender/people/out/moves-f-greet2.jpg"
+ ]
+}
