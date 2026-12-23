@@ -1,0 +1,14 @@
+{
+ "id": "1798030031",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "sit_down,sit,stand_up,turn_l",
+  "n=10",
+  "who=woman",
+  "turn=60",
+  "cw=3.8",
+  "out=s1",
+  "px=175"
+ ]
+}
