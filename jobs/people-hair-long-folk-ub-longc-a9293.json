@@ -1,0 +1,15 @@
+{
+ "id": "1798028943",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "uB",
+  "longcurly,halfup,pony,highpony",
+  "who=woman,tall",
+  "q=1,2,3",
+  "turn=30,180",
+  "near=bust",
+  "zoom=.92",
+  "w=240"
+ ]
+}
