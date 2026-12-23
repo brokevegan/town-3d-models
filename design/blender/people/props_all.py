@@ -180,7 +180,7 @@ circle = lambda r, y=0, n=16, sq=(1, 1): [V3(r * sq[0] * cos(tau * i / n), y, r 
 # ---------- how things are held ----------
 def hand(f, th): f = unit(V3(*f)); th = unit(V3(*th) - f * np.dot(V3(*th), f)); return dict(fing=f, back=np.cross(th, f))      # f: from the wrist to the knuckles, th: out of the fist at the thumb
 GRIP = { # how the fingers close: (fingers, tips, thumb), index finger, where the held thing lies in the hand (along the fingers, to the thumb, out of the palm)
-    "fist": ((.42, .85, .8), (.25, .95), (.31, 0, .120)), "neck": ((.2, .6, 1.2), (.2, .6), (.30, 0, .165)), "glass": ((.2, .4, 1.7), (.2, .4), (.28, 0, .235)), "flat": ((-.15, -.08, -1.6), (-.12, -.06), (.30, 0, .09)), "sheet": ((.10, .30, .9), (.08, .34), (.42, .03, .125)), "pen": ((.7, .6, .5), (.45, .75), (.36, .10, .13))}
+    "fist": ((.42, .85, .8), (.25, .95), (.31, 0, .120)), "neck": ((.2, .6, 1.2), (.2, .6), (.30, 0, .165)), "glass": ((.2, .4, 1.7), (.2, .4), (.28, 0, .235)), "flat": ((-.15, -.08, -.7), (-.12, -.06), (.30, 0, .145)), "sheet": ((.10, .30, .9), (.08, .34), (.42, .03, .125)), "pen": ((.7, .6, .5), (.45, .75), (.36, .10, .13))}
 def reach(off, f, th, grip, pole=(.30, -.8, -.7), clav=(0, 0)): g = GRIP[grip]; return dict(at=SH + V3(*off), pole=pole, clav=clav, curl=g[0], index=g[1], **hand(f, th))
 def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at=at, pole=pole, wrist=(.10, 0, 0), curl=(.34, .40, .25))
 SHAFT = unit(V3(-.10, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
@@ -544,7 +544,7 @@ def patch(k, pts, slot, tone=1.0, at=(0, 0, 0), R=None):
 disc = lambda r, n, a0=0.0, sq=1.0: [(r * cos(tau * i / n + a0), r * sq * sin(tau * i / n + a0)) for i in range(n)]
 def plate(k, r=13, slot="china", band="china2", n=20):
     """Food stands at y = 1."""
-    n = k.n(n, 9, 7); k.lathe([(r * .55, 0), (r * .66, .5), (r, 1.9), (r * .995, 2.25), (r * .90, 1.9, band), (r * .66, 1.05, slot), (0, .95)] if k.q == 1 else [(r * .55, 0), (r, 2.1), (r * .66, 1.0), (0, .95)], n, slot); k.hand = V3(0, 0, -1.5); return k
+    n = k.n(n, 9, 7); k.lathe([(r * .55, 0), (r * .66, .5), (r, 1.9), (r * .995, 2.25), (r * .90, 1.9, band), (r * .66, 1.05, slot), (0, .95)] if k.q == 1 else [(r * .55, 0), (r, 2.1), (r * .66, 1.0), (0, .95)], n, slot); k.hand = V3(-3, 0, -1.5); return k
 def bowl(k, r=8.5, h=7, slot="china", band="china2", fill="soupV", n=18, lev=.76):
     """Contents lie at y = h * lev."""
     n = k.n(n, 9, 7); k.lathe([(0, 0), (r * .46, 0), (r * .48, .7), (r * .80, h * .42), (r * .97, h * .86), (r, h, band), (r * .94, h, band), (r * .88, h * lev, slot), (0, h * lev, fill)] if k.q == 1 else [(r * .46, 0), (r * .80, h * .42), (r, h, slot), (r * .9, h * lev, slot), (0, h * lev, fill)], n, slot); k.hand = V3(0, 0, 0); return k
@@ -754,7 +754,7 @@ def cup(q, what="coffee", foam=None, body="china", band="china2", r=4.1, h=6.2, 
     k.lathe([(0, y0), (r * .55, y0), (r * .55, y0 + .5), (bow(.45), y0 + h * .4), (r * .985, y0 + h * .80), (r * 1.02, y0 + h, band), (r * .93, y0 + h, body), (r * .90, y0 + h * .82, body), (0, y0 + h * .82, foam or what)] if q == 1 else [(r * .5, y0), (r * .9, y0 + h * .45), (r, y0 + h, body), (r * .9, y0 + h * .85), (0, y0 + h * .85, foam or what)], n, body)
     if q < 3: k.rod([(r * .93, y0 + h * .80, 0), (r * 1.5, y0 + h * .82, 0), (r * 1.62, y0 + h * .50, 0), (r * .98, y0 + h * .28, 0)], .48, k.n(5, 3), body, n=k.n(7, 4), flat=1.5, caps=(False, False))
     if saucer: k.lathe([(r * .9, 0), (r * 1.85, 1.3), (r * 1.86, 1.6), (r * 1.65, 1.45, band), (r * .9, .85, body), (0, .85)] if q == 1 else [(r * .9, 0), (r * 1.88, 1.5), (0, .9)], n + (3 if q == 1 else 0), body)
-    k.hand = V3(0, 0, 0); return k
+    k.hand = V3(-2, 0, 0); return k
 def spoon_(k, p, d, l=9, slot="steel"):
     """A small spoon: its bowl at p, the handle going off in direction d."""
     p, d = V3(*p), unit(V3(*d)); k.leaf([p - d * 2.2, p - V3(0, .25, 0), p + d * 1.6], 2.5, slot, n=k.n(4, 2, 1), fold=.35); return k.rod([p + d * 1.2, p + d * (l * .5) + V3(0, .4, 0), p + d * l], .34, k.n(4, 3, 3), slot, n=k.n(5, 3, 2), flat=.6)
@@ -762,24 +762,24 @@ def spoon_(k, p, d, l=9, slot="steel"):
 def kaffee(q):
     k = Kit(q); k.put(cup(q, "coffee", None, "china", "red", 4.4, 6.6, n=16), k=1.16); q < 3 and spoon_(k, (-3.4, 2.0, 5.6), (1, .10, .15), 8.5)
     if q < 3: k.lathe([(4.3, 7.50), (3.0, 7.56)], k.n(14, 6), "crema"); k.put(loaf(q, 4.6, 2.2, 1.6, "baked", "baked", 2, 0, 0, nu=6, nv=4), (5.6, 1.95, 3.9), rot(0, 60))
-    return k
+    k.hand = V3(-2.4, 0, 0); return k
 def heart(k, at, s_=1.0, slot="crema", R=None): return patch(k, [(x * s_, y * s_) for x, y in ((0, -2.2), (1.9, -.2), (2.1, 1.0), (1.2, 1.7), (0, .95), (-1.2, 1.7), (-2.1, 1.0), (-1.9, -.2))], slot, at=at, R=rot(-90) if R is None else R)
 @thing("milchkaffee", "flat", up=1)
 def milchkaffee(q):
-    k = Kit(q); k.put(cup(q, "crema", "milk", "yellow", "white", 5.6, 7.4, n=18)); k.lathe([(5.0, 7.15), (4.2, 7.3), (4.1, 7.32, "crema")], k.n(16, 8, 6), "crema"); q < 3 and heart(k, (0, 7.42, 0), 1.35, "crema"); q < 3 and spoon_(k, (-4.6, 2.2, 7.2), (1, .10, .15), 9.5); return k
+    k = Kit(q); k.put(cup(q, "crema", "milk", "yellow", "white", 5.6, 7.4, n=18)); k.lathe([(5.0, 7.15), (4.2, 7.3), (4.1, 7.32, "crema")], k.n(16, 8, 6), "crema"); q < 3 and heart(k, (0, 7.42, 0), 1.35, "crema"); q < 3 and spoon_(k, (-4.6, 2.2, 7.2), (1, .10, .15), 9.5); k.hand = V3(-2.4, 0, 0); return k
 @thing("kakao", "flat", up=1)
 def kakao(q):
     k = Kit(q); k.put(cup(q, "cocoa", None, "red", "white", 4.8, 8.6, n=16))
     for i, (x, z) in enumerate(((1.9, 0), (-1.0, 1.7), (-1.0, -1.7))): k.put(rosette(q, "cream", 1.0), (x, 7.8, z))
     k.put(rosette(q, "cream", 1.25), (0, 9.0, 0)); sprinkle(k, k.n(16, 5, 0), ((-2.6, 2.6), (-2.6, 2.6)), 3, ("cocoa",), .5)
     if q < 3: k.put(cookie(q, 1), (-6.4, 2.1, 3.0), rot(8), .72)
-    return k
+    k.hand = V3(-2.4, 0, 0); return k
 @thing("tee", "flat", up=1)
 def tee(q):
     k = Kit(q); k.put(cup(q, "juiceA", None, "mint", "white", 5.0, 6.6, n=18)); n = k.n(10, 6, 5)
     k.put(Kit(q).lathe([(1.9, 0, "lemon"), (1.9, .35, "lemon"), (1.5, .38, "vanilla"), (0, .38, "lemon")], n), (1.0, 6.45, 1.2)); q < 3 and spoon_(k, (4.2, 2.1, 6.6), (-1, .10, .1), 9)
     if q < 3: k.rod([(-3.4, 6.6, 2.4), (-4.3, 7.8, 2.9), (-4.6, 6.2, 3.4), (-4.7, 4.6, 3.7)], .14 if q == 1 else .3, 3, "string", caps=(False, False)); k.slab((-4.85, 3.4, 3.9), (.35, 2.5, 2.1), "white", 0, R=rot(0, 40)); k.leaf([(-5.15, 2.6, 4.1), (-5.2, 3.4, 4.15), (-5.15, 4.2, 4.1)], 1.2, "leaf", n=2, up=V3(-1, 0, .8), fold=0)
-    return k
+    k.hand = V3(-2.4, 0, 0); return k
 def straw(k, P, r=.42, slots=("red", "white")):
     m = k.n(9, 3, 2); o = Kit(k.q).rod(P, r, k.n(5, 3, 3), slots[0], n=m); s_ = k.n(5, 3, 3); o.a = [(slots[(j // s_) % len(slots)] if j < s_ * (m - 1) else slots[0], 1, "") for j in range(len(o.f))]; return k.put(o)
 def glass(k, liquid, r=4.05, h=15, lev=.86, n=16, low=.78, foam=None):
@@ -1096,8 +1096,8 @@ def vogelhaus(q):
 # ========================= TOOLS, continued =========================
 @thing("basket", "side", up=1)
 def mixed(q): # the harvest of the day
-    k = basket(Kit(q), 13.5, 12, 23); k.put(lettuce(q, 1, lay=2), (-5.0, 11.4, -4.0), rot(-10, 0, 12), .92); [k.put(tomato(q, 1.18, i), p, rot(12, i * 50, -8)) for i, p in enumerate(((4.4, 13.0, 5.4), (-2.8, 13.4, 6.4))[:k.n(2, 2, 2)])]
-    k.put(corncob(q, 1, 15), (7.6, 9.5, -1.0), rot(-18, 0, -16)); [k.put(carrot(q, i, 13), (x, 16.4, z), rot(a, 0, b)) for i, (x, z, a, b) in enumerate(((.4, -5.4, -26, -4), (3.6, -7.0, -32, -18))[:k.n(2, 2, 1)])]; return k
+    k = basket(Kit(q), 13.5, 12, 23); k.put(lettuce(q, 1, 7.6, 2), (-5.0, 11.4, -4.0), rot(-10, 0, 12), .92); [k.put(tomato(q, 1.18, i), p, rot(12, i * 50, -8)) for i, p in enumerate(((4.4, 13.0, 5.4), (-2.8, 13.4, 6.4))[:k.n(2, 2, 2)])]
+    k.put(corncob(q, 1, 15), (7.4, 9.5, -1.0), rot(-18, 0, -16)); [k.put(carrot(q, i, 11), (x, 16.4, z), rot(a, 0, b)) for i, (x, z, a, b) in enumerate(((.4, -5.4, -26, -4), (3.6, -7.0, -32, -18))[:k.n(2, 2, 1)])]; return k
 @thing("wateringcan", "side", up=1)
 def wateringcan(q):
     k = Kit(q); n = k.n(20, 9, 7); r, h = 8.8, 17; k.lathe([(0, 0), (r, 0), (r * 1.03, .8), (r * .99, 1.4), (r * .97, h * .5), (r * 1.0, h * .52), (r * 1.0, h * .56), (r * .96, h * .58), (r * .92, h - .8), (r * .97, h), (r * .90, h), (r * .84, h - 2), (0, h - 3.2, "water")] if q == 1 else [(r, 0), (r * .93, h), (r * .86, h - 2), (0, h - 3, "water")], n, "canR")
