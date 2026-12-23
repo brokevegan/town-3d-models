@@ -532,6 +532,10 @@ def settle(m, B, times=16):
         for i, (p, w) in new.items(): m.v[i], m.w[i] = p, w
     if bad: print("   armpit: still", len(bad), "faces turn over", flush=True)
     return m
+def behind_(m, d):
+    """Levels 1 and 2: the few points at the seat stand off a little more, or the trousers come through between them when somebody sits down."""
+    ids = {i for f, a in zip(m.f, m.a) if a[2] == "torso" and a[0] != "skin" for i in f}
+    for i in ids: p = m.v[i]; w = smooth(-.02, -.13, p[2]) * smooth(up(3.80), up(3.45), p[1]); m.v[i] = p + unit(V3(p[0], 0, p[2] - .03)) * d * w
 def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **meta):
     """The finished garment with what the app has to know about it."""
     B, q = shell.now; sk = any(a[2] == "skirt" for a in m.a)
@@ -539,6 +543,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
     todo, arm_g = getattr(m, "todo", []), getattr(m, "arm_g", None); m.orient(); m = cap(m, ((9999, 600, 310, 192), (9999, 760, 350, 198))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); (weld(m, B, (0, .070, .060, .060)[q]) if q and not arm_g else None); m.orient()
+    if q in (1, 2) and not sk and not getattr(m, "tucked", False): behind_(m, getattr(m, "behind", (0, .010, .026))[q])
     if q: room(m, .012, .022, 3); follow(m)
     if any(a[2][:3] == "arm" and a[0] != "skin" for a in m.a): settle(m, B)
     if q == 1 and arm_g: under_arm(m, B, arm_g)
@@ -890,7 +895,7 @@ def shirt_open(B, q):
 @part("top:mandarin")
 def mandarin(B, q):
     """A long, straight shirt with a small standing collar: slits at the sides, wide sleeve ends, a narrow row of buttons."""
-    m = shell(B, q, hem=2.80, sl=1.86, body=((2.80, .122), (3.2, .100), (3.45, .070), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .012), (.5, .028), (1.1, .040), (1.86, .066)), drape=.8)
+    m = shell(B, q, hem=2.80, sl=1.86, body=((2.80, .122), (3.2, .100), (3.45, .070), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .012), (.5, .028), (1.1, .040), (1.86, .066)), drape=.8); m.behind = (0, .030, .056)
     if q < 2: cut(m, slit(3.10, 2.80, .06))
     if q == 0: crumple(m, [(1.08, .20, .015, 5.5)], 2.6); wave(m, 2.85, .010, 4); rim(m, .015, keep=lambda p: dn(p[1]) > 4.6)
     else: lips(m, B, q)
