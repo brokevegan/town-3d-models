@@ -21,6 +21,8 @@ Ask the lead for a missing kit part, a new sign or a new plant; until then put a
 
 ## News from the lead (newest first; look here before asking)
 
+- **Torn triangles across a model** (found by the farm designer, thank you): `build.py` counted points that no triangle uses. Repaired; the build says "n unused points removed". Build your models once more if any looked torn.
+- **Download size**: all town files together may be 12 MB, and we are close. Please keep near files under 180 KB and props under 10 KB; small round things (`k.ball`, `k.lathe`, `k.tube`) cost most.
 - **For the farm**: `sign:eier`, `sign:kuh`, `sign:schaf`, `sign:obstgarten`, `sign:huehner`, `sign:milch`, `sign:hofkaese` are there, painted by hand on cream or bare wood. They lie on a second sheet (layer `boards`);
   `k.sign`, `k.pic` and `k.cell` find them by themselves, only cut-outs (`surf="cut"`) cannot use them. The loader builds `bauernhof` with level = 1 + (can ? 1 : 0) + (tractor ? 2 : 0).
 - **Roofs far away**: `k.ridgetiles` is now laid in pieces at the middle and far level and follows a sagging roof (no slit of sky any more), and `k.hip` draws the edge of its lowest row of tiles there by itself

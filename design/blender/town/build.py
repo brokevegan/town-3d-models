@@ -112,6 +112,9 @@ def bake(k, a, lod):
             ids.append(j)
         for i in range(1, len(ids) - 1):
             if len({ids[0], ids[i], ids[i + 1]}) == 3: part["I"] += [ids[0], ids[i], ids[i + 1]]
+    for p in out.values():   # a small triangle can shrink to a line when it is rounded: its points must go too, or all later ones shift
+        used = sorted(set(p["I"]))
+        if len(used) < len(p["V"]): new = {o: i for i, o in enumerate(used)}; print(f"  {len(p['V']) - len(used)} unused points removed", flush=True); p["V"] = [p["V"][o] for o in used]; p["I"] = [new[i] for i in p["I"]]
     return out, pal
 
 def planes16(a): a = np.asarray(a, np.int64); d = np.diff(a, prepend=0) & 0xffff; return (d & 255).astype(np.uint8).tobytes() + (d >> 8).astype(np.uint8).tobytes()
