@@ -1,0 +1,15 @@
+people ready 16.9
+thumb at rest points [ 0.76 -0.54  0.36] length 0.334 189 points
+loose Thumb(-0.45, 0.30, 0.15) cost 0.037
+easy Thumb(0.15, 0.45, 0.00) cost 0.031
+half Thumb(0.21, 0.25, 0.03) cost 0.026
+side Thumb(0.90, 0.57, 0.00) cost 0.081
+wrap Thumb(1.14, -0.60, 0.36) cost 0.324
+one Thumb(0.39, -0.24, 1.15) cost 0.3
+up Thumb(-0.99, -0.99, -0.21) cost 0.078
+00:31.755  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-thumbs.jpg'
+picture moves-thumbs.jpg 1610 1165
+time 28.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
