@@ -92,7 +92,7 @@ def curve(Q, Y, m0=None, m1=None):
 
 # ---------- the pose that everything once starts from: the lead's idle at its beginning ----------
 BASE = dict(hips=(.070, 0, .012), hipsR=(-.030, .04, .050), spine=(.020, -.02, -.040), chest=(-.035, -.015, -.028), neck=(.075, 0, .012), head=(-.030, .03, .008), tail=(0, 0, 0),
-            armL=hung(.05, .15, .27, wrist=(-.10, 0, 0)), armR=hung(.09, .15, .31, wrist=(-.10, 0, 0)), footL=foot(-.075, -.02, .13), footR=foot(-.02, .15, .30))
+            armL=hung(.07, .165, .29, wrist=(-.10, 0, 0)), armR=hung(.10, .165, .33, wrist=(-.10, 0, 0)), footL=foot(-.075, -.02, .13), footR=foot(-.02, .15, .30))
 LAG = dict(hips=0, hipsR=0, spine=.02, chest=.035, neck=.05, head=.06, tail=.10, armL=.03, armR=.03, footL=0, footR=0); HAND = .045      # seconds behind the hips; the hand behind its arm
 SOFT = dict(hipsR=(5, .8), spine=(4.5, .72), chest=(4.2, .66), neck=(4, .66), head=(3.6, .60), armL=(4.6, .66), armR=(4.6, .66), tail=(2.2, .30))      # swings a second and how quickly they die away
 class act:
@@ -214,7 +214,7 @@ def idle_calm(t):
     """Quiet standing for a long time: the weight goes slowly over to the other leg and back, the eyes wander, the arms hang and follow."""
     x = go(t, (0, .075), (.36, .070), (.50, -.050), (.84, -.045), (.97, .075)); k = (x - .0125) / .0625; br = S1(t, 3); g = go(t - .02, (.05, .03), (.20, .20), (.34, .12), (.52, -.06), (.68, -.20), (.82, -.05)); up_ = go(t, (.36, 0), (.43, .035), (.50, 0), (.84, 0), (.90, .035), (.97, 0))
     o = stand_on(dict(tail=(0, 0, .03 * S1(t, 1))), x, .012, (-.030, .03, .045 * k), foot(-.06, -.02, .15), foot(-.02, .13, .29), dip=up_); o["spine"] = (.020 - .008 * br, -.02, -.034 * k); o["chest"] = (-.035 - .018 * br, .20 * g, -.026 * k); o["neck"] = (.075, .25 * g, .01 * k); o["head"] = (-.030 + .02 * S1(t, 1, .2) + .010 * S1(t, 3, -.07), .55 * g, .025 * k)
-    for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(.10 + .02 * m * S1(t, 1, -.1) - .02 * m, .155 + .02 * m * k - .006 * br, .34 + .03 * S1(t, 3, -.08), clav=(.016 * br, 0)))
+    for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(.10 + .02 * m * S1(t, 1, -.1) - .02 * m, .155 + .02 * m * k - .006 * br, .31 + .03 * S1(t, 3, -.08), wrist=(-.10, 0, 0), clav=(.016 * br, 0)))
     return o
 @clip("idle_shy", 6.4, fps=10)
 def idle_shy(t):
