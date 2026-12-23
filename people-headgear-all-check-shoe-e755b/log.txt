@@ -22,7 +22,7 @@ shoes:sandals  2692/838/260/170    L0:leather 112f 0.36 at 0.38,0.06,0.24  L0:sh
 shoes:clogs  3000/838/260/170    L0:wood 196f 0.47 at 0.38,0.07,0.22  L0:gold 12f 0.36 at 0.52,0.11,0.08  L0:gold 12f 0.44 at 0.28,0.11,0.08  L0:skin 153f 0.47 at 0.39,0.25,0.06  L0:wood 196f 0.47 at -0.38,0.07,0.22  L0:gold 12f 0.36 at -0.52,0.11,0.08
   shoes:slippers level 1: 922 triangles, budget 840
 shoes:slippers  2916/798/258/170    L0:shoes 140f 0.39 at 0.38,0.05,0.22  L0:skin 212f 0.38 at 0.40,0.19,0.05  L0:shoes 140f 0.39 at -0.38,0.05,0.22  L0:skin 212f 0.38 at -0.40,0.19,0.05  L1:skin 90f 0.43 at 0.40,0.21,0.03  L1:skin 90f 0.43 at -0.40,0.21,0.03
-time 36.1
+time 26.7
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
