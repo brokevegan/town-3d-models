@@ -210,7 +210,7 @@ def pack(part):
     return b + planes16(I)
 def index():
     head = {f[:-5]: json.load(open(os.path.join(HEADS, f), encoding="utf-8")) for f in sorted(os.listdir(HEADS)) if f.endswith(".json")}; mf = os.path.join(HERE, "surfaces.json"); means = json.load(open(mf)) if os.path.exists(mf) else {}
-    j = dict(surfaces=[dict(n=n, size=L["size"], hi=L.get("hi", 512), **({"tint": means.get(n, [.5, .5, .5])} if L.get("tint") else {}), **({"drawn": 1} if L.get("drawn") else {})) for n, L in LAYERS.items()], models=head); t = json.dumps(j, separators=(",", ":"), ensure_ascii=False); open(os.path.join(OUT, "index.json"), "w", encoding="utf-8").write(t)
+    j = dict(surfaces=[dict(n=n, size=L["size"], hi=L.get("hi", 512), **({"tint": means.get(n, [.5, .5, .5])} if L.get("tint") else {}), **({k: 1 for k in ("drawn", "half") if L.get(k)})) for n, L in LAYERS.items()], models=head); t = json.dumps(j, separators=(",", ":"), ensure_ascii=False); open(os.path.join(OUT, "index.json"), "w", encoding="utf-8").write(t)
     size = lambda *e: sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.endswith(e)); n = size(".near.bin"); print(f"index: {len(head)} models, {len(t) // 1024} KB; middle and far {(size('.bin') - n) // 1024} KB, near {n // 1024} KB")
 
 def build(a):
