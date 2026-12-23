@@ -1,0 +1,13 @@
+{
+ "id": "1798025598",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "folk",
+  "jJ2",
+  "shoulder+jacket:blazer,halfup+jacket:fleece,braids+jacket:bomber,pony+jacket:raincoat",
+  "who=woman,heavy",
+  "turn=30,95,180",
+  "near=bust",
+  "w=280"
+ ]
+}
