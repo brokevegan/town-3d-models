@@ -1,29 +1,29 @@
   shoes:sneakers level 1: 912 triangles, budget 840
-  shoes:sneakers: 2990 / 840 / 260 / 170 triangles, 2.2 s
+  shoes:sneakers: 2990 / 840 / 260 / 170 triangles, 1.0 s
   shoes:hightops level 1: 1000 triangles, budget 840
-  shoes:hightops: 2990 / 840 / 260 / 170 triangles, 1.7 s
+  shoes:hightops: 2990 / 840 / 260 / 170 triangles, 0.8 s
   shoes:hiking level 1: 1000 triangles, budget 840
-  shoes:hiking: 2984 / 840 / 258 / 170 triangles, 1.8 s
+  shoes:hiking: 2984 / 840 / 258 / 170 triangles, 0.8 s
   shoes:ankleboots level 1: 910 triangles, budget 840
-  shoes:ankleboots: 2986 / 838 / 260 / 168 triangles, 1.7 s
+  shoes:ankleboots: 2986 / 838 / 260 / 168 triangles, 0.8 s
   shoes:boots level 1: 910 triangles, budget 840
-  shoes:boots: 2942 / 838 / 260 / 168 triangles, 1.7 s
+  shoes:boots: 2942 / 838 / 260 / 168 triangles, 0.8 s
   shoes:wellies level 1: 864 triangles, budget 840
-  shoes:wellies: 2972 / 840 / 260 / 170 triangles, 1.6 s
+  shoes:wellies: 2972 / 840 / 260 / 170 triangles, 0.7 s
   shoes:loafers level 1: 854 triangles, budget 840
-  shoes:loafers: 2950 / 822 / 258 / 170 triangles, 2.2 s
+  shoes:loafers: 2950 / 822 / 258 / 170 triangles, 1.0 s
   shoes:flats level 1: 1054 triangles, budget 840
-  shoes:flats: 2978 / 840 / 258 / 170 triangles, 2.5 s
+  shoes:flats: 2978 / 840 / 260 / 170 triangles, 1.1 s
   shoes:heels level 1: 950 triangles, budget 840
-  shoes:heels: 2478 / 836 / 260 / 170 triangles, 2.2 s
+  shoes:heels: 2478 / 836 / 260 / 170 triangles, 1.0 s
   shoes:sandals level 1: 928 triangles, budget 840
-  shoes:sandals: 2692 / 838 / 260 / 170 triangles, 2.3 s
+  shoes:sandals: 2692 / 838 / 260 / 170 triangles, 1.0 s
   shoes:clogs level 1: 936 triangles, budget 840
-  shoes:clogs: 3000 / 838 / 260 / 170 triangles, 2.4 s
+  shoes:clogs: 3000 / 838 / 260 / 170 triangles, 1.0 s
   shoes:slippers level 1: 922 triangles, budget 840
-  shoes:slippers: 2916 / 798 / 260 / 170 triangles, 2.4 s
-written kB [257, 511]
-time 47.6
+  shoes:slippers: 2916 / 798 / 258 / 170 triangles, 1.0 s
+written kB [258, 511]
+time 21.8
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
