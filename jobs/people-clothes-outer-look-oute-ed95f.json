@@ -1,0 +1,13 @@
+{
+ "id": "1798014146",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-n3",
+  "neck:shawl,neck:whistle,neck:tape",
+  "near=torso",
+  "px=.62",
+  "who=woman,man",
+  "turn=20,90,180"
+ ]
+}
