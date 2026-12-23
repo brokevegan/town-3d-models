@@ -1,0 +1,14 @@
+{
+ "id": "1798052872",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-h2",
+  "tee,scoop,sundress,dress,tank,peter,wrap,scrubs",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1",
+  "near=torso",
+  "q=1",
+  "per=2",
+  "size=1.3",
+  "hair=0"
+ ]
+}
