@@ -1,0 +1,12 @@
+{
+ "id": "1798012827",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "first",
+  "trousers,skirt,overalls",
+  "who=woman",
+  "turn=25,90,180",
+  "pose=idle,walk@.05"
+ ]
+}
