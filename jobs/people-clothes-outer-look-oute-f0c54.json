@@ -1,0 +1,12 @@
+{
+ "id": "1798012455",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-a",
+  "jacket:coat,jacket:puffer,neck:scarf",
+  "near=body",
+  "who=woman,man",
+  "turn=30,150,-90"
+ ]
+}
