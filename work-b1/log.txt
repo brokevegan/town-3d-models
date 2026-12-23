@@ -1,0 +1,41 @@
+people ready 13.8
+  made hammer 14.0
+  made saw 14.2
+  made bake 16.7
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py:115: RuntimeWarning: divide by zero encountered in divide
+  h = np.diff(T)[:, None]; d = np.diff(Y, axis=0) / h; n = len(T); mi, mo = np.zeros_like(Y), np.zeros_like(Y)
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py:117: RuntimeWarning: invalid value encountered in multiply
+  a, b = d[i - 1], d[i]; ok = a * b > 0; m = np.where(ok, 2 * a * b / np.where(ok, a + b, 1), 0); mi[i] = mo[i] = m; k = rows[i][2]
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py:115: RuntimeWarning: invalid value encountered in divide
+  h = np.diff(T)[:, None]; d = np.diff(Y, axis=0) / h; n = len(T); mi, mo = np.zeros_like(Y), np.zeros_like(Y)
+  made stir 18.0
+  made sweep 19.7
+  made paint 20.0
+  made harvest 20.2
+  made sow 20.5
+  made feed 20.7
+  made water 20.9
+  made fish 25.0
+  made read 25.6
+  made write 25.9
+  made phone 26.3
+  made pick_up 26.4
+  made carry 26.4
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py", line 513, in <module>
+    for n in names: me.CLIPS[n]["fn"](0); print("  made", n, round(time.time() - t_, 1), flush=True)
+                    ~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py", line 177, in __call__
+    if s.T is None: s.make()
+                    ~~~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py", line 159, in make
+    w = cand(i, psis[i] if psis is not None else 0.0)
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py", line 146, in cand
+    if "h" + a in V: X, Rh = V["h" + a]; return X, Rh
+                     ^^^^^
+ValueError: too many values to unpack (expected 2)
+
+Error: script failed, file: 'design/blender/people/clips_work.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
