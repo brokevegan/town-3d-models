@@ -1,0 +1,23 @@
+body 16.0
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+bottom:overalls level 0: 2046 triangles; shirt: 666 points (0 outside from the start), 6 of 192 moments with faults [('man sit', (7, 0.079, [-0.51, 3.17, 0.3])), ('child sit', (2, 0.076, [-0.5, 3.17, 0.29])), ('big sit', (8, 0.067, [-0.51, 3.17, 0.3])), ('heavy sit', (12, 0.063, [-0.51, 3.17, 0.3])), ('woman sit', (2, 0.047, [-0.5, 3.17, 0.29]))]
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 1 left
+   weld: 2 faces upside down, 1 left
+   weld: 4 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 2 left
+   weld: 2 faces upside down, 2 left
+bottom:overalls level 1: 564 triangles; shirt: 132 points (0 outside from the start), 6 of 192 moments with faults [('heavy sit', (2, 0.074, [0.24, 3.65, 0.44])), ('big sit', (2, 0.063, [0.24, 3.65, 0.44])), ('man sit', (5, 0.052, [0.24, 3.65, 0.44])), ('old sit', (2, 0.052, [0.47, 3.65, 0.3])), ('woman sit', (5, 0.041, [0.24, 3.65, 0.44]))]
+bottom:pinafore level 0: 1788 triangles; skin: 803 points (30 outside from the start), 93 of 192 moments with faults [('man run@0.1', (10, 0.113, [-0.4, 2.15, -0.19])), ('man run@0.6', (6, 0.104, [0.4, 2.15, -0.19])), ('heavy run@0.1', (8, 0.098, [-0.4, 2.15, -0.19])), ('heavy run@0.6', (7, 0.091, [0.4, 2.15, -0.19])), ('man sit', (8, 0.088, [0.46, 2.16, -0.16]))]
+bottom:pinafore level 0: 1788 triangles; shirt: 666 points (0 outside from the start), 6 of 192 moments with faults [('heavy sit', (67, 0.157, [0.01, 3.5, 0.46])), ('man sit', (60, 0.12, [0.0, 3.49, 0.46])), ('old sit', (16, 0.075, [-0.36, 3.53, 0.37])), ('child sit', (12, 0.046, [0.5, 3.17, 0.29])), ('woman sit', (2, 0.026, [0.5, 3.17, 0.29]))]
+bottom:pinafore level 1: 548 triangles; skin: 803 points (33 outside from the start), 152 of 192 moments with faults [('man run@0.1', (6, 0.117, [-0.4, 2.15, -0.19])), ('heavy run@0.6', (6, 0.117, [0.4, 2.15, -0.19])), ('heavy run@0.1', (7, 0.104, [-0.4, 2.15, -0.19])), ('heavy run@0.8', (27, 0.102, [0.07, 2.41, 0.05])), ('man run@0.8', (25, 0.092, [0.07, 2.41, 0.05]))]
+bottom:pinafore level 1: 548 triangles; shirt: 132 points (0 outside from the start), 14 of 192 moments with faults [('heavy run@0.3', (1, 0.267, [0.17, 3.14, 0.33])), ('heavy run@0.8', (2, 0.178, [-0.17, 3.14, 0.33])), ('man run@0.8', (1, 0.154, [-0.0, 3.13, 0.34])), ('heavy sit', (10, 0.116, [-0.04, 3.33, 0.43])), ('old run@0.8', (1, 0.097, [-0.0, 3.13, 0.34]))]
+time 185.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
