@@ -1,0 +1,6 @@
+total 8959
+called by the model: [('-', 2863), ('tube', 2366), ('rock', 1152), ('mesh', 660), ('plant', 536), ('ball', 522), ('bar', 252), ('box', 244), ('tufts', 184), ('lathe', 120), ('slope', 60)]
+made by: [('-', 2863), ('tube', 2366), ('mesh', 1812), ('plant', 720), ('ball', 522), ('bar', 496), ('lathe', 120), ('slope', 60)]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
