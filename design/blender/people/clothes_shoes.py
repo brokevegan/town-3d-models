@@ -12,14 +12,14 @@ from clothes import *
 from headgear_all import slim, count, BUDGET, leaf, orient, FAR
 from math import pi
 TAU = 2 * pi
-TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .130), (.60, .160), (.73, .171), (.84, .163), (.92, .139), (.96, .107), (.985, .067), (.996, .034), (1, 0)],
+TOE = {"round": [(0, 0), (.015, .052), (.05, .092), (.13, .122), (.28, .120), (.44, .130), (.60, .160), (.73, .170), (.84, .159), (.92, .132), (.96, .098), (.985, .059), (.996, .029), (1, 0)],
        "almond": [(0, 0), (.015, .050), (.05, .087), (.13, .114), (.28, .108), (.44, .116), (.60, .147), (.73, .154), (.84, .138), (.92, .110), (.965, .077), (.99, .040), (1, 0)],
        "slim": [(0, 0), (.015, .044), (.05, .073), (.13, .092), (.28, .080), (.44, .094), (.60, .134), (.73, .142), (.84, .124), (.92, .092), (.965, .062), (.99, .031), (1, 0)],
        "foot": [(0, 0), (.015, .050), (.05, .086), (.13, .112), (.28, .106), (.44, .120), (.60, .160), (.73, .170), (.84, .160), (.92, .130), (.975, .074), (1, 0)]}
 def shaft_w(p): return foot_w(p) if p[1] < .28 else wmix(foot_w(p), leg_w(p[1]), smooth(.28, .62, p[1]))
 class Shoe:
     def __init__(s, B, q, shape="round", z=(-.285, .650), wide=1.0, heel=0.0, toe=.030, base=.085, n=None):
-        s.B, s.q, s.t, s.z0, s.z1, s.k, s.h, s.toe, s.y0, s.m = B, q, table(TOE[shape]), z[0], z[1], wide, heel, toe, base, Mesh(); s.n = n or [28, 16][q]; s.T = [TAU * i / s.n for i in range(s.n)]; s.top = s.shaft = None; s.boxy, s.full, s.wr = .10, .30, None; s._l = {}
+        s.B, s.q, s.t, s.z0, s.z1, s.k, s.h, s.toe, s.y0, s.m = B, q, table(TOE[shape]), z[0], z[1], wide, heel, toe, base, Mesh(); s.n = n or [28, 16][q]; s.T = [TAU * i / s.n + .26 * math.sin(TAU * i / s.n) for i in range(s.n)]; s.ix = {t: i for i, t in enumerate(s.T)}; s.top = s.shaft = None; s.boxy, s.full, s.wr = .10, .30, None; s._l = {}
     def lift(s, z): return s.h * smooth(.30, -.14, z) + s.toe * smooth(.42, .72, z)
     def at(s, x, y, z): return shoe_at(x, y + s.lift(z), z)
     def raw(s, th):
@@ -218,17 +218,17 @@ def hightops(B, q, id):
     sl = lambda t, v: "white" if near_(t, pi) < .92 and v < .34 else "shoes2" if near_(t, pi) < .23 and v > .56 or near_(t, 0) < .23 else "shoes"; rows = [0, .11, .22, .34, .34, .45, .56, .72, .86, 1.0, 1.24, 1.52, 1.90, 1.90, 2.0] if not q else [0, .33, .58, .8, 1.0, 1.5, 2.0]
     R = s.shell(rows, slot=sl, tone=lambda t, v: .86 if v > 1.90 else .92 if near_(t, pi) < .23 and v > .56 else 1.0, reg=leg_reg); s.rim(R[-1], reg="legL", deep=.030, lip=.012); s.sock(.75, ys=(.58, .66))
     if not q:
-        s.laces([.52, .62, .73, .86, 1.30, 1.76], .32); s.seam([(pi - .90, .02), (pi - .86, .22), (pi - .60, .335), (pi, .345), (pi + .60, .335), (pi + .86, .22), (pi + .90, .02)], .006, "white", .93, k=11)
+        s.laces([.53, .66, .82, 1.24, 1.74], .32); s.seam([(pi - .90, .02), (pi - .86, .22), (pi - .60, .335), (pi, .345), (pi + .60, .335), (pi + .86, .22), (pi + .90, .02)], .006, "white", .93, k=11)
     return s.done(), dict(mats={"shoes": ["canvas", .9], "shoes2": ["canvas", .9], "white": ["plain", .6], "sole": ["plain", .7]})
 @shoe("hiking")
 def hiking(B, q, id):
     """A sturdy walking boot: deep tread, rubber rand, suede, padded collar, hooks for the red laces, a woollen sock."""
-    s = Shoe(B, q, "round", (-.258, .670), 1.05, heel=.022, base=.104, toe=.034, n=[24, 16][q]); s.boxy, s.full = .158, .44; s.top = THROAT; s.shaft = [(.42, .036), (.52, .040), (.60, .052)]; s.wr = crease(.007); lug = lambda th, k: (.007 if round(th / TAU * s.n) % 2 else -.007) * (k < 5 and not q)
+    s = Shoe(B, q, "round", (-.258, .670), 1.05, heel=.022, base=.104, toe=.034, n=[24, 16][q]); s.boxy, s.full = .158, .44; s.top = THROAT; s.shaft = [(.42, .036), (.52, .040), (.60, .052)]; s.wr = crease(.007); lug = lambda th, k: (.007 if s.ix[th] % 2 else -.007) * (k < 5 and not q)
     s.plate([(0, -.016, "dark"), (.004, -.006, "dark"), (.004, -.006, "dark"), (.048, .010, "dark"), (.048, .010, "dark"), (.054, .012, "sole"), (.054, .012, "sole"), (.088, .010, "sole"), (.088, .010, "sole"), (.108, .002, "dark"), (.112, -.012, "dark")] if not q else [(0, -.012, "dark"), (.05, .010, "dark"), (.05, .010, "dark"), (.088, .010, "sole"), (.112, -.012, "dark")], shape=lug)
     sl = lambda t, v: "dark" if v < (.24 if near_(t, pi) < .9 else .13) else "shoes2" if near_(t, pi) < .23 and v > .56 or v > 1.60 or near_(t, 0) < .60 and v < .80 else "shoes"; rows = [0, .13, .13, .24, .24, .40, .56, .80, .80, 1.0, 1.26, 1.60, 1.60, 1.80, 2.0] if not q else [0, .18, .56, .8, 1.0, 1.6, 2.0]
     R = s.shell(rows, slot=sl, tone=lambda t, v: .80 if near_(t, pi) < .23 and v > .56 else 1.0, reg=leg_reg); s.rim(R[-1], lip=.026, up_=.014, slot="shoes2", inside="shoes2", reg="legL"); s.sock(.74, "cream", ys=(.58, .66), tone=.86)
     if not q:
-        s.laces([.54, .65, .77, .90, 1.16, 1.52], .33, slot="red", r=(.0100, .0062)); 
+        s.laces([.54, .67, .82, 1.16, 1.52], .33, slot="red", r=(.0100, .0062)); 
         for sg in (1, -1):
             for v in (1.16, 1.52): p, n = s.on(pi + sg * .33, v, .004); ball(p + n * .009, (.014, .014, .014), 4, 3, m=s.m, slot="metal", reg="legL")
     return s.done(), dict(mats={"shoes": ["suede", .92], "shoes2": ["leather", .6], "dark": ["plain", .75], "cream": ["knit", .95], "red": ["twill", .8]})
@@ -242,29 +242,29 @@ def ankleboots(B, q, id):
     gus = lambda t, v: min(near_(t, pi / 2 + .22), near_(t, -pi / 2 - .22)) < .36 and v > .40; rows = [0, .10, .24, .40, .55, .70, .84, .92, 1.0, 1.18, 1.40, 1.64, 1.86, 1.86, 2.0] if not q else [0, .25, .5, .70, 1.0, 1.4, 1.7, 2.0]
     R = s.shell(rows, slot=lambda t, v: "dark" if gus(t, v) and v < 1.86 else "shoes", tone=lambda t, v: 1.0 if v < 1.86 else .93, reg=leg_reg); s.rim(R[-1], reg="legL")
     if not q:
-        for c in (pi / 2 + .22, -pi / 2 - .22): s.seam([(c - .40, 1.86), (c - .40, 1.3), (c - .39, .80), (c - .30, .46), (c, .365), (c + .30, .46), (c + .39, .80), (c + .40, 1.3), (c + .40, 1.86)], .0075, tone=1.05, k=15)
+        for c in (pi / 2 + .22, -pi / 2 - .22): s.seam([(c - .40, 1.86), (c - .40, 1.3), (c - .39, .80), (c - .30, .46), (c, .365), (c + .30, .46), (c + .39, .80), (c + .40, 1.3), (c + .40, 1.86)], .0075, tone=1.05, k=19)
         s.seam([(0, .06), (0, .5), (0, 1.0), (0, 1.5)], .0045, tone=.85, k=9); p, n = s.on(0, 1.62, .002); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.016, .13), (.004, .155), (-.012, .13), (-.014, .06))]; ribbon(s.m, L, [unit(V3(0, .1, -1))] * 2 + [unit(V3(0, .5, -1)), V3(0, 1, 0), V3(0, .2, 1), V3(0, 0, 1)], .046, "dark", reg="legL", h=.005)
     return s.done(), dict(mats={"shoes": ["leather", .42], "dark": ["rib", .92], "sole": ["wood", .7]})
 @shoe("boots")
 def boots(B, q, id):
     """A leather boot up to the calf: welted sole, heel, strap with a buckle round the ankle, soft folds, loops to pull it on."""
     s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.058, base=.050, n=[24, 16][q]); s.boxy, s.full = .160, .44; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.78, .046), (1.00, .044)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
-    lug = lambda th, k: (.006 if round(th / TAU * s.n) % 2 else -.006) * (k < 3 and not q)
+    lug = lambda th, k: (.006 if s.ix[th] % 2 else -.006) * (k < 3 and not q)
     s.plate([(0, -.012), (.004, .004), (.004, .004), (.030, .012), (.030, .012), (.035, .016, "shoes2"), (.048, .016, "shoes2"), (.054, .008, "sole", .9), (.056, -.012)] if not q else [(0, -.010), (.006, .008), (.006, .008), (.048, .014), (.056, -.012)], shape=lug); s.heel(-.030, .95)
     rows = [0, .10, .24, .38, .38, .52, .68, .84, 1.0, 1.14, 1.32, 1.52, 1.72, 1.90, 1.90, 2.0] if not q else [0, .28, .55, .8, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.90 else "shoes", tone=lambda t, v: .90 if v < .38 and near_(t, pi) < 1.15 else 1.0, reg=leg_reg); s.rim(R[-1], reg="legL")
     if not q:
-        s.seam([(pi - 1.16, .02), (pi - 1.05, .26), (pi - .70, .39), (pi, .39), (pi + .70, .39), (pi + 1.05, .26), (pi + 1.16, .02)], .005, tone=.78); s.band([(t, .30 + .42 * math.sin((t - pi / 2 + .18) / (pi + .36) * pi) ** 1.3) for t in np.linspace(pi / 2 - .18, 3 * pi / 2 + .18, 15)], .062, "shoes2", h=.012, lift=.004)      # a strap over the instep, seen under trousers too
-        at_ = lambda t: (t, .30 + .42 * math.sin((t - pi / 2 + .18) / (pi + .36) * pi) ** 1.3); p, n = s.on(*at_(pi / 2 + .62), .013); s.buckle(p, n, s.on(*at_(pi / 2 + .95))[0] - p, .076)
+        s.seam([(pi - 1.16, .02), (pi - 1.05, .26), (pi - .70, .39), (pi, .39), (pi + .70, .39), (pi + 1.05, .26), (pi + 1.16, .02)], .005, tone=.78); at_ = lambda t: (t, .05 + .69 * math.sin((t - pi / 2 + .10) / (pi + .20) * pi) ** .85); s.band([at_(t) for t in np.linspace(pi / 2 - .06, 3 * pi / 2 + .06, 17)], .086, "shoes2", h=.008, lift=.003)      # a strap over the instep from sole to sole, seen under trousers too
+        p, n = s.on(*at_(pi / 2 + .50), .011); s.buckle(p, n, s.on(*at_(pi / 2 + .75))[0] - p, .100)
         for c in (pi / 2, -pi / 2): s.seam([(c, 1.08), (c, 1.4), (c, 1.9)], .0045, tone=.82, k=9); p, n = s.on(c, 1.80, .002); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.012, .115), (-.004, .130), (-.020, .10), (-.020, .04))]; o = V3(n[0], 0, n[2]); ribbon(s.m, L, [o, o, unit(o + V3(0, .6, 0)), V3(0, 1, 0), -o, -o], .050, "shoes2", reg="legL", h=.005)
     return s.done(), dict(mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
 @shoe("wellies")
 def wellies(B, q, id):
     """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and a band at the top."""
-    s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .310, -.208), (.05, .052, .310, -.197), (.13, .096, .310, -.158), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.12, .050)]; s.wr = crease(.008); lug = lambda th, k: (.005 if round(th / TAU * s.n) % 2 else -.005) * (k < 4 and not q)
+    s = Shoe(B, q, "round", (-.262, .676), 1.07, heel=.020, base=.072, toe=.036); s.boxy, s.full = .176, .46; s.top = top_((0, 0, .310, -.208), (.05, .052, .310, -.197), (.13, .096, .310, -.158), (.28, .130, .312, -.075), (.45, .128, .322, .035), (.62, .102, .345, .135), (.80, .060, .362, .205), (1, 0, .368, .232)); s.shaft = [(.46, .050), (.66, .054), (.88, .052), (1.12, .050)]; s.wr = crease(.008); lug = lambda th, k: (.005 if s.ix[th] % 2 else -.005) * (k < 4 and not q)
     s.plate([(0, -.014), (.004, .000), (.004, .000), (.040, .012), (.040, .012), (.047, .017), (.074, .017), (.074, .017), (.084, .002, "sole", 1.1), (.086, -.012)] if not q else [(0, -.010), (.006, .008), (.006, .008), (.074, .016), (.086, -.012)], shape=lug)
-    rows = [0, .10, .24, .40, .56, .70, .84, 1.0, 1.16, 1.36, 1.62, 1.88, 1.88, 2.0] if not q else [0, .28, .55, .8, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or near_(t, 0) < .5 and .02 < v < .84 and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.018, deep=.10, slot="shoes2", inside="shoes", reg="legL")
+    rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.20, 1.52, 1.88, 1.88, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or v < .12 or near_(t, 0) < .5 and v < .84 and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.018, deep=.10, slot="shoes2", inside="shoes", reg="legL")
     if not q:
-        s.band([(pi + a, .30 - .20 * (abs(a) / 1.30) ** 2.2) for a in np.linspace(-1.30, 1.30, 13)], .030, "shoes2", h=.011, lift=.003); s.band([(a, .16) for a in np.linspace(-1.25, 1.25, 9)], .030, "shoes2", h=.011, lift=.003); s.band([(t, 1.875) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.010, closed=True); s.band([(pi / 2 - .5, 1.62), (pi / 2 - .1, 1.64), (pi / 2 + .3, 1.66), (pi / 2 + .62, 1.68)], .044, "shoes2", h=.012, lift=.002); p, n = s.on(pi / 2 + .12, 1.65, .012); s.buckle(p, n, s.on(pi / 2 + .5, 1.67)[0] - p, .058)
+        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.875) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.010, closed=True); s.band([(pi / 2 - .5, 1.62), (pi / 2 - .1, 1.64), (pi / 2 + .3, 1.66), (pi / 2 + .62, 1.68)], .044, "shoes2", h=.012, lift=.002); p, n = s.on(pi / 2 + .12, 1.65, .012); s.buckle(p, n, s.on(pi / 2 + .5, 1.67)[0] - p, .058)
     return s.done(), dict(mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
 
 # ---------- low and open shoes: the foot shows ----------
