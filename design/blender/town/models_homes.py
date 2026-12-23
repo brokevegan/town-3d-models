@@ -72,7 +72,7 @@ def treelet(k, x, z, H=1.4, R=.42, seed=3, pics=("beech0", "linden"), n=60, size
         k.block(-r0 * 1.3, r0 * 1.3, -r0 * 1.3, r0 * 1.3); P = pathway(r, (0, -.02, 0), (r.uniform(-.16, .16), 1, r.uniform(-.16, .16)), H * .74, 6, .3, .4); k.tube(P, [r0 * (1.25, 1, .92, .80, .62, .42, .2)[i] for i in range(7)], bark, 7, "bark", keep=True)
         c = (P[4][0], H - R * flat, P[4][2])
         for i in range(6 if not k.far else 0): p, _ = along(P, min(.97, first / .74 + (.95 - first / .74) * i / 5)); a = i * 2.4 + seed; e = add(c, (math.sin(a) * R * .62, R * flat * (-.45 + .16 * i), math.cos(a) * R * .62)); e = (e[0], max(e[1], p[1] + R * .25), e[2]); k.tube([p, add(lerp(p, e, .5), (0, R * .05, 0)), e], [r0 * .46, r0 * .30, r0 * .12], bark, 5, "bark")
-        if k.far: k.ball(R * .66, "#86A253", *c, sy=flat, seg=16, surf="plaster", keep=True, rough=.14)
+        if k.far: k.ball(R * .62, "#5E7D3A", *c, sy=flat, seg=16, surf="plaster", keep=True, rough=.14)
         m = max(6, round(n * (1, .42, .22)[k.lod])); g = (1, 1.4, 1.8)[k.lod]; ph = [r.uniform(0, 6) for _ in range(3)]
         for i in range(m):
             v = 1 - 1.72 * (i + .5) / m; a = i * 2.39996; s = math.sqrt(max(0, 1 - v * v)); lump = 1 + .17 * math.sin(2 * a + ph[0] + 3 * v) + .10 * math.sin(3 * a + ph[1]); f = r.uniform(.42, .78) * lump; q = add(c, (s * math.sin(a) * R * f, v * R * flat * f, s * math.cos(a) * R * f)); d = norm((s * math.sin(a) + r.uniform(-.4, .4), v * .8 + .25 + r.uniform(-.3, .3), s * math.cos(a) + r.uniform(-.4, .4))); e = min(1, f / .85)
@@ -164,9 +164,16 @@ def slab(k, w, h, d, color, x=0, y=0, z=0, surf="ashlar", b=.007, hide="", vert=
     fl = lambda q, sg: q if sg > 0 else ("-" if q == "+" else "+"); k.bar(P[0], P[1], dims[0], dims[1], color, surf, up, b, wob, seg, "".join(fl(q[0], names[q[1]][1]) + names[q[1]][0] for q in hid), "flat", keep, 1, grid)
 def tor(k, *a, **o):
     """k.door; far away it stands a little more in front of the wall, which is one large and not quite even face there."""
+    k.has_door = k.far
     with k.at(0, 0, .012 if k.far else 0): return k.door(*a, **o)
 def wand(k, *a, detail=None, **o):
-    """k.wall with a wider net in the middle distance."""
+    """k.wall with a wider net in the middle distance; far away a wall with a door is laid in four or six pieces, so that it bulges with its door."""
+    if k.far and getattr(k, "has_door", False):
+        k.has_door = False; x0, x1, y0, y1, *r = a; g = o.pop("gable", None); ny = max(2, round((y1 - y0) / .65))
+        for i in range(ny):
+            for j in range(2): k.wall(x0 + (x1 - x0) * j / 2, x0 + (x1 - x0) * (j + 1) / 2, y0 + (y1 - y0) * i / ny, y0 + (y1 - y0) * (i + 1) / ny, *r, **{**o, "corners": 0})
+        if g: k.wall(x0, x1, y1, y1, *r, gable=g, **{**o, "corners": 0})
+        return
     k.wall(*a, detail=1.6 if k.lod == 1 else detail, **o)
 def fen(k, x, y, w, h, look=0, arch=0, frame="#E9E3D4", trim=None, sill=SAND, shutters=None, box=None, bars=(2, 1), depth=.060, tw=.032, t=.019, trimsurf=None, leaf="louvre", hood=False, finish="glass"):
     """A window for k.wall() at a third of the cost of k.win(): the same look from two steps away."""
