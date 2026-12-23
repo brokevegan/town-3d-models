@@ -1,0 +1,11 @@
+{
+ "id": "1798051582",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-e2",
+  "all",
+  "views=woman/25/idle@0.1,heavy/200/idle@0.1",
+  "q=1",
+  "per=3"
+ ]
+}
