@@ -462,9 +462,9 @@ def weld(m, B, d):
     bad = [k for k in ks if k not in dead and np.mean([m.v[i][1] for i in m.f[k]]) > up(3.70) and out(m.f[k]) < -.05]; left = 0
     for k in bad:
         if k in dead: continue
-        f = m.f[k]; ok = any(l < .13 and join(a, b, .0) for l, a, b in sorted((float(np.linalg.norm(np.asarray(m.v[f[x - 1]]) - m.v[f[x]])), f[x - 1], f[x]) for x in range(len(f))))
+        f = m.f[k]; ok = any(l < lim and join(a, b, .0) for lim in (.13, .40) for l, a, b in sorted((float(np.linalg.norm(np.asarray(m.v[f[x - 1]]) - m.v[f[x]])), f[x - 1], f[x]) for x in range(len(f))))
         if not ok and np.linalg.norm(np.cross(np.asarray(m.v[f[1]]) - m.v[f[0]], np.asarray(m.v[f[2]]) - m.v[f[0]])) < .004 and any(E.get(frozenset((f[x - 1], f[x]))) == 1 for x in range(len(f))): dead.add(k); ok = True      # at an edge: the edge runs behind it
-        left += not ok
+        left += not ok; (print("   weld: level", shell.now[1], "still upside down at", [round(float(x), 2) for x in (np.mean([m.v[i][0] for i in f]), dn(np.mean([m.v[i][1] for i in f])), np.mean([m.v[i][2] for i in f]))], "edges", [round(float(np.linalg.norm(np.asarray(m.v[f[x - 1]]) - m.v[f[x]])), 2) for x in range(len(f))], flush=True) if not ok else None)
     if bad: print("   weld:", len(bad), "faces upside down,", left, "left", flush=True)
     m.f, m.a = [f for k, f in enumerate(m.f) if k not in dead], [a for k, a in enumerate(m.a) if k not in dead]; return m
 def under_arm(m, B, g, least=.012, times=10):
@@ -538,7 +538,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
-    todo, arm_g = getattr(m, "todo", []), getattr(m, "arm_g", None); m.orient(); m = cap(m, ((9999, 600, 310, 192), (9999, 640, 350, 198))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); (weld(m, B, (0, .070, .060, .060)[q]) if q and not arm_g else None); m.orient()
+    todo, arm_g = getattr(m, "todo", []), getattr(m, "arm_g", None); m.orient(); m = cap(m, ((9999, 600, 310, 192), (9999, 760, 350, 198))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); (weld(m, B, (0, .070, .060, .060)[q]) if q and not arm_g else None); m.orient()
     if q: room(m, .012, .022, 3); follow(m)
     if any(a[2][:3] == "arm" and a[0] != "skin" for a in m.a): settle(m, B)
     if q == 1 and arm_g: under_arm(m, B, arm_g)
