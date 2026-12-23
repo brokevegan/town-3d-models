@@ -1,0 +1,14 @@
+{
+ "name": "town-build-obstgarten-schafwei-32247",
+ "id": "1797993677",
+ "exit": 0,
+ "seconds": 22,
+ "files": [
+  "design/blender/town/heads/obstgarten.json",
+  "js/town/assets/town/schafweide.bin",
+  "js/town/assets/town/obstgarten.bin",
+  "js/town/assets/town/obstgarten.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/schafweide.near.bin"
+ ]
+}
