@@ -1,10 +1,9 @@
-body 22.6
+body 14.5
 bottom:trousers level 0: 1540 triangles; top: 161 points inside, 132 of 132 moments with faults [('woman run@0.2', (9, 0.057, [-0.02, 2.82, 0.34])), ('big run@0.1', (8, 0.057, [-0.04, 2.78, 0.37])), ('woman run@0.1', (8, 0.051, [-0.04, 2.79, 0.35])), ('woman run@0.7', (8, 0.051, [0.02, 2.83, 0.35])), ('big run@0.6', (8, 0.051, [0.04, 2.78, 0.38])), ('woman run@0.6', (8, 0.049, [0.04, 2.79, 0.36]))]
 bottom:skirt level 0: 1080 triangles; skin: 139 points inside, 1 of 132 moments with faults [('man sit', (2, 0.332, [-0.21, 2.01, 0.76]))]
 bottom:skirt level 0: 1080 triangles; top: 161 points inside, 132 of 132 moments with faults [('heavy walk@0.5', (57, 0.111, [-0.2, 3.21, 0.41])), ('heavy walk@0.6', (57, 0.11, [-0.23, 3.2, 0.4])), ('man walk@0.4', (57, 0.108, [-0.18, 3.32, 0.39])), ('heavy walk@0.0', (56, 0.108, [0.2, 3.21, 0.41])), ('heavy walk@0.1', (56, 0.108, [0.23, 3.2, 0.4])), ('heavy walk@0.8', (59, 0.108, [0.19, 3.32, 0.38]))]
 bottom:overalls level 0: 2252 triangles; shirt: 169 points inside, 25 of 132 moments with faults [('woman sit', (29, 0.067, [-0.0, 2.09, 0.34])), ('big sit', (32, 0.061, [-0.0, 2.08, 0.36])), ('child sit', (17, 0.045, [-0.0, 1.71, 0.29])), ('old sit', (9, 0.041, [-0.0, 2.06, 0.31])), ('heavy sit', (33, 0.029, [0.12, 2.47, 0.43])), ('man sit', (32, 0.027, [-0.05, 2.44, 0.42]))]
-bottom:jeans level 0: 2108 triangles; top: 161 points inside, 97 of 132 moments with faults [('heavy sit', (20, 0.052, [-0.02, 2.22, 0.42])), ('big sit', (25, 0.032, [0.05, 1.99, 0.37])), ('woman run@0.2', (6, 0.028, [-0.02, 2.82, 0.34])), ('woman run@0.3', (8, 0.028, [-0.01, 2.77, 0.34])), ('woman sit', (39, 0.024, [0.04, 2.0, 0.36])), ('man sit', (17, 0.024, [-0.02, 2.23, 0.41]))]
-time 57.1
+time 30.9
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
