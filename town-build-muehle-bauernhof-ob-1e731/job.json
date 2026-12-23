@@ -1,8 +1,8 @@
 {
  "name": "town-build-muehle-bauernhof-ob-1e731",
- "id": "1797996566",
+ "id": "1797996968",
  "exit": 0,
- "seconds": 25,
+ "seconds": 30,
  "files": [
   "design/blender/town/heads/muehle.json",
   "design/blender/town/heads/obstgarten.json",
