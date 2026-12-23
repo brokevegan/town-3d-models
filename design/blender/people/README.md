@@ -2,6 +2,13 @@
 
 ## News from the lead (newest first)
 
+- **23 December 01:36, KITS FROZEN: hair, tops, outer layers, bottoms and movements can start.** Shoulders, sleeves, stance, leg length, hem,
+  calm walk and hair edges are done. Read "What must not change" and "Who makes what" below. What is new since the last news:
+  - Hair has a new kit: `H.cap` (closed smooth volume, makes the outline), `H.curtain` (its long-hair part), `H.edge` (locks out of the hairline).
+    `H.under` and `H.fringe` no longer exist. `lift` counts from the volume, not from the skin.
+  - Clothes: `m.relax(4, .5, where)` smooths the pinch where neck, shoulder and armpit meet (see `shirt`). A top with `covers=["waist"]` hides
+    the trousers above pattern height 3.15, so it must reach down to 3.00.
+  - The edge between face and neck is closed for every body; the head for people far away is a new clean net. No rebuild needed for either.
 - **21:35, SKELETON DONE.** Shoulders, leg length, torso and hem are final; nothing in `core.py` (J, SH, UPPER, FORE, `up()`) moves any more.
   Please rebuild every file of yours once now (hats, shoes, bags, props that are worn). Real heights in body units: crotch 2.97, hips 3.38,
   waist 3.92, chest 4.25, shoulder joint 4.81 at .598 to the side, base of the neck 5.11, chin 5.20. A top ends below pattern height 3.15,
@@ -70,25 +77,40 @@ Never type a point number or a measured position. Body shapes, face shapes and a
     from hair import *
     @style("wavy")
     def wavy(H, q):
-        ln = hairline(); H.under(ln, tone=.8); H.meta["noears"] = 1
-        for i in range(24): H.card(H.drop(H.over(H.parting(.1, .25 - .02 * i), (1 + .09 * i, .5), .06), -.4, .06), .12, "wavy", 1.0)
+        ln = hairline(); lo = hairline(burn=.12, ear=.10, back=.02); H.meta["noears"] = 1
+        H.cap(ln, lambda t, ph: .040, body=lambda t: lerp(ln(t), lo(t), smooth(.80, 1.05, abs(wrap(t)))))
+        H.curtain(lambda t: -.20, .046)
+        for sd in (1, -1):
+            for i in range(14):
+                k = i / 13; P = H.over(H.parting(.15 * (1 - k), lerp(.262, -.17, k)), (sd * lerp(1.03, 3.2, k), .60), .006)
+                H.card(H.drop(P, -.20, .055, curl=.035), .12, "wavy", 1.0)
+        H.edge(ln, lambda t: (.6, .25, -.1), a=.74, n=24)
 
-1. `H.under(line)` is an opaque layer that hides the scalp, down to the hairline.
-2. Locks are lines of points: `H.over` (from the parting over the head), `H.lay` (lying on the head; `stop=ln` near the ears),
-   `H.drop` (hanging on, round neck and shoulders). `H.card(points, width, kind, tone)` lays a strip of painted strands on them.
-   Kinds: straight, wavy, curly, coil, wisp, short (see `STRIPS` in sheets.py).
-3. Three layers, lower ones darker and `fine=False`. The top layer decides the outline: many narrow cards, no single long ones.
-4. `H.fringe(line, way)` ends the hair in single short hairs. Buns and tails get `reg="updo"` so that hats can drop them.
-5. Levels 2 and 3 are made by themselves.
+1. **The volume makes the outline.** `H.cap(line, lift)` is one closed, smooth shape from the crown to the hairline; `lift` is its height off the
+   skull (.02 at the sides of short hair, .03 to .05 on top; a function of `(t, ph)` gives a quiff, a flat top, a crown).
+   `H.curtain(end, lift, front=...)` goes on from it for long hair, round the back and beside the face.
+2. **Locks lie on the volume** and only give it strands, a direction and soft ends. Lift .003 to .014, roots at -.010 (they come out without an edge):
+   `H.over` (from the parting over the head), `H.lay` (short hair; `stop=` near the ears), `H.drop` (hangs on round neck and shoulders).
+   `H.card(points, width, kind, tone)` puts painted strands on them. Kinds: straight, wavy, curly, coil, wisp, short (`STRIPS` in sheets.py).
+3. **Few wide locks look better than many thin ones:** .09 to .13 wide, never thinner than half of that at the tip. Two layers are enough: lower one
+   tone .92 and `fine=False`, upper one 1.0. No single hair may leave the outline; no light tile may show between two locks.
+4. `H.edge(line, way)` ends the hair at forehead and temples. The hairline is frozen; `hairline(burn=…, ear=…, back=…)` may only change behind the temples.
+5. Curls and coils: give the volume itself soft bumps through `lift(t, ph)`, then coil cards on it. Never one ball per curl.
+6. Buns, tails and puffs that a hat must remove get `reg="updo"`. Hair over the ears sets `H.meta["noears"] = 1`.
+7. `fn` is called for level 0 and 1 only (use fewer, wider cards at q 1); levels 2 and 3 are made by themselves.
 
 ## Clothes (examples in clothes.py)
 
 1. `cage(B, torso=[heights], neck=[(h, off)], arms=[distances], legs=[heights], off=…, aoff=…, loff=…, drape=…)` wraps cloth round the body.
+   Tops: lowest ring 3.00 (hem), highest 4.72, armhole rings 4.30 / 4.52 / 4.72; arms .05 to 1.93 for long sleeves, to about .62 for short ones.
 2. `.subdiv()` at level 0, `B.lift(m, .018)` keeps it off the skin, `.hem()` gives the edges thickness. Then pockets, buttons, plackets.
 3. `uv=cloth_uv`, `sheet=` a fold picture (torso, sleeve, trousers, jeans, jacket, jsleeve, skirt, knit),
    `meta=dict(hide=[skin zones it covers completely], covers=["waist"], mats={slot: [surface, roughness]})`.
    Surfaces: cotton, denim, wool, fleece, corduroy, canvas, leather come from photos; twill, knit, rib, suede, straw, quilt, wood are drawn.
-4. Layers: top .055 off the body at the waist, jackets at least .03 more than the top, trousers under the hem of the top.
+4. Layers (distance off the body): trousers .024, top .080 at the hem, .056 at the waist, .022 at the chest, sleeve .012 to .034. A jacket or apron lies at
+   least .03 further out than the shirt at every height and also covers its hem: .11 at the hem, .09 at the waist, .055 at the chest, sleeve .045 to .065.
+   At levels 2 and 3 add another .03 (large triangles cut corners). `hide=` only zones that are covered completely:
+   chest, belly, hips, uparmA, uparmB, forearmA, forearmB, collar, thighA, thighB, shinA, shinB. `covers=["waist"]` hides trousers above 3.15.
 5. Shoes: `sole`, `upper`, `outline` loft the shoe from the edge of the sole to its opening. Trouser hems lie on the shoe, higher in front.
 
 ## Hats, glasses, beards (examples in headgear.py)
@@ -121,6 +143,32 @@ and by how much legs are too short (must be 0). Walking clips give `v`, the spee
 The arms swing in the same calm rhythm; head and body do not bob quickly. figure.js never plays a walk faster than 2.1 steps a second:
 who has to get ahead faster takes longer strides, and after that runs.
 
+## What must not change
+
+- `core.py`, `base.py`, `mh.py`, `head.py`, `rig.py`, `build.py` and `js/town/figure.js` belong to the lead: skeleton, joints, pattern heights, skin weights, head shape,
+  eye size, nose, mouth, hairline at the forehead, stance, the `walk` clip, hats and glasses positions. Something missing in a kit? Write one line to the lead.
+- Names are fixed: `style:`, `top:`, `jacket:`, `bottom:`, `beard:`, `moustache:`, `neck:`, `necklace:`, `earrings:`, `hairAcc:`, clips by their plain name.
+  The id is exactly the one in `js/cast2/parts.js`. A missing id shows a relative until it exists, so half a file never breaks the game.
+- Colour slots (never a fixed colour for what the player can choose): hair; top, top2, button; jacket, jacket2; bottom, bottom2; acc; neck; metal; plus the
+  fixed ones in `SLOT_COL` of figure.js.
+- Joints of the plain body: hips 3.38, chest 4.07, neck 5.11, head 5.44, shoulder .598 / 4.81, elbow 1.212 / 4.19, wrist 1.821 / 3.58 (arms rest 45 degrees out),
+  hip joint .361 / 3.35, knee 1.85, ankle .25. Always write `J["armL"]`, `up(3.46)`, never the number.
+
+## Who makes what
+
+| file | ids |
+|---|---|
+| `hair_short.py` | short crop buzz fade slick quiff spiky messy undercut mullet receding ring pixie; beards and moustaches |
+| `hair_long.py` | curtain bangs bob bluntbob wavy long longbangs sweptlong halfup pony highpony bun messybun bunlow manbun spacebuns braid braids crownbraid pigtails |
+| `hair_coils.py` | curly coily afro hightop twists locs longlocs longcurly boxbraids cornrows puffs perm |
+| `clothes_tops.py` | tee longsleeve polo henley scoop boat tank turtle hoodie sweater cable blouse ruffle peter shirt_rolled shirt_open mandarin jersey raglan wrap dress sundress tunic chef scrubs |
+| `clothes_outer.py` | the 19 jackets, aprons and coats; neck: scarf knitscarf neckerchief bowtie tie lanyard stethoscope headphones_neck shawl whistle tape |
+| `clothes_bottoms.py` | trousers chinos shorts cargo leggings joggers wide skirt longskirt pleated culottes overalls pinafore |
+| `clips_moves.py` | run (first), walk_calm walk_bouncy idle_shy idle_proud idle_playful wave talk listen think cheer sad sit dance point |
+| `clips_work.py` | carry pick_up give harvest sow water hammer saw bake stir sweep paint fish read write phone |
+
+Jewellery, hair clips and headbands (`earrings:`, `necklace:`, `hairAcc:`) go to whoever has finished the hats.
+
 ## Budgets (triangles at level 0 / 1 / 2 / 3)
 
 | part | 0 | 1 | 2 | 3 |
@@ -132,7 +180,18 @@ who has to get ahead faster takes longer strides, and after that runs.
 | hat | 1200 | 550 | 180 | 90 |
 | glasses | 1200 | 400 | 180 | 140 |
 
-All people files together stay under 8 MB.
+Beard 900 / 350 / 120 / 0, scarf or tie 600 / 250 / 80 / 0. File size (packed): about 45 kB for a hairstyle, 40 kB for a top or jacket, 25 kB for a bottom, 6 kB for a clip.
+All people files together stay under 8 MB; a whole group (all long hair, all tops) should stay under 1 MB. Things of the same cut share one function
+with options (`@part("top:tee", "top:scoop", …)` hands the id over as third argument).
+
+## Test one piece
+
+    python design/blender/any.py --online design/blender/people/build.py hair_long          (all of your file, 30 to 60 s)
+    python design/blender/people/install.py                                                  (only when the job ended with "exit code 0")
+    http://localhost:8765/design/figure-test.html?view=bust&look={"gender":"f","style":"wavy"}&ui=0&level=0&t=0
+
+Then one sheet: front, side and back of a woman, a man, a child and an old heavy person at level 0, and the same at levels 1 to 3 (`view3.sheet`, above).
+Movements: `view=one&clip=run` from the side and from the front; the build prints seam, leg length and foot speed.
 
 ## Before you say a part is done
 
