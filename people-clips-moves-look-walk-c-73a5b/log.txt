@@ -1,0 +1,7 @@
+people ready 16.1
+00:42.561  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-c3.jpg'
+picture moves-c3.jpg 1360 4821
+time 39.5
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
