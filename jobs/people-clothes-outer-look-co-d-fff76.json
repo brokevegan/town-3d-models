@@ -1,0 +1,10 @@
+{
+ "id": "1798045824",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-d3",
+  "jacket:cardigan,jacket:longcardigan,jacket:blazer,jacket:puffer,jacket:raincoat,jacket:coat,jacket:uniform,jacket:apron,jacket:halfapron,jacket:labcoat,jacket:smock,jacket:robe",
+  "views=woman/35/seat@0,heavy/120/seat@0,man/200/seat@0"
+ ]
+}
