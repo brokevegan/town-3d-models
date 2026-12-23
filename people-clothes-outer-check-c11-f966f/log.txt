@@ -1,0 +1,23 @@
+jacket:cardigan  3196/984/304/152  
+jacket:longcardigan  3196/970/264/184  
+jacket:blazer  2898/874/244/188  
+jacket:denim  3609/1049/240/176  OVER
+jacket:leather  3062/964/232/188  
+jacket:bomber  2946/798/284/176  
+jacket:puffer  3384/1088/304/188  OVER
+jacket:raincoat  2899/785/240/180  
+jacket:coat  3352/976/280/176  
+jacket:waistcoat  1657/549/96/48  
+jacket:puffervest  1724/580/128/88  
+jacket:fleece  2636/756/252/176  
+jacket:uniform  3440/1048/260/200  OVER
+jacket:labcoat  2922/904/264/188  
+jacket:smock  2488/694/271/168  
+jacket:hivis  1620/538/144/80  
+jacket:robe  3588/1068/364/196  OVER
+jacket:apron  1426/564/204/32  
+jacket:halfapron  1928/508/164/48  
+time 20.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
