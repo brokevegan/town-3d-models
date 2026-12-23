@@ -1,0 +1,15 @@
+{
+ "id": "1798017040",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "h1",
+  "ruffle,peter,polo,dress,hoodie,shirt_open",
+  "who=old",
+  "turn=20,75,160",
+  "near=torso",
+  "zoom=.75",
+  "lift=.09",
+  "size=1.3",
+  "hair=0"
+ ]
+}
