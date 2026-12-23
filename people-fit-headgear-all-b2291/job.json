@@ -1,0 +1,10 @@
+{
+ "name": "people-fit-headgear-all-b2291",
+ "id": "1798010400",
+ "exit": 0,
+ "seconds": 151,
+ "files": [
+  "design/blender/people/out/fit.json",
+  "design/blender/people/out/base.cache"
+ ]
+}
