@@ -1,0 +1,20 @@
+{
+ "id": "1798033090",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "look",
+  "g1",
+  "glasses:round,glasses:rect,glasses:cat,glasses:half,glasses:oval",
+  "near=face",
+  "sun=cam",
+  "with=top:shirt",
+  "who=woman@0/90,heavy@40,child@-35,old@-90",
+  "then",
+  "g2",
+  "glasses:big,glasses:square,glasses:rimless,glasses:sun,glasses:aviator",
+  "near=face",
+  "sun=cam",
+  "with=top:shirt",
+  "who=woman@0/90,heavy@40,child@-35,old@-90"
+ ]
+}
