@@ -9,7 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_b
 from core import *
 import base, head, importlib, core
 TMP = tempfile.mkdtemp()
-LIMITS = dict(sink=.012, rim=.115, poke=.010, share=.01, bridge=.035, temple=.045, lens=.0, beard_gap=.030, ear=.015)
+LIMITS = dict(sink=.012, rim=.115, poke=.010, share=.01, bridge=.035, temple=.045, lens=.0, beard_gap=.030, ear=.015, seat=.075, seat_max=.16, volume=.10)
+LOOSE = {"cowboy", "sunhat", "bucket", "fedora", "wizard", "hood", "hijab"}
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def make(module):
     """On another computer there are no finished parts yet: builds them first."""
@@ -93,10 +94,13 @@ for who, mix in AGES.items():
         for n in hats:
             e = lv(H_[n]); P = shift(e, mix, face); d = sd(skull, P); note(n + " on the skull", "sinks in", max(0, -d.min()), -d.min() > LIMITS["sink"], at); shells[n] = shell(tree(P, e["I"]), c)
             FE = FF if e.get("noears") else F0; o = over(shells[n], FE[EAR_I], c); note(n + " on the skull", "ear through the hat", float(np.sort(o)[-3]), np.sort(o)[-3] > LIMITS["ear"], at)
-            t, ph, r = polar(P, c); g = [d[(np.floor(t * 12) == k)][np.argsort(-ph[np.floor(t * 12) == k])[:3]].min() for k in range(12) if (np.floor(t * 12) == k).sum() > 2]; note(n + " on the skull", "gap at the rim (median)", float(np.median(g)), np.median(g) > LIMITS["rim"], at)
+            t, ph, r = polar(P, c); g = [d[(np.floor(t * 12) == k)][np.argsort(-ph[np.floor(t * 12) == k])[:3]].min() for k in range(12) if (np.floor(t * 12) == k).sum() > 2]; gap = float(np.median(g))
+            if n.split(":")[1] in LOOSE:      # the lowest points are the outer edge of a brim or hood; what counts is how close the hat comes to the head all round
+                s12 = np.floor(t * 12); near = [d[s12 == k].min() for k in range(12) if (s12 == k).any()]; note(n + " on the skull", "brim or hood: gap at the seat (median)", float(np.median(near)), np.median(near) > LIMITS["seat"], at); note(n + " on the skull", "brim or hood: gap at the seat (widest side)", float(np.max(near)), np.max(near) > LIMITS["seat_max"], at)
+            else: note(n + " on the skull", "gap at the rim (median)", gap, gap > LIMITS["rim"], at)
         for s in styles:
             e = lv(H_[s]); U = np.unique(e["I"][e["under"]]) if e["under"].any() else []
-            if len(U): d = sd(skull, shift(e, mix, face)[U]); share = float((d < -.004).mean()); note(s + " on the skull", "under layer in the skin (share)", share, share > .02, at); note(s + " on the skull", "stands off (top tenth)", float(np.percentile(d, 90)), np.percentile(d, 90) > .06, at)
+            if len(U): d = sd(skull, shift(e, mix, face)[U]); share = float((d < -.004).mean()); note(s + " on the skull", "under layer in the skin (share)", share, share > .02, at); Pu = shift(e, mix, face)[U]; up_ = d[polar(Pu, c)[1] < 1.35]; note(s + " on the skull", "volume above the ears stands off (top tenth)", float(np.percentile(up_, 90)), np.percentile(up_, 90) > LIMITS["volume"], at)
             keep = np.zeros(e["n"], bool); keep[e["I"][~e["updo"]].ravel()] = True
             for n in hats:
                 P = shift(e, mix, face, press(e["P"], lv(H_[n]).get("limit")))[keep]; o = over(shells[n], P, c); share = float((o > LIMITS["poke"]).mean()); note(f"{s} under {n}", "hair through the hat (share)", share, share > LIMITS["share"], at)

@@ -158,7 +158,7 @@ who has to get ahead faster takes longer strides, and after that runs.
 
 | file | ids |
 |---|---|
-| `hair_short.py` | short crop buzz fade slick quiff spiky messy undercut mullet receding ring pixie; beards and moustaches |
+| `hair_short.py` | short crop buzz fade slick quiff spiky messy undercut mullet receding ring pixie |
 | `hair_long.py` | curtain bangs bob bluntbob wavy long longbangs sweptlong halfup pony highpony bun messybun bunlow manbun spacebuns braid braids crownbraid pigtails |
 | `hair_coils.py` | curly coily afro hightop twists locs longlocs longcurly boxbraids cornrows puffs perm |
 | `clothes_tops.py` | tee longsleeve polo henley scoop boat tank turtle hoodie sweater cable blouse ruffle peter shirt_rolled shirt_open mandarin jersey raglan wrap dress sundress tunic chef scrubs |
@@ -168,6 +168,7 @@ who has to get ahead faster takes longer strides, and after that runs.
 | `clips_work.py` | carry pick_up give harvest sow water hammer saw bake stir sweep paint fish read write phone |
 
 Jewellery, hair clips and headbands (`earrings:`, `necklace:`, `hairAcc:`) go to whoever has finished the hats.
+Beards and moustaches stay with the lead: they have to move with the mouth, which no kit can do yet.
 
 ## Budgets (triangles at level 0 / 1 / 2 / 3)
 
