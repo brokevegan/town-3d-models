@@ -1,0 +1,23 @@
+{
+ "id": "1798049930",
+ "script": "design/blender/people/hair_short.py",
+ "args": [
+  "see=dress",
+  "name=hats",
+  "near=head",
+  "turn=30",
+  "who=man,woman,child,old,heavy",
+  "short+glasses:round",
+  "bob+glasses:big",
+  "spiky+glasses:square",
+  "quiff+glasses:oval",
+  "messy+glasses:round",
+  "bangs+hat:party",
+  "bluntbob+hat:hijab",
+  "mullet+hat:beanie",
+  "perm+hat:beanie",
+  "crop+hat:cap",
+  "curtain+hat:sunhat",
+  "buzz+hat:helmet"
+ ]
+}
