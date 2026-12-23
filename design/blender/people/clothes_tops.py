@@ -74,7 +74,12 @@ def thin(m, hem, sl, back=True):
     for _ in range(3):
         new = {i: lerp(m.v[i], np.mean([m.v[j] for j in E[i]], axis=0), .5) for i in go}
         for i, p in new.items(): m.v[i] = p
-    return room(m)
+    groove = [i for i in E if i not in edge and .46 < abs(m.v[i][0]) < 1.0 and m.v[i][1] > up(4.38) and m.v[i][2] > .03]
+    for _ in range(4):      # the groove in front of the armpit: a raised arm would close it to a dark slit
+        N = m.normals(); new = {i: float(np.dot(np.mean([m.v[j] for j in E[i]], axis=0) - m.v[i], N[i])) for i in groove}
+        for i, k in new.items():
+            if k > .001: m.v[i] = m.v[i] + N[i] * min(k, .03)
+    return room(room(m), .012, .026, 2)
 def fill(m, times=5):
     """Cloth spans over the hollows of the back, of the seat and under the chest: points that lie in a dent come out as far as their neighbours."""
     B = shell.now[0]; E, C = {}, {}
@@ -581,7 +586,7 @@ def tank(B, q):
 @part("top:raglan")
 def raglan(B, q):
     """A baseball shirt: sleeves in a second colour that run up to the neck, three-quarter long, a curved hem."""
-    m = shell(B, q, hem=3.06, sl=1.52, body=((3.06, .080), (3.45, .062), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .014), (.5, .034), (1.1, .040), (1.52, .044)), drape=.7); ya, yn = up(4.26), B.neck(pi / 2, 0)[1]; droop(m, 3.06, tails(.09, .11))
+    m = shell(B, q, hem=3.06, sl=1.52, body=((3.06, .080), (3.45, .062), (3.75, .056), (4.1, .040), (4.5, .022)), sleeve=((0, .014), (.5, .036), (1.1, .048), (1.52, .060)), drape=.7); ya, yn = up(4.26), B.neck(pi / 2, 0)[1]; droop(m, 3.06, tails(.09, .11))
     line = lambda p: abs(p[0]) - (lerp(.590, .175, max(0, min(1.2, (p[1] - ya) / (yn - ya))) ** .85) if p[1] > ya else .600 + .5 * (ya - p[1]))
     cut(m, line, other=lambda a: ("acc", a[1], a[2]))
     if q == 0: crumple(m, [(1.08, .20, .014, 6)], .8); wave(m, 3.0, .009, 5)
