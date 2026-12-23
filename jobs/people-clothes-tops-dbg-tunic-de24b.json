@@ -1,0 +1,9 @@
+{
+ "id": "1798015993",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "dbg",
+  "tunic",
+  "dbg=1"
+ ]
+}

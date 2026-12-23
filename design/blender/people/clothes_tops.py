@@ -740,6 +740,11 @@ def look(B, name, ids, opt):
 if __name__ == "__main__":
     import base, time; import clothes_tops as me
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B_ = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); want = [x if ":" in x else "top:" + x for x in a[1].split(",")] if a[1] != "all" else [n for n in PARTS if OWNER.get(n) == "clothes_tops"]
-    if opt.get("count"): [print(n, " / ".join(str(sum(len(f) - 2 for f in PARTS[n](B_, q)[0].f)) for q in range(4)), flush=True) for n in want]
+    if opt.get("dbg"):
+        m, _ = PARTS[want[0]](B_, 0); E = {}
+        for f, a in zip(m.f, m.a):
+            for x, y in zip(f, f[1:] + f[:1]): E.setdefault((min(x, y), max(x, y)), []).append(a)
+        for i in sorted((i for i, p in enumerate(m.v) if abs(p[0]) < .30 and p[2] > .1 and 2.2 < p[1] < 4.0), key=lambda i: -m.v[i][1]): print(i, np.round(m.v[i], 3), {BONES[k]: round(float(w), 2) for k, w in enumerate(m.w[i]) if w > .02}, [(j, len(e)) for (x, y), e in E.items() for j in ((y,) if x == i else (x,) if y == i else ())])
+    elif opt.get("count"): [print(n, " / ".join(str(sum(len(f) - 2 for f in PARTS[n](B_, q)[0].f)) for q in range(4)), flush=True) for n in want]
     else: me.look(B_, a[0], want, opt)
     print("time", round(time.time() - t0, 1))
