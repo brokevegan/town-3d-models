@@ -1,0 +1,14 @@
+{
+ "id": "1798029759",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "move8",
+  "skirt+top:tee,longskirt+top:blouse,pleated+top:shirt,pinafore+top:longsleeve,culottes+top:tee,wide+top:peter,overalls+top:tee,leggings+top:longsleeve",
+  "who=woman,heavy",
+  "turn=40",
+  "pose=walk@.1,walk@.35,run@.3,run@.8,sit",
+  "near=body",
+  "size=.8"
+ ]
+}
