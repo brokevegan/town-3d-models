@@ -1,0 +1,110 @@
+people ready 27.6
+fish: 4.8 s, legs too short 0.000, seam 3.3 (inside 39.3) degrees, quickest indtL 452 degrees a second at 0.04
+   arm L: forearm turned 70 at 0.24, wrist bent 50 at 0.24, sideways 19 at 0.73, TOO SHORT by 0.01 at 0.55
+   arm R: forearm turned 94 at 0.18, wrist bent 53 at 0.18, sideways 25 at 0.18
+   woman: lowest -0.011, thing lowest 2.84, second hand 0.09 beside the shaft
+   man: lowest -0.027, thing lowest 3.14, second hand 0.09 beside the shaft
+   kid: lowest -0.015, thing 0.10 in the body (0.12 y4.5 z-0.0), thing lowest 2.19, second hand 0.18 beside the shaft
+   heavy: lowest -0.027, thing lowest 3.14, second hand 0.09 beside the shaft
+   old: lowest -0.035, arm 0.03 in the body (0.44 R y3.4 z0.1), thing 0.06 in the body (0.56 y2.8 z0.3), thing lowest 2.79, second hand 0.09 beside the shaft
+   tall: lowest -0.027, thing lowest 3.14, second hand 0.09 beside the shaft
+read: 6.0 s, legs too short 0.000, seam 3.1 (inside 16.5) degrees, quickest shinR 157 degrees a second at 0.67
+   arm L: forearm turned 90 at 0.49, wrist bent 29 at 0.36, sideways 11 at 0.56
+   arm R: forearm turned 92 at 0.50, wrist bent 22 at 0.92, sideways 12 at 0.56
+   woman: lowest -0.011, arm 0.08 in the body (0.00 R y3.7 z0.3), thing lowest 3.73
+   man: lowest -0.014, thing lowest 4.14
+   kid: lowest -0.016, arm 0.05 in the body (0.56 L y3.1 z0.0), thing lowest 3.04
+   heavy: lowest -0.026, arm 0.05 in the body (0.19 L y4.1 z0.1), thing lowest 4.14
+   old: lowest -0.033, arm 0.07 in the body (0.44 R y3.7 z0.3), thing lowest 3.59
+   tall: lowest -0.018, thing lowest 4.14
+write: 3.6 s, legs too short 0.000, seam 8.2 (inside 11.4) degrees, quickest handR 194 degrees a second at 0.10
+   arm L: forearm turned 84 at 0.74, wrist bent 6 at 0.69, sideways 19 at 0.79
+   arm R: forearm turned 98 at 0.23, wrist bent 43 at 0.23, sideways 17 at 0.20
+   woman: lowest -0.015, arm 0.07 in the body (0.81 L y3.7 z0.1), thing lowest 3.70
+   man: lowest -0.021, thing lowest 4.09
+   kid: lowest -0.013, thing lowest 3.02
+   heavy: lowest -0.034, thing lowest 4.09
+   old: lowest -0.035, arm 0.07 in the body (0.81 L y3.7 z0.1), thing lowest 3.59
+   tall: lowest -0.026, thing lowest 4.09
+phone: 4.4 s, legs too short 0.000, seam 3.5 (inside 39.8) degrees, quickest armL 478 degrees a second at 0.32
+   arm L: forearm turned 83 at 0.65, wrist bent 35 at 0.14, sideways 23 at 0.33
+   arm R: forearm turned 17 at 0.19, wrist bent 31 at 0.19, sideways 17 at 0.86
+   woman: lowest -0.011, thing lowest 4.96
+   man: lowest -0.015, thing lowest 5.53
+   kid: lowest -0.014, arm 0.03 in the body (0.50 R y4.4 z0.2), thing lowest 4.14
+   heavy: lowest -0.027, thing lowest 5.53
+   old: lowest -0.030, thing lowest 4.82
+   tall: lowest -0.020, thing lowest 5.53
+drink: 3.8 s, legs too short 0.000, seam 3.4 (inside 17.7) degrees, quickest armR 265 degrees a second at 0.42
+   arm L: forearm turned 25 at 0.16, wrist bent 22 at 0.54, sideways 21 at 0.86
+   arm R: forearm turned 138 at 0.40, wrist bent 43 at 0.40, sideways 53 at 0.16
+   woman: lowest -0.010, arm 0.08 in the body (0.50 L y3.3 z0.1), thing lowest 3.71
+   man: lowest -0.014, thing lowest 4.06
+   kid: lowest -0.013, arm 0.04 in the body (0.56 L y2.6 z0.1), thing 0.11 in the body (0.19 y4.1 z0.3), thing lowest 3.04
+   heavy: lowest -0.025, arm 0.04 in the body (0.56 L y3.6 z0.2), thing lowest 4.06
+   old: lowest -0.031, arm 0.14 in the body (0.56 L y3.3 z-0.0), thing lowest 3.56
+   tall: lowest -0.019, thing lowest 4.06
+eat: 3.2 s, legs too short 0.000, seam 6.4 (inside 13.2) degrees, quickest foreL 212 degrees a second at 0.21
+   arm L: forearm turned 123 at 0.81, wrist bent 27 at 0.81, sideways 39 at 0.78
+   arm R: forearm turned 46 at 0.22, wrist bent 18 at 0.66, sideways 21 at 0.07
+   woman: lowest -0.011, thing lowest 3.57
+   man: lowest -0.014, thing lowest 3.93
+   kid: lowest -0.015, thing lowest 2.86
+   heavy: lowest -0.026, thing lowest 3.93
+   old: lowest -0.031, thing lowest 3.41
+   tall: lowest -0.018, thing lowest 3.93
+check done 60.0
+sweep: 1.7 s, legs too short 0.000, seam 3.3 (inside 11.9) degrees, quickest foreR 321 degrees a second at 0.94
+   arm L: forearm turned 50 at 0.95, wrist bent 46 at 0.99, sideways 23 at 0.05
+   arm R: forearm turned 100 at 0.44, wrist bent 60 at 0.35, sideways 29 at 0.33, TOO SHORT by 0.02 at 0.21
+   man: lowest -0.021, thing lowest -0.00, second hand 0.11 beside the shaft, long 0.01 (0.08), wild 0.03 (0.67), braided 0.01 (0.75)
+   kid: lowest -0.015, thing lowest -0.00, second hand 0.16 beside the shaft, long 0.01 (0.08), wild 0.01 (0.08), braided 0.01 (0.58)
+eat: 3.2 s, legs too short 0.000, seam 6.4 (inside 13.2) degrees, quickest foreL 212 degrees a second at 0.21
+   arm L: forearm turned 123 at 0.81, wrist bent 27 at 0.81, sideways 39 at 0.78
+   arm R: forearm turned 46 at 0.22, wrist bent 18 at 0.66, sideways 21 at 0.07
+   man: lowest -0.014, thing lowest 3.93, long 0.02 (0.75), wild 0.02 (0.75), braided 0.01 (0.58)
+   kid: lowest -0.015, thing lowest 2.86, long 0.01 (0.92), wild 0.01 (0.92), braided 0.01 (0.50)
+harvest: 2.6 s, legs too short 0.000, seam 18.7 (inside 69.5) degrees, quickest fingL 1043 degrees a second at 0.08
+   arm L: forearm turned 77 at 0.38, wrist bent 42 at 0.38, sideways 33 at 0.38, TOO SHORT by 0.08 at 0.36
+   arm R: forearm turned 84 at 0.39, wrist bent 48 at 0.38, sideways 31 at 0.39, TOO SHORT by 0.18 at 0.36
+   man: lowest -0.039, arm 0.10 in the body (0.08 L y1.7 z0.8), long 0.06 (0.75), wild 0.04 (0.42), braided 0.01 (0.33)
+   kid: lowest -0.020, arm 0.07 in the body (0.25 L y1.4 z0.4), long 0.01 (0.25), wild 0.01 (0.25), braided 0.10 (0.83), scarf 0.01 (0.50)
+read: 6.0 s, legs too short 0.000, seam 3.1 (inside 16.5) degrees, quickest shinR 157 degrees a second at 0.67
+   arm L: forearm turned 90 at 0.49, wrist bent 29 at 0.36, sideways 11 at 0.56
+   arm R: forearm turned 92 at 0.50, wrist bent 22 at 0.92, sideways 12 at 0.56
+   man: lowest -0.014, thing lowest 4.14, long 0.01 (0.58), wild 0.01 (0.58), braided 0.01 (0.75)
+   kid: lowest -0.016, arm 0.05 in the body (0.00 R y3.1 z0.3), thing lowest 3.04, long 0.01 (0.58), wild 0.01 (0.58), braided 0.01 (0.50)
+write: 3.6 s, legs too short 0.000, seam 8.2 (inside 11.4) degrees, quickest handR 194 degrees a second at 0.10
+   arm L: forearm turned 84 at 0.74, wrist bent 6 at 0.69, sideways 19 at 0.79
+   arm R: forearm turned 98 at 0.23, wrist bent 43 at 0.23, sideways 17 at 0.20
+   man: lowest -0.017, thing lowest 4.09, long 0.01 (0.58), wild 0.01 (0.58), braided 0.01 (0.92)
+   kid: lowest -0.013, thing lowest 3.02, long 0.01 (0.58), wild 0.01 (0.58), braided 0.01 (0.42)
+pet: 3.0 s, legs too short 0.000, seam 6.2 (inside 27.7) degrees, quickest thumbR 471 degrees a second at 0.57
+   arm L: forearm turned 65 at 0.03, wrist bent 23 at 0.89, sideways 38 at 0.02
+   arm R: forearm turned 78 at 0.44, wrist bent 45 at 0.64, sideways 26 at 0.46
+   man: lowest -0.042, long 0.01 (0.00), wild 0.04 (0.75), braided 0.01 (0.00)
+   kid: lowest -0.009, long 0.01 (0.00), wild 0.01 (0.00), braided 0.01 (0.33)
+pick_up: 1.6 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest thumbR 1175 degrees a second at 0.37
+   arm L: forearm turned 32 at 0.25, wrist bent 25 at 0.23, sideways 12 at 0.41
+   arm R: forearm turned 33 at 0.79, wrist bent 30 at 0.73, sideways 24 at 0.49, TOO SHORT by 0.19 at 0.31
+   man: lowest -0.027, arm 0.21 in the body (0.27 R y1.0 z0.4), long 0.01 (0.00), wild 0.02 (0.09), braided 0.01 (0.36)
+   kid: lowest -0.018, arm 0.18 in the body (0.27 R y0.7 z0.2), long 0.01 (0.91), wild 0.01 (0.91), braided 0.00 (0.36)
+feed: 2.6 s, legs too short 0.000, seam 7.8 (inside 50.3) degrees, quickest thumbL 856 degrees a second at 0.79
+   arm L: forearm turned 109 at 1.00, wrist bent 50 at 0.23, sideways 29 at 0.74
+   arm R: forearm turned 100 at 0.78, wrist bent 35 at 0.77, sideways 37 at 0.08
+   man: lowest -0.013, thing lowest 1.87, long 0.01 (0.17), wild 0.01 (0.17), braided 0.01 (0.83)
+   kid: lowest -0.026, thing 0.10 in the body (0.17 y1.5 z0.3), thing lowest 1.06, long 0.01 (0.17), wild 0.01 (0.17), braided 0.01 (0.33), scarf 0.01 (0.75)
+fish: 4.8 s, legs too short 0.000, seam 3.3 (inside 39.3) degrees, quickest indtL 452 degrees a second at 0.04
+   arm L: forearm turned 70 at 0.24, wrist bent 50 at 0.24, sideways 19 at 0.73, TOO SHORT by 0.01 at 0.55
+   arm R: forearm turned 94 at 0.18, wrist bent 53 at 0.18, sideways 25 at 0.18
+   man: lowest -0.027, thing lowest 3.14, second hand 0.08 beside the shaft, long 0.01 (0.17), wild 0.02 (0.42), braided 0.02 (0.67)
+   kid: lowest -0.014, thing 0.03 in the body (0.17 y4.1 z0.8), thing lowest 2.19, second hand 0.18 beside the shaft, long 0.01 (0.17), wild 0.01 (0.17), braided 0.01 (0.50), scarf 0.02 (0.08)
+drink: 3.8 s, legs too short 0.000, seam 3.4 (inside 17.7) degrees, quickest armR 265 degrees a second at 0.42
+   arm L: forearm turned 25 at 0.16, wrist bent 22 at 0.54, sideways 21 at 0.86
+   arm R: forearm turned 138 at 0.40, wrist bent 43 at 0.40, sideways 53 at 0.16
+   man: lowest -0.014, thing lowest 4.06, long 0.01 (0.67), wild 0.02 (0.67), braided 0.02 (0.00)
+   kid: lowest -0.013, arm 0.04 in the body (0.50 L y2.6 z0.1), thing 0.10 in the body (0.17 y4.1 z0.3), thing lowest 3.04, long 0.01 (0.50), wild 0.01 (0.50), braided 0.01 (0.25)
+check done 73.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
