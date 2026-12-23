@@ -1,0 +1,16 @@
+{
+ "id": "1798039330",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-g3",
+  "jacket:blazer",
+  "near=body",
+  "px=.55",
+  "q=0",
+  "who=heavy,child",
+  "pose=walk@0.35,sit",
+  "turn=35,155",
+  "spp=8"
+ ]
+}
