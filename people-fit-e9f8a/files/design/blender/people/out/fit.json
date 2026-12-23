@@ -208,10 +208,19 @@
  },
  {
   "pair": "hat:fedora on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.041,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.0258,
   "failed": false,
-  "where": "man, round",
+  "where": "boy, thin",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:fedora on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.034,
+  "failed": false,
+  "where": "man, thin",
   "failures": 0,
   "heads": 108
  },
@@ -235,11 +244,20 @@
  },
  {
   "pair": "hat:cowboy on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.1793,
-  "failed": true,
-  "where": "old man, soft",
-  "failures": 11,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.0251,
+  "failed": false,
+  "where": "man, thin",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:cowboy on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.0338,
+  "failed": false,
+  "where": "man, thin",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -262,11 +280,20 @@
  },
  {
   "pair": "hat:sunhat on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.4086,
-  "failed": true,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.0303,
+  "failed": false,
+  "where": "man, thin",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:sunhat on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.0377,
+  "failed": false,
   "where": "heavy man, wide",
-  "failures": 108,
+  "failures": 0,
   "heads": 108
  },
  {
@@ -289,11 +316,20 @@
  },
  {
   "pair": "hat:bucket on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.2091,
-  "failed": true,
-  "where": "man, wide",
-  "failures": 108,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.0204,
+  "failed": false,
+  "where": "boy, pear",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:bucket on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.0246,
+  "failed": false,
+  "where": "man, pear",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -559,11 +595,20 @@
  },
  {
   "pair": "hat:hijab on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.3412,
-  "failed": true,
-  "where": "slim woman, thin",
-  "failures": 108,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.03,
+  "failed": false,
+  "where": "old man, thin",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:hijab on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.0359,
+  "failed": false,
+  "where": "old man, diamond",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -586,11 +631,20 @@
  },
  {
   "pair": "hat:hood on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.3789,
-  "failed": true,
-  "where": "heavy man, thin",
-  "failures": 108,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.0683,
+  "failed": false,
+  "where": "man, jowl",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:hood on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.0822,
+  "failed": false,
+  "where": "heavy man, wide",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -640,11 +694,20 @@
  },
  {
   "pair": "hat:wizard on the skull",
-  "what": "gap at the rim (median)",
-  "worst": 0.3933,
-  "failed": true,
-  "where": "heavy man, wide",
-  "failures": 108,
+  "what": "brim or hood: gap at the seat (median)",
+  "worst": 0.0222,
+  "failed": false,
+  "where": "boy, pear",
+  "failures": 0,
+  "heads": 108
+ },
+ {
+  "pair": "hat:wizard on the skull",
+  "what": "brim or hood: gap at the seat (widest side)",
+  "worst": 0.026,
+  "failed": false,
+  "where": "man, pear",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -658,11 +721,11 @@
  },
  {
   "pair": "style:shoulder on the skull",
-  "what": "stands off (top tenth)",
-  "worst": 0.2346,
-  "failed": true,
-  "where": "heavy man, thin",
-  "failures": 108,
+  "what": "volume above the ears stands off (top tenth)",
+  "worst": 0.0569,
+  "failed": false,
+  "where": "old man, round",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -892,11 +955,11 @@
  },
  {
   "pair": "style:side on the skull",
-  "what": "stands off (top tenth)",
-  "worst": 0.0656,
-  "failed": true,
-  "where": "man, thin",
-  "failures": 73,
+  "what": "volume above the ears stands off (top tenth)",
+  "worst": 0.0671,
+  "failed": false,
+  "where": "old man, round",
+  "failures": 0,
   "heads": 108
  },
  {

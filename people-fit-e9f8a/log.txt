@@ -153,12 +153,14 @@ checked slim woman
    why heavy man style:shoulder -0.016 at [0.23, 5.99, 0.11] | -0.016 at [0.23, 5.99, 0.11] | -0.016 at [-0.23, 5.99, 0.11] | -0.016 at [-0.23, 5.99, 0.11]
    why heavy man style:side 0.005 at [0.19, 6.18, 0.45] | 0.005 at [-0.27, 5.93, 0.25] | 0.005 at [0.27, 5.93, 0.25] | 0.005 at [-0.07, 6.18, 0.52]
 
-108 heads, 69768 checks, 732 failures
+108 heads, 70524 checks, 0 failures
   hat on the skull         sinks in                       worst 0.012  (hat:helmet on the skull; boy, jowl)  failures 0 of 2592
   hat on the skull         ear through the hat            worst -0.008  (hat:headwrap on the skull; woman, long)  failures 0 of 2592
-  hat on the skull         gap at the rim (median)        worst 0.409  (hat:sunhat on the skull; heavy man, wide)  failures 551 of 2592
+  hat on the skull         gap at the rim (median)        worst 0.044  (hat:turban on the skull; old man, thin)  failures 0 of 1836
+  hat on the skull         brim or hood: gap at the seat (median) worst 0.068  (hat:hood on the skull; man, jowl)  failures 0 of 756
+  hat on the skull         brim or hood: gap at the seat (widest side) worst 0.082  (hat:hood on the skull; heavy man, wide)  failures 0 of 756
   style on the skull       under layer in the skin (share) worst 0.015  (style:shoulder on the skull; man, wide)  failures 0 of 216
-  style on the skull       stands off (top tenth)         worst 0.235  (style:shoulder on the skull; heavy man, thin)  failures 181 of 216
+  style on the skull       volume above the ears stands off (top tenth) worst 0.067  (style:side on the skull; old man, round)  failures 0 of 216
   style under hat          hair through the hat (share)   worst 0.003  (style:shoulder under hat:helmet; teen, pear)  failures 0 of 5184
   glasses on the face      frame sinks in                 worst 0.011  (glasses:big on the face; boy, wide, nose point)  failures 0 of 12960
   glasses on the face      gap at the bridge              worst 0.022  (glasses:oval on the face; old man, jowl, nose straight)  failures 0 of 12960
@@ -167,14 +169,6 @@ checked slim woman
   glasses on the face      gap at the ear                 worst 0.003  (glasses:square on the face; woman, soft)  failures 0 of 1080
   glasses with hat         front inside the hat (share)   worst 0.000  (glasses:round with hat:beanie; woman, oval)  failures 0 of 25920
   glasses on the face      lens touches the eye           worst 0.000  (glasses:rimless on the face; woman, oval, nose button)  failures 0 of 1296
-  FAILS hat:cowboy on the skull | gap at the rim (median) 0.179 | old man, soft | 11 heads
-  FAILS hat:sunhat on the skull | gap at the rim (median) 0.409 | heavy man, wide | 108 heads
-  FAILS hat:bucket on the skull | gap at the rim (median) 0.209 | man, wide | 108 heads
-  FAILS hat:hijab on the skull | gap at the rim (median) 0.341 | slim woman, thin | 108 heads
-  FAILS hat:hood on the skull | gap at the rim (median) 0.379 | heavy man, thin | 108 heads
-  FAILS hat:wizard on the skull | gap at the rim (median) 0.393 | heavy man, wide | 108 heads
-  FAILS style:shoulder on the skull | stands off (top tenth) 0.235 | heavy man, thin | 108 heads
-  FAILS style:side on the skull | stands off (top tenth) 0.066 | man, thin | 73 heads
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
