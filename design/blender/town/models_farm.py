@@ -702,7 +702,7 @@ def logs(k, x0, x1, y0, y1, holes=(), color="#8D6A4A", r=.037, over=.062, seed=1
 def birdhouse(k, x, y, z, ry=0, s=1, wall="#9A7A58", roof="#7A4B3D", rx=0):
     """A nest box with a round hole and a perch."""
     if k.far:
-        if y > .7: k.box(.10 * s, .13 * s, .09 * s, wall, x, y, z, b=0, surf="timber", ry=ry, hide="-y", keep=True)      # only those on the pole
+        if y > .5: k.box(.10 * s, .13 * s, .09 * s, wall, x, y, z, b=0, surf="timber", ry=ry, hide="-y", keep=True)      # only those on the pole
         return
     with k.at(x, y, z, ry=ry, s=s, rx=rx):
         w, h, d = .085, .100, .080; pts = [(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + .036), (-w / 2, h)]; k.poly([(a, b, d / 2) for a, b in pts], [(b / .8, a / .8) for a, b in pts], wall, "timber", (0, 0, 1)); k.poly([(a, b, -d / 2) for a, b in pts], [(b / .8, a / .8) for a, b in pts], wall, "timber", (0, 0, -1)); [k.poly([(g * w / 2, 0, d / 2), (g * w / 2, 0, -d / 2), (g * w / 2, h, -d / 2), (g * w / 2, h, d / 2)], [(0, 0), (.1, 0), (.1, .1), (0, .1)], wall, "timber", (g, 0, 0)) for g in (-1, 1)]
