@@ -1,7 +1,11 @@
 {
  "name": "work-f1",
- "id": "1798035569",
- "exit": 1,
- "seconds": 8,
- "files": []
+ "id": "1798036079",
+ "exit": 0,
+ "seconds": 116,
+ "files": [
+  "design/blender/people/out/work-f1b.jpg",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/work-f1a.jpg"
+ ]
 }

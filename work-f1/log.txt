@@ -1,10 +1,812 @@
-Traceback (most recent call last):
-  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clips_work.py", line 517, in <module>
-    import clips_work as me, time; t_ = time.time(); orders = [x.split() for x in " ".join(sys.argv[sys.argv.index("--") + 1:]).split(" / ")]; every = [dict(x.split("=", 1) for x in a[2:]) for a in orders]; P_ = me.People(int(every[0].get("q", 1)), sorted({x for o in every for x in o.get("beard", "").split(",") if x})); print("people ready", round(time.time() - t_, 1), flush=True)
-                                                                                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: dictionary update sequence element #3 has length 1; 2 is required
-
-Error: script failed, file: 'design/blender/people/clips_work.py', exiting.
+people ready 16.7
+pick_up: 1.6 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreL 908 degrees a second at 0.19
+   arm L: forearm turned 61 at 0.25, wrist bent 53 at 0.39, sideways 54 at 0.39
+      0.01 weight 0.0: turned 7 bent -53 sideways 20 short 0.68 roll 0 elbow [1.  0.  0.1]
+      0.05 weight 0.1: turned 7 bent -53 sideways 20 short 0.68 roll 0 elbow [1.  0.  0.1]
+      0.09 weight 0.2: turned 9 bent -54 sideways 21 short 0.64 roll 0 elbow [1.  0.  0.1]
+      0.14 weight 0.4: turned 12 bent -56 sideways 23 short 0.43 roll 0 elbow [1. 0. 0.]
+      0.18 weight 0.6: turned 28 bent -50 sideways 27 short 0.00 roll 0 elbow [ 1.  -0.1 -0.2]
+      0.22 weight 0.8: turned 55 bent -29 sideways 11 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.5]
+      0.26 weight 0.9: turned 61 bent -19 sideways 2 short 0.00 roll 0 elbow [ 0.6 -0.4 -0.7]
+      0.30 weight 1.0: turned 53 bent -20 sideways 17 short 0.00 roll 0 elbow [ 0.4 -0.2 -0.9]
+      0.34 weight 1.0: turned 47 bent -37 sideways 45 short 0.00 roll 0 elbow [ 0.1  0.1 -1. ]
+      0.39 weight 0.8: turned 49 bent -53 sideways 54 short 0.00 roll 0 elbow [ 0.1  0.3 -0.9]
+      0.43 weight 0.7: turned 59 bent -47 sideways 49 short 0.00 roll 0 elbow [ 0.3  0.2 -0.9]
+      0.47 weight 0.4: turned 66 bent -36 sideways 20 short 0.00 roll 0 elbow [ 0.6 -0.1 -0.8]
+      0.51 weight 0.2: turned 63 bent -35 sideways 15 short 0.00 roll 0 elbow [ 0.7 -0.3 -0.6]
+      0.55 weight 0.1: turned 54 bent -41 sideways 21 short 0.00 roll 0 elbow [ 0.9 -0.3 -0.4]
+      0.59 weight 0.0: turned 30 bent -56 sideways 30 short 0.00 roll 0 elbow [ 1.  -0.1 -0.2]
+   arm R: forearm turned 33 at 0.79, wrist bent 30 at 0.73, sideways 24 at 0.49, TOO SHORT by 0.19 at 0.31
+      0.01 weight 0.0: turned -11 bent -13 sideways 13 short 1.15 roll 0 elbow [ 0.9 -0.1 -0.4]
+      0.08 weight 0.1: turned -10 bent -14 sideways 14 short 1.13 roll 0 elbow [ 0.9 -0.1 -0.4]
+      0.16 weight 0.3: turned -5 bent -15 sideways 16 short 0.72 roll 0 elbow [ 0.9 -0.2 -0.4]
+      0.23 weight 0.5: turned 8 bent -13 sideways -14 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+      0.30 weight 0.9: turned 14 bent -13 sideways 14 short 0.15 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.38 weight 1.0: turned 18 bent -13 sideways 14 short 0.18 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.45 weight 1.0: turned 16 bent -15 sideways 17 short 0.12 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.52 weight 1.0: turned 10 bent -20 sideways 16 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.3]
+      0.59 weight 1.0: turned 2 bent -23 sideways 16 short 0.00 roll 0 elbow [ 0.7 -0.5 -0.5]
+      0.67 weight 1.0: turned -16 bent -27 sideways 19 short 0.00 roll 0 elbow [ 0.6 -0.4 -0.7]
+      0.74 weight 1.0: turned -32 bent -30 sideways 16 short 0.00 roll 0 elbow [ 0.6 -0.3 -0.7]
+      0.81 weight 0.8: turned -33 bent -29 sideways 16 short 0.00 roll 0 elbow [ 0.6 -0.3 -0.7]
+      0.89 weight 0.4: turned -31 bent -29 sideways 16 short 0.00 roll 0 elbow [ 0.6 -0.3 -0.7]
+   woman: lowest -0.025, arm 0.23 in the body (0.18 L y2.0 z0.6)
+   kid: lowest -0.018, arm 0.20 in the body (0.18 L y1.7 z0.4)
+   heavy: lowest -0.067, arm 0.27 in the body (0.18 L y2.3 z0.5)
+   old: lowest -0.094, arm 0.26 in the body (0.00 R y2.6 z0.1)
+   tall: lowest -0.062, arm 0.25 in the body (0.18 L y2.2 z0.5)
+carry: 1.18 s, legs too short 0.000, seam 5.7 (inside 16.7) degrees, quickest shinR 401 degrees a second at 0.42
+   arm L: free
+   arm R: free
+   woman: lowest -0.013, arm 0.05 in the body (0.67 L y3.6 z0.2)
+   kid: lowest -0.018
+   heavy: lowest -0.061
+   old: lowest -0.045, arm 0.05 in the body (0.08 R y3.5 z0.2)
+   tall: lowest -0.054
+give: 1.8 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreL 315 degrees a second at 0.75
+   arm L: forearm turned 99 at 0.27, wrist bent 35 at 0.25, sideways 19 at 0.17
+      0.01 weight 0.0: turned -91 bent -33 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.07 weight 0.3: turned -92 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.14 weight 0.7: turned -92 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.20 weight 1.0: turned -94 bent -32 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.27 weight 1.0: turned -99 bent -35 sideways 14 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.6]
+      0.33 weight 1.0: turned -96 bent -30 sideways 5 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.40 weight 1.0: turned -91 bent -24 sideways -5 short 0.00 roll 0 elbow [ 0.4 -0.9 -0.3]
+      0.46 weight 1.0: turned -85 bent -22 sideways -9 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.53 weight 1.0: turned -83 bent -22 sideways -11 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.59 weight 1.0: turned -83 bent -22 sideways -11 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.66 weight 0.8: turned -82 bent -20 sideways -8 short 0.00 roll 0 elbow [ 0.2 -1.  -0.2]
+      0.72 weight 0.6: turned -77 bent -13 sideways -1 short 0.00 roll 0 elbow [ 0.1 -0.9 -0.3]
+      0.79 weight 0.2: turned -78 bent -12 sideways 7 short 0.00 roll 0 elbow [ 0.  -0.9 -0.4]
+   arm R: forearm turned 96 at 0.24, wrist bent 31 at 0.17, sideways 19 at 0.17
+      0.01 weight 0.0: turned -95 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.8]
+      0.07 weight 0.3: turned -95 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.14 weight 0.7: turned -95 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.20 weight 1.0: turned -96 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.8]
+      0.27 weight 1.0: turned -96 bent -29 sideways 17 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.33 weight 1.0: turned -93 bent -25 sideways 7 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.40 weight 1.0: turned -89 bent -22 sideways -4 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.46 weight 1.0: turned -87 bent -22 sideways -11 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.53 weight 1.0: turned -86 bent -22 sideways -12 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.59 weight 1.0: turned -86 bent -22 sideways -12 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.66 weight 0.8: turned -83 bent -18 sideways -9 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.2]
+      0.72 weight 0.6: turned -79 bent -11 sideways -2 short 0.00 roll 0 elbow [ 0.1 -0.9 -0.3]
+      0.79 weight 0.2: turned -75 bent -6 sideways 6 short 0.00 roll 0 elbow [-0.1 -0.9 -0.4]
+   woman: lowest -0.013, arm 0.25 in the body (0.82 R y2.6 z0.3)
+   kid: lowest -0.021, arm 0.20 in the body (0.82 R y2.0 z0.2)
+   heavy: lowest -0.034, arm 0.21 in the body (0.82 R y2.7 z0.4)
+   old: lowest -0.038, arm 0.26 in the body (0.82 R y2.6 z0.2)
+   tall: lowest -0.026, arm 0.18 in the body (0.82 R y2.7 z0.4)
+take: 1.8 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreR 369 degrees a second at 0.89
+   arm L: forearm turned 92 at 0.64, wrist bent 32 at 0.60, sideways 15 at 0.83
+      0.01 weight 0.0: turned -65 bent 10 sideways 23 short 0.00 roll 0 elbow [-0.3 -0.8 -0.6]
+      0.08 weight 0.2: turned -64 bent 11 sideways 25 short 0.00 roll 0 elbow [-0.3 -0.8 -0.6]
+      0.16 weight 0.5: turned -72 bent 5 sideways 16 short 0.00 roll 0 elbow [-0.2 -0.8 -0.5]
+      0.23 weight 0.8: turned -88 bent -11 sideways 6 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.5]
+      0.31 weight 1.0: turned -88 bent -12 sideways 1 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.5]
+      0.38 weight 1.0: turned -86 bent -23 sideways -6 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.45 weight 1.0: turned -86 bent -31 sideways -7 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.3]
+      0.53 weight 1.0: turned -85 bent -30 sideways 9 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.60 weight 1.0: turned -91 bent -32 sideways 15 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.68 weight 1.0: turned -91 bent -32 sideways 14 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.75 weight 0.9: turned -89 bent -32 sideways 14 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.82 weight 0.8: turned -88 bent -32 sideways 15 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.90 weight 0.3: turned -87 bent -33 sideways 15 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+   arm R: forearm turned 95 at 0.65, wrist bent 32 at 0.66, sideways 17 at 0.83
+      0.01 weight 0.0: turned -62 bent 17 sideways 21 short 0.00 roll 0 elbow [-0.4 -0.7 -0.5]
+      0.08 weight 0.2: turned -61 bent 17 sideways 24 short 0.00 roll 0 elbow [-0.4 -0.7 -0.5]
+      0.16 weight 0.5: turned -70 bent 11 sideways 16 short 0.00 roll 0 elbow [-0.3 -0.8 -0.5]
+      0.23 weight 0.8: turned -91 bent -8 sideways 7 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.5]
+      0.31 weight 1.0: turned -90 bent -9 sideways 2 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.5]
+      0.38 weight 1.0: turned -86 bent -18 sideways -5 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.45 weight 1.0: turned -83 bent -22 sideways -6 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.53 weight 1.0: turned -87 bent -27 sideways 8 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.60 weight 1.0: turned -93 bent -31 sideways 14 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.68 weight 1.0: turned -94 bent -31 sideways 14 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.75 weight 0.9: turned -89 bent -27 sideways 16 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.82 weight 0.8: turned -87 bent -25 sideways 17 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.90 weight 0.3: turned -87 bent -25 sideways 17 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+   woman: lowest -0.012, arm 0.19 in the body (0.00 L y2.6 z0.1)
+   kid: lowest -0.017, arm 0.15 in the body (0.00 L y2.0 z0.1)
+   heavy: lowest -0.030, arm 0.14 in the body (0.00 R y2.7 z0.4)
+   old: lowest -0.032, arm 0.26 in the body (0.00 R y2.6 z0.1)
+   tall: lowest -0.024, arm 0.10 in the body (0.00 R y2.7 z0.4)
+serve: 2.2 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreR 666 degrees a second at 0.02
+   arm L: forearm turned 89 at 0.21, wrist bent 45 at 0.07, sideways 8 at 0.07
+      0.01 weight 0.0: turned -85 bent -49 sideways -10 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.06 weight 0.7: turned -85 bent -46 sideways -8 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.11 weight 1.0: turned -86 bent -44 sideways -6 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.17 weight 1.0: turned -88 bent -40 sideways -2 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.6]
+      0.22 weight 0.9: turned -89 bent -33 sideways 4 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.27 weight 0.8: turned -88 bent -27 sideways 9 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.5]
+      0.33 weight 0.6: turned -86 bent -24 sideways 14 short 0.00 roll 0 elbow [ 0.3 -0.8 -0.5]
+      0.38 weight 0.5: turned -85 bent -24 sideways 20 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.43 weight 0.4: turned -85 bent -24 sideways 25 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.48 weight 0.2: turned -86 bent -23 sideways 25 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.54 weight 0.1: turned -88 bent -20 sideways 28 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.59 weight 0.0: turned -69 bent 15 sideways 36 short 0.00 roll 0 elbow [-0.3 -0.8 -0.5]
+      0.64 weight 0.0: turned -26 bent 57 sideways 30 short 0.02 roll 0 elbow [-0.9 -0.4 -0.3]
+   arm R: forearm turned 100 at 0.82, wrist bent 31 at 0.43, sideways 26 at 0.52
+      0.01 weight 0.0: turned -93 bent -11 sideways -5 short 0.00 roll 0 elbow [ 0.2 -0.6 -0.8]
+      0.08 weight 1.0: turned -87 bent -10 sideways -6 short 0.00 roll 0 elbow [ 0.3 -0.6 -0.7]
+      0.16 weight 1.0: turned -88 bent -15 sideways -2 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.23 weight 1.0: turned -90 bent -25 sideways 5 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.31 weight 1.0: turned -89 bent -30 sideways 11 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.4]
+      0.39 weight 1.0: turned -89 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.3]
+      0.46 weight 1.0: turned -87 bent -30 sideways 23 short 0.00 roll 0 elbow [ 0.4 -0.9 -0.3]
+      0.54 weight 1.0: turned -88 bent -20 sideways 26 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.61 weight 1.0: turned -95 bent -18 sideways 7 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.5]
+      0.69 weight 1.0: turned -99 bent -20 sideways -0 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.5]
+      0.77 weight 1.0: turned -98 bent -16 sideways 2 short 0.00 roll 0 elbow [ 0.1 -0.8 -0.6]
+      0.84 weight 0.7: turned -101 bent -16 sideways 4 short 0.00 roll 0 elbow [ 0.1 -0.8 -0.6]
+      0.92 weight 0.1: turned -104 bent -17 sideways 7 short 0.00 roll 0 elbow [ 0.1 -0.7 -0.7]
+   woman: lowest -0.018, arm 0.34 in the body (0.45 L y3.2 z0.2)
+   kid: lowest -0.027, arm 0.27 in the body (0.45 L y2.6 z0.1)
+   heavy: lowest -0.042, arm 0.33 in the body (0.45 L y3.5 z0.2)
+   old: lowest -0.036, arm 0.36 in the body (0.45 L y3.2 z0.2)
+   tall: lowest -0.034, arm 0.32 in the body (0.45 L y3.4 z0.2)
+pay: 2.3 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest handR 850 degrees a second at 0.37
+   arm L: forearm turned 98 at 0.34, wrist bent 6 at 0.34, sideways 29 at 0.34
+      0.01 weight 0.0: turned -91 bent 6 sideways 25 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.07 weight 0.1: turned -92 bent 2 sideways 25 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.14 weight 0.2: turned -96 bent -5 sideways 28 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.20 weight 0.4: turned -103 bent -13 sideways 33 short 0.00 roll 0 elbow [ 0.3 -0.4 -0.8]
+      0.27 weight 0.6: turned -100 bent -9 sideways 32 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.33 weight 0.8: turned -99 bent -7 sideways 29 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.40 weight 1.0: turned -98 bent -6 sideways 27 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+      0.46 weight 1.0: turned -96 bent -4 sideways 25 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+      0.53 weight 1.0: turned -91 bent -1 sideways 24 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+      0.59 weight 1.0: turned -87 bent 1 sideways 22 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+      0.66 weight 0.7: turned -84 bent 3 sideways 21 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+      0.72 weight 0.2: turned -82 bent 4 sideways 20 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.4]
+      0.79 weight 0.0: turned -84 bent 3 sideways 20 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+   arm R: forearm turned 78 at 0.13, wrist bent 48 at 0.33, sideways 45 at 0.42
+      0.01 weight 0.0: turned -97 bent -7 sideways 5 short 0.00 roll 0 elbow [ 0.2  0.5 -0.8]
+      0.08 weight 0.4: turned -89 bent 3 sideways 1 short 0.00 roll 0 elbow [ 0.1  0.5 -0.9]
+      0.15 weight 1.0: turned -74 bent 13 sideways -9 short 0.00 roll 0 elbow [-0.   0.4 -0.9]
+      0.22 weight 1.0: turned -66 bent 14 sideways -17 short 0.00 roll 0 elbow [-0.1  0.3 -1. ]
+      0.30 weight 1.0: turned -54 bent -26 sideways 21 short 0.00 roll 0 elbow [ 0.4  0.3 -0.9]
+      0.37 weight 1.0: turned 6 bent -19 sideways 16 short 0.00 roll 0 elbow [ 0.8 -0.1 -0.6]
+      0.44 weight 1.0: turned 35 bent -1 sideways -40 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.4]
+      0.51 weight 1.0: turned 37 bent 0 sideways -42 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.5]
+      0.59 weight 1.0: turned 48 bent -10 sideways -30 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.6]
+      0.66 weight 1.0: turned 44 bent -8 sideways -36 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.73 weight 1.0: turned 42 bent -13 sideways -35 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.80 weight 1.0: turned 44 bent -13 sideways -32 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.2]
+      0.88 weight 0.4: turned 46 bent -9 sideways -18 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.3]
+   woman: lowest -0.013, arm 0.24 in the body (0.73 L y2.6 z0.3)
+   kid: lowest -0.015, arm 0.19 in the body (0.73 L y2.1 z0.2)
+   heavy: lowest -0.035, arm 0.31 in the body (0.73 L y2.8 z0.4)
+   old: lowest -0.033, arm 0.27 in the body (0.73 L y2.9 z0.1)
+   tall: lowest -0.026, arm 0.28 in the body (0.73 L y2.8 z0.4)
+knock: 1.7 s, legs too short 0.000, seam 0.0 (inside 0.0) degrees, quickest foreR 463 degrees a second at 0.74
+   arm L: free
+   arm R: forearm turned 25 at 0.20, wrist bent 13 at 0.45, sideways 44 at 0.45
+      0.01 weight 0.0: turned 21 bent -10 sideways -25 short 0.00 roll 0 elbow [ 0.2 -1.   0.1]
+      0.08 weight 0.3: turned 23 bent -11 sideways -25 short 0.00 roll 0 elbow [ 0.2 -1.   0.1]
+      0.15 weight 0.8: turned 24 bent -10 sideways -28 short 0.00 roll 0 elbow [ 0.2 -1.   0.1]
+      0.22 weight 1.0: turned 24 bent -9 sideways -32 short 0.00 roll 0 elbow [ 0.2 -1.   0.1]
+      0.28 weight 1.0: turned 19 bent -8 sideways -24 short 0.00 roll 0 elbow [ 0.2 -1.   0.1]
+      0.35 weight 1.0: turned 19 bent -11 sideways -36 short 0.00 roll 0 elbow [ 0.3 -0.9  0.2]
+      0.42 weight 0.9: turned 16 bent -11 sideways -35 short 0.00 roll 0 elbow [ 0.3 -0.9  0.2]
+      0.49 weight 0.8: turned 13 bent -11 sideways -37 short 0.00 roll 0 elbow [ 0.4 -0.9  0.2]
+      0.56 weight 0.7: turned 13 bent -14 sideways -24 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.1]
+      0.63 weight 0.6: turned 18 bent -18 sideways -3 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.4]
+      0.70 weight 0.5: turned 13 bent -18 sideways -0 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.5]
+      0.76 weight 0.2: turned 11 bent -19 sideways 1 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.5]
+      0.83 weight 0.1: turned 13 bent -18 sideways -0 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.5]
+      0.90 weight 0.0: turned 24 bent -11 sideways -3 short 0.00 roll 0 elbow [ 0.2 -0.9 -0.3]
+   woman: lowest -0.010, arm 0.24 in the body (0.27 L y2.6 z0.1)
+   kid: lowest -0.013, arm 0.19 in the body (0.91 L y2.0 z0.1)
+   heavy: lowest -0.025, arm 0.22 in the body (0.27 L y2.7 z0.1)
+   old: lowest -0.030, arm 0.26 in the body (0.00 R y2.6 z0.1)
+   tall: lowest -0.019, arm 0.18 in the body (0.27 L y2.7 z0.1)
+push: 1.24 s, legs too short 0.000, seam 6.8 (inside 17.3) degrees, quickest shinR 415 degrees a second at 0.20
+   arm L: forearm turned 66 at 0.19, wrist bent 39 at 0.36, sideways 14 at 0.57
+      0.00 weight 1.0: turned 64 bent -35 sideways -11 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.08 weight 1.0: turned 65 bent -36 sideways -13 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.16 weight 1.0: turned 66 bent -38 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.24 weight 1.0: turned 66 bent -39 sideways -10 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.32 weight 1.0: turned 66 bent -39 sideways -9 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.41 weight 1.0: turned 66 bent -39 sideways -10 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.49 weight 1.0: turned 65 bent -39 sideways -13 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.57 weight 1.0: turned 64 bent -37 sideways -14 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.65 weight 1.0: turned 62 bent -36 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.73 weight 1.0: turned 61 bent -35 sideways -9 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.4]
+      0.81 weight 1.0: turned 61 bent -35 sideways -7 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.4]
+      0.89 weight 1.0: turned 61 bent -35 sideways -7 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.97 weight 1.0: turned 63 bent -35 sideways -10 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+   arm R: forearm turned 66 at 0.69, wrist bent 39 at 0.86, sideways 14 at 0.07
+      0.00 weight 1.0: turned 65 bent -38 sideways -13 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.08 weight 1.0: turned 64 bent -37 sideways -14 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.16 weight 1.0: turned 62 bent -36 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.24 weight 1.0: turned 61 bent -35 sideways -8 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.4]
+      0.32 weight 1.0: turned 61 bent -35 sideways -7 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.4]
+      0.41 weight 1.0: turned 62 bent -35 sideways -8 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.49 weight 1.0: turned 63 bent -35 sideways -11 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.57 weight 1.0: turned 65 bent -36 sideways -13 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.65 weight 1.0: turned 66 bent -37 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.73 weight 1.0: turned 66 bent -38 sideways -10 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.81 weight 1.0: turned 66 bent -39 sideways -9 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.89 weight 1.0: turned 66 bent -39 sideways -10 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.97 weight 1.0: turned 65 bent -39 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+   woman: lowest -0.017
+   kid: lowest -0.012
+   heavy: lowest -0.072
+   old: lowest -0.026
+   tall: lowest -0.066
+harvest: 2.6 s, legs too short 0.000, seam 13.7 (inside 46.4) degrees, quickest fingL 927 degrees a second at 0.12
+   arm L: forearm turned 70 at 0.45, wrist bent 48 at 0.46, sideways 28 at 0.78, TOO SHORT by 0.02 at 0.05
+      0.00 weight 1.0: turned -10 bent -23 sideways 3 short 0.00 roll 0 elbow [ 0.8 -0.5 -0. ]
+      0.08 weight 1.0: turned -32 bent -15 sideways 10 short 0.00 roll 0 elbow [ 0.9 -0.5  0.1]
+      0.17 weight 1.0: turned -33 bent -13 sideways -1 short 0.00 roll 0 elbow [ 0.9 -0.5  0.1]
+      0.25 weight 1.0: turned -27 bent -12 sideways -3 short 0.00 roll 0 elbow [ 0.8 -0.6  0.1]
+      0.33 weight 1.0: turned -42 bent -24 sideways 12 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.2]
+      0.42 weight 1.0: turned -64 bent -45 sideways 24 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+      0.50 weight 1.0: turned -62 bent -45 sideways 26 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      0.58 weight 1.0: turned -34 bent -8 sideways 19 short 0.00 roll 0 elbow [ 0.8 -0.5 -0.2]
+      0.67 weight 1.0: turned 0 bent 9 sideways -14 short 0.00 roll 0 elbow [ 0.8 -0.5 -0. ]
+      0.75 weight 1.0: turned 18 bent -1 sideways -27 short 0.00 roll 0 elbow [ 0.8 -0.5  0.2]
+      0.83 weight 1.0: turned 30 bent -7 sideways -25 short 0.00 roll 0 elbow [ 0.7 -0.6  0.3]
+      0.92 weight 1.0: turned 13 bent -19 sideways -13 short 0.00 roll 0 elbow [ 0.8 -0.6  0.1]
+      1.00 weight 1.0: turned -10 bent -23 sideways 3 short 0.00 roll 0 elbow [ 0.8 -0.5 -0. ]
+   arm R: forearm turned 72 at 0.45, wrist bent 55 at 0.53, sideways 28 at 0.45, TOO SHORT by 0.13 at 0.08
+      0.00 weight 1.0: turned -4 bent -21 sideways 5 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.08 weight 1.0: turned -25 bent -13 sideways 13 short 0.13 roll 0 elbow [ 0.8 -0.6  0.1]
+      0.17 weight 1.0: turned -26 bent -13 sideways 12 short 0.09 roll 0 elbow [ 0.8 -0.6  0.1]
+      0.25 weight 1.0: turned -24 bent -13 sideways 15 short 0.05 roll 0 elbow [ 0.7 -0.7 -0. ]
+      0.33 weight 1.0: turned -51 bent -31 sideways 19 short 0.00 roll 0 elbow [ 0.8 -0.5 -0.2]
+      0.42 weight 1.0: turned -68 bent -51 sideways 26 short 0.00 roll 0 elbow [ 0.9 -0.3 -0.3]
+      0.50 weight 1.0: turned -66 bent -53 sideways 26 short 0.00 roll 0 elbow [ 0.9 -0.3 -0.4]
+      0.58 weight 1.0: turned -51 bent -43 sideways 23 short 0.00 roll 0 elbow [ 0.7 -0.4 -0.6]
+      0.67 weight 1.0: turned -42 bent -21 sideways -5 short 0.00 roll 0 elbow [ 0.5 -0.6 -0.6]
+      0.75 weight 1.0: turned -22 bent -28 sideways -16 short 0.00 roll 0 elbow [ 0.6 -0.6 -0.6]
+      0.83 weight 1.0: turned 0 bent -27 sideways -18 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.92 weight 1.0: turned -0 bent -23 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.2]
+      1.00 weight 1.0: turned -4 bent -21 sideways 5 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.1]
+   woman: lowest -0.022
+   kid: lowest -0.026
+   heavy: lowest -0.025
+   old: lowest -0.058
+   tall: lowest -0.018
+sow: 2.4 s, legs too short 0.000, seam 3.1 (inside 25.0) degrees, quickest tipL 500 degrees a second at 0.83
+   arm L: forearm turned 69 at 0.42, wrist bent 35 at 0.10, sideways 22 at 0.78
+      0.00 weight 1.0: turned -21 bent -14 sideways -15 short 0.00 roll 0 elbow [ 0.6 -0.5 -0.7]
+      0.08 weight 1.0: turned -14 bent -34 sideways 1 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.17 weight 1.0: turned -42 bent -30 sideways 2 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.25 weight 1.0: turned -66 bent -31 sideways -2 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.5]
+      0.33 weight 1.0: turned -63 bent -26 sideways -14 short 0.00 roll 0 elbow [-0.2 -0.9 -0.5]
+      0.42 weight 1.0: turned -68 bent -27 sideways -22 short 0.00 roll 0 elbow [-0.2 -0.8 -0.6]
+      0.50 weight 1.0: turned -57 bent -15 sideways -11 short 0.00 roll 0 elbow [-0.2 -0.7 -0.7]
+      0.58 weight 1.0: turned -42 bent -6 sideways 1 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      0.67 weight 1.0: turned -31 bent -6 sideways -2 short 0.00 roll 0 elbow [ 0.4 -0.4 -0.9]
+      0.75 weight 1.0: turned -20 bent -13 sideways -20 short 0.00 roll 0 elbow [ 0.6 -0.4 -0.7]
+      0.83 weight 1.0: turned -21 bent -14 sideways -16 short 0.00 roll 0 elbow [ 0.6 -0.5 -0.7]
+      0.92 weight 1.0: turned -22 bent -14 sideways -9 short 0.00 roll 0 elbow [ 0.6 -0.4 -0.7]
+      1.00 weight 1.0: turned -21 bent -14 sideways -15 short 0.00 roll 0 elbow [ 0.6 -0.5 -0.7]
+   arm R: forearm turned 116 at 0.80, wrist bent 46 at 0.96, sideways 42 at 0.67
+      0.00 weight 1.0: turned -116 bent 46 sideways -39 short 0.00 roll 0 elbow [0.6 0.5 0.6]
+      0.08 weight 1.0: turned -106 bent 33 sideways -41 short 0.00 roll 0 elbow [0.8 0.4 0.4]
+      0.17 weight 1.0: turned -77 bent 21 sideways -31 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.25 weight 1.0: turned -67 bent 22 sideways -26 short 0.00 roll 0 elbow [ 0.6  0.3 -0.8]
+      0.33 weight 1.0: turned -65 bent 22 sideways -27 short 0.00 roll 0 elbow [ 0.5  0.3 -0.8]
+      0.42 weight 1.0: turned -68 bent 21 sideways -28 short 0.00 roll 0 elbow [ 0.6  0.3 -0.7]
+      0.50 weight 1.0: turned -75 bent 21 sideways -32 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.58 weight 1.0: turned -89 bent 23 sideways -39 short 0.00 roll 0 elbow [ 1.   0.3 -0.1]
+      0.67 weight 1.0: turned -105 bent 30 sideways -42 short 0.00 roll 0 elbow [0.9 0.4 0.4]
+      0.75 weight 1.0: turned -113 bent 42 sideways -40 short 0.00 roll 0 elbow [0.7 0.4 0.6]
+      0.83 weight 1.0: turned -116 bent 46 sideways -38 short 0.00 roll 0 elbow [0.6 0.5 0.6]
+      0.92 weight 1.0: turned -116 bent 46 sideways -39 short 0.00 roll 0 elbow [0.6 0.5 0.6]
+      1.00 weight 1.0: turned -116 bent 46 sideways -39 short 0.00 roll 0 elbow [0.6 0.5 0.6]
+   woman: lowest -0.011, arm 0.10 in the body (0.83 L y3.4 z0.4), thing 0.22 in the body (0.17 y2.7 z0.3), thing lowest 2.12
+   kid: lowest -0.013, arm 0.08 in the body (0.83 L y2.8 z0.3), thing 0.20 in the body (0.42 y1.9 z0.2), thing lowest 1.41
+   heavy: lowest -0.042, arm 0.07 in the body (0.83 L y3.8 z0.4), thing 0.16 in the body (0.25 y3.0 z0.4), thing lowest 2.37
+   old: lowest -0.031, arm 0.15 in the body (0.92 L y3.2 z0.3), thing 0.26 in the body (0.17 y2.6 z0.2), thing lowest 2.01
+   tall: lowest -0.035, thing 0.12 in the body (0.17 y2.4 z0.5), thing lowest 2.37
+water: 3.2 s, legs too short 0.000, seam 4.1 (inside 9.3) degrees, quickest handR 140 degrees a second at 0.67
+   arm L: free
+   arm R: forearm turned 116 at 0.61, wrist bent 78 at 0.20, sideways 37 at 0.73
+      0.00 weight 1.0: turned -85 bent 58 sideways -22 short 0.00 roll 0 elbow [ 0.9 -0.  -0.3]
+      0.08 weight 1.0: turned -99 bent 77 sideways -7 short 0.00 roll 0 elbow [ 1.   0.1 -0.2]
+      0.17 weight 1.0: turned -101 bent 78 sideways -6 short 0.00 roll 0 elbow [ 1.   0.  -0.2]
+      0.25 weight 1.0: turned -104 bent 78 sideways -7 short 0.00 roll 0 elbow [ 1.   0.1 -0.2]
+      0.33 weight 1.0: turned -107 bent 77 sideways -8 short 0.00 roll 0 elbow [ 1.   0.1 -0.2]
+      0.42 weight 1.0: turned -110 bent 75 sideways -11 short 0.00 roll 0 elbow [ 1.   0.1 -0.2]
+      0.50 weight 1.0: turned -113 bent 75 sideways -14 short 0.00 roll 0 elbow [ 1.   0.  -0.2]
+      0.58 weight 1.0: turned -115 bent 75 sideways -17 short 0.00 roll 0 elbow [ 1.   0.  -0.2]
+      0.67 weight 1.0: turned -110 bent 60 sideways -28 short 0.00 roll 0 elbow [ 1.   0.  -0.2]
+      0.75 weight 1.0: turned -100 bent 36 sideways -36 short 0.00 roll 0 elbow [ 1.   0.  -0.1]
+      0.83 weight 1.0: turned -84 bent 31 sideways -30 short 0.00 roll 0 elbow [ 1.   0.  -0.3]
+      0.92 weight 1.0: turned -79 bent 38 sideways -26 short 0.00 roll 0 elbow [ 0.9 -0.  -0.3]
+      1.00 weight 1.0: turned -85 bent 58 sideways -22 short 0.00 roll 0 elbow [ 0.9 -0.  -0.3]
+   woman: lowest -0.010, thing 0.21 in the body (0.58 y2.8 z0.2), thing lowest 2.20
+   kid: lowest -0.013, thing 0.19 in the body (0.67 y2.0 z0.1), thing lowest 1.51
+   heavy: lowest -0.026, thing 0.08 in the body (0.58 y3.0 z0.4), thing lowest 2.46
+   old: lowest -0.030, thing 0.24 in the body (0.67 y2.5 z0.1), thing lowest 2.07
+   tall: lowest -0.019, thing 0.05 in the body (0.58 y3.0 z0.4), thing lowest 2.46
+feed: 2.6 s, legs too short 0.000, seam 5.1 (inside 25.7) degrees, quickest tipL 513 degrees a second at 0.75
+   arm L: forearm turned 99 at 0.44, wrist bent 35 at 0.99, sideways 29 at 0.29
+      0.00 weight 1.0: turned -95 bent -35 sideways -6 short 0.00 roll 0 elbow [ 0.3 -0.8 -0.4]
+      0.08 weight 1.0: turned -96 bent -33 sideways 4 short 0.00 roll 0 elbow [ 0.3 -0.8 -0.5]
+      0.17 weight 1.0: turned -86 bent -19 sideways -20 short 0.00 roll 0 elbow [ 0.1 -1.  -0.2]
+      0.25 weight 1.0: turned -95 bent -23 sideways -2 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.33 weight 1.0: turned -95 bent -10 sideways -13 short 0.00 roll 0 elbow [ 0.1 -0.9 -0.4]
+      0.42 weight 1.0: turned -96 bent -4 sideways -6 short 0.00 roll 0 elbow [ 0.1 -0.9 -0.4]
+      0.50 weight 1.0: turned -94 bent 24 sideways -26 short 0.00 roll 0 elbow [-0.2 -1.  -0.1]
+      0.58 weight 1.0: turned -91 bent 24 sideways -18 short 0.00 roll 0 elbow [-0.1 -1.  -0.2]
+      0.67 weight 1.0: turned -27 bent -1 sideways -20 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.5]
+      0.75 weight 1.0: turned 2 bent -10 sideways -25 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.5]
+      0.83 weight 1.0: turned -2 bent -8 sideways -17 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.5]
+      0.92 weight 1.0: turned -54 bent -20 sideways -1 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.4]
+      1.00 weight 1.0: turned -95 bent -35 sideways -6 short 0.00 roll 0 elbow [ 0.3 -0.8 -0.4]
+   arm R: forearm turned 109 at 0.85, wrist bent 33 at 0.76, sideways 45 at 0.60
+      0.00 weight 1.0: turned -100 bent 22 sideways -45 short 0.00 roll 0 elbow [ 0.9  0.4 -0. ]
+      0.08 weight 1.0: turned -94 bent 21 sideways -45 short 0.00 roll 0 elbow [ 0.9  0.3 -0.1]
+      0.17 weight 1.0: turned -94 bent 19 sideways -44 short 0.00 roll 0 elbow [ 0.9  0.3 -0.2]
+      0.25 weight 1.0: turned -88 bent 19 sideways -43 short 0.00 roll 0 elbow [ 0.9  0.2 -0.3]
+      0.33 weight 1.0: turned -88 bent 17 sideways -42 short 0.00 roll 0 elbow [ 0.9  0.2 -0.3]
+      0.42 weight 1.0: turned -88 bent 15 sideways -41 short 0.00 roll 0 elbow [ 0.9  0.3 -0.3]
+      0.50 weight 1.0: turned -88 bent 16 sideways -42 short 0.00 roll 0 elbow [ 0.9  0.3 -0.3]
+      0.58 weight 1.0: turned -96 bent 21 sideways -45 short 0.00 roll 0 elbow [ 0.9  0.3 -0.1]
+      0.67 weight 1.0: turned -107 bent 28 sideways -44 short 0.00 roll 0 elbow [0.9 0.5 0.2]
+      0.75 weight 1.0: turned -106 bent 33 sideways -43 short 0.00 roll 0 elbow [0.8 0.5 0.3]
+      0.83 weight 1.0: turned -108 bent 30 sideways -43 short 0.00 roll 0 elbow [0.8 0.5 0.3]
+      0.92 weight 1.0: turned -105 bent 26 sideways -45 short 0.00 roll 0 elbow [0.9 0.4 0.1]
+      1.00 weight 1.0: turned -100 bent 22 sideways -45 short 0.00 roll 0 elbow [ 0.9  0.4 -0. ]
+   woman: lowest -0.017, thing lowest 1.64
+   kid: lowest -0.025, thing 0.16 in the body (0.83 y1.5 z0.2), thing lowest 1.02
+   heavy: lowest -0.023, thing lowest 1.81
+   old: lowest -0.047, thing 0.13 in the body (0.08 y2.0 z0.3), thing lowest 1.50
+   tall: lowest -0.017, thing lowest 1.81
+pet: 3.0 s, legs too short 0.000, seam 8.5 (inside 15.3) degrees, quickest foreR 230 degrees a second at 0.29
+   arm L: forearm turned 63 at 0.03, wrist bent 23 at 0.89, sideways 42 at 0.02
+      0.00 weight 1.0: turned 62 bent -14 sideways -41 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.08 weight 1.0: turned 61 bent -14 sideways -40 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.17 weight 1.0: turned 55 bent -17 sideways -33 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.3]
+      0.25 weight 1.0: turned 50 bent -21 sideways -25 short 0.00 roll 0 elbow [ 0.7 -0.5 -0.5]
+      0.33 weight 1.0: turned 51 bent -20 sideways -27 short 0.00 roll 0 elbow [ 0.7 -0.5 -0.4]
+      0.42 weight 1.0: turned 60 bent -15 sideways -39 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.50 weight 1.0: turned 63 bent -13 sideways -41 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.58 weight 1.0: turned 61 bent -15 sideways -40 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.67 weight 1.0: turned 58 bent -17 sideways -37 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.2]
+      0.75 weight 1.0: turned 55 bent -20 sideways -33 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.3]
+      0.83 weight 1.0: turned 52 bent -22 sideways -29 short 0.00 roll 0 elbow [ 0.8 -0.5 -0.4]
+      0.92 weight 1.0: turned 52 bent -22 sideways -29 short 0.00 roll 0 elbow [ 0.8 -0.5 -0.4]
+      1.00 weight 1.0: turned 62 bent -14 sideways -41 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+   arm R: forearm turned 85 at 0.44, wrist bent 50 at 0.56, sideways 24 at 0.38
+      0.00 weight 1.0: turned 77 bent -48 sideways -19 short 0.00 roll 0 elbow [ 0.6 -0.8  0.1]
+      0.08 weight 1.0: turned 67 bent -45 sideways -5 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.17 weight 1.0: turned 64 bent -44 sideways -2 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.25 weight 1.0: turned 61 bent -41 sideways -3 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.33 weight 1.0: turned 59 bent -36 sideways -22 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.2]
+      0.42 weight 1.0: turned 83 bent -47 sideways -23 short 0.00 roll 0 elbow [ 0.6 -0.8  0.1]
+      0.50 weight 1.0: turned 68 bent -44 sideways -12 short 0.00 roll 0 elbow [ 0.7 -0.7  0.1]
+      0.58 weight 1.0: turned 64 bent -46 sideways -13 short 0.00 roll 0 elbow [ 0.7 -0.7  0.2]
+      0.67 weight 1.0: turned 70 bent -44 sideways -7 short 0.00 roll 0 elbow [ 0.7 -0.7  0.2]
+      0.75 weight 1.0: turned 66 bent -41 sideways -6 short 0.00 roll 0 elbow [ 0.7 -0.7  0.1]
+      0.83 weight 1.0: turned 59 bent -43 sideways -7 short 0.00 roll 0 elbow [ 0.8 -0.6 -0. ]
+      0.92 weight 1.0: turned 68 bent -38 sideways -19 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      1.00 weight 1.0: turned 77 bent -48 sideways -19 short 0.00 roll 0 elbow [ 0.6 -0.8  0.1]
+   woman: lowest -0.023, arm 0.08 in the body (0.67 R y1.6 z1.3)
+   kid: lowest -0.008, arm 0.12 in the body (0.67 R y1.4 z1.0)
+   heavy: lowest -0.092, arm 0.08 in the body (0.67 R y1.8 z1.4)
+   old: lowest -0.095, arm 0.12 in the body (0.67 R y1.6 z1.1)
+   tall: lowest -0.088, arm 0.07 in the body (0.67 R y1.8 z1.4)
+hammer: 2.0 s, legs too short 0.000, seam 3.3 (inside 56.0) degrees, quickest armR 1344 degrees a second at 0.25
+   arm L: forearm turned 47 at 0.34, wrist bent 43 at 0.18, sideways 25 at 0.18
+      0.00 weight 1.0: turned 36 bent -17 sideways 12 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.5]
+      0.08 weight 1.0: turned 18 bent -31 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.  -0.5]
+      0.17 weight 1.0: turned -3 bent -42 sideways 24 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.25 weight 1.0: turned 15 bent -33 sideways 18 short 0.00 roll 0 elbow [ 0.9  0.1 -0.5]
+      0.33 weight 1.0: turned 47 bent -11 sideways -0 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      0.42 weight 1.0: turned 44 bent -11 sideways 4 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      0.50 weight 1.0: turned 38 bent -15 sideways 11 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.4]
+      0.58 weight 1.0: turned 29 bent -24 sideways 18 short 0.00 roll 0 elbow [ 0.8 -0.1 -0.6]
+      0.67 weight 1.0: turned 44 bent -14 sideways 2 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+      0.75 weight 1.0: turned 45 bent -12 sideways 1 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      0.83 weight 1.0: turned 43 bent -13 sideways 3 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+      0.92 weight 1.0: turned 40 bent -15 sideways 7 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.4]
+      1.00 weight 1.0: turned 36 bent -17 sideways 12 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.5]
+   arm R: forearm turned 68 at 0.24, wrist bent 25 at 0.28, sideways 33 at 0.32
+      0.00 weight 1.0: turned 2 bent -24 sideways -5 short 0.00 roll 0 elbow [ 0.5 -0.6 -0.6]
+      0.08 weight 1.0: turned -8 bent -11 sideways -12 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.17 weight 1.0: turned -57 bent 3 sideways -20 short 0.00 roll 0 elbow [ 0.6 -0.8  0.3]
+      0.25 weight 1.0: turned -66 bent -15 sideways -23 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.2]
+      0.33 weight 1.0: turned -0 bent -23 sideways -20 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.42 weight 1.0: turned 4 bent -22 sideways -19 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      0.50 weight 1.0: turned 9 bent -16 sideways -12 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.58 weight 1.0: turned 1 bent -0 sideways -18 short 0.00 roll 0 elbow [ 0.3 -0.9 -0.4]
+      0.67 weight 1.0: turned 3 bent -19 sideways -32 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      0.75 weight 1.0: turned 4 bent -22 sideways -18 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      0.83 weight 1.0: turned 7 bent -21 sideways -24 short 0.00 roll 0 elbow [ 0.3 -0.6 -0.7]
+      0.92 weight 1.0: turned 6 bent -22 sideways -15 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      1.00 weight 1.0: turned 2 bent -24 sideways -5 short 0.00 roll 0 elbow [ 0.5 -0.6 -0.6]
+   woman: lowest -0.013, arm 0.07 in the body (0.92 R y3.4 z0.2), thing lowest 2.81
+   kid: lowest -0.019, arm 0.05 in the body (0.83 R y2.8 z0.1), thing 0.15 in the body (0.58 y4.1 z0.7), thing lowest 2.16
+   heavy: lowest -0.028, arm 0.05 in the body (0.83 R y3.7 z0.2), thing lowest 3.04
+   old: lowest -0.039, arm 0.13 in the body (0.92 R y3.3 z0.1), thing lowest 2.72
+   tall: lowest -0.021, thing lowest 3.05
+saw: 2.2 s, legs too short 0.000, seam 2.2 (inside 7.3) degrees, quickest handR 147 degrees a second at 0.20
+   arm L: forearm turned 67 at 0.65, wrist bent 53 at 0.48, sideways 23 at 0.08
+      0.00 weight 1.0: turned 57 bent -46 sideways 20 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+      0.08 weight 1.0: turned 49 bent -48 sideways 23 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.5]
+      0.17 weight 1.0: turned 49 bent -51 sideways 22 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.5]
+      0.25 weight 1.0: turned 63 bent -43 sideways 19 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      0.33 weight 1.0: turned 62 bent -42 sideways 19 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      0.42 weight 1.0: turned 49 bent -48 sideways 23 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.5]
+      0.50 weight 1.0: turned 47 bent -52 sideways 22 short 0.00 roll 0 elbow [ 0.8 -0.3 -0.6]
+      0.58 weight 1.0: turned 63 bent -43 sideways 19 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+      0.67 weight 1.0: turned 66 bent -40 sideways 18 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.1]
+      0.75 weight 1.0: turned 64 bent -40 sideways 18 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.1]
+      0.83 weight 1.0: turned 61 bent -42 sideways 18 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.1]
+      0.92 weight 1.0: turned 58 bent -45 sideways 18 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.2]
+      1.00 weight 1.0: turned 57 bent -46 sideways 20 short 0.00 roll 0 elbow [ 0.9 -0.4 -0.3]
+   arm R: forearm turned 18 at 0.29, wrist bent 37 at 0.76, sideways 28 at 0.08
+      0.00 weight 1.0: turned -1 bent -14 sideways 16 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      0.08 weight 1.0: turned 10 bent 0 sideways 28 short 0.00 roll 0 elbow [ 0.3 -0.3 -0.9]
+      0.17 weight 1.0: turned 11 bent 3 sideways 18 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.25 weight 1.0: turned -12 bent -24 sideways 10 short 0.00 roll 0 elbow [ 0.5 -0.6 -0.7]
+      0.33 weight 1.0: turned -10 bent -27 sideways 17 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.42 weight 1.0: turned 9 bent -1 sideways 28 short 0.00 roll 0 elbow [ 0.3 -0.3 -0.9]
+      0.50 weight 1.0: turned 12 bent 5 sideways 19 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.58 weight 1.0: turned -6 bent -16 sideways 12 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      0.67 weight 1.0: turned -13 bent -27 sideways 15 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.75 weight 1.0: turned -10 bent -37 sideways 27 short 0.00 roll 0 elbow [ 0.5 -0.3 -0.8]
+      0.83 weight 1.0: turned -9 bent -29 sideways 19 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.92 weight 1.0: turned -7 bent -22 sideways 14 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+      1.00 weight 1.0: turned -1 bent -14 sideways 16 short 0.00 roll 0 elbow [ 0.4 -0.6 -0.7]
+   woman: lowest -0.017, arm 0.14 in the body (0.08 R y3.3 z0.3), thing 0.07 in the body (0.08 y3.3 z0.4), thing lowest 1.82
+   kid: lowest -0.027, arm 0.11 in the body (0.08 R y2.7 z-0.1), thing lowest 1.24
+   heavy: lowest -0.028, arm 0.12 in the body (0.08 R y3.6 z-0.1), thing lowest 1.98
+   old: lowest -0.046, arm 0.15 in the body (0.50 R y3.2 z0.0), thing 0.07 in the body (0.08 y3.0 z0.1), thing lowest 1.52
+   tall: lowest -0.022, arm 0.05 in the body (0.08 R y3.6 z-0.1), thing lowest 1.98
+paint: 3.4 s, legs too short 0.000, seam 6.6 (inside 32.1) degrees, quickest armR 578 degrees a second at 0.56
+   arm L: forearm turned 60 at 0.64, wrist bent 12 at 0.01, sideways 41 at 0.67
+      0.00 weight 1.0: turned 36 bent -12 sideways -8 short 0.00 roll 0 elbow [ 0.6  0.1 -0.8]
+      0.08 weight 1.0: turned 38 bent -11 sideways -9 short 0.00 roll 0 elbow [ 0.5  0.  -0.8]
+      0.17 weight 1.0: turned 39 bent -8 sideways -12 short 0.00 roll 0 elbow [ 0.5 -0.1 -0.9]
+      0.25 weight 1.0: turned 41 bent -11 sideways -16 short 0.00 roll 0 elbow [ 0.6 -0.1 -0.8]
+      0.33 weight 1.0: turned 39 bent -11 sideways -19 short 0.00 roll 0 elbow [ 0.7 -0.1 -0.7]
+      0.42 weight 1.0: turned 43 bent -7 sideways -22 short 0.00 roll 0 elbow [ 0.6 -0.2 -0.8]
+      0.50 weight 1.0: turned 48 bent -5 sideways -32 short 0.00 roll 0 elbow [ 0.6 -0.4 -0.6]
+      0.58 weight 1.0: turned 58 bent -5 sideways -40 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.67 weight 1.0: turned 57 bent -5 sideways -41 short 0.00 roll 0 elbow [ 0.8 -0.6 -0.1]
+      0.75 weight 1.0: turned 52 bent -5 sideways -34 short 0.00 roll 0 elbow [ 0.8 -0.5 -0.3]
+      0.83 weight 1.0: turned 42 bent -8 sideways -20 short 0.00 roll 0 elbow [ 0.8 -0.2 -0.6]
+      0.92 weight 1.0: turned 40 bent -7 sideways -12 short 0.00 roll 0 elbow [ 0.6 -0.1 -0.8]
+      1.00 weight 1.0: turned 36 bent -12 sideways -8 short 0.00 roll 0 elbow [ 0.6  0.1 -0.8]
+   arm R: forearm turned 119 at 0.73, wrist bent 55 at 0.62, sideways 63 at 0.87
+      0.00 weight 1.0: turned -64 bent 22 sideways -24 short 0.00 roll 0 elbow [ 0.8 -0.6  0.2]
+      0.08 weight 1.0: turned -47 bent 9 sideways -23 short 0.00 roll 0 elbow [ 0.7 -0.7 -0.1]
+      0.17 weight 1.0: turned -37 bent -2 sideways -5 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.5]
+      0.25 weight 1.0: turned -43 bent 1 sideways -32 short 0.00 roll 0 elbow [ 0.7 -0.6 -0.3]
+      0.33 weight 1.0: turned -87 bent 26 sideways -36 short 0.00 roll 0 elbow [ 1.  -0.2  0.2]
+      0.42 weight 1.0: turned -70 bent 12 sideways -39 short 0.00 roll 0 elbow [ 0.9 -0.4  0.3]
+      0.50 weight 1.0: turned -27 bent -8 sideways -28 short 0.00 roll 0 elbow [ 0.6 -0.8 -0.3]
+      0.58 weight 1.0: turned -79 bent 29 sideways -56 short 0.00 roll 0 elbow [1.  0.3 0. ]
+      0.67 weight 1.0: turned -115 bent 40 sideways -45 short 0.00 roll 0 elbow [0.6 0.5 0.6]
+      0.75 weight 1.0: turned -117 bent 45 sideways -39 short 0.00 roll 0 elbow [0.6 0.5 0.6]
+      0.83 weight 1.0: turned -99 bent 17 sideways -53 short 0.00 roll 0 elbow [0.8 0.3 0.5]
+      0.92 weight 1.0: turned -111 bent 32 sideways -46 short 0.00 roll 0 elbow [1.  0.1 0.2]
+      1.00 weight 1.0: turned -64 bent 22 sideways -24 short 0.00 roll 0 elbow [ 0.8 -0.6  0.2]
+   woman: lowest -0.011, thing lowest 2.49
+   kid: lowest -0.014, thing 0.05 in the body (0.17 y1.9 z0.5), thing lowest 1.76
+   heavy: lowest -0.027, thing lowest 2.82
+   old: lowest -0.029, thing lowest 2.31
+   tall: lowest -0.021, thing lowest 2.82
+sweep: 1.7 s, legs too short 0.000, seam 1.3 (inside 15.2) degrees, quickest foreR 365 degrees a second at 0.12
+   arm L: forearm turned 32 at 0.96, wrist bent 50 at 0.05, sideways 27 at 0.09
+      0.00 weight 1.0: turned -31 bent -50 sideways 26 short 0.00 roll -91 elbow [ 0.2 -0.5 -0.8]
+      0.08 weight 1.0: turned -25 bent -49 sideways 27 short 0.00 roll -98 elbow [ 0.4 -0.5 -0.8]
+      0.16 weight 1.0: turned -13 bent -34 sideways 24 short 0.00 roll -116 elbow [ 0.7 -0.6 -0.5]
+      0.24 weight 1.0: turned 0 bent -13 sideways 14 short 0.00 roll -123 elbow [ 0.6 -0.8 -0.2]
+      0.31 weight 1.0: turned 9 bent -8 sideways 7 short 0.00 roll -124 elbow [ 0.6 -0.8  0.1]
+      0.39 weight 1.0: turned 15 bent -4 sideways 3 short 0.00 roll -121 elbow [ 0.5 -0.8  0.2]
+      0.47 weight 1.0: turned 19 bent -15 sideways -17 short 0.00 roll -110 elbow [ 0.3 -0.9  0.3]
+      0.55 weight 1.0: turned 20 bent -28 sideways -18 short 0.00 roll -102 elbow [ 0.3 -0.9  0.3]
+      0.63 weight 1.0: turned 14 bent -29 sideways -16 short 0.00 roll -101 elbow [ 0.4 -0.9  0.1]
+      0.71 weight 1.0: turned 1 bent -24 sideways -5 short 0.00 roll -101 elbow [ 0.4 -0.9 -0.2]
+      0.78 weight 1.0: turned -18 bent -29 sideways 8 short 0.00 roll -101 elbow [ 0.3 -0.7 -0.6]
+      0.86 weight 1.0: turned -29 bent -37 sideways 19 short 0.00 roll -97 elbow [ 0.1 -0.6 -0.8]
+      0.94 weight 1.0: turned -32 bent -47 sideways 23 short 0.00 roll -91 elbow [ 0.1 -0.5 -0.8]
+   arm R: forearm turned 144 at 0.45, wrist bent 86 at 0.37, sideways 21 at 0.07, TOO SHORT by 0.08 at 0.99
+      0.00 weight 1.0: turned 71 bent -49 sideways -19 short 0.08 roll 23 elbow [-0.3  0.8  0.5]
+      0.08 weight 1.0: turned 70 bent -52 sideways -21 short 0.04 roll 22 elbow [-0.3  0.8  0.5]
+      0.16 weight 1.0: turned 89 bent -65 sideways -17 short 0.00 roll 16 elbow [0.  0.8 0.6]
+      0.24 weight 1.0: turned 108 bent -77 sideways -10 short 0.00 roll 12 elbow [0.3 0.8 0.6]
+      0.31 weight 1.0: turned 127 bent -83 sideways 3 short 0.00 roll 11 elbow [0.6 0.6 0.4]
+      0.39 weight 1.0: turned 138 bent -85 sideways 12 short 0.00 roll 11 elbow [0.8 0.5 0.3]
+      0.47 weight 1.0: turned 144 bent -74 sideways 13 short 0.00 roll 6 elbow [0.8 0.5 0.2]
+      0.55 weight 1.0: turned 136 bent -69 sideways 9 short 0.00 roll 1 elbow [0.7 0.6 0.3]
+      0.63 weight 1.0: turned 119 bent -67 sideways -2 short 0.00 roll 0 elbow [0.4 0.8 0.4]
+      0.71 weight 1.0: turned 105 bent -61 sideways -8 short 0.00 roll 4 elbow [0.2 0.8 0.5]
+      0.78 weight 1.0: turned 101 bent -52 sideways -8 short 0.00 roll 11 elbow [0.1 0.8 0.6]
+      0.86 weight 1.0: turned 91 bent -49 sideways -12 short 0.00 roll 19 elbow [-0.1  0.8  0.6]
+      0.94 weight 1.0: turned 71 bent -47 sideways -17 short 0.04 roll 24 elbow [-0.3  0.8  0.5]
+   woman: lowest -0.014, thing 0.10 in the body (0.58 y4.8 z0.9), thing lowest 0.00, second hand 0.10 beside the shaft
+   kid: lowest -0.017, thing lowest 0.00, second hand 0.15 beside the shaft
+   heavy: lowest -0.026, thing lowest -0.00, second hand 0.14 beside the shaft
+   old: lowest -0.037, thing 0.08 in the body (0.25 y4.7 z0.8), thing lowest 0.00, second hand 0.10 beside the shaft
+   tall: lowest -0.020, thing lowest 0.00, second hand 0.14 beside the shaft
+bake: 2.4 s, legs too short 0.000, seam 1.5 (inside 7.6) degrees, quickest shinL 152 degrees a second at 0.81
+   arm L: forearm turned 66 at 0.57, wrist bent 48 at 0.53, sideways 21 at 0.79
+      0.00 weight 1.0: turned 54 bent -32 sideways -13 short 0.00 roll -135 elbow [ 0.8 -0.4 -0.5]
+      0.08 weight 1.0: turned 54 bent -31 sideways -14 short 0.00 roll -133 elbow [ 0.8 -0.5 -0.4]
+      0.17 weight 1.0: turned 59 bent -33 sideways -9 short 0.00 roll -125 elbow [ 0.7 -0.6 -0.3]
+      0.25 weight 1.0: turned 57 bent -34 sideways -12 short 0.00 roll -129 elbow [ 0.7 -0.6 -0.4]
+      0.33 weight 1.0: turned 54 bent -35 sideways -14 short 0.00 roll -135 elbow [ 0.7 -0.5 -0.5]
+      0.42 weight 1.0: turned 53 bent -40 sideways -16 short 0.00 roll -135 elbow [ 0.7 -0.5 -0.6]
+      0.50 weight 1.0: turned 61 bent -47 sideways -19 short 0.00 roll -135 elbow [ 0.6 -0.7 -0.4]
+      0.58 weight 1.0: turned 66 bent -46 sideways -17 short 0.00 roll -135 elbow [ 0.6 -0.7 -0.3]
+      0.67 weight 1.0: turned 59 bent -41 sideways -14 short 0.00 roll -134 elbow [ 0.7 -0.6 -0.5]
+      0.75 weight 1.0: turned 56 bent -34 sideways -17 short 0.00 roll -127 elbow [ 0.7 -0.5 -0.5]
+      0.83 weight 1.0: turned 54 bent -32 sideways -19 short 0.00 roll -127 elbow [ 0.8 -0.4 -0.5]
+      0.92 weight 1.0: turned 56 bent -33 sideways -17 short 0.00 roll -134 elbow [ 0.8 -0.5 -0.5]
+      1.00 weight 1.0: turned 54 bent -32 sideways -13 short 0.00 roll -135 elbow [ 0.8 -0.4 -0.5]
+   arm R: forearm turned 57 at 0.90, wrist bent 36 at 0.87, sideways 19 at 0.79
+      0.00 weight 1.0: turned 55 bent -34 sideways -10 short 0.00 roll 11 elbow [ 0.8 -0.4 -0.5]
+      0.08 weight 1.0: turned 53 bent -31 sideways -12 short 0.00 roll 11 elbow [ 0.8 -0.5 -0.4]
+      0.17 weight 1.0: turned 51 bent -29 sideways -17 short 0.00 roll 11 elbow [ 0.7 -0.6 -0.4]
+      0.25 weight 1.0: turned 54 bent -31 sideways -15 short 0.00 roll 11 elbow [ 0.8 -0.5 -0.4]
+      0.33 weight 1.0: turned 52 bent -32 sideways -12 short 0.00 roll 11 elbow [ 0.8 -0.4 -0.3]
+      0.42 weight 1.0: turned 47 bent -26 sideways -11 short 0.00 roll 11 elbow [ 0.9 -0.4 -0.3]
+      0.50 weight 1.0: turned 42 bent -18 sideways -9 short 0.00 roll 11 elbow [ 0.9 -0.4 -0.3]
+      0.58 weight 1.0: turned 41 bent -22 sideways -11 short 0.00 roll 11 elbow [ 0.9 -0.3 -0.4]
+      0.67 weight 1.0: turned 46 bent -30 sideways -12 short 0.00 roll 11 elbow [ 0.9 -0.3 -0.3]
+      0.75 weight 1.0: turned 54 bent -33 sideways -15 short 0.00 roll 4 elbow [ 0.8 -0.5 -0.4]
+      0.83 weight 1.0: turned 56 bent -34 sideways -17 short 0.00 roll 4 elbow [ 0.8 -0.4 -0.5]
+      0.92 weight 1.0: turned 57 bent -35 sideways -14 short 0.00 roll 11 elbow [ 0.8 -0.5 -0.5]
+      1.00 weight 1.0: turned 55 bent -34 sideways -10 short 0.00 roll 11 elbow [ 0.8 -0.4 -0.5]
+   woman: lowest -0.013, thing lowest 2.89, second hand 0.02 beside the shaft
+   kid: lowest -0.020, thing lowest 2.25, second hand 0.01 beside the shaft
+   heavy: lowest -0.042, thing lowest 3.12, second hand 0.02 beside the shaft
+   old: lowest -0.038, thing lowest 2.72, second hand 0.02 beside the shaft
+   tall: lowest -0.035, thing lowest 3.12, second hand 0.02 beside the shaft
+stir: 2.8 s, legs too short 0.000, seam 2.0 (inside 11.7) degrees, quickest handR 234 degrees a second at 0.75
+   arm L: forearm turned 94 at 0.36, wrist bent 31 at 0.67, sideways 40 at 0.45
+      0.00 weight 1.0: turned -89 bent 26 sideways 36 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.08 weight 1.0: turned -86 bent 26 sideways 32 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.17 weight 1.0: turned -90 bent 19 sideways 39 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.25 weight 1.0: turned -91 bent 13 sideways 34 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.33 weight 1.0: turned -92 bent 12 sideways 33 short 0.00 roll 0 elbow [ 0.6 -0.5 -0.6]
+      0.42 weight 1.0: turned -92 bent 16 sideways 39 short 0.00 roll 0 elbow [ 0.5 -0.5 -0.7]
+      0.50 weight 1.0: turned -89 bent 24 sideways 38 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.58 weight 1.0: turned -86 bent 28 sideways 31 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.67 weight 1.0: turned -85 bent 31 sideways 34 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.75 weight 1.0: turned -88 bent 28 sideways 36 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.83 weight 1.0: turned -87 bent 28 sideways 34 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.92 weight 1.0: turned -88 bent 28 sideways 34 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      1.00 weight 1.0: turned -89 bent 26 sideways 36 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+   arm R: forearm turned 59 at 0.79, wrist bent 38 at 0.46, sideways 26 at 0.15
+      0.00 weight 1.0: turned -49 bent -7 sideways 14 short 0.00 roll -23 elbow [ 0.7 -0.7 -0.2]
+      0.08 weight 1.0: turned -22 bent -21 sideways -4 short 0.00 roll -23 elbow [ 0.7 -0.7 -0.1]
+      0.17 weight 1.0: turned -38 bent -37 sideways 26 short 0.00 roll -30 elbow [ 0.8 -0.4 -0.3]
+      0.25 weight 1.0: turned -57 bent -11 sideways 7 short 0.00 roll -28 elbow [ 0.7 -0.6 -0.3]
+      0.33 weight 1.0: turned -31 bent -17 sideways -5 short 0.00 roll -23 elbow [ 0.7 -0.7 -0.2]
+      0.42 weight 1.0: turned -21 bent -31 sideways 21 short 0.00 roll -25 elbow [ 0.8 -0.5 -0.3]
+      0.50 weight 1.0: turned -50 bent -30 sideways 19 short 0.00 roll -33 elbow [ 0.8 -0.5 -0.3]
+      0.58 weight 1.0: turned -52 bent -11 sideways -3 short 0.00 roll -24 elbow [ 0.8 -0.7 -0.1]
+      0.67 weight 1.0: turned -12 bent -18 sideways 10 short 0.00 roll -23 elbow [ 0.7 -0.7 -0.3]
+      0.75 weight 1.0: turned -51 bent -14 sideways 13 short 0.00 roll -23 elbow [ 0.7 -0.6 -0.3]
+      0.83 weight 1.0: turned -57 bent -8 sideways 4 short 0.00 roll -23 elbow [ 0.7 -0.6 -0.3]
+      0.92 weight 1.0: turned -56 bent -8 sideways 4 short 0.00 roll -23 elbow [ 0.7 -0.6 -0.3]
+      1.00 weight 1.0: turned -49 bent -7 sideways 14 short 0.00 roll -23 elbow [ 0.7 -0.7 -0.2]
+   woman: lowest -0.010, arm 0.10 in the body (0.67 R y3.8 z0.3), thing lowest 3.37
+   kid: lowest -0.012, arm 0.08 in the body (0.67 R y3.1 z0.2), thing 0.05 in the body (0.67 y3.9 z0.3), thing lowest 2.73
+   heavy: lowest -0.025, arm 0.09 in the body (0.67 R y4.1 z0.3), thing lowest 3.64
+   old: lowest -0.028, arm 0.11 in the body (0.58 L y3.5 z0.2), thing lowest 3.26
+   tall: lowest -0.019, arm 0.05 in the body (0.67 R y4.2 z0.3), thing lowest 3.64
+fish: 6.4 s, legs too short 0.000, seam 3.6 (inside 43.9) degrees, quickest armR 659 degrees a second at 0.16
+   arm L: forearm turned 68 at 0.16, wrist bent 48 at 0.16, sideways 18 at 0.63
+      0.00 weight 1.0: turned -53 bent 32 sideways -5 short 0.00 roll -150 elbow [ 0.5 -0.8 -0.3]
+      0.15 weight 0.5: turned -76 bent 49 sideways -14 short 0.00 roll -158 elbow [ 0.4 -0.9  0.3]
+      0.22 weight 1.0: turned -47 bent 34 sideways -14 short 0.00 roll -146 elbow [ 0.4 -0.8 -0.3]
+      0.30 weight 1.0: turned -48 bent 35 sideways -13 short 0.00 roll -146 elbow [ 0.4 -0.8 -0.4]
+      0.38 weight 1.0: turned -49 bent 36 sideways -12 short 0.00 roll -146 elbow [ 0.4 -0.8 -0.4]
+      0.45 weight 1.0: turned -48 bent 35 sideways -12 short 0.00 roll -146 elbow [ 0.4 -0.8 -0.4]
+      0.53 weight 1.0: turned -46 bent 34 sideways -11 short 0.00 roll -146 elbow [ 0.4 -0.8 -0.4]
+      0.60 weight 1.0: turned -47 bent 35 sideways -8 short 0.00 roll -147 elbow [ 0.4 -0.8 -0.4]
+      0.68 weight 1.0: turned -54 bent 38 sideways -5 short 0.00 roll -158 elbow [ 0.5 -0.8 -0.3]
+      0.75 weight 1.0: turned -58 bent 37 sideways -8 short 0.00 roll -158 elbow [ 0.5 -0.8 -0.3]
+      0.83 weight 1.0: turned -52 bent 33 sideways -11 short 0.00 roll -152 elbow [ 0.5 -0.8 -0.3]
+      0.90 weight 1.0: turned -52 bent 30 sideways -11 short 0.00 roll -146 elbow [ 0.5 -0.8 -0.3]
+      0.98 weight 1.0: turned -52 bent 30 sideways -9 short 0.00 roll -146 elbow [ 0.5 -0.8 -0.3]
+   arm R: forearm turned 135 at 0.12, wrist bent 59 at 0.12, sideways 72 at 0.16
+      0.00 weight 1.0: turned -14 bent -13 sideways -25 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      0.08 weight 1.0: turned -50 bent 0 sideways -35 short 0.00 roll 0 elbow [ 0.6 -0.8  0.1]
+      0.17 weight 1.0: turned -21 bent -11 sideways -62 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.25 weight 1.0: turned -10 bent -11 sideways -28 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.33 weight 1.0: turned -14 bent -15 sideways -29 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.42 weight 1.0: turned -14 bent -15 sideways -29 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.50 weight 1.0: turned -16 bent -13 sideways -28 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.58 weight 1.0: turned -19 bent -7 sideways -36 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.7]
+      0.67 weight 1.0: turned -13 bent -7 sideways -30 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.75 weight 1.0: turned -8 bent -11 sideways -33 short 0.00 roll 0 elbow [ 0.3 -0.6 -0.8]
+      0.83 weight 1.0: turned -10 bent -12 sideways -24 short 0.00 roll 0 elbow [ 0.3 -0.5 -0.8]
+      0.92 weight 1.0: turned -13 bent -12 sideways -25 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+      1.00 weight 1.0: turned -14 bent -13 sideways -25 short 0.00 roll 0 elbow [ 0.4 -0.5 -0.8]
+   woman: lowest -0.009, arm 0.10 in the body (0.83 R y3.6 z0.1), thing lowest 2.84, second hand 0.37 beside the shaft
+   kid: lowest -0.013, arm 0.07 in the body (0.42 R y2.9 z0.0), thing lowest 2.18, second hand 0.19 beside the shaft
+   heavy: lowest -0.027, arm 0.07 in the body (0.83 R y3.9 z0.0), thing lowest 3.15, second hand 0.50 beside the shaft
+   old: lowest -0.035, arm 0.13 in the body (0.25 R y3.5 z-0.0), thing 0.04 in the body (0.58 y2.8 z0.3), thing lowest 2.78, second hand 0.36 beside the shaft
+   tall: lowest -0.026, thing lowest 3.15, second hand 0.50 beside the shaft
+read: 6.0 s, legs too short 0.000, seam 1.1 (inside 8.4) degrees, quickest head 101 degrees a second at 0.40
+   arm L: forearm turned 90 at 0.50, wrist bent 24 at 0.33, sideways 12 at 0.56
+      0.00 weight 1.0: turned -85 bent -23 sideways -3 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      0.08 weight 1.0: turned -86 bent -23 sideways -2 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      0.17 weight 1.0: turned -86 bent -23 sideways 0 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      0.25 weight 1.0: turned -86 bent -24 sideways 3 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      0.33 weight 1.0: turned -87 bent -24 sideways 6 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.42 weight 1.0: turned -88 bent -24 sideways 7 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.50 weight 1.0: turned -90 bent -23 sideways 6 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.58 weight 1.0: turned -88 bent -23 sideways -12 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.5]
+      0.67 weight 1.0: turned -84 bent -17 sideways -6 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.75 weight 1.0: turned -84 bent -17 sideways -2 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.83 weight 1.0: turned -84 bent -16 sideways -2 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.92 weight 1.0: turned -84 bent -14 sideways -2 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      1.00 weight 1.0: turned -85 bent -23 sideways -3 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+   arm R: forearm turned 89 at 0.44, wrist bent 25 at 0.92, sideways 12 at 0.56
+      0.00 weight 1.0: turned -85 bent -16 sideways -2 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.08 weight 1.0: turned -86 bent -16 sideways -1 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.17 weight 1.0: turned -86 bent -15 sideways 1 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.25 weight 1.0: turned -86 bent -15 sideways 4 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.33 weight 1.0: turned -85 bent -15 sideways 6 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.42 weight 1.0: turned -86 bent -17 sideways 8 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.50 weight 1.0: turned -89 bent -22 sideways 6 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.58 weight 1.0: turned -86 bent -22 sideways -12 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.4]
+      0.67 weight 1.0: turned -86 bent -22 sideways -7 short 0.00 roll 0 elbow [ 0.4 -0.8 -0.5]
+      0.75 weight 1.0: turned -85 bent -23 sideways -3 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      0.83 weight 1.0: turned -85 bent -23 sideways -3 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      0.92 weight 1.0: turned -85 bent -25 sideways -3 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      1.00 weight 1.0: turned -85 bent -16 sideways -2 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+   woman: lowest -0.010, arm 0.10 in the body (0.08 L y3.7 z0.2), thing lowest 3.73
+   kid: lowest -0.014, arm 0.07 in the body (0.75 R y3.1 z0.2), thing lowest 3.04
+   heavy: lowest -0.025, arm 0.07 in the body (0.67 L y4.2 z0.3), thing lowest 4.14
+   old: lowest -0.030, arm 0.08 in the body (0.75 R y3.7 z0.2), thing lowest 3.59
+   tall: lowest -0.019, arm 0.03 in the body (0.75 R y4.1 z0.3), thing lowest 4.14
+write: 3.6 s, legs too short 0.000, seam 7.3 (inside 9.8) degrees, quickest handR 235 degrees a second at 0.02
+   arm L: forearm turned 81 at 0.35, wrist bent 8 at 0.41, sideways 12 at 0.64
+      0.00 weight 1.0: turned -79 bent 3 sideways 8 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.08 weight 1.0: turned -79 bent 2 sideways 8 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.17 weight 1.0: turned -80 bent 2 sideways 9 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.25 weight 1.0: turned -80 bent 2 sideways 9 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.33 weight 1.0: turned -81 bent 2 sideways 10 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.42 weight 1.0: turned -78 bent 8 sideways 10 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.6]
+      0.50 weight 1.0: turned -79 bent 7 sideways 11 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.7]
+      0.58 weight 1.0: turned -80 bent 7 sideways 12 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.7]
+      0.67 weight 1.0: turned -80 bent 7 sideways 12 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.7]
+      0.75 weight 1.0: turned -79 bent 7 sideways 11 short 0.00 roll 0 elbow [ 0.3 -0.7 -0.7]
+      0.83 weight 1.0: turned -80 bent 2 sideways 9 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+      0.92 weight 1.0: turned -78 bent 3 sideways 8 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.5]
+      1.00 weight 1.0: turned -79 bent 3 sideways 8 short 0.00 roll 0 elbow [ 0.4 -0.7 -0.6]
+   arm R: forearm turned 97 at 0.18, wrist bent 43 at 0.18, sideways 15 at 0.21
+      0.00 weight 1.0: turned -79 bent 32 sideways -2 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+      0.08 weight 1.0: turned -84 bent 34 sideways 2 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+      0.17 weight 1.0: turned -90 bent 39 sideways 9 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.4]
+      0.25 weight 1.0: turned -92 bent 40 sideways 10 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.4]
+      0.33 weight 1.0: turned -77 bent 32 sideways -0 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+      0.42 weight 1.0: turned -82 bent 36 sideways 3 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.4]
+      0.50 weight 1.0: turned -87 bent 39 sideways 8 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.4]
+      0.58 weight 1.0: turned -89 bent 40 sideways 7 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.4]
+      0.67 weight 1.0: turned -93 bent 41 sideways 3 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.4]
+      0.75 weight 1.0: turned -94 bent 40 sideways 2 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+      0.83 weight 1.0: turned -90 bent 37 sideways -1 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+      0.92 weight 1.0: turned -80 bent 32 sideways -4 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+      1.00 weight 1.0: turned -79 bent 32 sideways -2 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.3]
+   woman: lowest -0.010, arm 0.07 in the body (0.42 L y3.7 z0.3), thing lowest 3.71
+   kid: lowest -0.013, thing lowest 3.02
+   heavy: lowest -0.025, thing lowest 4.09
+   old: lowest -0.030, arm 0.07 in the body (0.42 L y3.6 z0.2), thing lowest 3.59
+   tall: lowest -0.019, thing lowest 4.09
+phone: 4.4 s, legs too short 0.000, seam 0.9 (inside 31.7) degrees, quickest armL 476 degrees a second at 0.33
+   arm L: forearm turned 83 at 0.65, wrist bent 26 at 0.88, sideways 24 at 0.33
+      0.00 weight 1.0: turned -24 bent -25 sideways 21 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+      0.08 weight 1.0: turned -24 bent -25 sideways 21 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+      0.17 weight 1.0: turned -24 bent -25 sideways 23 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+      0.25 weight 1.0: turned -23 bent -21 sideways 23 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.33 weight 1.0: turned -60 bent -13 sideways 24 short 0.00 roll 0 elbow [ 0.6 -0.2 -0.7]
+      0.42 weight 1.0: turned -82 bent -10 sideways 13 short 0.00 roll 0 elbow [ 0.1 -0.6 -0.8]
+      0.50 weight 1.0: turned -76 bent -6 sideways 11 short 0.00 roll 0 elbow [-0.  -0.7 -0.7]
+      0.58 weight 1.0: turned -80 bent -4 sideways 12 short 0.00 roll 0 elbow [-0.  -0.6 -0.8]
+      0.67 weight 1.0: turned -79 bent -2 sideways 15 short 0.00 roll 0 elbow [-0.  -0.6 -0.8]
+      0.75 weight 1.0: turned -26 bent -25 sideways 21 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+      0.83 weight 1.0: turned -23 bent -26 sideways 22 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+      0.92 weight 1.0: turned -23 bent -26 sideways 22 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+      1.00 weight 1.0: turned -24 bent -25 sideways 21 short 0.00 roll 0 elbow [ 0.8  0.3 -0.4]
+   arm R: forearm turned 30 at 0.19, wrist bent 30 at 0.86, sideways 11 at 0.45
+      0.00 weight 1.0: turned 21 bent -28 sideways -5 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.08 weight 1.0: turned 23 bent -28 sideways -6 short 0.00 roll 0 elbow [ 0.  -0.8  0.6]
+      0.17 weight 1.0: turned 29 bent -29 sideways -9 short 0.00 roll 0 elbow [ 0.  -0.8  0.6]
+      0.25 weight 1.0: turned 26 bent -27 sideways -7 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.33 weight 1.0: turned 19 bent -27 sideways -7 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.42 weight 1.0: turned 11 bent -25 sideways -7 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.50 weight 1.0: turned 8 bent -24 sideways -5 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.58 weight 1.0: turned 16 bent -27 sideways -10 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.67 weight 1.0: turned 18 bent -27 sideways -8 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.75 weight 1.0: turned 21 bent -28 sideways -8 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      0.83 weight 1.0: turned 24 bent -29 sideways -10 short 0.00 roll 0 elbow [ 0.  -0.8  0.6]
+      0.92 weight 1.0: turned 22 bent -27 sideways -5 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+      1.00 weight 1.0: turned 21 bent -28 sideways -5 short 0.00 roll 0 elbow [ 0.1 -0.8  0.6]
+   woman: lowest -0.010, arm 0.06 in the body (0.50 R y5.3 z0.2), thing lowest 4.97
+   kid: lowest -0.014, arm 0.12 in the body (0.50 R y4.4 z0.1), thing 0.09 in the body (0.50 y4.5 z0.2), thing lowest 4.15
+   heavy: lowest -0.026, arm 0.03 in the body (0.75 L y3.5 z0.2), thing lowest 5.55
+   old: lowest -0.030, arm 0.11 in the body (0.17 L y3.3 z0.0), thing lowest 4.83
+   tall: lowest -0.020, thing lowest 5.55
+drink: 3.8 s, legs too short 0.000, seam 1.1 (inside 18.7) degrees, quickest armR 280 degrees a second at 0.42
+   arm L: forearm turned 19 at 0.35, wrist bent 21 at 0.54, sideways 19 at 0.86
+      0.00 weight 1.0: turned -18 bent -20 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.08 weight 1.0: turned -18 bent -19 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.17 weight 1.0: turned -19 bent -19 sideways 17 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.25 weight 1.0: turned -18 bent -19 sideways 17 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.33 weight 1.0: turned -18 bent -19 sideways 17 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.42 weight 1.0: turned -18 bent -20 sideways 17 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.50 weight 1.0: turned -17 bent -20 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.58 weight 1.0: turned -17 bent -20 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.67 weight 1.0: turned -18 bent -20 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.75 weight 1.0: turned -18 bent -20 sideways 19 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.83 weight 1.0: turned -17 bent -20 sideways 19 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      0.92 weight 1.0: turned -17 bent -20 sideways 19 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+      1.00 weight 1.0: turned -18 bent -20 sideways 18 short 0.00 roll 0 elbow [ 0.8  0.3 -0.5]
+   arm R: forearm turned 138 at 0.40, wrist bent 45 at 0.40, sideways 57 at 0.16
+      0.00 weight 1.0: turned -97 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      0.08 weight 1.0: turned -102 bent 21 sideways -18 short 0.00 roll 0 elbow [ 0.2 -0.8 -0.6]
+      0.17 weight 1.0: turned -132 bent 36 sideways -56 short 0.00 roll 0 elbow [ 0.4 -0.9  0.2]
+      0.25 weight 1.0: turned -118 bent 35 sideways -42 short 0.00 roll 0 elbow [ 0.3 -0.9  0.2]
+      0.33 weight 1.0: turned -117 bent 36 sideways -37 short 0.00 roll 0 elbow [ 0.3 -0.9  0.2]
+      0.42 weight 1.0: turned -133 bent 40 sideways -54 short 0.00 roll 0 elbow [ 0.4 -0.9  0.2]
+      0.50 weight 1.0: turned -96 bent 3 sideways -3 short 0.00 roll 0 elbow [ 0.1 -0.7 -0.7]
+      0.58 weight 1.0: turned -97 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      0.67 weight 1.0: turned -97 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      0.75 weight 1.0: turned -97 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      0.83 weight 1.0: turned -96 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      0.92 weight 1.0: turned -97 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+      1.00 weight 1.0: turned -97 bent -14 sideways 10 short 0.00 roll 0 elbow [ 0.2 -0.5 -0.8]
+   woman: lowest -0.009, arm 0.18 in the body (0.42 L y3.3 z0.0), thing lowest 3.71
+   kid: lowest -0.012, arm 0.12 in the body (0.50 L y2.7 z0.1), thing 0.11 in the body (0.17 y4.2 z0.3), thing lowest 3.04
+   heavy: lowest -0.025, arm 0.14 in the body (0.42 L y3.6 z0.2), thing 0.06 in the body (0.17 y5.4 z0.3), thing lowest 4.06
+   old: lowest -0.030, arm 0.21 in the body (0.50 L y3.3 z-0.0), thing lowest 3.56
+   tall: lowest -0.019, arm 0.10 in the body (0.42 L y3.6 z0.2), thing 0.06 in the body (0.17 y5.4 z0.3), thing lowest 4.06
+eat: 3.2 s, legs too short 0.000, seam 4.3 (inside 13.6) degrees, quickest handR 218 degrees a second at 0.21
+   arm L: forearm turned 101 at 0.40, wrist bent 18 at 0.14, sideways 15 at 0.08
+      0.00 weight 1.0: turned -94 bent 6 sideways -2 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.08 weight 1.0: turned -92 bent 17 sideways -15 short 0.00 roll 0 elbow [ 0.3 -0.8 -0.5]
+      0.17 weight 1.0: turned -93 bent 17 sideways -13 short 0.00 roll 0 elbow [ 0.3 -0.8 -0.5]
+      0.25 weight 1.0: turned -96 bent 4 sideways 1 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.33 weight 1.0: turned -100 bent -2 sideways 7 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.42 weight 1.0: turned -100 bent -1 sideways 8 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.5]
+      0.50 weight 1.0: turned -98 bent 5 sideways 9 short 0.00 roll 0 elbow [ 0.5 -0.6 -0.5]
+      0.58 weight 1.0: turned -98 bent 5 sideways 9 short 0.00 roll 0 elbow [ 0.5 -0.6 -0.5]
+      0.67 weight 1.0: turned -96 bent 5 sideways 9 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.75 weight 1.0: turned -96 bent 4 sideways 8 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+      0.83 weight 1.0: turned -99 bent -0 sideways 7 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.92 weight 1.0: turned -98 bent 0 sideways 6 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      1.00 weight 1.0: turned -94 bent 6 sideways -2 short 0.00 roll 0 elbow [ 0.5 -0.7 -0.5]
+   arm R: forearm turned 33 at 0.33, wrist bent 9 at 0.07, sideways 66 at 0.08
+      0.00 weight 1.0: turned -28 bent -4 sideways -37 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.1]
+      0.08 weight 1.0: turned -15 bent -8 sideways -65 short 0.00 roll 0 elbow [ 0.2 -1.   0.2]
+      0.17 weight 1.0: turned -24 bent -4 sideways -60 short 0.00 roll 0 elbow [ 0.3 -0.9  0.2]
+      0.25 weight 1.0: turned -32 bent -2 sideways -29 short 0.00 roll 0 elbow [ 0.6 -0.8 -0.2]
+      0.33 weight 1.0: turned -33 bent -2 sideways -17 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.42 weight 1.0: turned -32 bent -2 sideways -19 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.4]
+      0.50 weight 1.0: turned -28 bent -5 sideways -22 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.3]
+      0.58 weight 1.0: turned -28 bent -5 sideways -22 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.3]
+      0.67 weight 1.0: turned -28 bent -5 sideways -22 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.3]
+      0.75 weight 1.0: turned -29 bent -5 sideways -21 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.3]
+      0.83 weight 1.0: turned -30 bent -4 sideways -21 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.3]
+      0.92 weight 1.0: turned -30 bent -4 sideways -23 short 0.00 roll 0 elbow [ 0.6 -0.7 -0.3]
+      1.00 weight 1.0: turned -28 bent -4 sideways -37 short 0.00 roll 0 elbow [ 0.5 -0.8 -0.1]
+   woman: lowest -0.010, arm 0.13 in the body (0.00 L y3.7 z0.1)
+   kid: lowest -0.015, arm 0.09 in the body (0.00 L y3.0 z0.1)
+   heavy: lowest -0.025, arm 0.11 in the body (0.00 L y4.1 z0.2)
+   old: lowest -0.030, arm 0.11 in the body (0.00 L y3.7 z0.1)
+   tall: lowest -0.018, arm 0.06 in the body (0.00 L y4.1 z0.2)
+check done 62.6
+01:29.235  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-f1a.jpg'
+picture work-f1a.jpg 1531 3168
+look done 86.0
+01:50.840  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/work-f1b.jpg'
+picture work-f1b.jpg 1531 2925
+look done 107.6
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
