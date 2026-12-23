@@ -245,7 +245,7 @@ def surface():
     """Per point: roughness and shade (0..1): wet lips, dark mouth."""
     ro, sh = np.full(NET.n, .47), np.ones(NET.n); lip = set(NET.lipv)
     for i in lip: ro[i] = .33
-    for i in NET.inner | NET.tongue: ro[i], sh[i] = .45, lerp(.30, 1.0, smooth(.02, .30, X0[i, 2]))
+    for i in NET.inner | NET.tongue: ro[i], sh[i] = .45, lerp(.50, 1.0, smooth(.02, .28, X0[i, 2]))
     for g in NET.tth: ro[g] = .22; sh[g] = 1 - .45 * np.clip(np.abs(X0[g, 0]) / .115, 0, 1) ** 2
     for b in NET.balls: ro[b] = .055
     ro[NET.lash] = .75; sh[NET.lash] = .8
