@@ -1,0 +1,14 @@
+{
+ "id": "1798046267",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "look",
+  "sweep,eat,fish,knock,harvest,serve",
+  "who=woman",
+  "turn=35",
+  "n=10",
+  "px=150",
+  "aid=1",
+  "out=c-n4"
+ ]
+}
