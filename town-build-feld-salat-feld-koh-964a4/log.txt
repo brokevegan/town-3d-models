@@ -1,0 +1,23 @@
+  feld-salat       triangles near/middle/far [[854, 216, 2], [1842, 748, 118], [3754, 1212, 118], [4002, 1278, 128]]  near 60 KB, rest 32 KB, height 0.301, 0 s
+  feld-kohl        triangles near/middle/far [[860, 216, 2], [1648, 648, 98], [2224, 936, 98], [3912, 1210, 108]]  near 45 KB, rest 27 KB, height 0.303, 0 s
+  feld-erdbeere    triangles near/middle/far [[1110, 240, 2], [1246, 298, 32], [1990, 360, 32], [4212, 828, 30]]  near 38 KB, rest 11 KB, height 0.299, 0 s
+  feld-sonnenblume triangles near/middle/far [[858, 216, 2], [1774, 576, 70], [3566, 1368, 62], [3320, 1102, 122]]  near 48 KB, rest 25 KB, height 1.03, 0 s
+  feld-kuerbis     triangles near/middle/far [[1120, 274, 2], [1252, 292, 92], [4079, 1091, 184], [4198, 1318, 322]]  near 62 KB, rest 32 KB, height 0.299, 1 s
+  obstbaum         triangles near/middle/far [[3126, 762, 244]]  near 25 KB, rest 13 KB, height 1.808, 0 s
+  obstbaum2        triangles near/middle/far [[3280, 898, 256]]  near 26 KB, rest 13 KB, height 2.096, 0 s
+  busch2           triangles near/middle/far [[576, 200, 62]]  near 8 KB, rest 4 KB, height 0.552, 0 s
+  busch3           triangles near/middle/far [[696, 236, 70]]  near 10 KB, rest 5 KB, height 0.979, 0 s
+  blumenbeet       triangles near/middle/far [[828, 224, 99]]  near 14 KB, rest 6 KB, height 0.368, 0 s
+  blumenbeet2      triangles near/middle/far [[538, 154, 78]]  near 6 KB, rest 2 KB, height 0.418, 0 s
+  blumenbeet3      triangles near/middle/far [[966, 437, 203]]  near 8 KB, rest 6 KB, height 0.388, 0 s
+  blumenbeet4      triangles near/middle/far [[552, 239, 88]]  near 7 KB, rest 4 KB, height 0.558, 0 s
+  beerenstrauch    triangles near/middle/far [[822, 248, 52], [862, 348, 52], [1758, 695, 52]]  near 16 KB, rest 8 KB, height 0.503, 0 s
+  pilzstelle       triangles near/middle/far [[367, 131, 21], [724, 223, 21], [1001, 315, 21], [1438, 447, 21]]  near 13 KB, rest 6 KB, height 0.204, 0 s
+  schilf           triangles near/middle/far [[142, 10, 4]]  near 1 KB, rest 0 KB, height 0.866, 0 s
+  stein            triangles near/middle/far [[788, 140, 48]]  near 10 KB, rest 4 KB, height 0.299, 0 s
+  stein2           triangles near/middle/far [[812, 130, 96]]  near 10 KB, rest 3 KB, height 0.168, 0 s
+  stein3           triangles near/middle/far [[776, 136, 48]]  near 9 KB, rest 3 KB, height 0.555, 0 s
+index: 57 models, 113 KB; middle and far 206 KB, near 415 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
