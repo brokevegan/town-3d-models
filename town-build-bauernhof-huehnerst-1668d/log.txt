@@ -1,0 +1,19 @@
+  detail 0: 355 of 8680 faces left out
+  detail 1: 36 of 2169 faces left out
+  small pieces left out for the limit of 700: 6 faces, up to 0.17 long
+  detail 2: 9 of 412 faces left out
+  bauernhof        triangles near/middle/far [[13670, 3110, 547], [13918, 3204, 547], [15659, 3808, 699], [15891, 3896, 699]]  near 157 KB, rest 60 KB, height 2.184, 5 s
+  detail 0: 454 of 5821 faces left out
+  detail 1: 34 of 1499 faces left out
+  small pieces left out for the limit of 700: 16 faces, up to 0.21 long
+  detail 2: 27 of 404 faces left out
+  huehnerstall     triangles near/middle/far [[7430, 2087, 536], [8852, 2469, 598], [10080, 2675, 694]]  near 115 KB, rest 46 KB, height 1.475, 3 s
+  detail 0: 313 of 10484 faces left out
+  detail 1: 44 of 2186 faces left out
+  small pieces left out for the limit of 700: 36 faces, up to 0.23 long
+  detail 2: 48 of 450 faces left out
+  kuhweide         triangles near/middle/far [[15916, 3276, 615], [17615, 3512, 633], [18914, 3892, 693]]  near 182 KB, rest 62 KB, height 2.503, 5 s
+index: 71 models, 166 KB; middle and far 169 KB, near 453 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
