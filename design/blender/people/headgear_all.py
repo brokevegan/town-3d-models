@@ -406,6 +406,11 @@ class Drape:
         if q[1] > 5.04:
             d = V3(math.sin(t), 0, math.cos(t)); o = V3(0, q[1], s.AX); h = s.B.tree(("head", "neck", "torso"))[0].ray_cast(Vector(o + d * 1.1), Vector(-d), 1.1); r = math.hypot(q[0], q[2] - s.AX); m = 1.1 - h[3] + lo if h[0] is not None else 0; return o + d * max(r, min(m, r + .16))
         a, n_, d, _ = s.B.near(q, ("neck", "torso", "head", "armL", "armR")); return q if d > lo else a + n_ * lo
+    def even(s, R, off):
+        """A row of the cloth clear of the skin, stretched evenly over what lifts it (ear, jaw, collar bone)."""
+        n = len(R); Q = [s.clear(t, q, off) for t, q in zip(s.T, R)]; r = np.array([math.hypot(q[0], q[2] - s.AX) for q in Q]); r0 = r.copy()
+        for _ in range(6): r = np.maximum(r, .25 * np.roll(r, 1) + .5 * r + .25 * np.roll(r, -1))
+        return [V3(q[0] * k, q[1], s.AX + (q[2] - s.AX) * k) for q, k in zip(Q, r / np.maximum(r0, 1e-6))]
     def wt(s, p): a = smooth(.02, -.30, p[1] - CHIN); return wmix(W(head=1), wmix(W(neck=1), W(chest=1), smooth(.35, 1, a)), a)
     def upper(s, m, off, rows, slot="hat", reg="", tone=1.0):
         return [m.ring([(lambda ph, k: s.B.at_ph(t, ph * k, off(t, k)))(s.B.ph_of(t, s.y0(t)), k) for t in s.T], "head") for k in rows]
@@ -419,8 +424,8 @@ class Drape:
             R = []
             for t, p, (r1, y1) in zip(s.T, start, E):
                 r0 = math.hypot(p[0], p[2] - s.AX); c = (max(r0, r1 * .55) + .02, lerp(y1, p[1], bulge)); r = (1 - k) ** 2 * r0 + 2 * k * (1 - k) * c[0] + k * k * r1; y = (1 - k) ** 2 * p[1] + 2 * k * (1 - k) * c[1] + k * k * y1; r += fold(t, k); q = V3(math.sin(t) * r, y, s.AX + math.cos(t) * r)
-                R.append(s.clear(t, q, off))
-            out.append(R)
+                R.append(q)
+            out.append(s.even(R, off))
         G = [list(start)] + out; n = len(s.T)
         for _ in range(3):
             H = [list(x) for x in G]
@@ -429,10 +434,7 @@ class Drape:
                     if k == 1 and s.free(s.T[i]): continue
                     H[k][i] = .5 * G[k][i] + .15 * (G[k][i - 1] + G[k][(i + 1) % n]) + .10 * (G[k - 1][i] + G[k + 1][i])
             G = H
-        for k in range(1, len(G)):
-            for i in range(n):
-                G[k][i] = s.clear(s.T[i], G[k][i], off)
-        return G[1:]
+        return [s.even(R, off) for R in G[1:]]
     def build(s, m, G, slot="hat", reg="", tone=1.0):
         n = len(s.T)
         for k, (a, b) in enumerate(zip(G, G[1:])):
@@ -573,6 +575,23 @@ PAL = dict(sole="#EFE8DA", metal="#C9CDD6", white="#FBF8F1", dark="#3A3340", lea
 OWN = {"beanie": "#3BA55D", "bobble": "#D94848", "cap": "#2F7BEA", "capback": "#D94848", "beret": "#B23A48", "bucket": "#8FA35A", "sunhat": "#E8C770", "fedora": "#5C4A3A", "flatcap": "#7A6A58", "cowboy": "#A8703C", "postcap": "#F2B62E", "captain": "#27407A", "hardhat": "#F2B33D", "helmet": "#2FB5A0", "toque": "#FFFFFF", "baker": "#F7F7F2", "headwrap": "#E59A0C", "hijab": "#2E9BB8", "turban": "#34406B", "kufi": "#F0EBDD", "kerchief": "#D94848", "hood": "#6C4CF5", "party": "#E0457F", "wizard": "#4E32C9",
     "sneakers": "#F4F1EA", "hightops": "#D94848", "boots": "#6B4A2E", "ankleboots": "#3A2A22", "wellies": "#3BA55D", "hiking": "#8C5A34", "loafers": "#5A3A22", "flats": "#B23A48", "heels": "#5B3A52", "sandals": "#A8703C", "clogs": "#F7F7F2", "slippers": "#8E5BD0",
     "backpack": "#F0642E", "shoulder": "#A8703C", "tote": "#F0EBDD", "postbag": "#F2B62E", "handbag": "#B23A48", "briefcase": "#5A3A22", "basket": "#C99A5A", "toolbelt": "#8C5A34", "beltbag": "#6C4CF5", "aviator": "#C9A24A", "sun": "#2A2A30"}
+def check(B, want):
+    """Numbers of parts: triangles of the four levels against the budget; pieces whose faces look inwards (their normals would be lit wrongly); creases."""
+    import importlib; [importlib.import_module(f[:-3]) for f in sorted(os.listdir(HERE)) if f.endswith(".py") and f.startswith("clothes_")]; import clothes; ALL = {**clothes.PARTS, **PARTS}
+    for id in [n for n in ALL if any(n.startswith(w) for w in want)]:
+        T_, bad = [], []
+        for q in range(4):
+            m, kw = ALL[id](B, q); T_.append(count(m)); w = weld(m); up_ = list(range(len(w.v)))
+            def root(i):
+                while up_[i] != i: up_[i] = up_[up_[i]]; i = up_[i]
+                return i
+            for f in w.f: [up_.__setitem__(root(i), root(f[0])) for i in f[1:]]
+            part = {}
+            for f, a in zip(w.f, w.a): part.setdefault(root(f[0]), []).append((f, a))
+            for k, F in part.items():
+                V = np.array([w.v[i] for f, _ in F for i in f]); c = V.mean(axis=0); vol = sum(np.dot(np.cross(w.v[f[0]] - c, w.v[f[i]] - c), w.v[f[i + 1]] - c) for f, _ in F for i in range(1, len(f) - 1)) / 6; size = float(np.prod(np.maximum(np.ptp(V, axis=0), .01)))
+                if vol < -.02 * size: bad.append(f"L{q}:{F[0][1][0]} {len(F)} faces at " + ",".join(f"{x:.2f}" for x in c))
+        b = BUDGET[id.split(":")[0]]; print(id, "/".join(map(str, T_)), "OVER" if any(x > y for x, y in zip(T_, b)) else "", *bad[:6], sep="  ", flush=True)
 def look(B, name, want, opt):
     """A sheet of pictures: one row per part, one column per person and direction. Hair is drawn as one closed shape, pressed into the hat as the app does it."""
     import bpy, importlib, colorsys; from mathutils import Matrix
@@ -630,4 +649,5 @@ if __name__ == "__main__":
     import base, time
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+    if a[0] == "check": check(B, rest[0].split(","))
     print("time", round(time.time() - t0, 1))

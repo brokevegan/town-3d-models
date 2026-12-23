@@ -65,7 +65,7 @@ All lengths in room units; x, y, z = middle of the foot of the part unless said 
 | lamps | `shade` a lamp shade that glows, `light(x, y, z, power)` where its light starts (floor lamp 1, table lamp .5), `lantern`, `walllamp` |
 | plants | `rubberplant`, `fernplant`, `trailing`, `leafblade`, `spray` and `plant` (drawn twigs: grass0-2 fern ivy tulip daisy lavender leafy oats wheat corn sunflower reed tomato hop moss) |
 | shells | `wallface` with holes, `window`, `skirting`, `wallcaps` (contains the floor edge), `slab`, `tiles` |
-| garden (town kit) | tried and good: `slope` roof tiles, `gutter`, `timber`, `win`, `door` (lamp=False), `flowerbox`, `patch` paving, `tufts`, `bench`, `pot`, `rock`. Not usable: `wall` and signs, shop windows (their pictures are not loaded here) |
+| garden (town kit) | tried and good: `slope` roof tiles, `gutter`, `timber`, `flowerbox`, `patch` paving, `tufts`, `bench`, `pot`, `rock`, `walllamp`. `win` and `door` (lamp=False) run, but nobody has looked at them here yet: they need a hole in `wallface`. Not usable: `wall`, signs and everything with window or shop pictures (those are not loaded here) |
 
 **Things that cost an hour if you do not know them**
 

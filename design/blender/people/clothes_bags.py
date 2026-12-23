@@ -55,7 +55,7 @@ def path_on(case, pts, n, h=0.0, side=1):
 def cord(m, P, r, w, slot="dark", seg=4, tone=1.0, caps=True): tube(P, r, seg, m=m, w=w, slot=slot, reg="torso", tone=tone, caps=(caps, caps))
 def clasp(m, p, n, up_, size, w, slot="gold", h=.014):
     """A small plate, a rounded square."""
-    y = unit(up_ - n * np.dot(up_, n)); x = np.cross(y, n); q = lambda k, z: m.ring([p + x * size[0] / 2 * sgn(math.cos(a), .5) * k + y * size[1] / 2 * sgn(math.sin(a), .5) * k + n * z for a in [TAU * (i + .5) / 8 for i in range(8)]], w); a, b, c = q(1, -.004), q(1, h * .7), q(.84, h); m.bridge(b, a, slot=slot, reg="torso"); m.bridge(c, b, slot=slot, reg="torso"); m.face(c, slot=slot, reg="torso")
+    y = unit(up_ - n * np.dot(up_, n)); x = np.cross(y, n); q = lambda k, z: m.ring([p + x * size[0] / 2 * sgn(math.cos(a), .5) * k + y * size[1] / 2 * sgn(math.sin(a), .5) * k + n * z for a in [TAU * (i + .5) / 8 for i in range(8)]], w); a, b, c = q(1, -.004), q(1, h * .7), q(.84, h); m.bridge(a, b, slot=slot, reg="torso"); m.bridge(b, c, slot=slot, reg="torso"); m.face(m.ring([m.v[i] for i in c], w), slot=slot, reg="torso")
 def frame_buckle(m, p, n, along, w_, w, slot="metal", r=.0095):
     x = unit(along - n * np.dot(along, n)); y = np.cross(n, x); tube([p + (x * a * .8 + y * b) * w_ * .62 + n * .012 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))], r, 4, m=m, slot=slot, reg="torso", caps=(False, False), up=n, w=w); tube([p - x * w_ * .5 + n * .016, p + x * w_ * .5 + n * .020], r * .7, 4, m=m, slot=slot, reg="torso", up=n, w=w)
 TRUNK = ("torso", "neck", "legL", "legR", "clavL", "clavR")
@@ -76,12 +76,12 @@ def loop(B, c, u, off, n, regs=("torso", "neck", "legL", "legR"), v=V3(0, 0, 1),
         X = np.array(H)
     C = np.vstack([X, X[:1]]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; i0 = int(np.argmax(X[:, 0])); s0 = L[i0]; S = [(s0 + L[-1] * k / n) % L[-1] for k in range(n)]; Y = np.array([[np.interp(x, L, C[:, 0]), np.interp(x, L, C[:, 1])] for x in S]); Y = (np.roll(Y, 1, 0) + 2 * Y + np.roll(Y, -1, 0)) / 4; T = np.roll(Y, -1, 0) - np.roll(Y, 1, 0); N = np.column_stack([T[:, 1], -T[:, 0]]); N /= np.linalg.norm(N, axis=1)[:, None]
     return [c + u * a + v * b for a, b in Y], [u * a + v * b for a, b in N]
-def strap(m, P, N, w, thick, slot, wts, closed=False, tone=1.0, edge=.010):
+def strap(m, P, N, w, thick, slot, wts, closed=False, tone=1.0, edge=.010, all_=False):
     """A strap: outside along P, `thick` towards the body, soft edges."""
     n = len(P); R = []
     for i in range(n):
         t = unit((P[(i + 1) % n] - P[i - 1]) if closed else (P[min(i + 1, n - 1)] - P[max(i - 1, 0)])); s_ = unit(np.cross(t, N[i])); a = w(i / (n - 1)) if callable(w) else w; q = [P[i] - s_ * a / 2 - N[i] * thick, P[i] - s_ * a / 2 - N[i] * edge, P[i] - s_ * (a / 2 - edge), P[i] + s_ * (a / 2 - edge), P[i] + s_ * a / 2 - N[i] * edge, P[i] + s_ * a / 2 - N[i] * thick]; R.append(m.ring(q, [wts(x) for x in q] if callable(wts) else wts))
-    for i in range(n if closed else n - 1): m.bridge(R[i], R[(i + 1) % n], closed=False, slot=slot, reg="torso", tone=tone)
+    for i in range(n if closed else n - 1): m.bridge(R[i], R[(i + 1) % n], closed=all_, slot=slot, reg="torso", tone=tone)
     return R
 tw_ = lambda p: torso_w(p[1], p[0])
 def back_z(B, x, y, side=-1):
@@ -105,9 +105,10 @@ def backpack(B, q, id):
             i = 12; frame_buckle(m, P[i], N[i], P[i + 1] - P[i], .080, tw_(P[i]), "black"); strap(m, [p + k * .006 for p, k in zip(P[2:12], N[2:12])], N[2:12], .080, .010, "bag", tw_, tone=.92, edge=.003)
             X_ = P[12]; d = V3(0, -1, 0); cord(m, [X_ + N[12] * .01, X_ + d * .10 + N[12] * .015, X_ + d * .20 + N[12] * .012], .010, tw_(X_), "bag2")
     if not q:
-        Pz, Nz = path_on(c, [(-.90, -.05), (-.90, .45), (-.70, .82), (0, .93), (.70, .82), (.90, .45), (.90, -.05)], 19, .003); cord(m, Pz, .011, w, "dark"); Pz, _ = path_on(pk, [(-.88, .30), (-.72, .72), (0, .84), (.72, .72), (.88, .30)], 13, .003); cord(m, Pz, .010, w, "dark"); p, k = pk.front(.55, .77, .008); tube([p, p - Y * .07 + k * .012], .010, 4, m=m, slot="metal", reg="torso", w=w)
-        p, k = pk.front(0, -.12, 0); clasp(m, p, k, Y, (.20, .15), w, "leather", .010); p2 = [c.P(pi / 2 + pi, .90), c.P(pi / 2 + pi, .985) + Y * .10, c.P(pi / 2 + pi, .985) + Y * .115 + Z * .07, c.c + Y * hy * .97 + Z * .06]; tube([mid + Y * hy * .93 - Z * .10 + X * -.09, mid + Y * (hy + .09) - Z * .10 + X * -.06, mid + Y * (hy + .09) - Z * .10 + X * .06, mid + Y * hy * .93 - Z * .10 + X * .09], (.020, .011), 6, m=m, slot="bag2", reg="torso", w=w)
-        for s in (1, -1): Ps, Ns = path_on(c, [(s * .98, .52), (s * .72, .50), (s * .48, .46)], 5, .010); strap(m, Ps, Ns, .050, .012, "bag2", w, edge=.004); clasp(m, Ps[-1], Ns[-1], Y, (.06, .07), w, "black", .016)
+        Pz, Nz = path_on(c, [(-.90, -.05), (-.90, .45), (-.70, .82), (0, .93), (.70, .82), (.90, .45), (.90, -.05)], 19, .003); cord(m, Pz, .011, w, "dark"); Pz, _ = path_on(pk, [(-.97, .60), (-.60, .66), (0, .68), (.60, .66), (.97, .60)], 13, .003); cord(m, Pz, .010, w, "dark"); p, k = pk.front(.62, .655, .008); tube([p, p - Y * .07 + k * .012], .010, 4, m=m, slot="metal", reg="torso", w=w)
+        p, k = pk.front(-.46, -.34, 0); clasp(m, p, k, Y, (.17, .12), w, "leather", .010); p2 = [c.P(pi / 2 + pi, .90), c.P(pi / 2 + pi, .985) + Y * .10, c.P(pi / 2 + pi, .985) + Y * .115 + Z * .07, c.c + Y * hy * .97 + Z * .06]; tube([mid + Y * hy * .93 - Z * .10 + X * -.09, mid + Y * (hy + .09) - Z * .10 + X * -.06, mid + Y * (hy + .09) - Z * .10 + X * .06, mid + Y * hy * .93 - Z * .10 + X * .09], (.020, .011), 6, m=m, slot="bag2", reg="torso", w=w)
+        Ps, Ns = path_on(c, [(x, .36) for x in (-.66, -.33, 0, .33, .66)], 9, .012); strap(m, Ps, Ns, .058, .014, "bag2", w, edge=.004)
+        for i in (0, 2, 4, 6, 8): clasp(m, Ps[i] + Ns[i] * .001, Ns[i], Y, (.016, .070), w, "bag", .008)
     return m, dict(mats={"bag": ["canvas", .80], "bag2": ["canvas", .86], "dark": ["plain", .7], "black": ["plain", .45]})
 
 # ---------- across the body ----------
@@ -125,20 +126,20 @@ def across(B, q, id):
         k = j / ks; row = []
         for i in range(nx):
             x = lerp(-1.0, 1.0, i / (nx - 1)); drop = .16 * abs(x) ** 3
-            if k < .34: z = lerp(-.80, .95, k / .34); y = 1.0 + .10 * math.sin(pi * min(1, k / .34)); p = c.c + ax[0] * x * size[0] / 2 * 1.01 + ax[1] * size[1] / 2 * y + ax[2] * z * size[2] / 2
-            else: y = lerp(.94, fl + drop, (k - .34) / .66); p, _ = c.front(x * .96, y, .018); p = p + ax[0] * x * .012
+            if k < .34: z = lerp(-.80, .95, k / .34); y = .985 + .07 * math.sin(pi * min(1, k / .34)) - .12 * abs(x) ** 4; p = c.c + ax[0] * x * size[0] / 2 * lerp(.86, .92, k / .34) + ax[1] * size[1] / 2 * y + ax[2] * z * size[2] / 2
+            else: y = lerp(.94, fl + drop, (k - .34) / .66); p, _ = c.front(x * .96, y, .018); p = p + ax[0] * x * .006
             row.append(p)
         G.append(m.ring(row, w))
-    for g, h in zip(G, G[1:]): m.bridge(g, h, closed=False, slot="bag", reg="torso", tone=1.06)
+    for g, h in zip(G, G[1:]): m.bridge(h, g, closed=False, slot="bag", reg="torso", tone=1.06)
     e = [m.v[i] for i in ([g[0] for g in G[:-1]] + G[-1] + [g[-1] for g in G[:-1]][::-1])]; cord(m, [p + ax[2] * -.004 for p in e], .010, w, "bag2", 4 if not q else 3)
     # strap: the loop, opened where the bag hangs
     tb = [c.P(0, .93), c.P(pi, .93)]; i0 = 0; n = len(P); k = [3, 2][q]; S_ = [P[i % n] for i in range(k, n - k + 1)]; Sn = [N[i % n] for i in range(k, n - k + 1)]
-    f, g = (tb[0], tb[1]) if np.linalg.norm(S_[0] - tb[0]) < np.linalg.norm(S_[0] - tb[1]) else (tb[1], tb[0]); S_ = [f - V3(0, .05, 0), f + V3(0, .05, 0)] + S_ + [g + V3(0, .05, 0), g - V3(0, .05, 0)]; Sn = [Sn[0], Sn[0]] + Sn + [Sn[-1], Sn[-1]]; wS = lambda p: wmix(torso_w(p[1], p[0]), w, smooth(up(3.62), up(3.36), p[1]) * smooth(.1, -.3, p[0])); strap(m, S_, Sn, .105 if post else .080, .050, "bag2", wS, edge=.008)
+    f, g = (tb[0], tb[1]) if np.linalg.norm(S_[0] - tb[0]) < np.linalg.norm(S_[0] - tb[1]) else (tb[1], tb[0]); S_ = [f - V3(0, .05, 0), f + V3(0, .05, 0)] + S_ + [g + V3(0, .05, 0), g - V3(0, .05, 0)]; o2 = unit(out + V3(0, .25, 0)); Sn = [o2, o2, unit(Sn[0] + o2)] + Sn[1:-1] + [unit(Sn[-1] + o2), o2, o2]; wS = lambda p: wmix(torso_w(p[1], p[0]), w, smooth(up(3.62), up(3.36), p[1]) * smooth(.1, -.3, p[0])); strap(m, S_, Sn, .105 if post else .080, .050, "bag2", wS, edge=.008, all_=True)
     if not q:
         j = len(S_) // 2 + 7; frame_buckle(m, S_[j], Sn[j], S_[j + 1] - S_[j], .095 if post else .074, tw_(S_[j]))
         for p in tb: clasp(m, p + V3(0, -.03, 0) + unit((p - c.c) * V3(1, 0, 1)) * .008, unit((p - c.c) * V3(1, 0, 1)), V3(0, 1, 0), (.07, .09), w, "metal", .012)
         if post:
-            p, nn = c.front(0, .50, .022); y = unit(V3(0, 1, 0) - nn * nn[1]); x = np.cross(y, nn); pl = lambda s_, z: m.ring([p + x * a_ * .150 * s_ + y * b_ * .096 * s_ + nn * z for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))], w); r0, r1 = pl(1, -.02), pl(1, .010); m.bridge(r1, r0, slot="white", reg="torso", tone=.85); m.face(m.ring([m.v[i] for i in r1], w), slot="white", reg="torso")
+            p, nn = c.front(0, .50, .022); y = unit(V3(0, 1, 0) - nn * nn[1]); x = np.cross(y, nn); pl = lambda s_, z: m.ring([p + x * a_ * .150 * s_ + y * b_ * .096 * s_ + nn * z for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))], w); r0, r1 = pl(1, -.02), pl(1, .010); m.bridge(r0, r1, slot="white", reg="torso", tone=.85); m.face(m.ring([m.v[i] for i in r1], w), slot="white", reg="torso")
             tube([p + x * -.142 + y * .088 + nn * .012, p + y * -.012 + nn * .013, p + x * .142 + y * .088 + nn * .012], .007, 4, m=m, slot="bag2", reg="torso", w=w, tone=.7)
             for dx, dy, wd, sl, rot in ((-.17, .10, .22, "white", .10), (.05, .13, .24, "cream", -.07), (.20, .08, .20, "white", .05)): b_ = V3(0, 1, 0) * math.cos(rot) + ax[0] * math.sin(rot); a_ = np.cross(b_, out); q_ = c.c + ax[1] * size[1] / 2 + ax[0] * dx - out * (.05 + .02 * dx); f = [m.ring([q_ + a_ * wd / 2 * i_ + b_ * h_ + out * z for i_, h_ in ((-1, -.05), (1, -.05), (1, dy), (-1, dy))], w) for z in (.006, -.006)]; m.face(f[0], slot=sl, reg="torso"); m.face(f[1][::-1], slot=sl, reg="torso", tone=.9); m.bridge(f[1], f[0], slot=sl, reg="torso", tone=.85)
         else: p, nn = c.front(0, .06, .020); clasp(m, p, nn, V3(0, 1, 0), (.085, .115), w, "gold", .018); Ps, Ns = path_on(c, [(-.86, .80), (-.80, .25), (-.45, .06), (0, .04), (.45, .06), (.80, .25), (.86, .80)], 15, .026); cord(m, Ps, .0045, w, "bag2", 3, .8)
@@ -190,7 +191,7 @@ class Held:
 def handle(m, z, y, top, r, slot, q, x=0.0, flat=1.0, w=1.0, n=(13, 7)):
     """A handle from (z, y) over the fist (height `top`) to (-z, y)."""
     P = spline([V3(x, y, z), V3(x, lerp(y, top, .55), z * .86), V3(x, top - .012, z * .34 * w), V3(x, top, 0), V3(x, top - .012, -z * .34 * w), V3(x, lerp(y, top, .55), -z * .86), V3(x, y, -z)], n[q]); tube(P, r if isinstance(r, tuple) else (r, r * flat), [6, 4][q], m=m, slot=slot, reg="torso", up=V3(1, 0, 0)); return P
-AX = (V3(0, 0, 1), V3(0, 1, 0), V3(1, 0, 0))      # a case with its front turned outwards
+AX = (V3(0, 0, -1), V3(0, 1, 0), V3(1, 0, 0))      # a case with its front turned outwards
 @bag("tote")
 def tote(B, q, id):
     """A cloth bag: two long handles, a turned hem, soft folds, a heart printed on it."""
@@ -216,11 +217,11 @@ def handbag(B, q, id):
         k = j / ks; row = []
         for i in range(nx):
             x = lerp(-1, 1, i / (nx - 1)); low = lerp(-.10, .62, abs(x) ** 2.4); y = lerp(1, low, smooth(.0, 1, (k - .28) / .72)) if k > .28 else 1.0
-            if k <= .28: p = c.c + V3(lerp(-.055, .055, k / .28), .25 + .012 * math.sin(pi * k / .28), x * .235)
+            if k <= .28: p = c.c + V3(lerp(-.055, .055, k / .28), .25 + .012 * math.sin(pi * k / .28) - .03 * abs(x) ** 4, x * -.225)
             else: p, _ = c.front(x * .94, min(.965, y), .016)
             row.append(p)
         G.append(m.ring(row, None))
-    for a, b in zip(G, G[1:]): m.bridge(a, b, closed=False, slot="bag", reg="torso", tone=1.05)
+    for a, b in zip(G, G[1:]): m.bridge(b, a, closed=False, slot="bag", reg="torso", tone=1.05)
     cord(m, [m.v[g[0]] for g in G[2 if not q else 1:-1]] + [m.v[i] for i in G[-1]] + [m.v[g[-1]] for g in G[2 if not q else 1:-1]][::-1], .009, None, "bag2", 4 if not q else 3); p, nn = c.front(0, -.04, .020); clasp(m, p, nn, V3(0, 1, 0), (.090, .090), None, "gold", .022); handle(m, .175, -.36, .004, (.022, .020), "bag2", q)
     if not q:
         for z in (.175, -.175): tube([V3(.0, -.355, z) + V3(0, .034 * math.cos(a), .034 * math.sin(a)) for a in [TAU * i / 8 for i in range(9)]], .008, 4, m=m, slot="gold", reg="torso", caps=(False, False), up=V3(1, 0, 0)); clasp(m, V3(.085, -.42, z), unit(V3(1, .25, 0)), V3(0, 1, 0), (.050, .075), None, "bag2", .010)
@@ -235,11 +236,11 @@ def briefcase(B, q, id):
         k = j / ks; row = []
         for i in range(nx):
             x = lerp(-1, 1, i / (nx - 1)); low = -.12 + .12 * abs(x) ** 5
-            if k <= .30: p = c.c + V3(lerp(-.112, .112, k / .30), .342 + .010 * math.sin(pi * k / .30), x * .500)
-            else: p, _ = c.front(x * .975, lerp(.95, low, (k - .30) / .70), .015); p = p + V3(0, 0, x * .010)
+            if k <= .30: p = c.c + V3(lerp(-.112, .112, k / .30), .342 + .010 * math.sin(pi * k / .30) - .02 * abs(x) ** 6, x * -.480)
+            else: p, _ = c.front(x * .975, lerp(.95, low, (k - .30) / .70), .015); p = p - V3(0, 0, x * .008)
             row.append(p)
         G.append(m.ring(row, None))
-    for a, b in zip(G, G[1:]): m.bridge(a, b, closed=False, slot="bag", reg="torso", tone=1.06)
+    for a, b in zip(G, G[1:]): m.bridge(b, a, closed=False, slot="bag", reg="torso", tone=1.06)
     cord(m, [m.v[g[0]] for g in G[:-1]] + [m.v[i] for i in G[-1]] + [m.v[g[-1]] for g in G[:-1]][::-1], .008, None, "bag2", 4 if not q else 3); handle(m, .150, -.13, .004, (.026, .022), "bag2", q, w=1.35)
     if not q:
         for z in (.150, -.150): clasp(m, V3(.03, -.118, z), V3(0, 1, 0), V3(0, 0, 1), (.070, .060), None, "metal", .014)
