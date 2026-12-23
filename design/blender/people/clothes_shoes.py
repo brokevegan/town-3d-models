@@ -134,10 +134,11 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
         m.face(g, slot="skin", reg="shoe")
     return slim(m, n[q]) if count(m) > n[q] else m
 _LEGS = {}
-def under(B, q, m, gap=.014):
+def under(B, q, m, gap=.014, free=False):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     straight jeans of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
-    Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well."""
+    Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well.
+    free: the shoe hides the skin of the lower shin (zone "shinB"), so its shaft may go in as far as it has to; from very far also at its top edge."""
     if q not in _LEGS: _LEGS[q] = jeans(B, q)[0].bvh()
     t, sk = _LEGS[q], B.tree(("legL", "footL"))[0]; Y = np.linspace(.28, 1.5, 14); C = np.array([np.mean(np.array(B.leg(y, 0, 16)), axis=0) for y in Y]); K = []
     for i, p in enumerate(m.v):
@@ -154,7 +155,9 @@ def under(B, q, m, gap=.014):
     for _ in range(2): G = .5 * G + .25 * np.roll(G, 1, 1) + .25 * np.roll(G, -1, 1); G = .5 * G + .25 * np.vstack([G[1:], G[-1:]]) + .25 * np.vstack([G[:1], G[:-1]])
     for i, d, o, room, a, y in K:
         j, k = int(y), int(a); u, v = y - j, a - k; top = max(o, lerp(lerp(G[j, k % 16], G[j, (k + 1) % 16], v), lerp(G[j + 1, k % 16], G[j + 1, (k + 1) % 16], v), u)); x = o
-        if top > room: x = min(o, max(min(o, .007), o * max(room, .016) / top))      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
+        if top > room:      # every layer moves in by the same share, so they keep their order and their distances; the innermost stays just over the skin
+            r = room if free and (q == 3 or dn(m.v[i][1]) < .92) else max(room, .009); x = o * r / top if r >= .009 else o - top + r
+            if r is not room: x = min(o, max(min(o, .007), x))
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.27, .33, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
@@ -198,8 +201,8 @@ def shoe(*names):
                 if q > 1:
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
-                under(B, q, m)
-                if q: cover(m, ref, leg_points(B), [0, .005, .009, .012][q])
+                free = "shinB" in meta.get("hide", ()); under(B, q, m, free=free)
+                if q and not (free and q == 3): cover(m, ref, [(p, d) for p, d in leg_points(B) if not free or dn(p[1]) > .95], [0, .005, .009, .012][q])
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
         return fn
@@ -272,7 +275,7 @@ def boots(B, q, id):
         s.seam([(pi - 1.16, .02), (pi - 1.05, .26), (pi - .70, .39), (pi, .39), (pi + .70, .39), (pi + 1.05, .26), (pi + 1.16, .02)], .005, tone=.78)
         p, n = s.on(*at_(pi / 2 + .50), .011); s.buckle(p, n, s.on(*at_(pi / 2 + .75))[0] - p, .100)
         for c in (pi / 2, -pi / 2): s.seam([(c, 1.08), (c, 1.4), (c, 1.9)], .0045, tone=.82, k=9); p, n = s.on(c, 1.80, .002); L = [p + n * a + V3(0, b, 0) for a, b in ((0, 0), (.010, .06), (.012, .115), (-.004, .130), (-.020, .10), (-.020, .04))]; o = V3(n[0], 0, n[2]); ribbon(s.m, L, [o, o, unit(o + V3(0, .6, 0)), V3(0, 1, 0), -o, -o], .050, "shoes2", reg="legL", h=.005)
-    return s.done(), dict(mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
+    return s.done(), dict(hide=["foot", "shinB"], mats={"shoes": ["leather", .50], "shoes2": ["leather", .45], "sole": ["wood", .7]})
 @shoe("wellies")
 def wellies(B, q, id):
     """Rubber boots: one smooth piece with a rib round the toe, a treaded sole, a strengthened heel and a band at the top."""
@@ -281,7 +284,7 @@ def wellies(B, q, id):
     rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.20, 1.52, 1.88, 1.88, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or v < .12 or near_(t, 0) < .5 and v < .84 and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.018, deep=.10, slot="shoes2", inside="shoes", reg="legL")
     if not q:
         s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.875) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.010, closed=True); s.band([(pi / 2 - .5, 1.62), (pi / 2 - .1, 1.64), (pi / 2 + .3, 1.66), (pi / 2 + .62, 1.68)], .044, "shoes2", h=.012, lift=.002); p, n = s.on(pi / 2 + .12, 1.65, .012); s.buckle(p, n, s.on(pi / 2 + .5, 1.67)[0] - p, .058)
-    return s.done(), dict(mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
+    return s.done(), dict(hide=["foot", "shinB"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
 
 # ---------- low and open shoes: the foot shows ----------
 def bow(s, th, v, big, q, slot="shoes2"):
