@@ -1,9 +1,10 @@
 {
  "name": "town-build-baeckerei-98d4c",
- "id": "1797985652",
+ "id": "1797985917",
  "exit": 0,
- "seconds": 22,
+ "seconds": 21,
  "files": [
+  "design/blender/town/heads/baeckerei.json",
   "js/town/assets/town/baeckerei.bin",
   "js/town/assets/town/baeckerei.near.bin",
   "js/town/assets/town/index.json"
