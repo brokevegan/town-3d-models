@@ -466,13 +466,13 @@ def weld(m, B, d):
     m.f, m.a = [f for k, f in enumerate(m.f) if k not in dead], [a for k, a in enumerate(m.a) if k not in dead]; return m
 def under_arm(m, B, g, least=.012, times=10):
     """Without sleeves: when the arms hang, the skin at the front of the armpit bulges. There the cloth moves out until the body's own arm stays under it (levels 1 to 3; a coarse face has no point where the bulge is)."""
-    import clips
+    import clips; from mathutils.bvhtree import BVHTree
     goal = clips.CLIPS["idle"]["fn"](.1); I = [i for i in sorted({i for f, z in zip(B.F, app_zone(B)) if z == "uparmA" for i in f}) if B.V[i][1] > up(3.8) and g(B.V[i]) < -.01]; ks = [k for k, a in enumerate(m.a) if a[0] != "skin" and a[2] == "torso"]; far = {}
     if not I: return m
     for mix in ({}, dict(fem=1), dict(masc=1, heavy=.9)):
         S = posed(B, B.shaped(B.V[I], B.W[I], mix), B.W[I], mix, goal)
         for _ in range(times):
-            P, Wt = np.array(m.v), np.array(m.w); X = posed(B, B.shaped(P, Wt, mix), Wt, mix, goal); t = Mesh(); t.v = list(X); t.f = [m.f[k] for k in ks]; t.a = [m.a[k] for k in ks]; tr = t.bvh(); push = {}; N = m.normals()
+            P, Wt = np.array(m.v), np.array(m.w); X = posed(B, B.shaped(P, Wt, mix), Wt, mix, goal); tr = BVHTree.FromPolygons([Vector(p) for p in X], [tuple(m.f[k]) for k in ks]); push = {}; N = m.normals()
             for p in S:
                 h = tr.find_nearest(Vector(p), .2)
                 if h[0] is None: continue
