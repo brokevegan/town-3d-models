@@ -1,32 +1,20 @@
-open hand: along -0.376..0.639  thumb side -0.186..0.202  palm -0.105..0.205
-fingL [ 0.364  0.    -0.001]
-tipL [ 0.474 -0.014  0.047]
-indxL [0.367 0.093 0.015]
-indtL [0.453 0.085 0.046]
-thumbL [0.132 0.087 0.011]
-curl 0.0  room for a rod r=0.072 at along 0.285, palm depth 0.15   knuckle line reaches 0.639, palm out 0.159
-curl 0.2  room for a rod r=0.136 at along 0.18, palm depth 0.24   knuckle line reaches 0.544, palm out 0.253
-curl 0.3  room for a rod r=0.163 at along 0.15, palm depth 0.27   knuckle line reaches 0.481, palm out 0.277
-curl 0.4  room for a rod r=0.177 at along 0.15, palm depth 0.285   knuckle line reaches 0.444, palm out 0.288
-curl 0.5  room for a rod r=0.163 at along 0.15, palm depth 0.27   knuckle line reaches 0.428, palm out 0.282
-curl 0.6  room for a rod r=0.112 at along 0.15, palm depth 0.225   knuckle line reaches 0.412, palm out 0.259
-curl 0.7  room for a rod r=0.068 at along 0.15, palm depth 0.165   knuckle line reaches 0.395, palm out 0.222
-curl 0.8  room for a rod r=0.032 at along 0.15, palm depth 0.135   knuckle line reaches 0.381, palm out 0.174
-curl 0.9  room for a rod r=0.040 at along 0.165, palm depth 0.03   knuckle line reaches 0.376, palm out 0.132
-curl 1.0  room for a rod r=0.031 at along 0.165, palm depth 0.12   knuckle line reaches 0.375, palm out 0.127
-curl 1.1  room for a rod r=0.029 at along 0.15, palm depth 0.045   knuckle line reaches 0.373, palm out 0.118
-palm at 0.05 [None, 0.071, 0.072, 0.058, None]
-palm at 0.15 [0.065, 0.08, 0.079, 0.113, 0.108]
-palm at 0.25 [0.076, 0.069, 0.066, 0.083, 0.16]
-palm at 0.35 [0.079, 0.067, 0.081, 0.073, None]
-palm at 0.45 [None, 0.109, 0.106, 0.128, None]
-palm at 0.55 [None, None, None, 0.188, None]
-palm at 0.65 [None, None, None, None, None]
+rod r=0.012: curl (0.9, 0.2, 0.1) index (0.9, 0.9) rod at along 0.300, out of the palm 0.092   errors 0.018 0.070 0.005
+rod r=0.030: curl (0.5, 0.7, 0.5) index (0.1, 1.1) rod at along 0.300, out of the palm 0.110   errors 0.022 0.066 0.016
+rod r=0.045: curl (0.3, 0.7, 0.6) index (0.1, 0.9) rod at along 0.320, out of the palm 0.125   errors 0.018 0.060 0.016
+rod r=0.060: curl (0.2, 0.7, 0.8) index (0.3, 0.5) rod at along 0.320, out of the palm 0.140   errors 0.015 0.059 0.017
+rod r=0.085: curl (0.2, 0.6, 1.2) index (0.2, 0.6) rod at along 0.300, out of the palm 0.165   errors 0.015 0.060 0.013
+rod r=0.110: curl (0.2, 0.6, 1.5) index (0.7, 1.2) rod at along 0.280, out of the palm 0.205   errors 0.021 0.042 0.007
+rod r=0.140: curl (0.2, 0.4, 1.7) index (0.7, 1.2) rod at along 0.280, out of the palm 0.235   errors 0.022 0.040 0.006
+rod r=0.170: curl (0.2, 0.4, 2.0) index (0.7, 1.2) rod at along 0.260, out of the palm 0.265   errors 0.025 0.042 0.004
+flat (-0.1, -0.05, 0.1) [[None, 0.071, 0.072, 0.063, None], [0.078, 0.079, 0.079, 0.108, 0.115], [0.08, 0.066, 0.066, 0.082, 0.133], [None, 0.072, 0.084, 0.076, None], [0.07, None, 0.074, 0.084, None], [0.102, None, 0.085, 0.116, None], [None, None, None, None, None]] thumb [0.389 0.197 0.214]
+flat (-0.2, -0.1, 0) [[None, 0.071, 0.072, 0.062, None], [0.078, 0.079, 0.079, 0.108, 0.113], [0.08, 0.066, 0.066, 0.081, 0.128], [0.061, 0.077, 0.085, 0.077, None], [0.056, 0.034, 0.063, 0.072, None], [0.066, None, 0.055, 0.085, None], [0.058, None, None, 0.079, None]] thumb [0.393 0.202 0.205]
+flat (-0.3, -0.15, -0.2) [[None, 0.071, 0.071, 0.061, None], [0.078, 0.079, 0.078, 0.108, 0.111], [0.08, 0.066, 0.066, 0.079, 0.119], [0.071, 0.079, 0.084, 0.077, None], [0.043, 0.031, 0.052, 0.064, None], [0.033, None, 0.025, 0.056, None], [0.017, None, None, 0.045, None]] thumb [0.396 0.214 0.191]
+flat (-0.35, -0.25, -0.3) [[None, 0.071, 0.071, 0.059, None], [0.078, 0.079, 0.078, 0.106, 0.111], [0.08, 0.066, 0.066, 0.078, 0.115], [0.075, 0.079, 0.083, 0.078, None], [0.037, 0.029, 0.047, 0.059, None], [0.011, None, 0.003, 0.033, None], [-0.021, None, None, 0.011, None]] thumb [0.395 0.22  0.186]
 /home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   c = cols.get(sl, "#B0A090"); c = c if isinstance(c, tuple) else (c, .6, 0); mt = bpy.data.materials.new(str(k)); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*[lin(int(c[0][j:j + 2], 16) / 255) * min(1.2, .45 + .55 * tone) for j in (1, 3, 5)], 1); b.inputs["Roughness"].default_value = c[1]; b.inputs["Metallic"].default_value = c[2]; me.materials.append(mt); mats[k] = len(me.materials) - 1
 /home/runner/work/town-3d-models/town-3d-models/design/blender/people/props_all.py:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
   w = bpy.data.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.62, .70, .80, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .75; sc.world = w
-00:33.135  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-hand.jpg'
+00:39.312  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-hand.jpg'
 picture design/blender/people/out/props-hand.jpg
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
