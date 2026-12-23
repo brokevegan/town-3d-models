@@ -1,0 +1,31 @@
+  earrings:stud: 180 / 42 / 10 / 8 triangles, 0.1 s
+  earrings:pearl: 264 / 112 / 70 / 56 triangles, 0.0 s
+  earrings:hoop: 528 / 192 / 96 / 72 triangles, 0.1 s
+  earrings:drop: 474 / 228 / 24 / 24 triangles, 0.1 s
+  earrings:tri: 210 / 168 / 44 / 44 triangles, 0.0 s
+  earrings:star: 40 / 40 / 40 / 20 triangles, 0.0 s
+  earrings:tassel: 330 / 216 / 56 / 56 triangles, 0.1 s
+  earrings:cuff: 264 / 180 / 48 / 40 triangles, 0.0 s
+  earrings:pencil: 108 / 108 / 32 / 32 triangles, 0.1 s
+  earrings:aid: 446 / 212 / 32 / 18 triangles, 0.1 s
+  earrings:bud: 756 / 392 / 72 / 56 triangles, 0.1 s
+  hairAcc:bow: 440 / 170 / 88 / 56 triangles, 0.1 s
+  hairAcc:clips: 528 / 208 / 12 / 8 triangles, 0.1 s
+  hairAcc:flower: 180 / 90 / 54 / 42 triangles, 0.1 s
+  hairAcc:flowercrown: 1080 / 804 / 450 / 216 triangles, 0.5 s
+  hairAcc:headband: 400 / 150 / 80 / 42 triangles, 0.1 s
+  hairAcc:sweatband: 480 / 144 / 64 / 40 triangles, 0.1 s
+  hairAcc:headphones: 1492 / 472 / 186 / 92 triangles, 0.3 s
+  hairAcc:earmuffs: 1040 / 390 / 176 / 90 triangles, 0.3 s
+  hairAcc:shades_up: 772 / 336 / 164 / 124 triangles, 0.2 s
+  necklace:chain: 320 / 156 / 96 / 60 triangles, 0.1 s
+  necklace:pendant: 416 / 236 / 128 / 64 triangles, 0.1 s
+  necklace:locket: 608 / 228 / 144 / 96 triangles, 0.1 s
+  necklace:pearls: 1368 / 380 / 192 / 72 triangles, 0.2 s
+  necklace:beads: 936 / 260 / 136 / 72 triangles, 0.1 s
+  necklace:choker: 352 / 222 / 29 / 16 triangles, 0.1 s
+written kB [151, 195]
+time 18.0
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
