@@ -110,7 +110,7 @@ class Long(Hair):
                 for i, p in enumerate(Q):
                     y = p[1] - CHIN
                     if y > -.15:      # the neck fold of heavy people needs room for the surface and the locks over it
-                        w = s.out(p); l = lack(sk, p, skin * k[i] + .024 * k[i] * gauss(y - .20, .15) * smooth(1.7, 2.4, abs(math.atan2(p[0], p[2] - AX))), w) * min(1, k[i] * 2)
+                        w = s.out(p); l = lack(sk, p, skin * k[i] + .026 * k[i] * gauss(P[i][1] - CHIN - .30, .16) * smooth(1.7, 2.4, abs(math.atan2(P[i][0], P[i][2] - AX))), w) * min(1, k[i] * 2)
                         if l > best[i]: best[i] = l; U[i] = w * l
                     if y < .10:
                         l, w = over(sh, p, cloth * smooth(.10, -.06, y))
