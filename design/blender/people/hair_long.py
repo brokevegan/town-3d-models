@@ -94,11 +94,22 @@ def over(tree, p, need):
 
 class SoftTree:
     """A tree for the baked shadow in which locks darken each other only half as much: with so few points a covered lock would show a black field where it comes out."""
-    def __init__(s, tree, soft): s.tree, s.soft = tree, soft
-    def ray_cast(s, o, d, dist=9.0): h = s.tree.ray_cast(o, d, dist); return (h[0], h[1], h[2], lerp(h[3], dist, .55)) if h[0] is not None and s.soft[h[2]] else h
+    def __init__(s, tree, soft, pts=()):
+        from mathutils.kdtree import KDTree
+        s.tree, s.soft, s.own = tree, soft, KDTree(max(1, len(pts)))
+        for i, p in enumerate(pts): s.own.insert(p, i)
+        s.own.balance()
+    def ray_cast(s, o, d, dist=9.0):
+        h = s.tree.ray_cast(o, d, dist)
+        if h[0] is None: return h
+        if s.soft[h[2]]: return h[0], h[1], h[2], lerp(h[3], dist, .55)
+        if h[1].dot(d) > 0:      # a lock that dips under the closed surface and looks at it from below: on another body this piece can come out, so it stays nearly as light as its neighbours
+            q = s.own.find(o)
+            if q[0] is not None and q[2] < .0155: return h[0], h[1], h[2], lerp(h[3], dist, .80)
+        return h
     def __getattr__(s, k): return getattr(s.__dict__["tree"], k)
 class SoftMesh(Mesh):
-    def bvh(s): return SoftTree(super().bvh(), [k for f, k in zip(s.f, s.soft) for _ in range(len(f) - 2)])
+    def bvh(s): return SoftTree(super().bvh(), [k for f, k in zip(s.f, s.soft) for _ in range(len(f) - 2)], [s.v[i] for i in sorted({i for f, k in zip(s.f, s.soft) if k for i in f})])
 
 class Long(Hair):
     def __init__(s, B, q, seed=1): super().__init__(B, q, seed); s.ln = hairline(); s.nrm = s.N; s.hold, s.on, s.skin, s.inner = {}, None, [], []; s.locks, s.is_lock = set(), False; s.vol = lambda t, ph: .05
