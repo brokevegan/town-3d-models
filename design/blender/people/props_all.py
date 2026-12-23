@@ -97,7 +97,9 @@ class Kit(Mesh):
         for k, on in ((0, caps[0]), (-1, caps[1])):
             if on: s.face(rings[k] if k else rings[k][::-1], slot, tone)
         return s
-    def rope(s, P, r, slot="wicker2", tone=1.0, n=20, turns=6): return s.rod(P, r, s.n(4, 3, 3), slot, tone, n=s.n(n, max(4, n // 3), max(3, n // 5)), twist=turns if s.q == 1 else 0, caps=(False, False))
+    def rope(s, P, r, slot="wicker2", tone=1.0, n=20):
+        """Twisted cane or cord: an angular rod that turns a little with every step."""
+        n = s.n(n, max(4, n // 3), max(3, n // 5)); return s.rod(P, r, s.n(4, 3, 3), slot, tone, n=n, twist=(n - 1) * .095 if s.q == 1 else 0, caps=(False, False))
     def ball(s, r, seg=8, rows=5, slot="red", tone=1.0, at=(0, 0, 0), wob=None, R=None):
         """r: number or three radii; wob(direction) -> factor."""
         r = V3(*((r, r, r) if not isinstance(r, tuple) else r)); R = np.eye(3) if R is None else R; at = np.array(at, float)
@@ -170,7 +172,8 @@ def seat(name, k, turn=None):
     if isinstance(T, str): # "thumb": +y runs out of the fist at the thumb, +z towards the fingers; "palm": the thing lies flat in the hand, its -z side faces the palm's way (to the person)
         H = G["hand" + s]; th, fi, out = H @ V3(0, 0, 1), H @ (AD * mx), H @ (PN * mx); yy, zz = (th, fi) if T == "thumb" else (unit(V3(0, 1, 0) + out * -out[1]), -out); T = np.column_stack([np.cross(yy, zz), yy, zz])
     R = G["hand" + s].T @ T; h = np.array(k.hand, float) * CM; m = dict(bone="hand" + s, at=r4(c - R @ h), turn=r4(rig.quat(R)), pose="hold_" + name, arms=arms, hand=r4(h))
-    if k.hand2 is not None: m["hand2"] = r4(np.array(k.hand2) * CM); m["palm"] = r4(c); m["palm2"] = r4(c * V3(-1, 1, 1))
+    if k.hand2 is not None: m["hand2"] = r4(np.array(k.hand2) * CM)
+    if arms == "LR" and k.hand2 is not None: m["palm"] = r4(c); m["palm2"] = r4(c * V3(-1, 1, 1))      # it lies on both palms: the app puts it in the middle between them
     return m
 
 # ---------- from a Kit to what the app loads ----------
@@ -254,7 +257,7 @@ def basket(k, r=13, h=12, high=20, liner=None):
     """A round wicker basket: staves, a plaited rim, a handle of twisted cane with a bound grip. Contents lie at about y = h - 1."""
     seg = k.n(24, 9, 7); wave = lambda a, rr, y: 1 + (.016 * math.cos(a * seg / 2) if k.q == 1 else 0)
     k.lathe([(r * .62, 0), (r * .70, .6), (r * .86, h * .45), (r * .97, h * .92), (r, h)] if k.q == 1 else [(r * .62, 0), (r * .85, h * .45), (r, h)], seg, "wicker", wob=wave); k.lathe([(r * .94, h), (r * .82, h * .5), (r * .6, 1.2), (0, 1.0)] if k.q == 1 else [(r * .94, h), (0, h * .35)], seg, "wicker", .72); k.tex("cyl", 1)
-    k.rope(circle(r * .985, h + .2, k.n(28, 9, 7)), 1.25, "wicker2", n=k.n(29, 10, 8), turns=7); P = arch(r * .95, high, h - 1.5, 11, e=.8); k.rope(P, .75, "wicker2", n=17, turns=5)
+    k.rope(circle(r * .985, h + .2, 32), 1.25, "wicker2", n=33); P = arch(r * .95, high, h - 1.5, 11, e=.8); k.rope(P, .75, "wicker2", n=19)
     top = [p for p in spline(P, 33)][12:21]; k.rod(top, 1.25, k.n(7, 4, 3), "reed", n=k.n(5, 3, 2), flat=.9); k.hand = top[4]; return k
 def tomato(q, s=1.0, seed=1):
     k = Kit(q); r = 3.7 * s; f = noise(seed, .05); ribs = lambda d: f(d) * (1 + .05 * math.cos(5 * math.atan2(d[2], d[0])) * max(0, d[1])) * (1 - .16 * max(0, d[1]) ** 8)
@@ -340,12 +343,15 @@ def _render(k, path, centre, width, size, spp=28, up=14, labels=()):
 def _args(a): opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x] or list(THINGS); return opt, [i for x in ids for i in ([x] if x in THINGS else [t for t in THINGS if THINGS[t][1] == x])]
 def look(a):
     """Things on a sheet, each filling its field, turned a little; the number under each = triangles."""
-    opt, ids = _args(a); q, cols, per = int(opt.get("l", 1)), int(opt.get("cols", 6)), int(opt.get("per", 36)); turn = float(opt.get("turn", 28)); up = float(opt.get("up", 22))
-    for s in range(0, len(ids), per):
-        part, out, lab = ids[s:s + per], Kit(), []; rows = -(-len(part) // cols)
-        for i, id in enumerate(part):
-            k = make(id, q); V = np.array(k.v); lo, hi = V.min(axis=0), V.max(axis=0); c = (lo + hi) / 2; R = rot(0, turn if THINGS[id][1] != "sheet" else 180 + turn * .6 if opt.get("back") else turn * .6); z = 1.62 / max(np.ptp(V[:, 1]) + .30 * np.hypot(*np.ptp(V[:, [0, 2]], axis=0)), .93 * np.hypot(np.ptp(V[:, 0]), .6 * np.ptp(V[:, 2])), 1e-3); at = V3(i % cols * 2, -(i // cols) * 2.05 / math.cos(math.radians(up)), 0); o = Kit(); o.put(k, -c); out.put(o, at, R, z); lab.append((f"{id}  {len(k.f)}", at[0], at[1] - 1.02 / math.cos(math.radians(up)), 1.2 * math.sin(math.radians(up)), .15)); print(id, "triangles", len(k.f), "before the cut", k.raw, "colours", len({a[0] for a in k.a}), "size cm", np.round(hi - lo, 1), flush=True)
-        _render(out, os.path.join(OUT, opt.get("out", "props-look") + (f"-{s // per + 1}" if len(ids) > per else "") + ".jpg"), ((cols - 1), -(rows - 1) * 1.025 / math.cos(math.radians(up)) - .06, 0), 2 * max(cols, rows * 1.03), (cols * 250, round(rows * 257)) if cols >= rows else (cols * 250, round(rows * 257)), up=up, labels=lab)
+    opt, ids = _args(a); q, cols, per, px = int(opt.get("l", 1)), int(opt.get("cols", 6)), int(opt.get("per", 36)), int(opt.get("px", 250)); turn = float(opt.get("turn", 28)); up = float(opt.get("up", 22)); ce, se = math.cos(math.radians(up)), math.sin(math.radians(up)); jobs = []
+    for id in ids:
+        k = make(id, q); V = np.array(k.v); print(id, "triangles", len(k.f), "" if len(k.f) <= LIMIT[q] else "TOO MANY", "uncut", k.raw, "points", len(k.v), "colours", len({a[0] for a in k.a}), "size cm", np.round(np.ptp(V, axis=0), 1), flush=True); jobs.append((id, k))
+        if np.ptp(V[:, 1]) > 80 and q == 1: h = Kit(); h.put(k); top = V[:, 1].max() - 34; keep = [j for j, f in enumerate(h.f) if np.mean([h.v[i][1] for i in f]) > top - 12]; h.f, h.a, h.u = [h.f[j] for j in keep], [h.a[j] for j in keep], [h.u[j] for j in keep]; h.v = [p if p[1] > top else V3(p[0], top, p[2]) for p in h.v]; jobs.append((id + " (end)", tidy(h)))
+    for s in range(0, len(jobs), per):
+        part, out, lab = jobs[s:s + per], Kit(), []; rows = -(-len(part) // cols)
+        for i, (id, k) in enumerate(part):
+            V = np.array(k.v); lo, hi = V.min(axis=0), V.max(axis=0); c = (lo + hi) / 2; hold = THINGS[id.split()[0]][1]; R = rot(0, turn if hold != "sheet" else 180 + turn * .6 if opt.get("back") else turn * .6); z = 1.62 / max(np.ptp(V[:, 1]) * ce + se * np.hypot(*np.ptp(V[:, [0, 2]], axis=0)), .93 * np.hypot(np.ptp(V[:, 0]), .6 * np.ptp(V[:, 2])), 1e-3); at = V3(i % cols * 2, -(i // cols) * 2.05 / ce, 0); o = Kit(); o.put(k, -c); out.put(o, at, R, z); lab.append((f"{id}  {len(k.f)}", at[0], at[1] - 1.02 / ce, 0, .15))
+        _render(out, os.path.join(OUT, opt.get("out", "props-look") + (f"-{s // per + 1}" if len(jobs) > per else "") + ".jpg"), ((cols - 1), -(rows - 1) * 1.025 / ce - .06, 0), 2 * max(cols, rows * 1.03), (cols * px, round(rows * px * 1.03)), up=up, labels=lab)
 
 WHO = {"kid": dict(kid=1, fem=.25), "woman": dict(fem=1), "heavy": dict(masc=1, heavy=.95), "man": dict(masc=1), "old": dict(fem=1, elder=1, heavy=.3)}; DRESS = {"kid": ("#E0A93A", "#3F5F8F"), "woman": ("#E8E2D4", "#46597A"), "heavy": ("#8A3A32", "#3F5F8F"), "man": ("#4E6E8E", "#39424F"), "old": ("#7A5A86", "#4A4A55")}
 class People:
@@ -377,7 +383,7 @@ def unquat(q): x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x
 def place(V, g, G, X, up=0):
     R = G[g["bone"]] @ unquat(g["turn"]); o = X[g["bone"]] + G[g["bone"]] @ np.array(g["at"]); h = np.array(g["hand"]); p = o + R @ h
     if up: y = R[:, 1]; ax = np.cross(y, (0, 1, 0)); l = np.linalg.norm(ax); R = (rig.axis(ax, math.atan2(l, y[1]) * up) if l > 1e-6 else np.eye(3)) @ R
-    if "hand2" in g: h2 = np.array(g["hand2"]); a, b = X["handR"] + G["handR"] @ np.array(g["palm"]), X["handL"] + G["handL"] @ np.array(g["palm2"]); p = (a + b) / 2; h = (h + h2) / 2
+    if "palm" in g: h2 = np.array(g["hand2"]); a, b = X["handR"] + G["handR"] @ np.array(g["palm"]), X["handL"] + G["handL"] @ np.array(g["palm2"]); p = (a + b) / 2; h = (h + h2) / 2
     return p + (V - h) @ R.T
 def worn(a):
     """Every thing in the hands of five people, from the front and from behind."""
@@ -394,7 +400,7 @@ def check(a):
     """Goes through things x people x moments of idle and walk: how deep is a thing in the body (hands and lower arms left out), does it touch the ground?"""
     opt, ids = _args(a); Q = People(); tr = {}; bad = 0; F = [tuple(f) for f, z in zip(Q.body.f, Q.zone) if z not in ("hand", "forearmB", "forearmA")]; sleeve = {i for f, z in zip(Q.body.f, Q.zone) if z == "top:shirt" for i in f}; W_ = np.array(Q.body.w); fore = W_[:, [BI[b + s] for b in ("fore", "hand") for s in "LR"]].sum(axis=1) > .5; F = [f for f in F if not all(fore[i] for i in f)]; moments = [("idle", .1), ("idle", .6)] + [("walk", x / 6) for x in range(6)]
     for id in ids:
-        k = make(id, 2); worst = (0, ""); low = (9, ""); h = THINGS[id][1]
+        k = make(id, 2); deep = {w: (0, "") for w in WHO}; low = (9, ""); h = THINGS[id][1]
         for w in WHO:
             for c, t in moments:
                 key = (w, c, t, h)
@@ -402,8 +408,8 @@ def check(a):
                 T, G, X = tr[key]; H = Q.held(id, k, G, X); low = min(low, (float(H[:, 1].min()), f"{w} {c} {t:.2f}"))
                 for p in H:
                     q, n, i, d = T.find_nearest(Vector(p), .6)
-                    if q is not None and (Vector(p) - q).dot(n) < 0 and d > worst[0]: worst = (d, f"{w} {c} {t:.2f} at height {p[1]:.1f}")
-        flag = worst[0] > .03 or low[0] < .05; bad += flag; print(("FAULT " if flag else "ok    ") + f"{id:18s} deepest in the body {worst[0]:.3f} ({worst[1]}), lowest point {low[0]:.2f} ({low[1]})", flush=True)
+                    if q is not None and (Vector(p) - q).dot(n) < 0 and d > deep[w][0]: deep[w] = (d, f"{c} {t:.2f} y {p[1]:.1f} x {p[0]:.1f} z {p[2]:.1f}")
+        flag = max(d for d, _ in deep.values()) > .03 or low[0] < .05; bad += flag; print(("FAULT " if flag else "ok    ") + f"{id:16s} " + ", ".join(f"{w} {d:.2f} ({x})" for w, (d, x) in deep.items() if d > .02) + f"  lowest {low[0]:.2f} ({low[1]})", flush=True)
     print("faults:", bad, "of", len(ids))
 def poses(a):
     """The clips "hold_…" of HOLDS, written with the lead's own build script."""

@@ -1,0 +1,10 @@
+{
+ "id": "1797995076",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look+worn+check",
+  "cols=3",
+  "px=420",
+  "turn=30,-40,150"
+ ]
+}

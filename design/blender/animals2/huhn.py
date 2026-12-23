@@ -85,7 +85,7 @@ def collar(y0, z0, rx, rz, a0, a1, n, length, w, drop, bone, frm, card="hackle",
     o = []; rnd = np.random.default_rng(seed)
     for i in range(n):
         a = a0 + (a1 - a0) * (i + .5) / n; q = V(math.sin(a), 0, math.cos(a)); p = V(rx * math.sin(a), y0 + sy * (1 - math.cos(a)), z0 + rz * math.cos(a)); l = length * rnd.uniform(.85, 1.2); d = unit(V(q[0] * drop[0], -1, q[2] * drop[0] + drop[1])); e = unit(d * .8 + V(q[0], -.5, q[2]) * .35)
-        o.append(dict(pts=[p - q * .010 - d * .012, p + d * l * .45, p + d * l * .45 + e * l * .55], w=(w * .9, w, w * .75), side=(math.cos(a), 0, -math.sin(a)), card=card, bone=bone, n=unit(V(q[0], .25, q[2])), round=.35, lv=lv, **{"from": frm}))
+        o.append(dict(pts=[p - q * .010 - d * .012, p + d * l * .45, p + d * l * .45 + e * l * .55], w=(w * .9, w, w * .75), side=(math.cos(a), 0, -math.sin(a)), card=card, bone=bone, lay=(-.005, .0035, .006), round=.25, lv=lv, **{"from": frm}))
     return o
 def locks():
     o = []

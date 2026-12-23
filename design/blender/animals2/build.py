@@ -186,12 +186,15 @@ def cards(kind, solids, lv, near):
     """Locks and feathers. kind.locks() → dicts: pts (curve), w (widths), side (along the width), card (which picture), both (mirror it),
     lod (the last level that has it) or lv (exactly these levels), n (normal, one or per point), round (the normal turns to the sides, as
     if the lock were a roll), fold (a feather: its middle is raised by this share of its width), two (own normals for the back),
-    from (where it grows: that place gives its coat and its bones), bone, cast (part of the shadow, as a full strip)."""
+    from (where it grows: that place gives its coat and its bones), bone, cast (part of the shadow, as a full strip), lay (heights over the skin, per point)."""
     out = []; bi = {b[0]: i for i, b in enumerate(kind.BONES)}; P0, T0, U0, I0 = near; L_ = [c for c in (kind.locks() if hasattr(kind, "locks") else []) if (lv in c["lv"] if "lv" in c else lv <= c.get("lod", 0))]
     if not L_: return out
     root = np.array([c.get("from", c["pts"][0]) for c in L_], F); root[:, 0] = np.abs(root[:, 0]); c3 = P0[T0].mean(1); aim = norm(root - np.array([0, 1, 0], F) * 0 + 1e-9); tn = norm(np.cross(P0[T0[:, 1]] - P0[T0[:, 0]], P0[T0[:, 2]] - P0[T0[:, 0]])); ti = np.array([((c3 - r) ** 2).sum(1).argmin() for r in root]); cu = U0[ti].mean(1)
     for c, r0, uv0 in zip(L_, root, cu):
-        x0, wd, _ = kind.CARDS[c["card"]]; pts = np.array(c["pts"], F); n = len(pts); s = np.asarray(c["side"], F); s = norm(np.broadcast_to(s, pts.shape)); wv = np.broadcast_to(np.asarray(c["w"], F), (n,)); t = np.gradient(pts, axis=0); fnn = norm(np.cross(s, t)); N0 = c.get("n"); N0 = fnn if N0 is None else norm(np.broadcast_to(np.asarray(N0, F), fnn.shape).astype(F)); rd, fo = c.get("round", 0.0), c.get("fold", 0.0)
+        x0, wd, _ = kind.CARDS[c["card"]]; pts = np.array(c["pts"], F); n = len(pts); s = np.asarray(c["side"], F); s = norm(np.broadcast_to(s, pts.shape)); wv = np.broadcast_to(np.asarray(c["w"], F), (n,)); 
+        if "lay" in c: # lies on the skin: every point at its height over the nearest place of the body
+            for i, h_ in enumerate(c["lay"]): k = ((c3 - pts[i]) ** 2).sum(1).argmin(); pts[i] += tn[k] * (h_ - float((pts[i] - c3[k]) @ tn[k])); c["n"] = tn[k] if i == 1 else c.get("n")
+        t = np.gradient(pts, axis=0); fnn = norm(np.cross(s, t)); N0 = c.get("n"); N0 = fnn if N0 is None else norm(np.broadcast_to(np.asarray(N0, F), fnn.shape).astype(F)); rd, fo = c.get("round", 0.0), c.get("fold", 0.0)
         cols = (-1, 0, 1) if fo else (-1, 1); P_, N_, U_ = [], [], []
         for k in cols: P_.append(pts + s * wv[:, None] * k / 2 + (fnn * wv[:, None] * fo * (1 - abs(k)) if fo else 0)); N_.append(norm(N0 + s * k * (rd or fo * 1.6))); U_.append(np.stack([x0 + 1.5 + np.linspace(0, 1, n) * (wd - 3), np.full(n, 48 + 46.5 * k)], 1))
         T1 = [q for a in range(len(cols) - 1) for i in range(n - 1) for q in ((a * n + i, a * n + i + 1, (a + 1) * n + i + 1), (a * n + i, (a + 1) * n + i + 1, (a + 1) * n + i))]
