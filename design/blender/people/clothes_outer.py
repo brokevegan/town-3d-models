@@ -694,10 +694,11 @@ def neckerchief(B, q):
     """A cotton square folded to a triangle: rolled edge round the neck, point down the back, knot with two tips in front."""
     if q == 3: return None
     s = Neck(B, q); s.wound(*[(20, 6), (11, 4), (7, 2)][q], r=(.036, .048), out=.080, h=.028, dip=.045, folds=.9, turn_=3)
-    n, r = (12, 5) if q == 0 else (6, 3) if q == 1 else (4, 2); te = 1.62; G = []; low = s.front(0, up(4.34), OVER + .022, -1); T = [lerp(te, TAU - te, i / n) for i in range(n + 1)]
+    n, r = (12, 5) if q == 0 else (6, 3) if q == 1 else (4, 2); te = 1.85; G = []; low = s.front(0, up(4.34), OVER + .022, -1); T = [lerp(te, TAU - te, i / n) for i in range(n + 1)]
     for j in range(r + 1):
         v = j / r; row = []
         for t in T: a = B.neck(t, .012, .090 + MORE[q]); u = (t - pi) / (pi - te); p = lerp(a, low - V3(u * .040, -.045 * abs(u), 0), v); x = p[0] * (1 + .10 * math.sin(pi * v)); b, nn, d, _ = B.near(V3(x, p[1], p[2]), ("torso", "neck")); e = lerp(.118, OVER + .026, min(1, v * 1.5)) + .022 * gauss(v - .28, .2) + MORE[q] + .010 * math.sin(u * 7) * v * (1 - v) * 4; row.append(V3(x, p[1], p[2]) if d > e else b + nn * e)
+        if j: row = [V3(p[0], min(p[1], o[1] - .03), p[2]) for p, o in zip(row, G[-1])]      # on the shoulders the cloth must not fold back up
         if q == 2 and 0 < j: zc = row[n // 2][2]; row = [V3(p[0], p[1], min(p[2], zc + .03)) for p in row]      # few faces: the outer ones must not fold in
         G.append(row)
     s.grid(G, "neck")
