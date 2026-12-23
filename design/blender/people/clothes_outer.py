@@ -786,7 +786,7 @@ def tie(B, q):
 
 def necklace_path(s, y, side=.20, off=OVER, top=.030, t0=1.35, away=.105):
     """A cord from the nape over the shoulders to a point in front at pattern height y: (half of it, from behind to the front)."""
-    e = MORE[s.q] + .034 * (s.q == 2); N_ = s.B.neck; return [N_(pi, top, away - .010 + e), N_(2.35, top, away + e), N_(t0, top - .035, away + .010 + e), s.front(side + .035, up(4.70), off - .012), s.front(side * .82, up(4.45), off), s.front(side * .45, lerp(up(4.45), up(y), .52), off), s.front(.012, up(y), off)]
+    e = MORE[s.q] + .034 * (s.q == 2); off += .026 * (s.q == 2); N_ = s.B.neck; return [N_(pi, top, away - .010 + e), N_(2.35, top, away + e), N_(t0, top - .035, away + .010 + e), s.front(side + .035, up(4.70), off - .012), s.front(side * .82, up(4.45), off), s.front(side * .45, lerp(up(4.45), up(y), .52), off), s.front(.012, up(y), off)]
 
 @part("neck:lanyard")
 def lanyard(B, q):
@@ -848,10 +848,10 @@ def shawl(B, q):
     for j in range(r + 1):
         v = j / r; v += .055 * math.sin(TAU * v) * (q == 0); row = []
         for i in range(n):
-            t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(2.0, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, math.cos(t) * R_[2] - .03), over_arm(t), smooth(.52, .99, wx)); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
+            t = TAU * i / n; f = SIDE(t); a = B.neck(t, .055 - .16 * gauss(f, .55), .112 + .036 * gauss(f, .7) + MORE[q]); wx = abs(math.sin(t)); yl = lerp(up(3.98), up(3.46), smooth(2.0, pi, f)); R_ = V3(.80, 0, .46 if math.cos(t) > 0 else .44); o = lerp(V3(math.sin(t) * R_[0], yl, math.cos(t) * R_[2] - .03), over_arm(t), smooth(.52, .99, wx)) + V3(0, .26 * gauss(wx - .80, .115), 0); p = V3(lerp(a[0], o[0], v ** .75), lerp(a[1], o[1], v ** 1.25), lerp(a[2], o[2], v ** .8)); b, nn, d, _ = B.near(p, REG); g_ = e + .016 * math.sin(9 * t + 3 * v) * v * (q < 2); p = p if d > g_ and d < .30 else b + nn * g_ if d <= g_ else b + unit(p - b) * .24; row.append(p)
         G.append(row)
     sm = Mesh(); R = [sm.ring(r_, None) for r_ in G]; [sm.bridge(a, b, slot="neck", reg="torso") for a, b in zip(R, R[1:])]; sm.relax((5, 3, 3)[q], .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.80))({key3(sm.v[i]) for i in R[-1]} if q < 2 else set())); B.lift(sm, e - .02, REG); (sm.relax(5, .5, (lambda H: lambda p: key3(p) not in H and p[1] < up(4.76) and abs(p[0]) > .36)({key3(sm.v[i]) for i in R[-1]})), B.lift(sm, e - .036, REG)) if q < 2 else None
-    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.074, .108, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0))
+    for i, p in enumerate(sm.v): sm.v[i] = p + V3(0, 0, (.074, .108, .074)[q] * gauss(abs(p[0]) - (.36, .44, .38)[q], (.24, .27, .24)[q]) * gauss(dn(p[1]) - (4.38, 4.30, 4.36)[q], (.26, .30, .27)[q]) * (p[2] > 0) + V3(0, 0, .050 * gauss(abs(p[0]) - .28, .17) * gauss(dn(p[1]) - 4.10, .15) * (p[2] > 0)))
     for _ in range(4 if q else 3): # large triangles: their middles have to clear the shoulders too
         for f in sm.f:
             for K in [f] + [(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]:
