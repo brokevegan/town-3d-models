@@ -698,6 +698,7 @@ def neckerchief(B, q):
     for j in range(r + 1):
         v = j / r; row = []
         for t in T: a = B.neck(t, .012, .090 + MORE[q]); u = (t - pi) / (pi - te); p = lerp(a, low - V3(math.sin(pi * u * .5) * .02, 0, 0), v); x = p[0] * (1 + .10 * math.sin(pi * v)); b, nn, d, _ = B.near(V3(x, p[1], p[2]), ("torso", "neck")); e = lerp(.118, OVER + .026, min(1, v * 1.5)) + .022 * gauss(v - .28, .2) + MORE[q] + .010 * math.sin(u * 7) * v * (1 - v) * 4; row.append(V3(x, p[1], p[2]) if d > e else b + nn * e)
+        if q == 2 and 0 < j: zc = row[n // 2][2]; row = [V3(p[0], p[1], min(p[2], zc + .03)) for p in row]      # few faces: the outer ones must not fold in
         G.append(row)
     s.grid(G, "neck"); s.grid([[p for p in r_] for r_ in [[a - V3(0, .0, 0) for a in G[-1]], [a + V3(0, .006, .012) for a in G[-1]]]], "neck", .8) if q == 0 else None
     p = B.neck(0, -.035, .125 + MORE[q]); s.t = None
@@ -791,7 +792,7 @@ def headphones(B, q):
 def shawl(B, q):
     """A large shawl round the shoulders: point down the back, ends laid over each other in front and held by a brooch, fringes all round."""
     if q == 3: return None
-    s = Neck(B, q); n, r = [(26, 7), (14, 4), (10, 2)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q]
+    s = Neck(B, q); n, r = [(26, 7), (14, 4), (10, 2)][q]; REG = ("torso", "neck", "armL", "armR"); G = []; e = .131 + MORE[q] + .018 * (q == 2)
     for j in range(r + 1):
         v = j / r; row = []
         for i in range(n):
