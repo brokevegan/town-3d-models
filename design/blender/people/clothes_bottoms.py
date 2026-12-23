@@ -195,7 +195,7 @@ def skirt(B, q, ys, cols, flare, amp, w, off=.030, zone=lambda y: "waist" if y >
 def lining(m, B, q, to=2.20, slot="bottom2"):
     """Short dark shorts below a skirt: nobody sees a gap when a person sits, climbs or jumps."""
     if q > 1: return
-    x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.92, 3.07), band=(), off=-.012, ease=lambda y: lerp(.020, -.006, smooth(2.26, 2.5, y)), crotch=2.84, slot=slot); x.paint(lambda c, a: (a[0], .45, a[2] or "")); m.add(x)
+    x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.92, 3.07), band=(), off=-.05, ease=lambda y: lerp(.022, -.006, smooth(2.26, 2.5, y)), crotch=2.84, slot=slot); x.paint(lambda c, a: (a[0], .45, a[2] or "")); m.add(x)
 def ring_at(B, U, y, N, off, drape, extra=0): return [U.MID(y) + V3(math.cos(a), 0, math.sin(a)) * (U.trunk(y, a, drape) + off + extra) for a in [TAU * i / N for i in range(N)]]
 def waistband(m, B, U, N, off, drape=.4, ys=(3.36, 3.37, 3.47, 3.475), out=(.006, .016, .016, .004), slot="bottom", tone=1.04, reg="waist"):
     R = []
@@ -568,6 +568,7 @@ def check(B, want, opt):
                 inside = []
                 for i, p in enumerate(P): h = t0.find_nearest(Vector(p)); d = (p - np.array(h[0])) @ np.array(h[1]); inside.append((d < 0 and h[3] < .6 and not near[h[2]]) if nm != "top" else h[3] < .15)
                 P, Wt = P[inside], Wt[inside]; res[nm] = (len(P), {})
+                if not len(P): continue
                 for w in who:
                     mix = WHO[w][0]
                     for spec in poses:
@@ -577,6 +578,16 @@ def check(B, want, opt):
                             if d > .004 and not near[h[2]] and h[3] < .5: bad += 1; (deep, at) = (d, p) if d > deep else (deep, at)
                         if bad: res[nm][1][w + " " + spec] = (bad, round(float(deep), 3), [round(float(x), 2) for x in at])
             for nm, (k, r) in res.items(): worst = sorted(r.items(), key=lambda x: -x[1][1])[:6]; print(f"{full(n)} level {q}: {count(m)} triangles; {nm}: {k} points inside, {len(r)} of {len(who) * len(poses)} moments with faults", worst, flush=True)
+def gaps(B, want, q=0):
+    """How far a bottom lies inside (+) or outside (-) the example shirt, by height and direction, for the plain body, a woman, and standing."""
+    for n in want:
+        m, kw = PARTS[full(n)](B, q); s = shirt_of(B, q)[0]
+        for mix, spec in (({}, ""), (dict(fem=1), ""), (dict(fem=1), "idle"), (dict(masc=1), "idle"), (dict(fem=1), "walk@.1")):
+            V, S = posed(B, m.v, m.w, mix, spec), posed(B, s.v, s.w, mix, spec); a, b = [BVHTree.FromPolygons([Vector(p) for p in X], [list(f) for f, _ in M.tris()]) for X, M in ((V, m), (S, s))]; hp = V3(0, 0, .03); print(full(n), mix, spec)
+            for y in (3.07, 3.0, 2.95, 2.9, 2.8):
+                r = []
+                for k in range(12): d = V3(math.cos(TAU * k / 12), 0, math.sin(TAU * k / 12)); o = V3(0, up(y) + (posed(B, [J["hips"]], [W(hips=1)], mix, spec)[0][1] - J["hips"][1]), posed(B, [J["hips"]], [W(hips=1)], mix, spec)[0][2]); h, g = a.ray_cast(Vector(o + d * 1.5), Vector(-d), 1.5), b.ray_cast(Vector(o + d * 1.5), Vector(-d), 1.5); r.append(f"{h[3] - g[3]:+.3f}" if h[0] is not None and g[0] is not None else "  -   ")
+                print("  ", y, *r, flush=True)
 def measure(B):
     U = body_of(B); f = lambda x: round(float(x), 3)
     for y in (2.7, 2.4, 2.0, 1.8, 1.64, 1.4, 1.1, .8, .5, .35): print("leg", y, "real", f(up(y)), "axis z", f(U.axis(y)[2]), "out/front/in/back", [f(U.leg(y, a)) for a in (0, pi / 2, pi, 3 * pi / 2)])
@@ -589,5 +600,6 @@ if __name__ == "__main__":
     print("body", round(time.time() - t0, 1), flush=True)
     if a[0] == "look": me.look(B, rest[0], names(rest[1]), opt)
     if a[0] == "check": me.check(B, names(rest[0]), opt)
+    if a[0] == "gaps": me.gaps(B, names(rest[0]))
     if a[0] == "measure": me.measure(B)
     print("time", round(time.time() - t0, 1))
