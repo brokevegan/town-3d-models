@@ -1,5 +1,5 @@
 """The surfaces of the rooms: names, size of one repeat in room units (1 unit = 2.1 m), and which pictures belong together.
-INSIDE: 16 surfaces for everything inside the house, 512 x 512 each, all in js/town/assets/rooms/rooms-m.webp (colour) and rooms-h.webp (height).
+INSIDE: 16 surfaces for everything inside the house, 512 x 512 each, all in js/town/assets/rooms/rooms-m.webp.
 GARDEN: the town's own pictures (js/town/assets/town-m-*.webp), so the garden costs no new download, plus three cloths from INSIDE.
 FLOORS: one large picture each (1024 x 1024), only the chosen floor is loaded.
 tint: the picture is pale and even, the model gives the colour. Without tint the surface has its own colour: use "#FFFFFF"."""

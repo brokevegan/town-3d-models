@@ -1,9 +1,9 @@
 """Makes the surfaces of the rooms from height fields and from the approved free photos (../src/ph):
-  js/town/assets/rooms/rooms-m.webp, rooms-h.webp   16 inside surfaces, 4 x 4 cells of 512 px: colour, and height
-  js/town/assets/rooms/floor-<id>.webp, floor-<id>-h.webp   the five floors, 1024 px
+  js/town/assets/rooms/rooms-m.webp   16 inside surfaces, 4 x 4 cells of 512 px
+  js/town/assets/rooms/floor-<id>.webp   the five floors, 1024 px (fliesen and stein also have floor-<id>-h.webp, their height)
   design/blender/rooms/surfaces.json   mean colours and real heights
   python design/blender/any.py --online design/blender/rooms/surfaces.py [names ... | floors | inside]
-The app works out the relief from the heights when it loads. Only the lead runs this."""
+The app works out the relief when it loads: dark places of a surface lie deeper (that is true for cloth, wood and joints). Only the lead runs this."""
 import sys, os, json, time, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "town"))
 import numpy as np
@@ -20,19 +20,19 @@ def oak(seed=5, F=30, warp=3.4):
     """A wide sheet of plain-sawn wood, grain along x: tone (0 pale early wood .. 1 dark late wood), pores, flecks, slow colour.
     Many narrow year rings that run almost straight, with a few long pointed arches where the saw met the heart."""
     if seed in _oak: return _oak[seed]
-    w = n2(1, 3, seed, 3, .35); w2 = n2(5, 9, seed + 1, 3, .5); w3 = n2(40, 5, seed + 8, 2, .5); c = yy * F + (w - .5) * warp * 3.2 + (w2 - .5) * .9 + (w3 - .5) * .22; r = c % 1; ring = np.floor(c); band = samp(n2(1, 64, seed + 2, 2), (ring * .0713) % 1, xx); wide = n2(1, 5, seed + 9, 3)
+    w = n2(3, 1, seed, 3, .35); w2 = n2(8, 3, seed + 1, 3, .5); w3 = n2(30, 9, seed + 8, 2, .5); c = yy * F + (w - .5) * warp * 3.2 + (w2 - .5) * 1.1 + (w3 - .5) * .16; r = c % 1; ring = np.floor(c); band = samp(n2(64, 2, seed + 2, 2), (ring * .0713) % 1, xx); wide = n2(5, 1, seed + 9, 3)
     late = (np.clip(r, 0, 1) ** 1.6 * (1 - sm(.86, 1.0, r))) * (.35 + .9 * band); fib = n2(700, 11, seed + 3, 3, .62); fib2 = n2(300, 4, seed + 4, 3, .6); pores = sm(.66, .84, n2(560, 26, seed + 5, 2, .6)) * (.3 + .7 * sm(.6, .1, r)); fleck = sm(.74, .88, n2(60, 48, seed + 6, 2))
     _oak[seed] = tuple(np.asarray(a, f32) for a in (late, pores, fib * .55 + fib2 * .45, fleck, wide * .6 + n2(3, 2, seed + 7, 3) * .4)); return _oak[seed]
 def boardwood(X, Y, tone, base, dark, seed=5, contrast=1.0):
     late, pores, fib, fleck, slow = (samp(a, Y, X) for a in oak(seed)); t = (late - .28) * .62 + (fib - .5) * .62 + (slow - .5) * .45
-    c = over(tint(base, 1 + (tone - .5) * .26 - t * .24 * contrast), dark, np.clip(pores * .30 + late * .13, 0, .6) * contrast); c = over(c, "#F0D9AE", fleck * .10); return c, -late * .00030 - pores * .00060 + (fib - .5) * .00022, t
+    c = over(tint(base, 1 + (tone - .5) * .20 - t * .24 * contrast), dark, np.clip(pores * .30 + late * .13, 0, .6) * contrast); c = over(c, "#F0D9AE", fleck * .10); return c, -late * .00030 - pores * .00060 + (fib - .5) * .00022, t
 def f_holz():
     """Wide oak boards, 12 to the picture (21 cm), oiled, with fine bevels; every board from another place of the trunk."""
     n = 12; r = np.random.default_rng(11); row = np.floor(yy * n).astype(np.int32); f = yy * n - row; H = np.zeros((N, N), f32); C = np.zeros((N, N, 3), f32); ed = np.minimum(f, 1 - f) / n; ident = np.zeros((N, N), np.int32); X = np.zeros((N, N), f32); Y = np.zeros((N, N), f32); T = np.zeros((N, N), f32); hue = np.zeros((N, N), f32)
     for k in range(n):
         m = row == k; cuts = np.sort((r.random() + np.array([0, .5 + (r.random() - .5) * .22])) % 1); x = xx[m]; j = np.where((x >= cuts[0]) & (x < cuts[1]), 0, 1); d = np.minimum(np.abs((x - cuts[0] + .5) % 1 - .5), np.abs((x - cuts[1] + .5) % 1 - .5)); ed[m] = np.minimum(ed[m], d); a = r.random((2, 5)).astype(f32)
         X[m] = x * .9 * np.where(a[j, 4] > .5, 1, -1) + a[j, 0]; Y[m] = f[m] / n * 1.15 + a[j, 1]; T[m] = a[j, 2]; hue[m] = a[j, 3]
-    C, h, t = boardwood(X, Y, T, "#C79A63", "#7A5230"); C *= np.stack([1 + (hue - .5) * .05, np.ones_like(hue), 1 - (hue - .5) * .14], -1)
+    C, h, t = boardwood(X, Y, T, "#C79A63", "#7A5230"); C *= np.stack([1 + (hue - .5) * .04, np.ones_like(hue), 1 - (hue - .5) * .10], -1)
     for _ in range(9):   # a few knots
         ky, kx = r.random(), r.random(); dx, dy = (xx - kx + .5) % 1 - .5, (yy - ky + .5) % 1 - .5; d = np.hypot(dx / 1.7, dy); C = over(C, "#5E3B20", np.exp(-(d / .0050) ** 2) * .8 + .30 * np.exp(-((d - .0085) / .0022) ** 2))
     g = .0011; s = sm(0, g * 2.6, ed); H = h + .0011 * s + (T - .5) * .0003; joint = ed < g * .55
@@ -101,18 +101,18 @@ def photo(name):
 def finish(C, H, size):
     """Shade in the cracks goes into the colour; height is stretched to 0..1 (the real range is kept as a number)."""
     n = C.shape[0]; px = size / n; Hb = blur(H.astype(np.float64), max(2, int(.006 / px)), True).astype(f32); cav = np.clip((Hb - H) / .0026, 0, 1); C = np.clip(C, 0, 1) * (1 - .26 * cav)[..., None]; lo, hi = float(np.percentile(H, .2)), float(np.percentile(H, 99.8)); return C, np.clip((H - lo) / max(1e-7, hi - lo), 0, 1), hi - lo
-HP = dict(stein=512, fliesen=512, holz=1024, parkett=1024); means = {}; MF = os.path.join(HERE, "surfaces.json")
+HP = dict(stein=512, fliesen=512); means = {}; MF = os.path.join(HERE, "surfaces.json")
 if os.path.exists(MF): means = json.load(open(MF))
 def floors(names):
     for n in names:
-        t = time.time(); size = layers.FLOORS[n]["size"]; C, H, ro = globals()["f_" + n](); C, h, rng = finish(C, H * 1.0, size); px = dict(teppich=512).get(n, 1024); C = small(C, px); h = small(h, px if px < 1024 else HP.get(n, 1024))
-        save(os.path.join(OUT, f"floor-{n}.webp"), C, quality=dict(teppich=46, stein=66, fliesen=70, parkett=60).get(n, 66)); save(os.path.join(OUT, f"floor-{n}-h.webp"), np.repeat(h[..., None], 3, -1), quality=dict(teppich=26, parkett=30, holz=36).get(n, 50)); means["floor-" + n] = dict(mean=[round(float(v), 4) for v in (C ** 2.2).mean((0, 1))], h=round(rng, 6)); save(os.path.join(SHOTS, f"floor-{n}.jpg"), small(C, 512), quality=88)
+        t = time.time(); size = layers.FLOORS[n]["size"]; C, H, ro = globals()["f_" + n](); C, h, rng = finish(C, H * 1.0, size); px = dict(teppich=512).get(n, 1024); C = small(C, px); h = small(h, 512)
+        save(os.path.join(OUT, f"floor-{n}.webp"), C, quality=dict(teppich=46, stein=66, fliesen=70, parkett=60).get(n, 66)); n in HP and save(os.path.join(OUT, f"floor-{n}-h.webp"), np.repeat(h[..., None], 3, -1), quality=50); means["floor-" + n] = dict(mean=[round(float(v), 4) for v in (C ** 2.2).mean((0, 1))], h=round(rng, 6)); save(os.path.join(SHOTS, f"floor-{n}.jpg"), small(C, 512), quality=88)
         print("ready: floor", n, means["floor-" + n], f"{time.time() - t:.0f} s", flush=True)
 def inside():
     M, G = np.zeros((2048, 2048, 3), f32), np.zeros((2048, 2048), f32)
     for n, L in layers.INSIDE.items():
         t = time.time(); C, H, ro = photo(n) if n in PHOTO else globals()["i_" + n](); C, h, rng = finish(C, H, L["size"]); C, h = small(C, 512), small(h, 512); y, x = L["i"] // 4 * 512, L["i"] % 4 * 512; M[y:y + 512, x:x + 512] = C; G[y:y + 512, x:x + 512] = h; means[n] = dict(mean=[round(float(v), 4) for v in (C ** 2.2).mean((0, 1))], h=round(rng, 6)); print("ready:", n, means[n], f"{time.time() - t:.0f} s", flush=True)
-    save(os.path.join(OUT, "rooms-m.webp"), M, quality=50); save(os.path.join(OUT, "rooms-h.webp"), np.repeat(G[..., None], 3, -1), quality=24); save(os.path.join(SHOTS, "inside-m.jpg"), small(M, 1024), quality=86); save(os.path.join(SHOTS, "inside-h.jpg"), np.repeat(small(G, 1024)[..., None], 3, -1), quality=86)
+    save(os.path.join(OUT, "rooms-m.webp"), M, quality=58); save(os.path.join(SHOTS, "inside-m.jpg"), small(M, 1024), quality=86); save(os.path.join(SHOTS, "inside-h.jpg"), np.repeat(small(G, 1024)[..., None], 3, -1), quality=86)
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []; f = [n for n in a if n in layers.FLOORS] or (list(layers.FLOORS) if not a or "floors" in a else [])
     if f: floors(f)
