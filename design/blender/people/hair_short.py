@@ -191,7 +191,7 @@ def crop(H):
 @cut("buzz", seed=5)
 def buzz(H):
     """Clipped to a few millimetres: the shape of the head itself, a clean hairline that ends in single short hairs."""
-    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .008 + .010 * smooth(1.75, 2.15, ph), round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
+    ln = hairline(burn=.46, ear=.65, back=.16); shell(H, ln, lambda t, ph: .007 + .006 * smooth(1.75, 2.15, ph), round_=.16, tone=.90, kind="short", n=(8, 8, 5, 5, 9) if H.q == 0 else None, rows=(10, 6, 4, 3)[H.q], edge=.86, us=.52, slot_v=(.26, .52), thin=1)
 
 @cut("fade", seed=7)
 def fade(H):
@@ -405,12 +405,12 @@ def bluntbob(H):
         for sd in (1, -1):      # between fringe and side: closes the temple
             for a, d in ((.0, .0), (-.10, .012))[::1 if H.q == 0 else 2]: sweep(H, [(sd * (.52 + a), .985, .055), (sd * (.80 + a), .90, .072 + d), (sd * (.92 + a), .76, .064 + d), (sd * (.97 + a * .6), .63, .054 + d), (sd * (.99 + a * .4), .54, .048 + d)], .135 * f, end(0), 1.0, w, n=9, hk=hk, point=False, v=(.06, .70))
     c = cnt(H, 13, (1, .60, .40, .16))
-    for i in range(c): s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * 1.00, .972), lambda u, k: V3(s * .25, -.4 - .7 * k, 1.0 - .9 * k), .52, curve(.055, .084, .082, .062, .046, .038), 13, skin=True), .610 + r.uniform(-.007, .007)), .130 * f, .026, curve(.40, .75, .98, 1.0, .97, .80), tone=(1.03, .97, 1.0)[i % 3], n=9 if H.q < 2 else 7, stand=.5, point=False, v=(.06, .76))
+    for i in range(c): s = lerp(-1, 1, (i + .5) / c); lock(H, trim(stream(H, (s * 1.00, .972), lambda u, k: V3(s * .25, -.4 - .7 * k, 1.0 - .9 * k), .52, curve(.050, .072, .070, .054, .042, .036), 13, skin=True), .610 + r.uniform(-.007, .007)), .130 * f, .026, curve(.40, .75, .98, 1.0, .97, .80), tone=(1.03, .97, 1.0)[i % 3], n=9 if H.q < 2 else 7, stand=.5, point=False, v=(.06, .76))
 
 @cut("perm", seed=18)
 def perm(H):
     """Permanent waves: a soft round cloud of small curls, over the ears, free over the forehead."""
-    r = H.r; ln = hairline(burn=.30, ear=.28, back=.08); H.meta["noears"] = 1; eg = egg(H, .385, .436, .445, .472, .036); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: (.075 * (grain(t, ph) - .5) if far else .012 * math.sin(6 * t) * math.sin(7 * ph)) * smooth(2.2, 1.6, ph)
+    r = H.r; ln = hairline(burn=.30, ear=.28, back=.08); H.meta["noears"] = 1; eg = egg(H, .378, .430, .438, .470, .030); f = fat(H, (1, 1.4, 1.9, 2.5)); far = H.q > 1; bump = lambda t, ph: (.075 * (grain(t, ph) - .5) if far else .012 * math.sin(6 * t) * math.sin(7 * ph)) * smooth(2.2, 1.6, ph)
     shell(H, ln, lambda t, ph: eg(t, ph) * (1.08 if far else .92) * lerp(1, .30, smooth(1.85, 2.35, ph)) + bump(t, ph), round_=.30, tone=.92 if far else .80, kind="wavy", n=((4, 5, 3, 2, 5), None, (3, 3, 2, 2, 3), (2, 2, 1, 1, 1))[H.q], rows=(6, 5, 6, 4)[H.q])
     if far: speckle(H, 9, .74, 1.20); return      # from far the curls are bumps and spots of light
     for t, y, ph in scatter(H, (62, 34)[H.q], lambda t, y, ph: y > max(ln(t) + .02, .30) and ph < 2.05, 21):      # every curl is a small shell: wide outside, narrow where it rolls in, so its inner side never crosses itself
