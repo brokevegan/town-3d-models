@@ -1,0 +1,15 @@
+{
+ "id": "1798046085",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "oo2",
+  "blouse,shirt,mandarin,chef",
+  "who=woman,child",
+  "turn=180,150",
+  "q=1",
+  "near=neck",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers"
+ ]
+}
