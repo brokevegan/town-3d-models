@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-e2-styl-92c10",
+ "id": "1798014764",
+ "exit": 0,
+ "seconds": 30,
+ "files": [
+  "design/blender/people/out/coils-e2.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
