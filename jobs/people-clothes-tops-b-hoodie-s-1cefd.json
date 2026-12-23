@@ -1,0 +1,14 @@
+{
+ "id": "1798012974",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "b",
+  "hoodie,shirt_rolled,dress",
+  "who=heavy",
+  "near=neck",
+  "turn=0,60,150",
+  "zoom=1.5",
+  "lift=-.08",
+  "size=1.2"
+ ]
+}
