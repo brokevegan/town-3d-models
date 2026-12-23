@@ -52,7 +52,7 @@ def crumple(m, places, seed=0.0, sl=None, back=True, hem=3.0):
     return thin(m, hem, sl or max(arm_at(m.v[i])[0] for i in armpoints(m)), back)
 def thin(m, hem, sl, back=True):
     """Level 0: fewer triangles where the cloth is smooth and carries nothing (along the sleeves, the lower back); edges, elbows and folds keep theirs."""
-    arms = [f for f, a in zip(m.f, m.a) if a[2][:3] == "arm"]; now = sum(len(f) - 2 for f in m.f); cut_ = .52 * sum(len(f) - 2 for f in arms); y0, y1 = up(hem) + .20, 4.45
+    arms = [f for f, a in zip(m.f, m.a) if a[2][:3] == "arm"]; now = sum(len(f) - 2 for f in m.f); cut_ = .52 * sum(len(f) - 2 for f in arms); y0, y1 = up(hem) + .20, 4.28
     def keep(p):
         d, _, r = arm_at(p)
         if abs(p[0]) > .80 or (abs(p[0]) > .55 and d > .22 and r < .3): return 1.0 if d < .16 or d > sl - .13 else .55 * gauss(d - 1.10, .16)
@@ -457,9 +457,9 @@ def turtle(B, q):
     for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .13 if s == "hem" else .12, tight=.004, gap=.006, tone=.97) if q < 3 else None
     neckring(m, B, [(-.03, .016), (.150, .020), (.172, .034), (.150, .050), (.034, .052), (.030, .034)] if q == 0 else [(-.04, .032), (.158, .034), (.165, .054), (.030, .066)] if q == 1 else [(-.03, .024), (.165, .034), (.04, .062)][: 3 if q == 2 else 2], (36, 18, 10, 6)[q], rib=.0032 * (q == 0))
     return done(m, TRUNK + LONG + ("collar",) * (q < 2), mats={"top": ["knit", .88]}, sheet=("knit", "sleeve"))
-def jumper(B, q, body, sleeve, seed):
+def jumper(B, q, body, sleeve, seed, plain_back=True):
     m = shell(B, q, hem=3.12, sl=1.78, body=body, sleeve=sleeve, drape=.85, soft=6)
-    if q == 0: crumple(m, [(1.08, .22, .018, 5.0), (1.62, .14, .014, 7.0)], seed); wave(m, 3.2, .008, 4)
+    if q == 0: crumple(m, [(1.08, .22, .018, 5.0), (1.62, .14, .014, 7.0)], seed, back=plain_back, hem=3.12); wave(m, 3.2, .008, 4)
     E = rims(m)
     for s in ("hem", "L", "R"): hemband(m, B, q, E[s], .155 if s == "hem" else .15, tight=.004 if s == "hem" else .010, gap=.012) if q < 3 else None
     return m
@@ -474,7 +474,7 @@ def sweater(B, q):
 @part("top:cable")
 def cable_(B, q):
     """A heavy fisherman's jumper: thick plaited cables down the front, the back and the sleeves, a big rolled collar."""
-    m = jumper(B, q, ((3.12, .064), (3.25, .096), (3.5, .090), (3.75, .080), (4.1, .060), (4.5, .040)), ((0, .024), (.4, .050), (1.1, .058), (1.6, .062), (1.78, .038)), .2); y = pit(B)
+    m = jumper(B, q, ((3.12, .064), (3.25, .096), (3.5, .090), (3.75, .080), (4.1, .060), (4.5, .040)), ((0, .024), (.4, .050), (1.1, .058), (1.6, .062), (1.78, .038)), .2, plain_back=False); y = pit(B)
     if q < 3:
         t = m.bvh(); lo = up(3.27)
         if q == 0: plait(m, B, t, 0, y - .20, lo, 5, per=4); plait(m, B, t, 0, up(4.70), lo, 5, z=-1, per=4); [ridge(m, B, t, lambda v, s=s_: s * lerp(.135, .150, smooth(lo, y, v)), y - (.10 if z > 0 else .26), lo, z, 5) for s_ in (1, -1) for z in (1, -1)]
@@ -533,7 +533,7 @@ FARC = [(.0, .020), (.105, .034), (.112, .062), (-.02, .104)]
 def shirt_(B, q):
     """The smart shirt: worn inside the trousers, a firm collar, buttoned cuffs, a yoke at the back."""
     m = shell(B, q, tuck=True, sl=1.77, body=((3.5, .068), (3.75, .058), (4.1, .040), (4.5, .022)), sleeve=((0, .012), (.5, .028), (1.1, .036), (1.62, .048), (1.77, .034)), drape=.6)
-    if q == 0: crumple(m, [(1.08, .20, .015, 6), (1.64, .12, .012, 8)], 0.0)
+    if q == 0: crumple(m, [(1.08, .20, .015, 6), (1.64, .12, .012, 8)], 0.0, hem=3.55)
     E = rims(m)
     for s in "LR": cuff(m, B, q, E[s], .175, .004) if q < 3 else None
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.10); return done(m, TRUNK + LONG, covers=())
@@ -584,7 +584,7 @@ def blouse(B, q):
     """A soft blouse worn inside the skirt or trousers: open collar with long points, full sleeves gathered into narrow cuffs."""
     m = shell(B, q, tuck=True, sl=1.80, body=((3.5, .074), (3.75, .066), (4.1, .044), (4.5, .022)), sleeve=((0, .018), (.25, .034), (1.1, .054), (1.60, .092), (1.74, .074), (1.80, .040)), drape=.75); v = vee(B, .140, .24, .0, .9)
     if q < 2: cut(m, v)
-    if q == 0: crumple(m, [(1.08, .22, .014, 5), (1.66, .13, .020, 6)], 1.2)
+    if q == 0: crumple(m, [(1.08, .22, .014, 5), (1.66, .13, .020, 6)], 1.2, hem=3.55)
     E = rims(m)
     for s in "LR": cuff(m, B, q, E[s], .115, .016) if q < 3 else None
     if q > 1: far_collar(m, B, q, FARC if q == 2 else FARC[1:], dip=.14); return done(m, TRUNK + LONG, covers=())
@@ -596,7 +596,7 @@ def ruffle(B, q):
     """A blouse with a frill round its V-neck and frills at the elbow-length sleeves, worn inside the skirt or trousers."""
     m = shell(B, q, tuck=True, sl=1.14, body=((3.5, .072), (3.75, .060), (4.1, .042), (4.5, .022)), sleeve=((0, .020), (.25, .046), (.8, .056), (1.14, .046)), drape=.7); g = vee(B, .215, .30, .05, .95)
     if q < 3: cut(m, g)
-    if q == 0: crumple(m, [(.80, .22, .013, 5)], 2.2)
+    if q == 0: crumple(m, [(.80, .22, .013, 5)], 2.2, hem=3.55)
     if q < 2: n = 88 if q == 0 else 24; P = soften(necklace(m, n), 1, fix=(0,)); P = soften(P, 2); frill(m, B, P, lambda t: lerp(.215, .11, smooth(.14, .40, min(t, 1 - t))) * (1 + (.13 * math.sin(TAU * 17 * t + 1.2) if q == 0 else 0)), 17 if q == 0 else 5, .040, away=True, up_=.022, q=q)
     E = rims(m)
     for s in "LR":
@@ -606,7 +606,7 @@ def ruffle(B, q):
 def peter(B, q):
     """A blouse with a flat round collar and short puffed sleeves in a band, worn inside the skirt or trousers."""
     m = shell(B, q, tuck=True, sl=.86, body=((3.5, .066), (3.75, .054), (4.1, .038), (4.5, .020)), sleeve=((0, .026), (.16, .080), (.45, .104), (.72, .094), (.86, .056)), drape=.6)
-    if q == 0: crumple(m, [(.14, .10, .012, 6), (.70, .14, .014, 6)], .5)
+    if q == 0: crumple(m, [(.14, .10, .012, 6), (.70, .14, .014, 6)], .5, hem=3.55)
     E = rims(m)
     for s in "LR": cuff(m, B, q, E[s], .10, .010, button=False, slot="top2") if q < 3 else None
     # the collar lies flat on chest and shoulders; its two halves are round in front
