@@ -1,0 +1,15 @@
+neck:scarf  530/176/78/0  
+neck:knitscarf  548/194/80/0  
+neck:neckerchief  504/200/68/0  
+neck:bowtie  298/156/52/0  
+neck:tie  126/64/32/0  
+neck:lanyard  282/144/68/0  
+neck:whistle  304/150/74/0  
+neck:stethoscope  580/199/61/0  
+neck:headphones_neck  592/244/80/0  
+neck:shawl  567/152/40/0  
+neck:tape  224/90/36/0  
+time 11.9
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
