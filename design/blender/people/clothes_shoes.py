@@ -194,7 +194,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-            if tall and q == 0: x = float(np.interp(o, [-.014, .024, .050, max(top, .064)], [-.014, .004, max(.020, wide[i] + .006), max(room, .028, wide[i] + .014)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
+            if tall and q == 0: x = float(np.interp(o, [-.014, .024, .042, max(top, .060)], [-.014, .004, max(.020, wide[i] + .006), max(room, .028, wide[i] + .014)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the layers keep enough distance not to come through each other
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def belt(m, y):
@@ -331,7 +331,7 @@ def ankleboots(B, q, id):
 @shoe("boots")
 def boots(B, q, id):
     """A leather boot up to the calf: welted sole, heel, strap with a buckle round the ankle, soft folds, loops to pull it on."""
-    s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.058, base=.050, n=[24, 16][q]); s.boxy, s.full = .160, .44; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.78, .046), (1.00, .044)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
+    s = Shoe(B, q, "round", (-.250, .658), 1.0, heel=.058, base=.050, n=[24, 16][q]); s.boxy, s.full = .160, .44; s.top = THROAT; s.shaft = [(.44, .040), (.60, .044), (.80, .047), (1.07, .046)]; w0 = crease(.010); s.wr = lambda t, v: w0(t, v) + .007 * math.sin(9 * v + 1.5 * math.cos(t)) * smooth(1.1, 1.3, v) * smooth(1.8, 1.5, v)
     tip = s.cap(pi, .38 if not q else .28, 1.20)
     s.plate([(0, -.012), (.004, .002), (.004, .002), (.030, .006), (.030, .006), (.034, .010, "shoes2"), (.046, .010, "shoes2"), (.053, .003, "sole", .9), (.056, -.012)] if not q else [(0, -.010), (.006, .004), (.006, .004), (.048, .009), (.056, -.012)]); s.heel(-.030, .95)
     rows = [0, .10, .24, .38, .38, .52, .68, .84, 1.0, 1.14, 1.32, 1.52, 1.72, 1.90, 1.90, 2.0] if not q else [0, .28, .55, .8, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.90 else "shoes", tone=lambda t, v: .90 if tip(t, v) else 1.0, reg=leg_reg); s.rim(R[-1], reg="legL")
@@ -348,7 +348,7 @@ def wellies(B, q, id):
     s.plate([(0, -.014), (.004, .000), (.004, .000), (.040, .007), (.040, .007), (.046, .012), (.073, .012), (.073, .012), (.083, .001, "sole", 1.1), (.086, -.012)] if not q else [(0, -.010), (.006, .004), (.006, .004), (.074, .012), (.086, -.012)])
     rows = [0, .12, .12, .25, .40, .56, .70, .84, 1.0, 1.20, 1.52, 1.88, 1.88, 2.0] if not q else [0, .12, .36, .66, 1.0, 1.3, 1.65, 2.0]; R = s.shell(rows, slot=lambda t, v: "shoes2" if v > 1.88 or v < .12 or back(t, v) and not q else "shoes", reg=leg_reg); s.rim(R[-1], lip=.014, deep=.05, slot="shoes2", inside="shoes", reg="legL")
     if not q:
-        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.875) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.010, closed=True); s.band([(pi / 2 - .5, 1.62), (pi / 2 - .1, 1.64), (pi / 2 + .3, 1.66), (pi / 2 + .62, 1.68)], .044, "shoes2", h=.012, lift=.002); p, n = s.on(pi / 2 + .12, 1.65, .012); s.buckle(p, n, s.on(pi / 2 + .5, 1.67)[0] - p, .058, reg="legL")
+        s.seam([(pi - 1.42, .05), (pi - 1.18, .22), (pi - .66, .37), (pi, .41), (pi + .66, .37), (pi + 1.18, .22), (pi + 1.42, .05)], .0085, tone=1.10, seg=4, h=-.002, k=17); s.band([(t, 1.965) for t in np.linspace(0, TAU, 21)[:-1]], .020, "shoes2", h=.008, closed=True); s.band([(pi / 2 - .5, 1.79), (pi / 2 - .22, 1.80), (pi / 2 + .06, 1.81), (pi / 2 + .34, 1.82), (pi / 2 + .62, 1.83)], .040, "shoes2", h=.009, lift=.004); p, n = s.on(pi / 2 + .12, 1.812, .013); s.buckle(p, n, s.on(pi / 2 + .5, 1.826)[0] - p, .056, reg="legL")      # (the smart trousers have a row of points at this height, the app pushes the strap well under them)
     return s.done(), dict(hide=["foot", "shinB"] if FAR[0] > 1 else ["foot"], mats={"shoes": ["plain", .22], "shoes2": ["plain", .26], "sole": ["plain", .7]})
 
 # ---------- low and open shoes: the foot shows ----------
