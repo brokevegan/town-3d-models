@@ -1,0 +1,17 @@
+{
+ "id": "1798015622",
+ "script": "design/blender/people/hair_long.py",
+ "args": [
+  "view",
+  "long",
+  "longbangs",
+  "braid",
+  "braids",
+  "longcurly",
+  "highpony",
+  "out=view-hl-5",
+  "shot=bust",
+  "turn=30,150,180",
+  "look=fem"
+ ]
+}
