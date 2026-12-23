@@ -1,0 +1,13 @@
+{
+ "id": "1798020637",
+ "script": "design/blender/people/headgear_all.py",
+ "args": [
+  "through",
+  "hat:helmet",
+  "hat:cap",
+  "hat:party",
+  "style:buzz",
+  "style:hightop",
+  "style:bluntbob"
+ ]
+}
