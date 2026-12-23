@@ -1,0 +1,18 @@
+{
+ "name": "town-build-teich-obstgarten-sc-e2f01",
+ "id": "1797995768",
+ "exit": 0,
+ "seconds": 23,
+ "files": [
+  "design/blender/town/heads/schafweide.json",
+  "design/blender/town/heads/teich.json",
+  "design/blender/town/heads/obstgarten.json",
+  "js/town/assets/town/teich.near.bin",
+  "js/town/assets/town/schafweide.bin",
+  "js/town/assets/town/obstgarten.bin",
+  "js/town/assets/town/obstgarten.near.bin",
+  "js/town/assets/town/teich.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/schafweide.near.bin"
+ ]
+}
