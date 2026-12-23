@@ -1,0 +1,20 @@
+{
+ "name": "town-build-muehle-bauernhof-ob-27d59",
+ "id": "1797993466",
+ "exit": 0,
+ "seconds": 16,
+ "files": [
+  "design/blender/town/heads/schafweide.json",
+  "design/blender/town/heads/obstgarten.json",
+  "design/blender/town/heads/bauernhof.json",
+  "js/town/assets/town/schafweide.bin",
+  "js/town/assets/town/bauernhof.bin",
+  "js/town/assets/town/muehle.bin",
+  "js/town/assets/town/obstgarten.bin",
+  "js/town/assets/town/obstgarten.near.bin",
+  "js/town/assets/town/muehle.near.bin",
+  "js/town/assets/town/bauernhof.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/schafweide.near.bin"
+ ]
+}
