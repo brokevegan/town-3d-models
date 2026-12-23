@@ -175,7 +175,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
-    G = np.zeros((23, 16))
+    G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
             for a_ in (int(a), int(a) + 1): G[y_, a_ % 16] = max(G[y_, a_ % 16], o)
@@ -188,6 +188,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (-.016, max(room, -.010)) if room < .008 else (.002, room); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
+            if tall and q == 0: x = float(np.interp(o, [-.014, .024, max(top, .030)], [-.014, -.008, max(room, .024)]))      # over leggings, whose cloth is wider here than that of the smart trousers; the lining goes well inside
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def belt(m, y):
@@ -209,6 +210,7 @@ def belt(m, y):
             if len(g) == 4 and np.linalg.norm(m.v[g[0]] - m.v[g[2]]) > np.linalg.norm(m.v[g[1]] - m.v[g[3]]): g = g[1:] + g[:1]
             for k in range(1, len(g) - 1): F.append((g[0], g[k], g[k + 1])); A.append(a)
     m.f, m.a = F, A; return m
+HIGH = .95      # shoes that reach further up than this: boots, wellies
 def poke(B, q, m):
     """How far a shoe comes through slim jeans or smart trousers of the same level (above the hem): (points, worst)."""
     tr = trouser_legs(B, q); n, x = 0, 0
@@ -246,7 +248,7 @@ def shoe(*names):
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q:
-                    full, tall, n_ = m, q == 1 and max(p[1] for p in m.v) > .95, b
+                    full, tall, n_ = m, q == 1 and max(p[1] for p in m.v) > HIGH, b
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
