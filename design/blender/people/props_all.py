@@ -436,7 +436,8 @@ def corncob(q, i=0, l=17, husk=True, slot="corn"):
     k = Kit(q); nu, nv = k.n(9, 6, 4), k.n(8, 4, 3)
     k.grid(lambda u, v: V3(cos(tau * u) * (r := 2.35 * min(1, .55 + v * 2.2) * (1 - .62 * max(0, v - .55) ** 1.5 * 2) * (1 + (.055 if (round(u * nu) + round(v * nv)) % 2 else -.055 if q == 1 else 0))), v * l, sin(tau * u) * r), nu, nv, slot, lambda u, v: 1.06 if int(u * nu + v * nv) % 2 else .94, wrap=True, poles=(False, True))
     if husk:
-        for j in range(k.n(4, 3, 2)): a = tau * j / k.n(4, 3, 2) + i; d = V3(cos(a), 0, sin(a)); k.leaf([d * .8 + V3(0, -2.2, 0), d * 3.0 + V3(0, 3.5, 0), d * 3.5 + V3(0, 8, 0), d * (6 + j % 2) + V3(0, 11.5, 0)], 4.4, "husk" if j % 2 else "leaf2", n=k.n(4, 2, 1), fold=-.3)
+        m = k.n(4, 3, 2) if husk is True else husk
+        for j in range(m): a = tau * j / m + i; d = V3(cos(a), 0, sin(a)); k.leaf([d * .8 + V3(0, -2.2, 0), d * 3.0 + V3(0, 3.5, 0), d * 3.5 + V3(0, 8, 0), d * (6 + j % 2) + V3(0, 11.5, 0)], 4.4, "husk" if j % 2 else "leaf2", n=k.n(4, 2, 1), fold=-.3)
         k.rod([(0, -4.5, 0), (0, 0, 0)], 1.0, k.n(5, 3, 3), "husk", caps=(True, False))
     return k
 @thing("mais", "front", up=1)
@@ -509,10 +510,11 @@ def panicle(q, i=0, l=12, slot="oat"):
 def sheaf(q, top, n, slot, band, seed=1, spread=6.0, lean=.30):
     """A bundle of stalks tied in the middle, ears at the top; held at the tie."""
     k = Kit(q); R = random.Random(seed); m = k.n(n, 6, 5)
-    k.lathe([(5.2, -16), (3.0, -5), (2.1, 0), (3.1, 7), (5.0, 19), (0, 20)] if q == 1 else [(5, -15), (2.2, 0), (5, 19), (0, 19)], k.n(11, 6, 4), slot + "2" if slot + "2" in PAL else "hay", wob=lambda a, r, y: 1 + (.10 * math.cos(a * 5.5) if q == 1 else 0)); k.a = [(a[0], a[1] * (1.10, .84, .98, .90)[(j % k.n(11, 6, 4)) % 4], "") for j, a in enumerate(k.a)]
+    k.lathe([(5.2, -16), (3.0, -5), (2.1, 0), (2.9, 6), (3.7, 11.5), (0, 13)] if q == 1 else [(5, -15), (2.2, 0), (3.9, 12), (0, 13)], k.n(11, 6, 4), slot + "2" if slot + "2" in PAL else "hay", wob=lambda a, r, y: 1 + (.10 * math.cos(a * 5.5) if q == 1 else 0)); k.a = [(a[0], a[1] * (1.10, .84, .98, .90)[(j % k.n(11, 6, 4)) % 4], "") for j, a in enumerate(k.a)]
     for i in range(m):
-        rho = math.sqrt((i + .5) / m); a = i * 2.39996; d = V3(cos(a), 0, sin(a)); o = d * rho; p1 = o * spread + V3(0, 18 + 4.0 * (1 - rho), 0); lean_ = o * lean * 1.5; tip = p1 + lean_ * 7 + V3(0, 1.5, 0); R_ = dirs(unit(V3(0, 1, 0) + lean_)) @ rot(0, R.uniform(0, 360)); k.put(top(q, i), tip, R_, R.uniform(.95, 1.12)); q == 1 and k.rod([o * 4.4 + V3(0, 12, 0), tip + V3(0, .5, 0)], .28, 3, slot, caps=(False, False))
+        rho = math.sqrt((i + .5) / m); a = i * 2.39996; d = V3(cos(a), 0, sin(a)); o = d * rho; p1 = o * spread + V3(0, 18 + 4.0 * (1 - rho), 0); lean_ = o * lean * 1.5; tip = p1 + lean_ * 7 + V3(0, 1.5, 0); R_ = dirs(unit(V3(0, 1, 0) + lean_)) @ rot(0, R.uniform(0, 360)); k.put(top(q, i), tip, R_, R.uniform(.95, 1.12)); k.rod([o * 3.4 + V3(0, 10, 0), tip + V3(0, .5, 0)], .36 if q == 1 else .55, 3, slot, caps=(False, False))
     if q == 1:
+        for i in range(14): a = i * 2.39996 + .9; o = V3(cos(a), 0, sin(a)) * math.sqrt((i + .8) / 14.5); k.rod([o * 3.5 + V3(0, 10, 0), o * (6.6 + R.uniform(-.8, .8)) + V3(0, 20.5 + R.uniform(-2.5, 2), 0)], .40, 3, slot if i % 3 else (slot + '2' if slot + '2' in PAL else 'hay'), caps=(False, False))
         for i in range(7): a = tau * i / 7; d = V3(cos(a), 0, sin(a)); k.rod([d * 4.4 + V3(0, -13, 0), d * (6 + R.uniform(-1, 1)) + V3(0, -20 - R.uniform(0, 2), 0)], .42, 3, slot)
     k.rod(circle(2.55, 0, 12), .85, k.n(5, 3, 3), band, n=k.n(11, 6, 5), flat=1.5, caps=(False, False))
     if q == 1: [k.leaf([V3(0, 0, 2.6), V3(s * 2.6, 1.6, 3.9), V3(s * 4.2, -.4, 3.9), V3(s * 1.0, -.2, 3.2)], 1.3, band, n=4, fold=.1, up=V3(0, 0, 1), tip=.6) for s in (-1, 1)]; [k.leaf([V3(0, 0, 2.8), V3(s * 1.4, -3, 3.8), V3(s * 2.4, -7.5, 4.0)], 1.3, band, n=3, fold=.1, up=V3(0, 0, 1), tip=.8) for s in (-1, 1)]
@@ -1097,7 +1099,7 @@ def vogelhaus(q):
 @thing("basket", "side", up=1)
 def mixed(q): # the harvest of the day
     k = basket(Kit(q), 13.5, 12, 23); k.put(lettuce(q, 1, 7.6, 2), (-5.0, 11.4, -4.0), rot(-10, 0, 12), .92); [k.put(tomato(q, 1.18, i), p, rot(12, i * 50, -8)) for i, p in enumerate(((4.4, 13.0, 5.4), (-2.8, 13.4, 6.4))[:k.n(2, 2, 2)])]
-    k.put(corncob(q, 1, 15), (7.4, 9.5, -1.0), rot(-18, 0, -16)); [k.put(carrot(q, i, 11), (x, 16.4, z), rot(a, 0, b)) for i, (x, z, a, b) in enumerate(((.4, -5.4, -26, -4), (3.6, -7.0, -32, -18))[:k.n(2, 2, 1)])]; return k
+    k.put(corncob(q, 1, 15, 2), (7.4, 9.5, -1.0), rot(-18, 0, -16)); [k.put(carrot(q, i, 11), (x, 16.4, z), rot(a, 0, b)) for i, (x, z, a, b) in enumerate(((.4, -5.4, -26, -4), (3.6, -7.0, -32, -18))[:k.n(2, 2, 1)])]; return k
 @thing("wateringcan", "side", up=1)
 def wateringcan(q):
     k = Kit(q); n = k.n(20, 9, 7); r, h = 8.8, 17; k.lathe([(0, 0), (r, 0), (r * 1.03, .8), (r * .99, 1.4), (r * .97, h * .5), (r * 1.0, h * .52), (r * 1.0, h * .56), (r * .96, h * .58), (r * .92, h - .8), (r * .97, h), (r * .90, h), (r * .84, h - 2), (0, h - 3.2, "water")] if q == 1 else [(r, 0), (r * .93, h), (r * .86, h - 2), (0, h - 3, "water")], n, "canR")
@@ -1175,7 +1177,8 @@ def umbrella(q):
 # ========================= PAPER, continued =========================
 BACK = rot(0, 180)
 def card(k, w, h, slot="paper", t=.35, curl=0.0, nu=6, tone=1.0):
-    """A sheet or card in the x-y plane, a little bent."""
+    """A sheet or card in the x-y plane, a little bent (flat at the last level, where one face has to do)."""
+    curl = 0 if k.q == 3 else curl
     f = lambda sg: (lambda u, v: V3((u - .5) * w, (v - .5) * h, sg * t / 2 + curl * (2 * u - 1) ** 2)); [k.grid(f(sg), k.n(nu, 2, 1), k.n(2, 1, 1), slot, tone) for sg in (1, -1)]; n = k.n(nu, 2, 1)
     if t > .3: [k.grid(lambda u, v: V3((u - .5) * w, y * h / 2, (v - .5) * t + curl * (2 * u - 1) ** 2), n, 1, slot, .9) for y in (-1, 1)]; [k.grid(lambda u, v: V3(x * w / 2, (u - .5) * h, (v - .5) * t + curl), 1, 1, slot, .9) for x in (-1, 1)]
     return k

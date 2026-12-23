@@ -1,0 +1,14 @@
+{
+ "id": "1798007874",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "look",
+  "basket",
+  "hafer",
+  "weizen",
+  "cols=3",
+  "px=330",
+  "up=30",
+  "out=props-look"
+ ]
+}
