@@ -446,14 +446,14 @@ def thumbs(P, o):
     """Looks for the turns of the thumb that lay it on the closed fingers (fist, one) or loosely beside them (loose); prints them and shows the hands."""
     B = P.body; W_ = np.array(B.w); own = W_[:, [BI[b + "L"] for b in ("hand", "thumb", "fing", "tip", "indx", "indt")]].sum(axis=1); th = W_[:, BI["thumbL"]]; V = np.array(B.v); HN = [f for f in B.f if all(own[i] > .5 and th[i] < .30 for i in f)]; T = V[(th > .80)]; Jt = J["thumbL"]; far = np.linalg.norm(T - Jt, axis=1); tip0 = T[far > np.percentile(far, 85)].mean(axis=0); ax = unit(tip0 - Jt); along = (T - Jt) @ ax; T, along = T[along > .02], along[along > .02]; out = []; print("thumb at rest points", np.round([ax @ ARM_DIR, ax @ HAND_N, ax[2]], 2), "length", round(float(along.max()), 3), len(T), "points")
     TURN = lambda a, b, g: axis(ARM_DIR, a) @ axis((0, 0, 1), b) @ axis(HAND_N, g)
-    for name, c, ix, want in (("loose", (.34, .40), (.28, .34), (.93, -.14, .33)), ("easy", (.42, .48), (.34, .41), (.92, -.20, .32)), ("half", (.72, .78), (.60, .66), (.80, -.45, .32)), ("fist", (1.28, .62), (1.18, .66), (.56, -.66, -.50)), ("one", (1.22, .60), (.03, .05), (.62, -.66, -.42)), ("up", (1.28, .62), (1.18, .66), (-.08, -.05, 1)), ("flat", (.03, .06), (.02, .05), (.90, -.10, .42))):
+    for name, c, ix, want in (("loose", (.34, .40), (.28, .34), (.93, -.14, .33)), ("half", (.72, .78), (.60, .66), (.86, -.36, .30)), ("side", (1.28, .62), (1.18, .66), (.90, -.32, .25)), ("wrap", (1.28, .62), (1.18, .66), (.30, -.42, -.80)), ("over", (1.28, .62), (1.18, .66), (.60, -.60, -.10)), ("one", (1.22, .60), (.03, .05), (.72, -.50, -.12)), ("one2", (1.22, .60), (.03, .05), (.35, -.45, -.75))):
         L = {"fingL": axis((0, 0, 1), -c[0] * 1.45), "tipL": axis((0, 0, 1), -c[1] * 1.5), "indxL": axis((0, 0, 1), -ix[0] * 1.45), "indtL": axis((0, 0, 1), -ix[1] * 1.5)}; G, X = fk(L, V3(0, 0, 0)); Q = np.zeros_like(V); [np.add(Q, W_[:, i:i + 1] * ((V - J[b]) @ G[b].T + X[b]), out=Q) for i, b in enumerate(BONES)]
         tree = BVHTree.FromPolygons([Vector(p) for p in Q], HN);
         def cost(t):
             R = TURN(*t); S_ = (T - Jt) @ R.T + Jt; d = []
             for p in S_: h = tree.find_nearest(Vector(p)); d.append((h[3] if (Vector(p) - h[0]).dot(h[1]) >= 0 else -h[3]) if h[0] is not None else .3)
             d = np.array(d); low = d[along > along.max() * .45].min()
-            return math.acos(max(-1, min(1, float((R @ ax) @ (unit(ARM_DIR * want[0] + HAND_N * want[1] + V3(0, 0, want[2]))))))) + 25 * max(0, .003 - low) + .05 * float(np.linalg.norm(t))
+            return math.acos(max(-1, min(1, float((R @ ax) @ (unit(ARM_DIR * want[0] + HAND_N * want[1] + V3(0, 0, want[2]))))))) + 25 * max(0, -.012 - low) + .05 * float(np.linalg.norm(t))
         best = min(((cost((a, b, g)), (a, b, g)) for a in np.arange(-1.8, 1.81, .3) for b in np.arange(-1.5, .91, .3) for g in np.arange(-1.2, 1.81, .3)), key=lambda x: x[0]); st = .15
         while st > .02: best = min([best] + [(cost(tuple(np.array(best[1]) + np.array(d) * st)), tuple(np.array(best[1]) + np.array(d) * st)) for d in __import__("itertools").product((-1, 0, 1), repeat=3)], key=lambda x: x[0]); st *= .6
         print(name, "Thumb(%.2f, %.2f, %.2f)" % best[1], "cost", round(best[0], 3), flush=True); out.append(((*c, Thumb(*best[1])), ix))
@@ -500,7 +500,7 @@ if __name__ == "__main__":      # check NAMES | look NAMES options | hands x; se
                 HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in ([((1.28, .62, float(x)), (1.18, .66)) for x in opt["thumb"].split(",")] if "thumb" in opt else ((me.FIST, (1.18, .66)), (me.THUMB, (1.18, .66)), ((1.22, .60, .30), ONE), (FLAT, None), (SOFTH, None), ((.34, .40, .25), None)))]
                 CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90", px=190, text=.12, out="hands"), **opt})
             elif j[0] == "thumbs":
-                HS = [arm((.95, 4.6, .85), (.5, -1, -.4), (-.05, .72, 1), (1, .05, .05), curl=c, index=i) for c, i in me.thumbs(P_, opt)]; CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90,180", px=230, text=.12, out="thumbs"), **opt})
+                HS = [arm((.95, 4.9, .85), (.5, -1, -.4), (0, 1, 0), (.35, 0, -1), curl=c, index=i) for c, i in me.thumbs(P_, opt)]; CLIPS["hands"] = dict(fn=lambda t: {**me.idle_calm(0), "armR": arm_goal(HS[int(t * len(HS) + .5) % len(HS)])}, dur=len(HS), loop=True, fps=1, meta={}); me.look(P_, ["hands"], {**dict(n=len(HS), focus="handR", cw=1.5, ch=1.9, turn="0,-90,90,180", px=230, text=.12, out="thumbs"), **opt})
             elif j[0] == "reach": me.reach(P_, opt)
             elif j[0] == "check": me.check(P_, names, opt)
             elif j[0] == "scan": me.scan(P_, opt)

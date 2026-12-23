@@ -1,0 +1,11 @@
+{
+ "id": "1798043932",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "thumbs",
+  "r=.62",
+  "cw=1.3",
+  "ch=1.5",
+  "px=230"
+ ]
+}
