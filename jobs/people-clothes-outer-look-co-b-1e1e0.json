@@ -1,0 +1,10 @@
+{
+ "id": "1798045111",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-b3",
+  "neck:shawl,neck:tie,neck:bowtie,jacket:denim,jacket:uniform,jacket:waistcoat",
+  "views=heavy/200/walk@0.1,man/330/idle@0,child/160/idle@0"
+ ]
+}
