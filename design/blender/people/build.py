@@ -57,9 +57,38 @@ def build_body():
     ln = head.lines(); import hair; hl = hair.hairline(); hp = [head.canon((B.on_head(t, hl(t)) - head.O) / base.HEAD_K) for t in np.linspace(-1.2, 1.2, 65)]; fx["hair"] = r4([v for v in hp if abs(v[0]) < 88]); fx.update(lids=[r4(l) for l in ln["lids"]], lip=r4(ln["lip"]), line=r4(ln["line"])); gap = lambda k: float(np.ptp(N.lids[0][:, 1]) + (head.moves("eyes:" + k)[N.top_lid].mean(axis=0)[1] - head.moves("eyes:" + k)[N.bot_lid].mean(axis=0)[1] if "eyes:" + k in head.ALL else 0)); fx["open"] = {k: round(max(.4, gap(k) / gap("almond")), 3) for k in head.EYES}; fx["bridge"] = {k: round(float(head.moves("nose:" + k)[B.bridge][2]) * base.HEAD_K, 4) if "nose:" + k in head.ALL else 0 for k in head.NOSES}; pk.extra["face"] = fx
     # the head of people far away: one piece with the body
     F = head.far_faces() + [f for f, s in N.faces if s == "eye"]; used = sorted({i for f in F for i in f}); at = {j: i for i, j in enumerate(used)}; uv = head.net_uv(); fl = X0 + N.flat_ears() * .45; h = Mesh(); h.v = [base.head_at(fl[i]) for i in used]; h.w = [np.maximum(0, W(head=1) * (1 - N.neck[i]) + W(neck=1) * N.neck[i]) for i in used]; h.f = [tuple(at[i] for i in f) for f in F]; h.a = [("skin", 1.0, "head")] * len(F)
-    for lv, n in ((2, 620), (3, 170)):
-        r = sdf.reduce(h, n); pk.part("farhead", r, lv, uv=lambda p, a, c: head.pic((np.array(p) - head.O) / base.HEAD_K), noao=True); print("  far head", lv, len(r.f))
+    tree = h.bvh(); nk = np.array([N.neck[i] for i in used]); hv = np.array(h.v); hf = [list(f) for f, _ in h.tris()]; rim = np.array([base.head_at(X0[i]) for i in N.rim])
+    for lv in (2, 3):
+        r = far_head(tree, hv, hf, nk, rim, lv); pk.part("farhead", r, lv, uv=lambda p, a, c: head.pic((np.array(p) - head.O) / base.HEAD_K), noao=True); print("  far head", lv, len(r.f))
     print("written kB", [round(x / 1024) for x in pk.write()], "face sets", len(fx["sets"]), "triangles", fx["t"])
+
+def far_head(tree, hv, hf, nk, rim, lv):
+    """The head for people further away: a clean grid laid over the real one, its rows on brow, eyes, nose, mouth and chin. (Leaving points out of the fine net folds the lids and lips.)"""
+    C = base.head_at((0, .50, .02)); pi = math.pi
+    T = [0, .10, .24, .40, .60, .85, 1.15, 1.45, 1.80, 2.25, 2.70] if lv == 2 else [0, .22, .52, .95, 1.50, 2.25]; T = T + [pi] + [2 * pi - t for t in T[:0:-1]]
+    F = [(.45, .45), (.80, .85), (None, .600, 1.15), (None, .520, 1.36), (None, .440, 1.55), (None, .345, 1.72), (None, .300, 1.84), (None, .255, 1.94), (None, .205, 2.04), (None, .135, 2.16), (None, .030, 2.30)] if lv == 2 else [(.60, .60), (None, .600, 1.10), (None, .470, 1.45), (None, .310, 1.75), (None, .205, 2.00), (None, .040, 2.25)]
+    ang = np.arctan2(rim[:, 0], rim[:, 2] - C[2]); o = np.argsort(ang); m = Mesh(); I = []
+    def hit(t, ph):
+        d = V3(math.sin(ph) * math.sin(t), math.cos(ph), math.sin(ph) * math.cos(t)); h = tree.ray_cast(Vector(C + d * 2), Vector(-d), 2)
+        if h[0] is None: return None
+        p = np.array(h[0]); f = hf[h[2]]; w = 1 / (np.linalg.norm(hv[f] - p, axis=1) + 1e-4); k = float((nk[f] * w).sum() / w.sum()); return p, k
+    def front(y):      # the angle at which the middle of the face is as low as y
+        Y = CHIN + y * base.HEAD_K; best = min(np.linspace(.5, 2.7, 180), key=lambda ph: abs(hit(0.0, ph)[0][1] - Y) if hit(0.0, ph) else 9); return best
+    W_ = lambda k: np.maximum(0, W(head=1) * (1 - k) + W(neck=1) * k); top = m.vert(hit(0, 0)[0], W(head=1)); rows = []
+    for r in F:
+        a, b = (r[0], r[1]) if r[0] is not None else (front(r[1]), r[2]); row = []
+        for t in T:
+            ph = lerp(a, b, (1 - math.cos(t)) / 2); h = hit(t, ph)
+            while h is None and ph > .3: ph -= .04; h = hit(t, ph)
+            row.append(m.vert(h[0], W_(h[1])))
+        rows.append(row)
+    e = lambda t: V3(*[np.interp(wrap_(t), np.r_[ang[o] - 2 * pi, ang[o], ang[o] + 2 * pi], np.tile(rim[o, c], 3)) for c in range(3)]); wrap_ = lambda t: (t + pi) % (2 * pi) - pi
+    rows.append([m.vert(e(t), W_(1.0)) for t in T]); n = len(T)
+    for i in range(n): m.face((top, rows[0][i], rows[0][(i + 1) % n]), slot="skin", reg="head")
+    for x, y in zip(rows, rows[1:]):
+        for i in range(n):
+            j = (i + 1) % n; q = (x[i], y[i], y[j], x[j]); m.face((q[0], q[1], q[2]) if i < n / 2 else (q[0], q[1], q[3]), slot="skin", reg="head"); m.face((q[0], q[2], q[3]) if i < n / 2 else (q[1], q[2], q[3]), slot="skin", reg="head")
+    return m
 
 def build_clips(module="clips"):
     import rig; clips = importlib.import_module(module)

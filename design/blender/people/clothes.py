@@ -48,12 +48,12 @@ def shirt(B, q):
     opt = dict(uv=cloth_uv, sheet=sheets("torso", "sleeve"), meta=dict(hide=["chest", "belly", "hips", "uparmA", "uparmB", "forearmA"] + ["collar"] * (q < 2), covers=["waist"]))
     if q > 1:      # from afar: a closed collar in one piece
         k = 10 if q == 2 else 6; R = []
-        for h, off in ((.0, .020), (.105, .030), (.110, .046), (.0, .066)): P = [B.neck(a, h - (.10 * gauss(min(a, pi2 - a), .35) + .055 * smooth(.5, 1.2, min(a, pi2 - a))) * (off > .06), off) for a in (pi2 * i / k for i in range(k))]; R.append(m.ring(P, wt(B, P)))
+        for h, off in ((.0, .020), (.105, .034), (.112, .062), (-.01, .108)): P = [B.neck(a, h - (.10 * gauss(min(a, pi2 - a), .35) + .055 * smooth(.5, 1.2, min(a, pi2 - a))) * (off > .06), off) for a in (pi2 * i / k for i in range(k))]; R.append(m.ring(P, wt(B, P)))
         for a, b in zip(R[1:] if q == 3 else R, R[2:] if q == 3 else R[1:]): m.bridge(a, b, slot="top", reg="collar")
         return m, opt
     # collar: a stand round the neck and two leaves folded over it
     n = 24 if q == 0 else 12; rows = []; A_ = [lerp(.09, pi2 - .09, i / n) for i in range(n + 1)]; fr = lambda a: min(a, pi2 - a); tip = lambda a: .125 * gauss(fr(a) - .30, .26)
-    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): side = lambda a: gauss(fr(a) - 1.55, .55) * smooth(.05, .07, off); P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k + .034 * side(a) * k, off + .012 * k - .020 * side(a)) for a in A_]; rows.append(m.ring(P, wt(B, P)))
+    for h, off, k in ((-.015, .026, 0), (.05, .024, 0), (.118, .030, 0), (.130, .042, 0), (.116, .053, 0), (.066, .062, .35), (.004, .066, 1)): side = lambda a: gauss(fr(a) - 1.55, .55) * smooth(.05, .07, off); P = [B.neck(a, h * (1 - .25 * smooth(.9, 0, fr(a))) - tip(a) * k + .034 * side(a) * k * (1 if q == 0 else .3), off + .012 * k - .020 * side(a) * (1 if q == 0 else .3)) for a in A_]; rows.append(m.ring(P, wt(B, P)))
     for a, b in zip(rows, rows[1:]): m.bridge(a, b, closed=False, slot="top", reg="collar")
     # placket with buttons, pocket, cuffs' edge
     ys = np.linspace(B.neck(0, .0)[1], up(3.03) - .040, 14 if q == 0 else 9); P, N = zip(*[on_front(B, m, y, 0, .002 if q == 0 else .010) for y in ys]); ribbon(m, list(P), list(N), .085, "top", h=.009, ws=wt(B, P), tone=1.03)

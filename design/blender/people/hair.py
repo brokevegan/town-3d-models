@@ -159,7 +159,7 @@ class Hair:
         for i in range(nt):
             t = -pi + 2 * pi * i / nt; kt = np.abs((ta - t + pi) % (2 * pi) - pi) < win; low = np.percentile(X[kt, 1], 4) if kt.sum() > 3 else SC[1]; kp = (np.abs((th - t + pi) % (2 * pi) - pi) < win) & (ph > .3); end = np.percentile(ph[kp], 97) if kp.sum() > 3 else .8; col = []
             if low > SC[1] - .28:      # short here: down to the hairline, where it meets the skin
-                for k in range(1, K + H + 1): p = end * (k / (K + H)) ** .9; r, d = polar(t, p); r = B.radius(t, min(p, 2.8)) + .012 if k == K + H else r; col.append(SC + d * r)
+                for k in range(1, K + H + 1): p = end * (k / (K + H)) ** .9; r, d = polar(t, p); r = B.radius(t, min(p, 2.8)) + (.020 if q == 2 else .034) if k == K + H else r; col.append(SC + d * r)
             else:
                 for k in range(1, K + 1): r, d = polar(t, 1.50 * k / K); col.append(SC + d * r)
                 y0 = col[-1][1]
