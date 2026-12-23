@@ -1,0 +1,15 @@
+{
+ "id": "1798046065",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "look",
+  "hammer,saw,bake,stir,sweep,paint",
+  "who=man",
+  "turn=0,90,180",
+  "n=4",
+  "per=3",
+  "px=130",
+  "aid=1",
+  "out=c-v1"
+ ]
+}
