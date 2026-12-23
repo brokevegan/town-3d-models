@@ -1,0 +1,15 @@
+{
+ "id": "1798028908",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "outer-v3",
+  "neck:scarf,neck:knitscarf,neck:neckerchief,neck:bowtie,neck:tie,neck:lanyard,neck:stethoscope,neck:headphones_neck,neck:shawl,neck:whistle,neck:tape",
+  "near=torso",
+  "px=.42",
+  "q=2",
+  "who=man,child",
+  "turn=25,180",
+  "spp=8"
+ ]
+}
