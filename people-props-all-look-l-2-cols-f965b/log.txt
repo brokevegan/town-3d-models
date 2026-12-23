@@ -109,7 +109,7 @@ spoon triangles 73  uncut 74 points 79 colours 1 size cm [ 5.5 33.6  2. ]
 bowl triangles 103  uncut 103 points 80 colours 2 size cm [22.3 10.9 22.7]
 bowl_l triangles 103  uncut 103 points 80 colours 2 size cm [19.2  9.4 19.5]
 fishingrod triangles 142  uncut 147 points 197 colours 6 size cm [  5.9 165.   16.9]
-umbrella triangles 196  uncut 200 points 315 colours 4 size cm [103.   97.9 103. ]
+umbrella triangles 196  uncut 200 points 315 colours 4 size cm [103.  107.9 103. ]
 letter triangles 127  uncut 130 points 175 colours 4 size cm [25.7 30.2  3. ]
 zettel triangles 80  uncut 80 points 102 colours 2 size cm [15.  20.   2.6]
 noten triangles 170  uncut 176 points 288 colours 3 size cm [21.  28.   1.6]
@@ -133,7 +133,7 @@ klingel triangles 162  uncut 177 points 159 colours 5 size cm [16.8 10.  13. ]
 medizin triangles 196  uncut 201 points 202 colours 6 size cm [21.3 15.5 21.7]
 breadbag triangles 296  uncut 351 points 281 colours 6 size cm [10.3 41.9 29.7]
 picknickkorb triangles 295  uncut 372 points 339 colours 10 size cm [22.6 34.1 35.4]
-00:36.400  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-l2.jpg'
+00:34.858  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/props-l2.jpg'
 picture design/blender/people/out/props-l2.jpg
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
