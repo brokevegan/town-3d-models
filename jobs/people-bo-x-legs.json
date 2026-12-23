@@ -1,0 +1,13 @@
+{
+ "id": "1798034666",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "f-trousers",
+  "jeans+top:tee,trousers+top:shirt,chinos+top:polo,shorts+top:tee,cargo+top:longsleeve,leggings+top:sweater,joggers+top:hoodie",
+  "who=woman,man,child,heavy,old",
+  "turn=30,180",
+  "near=legs",
+  "size=.72"
+ ]
+}
