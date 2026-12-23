@@ -149,7 +149,7 @@ class Long(Hair):
     def lie(s, F_, skin=.016, cloth=.060, root=0.0, most=.075):
         """Lifts a flow off the head, the neck and the clothes, on every kind of body. root: how much of the distance counts at the very beginning."""
         G = s_ = F_.G.copy(); n, m = G.shape[:2]; W_ = np.array([s.wt(p, .22) for p in G.reshape(-1, 3)]); rt = np.broadcast_to(np.array(root, float), (n,)).copy(); F_.root = rt; k = np.array([lerp(rt, 1, smooth(0, .14, j / (m - 1))) for j in range(m)]).T.ravel()
-        fall = s.hangs(F_); hg = np.repeat(fall, m); most = np.where(fall, .19, most)[:, None, None]
+        fall = s.hangs(F_); hg = np.repeat(fall, m); most = np.where(fall, .21, most)[:, None, None]
         for _ in range(6 if fall.any() else 3):
             P = G.reshape(-1, 3); U = np.zeros_like(P); best = np.zeros(len(P))
             for mix, sk, sh, hu in bodies(s.B):
@@ -160,7 +160,7 @@ class Long(Hair):
                         w = s.out(p); l = lack(sk, p, skin * k[i] + .026 * k[i] * gauss(P[i][1] - CHIN - .30, .16) * smooth(1.7, 2.4, abs(math.atan2(P[i][0], P[i][2] - AX))), w) * min(1, k[i] * 2)
                         if l > best[i]: best[i] = l; U[i] = w * l
                     if y < (.24 if hg[i] else .10):
-                        l, w = over(hu, Z[i], .046 * smooth(.24, -.02, y), .24) if hg[i] else over(sh, Z[i], cloth * smooth(.10, -.06, y))
+                        l, w = over(hu, Z[i], (.046 if Z is Q else .062) * smooth(.24, -.02, y), .24) if hg[i] else over(sh, Z[i], cloth * smooth(.10, -.06, y))
                         if l > best[i]: best[i] = l; U[i] = w * l
             if best.max() < .002: break
             U = U.reshape(n, m, 3); V = U.copy(); V[1:-1] = np.where(np.linalg.norm(U[1:-1], axis=2, keepdims=True) > 1e-6, U[1:-1], (U[:-2] + U[2:]) / 3); V[:, 1:-1] = V[:, 1:-1] * .6 + (V[:, :-2] + V[:, 2:]) * .25; G = G + V; X = G - s_; l_ = np.linalg.norm(X, axis=2, keepdims=True); G = s_ + X * np.minimum(1, most / np.maximum(l_, 1e-9))
@@ -198,7 +198,7 @@ class Long(Hair):
         """The outermost tips bend down on to the shoulder; lifted like the rest they would stand off as stiff corners."""
         if not s.loose: return
         for i, p in enumerate(s.m.v):
-            y = p[1] - CHIN; k = (.045, .050, .078, .085)[s.q] * smooth(.34, .56, abs(p[0])) * smooth(-.02, -.14, y) * smooth(-.95, -.70, y)
+            y = p[1] - CHIN; k = (.026, .034, .070, .085)[s.q] * smooth(.34, .56, abs(p[0])) * smooth(-.02, -.14, y) * smooth(-.95, -.70, y)
             if k > .001: s.m.v[i] = p - V3(0, k, 0)
     def clear(s, least=.007):
         """As in the kit, but the dark inside stays where it is: pushed out of the skull it would lie on top of the hair."""
@@ -501,7 +501,7 @@ def longbangs(H, q):
 @look("sweptlong")
 def sweptlong(H, q):
     """Parted far at the side and swept over: everything falls over the left shoulder, the right ear is free."""
-    ear = lambda t, ph: .050 * gauss(wrap(t) - 1.55, .55) * gauss(ph - 1.62, .55); v = low_front(H, crowned(.080, .040, .026, .046)); vol = lambda t, ph: v(t, ph) + ear(t, ph) + .012 * smooth(0, 1.2, math.sin(t) * ph)
+    ear = lambda t, ph: .050 * gauss(wrap(t) - 1.55, .55) * gauss(ph - 1.62, .55); v = low_front(H, crowned(.076, .040, .026, .046)); vol = lambda t, ph: v(t, ph) + ear(t, ph) + .012 * smooth(0, 1.2, math.sin(t) * ph)
     left, right = curve((-1.0, .46), (-.6, .54), (-.3, .74), (0, .94), (.2, 1.00), (.4, .96), (.6, .86), (.8, .80)), curve((-1.0, 2.6), (-.4, 2.45), (0, 2.25), (.2, 2.16), (.36, 2.10), (.50, 1.90), (.62, 1.40), (.8, 1.2))
     end = lambda sd, g: lerp(-.95, -.78, smooth(.5, 1, g)) + .08 * gauss(g - LONG[0], .14) if sd > 0 else lerp(-.45, -.78, smooth(0, .8, g)); turn = lambda sd, g, y: smooth(.15, -.75, y) * (.62 * (1 - .5 * (1 - g)) if sd < 0 else -.50 * smooth(.45, 1, g))
     F_ = H.down(end, vol, lambda sd, y: left(y) if sd > 0 else right(y), part=-.52, t0=(.86, 1.22), y1=(.56, .48), sag=(.045, 0), bump=(.046, .010), split=(.34, .17, .60), cut=(1, 0), close=.40, M=36, turn=turn); H.body(F_, rows=(13, 10, 10, 6), lining=.42, end=.94 if q < 2 else 1.0)
@@ -526,7 +526,7 @@ def halfup(H, q):
     """Long hair, the upper half pulled back into a small bun."""
     H.meta["noears"] = 1; v = crowned(.046, .056, .018, .066); F_ = H.down(long_end(-.80, -.94), v, long_front, part=0, behind=.30, t0=(1.04, 1.04), y1=(.60, .48), split=LONG, cut=(1, 1), close=.30, M=36); H.body(F_, rows=(11, 9, 9, 5), lining=.42, end=.94 if q < 2 else 1.0)
     layers(H, F_, [(10, (.26, .40), (.98, 1.05), .180, (-.004, .011, .008), .94, dict(rows=10, phase=.2, lean=.2)), (16, (.24, .32), (.90, 1.03), .150, (-.014, .013, .014), 1.0, dict(rows=11, lean=.3))])
-    T_ = H.gather((pi, .66), lambda t, ph: v(t, ph) + lerp(.036, .026, smooth(.45, 1.0, abs(math.sin(t) * math.sin(ph)) * 1.3)), ts=[x * (1 if q == 0 else .90) for x in (1.0, .84, .68, .52, .36, .18, 0, -.18, -.36, -.52, -.68, -.84, -1.0)], up_=.006, cut=.05); T_ = T_.sunk((.040, .060, .050, .050)[q], .24); H.sheet(T_, [0, 3, 6, 9, 12] if q == 3 else [0, 2, 4, 6, 8, 10, 12] if q else range(13), (9, 5, 5, 3)[q], d=(-.002, .004, lambda v: lerp(.032, .002, smooth(.4, .9, v)), lambda v: lerp(.034, .002, smooth(.4, .9, v)))[q]); combed(H, T_, 19, .115, w1=.6, lo=0 if q == 0 else .10, hi=1 if q == 0 else .90); fringe_line(H, T_, 12)
+    T_ = H.gather((pi, .66), lambda t, ph: v(t, ph) + lerp(.032, .022, smooth(.45, 1.0, abs(math.sin(t) * math.sin(ph)) * 1.3)), ts=[x * (1 if q == 0 else .90) for x in (1.0, .84, .68, .52, .36, .18, 0, -.18, -.36, -.52, -.68, -.84, -1.0)], up_=.006, cut=.05); T_ = T_.sunk((.040, .060, .050, .050)[q], .24); H.sheet(T_, [0, 3, 6, 9, 12] if q == 3 else [0, 2, 4, 6, 8, 10, 12] if q else range(13), (9, 5, 5, 3)[q], d=(-.002, .004, lambda v: lerp(.032, .002, smooth(.4, .9, v)), lambda v: lerp(.034, .002, smooth(.4, .9, v)))[q]); combed(H, T_, 19, .115, w1=.6, lo=0 if q == 0 else .10, hi=1 if q == 0 else .90); fringe_line(H, T_, 12)
     ax = dr(pi, .62); H.knob(H.B.at_ph(pi, .62, H.top + .046), ax, .138, tall=.82)
 def stray(H, F_, n, w=.036, out=.020, sides=(1, -1)):
     """Fine locks that lie along the front edges of a flow and leave it here and there, so that the edge is not a rim."""
