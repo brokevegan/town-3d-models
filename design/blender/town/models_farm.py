@@ -340,8 +340,8 @@ def pillow(k, x, y, z, w=.20, h=.075, d=.125, ry=0, rz=0, color=FLOUR, seed=1, t
         for j in range(m):
             a = 2 * PI * j / m; c, s = math.cos(a), math.sin(a); c = math.copysign(abs(c) ** .85, c); f = 1 + .05 * math.sin(3 * a + a1 + i * .8) + .04 * math.sin(5 * a + i * 1.9 + a2); yy = s * hh * f; V.append((xx, max(-h / 2 * .84, yy) + h / 2 * .84 + .010 * math.sin(i * 1.3 + a2) * (1 - e), c * dd * f))
     for i in range(n):
-        for j in range(m): b = (j + 1) % m; F.append([i * m + j, i * m + b, (i + 1) * m + b, (i + 1) * m + j])
-    F += [list(range(m))[::-1], [n * m + j for j in range(m)]]
+        for j in range(m): b = (j + 1) % m; F.append([i * m + j, (i + 1) * m + j, (i + 1) * m + b, i * m + b])
+    F += [list(range(m)), [n * m + j for j in range(m)][::-1]]
     with k.at(x, y, z, ry=ry, rz=rz), k.having(dirt=.5, moss=0): k.mesh(V, F, color, "plaster", 80, 2.0)
 def upright(k, x, z, h=.20, r=.062, ry=0, color=FLOUR, seed=1, y=0, tied=True):
     """A full sack that stands, tied at the neck."""
@@ -553,7 +553,10 @@ def millcap(k, y, L, w0, h0, color, trim="#E2D8C4", green="door"):
     k.ridgetiles((0, y + Hh(L) - .010, L * 1.03), (0, y + Hh(0) - .010, 0), color, .030, "shingle"); k.ridgetiles((0, y + Hh(0) - .010, 0), (0, y + Hh(-L) - .010, -L * 1.03), color, .030, "shingle")
     for f in (1, -1):   # both ends: upright boards with a cut board along the edge
         with k.at(ry=0 if f > 0 else PI):
-            zz = L - .035; w, h = W(f * zz), Hh(f * zz); top = lambda x: y + h * (1 - min(1, abs(x) / w) ** (1 / E)) - .004; boarding(k, -w, w, y - .004, top, trim if f > 0 else "#9A8B74", (), .068, (0,), .008, 4 + f, (.86, 1.06)) if not k.far else k.poly([(-w, y, zz), (w, y, zz), (w * .6, y + h * .5, zz), (0, y + h, zz), (-w * .6, y + h * .5, zz)], [(0, 0), (1, 0), (.8, .5), (.5, 1), (.2, .5)], trim, "timber", (0, 0, 1))
+            zz = L - .035; w, h = W(f * zz), Hh(f * zz); top = lambda x: y + h * (1 - min(1, abs(x) / w) ** (1 / E)) - .004
+            if not k.far:
+                with k.at(0, 0, zz): boarding(k, -w, w, y - .004, top, trim if f > 0 else "#9A8B74", (), .068, (0,), .008, 4 + f, (.86, 1.06))
+            else: k.poly([(-w, y, zz), (w, y, zz), (w * .6, y + h * .5, zz), (0, y + h, zz), (-w * .6, y + h * .5, zz)], [(0, 0), (1, 0), (.8, .5), (.5, 1), (.2, .5)], trim, "timber", (0, 0, 1))
     for f in (1, -1):
         if k.far: continue
         with k.at(0, 0, 0, ry=0 if f > 0 else PI):
@@ -592,7 +595,7 @@ def millstone(k, x, y, z, r=.17, t=.055, ry=0, lean=.3, lying=False):
             if k.near:
                 for i in range(10): a = 2 * PI * i / 10; b = a + .42; p, q = (math.sin(a) * r * .28, t + .0012, math.cos(a) * r * .28), (math.sin(b) * r * .92, t + .0012, math.cos(b) * r * .92); s = mul(norm(cross(sub(q, p), (0, 1, 0))), .0045); k.poly([sub(p, s), sub(q, s), add(q, s), add(p, s)], [(0, 0), (.2, 0), (.2, .01), (0, .01)], "#8A8072", "ashlar", (0, 1, 0), ao=.55)
 
-@asset("muehle", 2, 2, "farm", seed=19, colors=dict(wall="#E9DFC9", roof="#7A4438", door="#4C6A58"))
+@asset("muehle", 2, 2, "farm", seed=19, colors=dict(wall="#E9DFC9", roof="#71483B", door="#4C6A58"))
 def muehle(k):
     """A gallery windmill: an eight-sided plastered foot, a shingled tower, a cap that turns, four sails with canvas. Level 2: the store with
     the oil press on its right side. Level 3: the fan wheel that turns the cap into the wind by itself, a sales hatch, a hand cart."""
@@ -617,14 +620,15 @@ def muehle(k):
     # ---- the gallery
     for i in range(16 if not k.far else 0):
         with k.at(ry=i * PI / 8):
-            f = SEC8 if i % 2 else 1; lite(k, (0, H1 + .004, .44 * f), (0, H1 + .004, (G - .015) * f), .036, .046, OAK2, up=(0, 1, 0), hide="+z", keep=True); strut(k, (0, H1 - .25, A * f + (.010 if not i % 2 else .02)), (0, H1 - .02, (G - .075) * f), .034, .034, OAK2, keep=k.near)
-            if k.near: k.box(.040, .10, .024, OAK2, 0, H1 - .31, A * f + .014, b=0, surf="timber", vert=True)      # the corbel under it
+            f = SEC8 if i % 2 else 1; lite(k, (0, H1 + .004, .44 * f), (0, H1 + .004, (G - .015) * f), .036, .046, OAK2, up=(0, 1, 0), hide="+z", keep=True); strut(k, (0, H1 - (.25 if i else .135), A * f + (.010 if not i % 2 else .02) + (.03 if not i else 0)), (0, H1 - .02, (G - .075) * f), .034, .034, OAK2, keep=k.near)
+            if k.near and i: k.box(.040, .10, .024, OAK2, 0, H1 - .31, A * f + .014, b=0, surf="timber", vert=True)      # the corbel under it
     for i in range(8):
         with k.at(ry=i * PI / 4):
             a, b = .44, G; y = H1 + .030; S = .8; n = 5 if k.near else 1   # boards of uneven length, laid outwards from the tower
             for j in range(n):
-                t0, t1 = -1 + 2 * j / n, -1 + 2 * (j + 1) / n; o = k.R.random() * 5; e = k.R.uniform(-.012, .012) if k.near else 0; q = [(t0 * b * TAN8, b + e), (t1 * b * TAN8, b + e), (t1 * a * TAN8, a), (t0 * a * TAN8, a)]; c = tone("#A2937E", k.R, .86, 1.12) if k.near else "#A2937E"
+                t0, t1 = -1 + 2 * j / n, -1 + 2 * (j + 1) / n; o = k.R.random() * 5; e = k.R.uniform(.001, .014) if k.near else 0; q = [(t0 * b * TAN8, b + e), (t1 * b * TAN8, b + e), (t1 * a * TAN8, a), (t0 * a * TAN8, a)]; c = tone("#A2937E", k.R, .86, 1.12) if k.near else "#A2937E"
                 k.poly([(x, y + .022, z) for x, z in q], [(z / S + o, x / S + o) for x, z in q], c, "timber" if k.near else "planks", (0, 1, 0), wear=[.7, .7, 0, 0]); k.poly([(q[0][0], y - .002, q[0][1]), (q[1][0], y - .002, q[1][1]), (q[1][0], y + .022, q[1][1]), (q[0][0], y + .022, q[0][1])], [(0, 0), (.1, 0), (.1, .03), (0, .03)], c, "timber", (0, 0, 1), wear=.6)
+                if k.near: k.poly([(t0 * b * TAN8, y - .002, b - .03), (t1 * b * TAN8, y - .002, b - .03), (q[1][0], y - .002, q[1][1]), (q[0][0], y - .002, q[0][1])], [(0, 0), (.1, 0), (.1, .03), (0, .03)], OLDWOOD, "timber", (0, -1, 0))
             k.poly([(-a * TAN8, y, a), (a * TAN8, y, a), (b * TAN8, y, b - .01), (-b * TAN8, y, b - .01)], [(a / S, 0), (a / S, .4), (b / S, .4), (b / S, 0)], OLDWOOD, "planks", (0, -1, 0))
             if k.far: k.pic(0, y + .02, 2 * G * TAN8, .25, "rail", G - .02, "#8E8273", "cut", (0, 0, 1, 1), two=True, n=(0, 0, 1)); continue
             X = (G - .035) * TAN8; yy = y + .022
