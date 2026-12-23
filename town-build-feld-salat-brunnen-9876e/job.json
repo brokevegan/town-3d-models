@@ -1,0 +1,32 @@
+{
+ "name": "town-build-feld-salat-brunnen-9876e",
+ "id": "1797994169",
+ "exit": 0,
+ "seconds": 20,
+ "files": [
+  "design/blender/town/heads/feld-tomate.json",
+  "design/blender/town/heads/feld-kartoffel.json",
+  "design/blender/town/heads/feld-erdbeere.json",
+  "design/blender/town/heads/brunnen.json",
+  "design/blender/town/heads/feld-karotte.json",
+  "design/blender/town/heads/feld-hafer.json",
+  "design/blender/town/heads/feld-salat.json",
+  "js/town/assets/town/feld-karotte.near.bin",
+  "js/town/assets/town/feld-kartoffel.near.bin",
+  "js/town/assets/town/feld-salat.near.bin",
+  "js/town/assets/town/feld-hafer.near.bin",
+  "js/town/assets/town/feld-erdbeere.bin",
+  "js/town/assets/town/feld-erdbeere.near.bin",
+  "js/town/assets/town/brunnen.bin",
+  "js/town/assets/town/feld-hafer.bin",
+  "js/town/assets/town/feld-tomate.near.bin",
+  "js/town/assets/town/index.json",
+  "js/town/assets/town/feld-tomate.bin",
+  "js/town/assets/town/pilzstelle.near.bin",
+  "js/town/assets/town/brunnen.near.bin",
+  "js/town/assets/town/feld-kartoffel.bin",
+  "js/town/assets/town/feld-salat.bin",
+  "js/town/assets/town/pilzstelle.bin",
+  "js/town/assets/town/feld-karotte.bin"
+ ]
+}
