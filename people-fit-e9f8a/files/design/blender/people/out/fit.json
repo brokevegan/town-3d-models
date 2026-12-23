@@ -875,9 +875,9 @@
  {
   "pair": "style:shoulder under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0023,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -929,9 +929,9 @@
  {
   "pair": "style:shoulder under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0023,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, long",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -1163,9 +1163,9 @@
  {
   "pair": "style:side under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0037,
+  "worst": 0.0,
   "failed": false,
-  "where": "boy, square",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -1343,9 +1343,9 @@
  {
   "pair": "style:curly under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0014,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, jowl",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -1397,9 +1397,9 @@
  {
   "pair": "style:curly under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0041,
+  "worst": 0.0,
   "failed": false,
-  "where": "man, long",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -1577,9 +1577,9 @@
  {
   "pair": "style:afro under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0015,
+  "worst": 0.0,
   "failed": false,
-  "where": "old man, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -1631,10 +1631,10 @@
  {
   "pair": "style:afro under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0136,
-  "failed": true,
-  "where": "old man, square",
-  "failures": 5,
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -1811,9 +1811,9 @@
  {
   "pair": "style:coily under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0016,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, jowl",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -1865,9 +1865,9 @@
  {
   "pair": "style:coily under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0078,
+  "worst": 0.0016,
   "failed": false,
-  "where": "old man, wide",
+  "where": "woman, heart",
   "failures": 0,
   "heads": 108
  },
@@ -2045,9 +2045,9 @@
  {
   "pair": "style:hightop under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0023,
+  "worst": 0.0,
   "failed": false,
-  "where": "teen, diamond",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -2099,10 +2099,10 @@
  {
   "pair": "style:hightop under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.021,
-  "failed": true,
-  "where": "man, round",
-  "failures": 54,
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -2513,9 +2513,9 @@
  {
   "pair": "style:boxbraids under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0017,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, oval",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -2747,9 +2747,9 @@
  {
   "pair": "style:locs under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0021,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -2981,9 +2981,9 @@
  {
   "pair": "style:longlocs under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0017,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -3035,7 +3035,7 @@
  {
   "pair": "style:longlocs under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0017,
+  "worst": 0.0,
   "failed": false,
   "where": "woman, oval",
   "failures": 0,
@@ -3197,9 +3197,9 @@
  {
   "pair": "style:cornrows under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0028,
+  "worst": 0.0,
   "failed": false,
-  "where": "old woman, diamond",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -3251,9 +3251,9 @@
  {
   "pair": "style:cornrows under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0028,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -3665,9 +3665,9 @@
  {
   "pair": "style:wavy under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.002,
+  "worst": 0.0,
   "failed": false,
-  "where": "old woman, oval",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -4367,9 +4367,9 @@
  {
   "pair": "style:sweptlong under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0021,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, oval",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -4655,9 +4655,9 @@
  {
   "pair": "style:longcurly under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0012,
+  "worst": 0.0,
   "failed": false,
-  "where": "man, oval",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -4835,9 +4835,9 @@
  {
   "pair": "style:halfup under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.002,
+  "worst": 0.0,
   "failed": false,
-  "where": "old woman, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -4889,9 +4889,9 @@
  {
   "pair": "style:halfup under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.002,
+  "worst": 0.0,
   "failed": false,
-  "where": "man, square",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -5069,9 +5069,9 @@
  {
   "pair": "style:pony under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0017,
+  "worst": 0.0,
   "failed": false,
-  "where": "teen, square",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -5537,9 +5537,9 @@
  {
   "pair": "style:bun under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0066,
+  "worst": 0.0,
   "failed": false,
-  "where": "teen, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -5591,7 +5591,7 @@
  {
   "pair": "style:bun under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0066,
+  "worst": 0.0033,
   "failed": false,
   "where": "old man, wide",
   "failures": 0,
@@ -5825,9 +5825,9 @@
  {
   "pair": "style:messybun under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0092,
+  "worst": 0.0,
   "failed": false,
-  "where": "man, heart",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -6005,9 +6005,9 @@
  {
   "pair": "style:bunlow under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.002,
+  "worst": 0.0,
   "failed": false,
-  "where": "old woman, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -6527,9 +6527,9 @@
  {
   "pair": "style:spacebuns under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0022,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -6941,9 +6941,9 @@
  {
   "pair": "style:braids under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0027,
+  "worst": 0.0014,
   "failed": false,
-  "where": "woman, wide",
+  "where": "girl, oval",
   "failures": 0,
   "heads": 108
  },
@@ -7175,7 +7175,7 @@
  {
   "pair": "style:crownbraid under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0097,
+  "worst": 0.0032,
   "failed": false,
   "where": "teen, diamond",
   "failures": 0,
@@ -7409,9 +7409,9 @@
  {
   "pair": "style:pigtails under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0051,
+  "worst": 0.0026,
   "failed": false,
-  "where": "teen, diamond",
+  "where": "teen, round",
   "failures": 0,
   "heads": 108
  },
@@ -7643,9 +7643,9 @@
  {
   "pair": "style:short under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0014,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, diamond",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -7697,9 +7697,9 @@
  {
   "pair": "style:short under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0043,
+  "worst": 0.0,
   "failed": false,
-  "where": "old man, heart",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -7877,9 +7877,9 @@
  {
   "pair": "style:crop under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0043,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -8111,10 +8111,10 @@
  {
   "pair": "style:buzz under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0202,
-  "failed": true,
-  "where": "woman, wide",
-  "failures": 9,
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -8345,9 +8345,9 @@
  {
   "pair": "style:fade under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0058,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -8399,9 +8399,9 @@
  {
   "pair": "style:fade under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0073,
+  "worst": 0.0029,
   "failed": false,
-  "where": "girl, wide",
+  "where": "man, oval",
   "failures": 0,
   "heads": 108
  },
@@ -8579,9 +8579,9 @@
  {
   "pair": "style:slick under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0023,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, jowl",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -8633,9 +8633,9 @@
  {
   "pair": "style:slick under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0023,
+  "worst": 0.0,
   "failed": false,
-  "where": "teen, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -8867,9 +8867,9 @@
  {
   "pair": "style:quiff under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.009,
+  "worst": 0.0,
   "failed": false,
-  "where": "boy, oval",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -9101,9 +9101,9 @@
  {
   "pair": "style:spiky under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0088,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -9335,9 +9335,9 @@
  {
   "pair": "style:messy under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0058,
+  "worst": 0.0,
   "failed": false,
-  "where": "old man, square",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -9515,9 +9515,9 @@
  {
   "pair": "style:curtain under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0019,
+  "worst": 0.0,
   "failed": false,
-  "where": "boy, long",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -9569,10 +9569,10 @@
  {
   "pair": "style:curtain under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0117,
-  "failed": true,
-  "where": "girl, oval",
-  "failures": 1,
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -9749,9 +9749,9 @@
  {
   "pair": "style:bangs under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0059,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -9803,9 +9803,9 @@
  {
   "pair": "style:bangs under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0078,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, soft",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -9983,9 +9983,9 @@
  {
   "pair": "style:undercut under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0098,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -10037,9 +10037,9 @@
  {
   "pair": "style:undercut under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0098,
+  "worst": 0.0,
   "failed": false,
-  "where": "man, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -10271,9 +10271,9 @@
  {
   "pair": "style:mullet under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0031,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, diamond",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -10919,9 +10919,9 @@
  {
   "pair": "style:pixie under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0016,
+  "worst": 0.0,
   "failed": false,
-  "where": "girl, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -10973,9 +10973,9 @@
  {
   "pair": "style:pixie under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0063,
+  "worst": 0.0,
   "failed": false,
-  "where": "man, wide",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -11207,9 +11207,9 @@
  {
   "pair": "style:bob under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0069,
+  "worst": 0.0,
   "failed": false,
-  "where": "heavy man, soft",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -11441,10 +11441,10 @@
  {
   "pair": "style:bluntbob under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.017,
-  "failed": true,
-  "where": "girl, round",
-  "failures": 29,
+  "worst": 0.0,
+  "failed": false,
+  "where": "woman, oval",
+  "failures": 0,
   "heads": 108
  },
  {
@@ -11621,9 +11621,9 @@
  {
   "pair": "style:perm under hat:helmet",
   "what": "hair through the hat (share)",
-  "worst": 0.0029,
+  "worst": 0.0,
   "failed": false,
-  "where": "teen, pear",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },
@@ -11675,9 +11675,9 @@
  {
   "pair": "style:perm under hat:party",
   "what": "hair through the hat (share)",
-  "worst": 0.0073,
+  "worst": 0.0,
   "failed": false,
-  "where": "woman, round",
+  "where": "woman, oval",
   "failures": 0,
   "heads": 108
  },

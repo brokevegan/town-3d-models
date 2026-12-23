@@ -333,7 +333,7 @@ checked slim woman
    why heavy man style:bluntbob 0.001 at [-0.24, 5.86, -0.02] | 0.001 at [0.24, 5.86, -0.02] | 0.003 at [0.21, 6.17, 0.44] | 0.004 at [-0.21, 6.17, 0.44]
    why heavy man style:perm 0.001 at [-0.24, 5.86, -0.02] | 0.001 at [0.24, 5.86, -0.02] | 0.003 at [0.21, 6.17, 0.44] | 0.004 at [-0.21, 6.17, 0.44]
 
-108 heads, 196668 checks, 584 failures
+108 heads, 196668 checks, 486 failures
   hat on the skull         sinks in                       worst 0.012  (hat:helmet on the skull; boy, jowl)  failures 0 of 2592
   hat on the skull         ear through the hat            worst -0.008  (hat:headwrap on the skull; woman, long)  failures 0 of 2592
   hat on the skull         gap at the rim (median)        worst 0.044  (hat:turban on the skull; old man, thin)  failures 0 of 1836
@@ -341,7 +341,7 @@ checked slim woman
   hat on the skull         brim or hood: gap at the seat (widest side) worst 0.083  (hat:hood on the skull; heavy man, long)  failures 0 of 756
   style on the skull       under layer in the skin (share) worst 0.017  (style:long on the skull; man, oval)  failures 0 of 4968
   style on the skull       volume above the ears stands off (top tenth) worst 0.310  (style:afro on the skull; man, diamond)  failures 216 of 4968
-  style under hat          hair through the hat (share)   worst 0.050  (style:bunlow under hat:hijab; man, jowl)  failures 368 of 121824
+  style under hat          hair through the hat (share)   worst 0.050  (style:bunlow under hat:hijab; man, jowl)  failures 270 of 121824
   glasses on the face      frame sinks in                 worst 0.011  (glasses:big on the face; boy, wide, nose point)  failures 0 of 12960
   glasses on the face      gap at the bridge              worst 0.022  (glasses:oval on the face; old man, jowl, nose straight)  failures 0 of 12960
   glasses on the face      arm sinks into the head        worst 0.000  (glasses:round on the face; woman, oval)  failures 0 of 1080
@@ -351,20 +351,15 @@ checked slim woman
   glasses on the face      lens touches the eye           worst 0.000  (glasses:rimless on the face; woman, oval, nose button)  failures 0 of 1296
   FAILS style:afro on the skull | volume above the ears stands off (top tenth) 0.31 | man, diamond | 108 heads
   FAILS style:afro under hat:hijab | hair through the hat (share) 0.011 | old man, jowl | 1 heads
-  FAILS style:afro under hat:party | hair through the hat (share) 0.014 | old man, square | 5 heads
   FAILS style:hightop on the skull | volume above the ears stands off (top tenth) 0.293 | old man, heart | 108 heads
-  FAILS style:hightop under hat:party | hair through the hat (share) 0.021 | man, round | 54 heads
   FAILS style:locs under hat:hijab | hair through the hat (share) 0.026 | woman, oval | 64 heads
   FAILS style:long under hat:hijab | hair through the hat (share) 0.011 | teen, diamond | 2 heads
   FAILS style:longcurly under hat:hijab | hair through the hat (share) 0.046 | boy, round | 101 heads
   FAILS style:pony under hat:hijab | hair through the hat (share) 0.015 | old man, jowl | 12 heads
   FAILS style:bunlow under hat:hijab | hair through the hat (share) 0.05 | man, jowl | 77 heads
   FAILS style:pigtails under hat:hijab | hair through the hat (share) 0.012 | old man, thin | 9 heads
-  FAILS style:buzz under hat:helmet | hair through the hat (share) 0.02 | woman, wide | 9 heads
-  FAILS style:curtain under hat:party | hair through the hat (share) 0.012 | girl, oval | 1 heads
   FAILS style:mullet under hat:hijab | hair through the hat (share) 0.011 | old man, thin | 1 heads
   FAILS style:bob under hat:hijab | hair through the hat (share) 0.012 | old man, pear | 3 heads
-  FAILS style:bluntbob under hat:party | hair through the hat (share) 0.017 | girl, round | 29 heads
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
 Blender quit
