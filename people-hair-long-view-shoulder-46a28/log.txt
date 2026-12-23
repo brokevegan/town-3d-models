@@ -1,0 +1,18 @@
+strands 19.4
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py:527: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt = bpy.data.materials.new(name); mt.use_nodes = True; nt = mt.node_tree; bs = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"); at = nt.nodes.new("ShaderNodeAttribute"); at.attribute_name = "Col"; bs.inputs["Roughness"].default_value = .45 if hair else .7
+/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py:531: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  M0, M1 = material("cloth", False), material("hair", q < 2); w_ = bpy.data.worlds.new("w"); w_.use_nodes = True; bg = next(x for x in w_.node_tree.nodes if x.type == "BACKGROUND"); bg.inputs[0].default_value = (.62, .72, .82, 1); bg.inputs[1].default_value = .75; sc.world = w_
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py", line 559, in <module>
+    os.makedirs(OUT, exist_ok=True); view(ids, int(opt.get("q", 0)), tuple(int(x) for x in opt.get("turn", "0,40,90,180").split(",")), opt.get("out", "view-hl"), opt.get("look"), shot=opt.get("shot", "head"))
+                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/hair_long.py", line 534, in view
+    m, k = PARTS["style:" + name](B, q); print(name, sum(len(f) - 2 for f in m.f), "triangles", len(m.v), "points", {r: sum(len(f) - 2 for f, a in zip(m.f, m.a) if a[2] == r) for r in {a[2] for a in m.a}}, round(time.time() - T0, 1), "s", flush=True); b = B.as_mesh([z for z in ZONES if z not in hide]); zones = [z for z in B.zone if z not in hide]; slots = [B.slot[f[0]] for f in B.F]; slots = [x for x, z in zip(slots, B.zone) if z not in hide]; b.a = [("dark" if z in SUIT else x, 1, "") for x, z in zip(slots, zones)]
+           ~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'style:shoulder,long,sweptlong,halfup'
+
+Error: script failed, file: 'design/blender/people/hair_long.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
