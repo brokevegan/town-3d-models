@@ -1033,11 +1033,11 @@ def sundress(B, q):
 @part("top:tunic")
 def tunic(B, q):
     """A long loose tunic: a slit at the round neck, wide sleeves, side slits, borders and small stitched dots in the second colour."""
-    m = shell(B, q, hem=3.34, sl=1.68, body=((3.34, .054), (3.45, .054), (3.75, .056), (4.1, .046), (4.5, .024)), sleeve=((0, .016), (.5, .038), (1.1, .058), (1.68, .112)), drape=.9); E = rims(m); extend(m, B, q, E["hem"], [(3.16, .050, .000, .000), (2.96, .048, .000, .002), (2.76, .050, .004, .008), (2.57, .062, .022, .032), (2.40, .078, .042, .062)] if q == 0 else [(3.0, .056, .000, .004), (2.72, .054, .006, .012), (2.40, .078, .042, .062)] if q < 3 else [(2.90, .09, .004, .010), (2.40, .10, .024, .040)])
+    m = shell(B, q, hem=3.34, sl=1.68, body=(((3.34, .054), (3.45, .054), (3.75, .056)) if q == 0 else ((3.34, .080), (3.45, .074), (3.75, .066))) + ((4.1, .046), (4.5, .024)), sleeve=((0, .016), (.5, .038), (1.1, .058), (1.68, .112)), drape=.9); E = rims(m); extend(m, B, q, E["hem"], [(3.16, .050, .000, .000), (2.96, .048, .000, .002), (2.76, .050, .004, .008), (2.57, .062, .022, .032), (2.40, .078, .042, .062)] if q == 0 else [(3.0, .100, .000, .010), (2.72, .086, .008, .014), (2.40, .088, .034, .052)] if q < 3 else [(2.90, .09, .004, .010), (2.40, .10, .024, .040)])
     y = pit(B); r = dip(B, .205, .035, .02); g = lambda p: max(r(p), (.050 * smooth(y - .30, y + .02, p[1]) + .004 - abs(p[0])) * 6 if p[2] > 0 and y - .30 < p[1] else -1)
     if q < 3: cut(m, g if q < 2 else r)
     if q < 2: cut(m, slit(3.02, 2.40, .085))
-    if q == 0: crumple(m, [(1.08, .22, .015, 5)], .7); wave(m, 2.45, .016, 5, top=3.1)
+    if q == 0: crumple(m, [(1.08, .22, .015, 5)], .7); wave(m, 2.45, .016, 5, top=2.75)
     if q < 3: band_ = lambda p: up(2.40) + .085 - p[1] if arm_at(p)[2] > .30 or abs(p[0]) < .7 else -1; cut(m, band_, other=lambda a: ("top2", *a[1:])); cut(m, lambda p: arm_at(p)[0] - 1.60 if abs(p[0]) > .9 else -1, other=lambda a: ("top2", *a[1:]) if a[2][:3] == "arm" else a)
     if q == 0: rim(m, .015, keep=lambda p: dn(p[1]) > 4.0 and abs(p[0]) < .5)
     else: lips(m, B, q)
