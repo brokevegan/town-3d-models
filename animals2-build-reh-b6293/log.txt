@@ -1,0 +1,18 @@
+    5.3s body grid [36, 179, 189] fine 48941 → half 2749
+Warning: Unwrap failed to solve 1 of 20 island(s), edge seams may need to be added
+  charts 19 flipped triangles 7 of 2749
+    7.8s packed: 543 texels per metre (1.84 mm)
+    8.1s texels 164595
+   19.2s contact shade
+   20.2s regions
+   22.4s painted
+   23.0s maps
+   23.1s level 0 5782 triangles 3500 vertices
+   23.2s level 1 1490 triangles 1085 vertices
+   26.0s level 2 300 triangles 426 vertices
+   26.0s saved
+picture /home/runner/work/town-3d-models/town-3d-models/design/blender/animals2/work/reh.png
+   29.1s done
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
