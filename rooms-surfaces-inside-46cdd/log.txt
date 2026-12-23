@@ -1,21 +1,21 @@
 ready: painted {'mean': [0.8499, 0.8346, 0.8046], 'h': 0.000359} 2 s
-ready: timber {'mean': [0.7789, 0.6783, 0.5356], 'h': 0.000654} 3 s
+ready: timber {'mean': [0.7793, 0.6801, 0.5384], 'h': 0.000654} 3 s
 ready: metal {'mean': [0.7667, 0.7596, 0.7525], 'h': 0.000154} 1 s
-ready: plaster {'mean': [0.8201, 0.8053, 0.776], 'h': 0.001612} 2 s
+ready: plaster {'mean': [0.8201, 0.8053, 0.776], 'h': 0.001612} 1 s
 ready: linen {'mean': [0.7019, 0.6823, 0.649], 'h': 0.000122} 1 s
 ready: wool {'mean': [0.4763, 0.4581, 0.4316], 'h': 0.004487} 2 s
 ready: corduroy {'mean': [0.6927, 0.6773, 0.6506], 'h': 0.000223} 1 s
 ready: tweed {'mean': [0.6764, 0.6613, 0.6356], 'h': 0.000143} 1 s
-ready: leather {'mean': [0.6809, 0.6647, 0.6371], 'h': 0.00032} 0 s
-ready: pile {'mean': [0.6168, 0.5958, 0.565], 'h': 0.004476} 7 s
+ready: leather {'mean': [0.6809, 0.6647, 0.6371], 'h': 0.00032} 1 s
+ready: pile {'mean': [0.6168, 0.5958, 0.565], 'h': 0.004476} 6 s
 ready: walltile {'mean': [0.8321, 0.8149, 0.7747], 'h': 0.003198} 2 s
 ready: wicker {'mean': [0.4287, 0.367, 0.269], 'h': 0.003825} 1 s
 ready: paper {'mean': [0.5841, 0.5526, 0.4828], 'h': 0.001204} 1 s
 ready: stone {'mean': [0.5897, 0.5655, 0.5194], 'h': 0.00016} 3 s
 ready: jersey {'mean': [0.7012, 0.6801, 0.6456], 'h': 4.3e-05} 1 s
 ready: clay {'mean': [0.7024, 0.657, 0.589], 'h': 0.001411} 2 s
-saved rooms-m.webp 2048 2048 405 KB
-saved inside-m.jpg 1024 1024 225 KB
+saved rooms-m.webp 2048 2048 404 KB
+saved inside-m.jpg 1024 1024 224 KB
 saved inside-h.jpg 1024 1024 385 KB
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
 
