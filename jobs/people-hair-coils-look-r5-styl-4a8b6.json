@@ -1,0 +1,17 @@
+{
+ "id": "1798044173",
+ "script": "design/blender/people/hair_coils.py",
+ "args": [
+  "look",
+  "r5",
+  "style:coily+necklace:chain,style:coily+necklace:pendant,style:coily+necklace:pearls,style:coily+necklace:beads,style:coily+necklace:choker,style:coily+necklace:locket",
+  "from=clothes_tops",
+  "top=tee",
+  "lift=-.12",
+  "who=woman",
+  "turn=0,40,180",
+  "q=0,1",
+  "w=300",
+  "near=neck"
+ ]
+}
