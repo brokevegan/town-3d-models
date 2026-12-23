@@ -1111,11 +1111,11 @@ def hands(B, ids, opt):
                         if hit[-1][0] > worst: worst = hit[-1][0]; g = P[list(f)].mean(axis=0); at = (round(dn(g[1]), 2), round(math.degrees(math.atan2(g[2], g[0]))))
                 line.append(f"{c}{t:.1f}:{cnt}/{worst:.2f}{at or ''}" if cnt else f"{c}{t:.1f}:-")
             print(n, w, " ".join(line), flush=True)
-def beneath(m, coats, base, gap=.03, most=.08, top=4.7):
+def beneath(m, N, coats, base, gap=.03, most=.08, top=4.7):
     """fitted() of figure.js for the preview: what is worn under a jacket goes under its cloth, point by point (levels 0 and 1)."""
     from mathutils.kdtree import KDTree; from mathutils import Vector; CP = []
     for c, kw in coats: us = {i for f, a in zip(c.f, c.a) if a[0] != "skin" for i in f}; N = kw.get("normals"); N = c.normals() if N is None or len(N) != len(c.v) else N; CP += [(np.asarray(c.v[i], float), unit(np.asarray(N[i], float))) for i in us]
-    kd = KDTree(len(CP)); [kd.insert(Vector(p), i) for i, (p, _) in enumerate(CP)]; kd.balance(); N = m.normals(); out = []
+    kd = KDTree(len(CP)); [kd.insert(Vector(p), i) for i, (p, _) in enumerate(CP)]; kd.balance(); N = m.normals() if N is None or len(N) != len(m.v) else N; out = []
     for i, v in enumerate(m.v):
         v = np.asarray(v, float); out.append(v)
         if v[1] > top and abs(v[0]) < .36: continue
@@ -1215,8 +1215,8 @@ def look(B, name, ids, opt):
                 m0, kw = get(x, 2 if x.startswith("style") else q); m = m0.copy(); m.rest = [np.array(v) for v in m.v]; over_ = dict(bottom=("top", "jacket"), top=("jacket",)).get(x.split(":")[0], ()); gone = {c for y in ps if y.split(":")[0] in over_ for c in get(y)[1].get("meta", {}).get("covers", ())}; keep = [i for i, t in enumerate(m.a) if t[2] not in gone and t[2][:3] not in gone]; m.f = [m.f[i] for i in keep]; m.a = [m.a[i] for i in keep]
                 if bare_ and x == n: k_ = [i for i, (f, t) in enumerate(zip(m.f, m.a)) if not (t[0] == "skin" and all(abs(m.v[j][0]) > .7 for j in f))]; m.f = [m.f[i] for i in k_]; m.a = [m.a[i] for i in k_]; sk_ = {j for f, t in zip(m.f, m.a) if t[0] == "skin" for j in f}; vis = sorted({j for f in b.f for j in f if 4.2 < b.v[j][1] < 5.3}); kd = KDTree(len(vis)); [kd.insert(Vector(b.v[j]), j) for j in vis]; kd.balance(); BN = B.as_mesh().orient().normals(); near_ = {i: kd.find(Vector(m.v[i])) for i in sk_}; m.v = [v - BN[near_[i][1]] * min(.08, max(0, float(np.dot(v - b.v[near_[i][1]], BN[near_[i][1]])) + .014)) if i in sk_ and near_[i][2] < .15 else v for i, v in enumerate(m.v)]      # bareArms() and fitted(join) of figure.js
                 if not m.f: continue
-                if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
-                if q < 2 and x.split(":")[0] in ("top", "bottom") and any(y.startswith("jacket:") for y in ps): m.v = beneath(m, [get(y) for y in ps if y.startswith("jacket:")], .028 if x[:4] == "top:" else 0)
+                if q < 2 and x.split(":")[0] in ("top", "bottom") and any(y.startswith("jacket:") for y in ps): m.v = beneath(m, kw.get('normals'), [get(y) for y in ps if y.startswith("jacket:")], .028 if x[:4] == "top:" else 0)
+                if x.startswith("top:") and any(y.startswith("jacket:") for y in ps): N_ = m0.normals(); m.v = [v - N_[i] * V3(1, 0, 1) * (.028 if q < 2 else .055) * (1 - smooth(4.7, 4.95, v[1])) for i, v in enumerate(m.v)]      # as figure.js does it: what lies under an open jacket stays under it
                 nn = kw.get("normals"); nn = m0.normals() if nn is None or len(nn) != len(m.v) else nn; obs.append(draw(V_(m.v, m.w), m, cols, dict(kw, turned=Tn(nn, m.w)), pt if x == n else None))
             hd = V_(np.array([B.SC]), [W(head=1)])[0]; tall = hd[1] if spec.split("@")[0] != "sit" else hd[1] + 1.2; tgt = V3(hd[0] * .6, hd[1] - tall * (1 - cy), 0)
             for tr in turns:
