@@ -232,7 +232,7 @@ def blinker(k, x, y, z, r=.024):
 def lampe(k, x, y, s=1):
     """The iron lantern of the kit on its bracket; in the middle distance a plain one that glows just the same."""
     if k.lod != 1: k.walllamp(x, y, s); return
-    lite(k, (x, y + .046 * s, 0), (x, y + .046 * s, .070 * s), .010, .010, IRON); leuchte(k, x, y - .056 * s, .066 * s, s * .66); k.anchor("light", x, y - .02, .07)
+    lite(k, (x, y + .046 * s, 0), (x, y + .046 * s, .070 * s), .010, .010, IRON, up=(0, 1, 0)); leuchte(k, x, y - .056 * s, .066 * s, s * .66); k.anchor("light", x, y - .02, .07)
 
 def leuchte(k, x, y, z, s=1):
     """k.lantern for the middle distance (24 triangles)."""
