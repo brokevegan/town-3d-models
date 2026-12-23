@@ -1,0 +1,10 @@
+{
+ "name": "people-clothes-tops-ct-x1-blou-84cfa",
+ "id": "1798066539",
+ "exit": 0,
+ "seconds": 60,
+ "files": [
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/tops-ct-x1.jpg"
+ ]
+}
