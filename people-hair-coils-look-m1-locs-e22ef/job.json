@@ -1,0 +1,10 @@
+{
+ "name": "people-hair-coils-look-m1-locs-e22ef",
+ "id": "1798042973",
+ "exit": 0,
+ "seconds": 72,
+ "files": [
+  "design/blender/people/out/coils-m1.jpg",
+  "design/blender/people/out/base.cache"
+ ]
+}
