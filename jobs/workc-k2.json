@@ -1,0 +1,10 @@
+{
+ "id": "1798048382",
+ "script": "design/blender/people/clips_work.py",
+ "args": [
+  "check",
+  "push,harvest,sow,water,feed,pet",
+  "who=woman,man,kid,heavy,old,tall",
+  "n=16"
+ ]
+}
