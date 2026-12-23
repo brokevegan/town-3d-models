@@ -86,7 +86,7 @@ def i_wicker():
     h = np.where(over_, ha * sa, hb * sb); g = np.where(over_, gr1, gr2); H = h * .0036 + (g - .5) * .0005; return tint("#DCCDB2", .60 + h * .40 + (g - .5) * .26 + (T1 - .5) * .18), H, .8 + (g - .5) * .2
 def i_paper(): a, b = n2(210, 2, 171, 2, .7), n2(70, 1, 172, 2); return tint("#F1EBDD", .84 + (a - .5) * .34 + (b - .5) * .20), (a - .5) * .0011 + (b - .5) * .0008, one
 def i_stone():
-    ed, i, dx, dy = voronoi(N, N, 150, 150, 181, .9); r = np.random.default_rng(182); T = rand(r, i.max() + 1, i); cl = n2(8, 8, 183, 5); g = fine(184); C = tint("#D8D4CC", .84 + (T - .5) * .46 + (cl - .5) * .16 + (g - .5) * .12); C = over(C, "#8E867A", (T > .90) * .55); C = over(C, "#F7F4EE", (T < .08) * .7); return C, (T - .5) * .00006 + (cl - .5) * .0002, .28 + (T - .5) * .10
+    ed, i, dx, dy = voronoi(N, N, 150, 150, 181, .9); r = np.random.default_rng(182); T = rand(r, i.max() + 1, i); cl = n2(8, 8, 183, 5); g = fine(184); C = tint("#D8D4CC", .92 + (T - .5) * .22 + (cl - .5) * .14 + (g - .5) * .12); C = over(C, "#8E867A", (T > .93) * .38); C = over(C, "#F7F4EE", (T < .08) * .5); return C, (T - .5) * .00006 + (cl - .5) * .0002, .28 + (T - .5) * .10
 def i_clay(): m = n2(9, 9, 191, 5); g = fine(192); th = n2(120, 3, 193, 3); pit = sm(.78, .9, n2(130, 130, 194, 2)); return tint("#EAE3D8", .93 + (m - .5) * .22 + (g - .5) * .10 + (th - .5) * .10 - pit * .12), (m - .5) * .0014 + (th - .5) * .0012 + (g - .5) * .0004 - pit * .0006, .86 + (g - .5) * .1
 def heightof(nx, ny, size):
     """The height field that has these slopes (Frankot and Chellappa), from a photo's relief picture."""

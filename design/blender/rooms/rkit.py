@@ -118,6 +118,24 @@ class Room(kit.Kit):
             A = arc(q); out += A; e = arc(C[(i + 1) % 4])[0]
             for j in range(1, n): t = j / n; b = bow * math.sin(math.pi * t); out.append((A[-1][0] + (e[0] - A[-1][0]) * t + inward[i][0] * b, A[-1][1] + (e[1] - A[-1][1]) * t + inward[i][1] * b))
         return out
+    def upholster(k, O, d, color, x=0, y=0, z=0, surf="linen", e=.010, puff=.006, piping=None, pr=.0042, ry=0, rx=0, rz=0, mid=2, back=False):
+        """An upholstered piece with any outline: O = [(x, y), ...] seen from the front, anticlockwise; d deep; front face filled a little,
+        piping (colour, True: same cloth, darker, None: none) round the front edge. For arm rests, headboards, wings, stools. z is its middle."""
+        N = len(O); cx, cy = sum(p[0] for p in O) / N, sum(p[1] for p in O) / N; ins = lambda p, q: (lambda l: (cx + (p[0] - cx) * (1 - q / l), cy + (p[1] - cy) * (1 - q / l)))(math.hypot(p[0] - cx, p[1] - cy) or 1); sc = lambda p, t: (cx + (p[0] - cx) * t, cy + (p[1] - cy) * t)
+        with k.at(x, y, z, ry, rx, rz):
+            V, F, W = [], [], []; zf = d / 2; rows = []
+            for f, zz, w in [(lambda p: p, -d / 2 + (d - e) * i / mid, 0) for i in range(mid + 1)] + [(lambda p: ins(p, e * .3), zf - e * .3, .5), (lambda p: ins(p, e), zf, .3), (lambda p: sc(ins(p, e), .72), zf + puff * .75, 0), (lambda p: sc(ins(p, e), .36), zf + puff, 0)]:
+                row = []
+                for p in O: q = f(p); row.append(len(V)); V.append((q[0], q[1], zz)); W.append(w)
+                rows.append(row)
+            c = len(V); V.append((cx, cy, zf + puff)); W.append(0)
+            for a, b in zip(rows, rows[1:]): F += [[a[i], a[(i + 1) % N], b[(i + 1) % N], b[i]] for i in range(N)]
+            F += [[rows[-1][i], rows[-1][(i + 1) % N], c] for i in range(N)]; L = [0]
+            for i in range(N): L.append(L[-1] + math.dist(O[i], O[(i + 1) % N]))
+            U = [[(V[a[i]][2], L[i]), (V[a[i]][2], L[i + 1]), (V[b[i]][2], L[i + 1]), (V[b[i]][2], L[i])] for a, b in zip(rows[:mid + 2], rows[1:mid + 2]) for i in range(N)]; U += [[(V[j][0], V[j][1]) for j in f] for f in F[len(U):]]
+            if back: F.append(rows[0][::-1]); U.append([(V[j][0], V[j][1]) for j in rows[0][::-1]])
+            k.soft(V, F, color, surf, U, 62, W)
+            if piping: k.cord([(*ins(p, e * .25), zf - e * .15) for p in O], pr, tone(color, .86) if piping is True else piping, surf, 4)
     def cord(k, pts, r, color, surf="linen", seg=5, closed=True):
         """Piping along a seam: a thin round cord."""
         with k.having(solid=False): k.tube(list(pts) + ([pts[0], pts[1]] if closed else []), r, color, seg, surf, closed=closed, keep=True)
@@ -375,7 +393,7 @@ class Room(kit.Kit):
         cuts = [u0] + [v for g in gaps for v in g] + [u1]; prof = [(t, 0), (t, h * .72), (t * .72, h * .80), (t * .72, h * .88), (t * .3, h), (0, h)]; S = k._side("painted")
         for a, b in zip(cuts[::2], cuts[1::2]):
             for (z0, y0), (z1, y1) in zip(prof, prof[1:]): n = norm((0, z0 - z1, y1 - y0)); k.poly([(a, y0, z0), (b, y0, z0), (b, y1, z1), (a, y1, z1)], [(a / S, y0 / S), (b / S, y0 / S), (b / S, y1 / S + .02), (a / S, y1 / S + .02)], color, "painted", n, wear=.3 if y0 > h * .6 else 0)
-    def window(k, x, y, w, h, frame="#F1EDE3", view="view", bars=(2, 1), sill="#EDE7DA", sillsurf="stone", reveal=.075, crop=(0, 0, 1, 1), frosted=False, sillout=.035, handle=True):
+    def window(k, x, y, w, h, frame="#F1EDE3", view="view", bars=(2, 1), sill="#EFEADF", sillsurf="painted", reveal=.075, crop=(0, 0, 1, 1), frosted=False, sillout=.035, handle=True):
         """The window in a hole of k.wallface (same x, y, w, h): frame, casements, glass, sill and the view outside, which follows the hour of the day."""
         z = -reveal; t = .020; o = dict(surf="painted", b=.0030, wob=0, keep=True, z=z)
         with k.having(finish="satin"):

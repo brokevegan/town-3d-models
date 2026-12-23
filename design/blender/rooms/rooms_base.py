@@ -32,12 +32,10 @@ def sofa(k):
     B, D = "#52708F", "#46627F"
     for sx in (-1, 1):
         for z in (-.17, .175): k.leg(sx * .43, z, .055, WALNUT, .0165, lean=(sx * .008, .008 if z > 0 else -.008))
-    k.softbox(.90, .080, .405, B, 0, .048, -.005, r=.016, puff=.003, n=2, cs=1, hide="-z-y")
+    k.softbox(.90, .080, .405, B, 0, .048, -.005, r=.016, puff=.003, n=2, cs=1, hide="-z")
     k.softbox(.985, .355, .105, B, 0, .072, -.172, r=.038, puff=.010, n=3, cs=2, hide="-y", shape=lambda x, y, z: (x, y, z - .030 * max(0, y + .05)))
-    for s in (-1, 1):   # arms, a little rolled outwards at the top
-        k.softbox(.092, .262, .415, B, s * .445, .048, .005, r=.034, puff=.008, n=3, cs=2, hide="-y", shape=lambda x, y, z: (x * (1 + .22 * max(0, y / .131) ** 2) + s * .010 * max(0, y / .131), y, z))
-        f = k.outline(.082, .238, .034, 3); k.cord([(s * .445 + a * (1 + .24 * max(0, -b / .119) ** 2) + s * .010 * max(0, -b / .119), .186 - b, .211) for a, b in f], .0042, D, seg=4)
-    k.cord([(x, .052, .1985) for x in (-.392, -.2, 0, .2, .392)], .0040, D, closed=False, seg=4)
+    arm = curve([(-.038, 0), (.038, 0), (.041, .08), (.043, .145), (.053, .192), (.050, .232), (.029, .258), (0, .265), (-.029, .258), (-.050, .232), (-.053, .192), (-.043, .145), (-.041, .08), (-.038, 0)], 2)[2:-1]; arm = [(-.038, 0), *[p for p in arm if p[1] >= 0]]
+    for s in (-1, 1): k.upholster([(q + s * .010 * max(0, y / .26), y) for q, y in arm], .412, B, s * .446, .046, .004, e=.011, puff=.007, piping=D)   # arms, a little rolled outwards at the top
     for s, dent in ((-1, .55), (1, .9)):
         k.cushion(.396, .092, .345, B, s * .1995, .126, .030, dent=dent)
         k.cushion(.390, .088, .262, tone(B, 1.03), s * .1975, .308, -.066, rx=1.30, crown=.026, dent=.5, n=5)
