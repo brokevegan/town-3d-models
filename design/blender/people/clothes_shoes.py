@@ -173,7 +173,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
         d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
-        if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - .007 * smooth(.85, 1.05, p[1]) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
+        if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.018 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16))
     for i, d, o, room, a, y in K:
         for y_ in (int(y), int(y) + 1):
@@ -186,7 +186,7 @@ def under(B, q, m, gap=None, free=False, least=.006):
             r = room - .035 if free else max(room, .008)      # (trousers from very far have few corners and do not follow the calf)
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
-            if not free and q < 2: lo = least; r = max(room, .013); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
+            if not free and q < 2: lo = [least, .002][q]; r = max(room, [.013, .006][q]); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def poke(B, q, m):
