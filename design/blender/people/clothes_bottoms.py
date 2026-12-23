@@ -684,6 +684,20 @@ def gaps(B, want, q=0):
                 r = []
                 for k in range(12): d = V3(math.cos(TAU * k / 12), 0, math.sin(TAU * k / 12)); o = V3(0, up(y) + (posed(B, [J["hips"]], [W(hips=1)], mix, spec)[0][1] - J["hips"][1]), posed(B, [J["hips"]], [W(hips=1)], mix, spec)[0][2]); h, g = a.ray_cast(Vector(o + d * 1.5), Vector(-d), 1.5), b.ray_cast(Vector(o + d * 1.5), Vector(-d), 1.5); r.append(f"{h[3] - g[3]:+.3f}" if h[0] is not None and g[0] is not None else "  -   ")
                 print("  ", y, *r, flush=True)
+def profile(B, want, opt):
+    """Outlines by height: how far cloth stands from the middle to the left (0), in front (90), slanting behind (-45) and behind (-90); with the body and the example shirt for comparison."""
+    qs = [int(x) for x in opt.get("q", "0").split(",")]; U = body_of(B); Y = [3.46, 3.40, 3.34, 3.28, 3.22, 3.15, 3.07, 3.00, 2.92, 2.85, 2.78, 2.70, 2.60, 2.50, 2.35, 2.2, 2.0, 1.8]; D = [float(x) for x in opt.get("dir", "0,90,-45,-90").split(",")]
+    for w in opt.get("who", "plain").split(","):
+        mix = {} if w == "plain" else WHO[w][0]
+        def line(nm, V, F_):
+            t = BVHTree.FromPolygons([Vector(p) for p in V], [list(f) for f in F_])
+            for a in D:
+                d = V3(math.cos(rad(a)), 0, math.sin(rad(a))); r = []
+                for y in Y: o = U.MID(3) * V3(0, 0, 1) + V3(0, up(y), 0) + (V3(.36, 0, 0) if abs(d[0]) < .1 else 0); h = t.ray_cast(Vector(o + d * 1.5), Vector(-d), 1.5); r.append(f"{1.5 - h[3]:.3f}" if h[0] is not None else "  -  ")
+                print(f"{w} {nm:22} {a:4.0f} ", *r, flush=True)
+        print(" " * 26, *[f"{y:.2f} " for y in Y]); line("body", B.shaped(B.V, B.W, mix), [f for f in B.F]); q0 = qs[0]; sh = shirt_of(B, q0)[0]; line("shirt", B.shaped(sh.v, sh.w, mix), [f for f, _ in sh.tris()])
+        for n in want:
+            for q in qs: m, _ = PARTS[full(n)](B, q); line(full(n) + f" {q}", B.shaped(m.v, m.w, mix), [f for f, a in m.tris() if a[2][:3] != "arm" or "over" not in n])
 def measure(B):
     U = body_of(B); f = lambda x: round(float(x), 3)
     for y in (2.7, 2.4, 2.0, 1.8, 1.64, 1.4, 1.1, .8, .5, .35): print("leg", y, "real", f(up(y)), "axis z", f(U.axis(y)[2]), "out/front/in/back", [f(U.leg(y, a)) for a in (0, pi / 2, pi, 3 * pi / 2)])
@@ -698,4 +712,5 @@ if __name__ == "__main__":
     if a[0] == "check": me.check(B, names(rest[0]), opt)
     if a[0] == "gaps": me.gaps(B, names(rest[0]))
     if a[0] == "measure": me.measure(B)
+    if a[0] == "profile": me.profile(B, names(rest[0]), opt)
     print("time", round(time.time() - t0, 1))
