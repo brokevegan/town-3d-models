@@ -16,7 +16,7 @@ def finish(H):
     for k, f in enumerate(m.f):      # every face looks the way its points do
         p = [m.v[i] for i in f]; n = np.cross(p[1] - p[0], p[2] - p[0]) + (np.cross(p[2] - p[0], p[3] - p[0]) if len(f) > 3 else 0)
         if np.dot(n, sum(H.N[i] for i in f)) < 0: m.f[k] = tuple(reversed(f)); H.uv[k] = H.uv[k][::-1]
-    m.v = [np.round(p / g) * g for p in m.v]; return m, dict(corner=H.uv, normals=[np.round(n * 21) * 6 / 127 for n in H.N], asis=True, noao=False, aodist=.17, meta=H.meta)
+    m.v = [np.round(p / g) * g for p in m.v]; H.uv = [[(round(u * 500) / 500, round(v * 200) / 200) for u, v in c] for c in H.uv]; return m, dict(corner=H.uv, normals=[np.round(n * 21) * 6 / 127 for n in H.N], asis=True, noao=False, aodist=.17, meta=H.meta)
 def cut(*names, seed=1):
     """Registers a hairstyle: fn(H) draws it at level H.q."""
     def deco(fn):
@@ -43,7 +43,7 @@ def shell(H, line, lift, round_=.42, tone=.74, body=None, kind="straight", n=Non
         return pi * .80
     E = np.array([find(t, line(t)) for t in A]); Eb = E if body is None else np.array([find(t, body(t)) for t in A]); e_ = lambda t: float(np.interp(t % (2 * pi), A, E)); r_ = lambda t: float(np.interp(t % (2 * pi), A, Eb))
     H.edge_at = e_; H.vol = lambda t, ph: f(wrap(t), ph) * (lambda e: 1 - (1 - e) ** 2.4)(min(1, max(0, (r_(t) - ph) / rn(wrap(t))))) + up_ - LEAST[0]
-    P = n or ((5, 7, 3, 3, 5), (3, 5, 2, 2, 3), (2, 2, 1, 1, 2), (1, 1, 1, 0, 1))[q]; K = rows or (8, 5, 4, 3)[q]; thin = thin if q < 2 else 0; Z = ((0, .84), (.84, 1.30), (1.30, 1.84), (1.84, 2.14), (2.14, pi)); T = [x for (a, b), k in zip(Z, P) for x in np.linspace(a, b, k, endpoint=False)]; T = T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T)
+    P = n or ((5, 7, 3, 3, 5), (3, 4, 2, 2, 3), (2, 2, 1, 1, 2), (1, 1, 1, 0, 1))[q]; K = rows or (7, 4, 4, 3)[q]; thin = thin if q < 2 else 0; Z = ((0, .84), (.84, 1.30), (1.30, 1.84), (1.84, 2.14), (2.14, pi)); T = [x for (a, b), k in zip(Z, P) for x in np.linspace(a, b, k, endpoint=False)]; T = T + [pi] + [2 * pi - x for x in T[:0:-1]]; n = len(T)
     u0, u1 = sheets.STRIPS[kind + "0"]; mid = (u0 + u1) / 2; ua_, ub_ = lerp(mid, u0, us), lerp(mid, u1, us); g = lambda k: 1 - (1 - k / K) ** 1.45; G = []
     for k in range(1, K + 1): G.append([H._v(B.at_ph(t, e_(t) * g(k), H.vol(t, e_(t) * g(k)) + (LEAST[0] if k < K else .003)), B, t) for t in T])
     top = H._v(B.at_ph(0, 0.0, H.vol(0, 0) + LEAST[0]), B, 0); U = lambda i: ua_ if i % 2 else ub_; V = [lerp(*slot_v, g(k) / g(max(1, K - thin))) if k < K else edge for k in range(1, K + 1)]; w0, w1 = sheets.STRIPS["wisp0"]; WU = lambda i: lerp(w0, w1, .16 if i % 2 else .80); WV = lambda k: lerp(.42, .93, (k - (K - 1 - thin)) / (thin or 1))
