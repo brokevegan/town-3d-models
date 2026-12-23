@@ -219,11 +219,12 @@ def plain(H, tone=lambda c: 1.0):
     H.m.a = [(a[0], round(a[1] * tone(k), 2), a[2]) for k, a in enumerate(H.m.a)]; H.uv = [[(.02, .3)] * len(c) for c in H.uv]
 
 
-CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp(.072, .045, smooth(.3, 1.4, ph)) + .015 * gauss(ph - .75, .35) * smooth(1.5, .4, abs(wrap(t))), ov=lambda t: .10 * smooth(1.1, .7, abs(wrap(t))) + .05)
+OCCIPUT = lambda t, ph: gauss(ph - 2.12, .22) * smooth(1.1, .5, pi - abs(wrap(t)))      # a little more hair under the rim of a hat: strong necks bulge there
+CURLY = dict(line=hairline(burn=.42, ear=.62, back=.11), lift=lambda t, ph: lerp(.072, .045, smooth(.3, 1.4, ph)) + .015 * gauss(ph - .75, .35) * smooth(1.5, .4, abs(wrap(t))) + .014 * OCCIPUT(t, ph), ov=lambda t: .10 * smooth(1.1, .7, abs(wrap(t))) + .05)
 @coils("curly", far=lambda H, q, id: lumps(H, q, CURLY["line"], lambda t, ph: CURLY["lift"](t, ph) + .045, CURLY["ov"], .032))
 def curly(H, q, id):
     """A mop of loose corkscrew curls that fall from the crown to all sides and into the forehead; ears free."""
-    r = H.r; b = H.lobes(40, 4); H.shell(CURLY["line"], CURLY["lift"], n=(14, 9), ov=CURLY["ov"], bump=lambda d: .035 * b(d), kind="curly", tone=.60, tile=.10, u=(.26, .74)); H.smooth_normals(.3)
+    r = H.r; b = H.lobes(40, 4); H.shell(CURLY["line"], CURLY["lift"], n=(18, 9), ov=CURLY["ov"], bump=lambda d: .035 * b(d), kind="curly", tone=.60, tile=.10, u=(.26, .74)); H.smooth_normals(.3)
     H.cover((104, 66), (.098, .130), up=(.10, .07)[q], tilt=(.8, .5)[q], seg=(5, 3), turns=(.80, .62), hi=1.0, size=lambda t, x: lerp(1, .8, smooth(.8, 1, x)), tone=(.84, 1.12))
     fr = (13, 8)[q]; P_ = [(t, ph, x) for t, ph, x in H.spots((38, 13)[q], .10, .96, .3)] + [(lerp(-.92, .92, (i + R_(r, .2, .8)) / fr), None, .74 if i % 2 else .90) for i in range(fr)]
     for t, ph, x in P_:
@@ -271,7 +272,7 @@ def hightop(H, q, id):
 @coils("twists", far=lambda H, q, id: lumps(H, q, hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .092, .02, .034, seed=6, dark=.55))
 def twists(H, q, id):
     """Short two-strand twists that stand off the crown and fall to all sides."""
-    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph), n=(14, 9), kind="short", tone=.58, round_=.3, u=(.24, .76), flow=True, rimv=.84)
+    r = H.r; H.shell(hairline(burn=.44, ear=.63, back=.12), lambda t, ph: .034 + .022 * nape(t, ph) + .012 * OCCIPUT(t, ph), n=(18, 11), kind="short", tone=.58, round_=.3, u=(.24, .76), flow=True, rimv=.84)
     for t, ph, x in list(H.spots((48, 40)[q], 0, .97, .3)) + [(t, H.E(t) * x, x) for t, x in (((pi - .12, .26), (pi + .34, .40), (pi - .46, .44), (pi + .04, .60), (1.75, .36), (-1.70, .34), (1.35, .52), (-1.40, .55)) if q == 0 else ((pi, .42), (1.7, .40), (-1.7, .40)))] + [(t, H.E(t) * .46, .46) for t in ((-.60, -.22, .16, .54) if q == 0 else (-.5, 0, .5))] + [(t, H.E(t) * .80, .80) for t in ((-.74, -.40, -.05, .32, .70) if q == 0 else (-.25, .25))]:
         a = abs(wrap(t)); l = R_(r, .24, .32) * lerp(1, .72, smooth(.72, .95, x)); k = lerp(.066, .030, x) * lerp(.5, 1, smooth(0, .35, x)); P = H.lay(H._on(H.dir(t, ph), 0), H.flow(t, ph, R_(r, -.24, .24)), l, (-.012, k * .7, k, k * R_(r, .5, 1.2)), 7)
         if x > .85 and 1.15 < a < 2.0: l *= .75
