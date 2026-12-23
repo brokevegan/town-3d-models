@@ -408,7 +408,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
     if "collar" not in hide:
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
-    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 192), (9999, 540, 310, 196))[sk][q] - 56 * len(todo), root if q == 1 else None, (1, .60, .40, .30)[q]); m.orient()
+    todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 520, 310, 192), (9999, 560, 310, 196))[sk][q] - 56 * len(todo), (lambda p, k=getattr(m, "tucked", False): 1.0 if k and p[1] < up(3.62) else root(p)) if q == 1 else None, (1, .60, .40, .30)[q]); m.orient()
     if q: room(m, .012, .022, 3); follow(m)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()
