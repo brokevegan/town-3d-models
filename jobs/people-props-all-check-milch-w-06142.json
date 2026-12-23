@@ -1,0 +1,17 @@
+{
+ "id": "1798016089",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "check",
+  "milch",
+  "wasser",
+  "limonade",
+  "karottensaft",
+  "tomatensaft",
+  "apfelsaft",
+  "apfelschorle",
+  "milchshake",
+  "eiskaffee",
+  "sonnenblumenoel"
+ ]
+}
