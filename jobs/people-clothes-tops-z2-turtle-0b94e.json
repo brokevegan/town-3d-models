@@ -1,0 +1,15 @@
+{
+ "id": "1798038786",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "z2",
+  "turtle,hoodie,dress,polo,peter,sundress,scoop,cable",
+  "who=child,heavy",
+  "turn=25,200",
+  "q=1",
+  "near=torso",
+  "size=1",
+  "hair=0",
+  "with=bottom:chinos"
+ ]
+}
