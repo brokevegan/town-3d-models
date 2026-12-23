@@ -1,0 +1,15 @@
+{
+ "id": "1798051680",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "ch3",
+  "overalls+top:polo,overalls+top:shirt_rolled,pinafore+top:turtle,pinafore+top:blouse",
+  "who=woman,heavy",
+  "turn=20,180,270",
+  "near=body",
+  "q=0,1,2,3",
+  "with=top:tee+shoes:sneakers",
+  "spp=8"
+ ]
+}
