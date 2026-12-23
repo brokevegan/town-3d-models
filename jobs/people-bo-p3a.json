@@ -1,0 +1,14 @@
+{
+ "id": "1798017229",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "two",
+  "chinos,shorts,cargo,leggings,wide,skirt,longskirt,overalls,pinafore",
+  "who=woman",
+  "turn=30,200",
+  "pose=idle,walk@.1,sit",
+  "near=body",
+  "size=1.0"
+ ]
+}
