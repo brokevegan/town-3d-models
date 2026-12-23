@@ -1,0 +1,21 @@
+{
+ "id": "1798044636",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "look",
+  "laugh,heart,sad,shrug,think",
+  "n=10",
+  "who=kid",
+  "turn=-30",
+  "px=160",
+  "out=f4",
+  "/",
+  "look",
+  "greet,bigwave,bow,laugh,dance",
+  "n=10",
+  "who=old",
+  "turn=180",
+  "px=160",
+  "out=f5"
+ ]
+}
