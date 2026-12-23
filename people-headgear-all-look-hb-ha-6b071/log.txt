@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 615, in <module>
+    if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/headgear_all.py", line 563, in look
+    if f.endswith(".py") and f[:-3].split("_")[0] in ("clothes", "hair") : importlib.import_module(f[:-3])
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/snap/blender/8106/5.3/python/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1395, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_shoes.py", line 12, in <module>
+    TAU = 2 * pi
+              ^^
+NameError: name 'pi' is not defined. Did you mean: 'pi2'?
+
+Error: script failed, file: 'design/blender/people/headgear_all.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
