@@ -1,0 +1,9 @@
+{
+ "id": "1798045634",
+ "script": "design/blender/people/clips_moves.py",
+ "args": [
+  "check",
+  "nod,idle_calm,run,greet",
+  "who=woman,man,kid,heavy,old,tall"
+ ]
+}
