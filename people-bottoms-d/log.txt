@@ -1,0 +1,34 @@
+body 22.4
+bottom:trousers level 0: 1482 triangles; top: 161 points inside, 1 of 1 moments with faults [('woman idle', (4, 0.019, [0.06, 2.87, -0.25]))]
+bottom:trousers level 1: 568 triangles; top: 52 points inside, 1 of 1 moments with faults [('woman idle', (7, 0.034, [0.07, 2.85, -0.21]))]
+bottom:trousers level 2: 208 triangles; top: 12 points inside, 0 of 1 moments with faults []
+bottom:trousers level 3: 80 triangles; top: 10 points inside, 0 of 1 moments with faults []
+bottom:chinos level 0: 1586 triangles; skin: 70 points inside, 0 of 1 moments with faults []
+bottom:chinos level 0: 1586 triangles; top: 161 points inside, 1 of 1 moments with faults [('woman idle', (4, 0.016, [0.06, 2.87, -0.25]))]
+bottom:chinos level 1: 568 triangles; skin: 13 points inside, 0 of 1 moments with faults []
+bottom:chinos level 1: 568 triangles; top: 52 points inside, 1 of 1 moments with faults [('woman idle', (7, 0.03, [0.07, 2.92, -0.24]))]
+bottom:chinos level 2: 208 triangles; skin: 3 points inside, 0 of 1 moments with faults []
+bottom:chinos level 2: 208 triangles; top: 12 points inside, 0 of 1 moments with faults []
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_bottoms.py", line 591, in <module>
+    if a[0] == "check": me.check(B, names(rest[0]), opt)
+                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_bottoms.py", line 575, in check
+    for p in posed(B, P, Wt, mix, spec):
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/clothes_bottoms.py", line 500, in posed
+    P = B.shaped(P, Wt, mix, face); Wt = np.asarray(Wt)
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/base.py", line 134, in shaped
+    P = np.asarray(P, float); Wt = np.asarray(Wt, float); I, w = s.bind(P); w = w / 255.; out = P.copy(); X = P - (s.CP[I] * w[..., None]).sum(axis=1)
+                                                                 ~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/base.py", line 127, in bind
+    w = np.vstack(Wt); q = np.round(w * 255).astype(int); q[:, 0] += 255 - q.sum(axis=1); return np.vstack(I), q
+  File "/snap/blender/8106/5.3/python/lib/python3.13/site-packages/numpy/_core/shape_base.py", line 292, in vstack
+    return _nx.concatenate(arrs, 0, dtype=dtype, casting=casting)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: need at least one array to concatenate
+
+Error: script failed, file: 'design/blender/people/clothes_bottoms.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
