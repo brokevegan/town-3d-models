@@ -1,0 +1,16 @@
+{
+ "id": "1798051649",
+ "script": "design/blender/people/clothes_bottoms.py",
+ "args": [
+  "look",
+  "ch4",
+  "overalls,pinafore,cargo",
+  "who=woman,heavy",
+  "turn=40,200",
+  "pose=walk@.1,run@.1,run@.5,sit",
+  "near=body",
+  "q=0,1",
+  "with=top:sweater+shoes:sneakers",
+  "spp=8"
+ ]
+}
