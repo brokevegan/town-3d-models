@@ -1,0 +1,10 @@
+{
+ "id": "1798049076",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "look",
+  "co-s6",
+  "jacket:cardigan,jacket:longcardigan,jacket:blazer,jacket:puffer,jacket:raincoat,jacket:coat,jacket:uniform,jacket:apron,jacket:labcoat,jacket:smock,jacket:robe,jacket:puffervest",
+  "views=woman/40/read@0.5,man/140/pet@0.5,heavy/215/harvest@0.5"
+ ]
+}
