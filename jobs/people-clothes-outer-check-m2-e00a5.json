@@ -1,0 +1,10 @@
+{
+ "id": "1798019856",
+ "script": "design/blender/people/clothes_outer.py",
+ "args": [
+  "check",
+  "m2",
+  "jacket:",
+  "under=bottom:jeans,bottom:wide,bottom:longskirt,bottom:overalls,bottom:skirt"
+ ]
+}
