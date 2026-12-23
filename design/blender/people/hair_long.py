@@ -532,4 +532,10 @@ def view(ids, q=0, views=(0, 40, 90, 180), out="view-hl", look_=None, size=440, 
     os.remove(f_); A = np.concatenate(rows[::-1], axis=0); A[..., 3] = 1; im = bpy.data.images.new("o", A.shape[1], A.shape[0]); im.pixels.foreach_set(A.ravel()); im.filepath_raw = os.path.join(OUT, out + ".png"); im.file_format = "PNG"; im.save(); print("picture", out)
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x and x != "view"] or [n[6:] for n in PARTS if OWNER.get(n) == __name__]
+    if "probe" in opt:
+        import base; B = base.load(); keep = Long.body
+        def body(H, F_, *x, **k):
+            for i in range(F_.n): print(i, " ".join("%.2f/%.2f/%.3f" % tuple(B.where(F_.G[i, int(j * (F_.m - 1))])) for j in (0, .2, .4, .6, .8, 1)))
+            return keep(H, F_, *x, **k)
+        Long.body = body; PARTS["style:" + ids[0]](B, 0); sys.exit(0)
     os.makedirs(OUT, exist_ok=True); view(ids, int(opt.get("q", 0)), tuple(int(x) for x in opt.get("turn", "0,40,90,180").split(",")), opt.get("out", "view-hl"), opt.get("look"), shot=opt.get("shot", "head"))
