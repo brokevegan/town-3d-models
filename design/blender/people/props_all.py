@@ -187,18 +187,19 @@ def loose(t, k=1): at, pole = rig.fk_arm(.02 * k, .15, .34, .32); return dict(at
 SHAFT = unit(V3(.05, .74, -.66)); s_ = lambda t, a=.012, ph=0.0: a * sin(tau * (t + ph))
 def _over(t): # a long shaft over the shoulder: the hand in front, thumb along the shaft
     return reach((.03, -.46 + s_(t), .56), np.cross((1, 0, .12), SHAFT), SHAFT, "fist", (.5, -1, -.2))
-_side = lambda t: reach((.74 + s_(t), -1.54, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -1.00 + s_(t), .72), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((-.06, -.74 + s_(t), .84), (-.30, .10, 1), (0, 1, 0), "fist")
+_side = lambda t: reach((.74 + s_(t), -1.54, .10 + s_(t, .02, .2)), (.10, -1, .04), (0, .04, 1), "fist", (.3, 0, -1)); _front = lambda t: reach((-.25, -.90 + s_(t), .80), (-.10, .02, 1), (1, 0, .1), "flat", (.45, -.7, -.7)); _near = lambda t: reach((-.36, -1.00 + s_(t), .72), (-.10, .02, 1), (1, .25, .1), "flat", (.45, -.7, -.7)); _one = lambda t: reach((.32, -.72 + s_(t), .70), (.04, .10, 1), (0, 1, 0), "fist")
+# (what one hand carries is held beside the body, not in front of it: the player sees people from behind most of the time)
 HOLDS = { # name -> arms, pose of (right, left) arm for a moment t (both written for the left side, the right one is mirrored), the grip, how the thing is turned
     "side": ("R", lambda t: (_side(t), None), "fist", None),
     "front": ("LR", lambda t: (_front(t), _front(t)), "flat", None),
     "one": ("R", lambda t: (_one(t), None), "fist", None),
-    "glass": ("R", lambda t: (reach((-.06, -.80 + s_(t), .80), (-.35, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
+    "glass": ("R", lambda t: (reach((.38, -.80 + s_(t), .66), (.10, .05, 1), (0, 1, 0), "glass"), None), "glass", None),
     "narrow": ("LR", lambda t: (_near(t), _near(t)), "flat", None),
-    "neck": ("R", lambda t: (reach((.02, -.92 + s_(t), .83), (-.35, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
-    "flat": ("R", lambda t: (reach((.0, -.84 + s_(t), .64), (-.22, .02, 1), (1, 0, .2), "flat", (.45, -.8, -.6)), None), "flat", None),
-    "sheet": ("R", lambda t: (reach((-.20, -.66 + s_(t), .72), (-.42, .62, .62), (.75, .55, .1), "sheet"), None), "sheet", "palm"),
+    "neck": ("R", lambda t: (reach((.36, -.90 + s_(t), .70), (.05, .05, 1), (0, 1, 0), "neck"), None), "neck", None),
+    "flat": ("R", lambda t: (reach((.36, -.82 + s_(t), .52), (.20, .02, 1), (1, 0, -.2), "flat", (.45, -.8, -.6)), None), "flat", None),
+    "sheet": ("R", lambda t: (reach((.14, -.62 + s_(t), .72), (-.22, .66, .62), (.80, .45, .1), "sheet"), None), "sheet", "palm"),
     "shoulder": ("R", lambda t: (_over(t), None), "fist", "thumb"),
-    "paint": ("LR", lambda t: (reach((.02, -.56 + s_(t, .03), .82), (-.25, .10, 1), (0, 1, 0), "fist"), _side(t)), {"R": "fist", "L": "fist"}, None),      # brush in the right hand, bucket in the left
+    "paint": ("LR", lambda t: (reach((.26, -.56 + s_(t, .03), .76), (-.02, .10, 1), (0, 1, 0), "fist"), _side(t)), {"R": "fist", "L": "fist"}, None),      # brush in the right hand, bucket in the left
     "stir": ("LR", lambda t: (reach((-.36 + s_(t, .03), -.44, .86 + s_(t, .03, .25)), (-.55, -.10, .85), (0, 1, 0), "fist", (.7, -.5, -.6)), reach((-.24, -1.16, .80), (-.70, .02, .72), (.72, 0, .70), "flat", (.6, -.7, -.5))), {"R": "fist", "L": "flat"}, None),
     "note": ("LR", lambda t: (reach((-.34 + s_(t, .025), -.70 + s_(t, .01, .3), .86), (-.55, -.35, .75), (.35, .75, .55), "pen", (.7, -.6, -.4)), reach((-.12, -.92, .74), (-.55, .10, .82), (.80, .25, .50), "flat", (.6, -.7, -.5))), {"R": "pen", "L": "flat"}, None),
     "write": ("R", lambda t: (HOLDS["note"][1](t)[0], None), "pen", None),      # the pencil alone

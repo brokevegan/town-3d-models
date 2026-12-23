@@ -1,0 +1,28 @@
+{
+ "id": "1798015703",
+ "script": "design/blender/people/props_all.py",
+ "args": [
+  "check",
+  "kaffee",
+  "kirschtorte",
+  "pfannkuchen",
+  "salatteller",
+  "hammer",
+  "rollingpin",
+  "erdbeereis",
+  "eisbecher",
+  "milch",
+  "limonade",
+  "karottensaft",
+  "weizen",
+  "sonnenblume",
+  "hafer",
+  "brief",
+  "noten",
+  "letter",
+  "handy",
+  "buch",
+  "schild",
+  "brush"
+ ]
+}
