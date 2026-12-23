@@ -1,0 +1,19 @@
+{
+ "id": "1798007761",
+ "script": "design/blender/rooms/build.py",
+ "args": [
+  "ecksofa",
+  "teppich",
+  "sessel",
+  "schaukelstuhl",
+  "stehlampe",
+  "pflanze",
+  "shell-schlafzimmer",
+  "bett",
+  "himmelbett",
+  "kleiderschrank",
+  "spiegel",
+  "schreibtisch",
+  "nachttisch"
+ ]
+}
