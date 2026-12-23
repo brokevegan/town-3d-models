@@ -1,0 +1,16 @@
+shoulder 0 1883 triangles 1450 points 34.0 s
+shoulder 1 625 triangles 514 points 38.3 s
+shoulder 2 209 triangles 146 points 45.0 s
+long 0 1973 triangles 1488 points 51.1 s
+long 1 647 triangles 523 points 54.6 s
+long 2 253 triangles 176 points 60.3 s
+braids 0 3352 triangles 2328 points 67.4 s
+braids 1 1280 triangles 988 points 72.0 s
+braids 2 360 triangles 244 points 77.1 s
+messybun 0 2064 triangles 1593 points 81.5 s
+messybun 1 642 triangles 525 points 83.8 s
+messybun 2 160 triangles 100 points 86.4 s
+pigtails 0 3182 triangles 2265 points 95.3 s
+pigtails 1 1022 triangles 782 points 99.3 s
+pigtails 2 320 triangles 216 points 103.9 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
