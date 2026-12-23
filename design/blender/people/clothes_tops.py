@@ -6,6 +6,8 @@
 #   neckring, collar, flat   collars;  placket, pocket, stud, frill, skirt   the rest;  bare   skin inside a low neckline
 # Regions: "under" = what a jacket may hide (hood, big collars, pouch pocket); "skirt" takes the skirt's folds.
 # Pictures without the app:  any.py --online design/blender/people/clothes_tops.py NAME top:tee,top:hoodie who=woman,man turn=20,180 pose=idle@0 q=0 near=torso
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from clothes import *
 from sdf import reduce as fewer
 pi = math.pi; TAU = 2 * pi; UPV = V3(1, 1, 0) / math.sqrt(2); FAR = (0, 0, .028, .034)      # large triangles cut corners: the far levels stand off a little more

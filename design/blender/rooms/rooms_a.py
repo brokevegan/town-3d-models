@@ -762,3 +762,21 @@ def kuscheltier(k):
             for j in range(5): k.tube([(x1 - .009 + j * .0045, .113 - ln, .068 + .005 * q), (x1 - .010 + j * .0050, .103 - ln, .069 + .005 * q)], .0013, R, 3, "linen", keep=True)
         my_finer(k, a1, 1.6)
 
+
+# ---------- the last step for every piece of this file ----------
+SEEN = [(sin(y) * cos(p), sin(p), cos(y) * cos(p)) for y in (-.15, .16, .47, .78, 1.10, 1.41, 1.72) for p in (.28, .48, .68, .88)]   # every direction from which a room (turned .12 to 1.45) or a shop picture shows a point, with some room to spare
+def my_unseen(k):
+    """Leaves out faces that look away from the viewer in every allowed view (undersides, backs of cushions): a third fewer triangles, the same picture. Thin cloth drawn from both sides stays whole."""
+    def seen(q):
+        if q[12] & 4 or q[1] in ("leaf", "cut", "glass"): return True
+        P = q[2]
+        for i in range(1, len(P) - 1):
+            n = cross(sub(P[i], P[0]), sub(P[i + 1], P[0]))
+            if dot(n, n) > 1e-18 and max(dot(n, v) for v in SEEN) > 0: return True
+        return False
+    k.polys[:] = [q for q in k.polys if seen(q)]
+def my_last(fn):
+    def done(k): fn(k); my_unseen(k)
+    done.__name__, done.__doc__ = fn.__name__, fn.__doc__; return done
+for a_ in PIECES.values():
+    if a_["fn"].__globals__ is globals(): a_["fn"] = my_last(a_["fn"])
