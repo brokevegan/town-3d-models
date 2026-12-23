@@ -1,0 +1,15 @@
+{
+ "id": "1798029864",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "j1",
+  "tee,hoodie,shirt,scoop,tank,dress,turtle",
+  "who=woman,heavy",
+  "turn=25,190",
+  "q=0",
+  "near=torso",
+  "size=1.1",
+  "hair=0",
+  "with=bottom:jeans+jacket:cardigan"
+ ]
+}
