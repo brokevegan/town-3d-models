@@ -79,7 +79,7 @@ def hat(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                _BODY[0] = B; m, o = fn(B, min(q, 1), n); o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); b = BUDGET["hat"][q]
+                _BODY[0] = B; m, o = fn(B, min(q, 1), n); o = dict(o); inner, line, meta, soft = o.pop("inner"), o.pop("line"), dict(o.pop("meta", {})), o.pop("press", {}); SEATS["hat:" + n] = line; b = BUDGET["hat"][q]
                 if q < 2 and count(m) > b: print(f"  hat:{n} level {q}: {count(m)} triangles, budget {b}")
                 m = orient(m)
                 if q: m = orient(slim(m, b))
@@ -487,11 +487,11 @@ def hijab(B, q, id):
     off = lambda t, k: lerp(.034, lerp(.012, .024, smooth(.3, 1.0, ab(t))), smooth(.7, 1, k)) + nape(t, k) + .010 * math.sin(5 * ab(t) + 7 * k) * smooth(.9, 1.8, ab(t)) * smooth(.3, .7, k) + .012 * gauss(k - .86, .10) * smooth(1.2, .6, ab(t))
     up_ = D.upper(m, off, [.16, .36, .56, .74, .88, 1.0] if not q else [.3, .65, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), .014) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: (.030 * math.sin(15.5 * k - 2.3 * math.sin(tw(t) * .5 + .35) * 1.6 + .6) * smooth(.10, .45, k) * smooth(1.05, .8, k) + .030 * smooth(0, .35, k)) * (.55 + .45 * math.cos(t * .8))
-    lo = D.fall(st, lambda t: .40 + .10 * abs(math.sin(t)) ** 2 + .035 * math.cos(t - .5), .065, [.14, .28, .42, .56, .70, .85, 1.0] if not q else [.3, .6, 1.0], wave, .42); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .050, 0) - V3(p[0], 0, p[2]) * .06 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.75)
+    lo = D.fall(st, lambda t: .40 + .10 * abs(math.sin(t)) ** 2 + .035 * math.cos(t - .5), .065, [.14, .28, .42, .56, .70, .85, 1.0] if not q else [.3, .6, 1.0], wave, .42); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .050, 0) - V3(p[0], 0, p[2]) * .06 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.75); lift_off(B, m, [.022, .036][q], only=lambda p: p[1] < CHIN - .05 or p[1] < 5.7 and p[2] < .1)
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; k = len(P); r0, r1, r2 = (m.ring([(lambda a, n_, d, f: a + n_ * h + (p - B.SC) * V3(1, 1, 0) * g)(*B.near(p, ("head", "neck"))) for p in P], [m.w[i] for i in ed]) for h, g in ((.016, .026), (.016, -.010), (.002, .0)))
     [m.bridge(a, b, slot="hat", reg="cuff", tone=x) for a, b, x in ((r0, r1, 1.0), (r1, r2, .8))]
     # the end thrown from the right cheek under the chin to the left shoulder
-    P = [(-.98, .16, .030), (-.75, -.03, .040), (-.35, -.13, .055), (.10, -.21, .064), (.50, -.26, .066), (.85, -.28, .052), (1.15, -.27, .020), (1.4, -.26, -.02)]; pts = []
+    P = [(-.98, .16, .030), (-.75, -.03, .040), (-.35, -.13, .055), (.10, -.21, .064), (.50, -.26, .066), (.85, -.28, .052), (1.15, -.27, .030), (1.4, -.26, .018)]; pts = []
     for t, y, d in P: h = D.B.tree(("neck", "torso", "head", "armL", "armR"))[0].ray_cast(Vector((math.sin(t) * 1.2, CHIN + y, D.AX + math.cos(t) * 1.2)), Vector((-math.sin(t), 0, -math.cos(t)))); r = 1.2 - h[3] if h[0] is not None else .42; pts.append(V3(math.sin(t) * (min(r, .46) + d), CHIN + y + (.03 if r > .46 else 0), D.AX + math.cos(t) * (min(r, .46) + d)))
     pts = spline(pts, [12, 7][q]); N = [unit((p - V3(0, p[1] - .1, D.AX)) * V3(1, 1, 1)) for p in pts]; w_ = lambda k: .040 + .120 * math.sin(pi * min(1, .06 + .94 * k)) ; R = []
     for i, p in enumerate(pts): k = i / (len(pts) - 1); t = unit(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]); s = unit(np.cross(t, N[i])); w = w_(k); prof = ((-.5, -.014), (-.40, .018), (-.12, .010), (.10, .026), (.34, .012), (.5, -.014)) if not q else ((-.5, -.012), (-.2, .018), (.25, .018), (.5, -.014)); R.append(m.ring([p + s * w * a + N[i] * b for a, b in prof], D.wt(p)))
@@ -504,7 +504,7 @@ def hood(B, q, id):
     off = lambda t, k: .092 + .020 * gauss(k - 1, .25) * smooth(1.2, .2, ab(t)) + .070 * smooth(2.0, pi, ab(t)) * gauss(k - .62, .30) + .055 * smooth(1.3, 2.4, ab(t)) * smooth(.6, 1, k) + .012 * math.sin(6 * ab(t) + 9 * k) * smooth(.9, 1.6, ab(t)) * smooth(.4, .8, k)
     up_ = D.upper(m, off, [.16, .34, .52, .70, .86, 1.0] if not q else [.3, .65, 1.0]); c = m.vert(B.at_ph(0, .001, off(0, 0)), "head"); n = len(D.T); [m.face((up_[0][i], up_[0][(i + 1) % n], c), slot="hat") for i in range(n)]; D.build(m, up_)
     st = [B.on_head(t, D.y1(t), lerp(.030, .092, 1 - D.oval(t))) if D.free(t) else m.v[up_[-1][i]] for i, t in enumerate(D.T)]; wave = lambda t, k: .020 * math.sin(13 * k + 1.5 * math.cos(2 * t)) * smooth(0, .3, k) * smooth(1.0, .75, k) + .045 * math.sin(pi * k)
-    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.35, .7, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L); inner = m.copy()
+    lo = D.fall(st, lambda t: .335 + .05 * abs(math.sin(t)), .085, [.22, .42, .62, .82, 1.0] if not q else [.35, .7, 1.0], wave, .40); L = [[up_[-1][i] if not D.free(t) else m.vert(st[i], "head") for i, t in enumerate(D.T)]] + [m.ring(r, [D.wt(p) for p in r]) for r in lo]; D.build(m, L); hem = m.ring([p - V3(0, .040, 0) - V3(p[0], 0, p[2]) * .10 for p in lo[-1]], [D.wt(p) for p in lo[-1]]); D.build(m, [L[-1], hem], tone=.7); D.soften(m, up_, L); lift_off(B, m, [.026, .036][q], only=lambda p: p[1] < 5.75 and (p[2] < .1 or p[1] < 5.05)); inner = m.copy()
     ed = D.edge_loop(up_[-1], L[0]); P = [m.v[i] for i in ed]; Wt = [m.w[i] for i in ed]; k = len(P); mid = np.mean(P, axis=0); R = []; tr_ = inner.bvh()
     for h, g in ((-.012, .070), (.014, .062), (.022, .025), (.016, -.004), (-.006, -.010), (-.022, .020)) if not q else ((-.006, .06), (.018, .04), (.004, -.010), (-.020, .02)):
         r = []
@@ -605,7 +605,7 @@ glasses("rect", sel(.100, .058, 4.2, cut=.018), (.008, .010, .010), pads=False, 
 glasses("cat", sel(.104, .066, 2.7, cut=.016, sweep=.040), top_heavy(.009, .009, .021, .011), pads=False, arm=(.0065, .0120), tip=(.0065, .011))
 glasses("half", half_moon, .0062, at=(.118, -.052), mats=METAL, arm=(.0045, .0065), tip=(.0065, .010), low=.012)
 glasses("oval", sel(.098, .066, 2.15), .0062, mats=METAL, arm=(.0045, .0065), tip=(.0065, .010))
-glasses("big", sel(.116, .102, 2.9, cut=.022), (.008, .011, .010), at=(.138, -.016), pads=False, arm=(.0060, .0110), tip=(.0065, .011))
+glasses("big", sel(.116, .099, 2.9, cut=.022), (.008, .011, .010), at=(.138, -.013), pads=False, arm=(.0060, .0110), tip=(.0065, .011))
 glasses("square", sel(.104, .072, 3.9, cut=.030, sweep=.006), top_heavy(.011, .011, .021, .012), pads=False, arm=(.0070, .0165), tip=(.0070, .0125))
 glasses("rimless", sel(.100, .062, 3.0, cut=.012), .0034, rim_slot="glass", mats={"frame": ["plain", .28, .8], "glass": ["plain", .05]}, arm=(.0040, .0055), tip=(.0060, .0095))
 glasses("sun", sel(.110, .078, 3.1, cut=.022, sweep=.012), top_heavy(.010, .012, .019, .012), pads=False, lens="black", n=(24, 12, 8, 6), mats={"black": ["plain", .06]}, arm=(.0070, .0160), tip=(.0070, .0125))
@@ -618,6 +618,30 @@ PAL = dict(sole="#EFE8DA", metal="#C9CDD6", white="#FBF8F1", dark="#3A3340", lea
 OWN = {"beanie": "#3BA55D", "bobble": "#D94848", "cap": "#2F7BEA", "capback": "#D94848", "beret": "#B23A48", "bucket": "#8FA35A", "sunhat": "#E8C770", "fedora": "#5C4A3A", "flatcap": "#7A6A58", "cowboy": "#A8703C", "postcap": "#F2B62E", "captain": "#27407A", "hardhat": "#F2B33D", "helmet": "#2FB5A0", "toque": "#FFFFFF", "baker": "#F7F7F2", "headwrap": "#E59A0C", "hijab": "#2E9BB8", "turban": "#34406B", "kufi": "#F0EBDD", "kerchief": "#D94848", "hood": "#6C4CF5", "party": "#E0457F", "wizard": "#4E32C9",
     "sneakers": "#F4F1EA", "hightops": "#D94848", "boots": "#6B4A2E", "ankleboots": "#3A2A22", "wellies": "#3BA55D", "hiking": "#8C5A34", "loafers": "#5A3A22", "flats": "#B23A48", "heels": "#5B3A52", "sandals": "#A8703C", "clogs": "#F7F7F2", "slippers": "#8E5BD0",
     "backpack": "#F0642E", "shoulder": "#A8703C", "tote": "#F0EBDD", "postbag": "#F2B62E", "handbag": "#B23A48", "briefcase": "#5A3A22", "basket": "#C99A5A", "toolbelt": "#8C5A34", "beltbag": "#6C4CF5", "aviator": "#C9A24A", "sun": "#2A2A30"}
+def lift_off(B, m, gap, it=5, regs=("neck", "torso", "head", "armL", "armR"), only=None):
+    """Cloth with few triangles cuts corners: every face whose corners, edges or middle come closer to the skin than `gap` is moved out."""
+    for _ in range(it):
+        D = {}
+        for f in m.f:
+            P = [m.v[i] for i in f]; c = np.mean(P, axis=0)
+            for p in [c, *P, *[(P[i - 1] + P[i]) / 2 for i in range(len(P))]]:
+                if only and not only(p): continue
+                a, n, d, _ = B.near(p, regs)
+                if d < gap:
+                    for i in f:
+                        if np.linalg.norm(D.get(i, V3(0, 0, 0))) < gap - d: D[i] = n * (gap - d)
+        if not D: break
+        for i, v in D.items(): m.v[i] = m.v[i] + v * .9
+    return m
+def seat(B):
+    """fit.py measures the lowest points of a hat, which are the brim or the hem of a scarf. Here: the gap where the hat sits (its seat line) on every head."""
+    import fit
+    for n in sorted(SEATS):
+        e = fit.lv(fit.H_[n]); P0 = e["P"]; pts = [B.on_head(TAU * k / 12, SEATS[n](TAU * k / 12), .012) for k in range(12)]; near = np.array([np.argsort(np.linalg.norm(P0 - p, axis=1))[:3] for p in pts]); G = []
+        for who, mix in fit.AGES.items():
+            for face in fit.head.FACE_SHAPES: sk = fit.tree(fit.face_pts(mix, face, [("ears:flat", 1)]), fit.tri_h + fit.tri_ear); d = fit.sd(sk, fit.shift(e, mix, face)[near.ravel()]).reshape(12, 3).min(axis=1); G.append((float(np.median(d)), float(d.max()), f"{who}, {face}"))
+        a, b = max(G), max(G, key=lambda g: g[1]); print(f"seat {n:14s} worst median gap {a[0]:.3f} ({a[2]})   worst single place {b[1]:.3f} ({b[2]})   heads over .115: {sum(g[0] > .115 for g in G)} of {len(G)}", flush=True)
+SEATS = {}
 def check(B, want):
     """Numbers of parts: triangles of the four levels against the budget; pieces whose faces look inwards (their normals would be lit wrongly); creases."""
     import importlib; [importlib.import_module(f[:-3]) for f in sorted(os.listdir(HERE)) if f.endswith(".py") and f.startswith("clothes_")]; import clothes; ALL = {**clothes.PARTS, **PARTS}
@@ -686,5 +710,6 @@ if __name__ == "__main__":
     import base, time
     a = sys.argv[sys.argv.index("--") + 1:]; t0 = time.time(); B = base.load(); opt = dict(x.split("=", 1) for x in a[1:] if "=" in x); rest = [x for x in a[1:] if "=" not in x]
     if a[0] == "look": look(B, rest[0], rest[1].split(","), opt)
+    if a[0] == "seat": import headgear_all as me; [me.PARTS[n](B, 1) for n in me.PARTS if n.startswith("hat:")]; me.seat(B)
     if a[0] == "check": check(B, rest[0].split(","))
     print("time", round(time.time() - t0, 1))
