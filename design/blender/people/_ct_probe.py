@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_b
 import clothes_tops as T
 from clothes_tops import *
 import base, clips
-B = base.Body(); goal = clips.CLIPS["idle"]["fn"](.1)
+B = base.load(); goal = clips.CLIPS["idle"]["fn"](.1)
 S0 = T.settle
 for n in ("tee", "scoop", "longsleeve"):
     for st in (1, 0):
