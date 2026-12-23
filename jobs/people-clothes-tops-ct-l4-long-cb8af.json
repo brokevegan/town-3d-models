@@ -1,0 +1,15 @@
+{
+ "id": "1798059242",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-l4",
+  "longsleeve,scoop",
+  "views=woman/20/idle@0.1,woman/0/idle@0.1,man/0/idle@0.1",
+  "near=chest",
+  "lift=-.06",
+  "zoom=.7",
+  "size=1.5",
+  "per=1",
+  "hair=0"
+ ]
+}
