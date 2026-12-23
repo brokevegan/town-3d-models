@@ -73,12 +73,13 @@ def holds(B, V, at):
     B.hold_ = {key(p): at[i] for i, p in enumerate(V) if i in at}
 
 BODIES = (({}, None), (dict(fem=1), "oval"), (dict(masc=1), "square"), (dict(masc=1, heavy=.9), "jowl"), (dict(kid=1, masc=.1), "round"), (dict(fem=1, elder=1), "thin"), (dict(masc=1, slim=.5), "diamond"), (dict(fem=1), "long"))
+def rest(B): return getattr(B, "rest_", B.shaped)      # the body as it stands still: the sheet mode `pose=` bends B.shaped
 def bodies(B):
     """Skin of head and neck and the shirt of the kit on every kind of body, as trees that know the distance to them."""
     if not hasattr(B, "skins_"):
         import clothes
         m = clothes.PARTS["top:shirt"](B, 1)[0]; ids = [i for i, x in enumerate(B.reg) if x in ("head", "neck")]; tr = lambda V, F_: BVHTree.FromPolygons([Vector(p) for p in V], [tuple(int(i) for i in f) for f in F_]); keep = [f for f, a in zip(m.f, m.a) if a[0] == "top"]; B.skins_ = []
-        for mix, face in BODIES: face = face if face in B.heads else None; B.skins_.append(((mix, face), tr(B.shaped(B.V, B.W, mix, face), [B.F[i] for i in ids]), tr(B.shaped(np.array(m.v), np.array(m.w), mix, face), keep)))
+        for mix, face in BODIES: face = face if face in B.heads else None; B.skins_.append(((mix, face), tr(rest(B)(B.V, B.W, mix, face), [B.F[i] for i in ids]), tr(rest(B)(np.array(m.v), np.array(m.w), mix, face), keep)))
     return B.skins_
 def lack(tree, p, need, way):
     """What is missing until p lies `need` outside the head: a ray outwards tells whether it is inside (the folds of the flattened ears have no reliable normals)."""
@@ -118,7 +119,7 @@ class Long(Hair):
         for _ in range(3):
             P = G.reshape(-1, 3); U = np.zeros_like(P); best = np.zeros(len(P))
             for mix, sk, sh in bodies(s.B):
-                Q = s.B.shaped(P, W_, *mix) if mix[0] else P
+                Q = rest(s.B)(P, W_, *mix) if mix[0] else P
                 for i, p in enumerate(Q):
                     y = p[1] - CHIN
                     if y > -.15:      # the neck fold of heavy people needs room for the surface and the locks over it
@@ -138,7 +139,7 @@ class Long(Hair):
         """The surfaces: no face cuts through skin or shirt between its corners. Coarse levels are lifted more, their faces are large."""
         if not s.skin: return
         ids = sorted({i for f, _ in s.skin for i in f}); at = {j: i for i, j in enumerate(ids)}; need = dict(x for _, d in s.skin for x in d.items()); T = np.array([[at[i] for i in t] for f, _ in s.skin for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]), (f[0], f[1], f[3]), (f[1], f[2], f[3])) if len(set(t)) == 3]); K = np.array([need[i] for i in ids]); P = P0 = np.array([s.m.v[i] for i in ids]); W_ = np.array([s.m.w[i] for i in ids]); least, cloth = ((.007, .030), (.012, .035), (.016, .050), (.018, .055))[s.q]
-        A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [s.B.shaped(P, W_, *mix) - P if mix[0] else 0 for mix, _, _ in bodies(s.B)]; KN = K[T] @ A.T
+        A = np.array([(1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5), (.25, .75, 0), (.75, .25, 0), (0, .25, .75), (0, .75, .25), (.25, 0, .75), (.75, 0, .25)][:7 if s.q < 2 else 13]); holds(s.B, P, {i: s.hold[j] for i, j in enumerate(ids)}); D = [rest(s.B)(P, W_, *mix) - P if mix[0] else 0 for mix, _, _ in bodies(s.B)]; KN = K[T] @ A.T
         for _ in range(4 if s.q < 2 else 6):
             U = np.zeros_like(P); best = np.zeros(len(P)); O = [s.out(p) for p in P]      # each corner is lifted straight up: the halves beside a parting must not move apart
             for (mix, sk, sh), d in zip(bodies(s.B), D):
@@ -242,7 +243,7 @@ class Long(Hair):
         for sd, ks in ((1, K), (-1, K[-2::-1])):
             x = 0 if sd > 0 else 1; a00 = None
             for k_, probe in [(0, True)] + [(k_, False) for k_ in ks]:      # first measured only: the front edge of this side
-                U = sl(U0, U1, k_ ** .9); V = unit(B.on_head(sd * lerp(t0[x], pi - .0005, k_ ** .85), lerp(*y1, smooth(0, .22, k_))) - B.SC); w = angle(U, V) * .42; P = []
+                U = sl(U0, U1, k_ ** .9); U = unit(U * V3(1 - smooth(.30, .80, k_), 1, 1)); V = unit(B.on_head(sd * lerp(t0[x], pi - .0005, k_ ** .85), lerp(*y1, smooth(0, .22, k_))) - B.SC); w = angle(U, V) * .42; P = []
                 for i in range(15): r = i / 14; q = sl(U, V, r); q = unit(q - V3(0, sag[x] * math.sin(pi * r) * (1 - smooth(0, .30, k_)), 0)); t, ph = tp_of(q); P.append(B.at_ph(t, ph, lerp(lerp(lerp(.015, .020, smooth(0, .10, k_)), vol(t, ph) * .85, smooth(.28, .80, k_ ** .9)), vol(t, ph), smooth(0, .11 / max(w, .11), r)) + bump[x] * smooth(0, .12, r * w) * smooth(.34, .10, r * w) * (1 - smooth(.25, .75, k_))))
                 p = P[-1]; a0 = abs(math.atan2(p[0], p[2] - AX)); a0 = pi if k_ == 1 else a0; a00 = a0 if probe else a00
                 if probe: continue
@@ -652,7 +653,7 @@ def folk(name, rows, opt):
             for b in BONES[1:]: p = PARENT[b]; X[b] = X[p] + G[p] @ (Q[b] - Q[p]) + (hp if b == "hips" else 0); G[b] = G[p] @ T_.get(b, np.eye(3))
             for i, b in enumerate(BONES): out += Wt[:, i:i + 1] * ((V - Q[b]) @ G[b].T + X[b])
             return out
-        B.shaped = moved
+        B.rest_, B.shaped = shaped, moved
     hair_coils.look(B, "x", [("" if ":" in x.split("+")[0] else "style:") + x for x in rows], opt); os.replace(os.path.join(OUT, "coils-x.jpg"), os.path.join(OUT, "long-" + name + ".jpg"))
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:]; opt = dict(x.split("=", 1) for x in a if "=" in x); ids = [x for x in a if "=" not in x and x != "view"] or [n[6:] for n in PARTS if OWNER.get(n) == __name__]
