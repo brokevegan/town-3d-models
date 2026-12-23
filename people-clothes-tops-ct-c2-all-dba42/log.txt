@@ -1,0 +1,77 @@
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+top:shirt 2136 / 598 / 306 / 190
+   armpit: still 3 faces turn over
+   weld: 2 faces upside down, 0 left
+top:tee 1782 / 476 / 218 / 162
+   weld: level 1 still upside down at [-0.21, 4.84, 0.17] edges [0.09, 0.11, 0.14, 0.06]
+   weld: 2 faces upside down, 1 left
+   armpit: still 1 faces turn over
+top:longsleeve 1600 / 596 / 250 / 186
+   weld: level 1 still upside down at [-0.24, 4.82, 0.17] edges [0.31, 0.21, 0.13]
+   weld: 2 faces upside down, 1 left
+top:henley 1893 / 604 / 286 / 186
+   armpit: still 3 faces turn over
+top:scoop 1690 / 445 / 220 / 162
+top:boat 1586 / 516 / 292 / 186
+   armpit cover: most 0.05
+top:tank 1852 / 537 / 237 / 147
+   weld: level 1 still upside down at [0.2, 4.81, 0.19] edges [0.07, 0.1, 0.11]
+   weld: level 1 still upside down at [-0.2, 4.81, 0.19] edges [0.11, 0.1, 0.07]
+   weld: 4 faces upside down, 2 left
+top:raglan 1588 / 580 / 262 / 190
+   armpit: still 2 faces turn over
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.13, 0.11, 0.06, 0.18]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.17] edges [0.11, 0.13, 0.18, 0.06]
+   weld: 2 faces upside down, 2 left
+top:jersey 2098 / 592 / 268 / 164
+   armpit: still 2 faces turn over
+top:polo 1852 / 543 / 226 / 186
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+top:turtle 1728 / 596 / 306 / 188
+   weld: 1 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+top:sweater 1878 / 592 / 304 / 184
+   weld: 2 faces upside down, 0 left
+top:cable 2640 / 716 / 310 / 186
+   weld: level 1 still upside down at [-0.17, 4.8, 0.19] edges [0.16, 0.11, 0.08]
+   weld: level 1 still upside down at [-0.07, 4.76, 0.23] edges [0.25, 0.08, 0.27]
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+top:hoodie 2262 / 592 / 308 / 186
+top:shirt_rolled 2042 / 598 / 304 / 186
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+top:shirt_open 2217 / 592 / 310 / 188
+top:mandarin 1915 / 595 / 304 / 188
+top:blouse 2349 / 597 / 304 / 188
+   weld: level 1 still upside down at [-0.23, 4.82, 0.17] edges [0.32, 0.24, 0.12]
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.12, 0.11, 0.06, 0.17]
+   weld: 2 faces upside down, 2 left
+top:ruffle 2436 / 593 / 288 / 162
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+top:peter 2244 / 574 / 306 / 190
+   weld: 1 faces upside down, 0 left
+top:chef 2200 / 600 / 302 / 190
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.06, 0.18, 0.12, 0.12]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.18] edges [0.12, 0.18, 0.06, 0.12]
+   weld: 2 faces upside down, 2 left
+top:scrubs 1984 / 480 / 264 / 164
+   weld: level 1 still upside down at [-0.19, 4.82, 0.18] edges [0.13, 0.07, 0.1]
+   weld: level 1 still upside down at [0.17, 4.81, 0.19] edges [0.1, 0.18, 0.12]
+   weld: 2 faces upside down, 2 left
+top:wrap 2333 / 662 / 310 / 188
+top:dress 2593 / 723 / 284 / 194
+   armpit cover: most 0.05
+top:sundress 2653 / 850 / 350 / 198
+   weld: level 1 still upside down at [0.21, 4.83, 0.17] edges [0.13, 0.09, 0.06, 0.16]
+   weld: level 1 still upside down at [-0.21, 4.83, 0.17] edges [0.09, 0.13, 0.16, 0.06]
+   weld: 2 faces upside down, 2 left
+top:tunic 1938 / 599 / 310 / 190
+time 75.6
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
