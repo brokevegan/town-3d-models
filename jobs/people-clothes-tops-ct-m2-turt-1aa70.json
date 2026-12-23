@@ -1,0 +1,16 @@
+{
+ "id": "1798059421",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "ct-m2",
+  "turtle,mandarin,chef,peter,blouse,cable",
+  "views=slim/20/idle@0.1,woman/180/idle@0.1",
+  "near=neck",
+  "lift=-.04",
+  "zoom=1.1",
+  "size=1",
+  "per=3",
+  "hair=0",
+  "q=1"
+ ]
+}
