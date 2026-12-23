@@ -697,7 +697,7 @@ def altbau(k):
             wand(k, -bd / 2, bd / 2, .12, H1, "#FFFFFF", [fen(k, q * .24, .42, .24, .38, (2, 6)[q > 0] if s > 0 else (7, 5)[q > 0], **win) for q in (-1, 1)], surf="ashlar", ground=False)
             wand(k, -bd / 2, bd / 2, H1, H3, "wall", [fen(k, q * .24, 1.28, .23, .42, (4, 3)[q > 0] if s > 0 else (6, 0)[q > 0], hood=True, **win) for q in (-1, 1)] + [fen(k, q * .24, 2.07, .22, .34, (5, 0)[q > 0] if s > 0 else (4, 1)[q > 0], **win) for q in (-1, 1)], ground=False, detail=(.30, .7, 9)[k.lod])
     with k.on("-z", -(Z - bd / 2)), low(k):
-        wand(k, -bw / 2, bw / 2, .12, H1, "#FFFFFF", [fen(k, -.36, .42, .24, .38, 5, **win), tuer(k, .30, .08, .32, .76, trim=SAND)], surf="ashlar", ground=False); wand(k, -bw / 2, bw / 2, H1, H3, "wall", [fen(k, q * .36, 1.28, .23, .42, 4 + q, **win) for q in (-1, 1)] + [fen(k, q * .36, 2.07, .22, .34, 2 + q, **win) for q in (-1, 1)] + [fen(k, 0, 1.62, .20, .40, "lead", arch=.09, **win)], ground=False)
+        wand(k, -bw / 2, bw / 2, .12, H1, "#FFFFFF", [fen(k, -.36, .42, .24, .38, 5, **win), tuer(k, .30, .08, .32, .76, trim=SAND)], surf="ashlar", ground=False); k.has_door = k.far; wand(k, -bw / 2, bw / 2, H1, H3, "wall", [fen(k, q * .36, 1.28, .23, .42, 4 + q, **win) for q in (-1, 1)] + [fen(k, q * .36, 2.07, .22, .34, 2 + q, **win) for q in (-1, 1)] + [fen(k, 0, 1.62, .20, .40, "lead", arch=.09, **win)], ground=False)
     for fc, w, d, o in (("+z", bw, f, 0), ("+x", bd, bw / 2, -Z), ("-x", bd, bw / 2, Z), ("-z", bw, -(Z - bd / 2), 0)):   # bands and the main cornice
         with k.on(fc, d, o):
             course(k, -w / 2 - .02, w / 2 + .02, H1, .058, .036); course(k, -w / 2 - .012, w / 2 + .012, H2 + .10, .034, .022); course(k, -w / 2 - .055, w / 2 + .055, H3 - .015, .060, .062, b=.010)
