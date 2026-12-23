@@ -1,0 +1,14 @@
+{
+ "id": "1798034621",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "w2",
+  "shirt,blouse,ruffle,peter,longsleeve,scoop,tank,tee",
+  "who=heavy,woman",
+  "turn=25,200",
+  "q=1",
+  "near=torso",
+  "size=1",
+  "with=bottom:chinos"
+ ]
+}
