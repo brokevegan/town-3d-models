@@ -66,16 +66,18 @@ def thin(m, hem, sl, back=True):
     for fn, k in ((rear, .62 * back), (belly, .50)): cut_ += k * sum(len(f) - 2 for f in m.f if all(fn(m.v[i]) for i in f))
     rest = [f for f, a in zip(m.f, m.a) if a[2][:3] != "arm" and not all(rear(m.v[i]) for i in f) and not all(belly(m.v[i]) for i in f)]; cut_ += .20 * sum(len(f) - 2 for f in rest)
     r = fewer(m, now - cut_, keep=keep); m.v, m.w, m.f, m.a = r.v, r.w, r.f, r.a; return room(m)
-def room(m, least=.012):
+def room(m, least=.012, arm=None, times=2):
     """No face of the cloth cuts through the skin between its points."""
     B = shell.now[0]
-    for _ in range(2):
+    for _ in range(times):
         push = {}
         for f, a in zip(m.f, m.a):
             if a[0] == "skin" or a[2] in ("skirt", "under_"): continue
-            c = np.mean([m.v[i] for i in f], axis=0); k, n, d, _ = B.near(c, SKIN)
-            if d < least:
-                for i in f: push[i] = max(push.get(i, 0), least - d + .002)
+            h = arm if arm and a[2][:3] == "arm" else least; X = [m.v[i] for i in f]
+            for c, ix in [(np.mean(X, axis=0), f)] + ([((X[k] + X[k - 1]) / 2, (f[k], f[k - 1])) for k in range(len(f))] if arm else []):
+                d = B.near(c, SKIN)[2]
+                if d < h:
+                    for i in ix: push[i] = max(push.get(i, 0), h - d + .002)
         for i, h in push.items(): k, n, d, _ = B.near(m.v[i], SKIN); m.v[i] = m.v[i] + n * h
     return m
 def wave(m, hem, amp, k=5, ph=.4, top=3.7):
@@ -348,7 +350,7 @@ def done(m, hide, covers=("waist",), mats=None, sheet=("torso", "sleeve"), **met
         if not getattr(m, "own", False): bare(m, B, q)
         hide = tuple(hide) + ("collar",) + (("uparmA",) if m.own == "arms" else ())
     todo = getattr(m, "todo", []); m.orient(); m = cap(m, ((9999, 480, 310, 156), (9999, 540, 310, 170))[sk][q] - 56 * len(todo), None, (1, .50, .40, .30)[q]); m.orient()
-    if q: room(m, .012)
+    if q: room(m, .012, .022, 3)
     for t in todo: sewn(m, B, *t)
     if todo: m.orient()
     N = np.array(m.normals()); [N.__setitem__(i, n) for i, n in getattr(m, "nn", {}).items()]
@@ -775,11 +777,22 @@ def wrap(B, q):
     k = (30, 14, 12, 8)[q]; A = [TAU * i / k for i in range(k)]; sash(m, B, q, A, 3.42, 3.56, .040, "top", 1.03 if q else .97)
     if q < 2: (p,), (n,) = hits(m.bvh(), [(.40, up(3.50))]); bow(m, B, p, n, q=q)
     bare(m, B, q, g); return done(m, TRUNK + ("uparmA", "uparmB"))
+def clearof(tree, P, least):
+    """A closed ring that stays outside the cloth between its points too."""
+    P = outside(tree, P, least); n = len(P)
+    for _ in range(2):
+        need = [0.0] * n
+        for i in range(n):
+            for t in (.3, .5, .7):
+                p = lerp(P[i], P[(i + 1) % n], t); h = tree.find_nearest(Vector(p)); d = float(np.dot(p - np.array(h[0]), np.array(h[1])))
+                if d < least * .6: need[i] = max(need[i], least * .6 - d); need[(i + 1) % n] = max(need[(i + 1) % n], least * .6 - d)
+        P = [p + unit(p * V3(1, 0, 1) - V3(0, 0, .03)) * k for p, k in zip(P, need)]
+    return P
 def sash(m, B, q, A, y0, y1, o, slot, tone=1.0, thick=.020):
     """A flat band round the waist between two heights."""
     R = []; tr_ = m.bvh() if q else None; o += (0, .026, .036, .036)[q]
     for y, d in ((y0, o - .004), (y0 + .004, o + thick + .012 * q), (y1 - .004, o + thick * .8 + .012 * q), (y1, o - .006)) if q < 2 else ((y0, o + .050), (y1, o + .046)):
-        bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = outside(tr_, P, (0, .026, .036, .036)[q]) if q else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
+        bk = lambda a: .016 * smooth(.2, -.6, math.sin(a)); P = [V3(math.cos(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a)), up(y) + .012 * gauss(wrap_(a + pi / 2), .5), .03 + math.sin(a) * (girth(B, y, a, .8) + d + FAR[q] + bk(a))) for a in A]; P = clearof(tr_, P, (0, .022, .030, .030)[q]) if q else P; w = wt(B, P); c = np.mean(w, axis=0); R.append(m.ring(P, [wmix(v, c, .6) for v in w]))
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg="torso", tone=tone)
     return R
 @part("top:dress")
@@ -796,7 +809,7 @@ def dress(B, q):
 @part("top:sundress")
 def sundress(B, q):
     """A summer dress: narrow straps, a straight gathered bodice, a wide skirt in two tiers, each with its own frill of folds."""
-    m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up(4.22); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); B.lift(m, (.024, .030, .048, .056)[q], only=lambda p: p[1] > up(4.05))
+    m = shell(B, q, hem=3.46, sl=0, body=((3.46, .028), (3.62, .026), (3.9, .030), (4.5, .020)), drape=.35); f, b, s = up(4.50), up(4.40), up((4.22, 4.15, 4.22, 4.22)[q]); L = lambda p: lerp(lerp(b, s, smooth(.26, .54, abs(p[0]))), lerp(f - .012 * math.cos(9 * p[0]), s, smooth(.27, .54, abs(p[0]))), smooth(-.08, .06, p[2])); g = lambda p: p[1] - L(p); cut(m, g); B.lift(m, (.024, .030, .048, .056)[q], only=lambda p: p[1] > up(4.05))
     if q < 2: P = clear(B, soften(necklace(m, 44 if q == 0 else 20), 1), .024); bind(m, B, P, [(-.040, .002), (-.035, .015), (.006, .017), (.012, .004), (.004, -.010)], tone=1.03, into=V3(0, 5.3, 0)) if q == 0 else later(m, "neck", [(-.040, .003), (.006, .016), (.008, -.008)], "top", 1.0, V3(0, 5.3, 0))
     bare(m, B, q, lambda p: g(p) * 3, arms=True, most=(420, 190, 84, 40))
     for k in (1, -1): A, N = over(B, k * .262, -7, 206, (15, 8, 5, 4)[q], .006 + .02 * (q > 0)); ribbon(m, A, N, .062, "top", h=.012, ws=wt(B, A)) if q < 3 else m.bridge(*(m.ring([a + V3(e, 0, 0) for a in A], wt(B, A)) for e in (-.035, .035)), closed=False, slot="top", reg="torso")
