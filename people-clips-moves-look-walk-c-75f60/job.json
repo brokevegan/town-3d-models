@@ -1,0 +1,12 @@
+{
+ "name": "people-clips-moves-look-walk-c-75f60",
+ "id": "1798046113",
+ "exit": 0,
+ "seconds": 95,
+ "files": [
+  "design/blender/people/out/moves-z-gaits-side.jpg",
+  "design/blender/people/out/moves-z-gaits-front.jpg",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/moves-z-run-back.jpg"
+ ]
+}

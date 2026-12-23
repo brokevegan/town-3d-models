@@ -1,0 +1,13 @@
+people ready 13.2
+00:38.326  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-gaits-side.jpg'
+picture moves-z-gaits-side.jpg 1710 1997
+time 35.2
+00:56.770  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-gaits-front.jpg'
+picture moves-z-gaits-front.jpg 1440 2127
+time 53.7
+01:31.186  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/people/out/moves-z-run-back.jpg'
+picture moves-z-run-back.jpg 1440 3829
+time 88.1
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
