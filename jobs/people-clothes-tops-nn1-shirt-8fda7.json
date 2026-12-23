@@ -1,0 +1,16 @@
+{
+ "id": "1798045830",
+ "script": "design/blender/people/clothes_tops.py",
+ "args": [
+  "nn1",
+  "shirt_open,wrap,scrubs,jersey,tunic",
+  "who=man,bigwoman",
+  "turn=30,205",
+  "q=0",
+  "near=body",
+  "size=1",
+  "hair=0",
+  "with=bottom:trousers",
+  "pose=walk:.3,sit"
+ ]
+}
