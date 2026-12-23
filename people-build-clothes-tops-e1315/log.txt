@@ -1,0 +1,42 @@
+  top:shirt: 3476 / 630 / 348 / 224 triangles, 1.5 s
+  top:tee: 2272 / 424 / 224 / 168 triangles, 1.0 s
+  top:longsleeve: 3014 / 564 / 256 / 200 triangles, 1.4 s
+  top:henley: 3086 / 650 / 284 / 200 triangles, 1.5 s
+skin in the neckline 64
+  top:scoop: 1982 / 474 / 206 / 168 triangles, 2.7 s
+  top:boat: 2456 / 470 / 246 / 200 triangles, 1.2 s
+skin in the neckline 252
+  top:tank: 1968 / 504 / 156 / 106 triangles, 1.0 s
+  top:raglan: 2740 / 528 / 268 / 212 triangles, 1.3 s
+skin in the neckline 20
+  top:jersey: 2400 / 588 / 222 / 168 triangles, 1.2 s
+skin in the neckline 8
+  top:polo: 2532 / 536 / 232 / 192 triangles, 1.1 s
+  top:turtle: 3080 / 668 / 352 / 212 triangles, 1.3 s
+  top:sweater: 3168 / 576 / 312 / 200 triangles, 1.4 s
+  top:cable: 3680 / 832 / 396 / 200 triangles, 1.5 s
+  top:hoodie: 3412 / 704 / 366 / 200 triangles, 1.4 s
+  top:shirt_rolled: 3032 / 618 / 348 / 192 triangles, 1.3 s
+  top:shirt_open: 3550 / 732 / 362 / 206 triangles, 1.8 s
+  top:mandarin: 3312 / 643 / 296 / 212 triangles, 1.5 s
+skin in the neckline 16
+  top:blouse: 3374 / 679 / 348 / 224 triangles, 1.5 s
+skin in the neckline 32
+  top:ruffle: 2922 / 568 / 271 / 168 triangles, 1.4 s
+  top:peter: 2602 / 500 / 296 / 200 triangles, 1.1 s
+  top:chef: 3412 / 704 / 344 / 212 triangles, 1.5 s
+skin in the neckline 28
+  top:scrubs: 2322 / 468 / 248 / 168 triangles, 1.2 s
+skin in the neckline 56
+  top:wrap: 3073 / 830 / 300 / 212 triangles, 1.5 s
+skin in the neckline 36
+  top:dress: 2536 / 738 / 264 / 216 triangles, 1.2 s
+skin in the neckline 520
+  top:sundress: 2400 / 802 / 278 / 176 triangles, 1.2 s
+skin in the neckline 20
+  top:tunic: 3194 / 628 / 300 / 248 triangles, 1.6 s
+written kB [509, 1250]
+time 51.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
