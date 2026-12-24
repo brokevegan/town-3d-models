@@ -163,3 +163,10 @@ Surfaces: `textures_layout.LAYERS`. Each surface is one height field in `materia
 (`grid`) and whether it is tinted stay in `textures_layout.py`; the roof tiles lie exactly on their picture, so set `grid` to what the photo shows.
 
 Nothing here depends on this computer except `art.py` (Inkscape) and `saver.mjs`; the finished sheets are stored, so a build elsewhere needs only Blender 5.3 and this folder.
+
+## The supermarket (its own files; 2026-12-24)
+
+- `models_supermarkt.py`: the model. `build_supermarkt.py` builds it into the folder `sm/` and touches nothing the app uses; `build.py supermarkt` builds it straight into the app like every other house (only after its installation, see design/life/supermarkt3d/hand/HOW.md).
+- `interiors_supermarkt.py`: its four rooms (shelves, tills, fruit corner, cheese counter). The sheets "windows" and "shops" are full, so these rooms lie in the **lower half of the second sheet of boards** (`town-b2.webp`, y 512 to 1024) and its signs and posters in the free places of the upper half. How deep the rooms are is in `town-b2-d.webp` (512 x 256, only that lower half); `js/town/assets3d.js` knows it.
+- **After `art.py`** (it draws `town-b2.webp` anew, without all this) run `python design/blender/town/sm/sheet.py`. Free in the upper half now: only narrow strips (x 0 to 290, y 480 to 512; right of x 964 below y 208).
+- `preview_supermarkt.py <id>:<level> ... street left back top night-street`: rough pictures of any model without the app and without a browser, about 3 minutes online (plain colours, signs of the second sheet only).

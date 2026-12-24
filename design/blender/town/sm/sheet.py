@@ -11,6 +11,6 @@ def main(folder):
     up = Image.open(os.path.join(H, "upper.png")).convert("RGBA"); im.paste(up.convert("RGB"), (0, 0), up.getchannel("A").point(lambda v: 255 if v > 127 else 0)); d = Image.new("RGB", (512, 256))
     for n, (x, y) in ROOMS.items(): im.paste(Image.open(os.path.join(H, n + ".png")).convert("RGB"), (x, y)); d.paste(Image.open(os.path.join(H, n + "-d.png")).convert("RGB").resize((256, 128), Image.BOX), (x // 2, (y - 512) // 2))
     if all(a == b for a, b in zip(im.resize((64, 64)).tobytes(), before.resize((64, 64)).tobytes())): print("already there: town-b2.webp stays as it is")
-    else: im.save(f, quality=86, method=6)
+    else: im.save(f, quality=80, method=6)
     d.save(os.path.join(folder, "town-b2-d.webp"), quality=92, method=6); print({n: os.path.getsize(os.path.join(folder, n)) for n in ("town-b2.webp", "town-b2-d.webp")})
 if __name__ == "__main__": main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, "..", "..", "..", "..", "js", "town", "assets"))
