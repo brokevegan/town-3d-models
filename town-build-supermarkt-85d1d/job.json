@@ -1,0 +1,10 @@
+{
+ "name": "town-build-supermarkt-85d1d",
+ "id": "1798125650",
+ "exit": 0,
+ "seconds": 38,
+ "files": [
+  "design/blender/town/sm/supermarkt.json",
+  "design/blender/town/sm/supermarkt.bin"
+ ]
+}
