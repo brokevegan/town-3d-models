@@ -237,7 +237,7 @@ def supermarkt(k):
         if not k.far: k.box(.42, .014, .11, HONEY, .87, .110, .310, surf="planks", b=.003); [k.box(.018, .10, .09, HONEYD, .87 + s * .19, .012, .310, surf="planks", b=0) for s in (-1, 1)]
         fullcrate(k, -.93, .012, .845, "karotte", .19, .135, .10, .10); fullcrate(k, -.93 + .01, .112, .842, "orange", .18, .13, .09, -.06)
         bx = (posts[2] + posts[3]) / 2      # a board hangs from the beam on the right
-        with k.at(0, 0, fe): framed(k, bx, .872, .385, .0903, "banner:region", .010); [k.tube([(bx + q * .150, .918, .004), (bx + q * .150, .950, .004)], .0045, ZINC, 4) for q in (-1, 1) if k.near]
+        with k.at(0, 0, fe + .026): framed(k, bx, .872, .385, .0903, "banner:region", .010); [k.tube([(bx + q * .150, .918, .004), (bx + q * .150, .950, .004)], .0045, ZINC, 4) for q in (-1, 1) if k.near]
         garland(k, (xl - .02, Y - .02, fe + .10), (px - pw / 2 - .02, Y - .02, fe + .10), 7, .030); garland(k, (px + pw / 2 + .02, Y - .02, fe + .10), (xr + .02, Y - .02, fe + .10), 8, .030)
     with k.level(3):
         A = math.atan(s_); zc = .215      # solar panels on both sides of the porch roof
