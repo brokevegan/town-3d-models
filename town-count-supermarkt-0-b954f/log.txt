@@ -1,0 +1,6 @@
+total 25254
+called by the model: [('gable', 4310), ('tube', 3962), ('lathe', 2880), ('wall', 2748), ('bar', 2608), ('box', 2086), ('-', 1878), ('plaque', 1084), ('walllamp', 964), ('patch', 684), ('crate', 544), ('awning', 332), ('ball', 264), ('plinth', 232), ('disc', 230), ('tufts', 180), ('plant', 72), ('seam', 68)]
+made by: [('bar', 8140), ('tube', 4556), ('lathe', 3232), ('slope', 2552), ('-', 1878), ('wall', 1770), ('patch', 684), ('ridgetiles', 624), ('disc', 448), ('ball', 360), ('plant', 320), ('awning', 252)]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
