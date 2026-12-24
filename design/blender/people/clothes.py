@@ -81,7 +81,7 @@ def jeans(B, q):
                 R = [m.ring([p for p, _ in r], [w for _, w in r]) for r in G]
                 for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="bottom", reg="waist", tone=1.05)
     if q < 2: p, n = on_front(B, m, up(3.42), 0, 0); button(m, p, n, .026, wt(B, [p])[0], "gold", "waist", 6)
-    return m, dict(uv=cloth_uv, sheet="jeans", meta=dict(hide=["hips", "thighA", "thighB", "shinA", "shinB"], covers=["leg"], mats={"bottom": ["denim", .88]}))
+    return m, dict(uv=cloth_uv, sheet="jeans", meta=dict(hide=["hips", "thighA", "thighB", "shinA", "shinB"], covers=["leg", "under"], mats={"bottom": ["denim", .88]}))
 
 # Shoes are lofted: columns stand on the edge of the sole and rise to the edge of the opening, so every border is a clean line.
 #   last(z)        half width of the sole along the foot (z .-.33 heel … .645 toe; shoe coordinates: x from the middle line of the foot)

@@ -2,6 +2,7 @@
 #   python design/blender/any.py --online design/blender/people/build.py clothes_bottoms                      builds all
 #   python design/blender/any.py --online design/blender/people/clothes_bottoms.py look NAME skirt,cargo who=woman,child turn=30,180 pose=idle,walk@.1 near=legs q=0
 #   python design/blender/any.py --online design/blender/people/clothes_bottoms.py check all                  does skin or shirt come through in walk, run and sit?
+# covers: regions of the SHOES that a bottom takes out of the picture. "leg": all of a shaft or sock above .46 (every long trouser leg); "under": the bare calf that boots and wellies bring with them at levels 2 and 3 (also the leggings).
 # How they are cut (all heights are pattern heights):
 #   legs(…)   trousers: rings round the trunk that part into two legs. `prof` is the cut of a leg: rows (height, half width, half depth, shift outwards,
 #             shift forwards, share), share 0 = follows the leg, 1 = falls free as a tube of that size. `rows` are the rings: (height, push outwards, tilt, direction
@@ -117,9 +118,9 @@ def calf_free(m, B, q):
     """Where the lower leg stays visible under the hem, the skin is there: at the far levels with their few corners the cloth stands off more, so no calf comes through."""
     B.lift(m, (.024, .036, .050, .088)[q], only=lambda p: dn(p[1]) < (1.62 if q else 1.3) and (q or p[2] < .02)); q == 1 and B.lift(m, .060, only=lambda p: dn(p[1]) < 1.02)      # the tendon above the heel lies between two rows of points
 def hem_room(m, B, q, y1=.62): B.lift(m, (.024, .036, .050, .070)[q], only=lambda p: dn(p[1]) < y1); return m      # the hem stands off a little, so that the ankle of a shoe goes into it
-def clear(m, B, margin=.012, lo=.62, hi=1.62):
-    """The faces, not only the corners, stay outside the calf: from the middle of the leg through every point of the skin."""
-    U = body_of(B); P = [B.V[i] for i in sorted({i for f, r in zip(B.F, B.reg) if r[:3] == "leg" for i in f}) if lo < dn(B.V[i][1]) < hi]
+def clear(m, B, margin=.012, lo=.62, hi=1.62, P=None):
+    """The faces, not only the corners, stay outside the calf: from the middle of the leg through every point of the skin (or of P)."""
+    U = body_of(B); P = P if P is not None else [B.V[i] for i in sorted({i for f, r in zip(B.F, B.reg) if r[:3] == "leg" for i in f}) if lo < dn(B.V[i][1]) < hi]
     for _ in range(6):
         T = [f for f, _ in m.tris()]; t = m.bvh(); push, most = {}, 0
         for p in P:
@@ -528,7 +529,7 @@ def trousers(B, q):
         front_pockets(m, on, ((3.36, .785), (3.22, .92), (3.07, 1.05), (2.96, 1.12))); fly(m, on); seam(m, on, rows, ends=(0, -3))
         for sg in (1, -1): patch(m, grid(lambda u, y: on.trunk(y, -pi / 2 + sg * u), C15(1, 2, 3), (3.22, 3.165)), .010, tone=1.10)      # welt pockets behind
         loops(m, on, [rad(d) for d in (55, 125, 180, 235, 305, 0)]); waist_button(m, on, r=.022); split_waist(m)
-    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["wool", .84]}, covers=["leg"], on=on)
+    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["wool", .84]}, covers=["leg", "under"], on=on)
 
 @part("bottom:chinos")
 def chinos(B, q):
@@ -543,7 +544,7 @@ def chinos(B, q):
         front_pockets(m, on, ((3.36, .92), (3.22, 1.12), (3.07, 1.30)), .022, .80, .005); front_pockets(m, on, ((3.36, .86), (3.22, 1.06), (3.07, 1.24)), .040, 1.06); fly(m, on); seam(m, on, rows, .012, .84, ends=(0, -3))
         for sg in (1, -1): patch(m, grid(lambda u, y: on.trunk(y, -pi / 2 + sg * u), C15(1, 2, 3), (3.22, 3.17)), .009, tone=.90); p, n, w = on.trunk(3.146, -pi / 2 + sg * C15(2)[0]); stud(m, p, n, .015, w, "bottom", "", 6, .008)
         loops(m, on, [rad(d) for d in (60, 120, 200, 270, 340)], w=.034); waist_button(m, on, r=.022); split_waist(m)
-    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["twill", .84]}, covers=["leg"], on=on, bare=(.52, .52, .50, .50)[q])
+    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["twill", .84]}, covers=["leg", "under"], on=on, bare=(.52, .52, .50, .50)[q])
 
 @part("bottom:shorts")
 def shorts(B, q):
@@ -578,7 +579,7 @@ def cargo(B, q):
             for sg in (1, -1): strip(m, [on.leg(sg, 2.10, pi / 2 + u) for u in np.linspace(-.79, .79, 5)], .022, "bottom", .86, LEG_(sg), .006)
             front_pockets(m, on, ((3.34, .70), (3.20, .80), (3.07, 1.02), (3.02, 1.32)), .030, 1.10); fly(m, on); loops(m, on, [rad(d) for d in (55, 125, 180, 235, 305, 0)], w=.05); waist_button(m, on, slot="metal")
         if q == 0: seat_pockets(m, on, q, C15(1, 2, 3), (3.24, 3.15, 3.05, 2.93), tip=0, flap=.070); split_waist(m)
-    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["canvas", .9], "bottom2": ["canvas", .9]}, covers=["leg"], on=on)
+    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["canvas", .9], "bottom2": ["canvas", .9]}, covers=["leg", "under"], on=on)
 
 @part("bottom:leggings")
 def leggings(B, q):
@@ -589,7 +590,7 @@ def leggings(B, q):
     tucked(m, B, q); soften(m); B.lift(m, (.014, .016, .022, .024)[q], only=BELOW)      # (no skin below them but the calf they bring themselves: shin)
     if q < 2: m.paint(lambda c, a: ("bottom2", a[1], a[2]) if a[2][:3] == "leg" and (abs(leg_place(m, c)[1]) < .40 or leg_place(m, c)[0] < .742) else a)
     if q < 2: m.hem(.008, .04, keep=lambda p: p[1] > 3)
-    m.under = 1; return finish(m, B, q, None, mats={"bottom": ["plain", .62], "bottom2": ["plain", .55]}, bare=(.80, .80, .78, .78)[q])
+    m.under = 1; return finish(m, B, q, None, mats={"bottom": ["plain", .62], "bottom2": ["plain", .55]}, covers=["under"], bare=(.80, .80, .78, .78)[q])
 
 @part("bottom:joggers")
 def joggers(B, q):
@@ -605,7 +606,7 @@ def joggers(B, q):
         front_pockets(m, on, ((3.30, .95), (3.18, 1.06), (3.07, 1.18), (2.97, 1.30)), .020, .80, .005)
         for sg in (1, -1): L = [on.trunk(y, pi / 2 - sg * a) for y, a in ((3.40, .06), (3.34, .11), (3.24, .13), (3.12, .10))]; tube([p + n * .012 for p, n, _ in L], .009, 4, m=m, slot="white", reg="waist", w=L[0][2])
         split_waist(m)
-    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["fleece", .94], "white": ["cotton", .8]}, covers=["leg"], on=on, bare=(.50, .50, .50, .50)[q])
+    m.under = 1; return finish(m, B, q, "trousers", mats={"bottom": ["fleece", .94], "white": ["cotton", .8]}, covers=["leg", "under"], on=on, bare=(.50, .50, .50, .50)[q])
 
 @part("bottom:wide")
 def wide_trousers(B, q):
@@ -619,7 +620,7 @@ def wide_trousers(B, q):
     if q == 0:
         for sg in (1, -1): strip(m, [on.trunk(y, pi / 2 - sg * C15(2)[0]) for y in (3.325, 3.22, 3.07, 2.94)], .020, tone=.78, h=.005)
         front_pockets(m, on, ((3.30, 1.10), (3.18, 1.20), (3.07, 1.31), (2.94, 1.42)), .018, .80, .005); waist_button(m, on, pi / 2 - .1); waist_button(m, on, pi / 2 + .1); split_waist(m)
-    m.under = 1; return finish(m, B, q, "skirt", mats={"bottom": ["cotton", .82]}, uv=whole_uv, covers=["leg"], on=on, inner=True)
+    m.under = 1; return finish(m, B, q, "skirt", mats={"bottom": ["cotton", .82]}, uv=whole_uv, covers=["leg", "under"], on=on, inner=True)
 
 @part("bottom:culottes")
 def culottes(B, q):
@@ -704,7 +705,7 @@ def overalls(B, q):
             front_pockets(m, on, ((3.40, .66), (3.26, .72), (3.14, .88), (3.07, 1.10), (3.05, 1.34)), .030, 1.12, .009); seam(m, on, rows, .034, 1.09, .006, ends=(0, -4)); strip(m, [on.trunk(y, pi / 2) for y in (3.36, 3.2, 3.05, 2.92)], .016, tone=.82, h=.005); strip(m, [on.trunk(3.42, pi / 2 + a) for a in np.linspace(0, TAU, 25)], .050, tone=1.10, h=.014)
             for sg in (1, -1):
                 for y in (3.30, 3.42): p, n, w = on.trunk(y, pi / 2 - sg * 1.42); stud(m, p, n, .028, w, "gold", "")
-    under_jackets(m); return finish(m, B, q, "jeans", mats={"bottom": ["denim", .88]}, covers=["leg"], on=on, inner=True)
+    under_jackets(m); return finish(m, B, q, "jeans", mats={"bottom": ["denim", .88]}, covers=["leg", "under"], on=on, inner=True)
 
 @part("bottom:pinafore")
 def pinafore(B, q):

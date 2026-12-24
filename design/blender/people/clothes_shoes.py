@@ -229,20 +229,27 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def calf(B, q, m):
-    """From very far the shaft of a tall shoe is thinner than the calf (the trousers have so few corners there). The body's own shin, whose long triangles
-    would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to above the knee, inside the leggings."""
-    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = [cloth(PARTS["bottom:leggings"](B, q)[0]).bvh()]; x = Mesh(); R = []      # (all long trousers take it out of the picture)
-    for k, (y, in_, out) in enumerate(((rim_ - .06, .020, .012), (1.50, .020, .012), (2.17, .024, -.004))):      # up to the hem of shorts: the thigh of the body ends in points at the knee
+    """From afar the long triangles of the body's own shin would hang down outside of the shaft of a tall shoe. It is left out then, and this one takes its place: out of the shaft, up to the hem of shorts.
+    Region "under": all long trousers and the leggings take it out of the picture (covers)."""
+    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); x = Mesh(); R = []
+    for k, (y, out) in enumerate(((rim_ - .06, .012), (1.50, .012), (2.17, -.004))):      # up to the hem of shorts: the thigh of the body ends in points at the knee
         y_ = y
         for _ in range(4): y_ += y - B.leg(y_, 0, n)[0][1]      # (leg() counts the height a little differently)
         P = B.leg(y_, 0, n); c = np.mean(np.array(P), axis=0); r = []
         for p in P:
-            d = unit((p - c) * V3(1, 0, 1)); a0 = math.atan2(d[0], d[2]); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1] + u, c[2])), Vector((math.sin(a0 + w), 0, math.cos(a0 + w))), .60) for b in tr for u in (-.18, -.09, 0, .09, .18) for w in (-.5, -.25, 0, .25, .5)) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + out] + [z - in_ for z in h])
+            d = unit((p - c) * V3(1, 0, 1)); s = np.linalg.norm((p - c) * V3(1, 0, 1)) + out
             if not k: z = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60); s = min(s, z[3] - .012) if z[0] is not None else s
             r.append(V3(c[0], p[1], c[2]) + d * max(.02, s))
         R.append(x.ring(r, None))
-    for a, b in zip(R, R[1:]): x.bridge(b, a, slot="skin", reg="legL")
+    for a, b in zip(R, R[1:]): x.bridge(b, a, slot="skin", reg="under")
     x.weigh(lambda p: B.weights(p, ("legL", "footL"))); return orient(x)
+def over_leggings(B, q, m):
+    """From afar shaft and leggings have so few corners that one comes through the other: the shaft goes outwards wherever the cloth would show."""
+    g = cloth(PARTS["bottom:leggings"](B, q)[0]); rim_ = max(p[1] for p in m.v); n = 6; P = []
+    for f, _ in g.tris():
+        a, b, c = (np.array(g.v[i]) for i in f)
+        if min(a[0], b[0], c[0]) > 0 and min(a[1], b[1], c[1]) < rim_: P += [p for i in range(n + 1) for j in range(n + 1 - i) for p in [(a * i + b * j + c * (n - i - j)) / n] if .50 < p[1] < rim_ - .004]
+    return clothes_bottoms.clear(m, B, .012, P=P)
 def belt(m, y):
     """One more ring of points round the shaft at the height y, on the faces as they are: with few triangles a tall shaft has none between ankle and rim,
     does not follow the calf, and the app (it looks at points only) does not notice that it stands under a trouser leg."""
@@ -300,14 +307,14 @@ def shoe(*names):
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q:
-                    full, tall, n_ = m, q == 1 and max(p[1] for p in m.v) > HIGH, b
+                    full, tall, n_, shaft = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q > 1 and any(a[2] == "legL" and a[0] != "skin" for a in m.a)
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
-                        if q == 2 and x.v: belt(m, .405)
+                        if shaft: belt(m, .405)
                         if count(m) <= b: break
                         n_ -= count(m) - b
-                if q == 2 and x.v:      # (chinos and joggers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
+                if q > 1 and shaft:      # (long trousers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
                     m.a = [(a[0], a[1], "legL", *a[3:]) if a[2] == "shoe" and a[0] != "skin" and np.mean([m.v[i][1] for i in f]) > .405 else a for f, a in zip(m.f, m.a)]
                 if q > 1:
                     m.add(x)
@@ -316,7 +323,7 @@ def shoe(*names):
                 ease = meta.pop("ease", 0.0)
                 if q > 1 and not free:      # (nearer than that figure.js itself puts the skin under the shoes)
                     k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .006, .012][q], into=.035) if k else None
-                under(B, q, m, free=free, ease=ease)
+                under(B, q, m, free=free, ease=ease); q > 1 and free and over_leggings(B, q, m)
                 if q < 2: m.add(x)      # the sock keeps its distance from the leg: pressed in like the shaft, the calf came through it
                 if (q == 1 or q == 2 and not free) and max(p[1] for p in m.v) > .5: k = [i for i, a in enumerate(ref.a) if a[0] != "skin" and a[1] > .5]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .004, .005][q])
                 if free: m.add(calf(B, q, m))
