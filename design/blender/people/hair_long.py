@@ -436,7 +436,7 @@ class Long(Hair):
 
 def look(*names):
     def deco(fn):
-        def go(B, q): H = Long(B, min(q, 1)); H.q = q; fn(H, q); H.cover(); H.settle(); H.clear(.006); q == 3 and trim(H); return H.done()
+        def go(B, q): H = Long(B, min(q, 1)); H.q = q; fn(H, q); H.cover(); H.settle(); H.clear(.006); q == 3 and fewer(H); return H.done()
         for n in names: PARTS["style:" + n] = go; OWNER["style:" + n] = fn.__module__
         return fn
     return deco

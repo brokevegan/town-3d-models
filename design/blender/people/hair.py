@@ -34,7 +34,7 @@ def wrap(t): return (t + pi) % (2 * pi) - pi
 def hairline(front=.778, temple=.695, burn=.40, ear=.625, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
     f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.15, burn + .005), (1.18, burn + .04), (1.22, lerp(burn, ear, .75)), (1.27, ear), (1.60, ear), (1.78, ear - .05), (1.90, .50), (2.0, .39), (2.12, .29), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
-def trim(H, limit=110):
+def fewer(H, limit=110):
     """Far away a style may have `limit` triangles. Too many: the shortest edge between two four-sided faces inside a surface is drawn together to one point, which costs nothing one could see
     (two triangles each time). Faces and points keep their numbers."""
     m = H.m; size = lambda: sum(len(f) - 2 for f in m.f)
