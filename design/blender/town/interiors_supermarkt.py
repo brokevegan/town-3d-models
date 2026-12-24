@@ -1,13 +1,13 @@
 """The four rooms behind the windows of the supermarket: shelves, two checkouts with belts, the fruit corner, the cheese counter.
   python design/blender/any.py --online design/blender/town/interiors_supermarkt.py [regal kasse obst theke]
 They use the workshop of interiors.py. The sheet "shops" is full, so they lie in the lower half of the sheet of boards (town-b2.webp).
-Written to design/blender/town/supermarkt/: rooms.png (1024 x 512) and rooms-d.png (512 x 256, how deep each point is).
-design/blender/town/supermarkt/sheet.py puts them, with the drawn signs, into the sheet."""
+Written to design/blender/town/sm/: rooms.png (1024 x 512) and rooms-d.png (512 x 256, how deep each point is).
+design/blender/town/sm/sheet.py puts them, with the drawn signs, into the sheet."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import interiors as I, layout, numpy as np, random, math
 from interiors import box, turn, ball, card, room, shelf, jar, bread, potted, pendant, words, lamp, SW, H
 from paint import load, save, down2
-OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "supermarkt"); os.makedirs(OUTDIR, exist_ok=True)
+OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sm"); os.makedirs(OUTDIR, exist_ok=True)
 PLACE = {"shop:regal": (0, 0), "shop:kasse": (512, 0), "shop:obst": (0, 256), "shop:theke": (512, 256)}
 for n in PLACE: layout.W[n] = (*PLACE[n], 512, 256)      # only while this script runs
 TEAL, CREAM, WOOD, METAL, FLOOR = "#2C6462", "#E9DFC8", "#A9794A", "#B9BCBE", "#B9AE9A"
@@ -29,7 +29,7 @@ def packs(x0, x1, y, z, h, kinds, seed=1):
             x += w
         x += .008
 def shop_regal():
-    card(-.20, .62, -.72, -1.0, -.42)
+    card(-.21, .62, -.72, -1.0, -.42); card(-.45, -.21, -.63, -1.03, -.41)
     room(SW, H, CREAM, FLOOR, deep=1.65, low=-.42, high=.34, power=20, sill=False); W_ = 2.1
     shelf(W_, [-.12, .16, .44, .72], -1.48, .26, "#D9D2C2", h=1.02); box(0, 1.02, -1.46, W_ + .05, .10, .28, TEAL, .006)
     for i, (y, k) in enumerate(((-.12, ("bag", "box", "bag")), (.16, ("tin", "box", "tin", "bottle")), (.44, ("box", "bag", "tin")), (.72, ("bottle", "box", "bottle", "tin")))): packs(-1.0, 1.0, y, -1.42, .23, k, i + 2); [box(-.92 + j * .23, y - .024, -1.345, .055, .026, .004, ("#F7F0DC", "#F2C24E")[(j + i) % 4 == 1], 0) for j in range(9)]
@@ -45,13 +45,14 @@ def groceries(x, y, z, k):
     elif k == "box": box(x, y, z, .10, .15, .05, "#D9A441", .004); box(x, y + .06, z + .027, .07, .05, .002, "#B5432F", 0)
     elif k == "bottle": turn(x, y, z, [(.026, 0), (.028, .01), (.028, .10), (.011, .14), (.011, .17)], "#3F6E4E", 14, rough=.15)
 def shop_kasse():
-    card(.13, .60, -.62, -.95, .95)
+    card(.11, .62, -.62, -.95, .95); card(-.45, .11, -.49, -.90, .90)
     room(SW, H, CREAM, FLOOR, deep=1.75, low=-.42, high=.34, power=21, sill=False)
     shelf(2.1, [.02, .30, .58, .86], -1.62, .20, "#D9D2C2", h=1.08); [packs(-1.0, 1.0, y, -1.58, .22, k, i + 5) for i, (y, k) in enumerate(((.02, ("box", "tin")), (.30, ("bag", "box")), (.58, ("tin", "bottle", "box")), (.86, ("box", "bag"))))]
     for s, num, goods in ((-1, "1", ("milk", "bread", "apples")), (1, "2", ("box", "bottle", "bread"))):
         X = s * .46; box(X, -.42, -.66, .84, .50, .34, TEAL, .015); box(X, -.36, -.485, .78, .06, .01, "#D9C9A0", .003); box(X, .08, -.66, .87, .035, .38, "#C9BBA0", .008, rough=.35)      # the body and its top
-        box(X - .10, .113, -.64, .60, .012, .22, "#26282B", .004, rough=.5); [box(X - .34 + i * .12, .1255, -.64, .004, .001, .22, "#4A4D52", 0) for i in range(5)]; box(X - .10, .113, -.525, .62, .022, .012, METAL, .003, metal=1, rough=.3)      # the belt
-        [groceries(X - .33 + i * .16, .127, -.62, g) for i, g in enumerate(goods)]; box(X + .115, .127, -.62, .022, .030, .19, "#D8412F", .004)      # the bar between two customers
+        by = lambda z: .122 + (-.52 - z) * .34; quad = lambda x0, x1, z0, z1, c, up=0: I.obj(I.mesh([(x0, by(z0) + up, z0), (x1, by(z0) + up, z0), (x1, by(z1) + up, z1), (x0, by(z1) + up, z1)], [(0, 1, 2, 3)]), c, rough=.45)      # the belt, tilted a little towards the window, or nobody would see it
+        box(X - .10, .113, -.512, .63, .014, .014, METAL, .003, metal=1, rough=.3); quad(X - .41, X + .21, -.52, -.80, "#222427"); [quad(X - .39 + i * .075, X - .386 + i * .075, -.52, -.80, "#50545A", .001) for i in range(8)]; box(X - .10, .113, -.81, .63, .11, .012, METAL, .003, metal=1, rough=.3)
+        [groceries(X - .33 + i * .16, by(-.63), -.63, g) for i, g in enumerate(goods)]; box(X + .12, by(-.60), -.60, .024, .030, .14, "#D8412F", .004)      # the bar between two customers
         box(X + .29, .113, -.70, .17, .05, .20, "#3A3F42", .008); box(X + .30, .163, -.72, .02, .12, .02, "#3A3F42", .003); box(X + .30, .25, -.72, .19, .14, .024, "#2B2F33", .008, ry=-.3); box(X + .302, .265, -.704, .165, .11, .004, "#A9D3D0", 0, ry=-.3, glow=.9)      # the till
         box(X + .40, -.02, -.80, .020, .78, .020, METAL, .004, metal=1, rough=.3); box(X + .40, .66, -.80, .17, .17, .06, "#F3E2A8", .012, glow=1.5); words(num, X + .40, .695, -.765, .15, "#2C6462")
     strip(-.70, -.16, 1.22, -.50); strip(.16, .70, 1.22, -.50)
