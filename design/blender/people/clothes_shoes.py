@@ -307,7 +307,7 @@ def shoe(*names):
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q:
-                    full, tall, n_, shaft = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q > 1 and any(a[2] == "legL" and a[0] != "skin" for a in m.a)
+                    full, tall, n_, shaft = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q == 2 and x.v or q == 3 and n in ("hiking", "hightops")      # shaft: wide shafts under narrow trousers get a ring of points at the hem (the slim ones do without, they need their few triangles for sole and heel)
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
