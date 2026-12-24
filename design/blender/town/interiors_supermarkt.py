@@ -29,14 +29,13 @@ def packs(x0, x1, y, z, h, kinds, seed=1):
             x += w
         x += .008
 def shop_regal():
-    card(-.21, .62, -.72, -1.0, -.42); card(-.45, -.21, -.63, -1.03, -.41)
     room(SW, H, CREAM, FLOOR, deep=1.65, low=-.42, high=.34, power=20, sill=False); W_ = 2.1
-    shelf(W_, [-.12, .16, .44, .72], -1.48, .26, "#D9D2C2", h=1.02); box(0, 1.02, -1.46, W_ + .05, .10, .28, TEAL, .006)
+    shelf(W_, [-.12, .16, .44, .72], -1.48, .26, "#D9D2C2", h=1.02); box(0, 1.02, -1.46, W_ + .05, .10, .28, TEAL, .006); box(0, -.42, -1.46, W_, .27, .24, "#B9AC94", .006)
     for i, (y, k) in enumerate(((-.12, ("bag", "box", "bag")), (.16, ("tin", "box", "tin", "bottle")), (.44, ("box", "bag", "tin")), (.72, ("bottle", "box", "bottle", "tin")))): packs(-1.0, 1.0, y, -1.42, .23, k, i + 2); [box(-.92 + j * .23, y - .024, -1.345, .055, .026, .004, ("#F7F0DC", "#F2C24E")[(j + i) % 4 == 1], 0) for j in range(9)]
     hung("Nudeln und Reis", .22, .82, -.95, .86)
-    box(-.72, -.42, -.80, .60, .20, .34, TEAL, .01)      # the end of a shelf: tins piled up, this week's offer
+    box(-.66, -.42, -1.19, .66, .20, .24, TEAL, .01)      # the end of a shelf: tins piled up, this week's offer
     for r in range(5):
-        for j in range(5 - r): x = -.72 + (j - (4 - r) / 2) * .115; turn(x, -.22 + r * .150, -.78, [(.052, 0), (.052, .146)], "#B5432F", 18, rough=.35); turn(x, -.22 + r * .150 + .045, -.78, [(.0526, 0), (.0526, .062)], "#F2DFB0", 18); turn(x, -.22 + r * .150 + .143, -.78, [(.053, 0), (.053, .007), (0, .007)], METAL, 18, metal=1, rough=.3)
+        for j in range(5 - r): x = -.66 + (j - (4 - r) / 2) * .122; turn(x, -.22 + r * .150, -1.19, [(.056, 0), (.056, .146)], "#B5432F", 18, rough=.35); turn(x, -.22 + r * .150 + .045, -1.19, [(.0566, 0), (.0566, .062)], "#F2DFB0", 18); turn(x, -.22 + r * .150 + .143, -1.19, [(.057, 0), (.057, .007), (0, .007)], METAL, 18, metal=1, rough=.3)
     strip(-.62, -.02, 1.22, -.62); strip(.18, .78, 1.22, -.62)
 def groceries(x, y, z, k):
     if k == "milk": box(x, y, z, .062, .13, .062, "#F4F6F4", .004); box(x, y, z + .001, .064, .060, .064, "#5C93B8", .003); box(x, y + .13, z, .060, .03, .010, "#F4F6F4", .003)
@@ -45,16 +44,17 @@ def groceries(x, y, z, k):
     elif k == "box": box(x, y, z, .10, .15, .05, "#D9A441", .004); box(x, y + .06, z + .027, .07, .05, .002, "#B5432F", 0)
     elif k == "bottle": turn(x, y, z, [(.026, 0), (.028, .01), (.028, .10), (.011, .14), (.011, .17)], "#3F6E4E", 14, rough=.15)
 def shop_kasse():
-    card(.11, .62, -.62, -.95, .95); card(-.45, .11, -.49, -.90, .90)
+    card(.112, .40, -.56, -.95, .95); card(-.45, .112, -.49, -.95, .95)      # what lies behind the upper edge of a card must be plain: the loader draws it out where it was hidden
     room(SW, H, CREAM, FLOOR, deep=1.75, low=-.42, high=.34, power=21, sill=False)
-    shelf(2.1, [.02, .30, .58, .86], -1.62, .20, "#D9D2C2", h=1.08); [packs(-1.0, 1.0, y, -1.58, .22, k, i + 5) for i, (y, k) in enumerate(((.02, ("box", "tin")), (.30, ("bag", "box")), (.58, ("tin", "bottle", "box")), (.86, ("box", "bag"))))]
+    shelf(2.1, [.46, .72], -1.62, .20, "#D9D2C2", h=.98); box(0, .98, -1.60, 2.15, .06, .24, TEAL, .006); [packs(-1.0, 1.0, y, -1.58, .22, k, i + 5) for i, (y, k) in enumerate(((.46, ("tin", "bottle", "box")), (.72, ("bag", "box"))))]
+    box(0, -.42, -1.60, 2.1, .85, .24, "#B7A888", .006); box(0, -.42, -.50, .10, .53, .03, "#C9BBA0", .006)
     for s, num, goods in ((-1, "1", ("milk", "bread", "apples")), (1, "2", ("box", "bottle", "bread"))):
         X = s * .46; box(X, -.42, -.66, .84, .50, .34, TEAL, .015); box(X, -.36, -.485, .78, .06, .01, "#D9C9A0", .003); box(X, .08, -.66, .87, .035, .38, "#C9BBA0", .008, rough=.35)      # the body and its top
         by = lambda z: .122 + (-.52 - z) * .34; quad = lambda x0, x1, z0, z1, c, up=0: I.obj(I.mesh([(x0, by(z0) + up, z0), (x1, by(z0) + up, z0), (x1, by(z1) + up, z1), (x0, by(z1) + up, z1)], [(0, 1, 2, 3)]), c, rough=.45)      # the belt, tilted a little towards the window, or nobody would see it
         box(X - .10, .113, -.512, .63, .014, .014, METAL, .003, metal=1, rough=.3); quad(X - .41, X + .21, -.52, -.80, "#222427"); [quad(X - .39 + i * .075, X - .386 + i * .075, -.52, -.80, "#50545A", .001) for i in range(8)]; box(X - .10, .113, -.81, .63, .11, .012, METAL, .003, metal=1, rough=.3)
         [groceries(X - .33 + i * .16, by(-.63), -.63, g) for i, g in enumerate(goods)]; box(X + .12, by(-.60), -.60, .024, .030, .14, "#D8412F", .004)      # the bar between two customers
         box(X + .29, .113, -.70, .17, .05, .20, "#3A3F42", .008); box(X + .30, .163, -.72, .02, .12, .02, "#3A3F42", .003); box(X + .30, .25, -.72, .19, .14, .024, "#2B2F33", .008, ry=-.3); box(X + .302, .265, -.704, .165, .11, .004, "#A9D3D0", 0, ry=-.3, glow=.9)      # the till
-        box(X + .40, -.02, -.80, .020, .78, .020, METAL, .004, metal=1, rough=.3); box(X + .40, .66, -.80, .17, .17, .06, "#F3E2A8", .012, glow=1.5); words(num, X + .40, .695, -.765, .15, "#2C6462")
+        hung("Kasse " + num, X, 1.10, -1.30, .50, size=.090)
     strip(-.70, -.16, 1.22, -.50); strip(.16, .70, 1.22, -.50)
 def shop_obst():
     card(.10, .34, -.52); card(-.12, .10, -.26)
@@ -73,9 +73,9 @@ def shop_obst():
     for i in range(7): a = (i - 3) * .28; turn(.0 + math.sin(a) * .05, .40, -1.18 + .02 * (i % 2), [(.004, 0), (.014, .03), (.016, .09), (.006, .15)], "#E0C23A", 10, rough=.5)      # bananas on their hook
     pendant(-.48, .80, -.55, .12, "#2C6462"); pendant(.48, .80, -.55, .12, "#2C6462")
 def shop_theke():
-    card(.24, .43, -.44)
+    card(.10, .245, -.36)
     room(SW, H, CREAM, FLOOR, deep=1.35, low=-.40, high=.32, power=24, sill=False, back="#D9D8CC")
-    for i in range(15): [box(-1.05 + i * .15, y, -1.335, .143, .143, .012, ("#E9E4D6", "#DDE0D8", "#E4DFCF")[(i + j) % 3], .003, rough=.2) for j, y in enumerate((-.02, .13, .28, .43))]
+    for i in range(15): [box(-1.05 + i * .15, y, -1.335, .143, .143, .012, ("#E9E4D6", "#DDE0D8", "#E4DFCF")[(i + j) % 3], .003, rough=.2) for j, y in enumerate((.28, .43))]; box(0, -.40, -1.20, 2.1, .66, .26, "#B9B4A6", .006, rough=.35)
     box(0, .60, -1.24, 1.9, .025, .20, WOOD); [ball(-.80 + i * .27, .70, -1.22, .105, .075, .09, ("#D9A545", "#C98A3A", "#E0BE62", "#B5432F")[i % 4], 0, 0, rough=.5) for i in range(7)]      # whole cheeses on the board
     box(0, .985, -1.10, 1.9, .018, .018, METAL, .003, metal=1, rough=.3)
     for i in range(9): x = -.82 + i * .205; [turn(x, .985 - L, -1.10, [(.006, 0), (r_, .02), (r_ * 1.05, L * .5), (r_, L - .03), (.006, L)], c, 14, rough=.45) for r_, L, c in (((.034, .26, "#7A2E26"), (.042, .20, "#A8604A"), (.028, .30, "#8A3A2A"))[i % 3],)]
@@ -86,7 +86,7 @@ def shop_theke():
         if i % 3 == 2: [turn(x - .06 + j * .06, .142, -.40, [(.027, 0), (.027, .05), (0, .05)], ("#B5604A", "#A84E3E")[j % 2], 14, rough=.4) for j in range(3)]; ball(x, .185, -.52, .10, .040, .040, "#8A3A2A", .1, rough=.45)
         else: turn(x, .142, -.48, [(.090, 0), (.095, .02), (.095, .085), (.088, .095), (0, .095)], C[i % 6], 26, rough=.55); box(x + .02, .142, -.36, .13, .055, .06, C[(i + 2) % 6], .004, ry=.3)
         box(x, .150, -.31, .085, .050, .004, "#F7F0DC", 0, rz=0); box(x, .162, -.307, .060, .012, .002, "#2C6462", 0)
-    box(.86, .13, -.56, .17, .10, .17, "#E9E4D6", .012); box(.86, .23, -.56, .19, .012, .19, METAL, .003, metal=1, rough=.25); box(.86, .25, -.63, .16, .11, .02, "#2B2F33", .006); box(.86, .27, -.617, .12, .06, .003, "#A9D3D0", 0, glow=.9)      # the scales
+    x = .78; box(x, .26, -1.16, .22, .10, .17, "#E9E4D6", .012); box(x, .36, -1.16, .24, .012, .19, METAL, .003, metal=1, rough=.25); box(x, .375, -1.21, .20, .14, .02, "#2B2F33", .006); box(x, .40, -1.197, .15, .08, .003, "#A9D3D0", 0, glow=.9)      # the scales, on the worktop behind the counter
     hung("Käsetheke", 0, .80, -.72, .72, TEAL, .10); strip(-.80, -.42, 1.20, -.55); strip(.42, .80, 1.20, -.55)
 for n in PLACE: setattr(I, n.replace(":", "_"), globals()[n.replace(":", "_")])
 def main():

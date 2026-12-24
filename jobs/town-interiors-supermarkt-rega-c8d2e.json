@@ -1,0 +1,9 @@
+{
+ "id": "1798114489",
+ "script": "design/blender/town/interiors_supermarkt.py",
+ "args": [
+  "regal",
+  "kasse",
+  "theke"
+ ]
+}
