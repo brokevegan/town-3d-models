@@ -62,7 +62,7 @@ def cyclestand(k, x, z, n=3, gap=.115, ry=0):
 def streetlamp(k, x, z, ry=0, h=1.16):
     """A plain modern lamp: a slim post, a bent arm, a wide enamel shade."""
     with k.at(x, 0, z, ry=ry):
-        if k.far: k.box(.028, h, .028, GRAPH, 0, .012, 0, b=0, vert=True, keep=True, hide="-y"); return
+        if k.far: k.box(.028, h, .028, GRAPH, 0, .012, 0, b=0, vert=True, keep=True, hide="-y"); k.box(.13, .030, .20, TEAL, 0, h, .09, b=0, keep=True, hide="+z"); return
         k.lathe([(.030, .012), (.030, .10), (.016, .115), (.013, h)], GRAPH, 10, surf="metal", cap=False, keep=True); k.tube([(0, h - .01, 0), (0, h + .05, .012), (0, h + .075, .060), (0, h + .070, .130)], .0085, GRAPH, 6, "metal", keep=True)
         with glazed(k, "satin"): k.lathe([(.074, -.002), (.066, .024), (.030, .044), (.014, .060), (0, .064)], TEAL, 14, 0, h + .008, .130, cap=False, keep=True); k.lathe([(.016, .040), (.050, .022), (.071, .000)], "#F1EBDD", 14, 0, h + .008, .130, cap=False)
         with k.having(finish="glass", solid=False): k.disc(.046, "#FFF1C4", 0, h + .018, .130, 10, up=-1, pic="lamp")
@@ -87,7 +87,7 @@ def groceries(k, x, y, z, s=1.0, ry=0):
             for t in (.34, .50, .66, .82): p = lerp(b0, b1, t); k.ball(.016, "#E6C48C", p[0] - .004, p[1], p[2] + .025, sx=1.25, sy=.42, sz=.62, seg=7, surf="plaster")
         for dx, dz, lean, L, g in ((-.062, -.026, -.10, .235, "#E8E6CE"), (-.030, -.040, -.02, .262, "#E8E6CE")):      # leeks
             a = (dx, h * .7, dz); m = (dx + lean * .45, h + L * .42, dz - .004); e = (dx + lean, h + L, dz - .012); k.tube([a, m], [.0165, .0150], g, 8, "plaster", keep=True); k.tube([m, lerp(m, e, .5), e], [.0150, .0175, .0130], "#7E9E52", 7, "plaster", keep=True)
-            if not k.far: [k.spray(lerp(m, e, .55), (math.sin(q * 2.1) * .55 + lean, 1, math.cos(q * 2.1) * .55), .135, "leafy", q * 1.1, .5, .62, (m[0], m[1] - .06, m[2]), (.7, 1), "#A9C27E", wind=(.1, .4), segs=1) for q in range(4 if k.near else 2)]
+            [k.spray(lerp(m, e, .55), (math.sin(q * 2.1) * .55 + lean, 1, math.cos(q * 2.1) * .55), .135 if not k.far else .19, "leafy", q * 1.1, .5, .62, (m[0], m[1] - .06, m[2]), (.7, 1), "#A9C27E", wind=(.1, .4), segs=1) for q in range((4, 2, 1)[k.lod])]
         for i, (cx, cz, a) in enumerate(((-.070, .036, -.35), (-.028, .044, -.10), (.012, .042, .18))):      # carrots with their green
             if k.far: break
             e = (cx + math.sin(a) * .05, h + .052, cz + .010); k.tube([(cx, h * .7, cz), (cx + math.sin(a) * .03, h + .024, cz + .006), e], [.012, .0190, .0150], ("#D9752E", "#CC6A26", "#E08038")[i], 8, "plaster", keep=True); [k.spray(e, (math.sin(a) + .5 * math.sin(q * 2.4), 1, .5 * math.cos(q * 2.4)), .085, "potato", q, .3, .8, e, (.7, 1), wind=(.1, .5), segs=1) for q in range(3 if k.near else 1)]

@@ -51,7 +51,7 @@ def main():
             night = v.startswith("night-")
             if night != was: scene(n, int(lv), night, int(lod)); was = night
             P.append(shoot(v.replace("night-", "")))
-        cols = 2 if len(P) > 1 else 1; P += [P[0] * 0] * (-len(P) % cols); save(os.path.join(LOOK, f"{n}-{lv}{('', '-mid', '-far')[int(lod)]}.jpg"), np.concatenate([np.concatenate(P[i:i + cols], 1) for i in range(0, len(P), cols)]), quality=88)
+        cols = 2 if len(P) > 1 else 1; P += [P[0] * 0] * (-len(P) % cols); save(os.path.join(LOOK, f"{n}-{lv}{('', 'm', 'f')[int(lod)]}.jpg"), np.concatenate([np.concatenate(P[i:i + cols], 1) for i in range(0, len(P), cols)]), quality=88)
     if os.path.exists(os.path.join(LOOK, "one.png")): os.remove(os.path.join(LOOK, "one.png"))
 if __name__ == "__main__":
     try: main()
