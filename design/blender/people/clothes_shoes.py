@@ -229,7 +229,7 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
 def calf(B, q, m):
     """From very far the shaft of a tall shoe is thinner than the calf (the trousers have so few corners there). The body's own shin, whose long triangles
     would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to the knee, inside every trouser leg."""
-    n = 5 if q > 2 else 8; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [PARTS["bottom:" + n](B, q)[0].bvh() for n in ("leggings", "overalls", "wide")]; x = Mesh(); R = []
+    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [PARTS["bottom:" + n](B, q)[0].bvh() for n in ("leggings", "overalls", "wide")]; x = Mesh(); R = []
     for k, (y, in_) in enumerate(((rim_ - .06, .020), (1.50, .020), (1.97, .060))):
         y_ = y
         for _ in range(4): y_ += y - B.leg(y_, 0, n)[0][1]      # (leg() counts the height a little differently)
@@ -291,7 +291,7 @@ def shoe(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); free = "shinB" in meta.get("hide", ()); b = BUDGET["shoes"][q] // 2 - count(x) - (32 if q == 2 else 20) * free
+                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); free = "shinB" in meta.get("hide", ()); b = BUDGET["shoes"][q] // 2 - count(x) - (24 if q == 2 else 20) * free
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
                 m = orient(m); ref = m.copy().add(x)
                 if q > 1:      # from afar the skin stays well inside the shoe
@@ -302,10 +302,10 @@ def shoe(*names):
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
-                        if q == 2 and max(p[1] for p in m.v) > .5: belt(m, .405)
+                        if q == 2 and x.v: belt(m, .405)
                         if count(m) <= b: break
                         n_ -= count(m) - b
-                if q == 2:      # (chinos and joggers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
+                if q == 2 and x.v:      # (chinos and joggers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
                     m.a = [(a[0], a[1], "legL", *a[3:]) if a[2] == "shoe" and a[0] != "skin" and np.mean([m.v[i][1] for i in f]) > .405 else a for f, a in zip(m.f, m.a)]
                 if q > 1:
                     m.add(x)
