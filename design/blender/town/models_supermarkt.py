@@ -48,9 +48,10 @@ BANK = 1.35      # so high is a real one of this kind: 1.40 m beside a person of
 def bottlebank(k, x, z, ry=0, c="#3F6E54", s=1.0):
     """A round container for old glass with openings in its dome; the board says what belongs in it."""
     with k.at(x, 0, z, ry=ry, s=s):
-        k.block(-.125, .125, -.125, .125); k.lathe([(.108, .012), (.122, .030), (.128, .200), (.124, .262), (.104, .322), (.064, .362), (.026, .376), (0, .378)], c, 20, surf="plaster", cap=False, keep=True)
+        k.block(-.125, .125, -.125, .125); body = ([(.108, .012), (.122, .030), (.128, .200), (.124, .262), (.104, .322), (.064, .362), (.026, .376), (0, .378)], [(.112, .012), (.128, .100), (.125, .256), (.100, .326), (.056, .366), (0, .378)], [(.122, .012), (.127, .236), (.080, .350), (0, .378)])[k.lod]
+        k.lathe(body, c, 20, surf="plaster", cap=False, keep=True)
         if k.far: return
-        k.lathe([(.129, .196), (.134, .204), (.129, .214)], mixhex(c, "#1E2A26", .35), 20, surf="painted", cap=False); k.tube([(0, .372, -.018), (0, .402, -.014), (0, .402, .014), (0, .372, .018)], .0052, ZINC, 4)
+        k.lathe([(.129, .196), (.134, .204), (.129, .214)] if k.near else [(.1335, .196), (.1335, .214)], mixhex(c, "#1E2A26", .35), 20, surf="painted", cap=False); k.tube([(0, .372, -.018), (0, .402, -.014), (0, .402, .014), (0, .372, .018)], .0052, ZINC, 4)
         for a in (-.62, .62, PI - .62, PI + .62):      # the holes: a rubber ring and a dark disc
             with k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
         with k.at(0, .118, .1262): k.pic(0, -.044, .132, .088, "altglas", .004); k.box(.140, .096, .006, "#D8CDB4", 0, -.048, -.003, b=0, surf="painted")
@@ -94,9 +95,10 @@ def groceries(k, x, y, z, s=1.0, ry=0):
             e = (cx + math.sin(a) * .05, h + .052, cz + .010); k.tube([(cx, h * .7, cz), (cx + math.sin(a) * .03, h + .024, cz + .006), e], [.012, .0190, .0150], ("#D9752E", "#CC6A26", "#E08038")[i], 8, "plaster", keep=True); [k.spray(e, (math.sin(a) + .5 * math.sin(q * 2.4), 1, .5 * math.cos(q * 2.4)), .085, "potato", q, .3, .8, e, (.7, 1), wind=(.1, .5), segs=1) for q in range(3 if k.near else 1)]
         if not k.far:      # milk and an apple
             with glazed(k, "satin"): k.box(.058, .120, .050, "#F1F0E8", .066, h * .7, .030, b=.004, ry=.12, keep=True); k.near and k.box(.0592, .036, .0512, "#4E82A6", .066, h + .004, .030, b=0, ry=.12); fruit(k, .012, h * .96, .010, .034, "#B23B2C", n=9); k.poly([(.038, h * .7 + .120, .026), (.094, h * .7 + .120, .026), (.092, h * .7 + .152, .030), (.040, h * .7 + .152, .030)], [(0, 0)] * 4, "#F1F0E8", "painted", two=True)
-def fanblade(k, a, r=.055, w=.0085):
-    """Two opposite blades of a fan as one flat strip (for the middle shape; near they are tubes)."""
-    s, c = math.sin(a), math.cos(a); k.poly([(s * r * u + c * w * v, .003, c * r * u - s * w * v) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 0), (.2, 0), (.2, .03), (0, .03)], "#8E989C", "metal", (0, 1, 0))
+def fanplate(k, r=.062, n=12):
+    """A fan in the middle shape: one round plate of wedges, every third one a light blade (near they are tubes)."""
+    P = [(math.sin(2 * PI * j / n + .4) * r, 0, math.cos(2 * PI * j / n + .4) * r) for j in range(n + 1)]
+    for j in range(n): k.poly([(0, 0, 0), P[j], P[j + 1]], [(0, 0), (.02, 0), (.02, .02)], "#2E3436" if j % 3 else "#8E989C", "metal", (0, 1, 0))
 def solar(k, x, w=.205, d=.335, n=2, rows=1):
     """A panel of dark glass with fine silver lines, lying on the roof (in the frame of the slope: y is its normal, z down the slope)."""
     for i in range(n):
@@ -194,7 +196,7 @@ def supermarkt(k):
         k.box(.32, .20, .085, "#D5D3C8", .56, .28, .048, b=.006, surf="painted", hide="-z", keep=True)
         if not k.far:
             for q in (-1, 1):
-                with k.at(.56 + q * .076, .38, .0915, rx=PI / 2): k.disc(.062, "#2E3436", 0, 0, 0, 16 if k.near else 12, surf="metal", exact=True); [fanblade(k, a) for a in (.4, .4 + PI / 2) if not k.near]; k.near and [k.tube([(0, .003, 0), (math.sin(i * PI / 2 + .4) * .055, .003, math.cos(i * PI / 2 + .4) * .055)], .0085, "#8E989C", 3, "metal") for i in range(4)]; k.near and k.tube([(math.sin(i * PI / 6) * .063, .002, math.cos(i * PI / 6) * .063) for i in range(13)], .004, "#B9BDB8", 4)
+                with k.at(.56 + q * .076, .38, .0915, rx=PI / 2): k.disc(.062, "#2E3436", 0, 0, 0, 16, surf="metal") if k.near else fanplate(k); k.near and [k.tube([(0, .003, 0), (math.sin(i * PI / 2 + .4) * .055, .003, math.cos(i * PI / 2 + .4) * .055)], .0085, "#8E989C", 3, "metal") for i in range(4)]; k.near and k.tube([(math.sin(i * PI / 6) * .063, .002, math.cos(i * PI / 6) * .063) for i in range(13)], .004, "#B9BDB8", 4)
             dustbin(k, .92, .085, 1.05); dustbin(k, 1.07, .080, .95); climber(k, 1.02, 0, .30, .98, 9, "ivy", size=.25)
         k.bar((-.56, .862, .085), (.12, .862, .085), .20, .014, "#7D8A8C", "metal", norm((0, 1, .22)), .003, 0, 9, keep=True, caps="flat"); [k.bar((-.22 + s * .31, .700, .010), (-.22 + s * .31, .838, .150), .022, .022, HONEYD, "timber", (0, 1, 0), 0, 0, caps=False) for s in (-1, 1) if not k.far]      # a small roof over the gate
         for i in range((4, 2, 0)[k.lod]):      # empty pallets
