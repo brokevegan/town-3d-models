@@ -10,7 +10,7 @@ from models_shops import PI, side, plain, plainback, calm, glazed, smooth, sheet
 # ---------- where the pictures lie (pixels of town-b2.webp; x + 1024 sends them to that sheet) ----------
 CARDS = ("aepfel", "orangen", "tomaten", "karotten", "salat", "kartoffeln")
 SHEET2 = {"sign:supermarkt": (308, 152, 608, 104), "sign:wagen": (0, 232, 304, 76), "sign:getraenke": (0, 312, 304, 76), "poster:angebot": (308, 264, 128, 176), "poster:obst": (440, 264, 128, 176), "poster:milch": (572, 264, 128, 176), "poster:kaese": (704, 264, 128, 176), "poster:zeiten": (836, 264, 128, 176),
-          "board:angebot": (920, 4, 96, 128), "altglas": (924, 140, 96, 64), "banner:region": (308, 446, 256, 60), "banner:backen": (568, 446, 256, 60), "eingang": (828, 446, 152, 40), **{f"card:{n}": ((i % 3) * 92, 392 + (i // 3) * 44, 88, 40) for i, n in enumerate(CARDS)}}
+          "board:angebot": (920, 4, 96, 128), "altglas": (924, 140, 96, 64), "banner:region": (308, 446, 256, 60), "banner:backen": (568, 446, 256, 60), "eingang": (828, 446, 152, 40), "trolley": (345, 162, 80, 80), **{f"card:{n}": ((i % 3) * 92, 392 + (i // 3) * 44, 88, 40) for i, n in enumerate(CARDS)}}
 ROOMS = {"room:regal": (0, 512), "room:kasse": (512, 512), "room:obst": (0, 768), "room:theke": (512, 768)}      # cells of 512 x 256; the opening is the middle 80 %
 for n, (x, y, w, h) in SHEET2.items(): layout.B[n] = (x + 1024, y, w, h)
 for n, (x, y) in ROOMS.items(): layout.B[n] = (x + 1024 + 50, y + 24.4, 412, 207.2)
@@ -65,7 +65,7 @@ def streetlamp(k, x, z, ry=0, h=1.16):
         if k.far: k.box(.028, h, .028, GRAPH, 0, .012, 0, b=0, vert=True, keep=True, hide="-y"); return
         k.lathe([(.030, .012), (.030, .10), (.016, .115), (.013, h)], GRAPH, 10, surf="metal", cap=False, keep=True); k.tube([(0, h - .01, 0), (0, h + .05, .012), (0, h + .075, .060), (0, h + .070, .130)], .0085, GRAPH, 6, "metal", keep=True)
         with glazed(k, "satin"): k.lathe([(.074, -.002), (.066, .024), (.030, .044), (.014, .060), (0, .064)], TEAL, 14, 0, h + .008, .130, cap=False, keep=True); k.lathe([(.016, .040), (.050, .022), (.071, .000)], "#F1EBDD", 14, 0, h + .008, .130, cap=False)
-        with k.having(finish="glass", solid=False): k.disc(.046, "#FFF1C4", 0, h + .018, .130, 10, up=-1, pic="lamp"); k.near and k.ball(.020, "#FFF1C4", 0, h + .012, .130, seg=7, surf="art") if False else None
+        with k.having(finish="glass", solid=False): k.disc(.046, "#FFF1C4", 0, h + .018, .130, 10, up=-1, pic="lamp")
         k.anchor("light", 0, h - .02, .130)
 def groceries(k, x, y, z, s=1.0, ry=0):
     """The paper bag on the roof, so that the shop is known from afar: baguette, leek, carrots, an apple, a bottle of milk."""
@@ -104,31 +104,23 @@ def solar(k, x, w=.205, d=.335, n=2, rows=1):
             if k.near:
                 L = [(q / 4 * w - w / 2, None) for q in (1, 2, 3)] + [(None, q / 6 * d - d / 2) for q in range(1, 6)]
                 for a, b in L: r = .0011; f = [(cx + a - r, cz + d / 2), (cx + a + r, cz + d / 2), (cx + a + r, cz - d / 2), (cx + a - r, cz - d / 2)] if a is not None else [(cx - w / 2, cz + b + r), (cx + w / 2, cz + b + r), (cx + w / 2, cz + b - r), (cx - w / 2, cz + b - r)]; k.poly([(p, .0312, q) for p, q in f], [(0, 0)] * 4, "#8FA3B4", "metal", (0, 1, 0), ao=1)
-def bench2(k, x, z, w=.44, ry=0):
-    """A bench of three planks on two steel feet."""
-    with k.at(x, 0, z, ry=ry):
-        k.block(-w / 2, w / 2, -.07, .07); [k.anchor("seat", s * w * .24, .182, .0) for s in (-1, 1)]
-        if k.far: k.box(w, .02, .12, HONEYD, 0, .16, 0, b=0, surf="planks", keep=True); return
-        [k.box(w, .017, .040, HONEY, 0, .163, q * .045, surf="timber", b=.004, wob=0) for q in (-1, 0, 1)]; [k.tube([(s * w * .36, .012, -.055), (s * w * .36, .158, -.055), (s * w * .36, .158, .055), (s * w * .36, .012, .055)], .0085, GRAPH, 4, "metal", keep=True) for s in (-1, 1)]
 
 # ---------- the house ----------
 @asset("supermarkt", 3, 2, "shops", seed=29, colors=dict(roof="#74493D"))
 def supermarkt(k):
     """A low hall with a tiled roof that reaches far out over the pavement on wooden posts, and a glazed porch with a gable of honey-coloured
-    beams: the timber-framed house of today. Level 2: a striped blind, more fruit, flowers, a bench, lamps. Level 3: solar panels, a glazed
+    beams: the timber-framed house of today. Level 2: a striped blind, more fruit, flowers, garlands of lamps. Level 3: solar panels, a glazed
     drinks store at the side, pennants."""
     calm(k); k.wob = min(k.wob, .0050)
     X, Z, bw, bd, f = .18, -.32, 2.36, 1.08, .22; xl, xr, zb = X - bw / 2, X + bw / 2, Z - bd / 2      # the hall
     zr, hw, Y, rise, fe = -.20, .66, 1.02, .44, .46; s_ = rise / hw; roofy = lambda z: Y + rise * (1 - abs(z - zr) / hw); over, ends = .12, .10; TF = roofy(f)      # ridge, posts in front at fe
-    px, pw, pf, PY, prise = .16, .98, .50, 1.06, .40      # the porch: middle, width, front, top of its walls
+    px, pw, pf, PY, prise = .16, .98, .64, 1.06, .40      # the porch: middle, width, front, top of its walls
     k.patch(k.rectpts(-1.47, 1.47, -.97, .97), "paving"); k.plinth(bw, bd, .11, x=X, z=Z, surf="ashlar", out=.014); k.block(px - pw / 2, px + pw / 2, f, pf)
     beam = lambda p, q, w=.05, h=.05, c=HONEY, up=(0, 1, 0), keep=True, caps="flat", **o: k.bar(p, q, w, h, c, "timber", up, .005 if k.near else 0, .0012, caps=caps, keep=keep, **o)
     frame = dict(frame=TEALD, t=.026, front=.030, board="#8A6A48")
     # ----- the street front, left and right of the porch -----
     with side(k, "f", X, Z, bw, bd):
         pl, pr = px - pw / 2 - X, px + pw / 2 - X; a0, a1 = -bw / 2, bw / 2; lx, lw = (a0 + pl) / 2 + .015, .50; rx, rw = (pr + a1) / 2 - .02, .55
-        def fruitshelf(k):
-            with lit(k): [fullcrate(k, -.150 + .150 * i, 0, -.060, n_, .135, .085, .055) if k.near else k.crate(-.150 + .150 * i, 0, -.060, n_, .135, .085, .055) for i, n_ in enumerate(("tomate", "apfel", "orange"))] if False else None
         for m0, m1, xw, ww, room, crop in ((a0, pl + .03, lx, lw, "room:obst", (.10, .02, .90, 1)), (pr - .03, a1, rx, rw, "room:kasse", (.04, 0, .96, 1))):
             k.wall(m0, m1, .10, TF, WALL, [shopwin(k, xw, .34, ww, .56, room, crop, .11, (2, 1), **dict(frame, board=None))], ground=False, corners=(.014 if m0 == a0 else 0, .014 if m1 == a1 else 0))
             if not k.far: k.box(ww + .06, .022, .060, HONEY, xw, .318, .022, b=.005, surf="timber", hide="-z", keep=True); k.plaque(xw, .225, ww + .02, .150, .014, TEAL, b=.004, wob=0); [k.plaque(xw + q * (ww + .02) / 4, .225, .010, .150, .018, TEALD, b=0) for q in (-1, 0, 1)]
@@ -160,15 +152,17 @@ def supermarkt(k):
                 for yy, hh in ((.044, .028), (.030 + h_ - .010, .018)): k.plaque((x0 + x1) / 2, yy, dw - .036, hh, .014, TEALD, z=-.018, b=.002, wob=0, keep=True)
                 k.plaque(s * .016, .40, .009, .16, .012, ZINC, z=-.005, b=.003, slim=True)
                 with lit(k): k.pic(s * dw * .52, .470, .118, .118 * 40 / 152, "eingang", -.006) if k.near else None
-        # the gable: a timber frame filled with glass
-        top = PY + prise; hx = W - .045; g = lambda x: PY + .02 + (prise - .075) * (1 - abs(x) / (W - .02)); T = [(-hx, PY + .016), (hx, PY + .016), (0, g(0))]; c = k.cell("room:regal", .06, .30, .94, 1)
-        with k.having(finish="glass"): k.poly([(x, y, -.034) for x, y in T], [(c[0][0] + (c[1][0] - c[0][0]) * (x / hx * .5 + .5), c[0][1] + (c[3][1] - c[0][1]) * (y - PY) / prise) for x, y in T], "#FFFFFF", "art", (0, 0, 1), ao=1)
+        # the gable: a timber frame filled with plaster, a round sign with the trolley on it
+        top = PY + prise; hx = W - .045; g = lambda x: PY + .02 + (prise - .075) * (1 - abs(x) / (W - .02)); T = [(-hx, PY + .016), (hx, PY + .016), (0, g(0))]
+        k.poly([(x, y, -.030) for x, y in T], [(x / .8, y / .8) for x, y in T], WALL, "plaster", (0, 0, 1))
         rake = lambda s: ((s * (W + .035), PY - .032, -t / 2 + .006), (0, top - .022, -t / 2 + .006)); [beam(*rake(s), t + .006, .052, up=(s * prise, W, 0)) for s in (-1, 1)]; beam((0, PY + .01, -t / 2), (0, top - .05, -t / 2), .040, .036, up=(0, 0, 1))
         if not k.far: [beam((s * .02, PY + .035, -t / 2 - .003), (s * .245, g(.245) - .012, -t / 2 - .003), .030, .030, up=(0, 0, 1)) for s in (-1, 1)]
+        with k.at(0, PY + .148, .004, rx=PI / 2): k.lathe([(.098, -.016), (.100, -.004), (.094, .004), (.088, .001)], CREAM, 20 if k.near else 12, surf="painted", cap=False, keep=True); k.disc(.090, "#3D716B", 0, .001, 0, 20 if k.near else 12, surf="painted")
+        k.pic(0, PY + .148 - .056, .112, .112, "trolley", .0075)
     with k.on("+z", pf, px): gate(k)
     for s, fc in ((-1, "-x"), (1, "+x")):      # its sides: a narrow pane between posts, boards above it
         with k.on(fc, pw / 2 + s * px, (f + pf) / 2 * -s if fc == "+x" else (f + pf) / 2):
-            D = pf - f; k.wall(-D / 2, D / 2, .02, PY + .01, LARCH, [shopwin(k, 0, .10, D - .10, .66, "room:regal", (.38, 0, .60, .96), .050, (1, 1), **dict(frame, board=None, t=.018, front=.012))], surf="planks", ground=False, corners=0, detail=.6)
+            D = pf - f; k.wall(-D / 2, D / 2, .02, PY + .01, LARCH, [shopwin(k, 0, .10, D - .10, .66, "room:regal", (.34, 0, .64, .96), .050, (1, 1), **dict(frame, board=None, t=.018, front=.012))], surf="planks", ground=False, corners=0, detail=.6)
     # ----- the arcade: posts, a beam, rafters -----
     posts = [xl + .035, px - pw / 2 - .20, px + pw / 2 + .20, xr - .035]
     for i, x in enumerate(posts):
@@ -204,12 +198,12 @@ def supermarkt(k):
     with plainback(k): k.gable(bw, 2 * hw, Y, rise, "roof", x=X, z=zr, over=over, ends=ends, barge=HONEYD, rafters=None, sag=.012, pipes=[(bw / 2 - .04, -Y + .02)], gutter=True)
     L_ = pf - zr - .02; k.gable(L_, pw, PY, prise, "roof", x=px, z=(pf + zr) / 2, over=.095, ends=.085, ridge="z", barge=HONEY, rafters=None, sag=.004, gutter=False)
     if k.near:      # lead where the two roofs meet
-        for s in (-1, 1): e = (PY - Y) ; xe = lambda y: px + s * (pw / 2) * (1 - (y - PY) / prise); ys = (Y - .01, Y + rise); k.bar((xe(ys[0]) , ys[0] + .036, zr + hw * (1 - (ys[0] - Y) / rise)), (xe(ys[1]), ys[1] + .030, zr), .050, .006, LEAD, "metal", (0, 1, .4), 0, 0, 9, caps=False)
+        for s in (-1, 1): e = (PY - Y) ; xe = lambda y: px + s * (pw / 2) * (1 - (y - PY) / prise); ys = (Y - .01, Y + rise); k.bar((xe(ys[0]), ys[0] + .046, zr + hw * (1 - (ys[0] - Y) / rise)), (xe(ys[1]), ys[1] + .040, zr), .056, .008, LEAD, "metal", (0, 1, .4), 0, 0, 9, caps=False)
     k.box(.22, .030, .17, HONEYD, px, PY + prise + .012, pf - .06, surf="planks", b=.005, keep=True); groceries(k, px, PY + prise + .040, pf - .06, 1.22, -.10)
     # ----- in front of the shop -----
     def fruitstand(x, z, fills, w=.185):      # a stand with two steps, a price card at every crate
         n = len(fills) // 2; W = n * (w + .010); k.block(x - W / 2, x + W / 2, z - .12, z + .16)
-        if k.far: k.box(W, .20, .26, HONEYD, x, .012, z + .01, b=0, surf="planks", keep=True); [k.heap(q, w, .20, .235) for q in ()]; 
+        if k.far: k.box(W, .20, .26, HONEYD, x, .012, z + .01, b=0, surf="planks", keep=True)
         else: k.box(W + .01, .016, .150, HONEY, x, .245, z - .055, surf="planks", b=.003); k.box(W + .01, .016, .150, HONEY, x, .140, z + .085, surf="planks", b=.003); [k.box(.022, .245, .022, HONEYD, x + s * (W / 2 - .012), .012, z + q, surf="timber", b=.003, wob=0) for s in (-1, 1) for q in (-.115,)]; [k.box(.022, .135, .022, HONEYD, x + s * (W / 2 - .012), .012, z + .145, surf="timber", b=.003, wob=0) for s in (-1, 1)]
         for i, q in enumerate(fills):
             a, b = i % n, i // n; xx = x - W / 2 + (a + .5) * W / n; y, zz = (.262, z - .055) if b == 0 else (.157, z + .085)
@@ -218,7 +212,7 @@ def supermarkt(k):
                 continue
             tray(k, xx, y, zz, q, w, .135, .22, .052); nm = dict(apfel="aepfel", orange="orangen", tomate="tomaten", karotte="karotten", salat="salat", kartoffel="kartoffeln")[q]
             with k.at(xx + .02, y - .004, zz + .079, rx=-.10): k.pic(0, .004, .092, .092 * 40 / 88, "card:" + nm, .004); k.near and k.box(.098, .048, .004, "#5B4030", 0, 0, -.001, b=0, surf="timber")
-    fruitstand(-.72, .60, ("salat", "tomate", "apfel", "kartoffel")); aboard(k, -.30, .84, .30, "board:angebot", HONEYD); k.anchor("work", -.72, 0, .84, PI)
+    fruitstand(-.72, .60, ("salat", "tomate", "apfel", "kartoffel")); aboard(k, -.415, .905, .30, "board:angebot", HONEYD); k.anchor("work", -.72, 0, .84, PI)
     # the trolleys under their own little roof
     tx = -1.255; k.block(tx - .15, tx + .15, .02, .84)
     for x in (-1, 1):
@@ -230,24 +224,22 @@ def supermarkt(k):
     if k.far: k.box(.18, .26, .52, "#9AA4A8", tx, .05, .36, b=0, surf="metal", keep=True)
     for i in range(4): cart(k, tx, .22 + .092 * i, 0)
     # bottles, bicycles, light
-    bottlebank(k, 1.215, .70, -.35); cyclestand(k, .92, .74, 2, .135); bike(k, .90, .74, PI / 2 + .03, "#A5503C", .10, basketful=((("#B23B2C", -.01, .01), ("#98A24A", .02, -.02)))); k.block(.82, 1.02, .52, .95); streetlamp(k, -.46, .885, PI * .92)
-    k.anchor("queue", px + .02, 0, pf + .42, PI); k.anchor("light", px, .80, pf + .06)
+    bottlebank(k, 1.215, .70, -.35); cyclestand(k, .92, .74, 2, .135); bike(k, .90, .74, PI / 2 + .03, "#A5503C", .10, basketful=((("#B23B2C", -.01, .01), ("#98A24A", .02, -.02)))); k.block(.82, 1.02, .52, .95); streetlamp(k, 1.425, .925, PI * 1.12)
+    k.anchor("queue", px + .02, 0, pf + .30, PI); k.anchor("light", px, .80, pf + .06)
     hanglamp(k, px - pw / 2 - .11, Y - .085, fe - .10, .02, TEAL, .042); hanglamp(k, px + pw / 2 + .11, Y - .085, fe - .10, .02, TEAL, .042)
-    k.seam(bw + .03, bd + .03, X, Z, gap=.24, skip=[(-1.1, 1.45, .15, .4)]); k.tufts([(-1.45, .94), (1.44, .94), (1.45, .30), (-1.44, -.94), (1.40, -.92), (.55, .95), (-1.02, -.93), (1.05, .93)])
+    k.seam(bw + .03, bd + .03, X, Z, gap=.24, skip=[(-1.1, 1.45, .15, .4)]); k.tufts([(-1.45, .94), (1.45, .52), (1.45, .30), (-1.44, -.94), (1.40, -.92), (.55, .95), (-1.02, -.93), (1.05, .93)])
     with k.level(1, 2):      # beside the hall: two more containers for glass
         bottlebank(k, -1.27, -.30, -PI / 2, "#8A6A3E"); bottlebank(k, -1.27, -.60, -PI / 2, "#C9CCC0")
     with k.level(2):
         sheet_ = ("#2F6F6A", "#EADFC6"); clothblind(k, -.72, Y - .100, fe + .030, .62, .22, .115, sheet_)
         for i, (x, fl) in enumerate(((.745, "tulip"), (.865, "daisy"), (.985, "lavender"), (1.105, "rose"))): bucket(k, x, .125 if i % 2 == 0 else .012, .325 if i % 2 == 0 else .385, fl, .92, ZINC if i % 2 else "#7E9A94", .19, .15, 4)
         if not k.far: k.box(.42, .014, .11, HONEY, .87, .110, .310, surf="planks", b=.003); [k.box(.018, .10, .09, HONEYD, .87 + s * .19, .012, .310, surf="planks", b=0) for s in (-1, 1)]
-        bench2(k, .40, .90, .0001) if False else None; fullcrate(k, -.93, .012, .845, "karotte", .19, .135, .10, .10); fullcrate(k, -.93 + .01, .112, .842, "orange", .18, .13, .09, -.06)
+        fullcrate(k, -.93, .012, .845, "karotte", .19, .135, .10, .10); fullcrate(k, -.93 + .01, .112, .842, "orange", .18, .13, .09, -.06)
         with side(k, "f", X, Z, bw, bd): framed(k, (px + pw / 2 - X + bw / 2) / 2 - .02, .955, .44, .103, "banner:region", .010)
         garland(k, (xl - .02, Y - .02, fe + .10), (px - pw / 2 - .02, Y - .02, fe + .10), 7, .030); garland(k, (px + pw / 2 + .02, Y - .02, fe + .10), (xr + .02, Y - .02, fe + .10), 8, .030)
     with k.level(3):
-        A = math.atan(s_); zc = .215; Lx = px - pw / 2      # solar panels on both sides of the porch roof
-        with k.at(0, roofy(zc) + .034, zc, rx=A):
-            for x0, n in ((-.73, 3), (1.075, 3)): solar(k, x0, .195, .300, n, 2) if False else solar(k, x0, .195, .29, n, 1)
-        with k.at(0, roofy(zc + .0) + .034, zc, rx=A), k.at(0, 0, -.298): solar(k, -.62, .195, .29, 2, 1); solar(k, .98, .195, .29, 3, 1)
+        A = math.atan(s_); zc = .215      # solar panels on both sides of the porch roof
+        with k.at(0, roofy(zc) + .034, zc, rx=A), k.at(0, 0, -.298): solar(k, -.62, .195, .29, 2, 1); solar(k, .98, .195, .29, 3, 1)
         # the drinks store: a glazed lean-to along the left wall
         ax0, ax1, az0, az1, ah = -1.455, xl, -.80, -.05, .74; AW, AD = ax1 - ax0, az1 - az0; ac, am = (ax0 + ax1) / 2, (az0 + az1) / 2; k.block(ax0, ax1, az0, az1)
         with k.on("-x", -ax0, am):
@@ -255,12 +247,10 @@ def supermarkt(k):
             framed(k, 0, ah - .058, .34, .085, "sign:getraenke", .010, .006)
         with k.on("+z", az1, ac): k.wall(-AW / 2, AW / 2, .012, ah, LARCH, [shopwin(k, -.02, .10, .27, .50, "room:regal", (.30, 0, .60, .72), .045, (1, 1), **dict(frame, board=None, t=.018, front=.012))], surf="planks", ground=False, corners=(.010, 0))
         with k.on("-z", -az0, -ac): k.wall(-AW / 2, AW / 2, .012, ah, LARCH, [], surf="planks", ground=False, corners=(0, .010))
-        k.slope((ax0 - .055, ah - .012, az0 - .05), (ax0 - .055, ah - .012, az1 + .05), (ax1 + .01, ah + .135, az1 + .05), (ax1 + .01, ah + .135, az0 - .05), "#7D8A8C", .016, "metal") if False else k.bar(((ax0 + ax1) / 2 - .02, ah + .075, az0 - .05), ((ax0 + ax1) / 2 - .02, ah + .075, az1 + .05), AW + .10, .016, "#7D8A8C", "metal", norm((-.30, 1, 0)), .003, 0, 9, keep=True, caps="flat")
+        k.bar(((ax0 + ax1) / 2 - .02, ah + .075, az0 - .05), ((ax0 + ax1) / 2 - .02, ah + .075, az1 + .05), AW + .10, .016, "#7D8A8C", "metal", norm((-.30, 1, 0)), .003, 0, 9, keep=True, caps="flat")
         for s_z, z in ((1, az1), (-1, az0)): t3 = [(ax0, ah - .001, z), (ax1, ah - .001, z), (ax1, ah + .125, z)]; k.poly(t3 if s_z > 0 else t3[::-1], [(p[0] / .8, p[1] / .8) for p in (t3 if s_z > 0 else t3[::-1])], LARCH, "planks")
-        for i in range(3 if not k.far else 0):      # crates of bottles before it
-            x, y, z = (-1.10, .012, -.045 + .001) if i == 2 else (-1.10, .012 + .095 * i, .0); break
         pennants(k, (xl - .06, Y - .03, fe + .13), (px - pw / 2 - .06, PY + .03, pf + .10), 8, .04, ("#C9743A", "#EADFC6", "#2F6F6A", "#D9A441")); pennants(k, (px + pw / 2 + .06, PY + .03, pf + .10), (xr + .06, Y - .03, fe + .13), 9, .04, ("#C9743A", "#EADFC6", "#2F6F6A", "#D9A441"))
-        for i in range(3): cart(k, tx, .22 + .092 * (4 + i), 0) if i < 2 else None
+        for i in range(2): cart(k, tx, .22 + .092 * (4 + i), 0)
         planter(k, .55, .905, .30, .10, .12, 0, flowers="mix")
 @smooth()
 def clothblind(k, x, y, z, w, d, drop, cols):

@@ -1,0 +1,16 @@
+{
+ "id": "1798103562",
+ "script": "design/blender/town/preview_supermarkt.py",
+ "args": [
+  "supermarkt:2",
+  "supermarkt:3",
+  "street",
+  "front",
+  "left",
+  "right",
+  "top",
+  "valley",
+  "door",
+  "carts"
+ ]
+}
