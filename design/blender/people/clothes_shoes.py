@@ -165,7 +165,7 @@ def trouser_legs(B, q):
     """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
     if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers") + (("bottom:cargo",) if q > 1 else ())]
     return _LEGS[q]
-def cuffs(B, q):
+def narrow_hems(B, q):
     """Chinos and joggers of the levels 2 and 3: they take the upper shaft out of the picture themselves, but the ankle of the shoe has to go into their hem."""
     if (q, "cuff") not in _LEGS: _LEGS[q, "cuff"] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:chinos", "bottom:joggers")]
     return _LEGS[q, "cuff"]
@@ -184,7 +184,7 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
         if not .23 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
-        d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr + (cuffs(B, q) if q > 1 and .26 < p[1] < .52 else [])) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
+        d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr + (narrow_hems(B, q) if q > 1 and .26 < p[1] < .52 else [])) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide, more = {}, {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
