@@ -34,6 +34,21 @@ def wrap(t): return (t + pi) % (2 * pi) - pi
 def hairline(front=.778, temple=.695, burn=.40, ear=.625, back=.10):
     """Height of the edge of the hair, all the way round (chin 0, crown 1). The ears lie between 1.2 and 2.0 round and from .25 to .66 high; the sideburns end in front of them at `burn`."""
     f = table([(0, front - .012), (.28, front), (.55, front - .035), (.80, temple), (.92, lerp(temple, burn, .30)), (1.0, lerp(temple, burn, .68)), (1.05, burn + .01), (1.09, burn), (1.15, burn + .005), (1.18, burn + .04), (1.22, lerp(burn, ear, .75)), (1.27, ear), (1.60, ear), (1.78, ear - .05), (1.90, .50), (2.0, .39), (2.12, .29), (2.35, back + .12), (2.7, back + .02), (pi, back)]); return lambda t: float(f(abs(wrap(t)))[0])
+def trim(H, limit=110):
+    """Far away a style may have `limit` triangles. Too many: the shortest edge between two four-sided faces inside a surface is drawn together to one point, which costs nothing one could see
+    (two triangles each time). Faces and points keep their numbers."""
+    m = H.m; size = lambda: sum(len(f) - 2 for f in m.f)
+    while size() > limit:
+        E = {}
+        for k, f in enumerate(m.f):
+            for i in range(len(f)): E.setdefault(tuple(sorted((f[i], f[(i + 1) % len(f)]))), []).append(k)
+        rim = {i for e, F in E.items() if len(F) != 2 for i in e}; C = [(float(np.linalg.norm(np.subtract(m.v[a], m.v[b]))) * (2 - float(np.dot(H.N[a], H.N[b]))), a, b) for (a, b), F in E.items() if len(F) == 2 and all(len(m.f[k]) == 4 for k in F) and a not in rim and b not in rim]
+        if not C: print("  ", size(), "triangles, limit", limit); return
+        _, a, b = min(C); m.v[a] = (np.array(m.v[a]) + m.v[b]) / 2; n = np.array(H.N[a]) + H.N[b]; H.N[a] = n / np.linalg.norm(n); m.w[a] = (np.array(m.w[a]) + m.w[b]) / 2
+        for k, f in enumerate(m.f):
+            if b not in f: continue
+            if a in f: j = f.index(b); m.f[k] = f[:j] + f[j + 1:]; H.uv[k] = [u for i, u in enumerate(H.uv[k]) if i != j]
+            else: m.f[k] = tuple(a if i == b else i for i in f)
 class Hair:
     def __init__(s, B, q, seed=1):
         if "nape" not in B._h:      # the map of the head is measured from outside; near the nape the shoulders are in the way, so there it is measured from inside

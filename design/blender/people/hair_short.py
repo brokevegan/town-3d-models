@@ -23,7 +23,7 @@ def cut(*names, seed=1):
     """Registers a hairstyle: fn(H) draws it at level H.q."""
     def deco(fn):
         for n in names:
-            def go(B, q, fn=fn, n=n): H = Hair(B, q, seed); H.id = n; fn(H); H.clear(); return finish(H)
+            def go(B, q, fn=fn, n=n): H = Hair(B, q, seed); H.id = n; fn(H); H.clear(); q == 3 and trim(H); return finish(H)
             PARTS["style:" + n] = go; OWNER["style:" + n] = ME
         return fn
     return deco
