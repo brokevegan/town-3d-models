@@ -230,14 +230,14 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
     return m
 def calf(B, q, m):
     """From very far the shaft of a tall shoe is thinner than the calf (the trousers have so few corners there). The body's own shin, whose long triangles
-    would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to the knee, inside every trouser leg."""
-    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [cloth(PARTS["bottom:" + n](B, q)[0]).bvh() for n in ("leggings", "overalls", "wide")]; x = Mesh(); R = []
-    for k, (y, in_) in enumerate(((rim_ - .06, .020), (1.50, .020), (1.97, .060))):
+    would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to above the knee, inside the leggings."""
+    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = [cloth(PARTS["bottom:leggings"](B, q)[0]).bvh()]; x = Mesh(); R = []      # (all long trousers take it out of the picture)
+    for k, (y, in_, out) in enumerate(((rim_ - .06, .020, .012), (1.50, .020, .012), (2.17, .024, -.004))):      # up to the hem of shorts: the thigh of the body ends in points at the knee
         y_ = y
         for _ in range(4): y_ += y - B.leg(y_, 0, n)[0][1]      # (leg() counts the height a little differently)
         P = B.leg(y_, 0, n); c = np.mean(np.array(P), axis=0); r = []
         for p in P:
-            d = unit((p - c) * V3(1, 0, 1)); a0 = math.atan2(d[0], d[2]); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1] + u, c[2])), Vector((math.sin(a0 + w), 0, math.cos(a0 + w))), .60) for b in tr for u in (-.18, -.09, 0, .09, .18) for w in (-.5, -.25, 0, .25, .5)) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + .012] + [z - in_ for z in h])
+            d = unit((p - c) * V3(1, 0, 1)); a0 = math.atan2(d[0], d[2]); h = [z[3] for z in (b.ray_cast(Vector(V3(c[0], p[1] + u, c[2])), Vector((math.sin(a0 + w), 0, math.cos(a0 + w))), .60) for b in tr for u in (-.18, -.09, 0, .09, .18) for w in (-.5, -.25, 0, .25, .5)) if z[0] is not None]; s = min([np.linalg.norm((p - c) * V3(1, 0, 1)) + out] + [z - in_ for z in h])
             if not k: z = t.ray_cast(Vector(V3(c[0], p[1], c[2])), Vector(d), .60); s = min(s, z[3] - .012) if z[0] is not None else s
             r.append(V3(c[0], p[1], c[2]) + d * max(.02, s))
         R.append(x.ring(r, None))
