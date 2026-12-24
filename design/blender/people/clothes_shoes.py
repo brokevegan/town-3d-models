@@ -161,21 +161,23 @@ def bare(B, up_, narrow=1.0, n=(420, 150), q=0, keep=None, ankle=.44):
         m.face(g, slot="skin", reg="shoe")
     return slim(m, n[q]) if count(m) > n[q] else m
 _LEGS = {}
+def cloth(m): k = [i for i, a in enumerate(m.a) if a[0] != "skin"]; m.f, m.a = [m.f[i] for i in k], [m.a[i] for i in k]; return m      # (chinos, joggers and leggings bring the bare leg below their hem)
+LOOSE = lambda y: smooth(.50, .64, y)      # all long trousers take what stands above .46 out of the picture (covers "leg"), so only the part near the hem has to fit under them; higher up a shaft stands off the leg as it was drawn
 def trouser_legs(B, q):
     """The narrowest long trousers as they are worn in the app: what fits under these fits under all of them."""
-    if q not in _LEGS: _LEGS[q] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:jeans", "bottom:trousers") + (("bottom:cargo",) if q > 1 else ())]
+    if q not in _LEGS: _LEGS[q] = [cloth(PARTS[n](B, q)[0]).bvh() for n in ("bottom:jeans", "bottom:trousers") + (("bottom:cargo",) if q > 1 else ())]
     return _LEGS[q]
 def narrow_hems(B, q):
     """Chinos and joggers of the levels 2 and 3: they take the upper shaft out of the picture themselves, but the ankle of the shoe has to go into their hem."""
-    if (q, "cuff") not in _LEGS: _LEGS[q, "cuff"] = [PARTS[n](B, q)[0].bvh() for n in ("bottom:chinos", "bottom:joggers")]
+    if (q, "cuff") not in _LEGS: _LEGS[q, "cuff"] = [cloth(PARTS[n](B, q)[0]).bvh() for n in ("bottom:chinos", "bottom:joggers")]
     return _LEGS[q, "cuff"]
 def leggings_at(B):
-    if "leggings" not in _LEGS: _LEGS["leggings"] = PARTS["bottom:leggings"](B, 0)[0].bvh()
+    if "leggings" not in _LEGS: _LEGS["leggings"] = cloth(PARTS["bottom:leggings"](B, 0)[0]).bvh()
     return _LEGS["leggings"]
 def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
     """Boots and socks fit under long trousers: where the outermost layer (band, strap, laces) stands off the leg further than the cloth of the
     slim jeans or the smart trousers of the same level, all layers move in together, so that they never cross each other. m: the left shoe.
-    Only some trousers (chinos, joggers) take the region "leg" out of the picture, so shaft, sock and upper laces have to fit as well.
+    All long trousers take the region "leg" (what stands above .46) out of the picture, so shaft and upper laces are free from there on: LOOSE.
     Levels 0 and 1: the layers spread evenly between `least` and the room there is (smart trousers leave only .016 on the outer side of the calf).
     (Level 1: the smart trousers even cut into the calf there. The shaft stays outside the leg all the same: with a skirt or shorts the calf tore it open.)
     free: the shoe hides the skin of the lower shin (zone "shinB"), so its shaft may go in as far as it has to (only from very far: the edge of that zone is ragged)."""
@@ -223,13 +225,13 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
             x = o - top + r if free else o * r / top if room > .03 else lerp(min(o, .004), r, min(1, max(0, (o / top - .60) / .40)))
             if not free: x = min(o, max(min(o, .004), x))
             if not free and q < 2: lo, r = (least, max(room, .013)) if q == 0 else (.004, max(room, .018)); x = o if o <= lo else lo + (o - lo) * (r - lo) / max(top - lo, 1e-6)
-        if i in low: x = min(x, -.006)
+        x = lerp(x, o, LOOSE(m.v[i][1])); x = min(x, -.006) if i in low else x
         p = m.v[i]; f = smooth(-.3, .5, d[2]); m.v[i] = p + d * (x - o) * lerp(smooth(.23, .31, p[1]), smooth(.36, .47, p[1]), f)
     return m
 def calf(B, q, m):
     """From very far the shaft of a tall shoe is thinner than the calf (the trousers have so few corners there). The body's own shin, whose long triangles
     would hang down outside of the shaft, is left out then, and this one takes its place: out of the shaft, up to the knee, inside every trouser leg."""
-    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [PARTS["bottom:" + n](B, q)[0].bvh() for n in ("leggings", "overalls", "wide")]; x = Mesh(); R = []
+    n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); tr = trouser_legs(B, q) + [cloth(PARTS["bottom:" + n](B, q)[0]).bvh() for n in ("leggings", "overalls", "wide")]; x = Mesh(); R = []
     for k, (y, in_) in enumerate(((rim_ - .06, .020), (1.50, .020), (1.97, .060))):
         y_ = y
         for _ in range(4): y_ += y - B.leg(y_, 0, n)[0][1]      # (leg() counts the height a little differently)

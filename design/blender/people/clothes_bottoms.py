@@ -136,9 +136,9 @@ def clear(m, B, margin=.012, lo=.62, hi=1.62):
 def shin(m, B, q, top):
     """The bare leg between a hem above the ankle and the shoe belongs to the trousers (top: height inside the hem). The skin of the body has triangles there that reach from the ankle up to the knee: from afar they came
     through the cloth, and near by the app left them out as soon as a sock or a shaft was next to them, so that the shoe stood by itself. A little thinner than the leg, so socks, shafts and the bare feet of open shoes lie on it."""
-    n = (16, 8, 6, 5)[q]; Y = [y for y in ((.25, .33, .42, .52, .64, .76), (.25, .46), (.25, .46), (.25,))[q] if y < top - .05] + [top]; L, R = [], []; w_ = lambda p: B.weights(p, ("legL", "footL"))
+    n = (16, 8, 6, 5)[q]; Y = [y for y in ((.25, .33, .42, .52, .64, .76), (.25, .46), (.25, .46), (.25,))[q] if y < top - .07] + [top]; L, R = [], []; w_ = lambda p: B.weights(p, ("legL", "footL"))
     for y in Y:
-        P = [V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in B.leg(y, -.005, n)]; w = [w_(p) for p in P]; L.append(m.ring(P, w)); R.append(m.ring([p * V3(-1, 1, 1) for p in P], [swap(x) for x in w]))
+        P = [V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in B.leg(y, -.005 - (.012, .016, .024, .024)[q] * (y == top), n)]; w = [w_(p) for p in P]; L.append(m.ring(P, w)); R.append(m.ring([p * V3(-1, 1, 1) for p in P], [swap(x) for x in w]))
     k0 = len(m.f)
     for a, b in zip(L, L[1:]): m.bridge(b, a, slot="skin", reg="legL")
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot="skin", reg="legR")
