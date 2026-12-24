@@ -21,9 +21,9 @@ def on_front(B, m, y, x=0.0, off=0.0):
     """A point on the front of a garment m at height y, x to the side, and its outward direction."""
     t = m.bvh(); h = t.ray_cast(Vector((x, y, 2)), Vector((0, 0, -1))); return (np.array(h[0]) + np.array(h[1]) * off, np.array(h[1])) if h[0] is not None else (V3(x, y, .3), V3(0, 0, 1))
 def wt(B, P): return [B.weights(p, SKIN) for p in P]
-def button(m, p, n, r=.020, w=None, slot="button", reg="torso"):
+def button(m, p, n, r=.020, w=None, slot="button", reg="torso", k_=8):
     """A small round button with a rim, lying on the cloth."""
-    x = unit(np.cross(V3(0, 1, 0), n)); y = np.cross(n, x); R = [m.ring([p + (x * math.cos(a) + y * math.sin(a)) * k * r + n * h for a in [pi2 * i / 8 for i in range(8)]], w) for k, h in ((1, 0), (1, .008), (.72, .010), (.6, .006))]
+    x = unit(np.cross(V3(0, 1, 0), n)); y = np.cross(n, x); R = [m.ring([p + (x * math.cos(a) + y * math.sin(a)) * k * r + n * h for a in [pi2 * i / k_ for i in range(k_)]], w) for k, h in ((1, 0), (1, .008), (.72, .010), (.6, .006))]
     for a, b in zip(R, R[1:]): m.bridge(a, b, slot=slot, reg=reg)
     m.cap(R[-1], slot=slot, reg=reg)
 pi2 = 2 * math.pi
@@ -68,6 +68,7 @@ def jeans(B, q):
     """Straight jeans with a waistband, back pockets and turned hems."""
     T = [2.90, 3.04, 3.20, 3.36, 3.46] if q < 3 else [2.90, 3.14, 3.42]; L = [2.66, 2.36, 2.06, 1.84, 1.66, 1.46, 1.16, .84, .54, .36, .26] if q < 2 else [2.5, 1.95, 1.66, 1.2, .3] if q < 3 else [1.66, .3]
     m = cage(B, torso=T, legs=L, off=lambda y: .024, loff=lambda y: lerp(.030, .098, smooth(1.9, .4, y)), slot="bottom", drape=0, crotch=2.84)
+    if q == 3: weld = {m.rings[-1][10]: m.rings[-1][11], m.rings[-1][8]: m.rings[-1][7]}; m.f = [tuple(dict.fromkeys(weld.get(i, i) for i in f)) for f in m.f]      # two corners fewer behind, at the top of the band
     if q == 0: m = m.subdiv(); m.even_weights(1)
     m.map(lambda p: p + V3(0, .100 * smooth(-.06, .20, p[2]) * smooth(.62, .26, p[1]), .012 * smooth(.6, .3, p[1])))      # the hem lies on the shoe: higher in front, lower at the heel
     B.lift(m, .012 if q < 2 else .022); m.paint(lambda c, a: (a[0], 1.05 if dn(c[1]) > 3.395 else a[1], "waist" if dn(c[1]) > 3.15 and a[2] == "torso" else a[2]))
@@ -79,8 +80,8 @@ def jeans(B, q):
                 for j in range(4): G.append([(lambda h: (np.array(h[0]) + np.array(h[1]) * .009, wt(B, [h[0]])[0]))(t.ray_cast(Vector((s * lerp(x0, .36, i / 3), lerp(3.24, 2.95, j / 3) - (.03 if j == 3 and i in (1, 2) else 0), -2)), Vector((0, 0, 1)))) for i in range(4)])
                 R = [m.ring([p for p, _ in r], [w for _, w in r]) for r in G]
                 for a, b in zip(R, R[1:]): m.bridge(a, b, closed=False, slot="bottom", reg="waist", tone=1.05)
-    if q < 2: p, n = on_front(B, m, up(3.42), 0, 0); button(m, p, n, .026, wt(B, [p])[0], "gold", "waist")
-    return m, dict(uv=cloth_uv, sheet="jeans", meta=dict(hide=["hips", "thighA", "thighB", "shinA", "shinB"], mats={"bottom": ["denim", .88]}))
+    if q < 2: p, n = on_front(B, m, up(3.42), 0, 0); button(m, p, n, .026, wt(B, [p])[0], "gold", "waist", 6)
+    return m, dict(uv=cloth_uv, sheet="jeans", meta=dict(hide=["hips", "thighA", "thighB", "shinA", "shinB"], covers=["leg"], mats={"bottom": ["denim", .88]}))
 
 # Shoes are lofted: columns stand on the edge of the sole and rise to the edge of the opening, so every border is a clean line.
 #   last(z)        half width of the sole along the foot (z .-.33 heel … .645 toe; shoe coordinates: x from the middle line of the foot)
