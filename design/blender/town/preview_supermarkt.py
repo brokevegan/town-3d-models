@@ -46,7 +46,7 @@ def shoot(view):
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]; views = [q for q in a if q.replace("night-", "") in CAM] or ["street", "left", "back", "top"]
     for s in [q for q in a if q.split(":")[0] in registry.ASSETS]:
-        n, lv, lod = (s.split(":") + ["1", "0"])[:3] if s.count(":") else (s, "1", "0"); P = []; was = None
+        n, lv, lod = (s.split(":") + ["1", "0"][s.count(":"):] + ["0"])[:3]; P = []; was = None
         for v in views:
             night = v.startswith("night-")
             if night != was: scene(n, int(lv), night, int(lod)); was = night
