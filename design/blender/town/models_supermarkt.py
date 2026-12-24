@@ -199,7 +199,7 @@ def supermarkt(k):
     with plainback(k): k.gable(bw, 2 * hw, Y, rise, "roof", x=X, z=zr, over=over, ends=ends, barge=HONEYD, rafters=None, sag=.012, pipes=[(bw / 2 - .04, -Y + .02)], gutter=True)
     L_ = pf - zr - .02; k.gable(L_, pw, PY, prise, "roof", x=px, z=(pf + zr) / 2, over=.095, ends=.085, ridge="z", barge=HONEY, rafters=None, sag=.004, gutter=False)
     if k.near:      # lead where the two roofs meet
-        for s in (-1, 1): e = (PY - Y) ; xe = lambda y: px + s * (pw / 2) * (1 - (y - PY) / prise); ys = (Y - .01, Y + rise); k.bar((xe(ys[0]), ys[0] + .046, zr + hw * (1 - (ys[0] - Y) / rise)), (xe(ys[1]), ys[1] + .040, zr), .056, .008, LEAD, "metal", (0, 1, .4), 0, 0, 9, caps=False)
+        for s in (-1, 1): e = (PY - Y) ; xe = lambda y: px + s * (pw / 2) * (1 - (y - PY) / prise); ys = (Y - .038, Y + rise); k.bar((xe(ys[0]), ys[0] + .046, zr + hw * (1 - (ys[0] - Y) / rise)), (xe(ys[1]), ys[1] + .040, zr), .056, .008, LEAD, "metal", (0, 1, .4), 0, 0, 9, caps=False)
     k.box(.22, .030, .17, HONEYD, px, PY + prise + .012, pf - .06, surf="planks", b=.005, keep=True); groceries(k, px, PY + prise + .040, pf - .06, 1.22, -.10)
     # ----- in front of the shop -----
     def fruitstand(x, z, fills, w=.185):      # a stand with two steps, a price card at every crate
@@ -236,7 +236,8 @@ def supermarkt(k):
         for i, (x, fl) in enumerate(((.745, "tulip"), (.865, "daisy"), (.985, "lavender"), (1.105, "rose"))): bucket(k, x, .125 if i % 2 == 0 else .012, .325 if i % 2 == 0 else .385, fl, .92, ZINC if i % 2 else "#7E9A94", .19, .15, 4)
         if not k.far: k.box(.42, .014, .11, HONEY, .87, .110, .310, surf="planks", b=.003); [k.box(.018, .10, .09, HONEYD, .87 + s * .19, .012, .310, surf="planks", b=0) for s in (-1, 1)]
         fullcrate(k, -.93, .012, .845, "karotte", .19, .135, .10, .10); fullcrate(k, -.93 + .01, .112, .842, "orange", .18, .13, .09, -.06)
-        with side(k, "f", X, Z, bw, bd): framed(k, (px + pw / 2 - X + bw / 2) / 2 - .02, .955, .44, .103, "banner:region", .010)
+        bx = (posts[2] + posts[3]) / 2      # a board hangs from the beam on the right
+        with k.at(0, 0, fe): framed(k, bx, .872, .385, .0903, "banner:region", .010); [k.tube([(bx + q * .150, .918, .004), (bx + q * .150, .950, .004)], .0045, ZINC, 4) for q in (-1, 1) if k.near]
         garland(k, (xl - .02, Y - .02, fe + .10), (px - pw / 2 - .02, Y - .02, fe + .10), 7, .030); garland(k, (px + pw / 2 + .02, Y - .02, fe + .10), (xr + .02, Y - .02, fe + .10), 8, .030)
     with k.level(3):
         A = math.atan(s_); zc = .215      # solar panels on both sides of the porch roof
