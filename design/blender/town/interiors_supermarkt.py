@@ -47,7 +47,7 @@ def shop_kasse():
     card(.112, .40, -.56, -.95, .95); card(-.45, .112, -.49, -.95, .95)      # what lies behind the upper edge of a card must be plain: the loader draws it out where it was hidden
     room(SW, H, CREAM, FLOOR, deep=1.75, low=-.42, high=.34, power=21, sill=False)
     shelf(2.1, [.46, .72], -1.62, .20, "#D9D2C2", h=.98); box(0, .98, -1.60, 2.15, .06, .24, TEAL, .006); [packs(-1.0, 1.0, y, -1.58, .22, k, i + 5) for i, (y, k) in enumerate(((.46, ("tin", "bottle", "box")), (.72, ("bag", "box"))))]
-    box(0, -.42, -1.60, 2.1, .85, .24, "#B7A888", .006); box(0, -.42, -.50, .10, .53, .03, "#C9BBA0", .006)
+    box(0, -.42, -1.60, 2.24, .85, .24, "#B7A888", .006); box(0, -.42, -.50, .10, .53, .03, "#C9BBA0", .006)
     for s, num, goods in ((-1, "1", ("milk", "bread", "apples")), (1, "2", ("box", "bottle", "bread"))):
         X = s * .46; box(X, -.42, -.66, .84, .50, .34, TEAL, .015); box(X, -.36, -.485, .78, .06, .01, "#D9C9A0", .003); box(X, .08, -.66, .87, .035, .38, "#C9BBA0", .008, rough=.35)      # the body and its top
         by = lambda z: .122 + (-.52 - z) * .34; quad = lambda x0, x1, z0, z1, c, up=0: I.obj(I.mesh([(x0, by(z0) + up, z0), (x1, by(z0) + up, z0), (x1, by(z1) + up, z1), (x0, by(z1) + up, z1)], [(0, 1, 2, 3)]), c, rough=.45)      # the belt, tilted a little towards the window, or nobody would see it
@@ -75,7 +75,7 @@ def shop_obst():
 def shop_theke():
     card(.10, .245, -.36)
     room(SW, H, CREAM, FLOOR, deep=1.35, low=-.40, high=.32, power=24, sill=False, back="#D9D8CC")
-    for i in range(15): [box(-1.05 + i * .15, y, -1.335, .143, .143, .012, ("#E9E4D6", "#DDE0D8", "#E4DFCF")[(i + j) % 3], .003, rough=.2) for j, y in enumerate((.28, .43))]; box(0, -.40, -1.20, 2.1, .66, .26, "#B9B4A6", .006, rough=.35)
+    for i in range(15): [box(-1.05 + i * .15, y, -1.335, .143, .143, .012, ("#E9E4D6", "#DDE0D8", "#E4DFCF")[(i + j) % 3], .003, rough=.2) for j, y in enumerate((.28, .43))]; box(0, -.40, -1.205, 2.24, .655, .24, "#B7A888", .006); box(0, .252, -1.20, 2.24, .022, .27, "#D9D2C2", .005)      # a plain cupboard with a worktop
     box(0, .60, -1.24, 1.9, .025, .20, WOOD); [ball(-.80 + i * .27, .70, -1.22, .105, .075, .09, ("#D9A545", "#C98A3A", "#E0BE62", "#B5432F")[i % 4], 0, 0, rough=.5) for i in range(7)]      # whole cheeses on the board
     box(0, .985, -1.10, 1.9, .018, .018, METAL, .003, metal=1, rough=.3)
     for i in range(9): x = -.82 + i * .205; [turn(x, .985 - L, -1.10, [(.006, 0), (r_, .02), (r_ * 1.05, L * .5), (r_, L - .03), (.006, L)], c, 14, rough=.45) for r_, L, c in (((.034, .26, "#7A2E26"), (.042, .20, "#A8604A"), (.028, .30, "#8A3A2A"))[i % 3],)]
@@ -86,7 +86,7 @@ def shop_theke():
         if i % 3 == 2: [turn(x - .06 + j * .06, .142, -.40, [(.027, 0), (.027, .05), (0, .05)], ("#B5604A", "#A84E3E")[j % 2], 14, rough=.4) for j in range(3)]; ball(x, .185, -.52, .10, .040, .040, "#8A3A2A", .1, rough=.45)
         else: turn(x, .142, -.48, [(.090, 0), (.095, .02), (.095, .085), (.088, .095), (0, .095)], C[i % 6], 26, rough=.55); box(x + .02, .142, -.36, .13, .055, .06, C[(i + 2) % 6], .004, ry=.3)
         box(x, .150, -.31, .085, .050, .004, "#F7F0DC", 0, rz=0); box(x, .162, -.307, .060, .012, .002, "#2C6462", 0)
-    x = .78; box(x, .26, -1.16, .22, .10, .17, "#E9E4D6", .012); box(x, .36, -1.16, .24, .012, .19, METAL, .003, metal=1, rough=.25); box(x, .375, -1.21, .20, .14, .02, "#2B2F33", .006); box(x, .40, -1.197, .15, .08, .003, "#A9D3D0", 0, glow=.9)      # the scales, on the worktop behind the counter
+    x = .78; box(x, .274, -1.16, .22, .10, .17, "#E9E4D6", .012); box(x, .374, -1.16, .24, .012, .19, METAL, .003, metal=1, rough=.25); box(x, .389, -1.21, .20, .14, .02, "#2B2F33", .006); box(x, .414, -1.197, .15, .08, .003, "#A9D3D0", 0, glow=.9)      # the scales, on the worktop behind the counter
     hung("Käsetheke", 0, .80, -.72, .72, TEAL, .10); strip(-.80, -.42, 1.20, -.55); strip(.42, .80, 1.20, -.55)
 for n in PLACE: setattr(I, n.replace(":", "_"), globals()[n.replace(":", "_")])
 def main():
