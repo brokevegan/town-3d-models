@@ -1,0 +1,44 @@
+  hat:beanie: 864 / 374 / 132 / 90 triangles, 2.7 s
+  glasses:round: 1076 / 340 / 154 / 102 triangles, 0.2 s
+  hat:bobble: 1152 / 498 / 168 / 89 triangles, 1.1 s
+  hat:cap: 876 / 320 / 180 / 90 triangles, 0.9 s
+  hat:capback: 934 / 344 / 180 / 90 triangles, 1.0 s
+  hat:flatcap: 712 / 320 / 179 / 89 triangles, 0.9 s
+  hat:postcap: 947 / 368 / 180 / 88 triangles, 0.9 s
+  hat:captain: 966 / 380 / 180 / 90 triangles, 0.9 s
+  hat:fedora: 1034 / 462 / 170 / 88 triangles, 1.0 s
+  hat:cowboy: 1158 / 520 / 170 / 88 triangles, 1.0 s
+  hat:sunhat: 1132 / 546 / 174 / 88 triangles, 1.0 s
+  hat:bucket: 1136 / 340 / 156 / 81 triangles, 0.9 s
+  hat:beret: 654 / 284 / 180 / 90 triangles, 0.8 s
+  hat:kufi: 776 / 260 / 180 / 89 triangles, 0.8 s
+  hat:toque: 859 / 391 / 180 / 89 triangles, 0.9 s
+  hat:baker: 703 / 391 / 179 / 90 triangles, 0.9 s
+  hat:hardhat: 1066 / 396 / 180 / 89 triangles, 1.1 s
+  hat:helmet: 1080 / 440 / 180 / 90 triangles, 1.2 s
+  hat:kerchief: 939 / 320 / 180 / 90 triangles, 1.0 s
+  hat:headwrap: 1170 / 483 / 179 / 89 triangles, 1.0 s
+  hat:turban: 1170 / 270 / 180 / 90 triangles, 1.0 s
+   weld: 1 faces upside down, 0 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   weld: 2 faces upside down, 0 left
+  hat:hijab: 1102 / 542 / 179 / 90 triangles, 19.3 s
+  hat:hood: 1144 / 542 / 180 / 90 triangles, 3.5 s
+  hat:party: 694 / 236 / 179 / 90 triangles, 0.7 s
+  hat:wizard level 1: 602 triangles, budget 550
+  hat:wizard: 1166 / 550 / 158 / 89 triangles, 1.1 s
+  glasses:rect: 1068 / 392 / 154 / 102 triangles, 0.2 s
+  glasses:cat: 1068 / 392 / 154 / 102 triangles, 0.2 s
+  glasses:half: 1076 / 340 / 154 / 102 triangles, 0.2 s
+  glasses:oval: 1076 / 340 / 154 / 102 triangles, 0.2 s
+  glasses:big: 1068 / 392 / 154 / 102 triangles, 0.2 s
+  glasses:square: 1068 / 392 / 154 / 102 triangles, 0.2 s
+  glasses:rimless: 1076 / 340 / 154 / 102 triangles, 0.2 s
+  glasses:sun: 1116 / 400 / 170 / 114 triangles, 0.2 s
+  glasses:aviator: 1164 / 392 / 160 / 114 triangles, 0.2 s
+written kB [364, 491]
+time 60.4
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
