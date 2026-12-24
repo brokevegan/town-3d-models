@@ -1,0 +1,12 @@
+{
+ "name": "town-interiors-supermarkt-thek-26422",
+ "id": "1798115044",
+ "exit": 0,
+ "seconds": 27,
+ "files": [
+  "design/blender/town/sm/theke-d.png",
+  "design/blender/town/sm/theke.png",
+  "design/blender/town/work/interiors/shop_theke-d.png",
+  "design/blender/town/work/interiors/shop_theke.png"
+ ]
+}
