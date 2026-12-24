@@ -5,7 +5,7 @@ import math
 from registry import asset
 from kit import *
 import layout
-from models_shops import PI, side, plain, plainback, calm, glazed, smooth, sheet, shopwin, bulb, garland, ballplant, bike, aboard, dustbin, fullcrate, tray, basket, bucket, hanglamp, lamppost, pennants, bottle, cloth, fruit, planter, mixhex
+from models_shops import climber, PI, side, plain, plainback, calm, glazed, smooth, sheet, shopwin, bulb, garland, ballplant, bike, aboard, dustbin, fullcrate, tray, basket, bucket, hanglamp, lamppost, pennants, bottle, cloth, fruit, planter, mixhex
 
 # ---------- where the pictures lie (pixels of town-b2.webp; x + 1024 sends them to that sheet) ----------
 CARDS = ("aepfel", "orangen", "tomaten", "karotten", "salat", "kartoffeln")
@@ -116,7 +116,7 @@ def supermarkt(k):
     zr, hw, Y, rise, fe = -.20, .66, 1.02, .44, .46; s_ = rise / hw; roofy = lambda z: Y + rise * (1 - abs(z - zr) / hw); over, ends = .12, .10; TF = roofy(f)      # ridge, posts in front at fe
     px, pw, pf, PY, prise = .16, .98, .64, 1.06, .40      # the porch: middle, width, front, top of its walls
     k.patch(k.rectpts(-1.47, 1.47, -.97, .97), "paving"); k.plinth(bw, bd, .11, x=X, z=Z, surf="ashlar", out=.014); k.block(px - pw / 2, px + pw / 2, f, pf)
-    beam = lambda p, q, w=.05, h=.05, c=HONEY, up=(0, 1, 0), keep=True, caps="flat", **o: k.bar(p, q, w, h, c, "timber", up, .005 if k.near else 0, .0012, caps=caps, keep=keep, **o)
+    beam = lambda p, q, w=.05, h=.05, c=HONEY, up=(0, 1, 0), keep=True, caps="flat", b=.005, **o: k.bar(p, q, w, h, c, "timber", up, b if k.near else 0, .0012, caps=caps, keep=keep, **o)
     frame = dict(frame=TEALD, t=.026, front=.030, board="#8A6A48")
     # ----- the street front, left and right of the porch -----
     with side(k, "f", X, Z, bw, bd):
@@ -171,24 +171,25 @@ def supermarkt(k):
             if not k.far and not (i in (1, 2) and s == (1 if i == 1 else -1)): beam((x + s * .015, Y - .235, fe), (x + s * .165, Y - .075, fe), .030, .032, up=(0, 0, 1), keep=k.near)
     for x0, x1 in ((xl - .04, px - pw / 2 - .005), (px + pw / 2 + .005, xr + .04)):
         beam((x0, Y - .050, fe), (x1, Y - .050, fe), .046, .064); n = 7 if k.near else 0
-        for i in range(n): x = x0 + .05 + (x1 - x0 - .10) * i / (n - 1); beam((x, roofy(fe + .108) - .030, fe + .108), (x, roofy(f) - .030, f + .01), .030, .038, HONEYD, up=(0, 1, 0), hide="+z")
+        for i in range(n): x = x0 + .05 + (x1 - x0 - .10) * i / (n - 1); beam((x, roofy(fe + .108) - .030, fe + .108), (x, roofy(f) - .030, f + .01), .030, .038, HONEYD, up=(0, 1, 0), hide="+z", b=0)
     # ----- the other walls -----
     gb = lambda s: dict(gable=(s * (Z - zr) * -1, Y + rise, hw))
     def flank(s, holes, wall2=()):
         k.wall(-bd / 2, bd / 2, .10, .88, WALL, holes, ground=False, corners=0); k.wall(-bd / 2, bd / 2, .88, Y, LARCH, wall2, surf="planks", gable=(-s * (zr - Z), Y + rise, hw), ground=False, corners=0, detail=.45 if k.near else None); k.plaque(0, .885, bd, .030, .018, HONEYD, surf="timber", b=.004)
         for e in (-1, 1): k.plaque(e * (bd / 2 - .020), (.10 + (TF if e == -s else Y)) / 2, .040, (TF if e == -s else Y) - .10, .016, HONEY, surf="timber", b=.004, slim=True, keep=True)
     with side(k, "l", X, Z, bw, bd): flank(-1, [shopwin(k, .10, .34, .52, .44, "room:theke", (.08, .04, .92, .98), .09, (2, 1), **dict(frame, board=None))], [k.win(.115, 1.10, .20, .16, "room:regal", frame=TEALD, sill=None, bars=(1, 1), depth=.03)] if not k.far else []); poster(k, -.36, .40, "kaese", .15, .006); k.walllamp(.46, .78, .9)
-    with side(k, "r", X, Z, bw, bd): flank(1, [shopwin(k, -.18, .34, .46, .44, "room:regal", (.06, .04, .86, .98), .09, (2, 1), **dict(frame, board=None)), k.door(.30, .070, .30, .72, TEALD, frame=CREAM, step=1, lamp=False, glass=False, name=None, kind="panel")], [k.win(-.115, 1.10, .20, .16, "room:regal", frame=TEALD, sill=None, bars=(1, 1), depth=.03)] if not k.far else []); k.walllamp(.10, .80, .9)
+    with side(k, "r", X, Z, bw, bd): flank(1, [shopwin(k, -.18, .34, .46, .44, "room:regal", (.06, .04, .86, .98), .09, (2, 1), **dict(frame, board=None)), k.door(.30, .070, .30, .72, TEALD, frame=CREAM, step=1, lamp=False, glass=False, name=None, kind="panel")], [k.win(-.115, 1.10, .20, .16, "room:regal", frame=TEALD, sill=None, bars=(1, 1), depth=.03)] if not k.far else []); k.walllamp(.10, .80, .9); climber(k, .505, 0, .16, .92, 7, "rose", size=.21)
     with side(k, "b", X, Z, bw, bd), plain(k):      # the yard: a gate for deliveries, the cooling machine, pallets, bins
         k.wall(-bw / 2, bw / 2, .10, Y, WALL, [k.door(-.22, .030, .52, .74, "#6E7A78", frame=CREAM, step=0, lamp=False, glass=False, name=None, kind="board", surf="planks"), k.win(.42, .60, .36, .20, "room:regal", frame=TEALD, bars=(3, 1)), k.win(.88, .60, .36, .20, "room:regal", frame=TEALD, bars=(3, 1)), k.win(-.86, .60, .30, .20, "room:theke", frame=TEALD, bars=(3, 1))], ground=False, corners=0)
         for e in (-1, 1): k.plaque(e * (bw / 2 - .020), (.10 + Y) / 2, .040, Y - .10, .016, HONEY, surf="timber", b=.004, slim=True, keep=True)
-        k.box(bw, .055, .024, HONEYD, 0, Y - .075, .006, b=0, surf="timber", hide="-z"); k.walllamp(.12, .84, .9)
+        k.box(bw, .055, .024, HONEYD, 0, Y - .075, .006, b=0, surf="timber", hide="-z"); k.walllamp(.215, .80, .9)
     with side(k, "b", X, Z, bw, bd):
         k.box(.32, .20, .085, "#D5D3C8", .56, .28, .048, b=.006, surf="painted", hide="-z", keep=True)
         if not k.far:
             for q in (-1, 1):
                 with k.at(.56 + q * .076, .38, .0915, rx=PI / 2): k.disc(.062, "#2E3436", 0, 0, 0, 16, surf="metal"); k.near and [k.tube([(0, .003, 0), (math.sin(i * PI / 2 + .4) * .055, .003, math.cos(i * PI / 2 + .4) * .055)], .0085, "#8E989C", 3, "metal") for i in range(4)]; k.near and k.tube([(math.sin(i * PI / 6) * .063, .002, math.cos(i * PI / 6) * .063) for i in range(13)], .004, "#B9BDB8", 4)
-            dustbin(k, .92, .085, 1.05); dustbin(k, 1.07, .080, .95)
+            dustbin(k, .92, .085, 1.05); dustbin(k, 1.07, .080, .95); climber(k, 1.02, 0, .30, .98, 9, "ivy", size=.25)
+        k.bar((-.56, .862, .085), (.12, .862, .085), .20, .014, "#7D8A8C", "metal", norm((0, 1, .22)), .003, 0, 9, keep=True, caps="flat"); [k.bar((-.22 + s * .31, .700, .010), (-.22 + s * .31, .838, .150), .022, .022, HONEYD, "timber", (0, 1, 0), 0, 0, caps=False) for s in (-1, 1) if not k.far]      # a small roof over the gate
         for i in range((4, 2, 0)[k.lod]):      # empty pallets
             y = .014 + .046 * i; dx = .012 * (i % 2)
             if k.near: [k.box(.30, .009, .030, ("#A98A62", "#9A7A54", "#B29468")[(i + q) % 3], -.86 + dx, y + .034, .032 + q * .037, b=0, surf="planks", grid=12) for q in range(3)]; [k.box(.030, .034, .11, "#8C6E4A", -.86 + dx + q * .13, y, .069, b=0, surf="planks", grid=12) for q in (-1, 0, 1)]

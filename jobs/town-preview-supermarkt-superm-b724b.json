@@ -1,0 +1,9 @@
+{
+ "id": "1798104861",
+ "script": "design/blender/town/preview_supermarkt.py",
+ "args": [
+  "supermarkt:1",
+  "back",
+  "right"
+ ]
+}
