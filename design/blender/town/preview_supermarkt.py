@@ -1,5 +1,5 @@
 """A quick look at a model without the app: rough pictures with Cycles (surfaces in their plain colours, leaves as green cards, no relief).
-  python design/blender/any.py --online design/blender/town/preview_supermarkt.py supermarkt:1 supermarkt:3 -- street left back top
+  python design/blender/any.py --online design/blender/town/preview_supermarkt.py supermarkt:1 supermarkt:3:2 street left back top      (id:level:detail, detail 0 near, 1 middle, 2 far; before build.py leaves out the smallest pieces)
 Pictures: design/blender/town/sm/look/<id>-<level>.jpg. Only for shapes and the arrangement; the app decides how it really looks."""
 import os, sys, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np, kit, registry, layout, build
@@ -21,10 +21,10 @@ def material(key, img, night):
     if surf == "art" and color == "#FFF1C4": b.inputs["Emission Color"].default_value = (1, .85, .5, 1); b.inputs["Emission Strength"].default_value = 12 if night else .3
     if surf == "cut": b.inputs["Alpha"].default_value = .45
     return m
-def scene(name, level, night):
+def scene(name, level, night, lod=0):
     global COLORS
     for c in (D.objects, D.meshes, D.materials, D.lights, D.cameras): [c.remove(o) for o in list(c)]
-    a = registry.ASSETS[name]; COLORS = a["colors"] or {}; k = kit.Kit(0, a["seed"]); a["fn"](k); f = build.bend(k, a["seed"], k.wob); G = {}; tris = {}
+    a = registry.ASSETS[name]; COLORS = a["colors"] or {}; k = kit.Kit(lod, a["seed"]); a["fn"](k); f = build.bend(k, a["seed"], k.wob); G = {}; tris = {}
     for node, surf, P, N, uv, color, ao, solid, wear, wind, fin, mo, di in k.polys:
         lo, hi = k.nodes[node]["lv"]
         if not lo <= level <= hi: continue
@@ -46,12 +46,12 @@ def shoot(view):
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]; views = [q for q in a if q.replace("night-", "") in CAM] or ["street", "left", "back", "top"]
     for s in [q for q in a if q.split(":")[0] in registry.ASSETS]:
-        n, _, lv = s.partition(":"); P = []; was = None
+        n, lv, lod = (s.split(":") + ["1", "0"])[:3] if s.count(":") else (s, "1", "0"); P = []; was = None
         for v in views:
             night = v.startswith("night-")
-            if night != was: scene(n, int(lv or 1), night); was = night
+            if night != was: scene(n, int(lv), night, int(lod)); was = night
             P.append(shoot(v.replace("night-", "")))
-        cols = 2 if len(P) > 1 else 1; P += [P[0] * 0] * (-len(P) % cols); save(os.path.join(LOOK, f"{n}-{lv or 1}.jpg"), np.concatenate([np.concatenate(P[i:i + cols], 1) for i in range(0, len(P), cols)]), quality=88)
+        cols = 2 if len(P) > 1 else 1; P += [P[0] * 0] * (-len(P) % cols); save(os.path.join(LOOK, f"{n}-{lv}{('', '-mid', '-far')[int(lod)]}.jpg"), np.concatenate([np.concatenate(P[i:i + cols], 1) for i in range(0, len(P), cols)]), quality=88)
     if os.path.exists(os.path.join(LOOK, "one.png")): os.remove(os.path.join(LOOK, "one.png"))
 if __name__ == "__main__":
     try: main()
