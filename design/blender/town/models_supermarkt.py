@@ -33,7 +33,7 @@ def cart(k, x, z, ry=0, bar=TEAL):
     """A shopping trolley; its handle looks towards -z, the next one slides into it from behind."""
     if k.far: return
     with k.at(x, .010, z, ry=ry):
-        t = lambda p, r=.0048, c=ZINC, s=4: k.tube(p, r, c, s, keep=True); W0, W1 = .100, .074; Y0, Y1 = .185, .325; zb, zf = -.130, .165      # wide at the handle, narrow in front
+        t = lambda p, r=.0048, c=ZINC, s=4: k.tube(p, r, c, s if k.near else 3, keep=True); W0, W1 = .100, .074; Y0, Y1 = .185, .325; zb, zf = -.130, .165      # wide at the handle, narrow in front
         rim = [(-W0, Y1 + .012, zb), (W0, Y1 + .012, zb), (W1, Y1 - .010, zf), (-W1, Y1 - .010, zf)]; low = [(-W0 * .82, Y0 - .012, zb + .025), (W0 * .82, Y0 - .012, zb + .025), (W1 * .82, Y0 + .012, zf - .030), (-W1 * .82, Y0 + .012, zf - .030)]
         def wire(a, b, c, d, u=1.6, v=.8): cx, cy, cw, ch = layout.B["wire"]; f = lambda s, q: (cx + 1 + (cw - 2) * min(1, s * u / 1.6), cy + ch - 1 - (ch - 2) * min(1, q * v)); k.poly([a, b, c, d], [f(0, 0), f(1, 0), f(1, 1), f(0, 1)], "#C9CED2", "cut", two=True)
         wire(low[1], low[2], rim[2], rim[1]); wire(low[3], low[0], rim[0], rim[3]); wire(low[2], low[3], rim[3], rim[2], 1.0); wire(low[0], low[1], rim[1], rim[0], 1.1); wire(low[0], low[3], low[2], low[1])
@@ -95,10 +95,10 @@ def groceries(k, x, y, z, s=1.0, ry=0):
             e = (cx + math.sin(a) * .05, h + .052, cz + .010); k.tube([(cx, h * .7, cz), (cx + math.sin(a) * .03, h + .024, cz + .006), e], [.012, .0190, .0150], ("#D9752E", "#CC6A26", "#E08038")[i], 8, "plaster", keep=True); [k.spray(e, (math.sin(a) + .5 * math.sin(q * 2.4), 1, .5 * math.cos(q * 2.4)), .085, "potato", q, .3, .8, e, (.7, 1), wind=(.1, .5), segs=1) for q in range(3 if k.near else 1)]
         if not k.far:      # milk and an apple
             with glazed(k, "satin"): k.box(.058, .120, .050, "#F1F0E8", .066, h * .7, .030, b=.004, ry=.12, keep=True); k.near and k.box(.0592, .036, .0512, "#4E82A6", .066, h + .004, .030, b=0, ry=.12); fruit(k, .012, h * .96, .010, .034, "#B23B2C", n=9); k.poly([(.038, h * .7 + .120, .026), (.094, h * .7 + .120, .026), (.092, h * .7 + .152, .030), (.040, h * .7 + .152, .030)], [(0, 0)] * 4, "#F1F0E8", "painted", two=True)
-def fanplate(k, r=.062, n=12):
-    """A fan in the middle shape: one round plate of wedges, every third one a light blade (near they are tubes)."""
-    P = [(math.sin(2 * PI * j / n + .4) * r, 0, math.cos(2 * PI * j / n + .4) * r) for j in range(n + 1)]
-    for j in range(n): k.poly([(0, 0, 0), P[j], P[j + 1]], [(0, 0), (.02, 0), (.02, .02)], "#2E3436" if j % 3 else "#8E989C", "metal", (0, 1, 0))
+def fanplate(k, r=.068, n=12):
+    """A fan in the middle shape: a dark round plate and four slim light blades that meet in its middle (near they are tubes)."""
+    ring = lambda a, q=r, y=0: (math.sin(a) * q, y, math.cos(a) * q); k.poly([ring(2 * PI * j / n) for j in range(n)], [(0, 0)] * n, "#2E3436", "metal", (0, 1, 0))
+    for i in range(4): a = i * PI / 2 + .4; k.poly([(0, .003, 0), ring(a - .16, r, .003), ring(a + .16, r, .003)], [(0, 0), (.02, 0), (.02, .02)], "#A9B3B6", "metal", (0, 1, 0))
 def solar(k, x, w=.205, d=.335, n=2, rows=1):
     """A panel of dark glass with fine silver lines, lying on the roof (in the frame of the slope: y is its normal, z down the slope)."""
     for i in range(n):
@@ -163,10 +163,10 @@ def supermarkt(k):
         k.poly([(x, y, -.030) for x, y in T], [(x / .8, y / .8) for x, y in T], WALL, "plaster", (0, 0, 1))
         rake = lambda s: ((s * (W + .035), PY - .032, -t / 2 + .006), (0, top - .022, -t / 2 + .006)); [beam(*rake(s), t + .006, .052, up=(s * prise, W, 0)) for s in (-1, 1)]; beam((0, PY + .01, -t / 2), (0, top - .05, -t / 2), .040, .036, up=(0, 0, 1))
         if not k.far: [beam((s * .02, PY + .035, -t / 2 - .003), (s * .245, g(.245) - .012, -t / 2 - .003), .030, .030, up=(0, 0, 1)) for s in (-1, 1)]
-        with k.at(0, PY + .148, .004, rx=PI / 2):      # the player sees the middle shape from the pavement: ring and plate have the same 20 / 12 / 8 corners, so no edge of one looks out behind the other
+        with k.at(0, PY + .148, .004, rx=PI / 2):      # the player sees the middle shape from the pavement: ring and plate have the same 20 / 16 / 8 corners, so no edge of one looks out behind the other
             if k.far: k.disc(.100, CREAM, 0, -.004, 0, 8, surf="painted", exact=True)
-            else: k.lathe([(.098, -.016), (.100, -.004), (.094, .004), (.088, .001)], CREAM, 20 if k.near else 22, surf="painted", cap=False, keep=True)      # (22 * .55 = 12)
-            k.disc(.090, "#3D716B", 0, .001, 0, (20, 12, 8)[k.lod], surf="painted", exact=True)
+            else: k.lathe([(.098, -.016), (.100, -.004), (.094, .004), (.088, .001)] if k.near else [(.100, -.012), (.094, .004), (.088, .001)], CREAM, 20 if k.near else 29, surf="painted", cap=False, keep=True)      # (29 * .55 = 16)
+            k.disc(.090, "#3D716B", 0, .001, 0, (20, 16, 8)[k.lod], surf="painted", exact=True)
         k.pic(0, PY + .148 - .056, .112, .112, "trolley", .0075)
     with k.on("+z", pf, px): gate(k)
     for s, fc in ((-1, "-x"), (1, "+x")):      # its sides: a narrow pane between posts, boards above it
@@ -230,7 +230,7 @@ def supermarkt(k):
         beam((tx + x * .165, .596 if x < 0 else .652, -.01), (tx + x * .165, .596 if x < 0 else .652, .88), .030, .032)
     k.bar((tx, .660, -.045), (tx, .660, .915), .43, .014, "#7D8A8C", "metal", norm((-.17, 1, 0)), .003, 0, 9, keep=True, caps="flat"); k.tube([(tx - .222, .614, -.04), (tx - .222, .614, .91)], .014, ZINC, 5)
     if not k.far: k.tube([(tx - .118, .10, .04), (tx - .118, .10, .82)], .007, ZINC, 4, keep=True); k.tube([(tx + .118, .10, .04), (tx + .118, .10, .82)], .007, ZINC, 4, keep=True)
-    with k.at(tx, .600, .826): framed(k, 0, 0, .32, .080, "sign:wagen", .010)
+    with k.at(tx, .564, .826): framed(k, 0, 0, .32, .080, "sign:wagen", .010)      # its left upper corner must stay under the slanting roof (.626 there)
     if k.far: k.box(.18, .26, .52, "#9AA4A8", tx, .05, .36, b=0, surf="metal", keep=True)
     for i in range(4): cart(k, tx, .22 + .092 * i, 0)
     # bottles, bicycles, light
