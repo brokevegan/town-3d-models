@@ -1,0 +1,11 @@
+{
+ "name": "town-preview-supermarkt-baecke-af95c",
+ "id": "1798104431",
+ "exit": 0,
+ "seconds": 226,
+ "files": [
+  "design/blender/town/sm/look/supermarkt-1.jpg",
+  "design/blender/town/sm/look/baeckerei-3.jpg",
+  "design/blender/town/sm/look/cafe-3.jpg"
+ ]
+}
