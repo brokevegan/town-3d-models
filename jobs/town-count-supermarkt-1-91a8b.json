@@ -1,0 +1,8 @@
+{
+ "id": "1798120809",
+ "script": "design/blender/town/count.py",
+ "args": [
+  "supermarkt",
+  "1"
+ ]
+}
