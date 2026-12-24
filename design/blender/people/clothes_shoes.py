@@ -168,7 +168,7 @@ def trouser_legs(B, q):
     if q not in _LEGS: _LEGS[q] = [cloth(PARTS[n](B, q)[0]).bvh() for n in ("bottom:jeans", "bottom:trousers") + (("bottom:cargo",) if q > 1 else ())]
     return _LEGS[q]
 def narrow_hems(B, q):
-    """Chinos and joggers of the levels 2 and 3: they take the upper shaft out of the picture themselves, but the ankle of the shoe has to go into their hem."""
+    """Chinos and joggers of the levels 1 to 3: they take the upper shaft out of the picture themselves, but the ankle of the shoe has to go into their hem."""
     if (q, "cuff") not in _LEGS: _LEGS[q, "cuff"] = [cloth(PARTS[n](B, q)[0]).bvh() for n in ("bottom:chinos", "bottom:joggers")]
     return _LEGS[q, "cuff"]
 def leggings_at(B):
@@ -186,7 +186,7 @@ def under(B, q, m, gap=None, free=False, least=.006, ease=0.0):
         if not .23 < p[1] < 1.5: continue
         c = V3(np.interp(p[1], Y, C[:, 0]), p[1], np.interp(p[1], Y, C[:, 2])); d = p - c; l = np.linalg.norm(d)
         if l < .02: continue
-        d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr + (narrow_hems(B, q) if q > 1 and .26 < p[1] < .52 else [])) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
+        d = d / l; h = min((x[3] for x in (t.ray_cast(Vector(c), Vector(d), .60) for t in tr + (narrow_hems(B, q) if q and .26 < p[1] < .52 else [])) if x[0] is not None), default=None); k = sk.ray_cast(Vector(c + d), Vector(-d), 1.0)
         if h is not None and k[0] is not None: K.append((i, d, l - 1 + k[3], h - gap - (.012 * smooth(.55, .80, p[1]) if q == 1 else .007 * smooth(.85, 1.05, p[1])) - 1 + k[3], math.atan2(d[0], d[2]) / TAU % 1 * 16, (p[1] - .23) / .06))
     G = np.zeros((23, 16)); tall = max(p[1] for p in m.v) > HIGH; wide, more = {}, {}
     if tall and q == 0:      # how far the leggings stand off: the shaft has to go over them
@@ -313,15 +313,15 @@ def shoe(*names):
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q:
-                    full, tall, n_, shaft = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q == 2 and x.v or q == 3 and (n in ("hiking", "hightops") or free)      # shaft: these get a ring of points at the hem (the others do without, they need their few triangles for sole and heel)
+                    full, tall, n_, shaft, hem = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q == 1 and any(a[2] == "legL" for a in m.a) or q == 2 and x.v or q == 3 and (n in ("hiking", "hightops") or free), .46 if q == 1 else .405      # shaft: these get a ring of points at the hem (the others do without, they need their few triangles for sole and heel)
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
-                        if shaft: belt(m, .405, True)
+                        if shaft: belt(m, hem, True)
                         if count(m) <= b: break
                         n_ -= count(m) - b
-                if q > 1 and shaft:      # (long trousers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
-                    m.a = [(a[0], a[1], "legL", *a[3:]) if a[2] == "shoe" and a[0] != "skin" and np.mean([m.v[i][1] for i in f]) > .405 else a for f, a in zip(m.f, m.a)]
+                if q and shaft:      # (long trousers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
+                    m.a = [(a[0], a[1], "legL", *a[3:]) if a[2] == "shoe" and a[0] != "skin" and np.mean([m.v[i][1] for i in f]) > hem else a for f, a in zip(m.f, m.a)]
                 if q > 1:
                     m.add(x)
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
