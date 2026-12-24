@@ -593,7 +593,7 @@ def skirt(m, B, q, rows, n, folds=7, deep=.05, slot="top", ph=.3, lining=True, h
     for a, b in zip(R, R[1:]): m.bridge(b, a, slot=slot, reg="skirt")
     if q < 2: L = [m.v[i] for i in R[-1]]; c = np.mean(L, axis=0); I = [p - unit((p - c) * V3(1, 0, 1)) * hem + V3(0, .004, 0) for p in L]; I = m.ring(I, [m.w[i].copy() for i in R[-1]]); m.bridge(R[-1], I, slot=slot, reg="skirt")
     if q < 2 and lining:      # closes the view up into the skirt
-        k = max(1, n // 20); t = min(.9, .20 / max(.05, rows[-2][0] - y0)); I = range(0, n, k); C = (np.mean([m.v[i] for i in R[-1]], axis=0), np.mean([m.v[i] for i in R[-2]], axis=0)); P = [lerp(m.v[R[-1][i]], m.v[R[-2][i]], t) for i in I]; c = lerp(C[0], C[1], t); P = [p - unit((p - c) * V3(1, 0, 1)) * .022 for p in P]; r = m.ring(P, [wmix(m.w[R[-1][i]], m.w[R[-2][i]], t) for i in I]); m.face(tuple(r), slot=slot, reg="under_", tone=.32)      # just above the hem: when a person sits, nobody looks up to where the legs are left out
+        k = max(1, n // 20); t = min(.9, .20 / max(.05, rows[-2][0] - y0)); I = range(0, n, k); C = (np.mean([m.v[i] for i in R[-1]], axis=0), np.mean([m.v[i] for i in R[-2]], axis=0)); P = [lerp(m.v[R[-1][i]], m.v[R[-2][i]], t) for i in I]; c = lerp(C[0], C[1], t); P = [p - unit((p - c) * V3(1, 0, 1)) * .022 for p in P]; r = m.ring(P, [wmix(m.w[R[-1][i]], m.w[R[-2][i]], t) for i in I]); m.face(tuple(r), slot=slot, reg="under_", tone=.56)      # just above the hem: when a person sits, nobody looks up to where the legs are left out
     return R
 
 # necklines: functions that are positive where cloth is cut away
