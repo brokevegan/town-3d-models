@@ -1,0 +1,10 @@
+{
+ "name": "people-fit-e9f8a",
+ "id": "1798075221",
+ "exit": 0,
+ "seconds": 331,
+ "files": [
+  "design/blender/people/out/fit.json",
+  "design/blender/people/out/base.cache"
+ ]
+}
