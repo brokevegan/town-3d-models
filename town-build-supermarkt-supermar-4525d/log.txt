@@ -1,0 +1,17 @@
+  small pieces left out for the limit of 20000: 263 faces, and 806 at the higher levels, up to 0.06 long
+  detail 0: 1048 of 12388 faces left out
+  small pieces left out for the limit of 4000: 580 faces, up to 0.16 long
+  detail 1: 692 of 2894 faces left out
+  small pieces left out for the limit of 700: 140 faces, up to 0.50 long
+  detail 2: 173 of 556 faces left out
+  near 185 KB: once more with 4000 steps per unit (.65 mm instead of .37)
+  small pieces left out for the limit of 20000: 263 faces, and 806 at the higher levels, up to 0.06 long
+  detail 0: 1048 of 12388 faces left out
+  small pieces left out for the limit of 4000: 580 faces, up to 0.16 long
+  detail 1: 692 of 2894 faces left out
+  small pieces left out for the limit of 700: 140 faces, up to 0.50 long
+  detail 2: 173 of 556 faces left out
+  supermarkt       triangles near/middle/far [[19726, 3365, 619], [19990, 3781, 693], [19996, 3985, 652]]  near 178 KB, rest 55 KB, height 2.183, 7 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
