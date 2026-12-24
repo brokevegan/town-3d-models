@@ -2,6 +2,7 @@
 Its signs, posters and the rooms behind its windows lie on the second sheet of boards (town-b2.webp): the signs in the upper half, the
 four rooms (interiors_supermarkt.py) in the lower half. The loader treats the lower half of that sheet as rooms with depth."""
 import math
+from contextlib import nullcontext
 from registry import asset
 from kit import *
 import layout
@@ -52,8 +53,8 @@ def bottlebank(k, x, z, ry=0, c="#3F6E54", s=1.0):
         k.lathe(body, c, 20, surf="plaster", cap=False, keep=True)
         if k.far: return
         k.lathe([(.129, .196), (.134, .204), (.129, .214)] if k.near else [(.1335, .196), (.1335, .214)], mixhex(c, "#1E2A26", .35), 20, surf="painted", cap=False); k.tube([(0, .372, -.018), (0, .402, -.014), (0, .402, .014), (0, .372, .018)], .0052, ZINC, 4)
-        for a in (-.62, .62, PI - .62, PI + .62):      # the holes: a rubber ring and a dark disc
-            with k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
+        for a in (-.62, .62, PI - .62, PI + .62):      # the holes: a rubber ring and a dark disc (middle shape: only at levels 1 and 2, because at level 3 the builder would throw them out, and then at every level)
+            with k.level(1, 2) if k.lod == 1 else nullcontext(), k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
         with k.at(0, .118, .1262): k.pic(0, -.044, .132, .088, "altglas", .004); k.box(.140, .096, .006, "#D8CDB4", 0, -.048, -.003, b=0, surf="painted")
 def cyclestand(k, x, z, n=3, gap=.115, ry=0):
     """Hoops of steel tube to lean a bicycle on."""
@@ -106,6 +107,8 @@ def solar(k, x, w=.205, d=.335, n=2, rows=1):
             cx, cz = x + (i - (n - 1) / 2) * (w + .008), (j - (rows - 1) / 2) * (d + .008)
             with k.having(finish="glass"): k.poly([(cx - w / 2, .030, cz + d / 2), (cx + w / 2, .030, cz + d / 2), (cx + w / 2, .030, cz - d / 2), (cx - w / 2, .030, cz - d / 2)], [(0, 0), (.3, 0), (.3, .5), (0, .5)], "#22344E", "metal", (0, 1, 0), ao=1)
             if k.far: continue
+            if not k.near:      # farther away: a light sheet a little larger than the panel, and its lower edge
+                a, b = w / 2 + .005, d / 2 + .005; k.poly([(cx - a, .029, cz + b), (cx + a, .029, cz + b), (cx + a, .029, cz - b), (cx - a, .029, cz - b)], [(0, 0), (.3, 0), (.3, .5), (0, .5)], ZINC, "metal", (0, 1, 0), ao=1); k.poly([(cx - a, 0, cz + b), (cx + a, 0, cz + b), (cx + a, .029, cz + b), (cx - a, .029, cz + b)], [(0, 0), (.3, 0), (.3, .05), (0, .05)], ZINC, "metal", (0, 0, 1)); continue
             for s in (-1, 1): k.box(.009, .034, d, ZINC, cx + s * w / 2, 0, cz, b=0, hide="-y"); k.box(w, .034, .009, ZINC, cx, 0, cz + s * d / 2, b=0, hide="-y")
             if k.near:
                 L = [(q / 4 * w - w / 2, None) for q in (1, 2, 3)] + [(None, q / 6 * d - d / 2) for q in range(1, 6)]
