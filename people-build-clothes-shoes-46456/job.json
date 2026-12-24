@@ -1,0 +1,12 @@
+{
+ "name": "people-build-clothes-shoes-46456",
+ "id": "1798095543",
+ "exit": 0,
+ "seconds": 111,
+ "files": [
+  "design/blender/people/out/people-clothes_shoes-hi.bin",
+  "design/blender/people/out/clothes_shoes.cache",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-clothes_shoes.bin"
+ ]
+}

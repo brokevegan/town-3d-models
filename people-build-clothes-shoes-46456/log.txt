@@ -1,0 +1,61 @@
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+   weld: 2 faces upside down, 0 left
+   weld: level 1 still upside down at [-0.21, 4.84, 0.17] edges [0.09, 0.11, 0.14, 0.06]
+   weld: 2 faces upside down, 1 left
+   weld: level 1 still upside down at [-0.24, 4.82, 0.17] edges [0.31, 0.21, 0.13]
+   weld: 2 faces upside down, 1 left
+   weld: level 1 still upside down at [0.2, 4.81, 0.19] edges [0.07, 0.1, 0.11]
+   weld: level 1 still upside down at [-0.2, 4.81, 0.19] edges [0.11, 0.1, 0.07]
+   weld: 4 faces upside down, 2 left
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.13, 0.11, 0.06, 0.18]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.17] edges [0.11, 0.13, 0.18, 0.06]
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 0 left
+   weld: level 1 still upside down at [-0.17, 4.8, 0.19] edges [0.16, 0.11, 0.08]
+   weld: level 1 still upside down at [-0.07, 4.76, 0.23] edges [0.25, 0.08, 0.27]
+   weld: 2 faces upside down, 2 left
+   weld: level 1 still upside down at [-0.23, 4.82, 0.17] edges [0.32, 0.24, 0.12]
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.12, 0.11, 0.06, 0.17]
+   weld: 2 faces upside down, 2 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   weld: 1 faces upside down, 0 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   armpit: still 1 faces turn over
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+  shoes:sneakers: 2924 / 812 / 260 / 170 triangles, 70.8 s
+  shoes:hightops level 1: 796 triangles, budget 744
+  shoes:hightops: 2948 / 840 / 254 / 170 triangles, 1.3 s
+  shoes:hiking level 1: 796 triangles, budget 744
+  shoes:hiking: 3000 / 840 / 258 / 170 triangles, 1.3 s
+  shoes:ankleboots level 1: 906 triangles, budget 840
+  shoes:ankleboots: 2982 / 838 / 260 / 170 triangles, 1.3 s
+  shoes:boots level 1: 990 triangles, budget 840
+  shoes:boots: 2986 / 840 / 258 / 168 triangles, 1.7 s
+  shoes:wellies level 1: 860 triangles, budget 840
+  shoes:wellies: 2772 / 838 / 258 / 164 triangles, 1.2 s
+  shoes:loafers level 1: 850 triangles, budget 840
+  shoes:loafers: 2946 / 816 / 260 / 168 triangles, 1.4 s
+  shoes:flats level 1: 1052 triangles, budget 840
+  shoes:flats: 2974 / 838 / 260 / 170 triangles, 1.6 s
+  shoes:heels level 1: 944 triangles, budget 840
+  shoes:heels: 2580 / 832 / 258 / 168 triangles, 1.5 s
+  shoes:sandals level 1: 964 triangles, budget 840
+  shoes:sandals: 2848 / 838 / 260 / 170 triangles, 1.8 s
+  shoes:clogs level 1: 932 triangles, budget 840
+  shoes:clogs: 2996 / 838 / 260 / 168 triangles, 1.6 s
+  shoes:slippers level 1: 918 triangles, budget 840
+  shoes:slippers: 2910 / 800 / 260 / 170 triangles, 1.5 s
+written kB [264, 512]
+time 103.3
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
