@@ -199,7 +199,7 @@ def supermarkt(k):
     with plainback(k): k.gable(bw, 2 * hw, Y, rise, "roof", x=X, z=zr, over=over, ends=ends, barge=HONEYD, rafters=None, sag=.012, pipes=[(bw / 2 - .04, -Y + .02)], gutter=True)
     L_ = pf - zr - .02; k.gable(L_, pw, PY, prise, "roof", x=px, z=(pf + zr) / 2, over=.095, ends=.085, ridge="z", barge=HONEY, rafters=None, sag=.004, gutter=False)
     if k.near:      # lead where the two roofs meet
-        for s in (-1, 1): e = (PY - Y) ; xe = lambda y: px + s * (pw / 2) * (1 - (y - PY) / prise); ys = (Y - .038, Y + rise); k.bar((xe(ys[0]), ys[0] + .046, zr + hw * (1 - (ys[0] - Y) / rise)), (xe(ys[1]), ys[1] + .040, zr), .056, .008, LEAD, "metal", (0, 1, .4), 0, 0, 9, caps=False)
+        for s in (-1, 1): e = (PY - Y) ; xe = lambda y: px + s * (pw / 2) * (1 - (y - PY) / prise); ys = (Y - .038, Y + rise); k.bar((xe(ys[0]), ys[0] + .046, zr + hw * (1 - (ys[0] - Y) / rise)), (xe(ys[1]), ys[1] + .040, zr), .044, .008, IRON, "metal", (0, 1, .4), 0, 0, 9, caps=False)
     k.box(.22, .030, .17, HONEYD, px, PY + prise + .012, pf - .06, surf="planks", b=.005, keep=True); groceries(k, px, PY + prise + .040, pf - .06, 1.22, -.10)
     # ----- in front of the shop -----
     def fruitstand(x, z, fills, w=.185):      # a stand with two steps, a price card at every crate
