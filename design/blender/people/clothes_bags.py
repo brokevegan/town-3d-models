@@ -182,7 +182,7 @@ def toolbelt(B, q, id):
         if big: H(-.10, .0, -.16, .10, .022, "metal", 6); H(-.10, .0, .10, .27, lambda x: .036 - .010 * abs(x - .5), "yellow", 7); H(.08, .02, -.16, .20, .013, "red", 6); H(.12, -.02, -.16, .16, .016, "wood", 6)
         else: H(.02, .0, -.16, .15, .024, "blue", 6); H(-.07, .01, -.16, .17, .022, "blue", 6)
     # the hammer hangs behind on the right
-    p, n, t = at_belt(P, N, -2.05); n = unit(n * V3(1, 0, 1)); t = unit(np.cross(Y, n)); w = wmix(W(hips=1), W(legR=1), .18); o = p + n * .050; tube([o + Y * .10, o - Y * .55], lambda k: (.026 + .006 * k, .020 + .004 * k), [8, 5][q], m=m, slot="wood", reg="torso", w=w); tube([o + Y * .115 - t * .085, o + Y * .115 + t * .02], .040, [8, 5][q], m=m, slot="steel", reg="torso", w=w)
+    p, n, t = at_belt(P, N, -2.05); n = unit(n * V3(1, 0, 1)); t = unit(np.cross(Y, n)); w = wmix(W(hips=1), W(legR=1), .18); o = p + n * .058; tube([o + Y * .10, o - Y * .20 + n * .014, o - Y * .46 + n * .062], lambda k: (.026 + .006 * k, .020 + .004 * k), [8, 5][q], m=m, slot="wood", reg="torso", w=w); tube([o + Y * .115 - t * .085, o + Y * .115 + t * .02], .040, [8, 5][q], m=m, slot="steel", reg="torso", w=w)
     tube([o + Y * .115 + t * .02, o + Y * .12 + t * .08, o + Y * .085 + t * .15], lambda k: (.034 - .022 * k, .030), [6, 4][q], m=m, slot="steel", reg="torso", w=w); strap(m, [o + t * .055 - n * .05 - Y * .03, o + t * .050 + n * .010 - Y * .03, o + n * .034 - Y * .03, o - t * .050 + n * .010 - Y * .03, o - t * .055 - n * .05 - Y * .03], [t, unit(t + n), n, unit(n - t), -t], .060, .010, "bag2", w, edge=.003)
     return m, dict(mats={"bag": ["leather", .55], "bag2": ["leather", .6], "yellow": ["plain", .4], "red": ["plain", .4]})
 

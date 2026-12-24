@@ -127,9 +127,9 @@ class Shoe:
         """The end of a sock between the shoe and the leg (hidden by long trousers)."""
         if s.q:      # a few clean rings that are kept out of the reduction, or the hem would be torn
             if FAR[0] > 1 and y1 > .6: return
-            n = [12, 8, 6][FAR[0]]; o = (.011 if FAR[0] else .035) + .17 * (1 - math.cos(pi / n)); low = lambda p, y: V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p
-            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(s.shaft[-1][0] - .008, -.016)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
-        n = 17; R = [s.x.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o, n)], None) for y, o in [(y, .034 if not s.shaft else .020 if y < s.shaft[-1][0] else .031) for y in ys] + [(y1 - .035, .042), (y1 - .030, .050), (y1, .051), (y1, .051), (y1 + .004, .014)]]
+            n = [12, 8, 6][FAR[0]]; o = (.011 if FAR[0] else .045) + .17 * (1 - math.cos(pi / n)); low = lambda p, y: V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p
+            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(s.shaft[-1][0] - .008, -.024)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
+        n = 17; R = [s.x.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o, n)], None) for y, o in [(y, .034 if not s.shaft else .022 if y < s.shaft[-1][0] else .034) for y in ys] + [(y1 - .035, .042), (y1 - .030, .050), (y1, .051), (y1, .051), (y1 + .004, .014)]]
         for k, (a, b) in enumerate(zip(R, R[1:])): k == len(R) - 3 or s.x.bridge(b, a, slot=slot, reg="legL", tone=tone)
     def lining(s, T, vs, d, slot, tone=.8):
         """The inside of an open upper."""

@@ -317,7 +317,7 @@ def felt(B, q, id):
     dent = lambda t, h: -.150 * gauss(abs(tw(t)) - .62, .26) * smooth(.12, .30, h) * smooth(.44, .30, h)
     side = lambda r, h, k=0: (lambda t: (r + dent(t, h), h * (1 + .07 * math.cos(t)) - .055 * k * gauss(math.sin(t) * r, .20) * (.62 + .38 * math.cos(t)), 0, 1 - smooth(0, .3, h)))
     prof = [side(1, 0), side(.997, .12), side(.975, .20), side(.935, .27), side(.88, .325), side(.80, .362, .6), side(.64, .378, 1.2), side(.34, .373, 1.75)] if not q else [side(1, 0), side(.995, .12), side(.94, .26), side(.82, .355, .6), side(.45, .375, 1.6)]
-    wide, high = lambda t: .185 + .012 * math.cos(2 * t), lambda t, x: x ** 1.4 * (.030 + .040 * abs(math.sin(t)) ** 2 - .085 * gauss(tw(t), .95) + .050 * gauss(tw(t - pi), .9)); look_ = dict(line=ln, meta=dict(mats={"hat": ["suede", .94], "hat2": ["twill", .62], "dark": ["leather", .6]}))
+    wide, high = lambda t: .185 + .012 * math.cos(2 * t), lambda t, x: x ** 1.4 * (.030 + .040 * abs(math.sin(t)) ** 2 - .085 * gauss(tw(t), .95) + .050 * gauss(tw(t - pi), .9)); look_ = dict(line=ln, press=dict(cap=.012), meta=dict(mats={"hat": ["suede", .94], "hat2": ["twill", .62], "dark": ["leather", .6]}))
     if FAR[0]: m, inner = far_hat(B, S, ([side(1, 0), side(1, .100), side(.94, .26), side(.80, .358, .6), side(.42, .372, 1.6)], [side(1, 0), side(1, .100), side(.92, .28), side(.55, .372, 1.0)]), .275, wide, high, "hat2"); return m, dict(inner=inner, **look_)
     inner = crown(m, S, T, prof, 4 if not q else 2, .262, B); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8); ribbon_round(m, S, T, inner, .008, .098)
     brimmed(m, S, T, wide, high, .011, rows=(0, .5, 1) if not q else (0, 1), edge_slot="hat2"); bow_flat(m, S, 1.50, .050, q, inner)
@@ -329,7 +329,7 @@ def cowboy(B, q, id):
     dent = lambda t, h: -.150 * gauss(abs(tw(t)) - 1.02, .42) * smooth(.16, .34, h) * smooth(.52, .36, h)
     side = lambda r, h, k=0: (lambda t: (r + dent(t, h), h * (1 + .10 * math.cos(t) + .04 * math.cos(2 * t)) - .066 * k * gauss(math.sin(t) * r, .22), 0, 1 - smooth(0, .3, h)))
     prof = [side(1, 0), side(.99, .12), side(.965, .21), side(.925, .30), side(.875, .375), side(.79, .425, .5), side(.62, .445, 1.1), side(.34, .440, 1.5)] if not q else [side(1, 0), side(.99, .12), side(.94, .27), side(.83, .405, .45), side(.45, .44, 1.4)]
-    wide, high = lambda t: .285 + .03 * math.cos(t) ** 2, lambda t, x: .200 * x ** 2.0 * abs(math.sin(t)) ** 2.4 - x * (.055 * gauss(tw(t), .75) - .075 * gauss(tw(t - pi), .8)); look_ = dict(line=ln, meta=dict(mats={"hat": ["suede", .92], "dark": ["leather", .6]}))
+    wide, high = lambda t: .285 + .03 * math.cos(t) ** 2, lambda t, x: .200 * x ** 2.0 * abs(math.sin(t)) ** 2.4 - x * (.055 * gauss(tw(t), .75) - .075 * gauss(tw(t - pi), .8)); look_ = dict(line=ln, press=dict(cap=.012), meta=dict(mats={"hat": ["suede", .92], "dark": ["leather", .6]}))
     if FAR[0]: m, inner = far_hat(B, S, ([side(1, 0), side(1, .080), side(.94, .27), side(.83, .405, .45), side(.42, .44, 1.4)], [side(1, 0), side(1, .080), side(.92, .30), side(.62, .435, .9)]), .375, wide, high, "leather"); return m, dict(inner=inner, **look_)
     inner = crown(m, S, T, prof, 4 if not q else 2, .375, B); ribbon_round(m, S, T, inner, .008, .078, slot="leather"); turn(m, S, T[::2] if q else T, [(1, 0, 0), (1, .06, -.010)], slot="dark", reg="cuff", tone=.8)
     brimmed(m, S, T, wide, high, .013, rows=(0, .33, .68, 1) if not q else (0, .5, 1), edge_slot="hat2", curved=True)
@@ -376,7 +376,7 @@ def kufi(B, q, id):
     ln = edge(.762, .672, .57); ro = rim_off(.014, .030); S = Seat(B, ln, ro); T = round_([32, 20][q]); m = Mesh(); z = lambda h, s, r=1.0: (lambda t: (r, h + (.020 if round(t / TAU * len(T)) % 2 else -.020) * s, .002))
     prof = [(1, 0, 0), (1, .030, .002), z(.075, 1), z(.105, 1), (1, .150, .003), z(.175, .35), z(.192, .35), (.985, .250, .003), (.955, .286), (.90, .302), (.55, .335), (.25, .345)] if not q else [(1, 0, 0), z(.075, 1), z(.105, 1), (.985, .25), (.93, .298), (.5, .338)]
     turn(m, S, T, prof, slot=["hat", "hat", "gold", "hat", "hat", "gold"] + ["hat"] * 6 if not q else ["hat", "gold"] + ["hat"] * 5, reg=["side"] * 8 + ["top"] * 5 if not q else ["side"] * 4 + ["top"] * 3, tone=[.86] + [1] * 7 + [.9] + [1] * 3 if not q else 1.0, close=(.348,)); B.lift(m, .022, ("head",)); inner = m.copy(); sweatband(m, B, round_(20), ln, ro)
-    return m, dict(inner=inner, line=ln, meta=dict(mats={"hat": ["canvas", .9], "gold": ["twill", .55, .15]}))
+    return m, dict(inner=inner, line=ln, press=dict(cap=.012), meta=dict(mats={"hat": ["canvas", .9], "gold": ["twill", .55, .15]}))
 
 # ---------- kitchen ----------
 @hat("toque", "baker")
