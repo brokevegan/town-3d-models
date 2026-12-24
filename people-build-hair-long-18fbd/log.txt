@@ -1,0 +1,23 @@
+  style:shoulder: 1883 / 615 / 207 / 64 triangles, 17.5 s
+  style:wavy: 2155 / 613 / 255 / 96 triangles, 19.5 s
+  style:long: 2005 / 627 / 251 / 92 triangles, 16.7 s
+  style:longbangs: 2173 / 695 / 299 / 100 triangles, 17.3 s
+  style:sweptlong: 1905 / 607 / 257 / 86 triangles, 17.4 s
+  style:longcurly: 3701 / 1097 / 255 / 96 triangles, 18.4 s
+  style:halfup: 2353 / 841 / 319 / 110 triangles, 21.1 s
+  style:pony: 2552 / 780 / 208 / 78 triangles, 9.3 s
+  style:highpony: 2644 / 808 / 208 / 86 triangles, 9.3 s
+  style:bun: 1672 / 572 / 160 / 78 triangles, 9.0 s
+  style:messybun: 2138 / 666 / 160 / 78 triangles, 9.2 s
+  style:bunlow: 1997 / 697 / 215 / 92 triangles, 15.6 s
+  style:manbun: 1702 / 544 / 160 / 78 triangles, 9.1 s
+  style:spacebuns: 2634 / 936 / 288 / 110 triangles, 15.9 s
+  style:braid: 2557 / 853 / 275 / 98 triangles, 15.8 s
+  style:braids: 3352 / 1092 / 330 / 102 triangles, 14.7 s
+  style:crownbraid: 2298 / 632 / 256 / 102 triangles, 9.1 s
+  style:pigtails: 3182 / 1022 / 320 / 108 triangles, 16.2 s
+written kB [251, 525]
+time 275.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
