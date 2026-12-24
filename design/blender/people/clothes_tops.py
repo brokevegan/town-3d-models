@@ -582,7 +582,8 @@ def girth(B, y, a, drape=1.0):
     if k not in B._h: P = B.hang(y, 0, drape, 36); o = V3(0, up(y), lerp(.03, -.05, smooth(4.6, 4.9, y))); B._h[k] = np.array([np.linalg.norm(p - o) for p in P])
     r = B._h[k]; x = (a / TAU * 36) % 36; i = int(x); return float(lerp(r[i % 36], r[(i + 1) % 36], x - i))
 def skirt_w(B, p):
-    y = dn(p[1]); k = .97 * smooth(3.42, 2.60, y); s = smooth(-.24, .24, p[0]); w = W(hips=1 - k, legL=k * s, legR=k * (1 - s)); return w if y < 2.90 else wmix(w, B.weights(p, SKIN), smooth(2.90, 3.42, y))
+    """Weights of a skirt: the hips above, the legs below; the hem goes over to the shins, so it falls over the knees of a person who sits."""
+    y = dn(p[1]); k = .97 * smooth(3.42, 2.60, y); s = smooth(-.24, .24, p[0]); d = smooth(2.40, 1.84, y) * (.45 + .16 * smooth(-.1, .3, p[2])); w = W(hips=1 - k, legL=k * s * (1 - d), shinL=k * s * d, legR=k * (1 - s) * (1 - d), shinR=k * (1 - s) * d); return w if y < 2.90 else wmix(w, B.weights(p, SKIN), smooth(2.90, 3.42, y))
 def skirt(m, B, q, rows, n, folds=7, deep=.05, slot="top", ph=.3, lining=True, hem=.016, sway=.35):
     """A skirt that hangs from the waist: rows = [(pattern height, distance from the body, flare to the side, flare to front and back)] from above to below."""
     R, big = [], None; A = [TAU * i / n for i in range(n)]; y1, y0 = rows[0][0], rows[-1][0]

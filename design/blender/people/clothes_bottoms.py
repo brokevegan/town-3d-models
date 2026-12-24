@@ -275,7 +275,6 @@ THIGH = lambda p: dn(p[1]) < 2.40
 def lining(m, B, q, w, to=2.20, slot="bottom"):
     """Short dark shorts below a skirt: nobody sees a gap when a person sits, climbs or jumps. They move with w, the weights of the skirt."""
     if q > 1: return
-    lo, up_ = m.trunk[0], m.trunk[1]; n = len(lo); k = max(2, n // 16 * 2 if n > 24 else 2); t = min(.9, .18 / max(.05, m.ys[-2] - m.ys[-1])); I = range(1, n, k); P = [lerp(m.v[lo[i]], m.v[up_[i]], t) for i in I]; c = np.mean(P, axis=0); m.face(tuple(m.ring([p - unit((p - c) * V3(1, 0, 1)) * .024 for p in P], [wmix(m.w[lo[i]], m.w[up_[i]], t) for i in I])), slot=slot, tone=.56)      # a piece of cloth just above the hem: seated, nobody looks up into the skirt
     x = legs(B, 2 + q, [(3, .3, .3, 0, 0, 0), (1, .3, .3, 0, 0, 0)], [(2.56,), (to,)] if q == 0 else [(to,)], trunk=(2.84,), band=(), off=-.15, ease=lambda y: lerp(.020, -.080, smooth(2.24, 2.50, y)), crotch=2.74, slot=slot); x.map(lambda p: V3(math.copysign(max(.012, abs(p[0]) - .030 * smooth(.36, .20, abs(p[0]))), p[0]), p[1], p[2] - .075 * smooth(.02, .16, p[2]))); x.paint(lambda c, a: (a[0], .70, a[2] or "")); x.w = [wmix(o, w(p, dn(p[1])), smooth(2.34, 2.56, dn(p[1]))) for p, o in zip(x.v, x.w)]; m.add(x)
 def ring_at(B, U, y, N, off, drape, extra=0): return [U.MID(y) + V3(math.cos(a), 0, math.sin(a)) * (U.trunk(y, a, drape) + off + extra) for a in [TAU * i / N for i in range(N)]]
 # ---------- the upper part of dungarees and pinafore ----------
