@@ -1,0 +1,12 @@
+{
+ "name": "town-preview-supermarkt-superm-20499",
+ "id": "1798105657",
+ "exit": 0,
+ "seconds": 247,
+ "files": [
+  "design/blender/town/sm/look/supermarkt-3-mid.jpg",
+  "design/blender/town/sm/look/supermarkt-1-far.jpg",
+  "design/blender/town/sm/look/supermarkt-3-far.jpg",
+  "design/blender/town/sm/look/supermarkt-1-mid.jpg"
+ ]
+}
