@@ -302,11 +302,11 @@ def shoe(*names):
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
-                        if q == 2 and max(p[1] for p in m.v) > .5: belt(m, .37)
+                        if q == 2 and max(p[1] for p in m.v) > .5: belt(m, .405)
                         if count(m) <= b: break
                         n_ -= count(m) - b
                 if q == 2:      # (chinos and joggers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
-                    m.a = [(a[0], a[1], "legL", *a[3:]) if a[2] == "shoe" and a[0] != "skin" and np.mean([m.v[i][1] for i in f]) > .37 else a for f, a in zip(m.f, m.a)]
+                    m.a = [(a[0], a[1], "legL", *a[3:]) if a[2] == "shoe" and a[0] != "skin" and np.mean([m.v[i][1] for i in f]) > .405 else a for f, a in zip(m.f, m.a)]
                 if q > 1:
                     m.add(x)
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
@@ -316,7 +316,7 @@ def shoe(*names):
                     k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .006, .012][q], into=.035) if k else None
                 under(B, q, m, free=free, ease=ease)
                 if q < 2: m.add(x)      # the sock keeps its distance from the leg: pressed in like the shaft, the calf came through it
-                if (q == 1 or q == 2 and not free) and max(p[1] for p in m.v) > .5: k = [i for i, a in enumerate(ref.a) if a[0] != "skin" and a[1] > .5]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .004, .002][q])
+                if (q == 1 or q == 2 and not free) and max(p[1] for p in m.v) > .5: k = [i for i, a in enumerate(ref.a) if a[0] != "skin" and a[1] > .5]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .004, .005][q])
                 if free: m.add(calf(B, q, m))
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
             PARTS["shoes:" + n] = go; OWNER["shoes:" + n] = fn.__module__; SHOES[n] = go
