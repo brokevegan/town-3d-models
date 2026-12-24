@@ -1,0 +1,12 @@
+{
+ "name": "people-build-clothes-bags-a4c27",
+ "id": "1798074568",
+ "exit": 0,
+ "seconds": 23,
+ "files": [
+  "design/blender/people/out/clothes_bags.cache",
+  "design/blender/people/out/people-clothes_bags.bin",
+  "design/blender/people/out/base.cache",
+  "design/blender/people/out/people-clothes_bags-hi.bin"
+ ]
+}
