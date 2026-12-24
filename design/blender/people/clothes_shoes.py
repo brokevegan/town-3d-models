@@ -232,7 +232,7 @@ def calf(B, q, m):
     """From afar the long triangles of the body's own shin would hang down outside of the shaft of a tall shoe. It is left out then, and this one takes its place: out of the shaft, up to the hem of shorts.
     Region "under": all long trousers and the leggings take it out of the picture (covers)."""
     n = 5 if q > 2 else 6; t = m.bvh(); rim_ = max(p[1] for p in m.v); x = Mesh(); R = []
-    for k, (y, out) in enumerate(((rim_ - .06, .012), (1.50, .012), (2.17, -.004))):      # up to the hem of shorts: the thigh of the body ends in points at the knee
+    for k, (y, out) in enumerate(((rim_ - .06, .012), *(((1.50, .012),) if q == 2 else ()), (2.17, -.004))):      # up to the hem of shorts: the thigh of the body ends in points at the knee
         y_ = y
         for _ in range(4): y_ += y - B.leg(y_, 0, n)[0][1]      # (leg() counts the height a little differently)
         P = B.leg(y_, 0, n); c = np.mean(np.array(P), axis=0); r = []
@@ -250,22 +250,28 @@ def over_leggings(B, q, m):
         a, b, c = (np.array(g.v[i]) for i in f)
         if min(a[0], b[0], c[0]) > 0 and min(a[1], b[1], c[1]) < rim_: P += [p for i in range(n + 1) for j in range(n + 1 - i) for p in [(a * i + b * j + c * (n - i - j)) / n] if .50 < p[1] < rim_ - .004]
     return clothes_bottoms.clear(m, B, .012, P=P)
-def belt(m, y):
+def belt(m, y, snap=False):
     """One more ring of points round the shaft at the height y, on the faces as they are: with few triangles a tall shaft has none between ankle and rim,
-    does not follow the calf, and the app (it looks at points only) does not notice that it stands under a trouser leg."""
+    does not follow the calf, and the app (it looks at points only) does not notice that it stands under a trouser leg.
+    snap: points close to the ring move onto it, so that every face there is cut (a face left whole beside a cut one opens a slit as soon as the points move)."""
     new, F, A = {}, [], []
+    if snap:
+        for i in {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}:
+            if abs(m.v[i][1] - y) < .03: m.v[i] = V3(m.v[i][0], y, m.v[i][2])
+    e = 1e-6 if snap else .03
     def at(a, b):
+        if snap and min(abs(m.v[a][1] - y), abs(m.v[b][1] - y)) < 1e-6: return a if abs(m.v[a][1] - y) < 1e-6 else b
         k = (min(a, b), max(a, b))
         if k not in new: t = (y - m.v[k[0]][1]) / (m.v[k[1]][1] - m.v[k[0]][1]); new[k] = m.vert(lerp(m.v[k[0]], m.v[k[1]], t), lerp(m.w[k[0]], m.w[k[1]], t))
         return new[k]
     for f, a in zip(m.f, m.a):
         s = [m.v[i][1] - y for i in f]
-        if a[0] == "skin" or min(s) > -.03 or max(s) < .03: F.append(f); A.append(a); continue
+        if a[0] == "skin" or min(s) > -e or max(s) < e: F.append(f); A.append(a); continue
         hi, lo = [], []
         for k, i in enumerate(f):
             j = f[(k + 1) % len(f)]; (hi if s[k] > 0 else lo).append(i)
             if (s[k] > 0) != (s[(k + 1) % len(f)] > 0): c = at(i, j); hi.append(c); lo.append(c)
-        for g in (hi, lo):
+        for g in (list(dict.fromkeys(hi)), list(dict.fromkeys(lo))):
             if len(g) == 4 and np.linalg.norm(m.v[g[0]] - m.v[g[2]]) > np.linalg.norm(m.v[g[1]] - m.v[g[3]]): g = g[1:] + g[:1]
             for k in range(1, len(g) - 1): F.append((g[0], g[k], g[k + 1])); A.append(a)
     m.f, m.a = F, A; return m
@@ -300,18 +306,18 @@ def shoe(*names):
     def deco(fn):
         for n in names:
             def go(B, q, n=n):
-                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); free = "shinB" in meta.get("hide", ()); b = BUDGET["shoes"][q] // 2 - count(x) - (24 if q == 2 else 20) * free
+                FAR[0] = max(0, q - 1); m, meta = fn(B, min(q, 1), n); FAR[0] = 0; x = orient(m.x) if m.x.v else Mesh(); free = "shinB" in meta.get("hide", ()); b = BUDGET["shoes"][q] // 2 - count(x) - (24 if q == 2 else 10) * free
                 if q < 2 and count(m) > b: print(f"  shoes:{n} level {q}: {2 * count(m)} triangles, budget {2 * b}")
                 m = orient(m); ref = m.copy().add(x)
                 if q > 1:      # from afar the skin stays well inside the shoe
                     leather = {i for f, a in zip(m.f, m.a) if a[0] != "skin" for i in f}; N = m.normals() if hasattr(m, "normals") else None
                     if N is not None: m.v = [p if i in leather else p - N[i] * .010 * smooth(.42, .30, p[1]) for i, p in enumerate(m.v)]
                 if q:
-                    full, tall, n_, shaft = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q == 2 and x.v or q == 3 and n in ("hiking", "hightops")      # shaft: wide shafts under narrow trousers get a ring of points at the hem (the slim ones do without, they need their few triangles for sole and heel)
+                    full, tall, n_, shaft = m, q == 1 and max(p[1] for p in m.v) > HIGH, b, q == 2 and x.v or q == 3 and (n in ("hiking", "hightops") or free)      # shaft: these get a ring of points at the hem (the others do without, they need their few triangles for sole and heel)
                     while True:      # (the ring costs some triangles, the rest makes room for it)
                         m = orient(slim(seen(full), n_))
                         if tall: belt(m, .72)
-                        if shaft: belt(m, .405)
+                        if shaft: belt(m, .405, True)
                         if count(m) <= b: break
                         n_ -= count(m) - b
                 if q > 1 and shaft:      # (long trousers leave the region "leg" out: what stands above their hem belongs to it, also on the long faces of this level)
