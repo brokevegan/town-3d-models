@@ -115,6 +115,19 @@ def solar(k, x, w=.205, d=.335, n=2, rows=1):
                 for a, b in L: r = .0011; f = [(cx + a - r, cz + d / 2), (cx + a + r, cz + d / 2), (cx + a + r, cz - d / 2), (cx + a - r, cz - d / 2)] if a is not None else [(cx - w / 2, cz + b + r), (cx + w / 2, cz + b + r), (cx + w / 2, cz + b - r), (cx - w / 2, cz + b - r)]; k.poly([(p, .0312, q) for p, q in f], [(0, 0)] * 4, "#8FA3B4", "metal", (0, 1, 0), ao=1)
 
 # ---------- the house ----------
+def crumbs(k, least=.10):
+    """Middle shape: leaves out separate pieces smaller than `least` before the builder counts. At level 3 it would throw them out anyway, and at every level;
+    but it counts level 1 first, and there it took the holes of the glass containers ("lv1-2"), which level 3 does not have."""
+    up = {}
+    def top(a):
+        while up.setdefault(a, a) != a: a = up[a]
+        return a
+    key = lambda q, p: (q[0], q[1], q[5], *(round(c * 2000) for c in p)); G = {}
+    for q in k.polys:
+        for p in q[2][1:]: up[top(key(q, p))] = top(key(q, q[2][0]))
+    for q in k.polys: G.setdefault(top(key(q, q[2][0])), []).append(q)
+    size = lambda Q: sum((max(p[c] for q in Q for p in q[2]) - min(p[c] for q in Q for p in q[2])) ** 2 for c in range(3)) ** .5 * (1.6 if Q[0][1] == "leaf" else 1)
+    gone = {id(q) for Q in G.values() if Q[0][0] != "lv1-2" and Q[0][1] not in ("windows", "shops", "boards") and size(Q) < least for q in Q}; k.polys = [q for q in k.polys if id(q) not in gone]
 @asset("supermarkt", 3, 2, "shops", seed=29, colors=dict(roof="#74493D"))
 def supermarkt(k):
     """A low hall with a tiled roof that reaches far out over the pavement on wooden posts, and a glazed porch with a gable of honey-coloured
@@ -266,6 +279,7 @@ def supermarkt(k):
         pennants(k, (xl - .06, Y - .03, fe + .13), (px - pw / 2 - .06, PY + .03, pf + .10), 8, .04, ("#C9743A", "#EADFC6", "#2F6F6A", "#D9A441")); pennants(k, (px + pw / 2 + .06, PY + .03, pf + .10), (xr + .06, Y - .03, fe + .13), 9, .04, ("#C9743A", "#EADFC6", "#2F6F6A", "#D9A441"))
         for i in range(2): cart(k, tx, .22 + .092 * (4 + i), 0)
         planter(k, .55, .905, .30, .10, .12, 0, flowers="mix")
+    if k.lod == 1: crumbs(k)
 @smooth()
 def clothblind(k, x, y, z, w, d, drop, cols):
     with k.at(0, 0, z): k.awning(x, y, w, d, cols, drop=drop, z=0, n=7, valance=.045)
