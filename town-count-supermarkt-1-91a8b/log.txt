@@ -1,0 +1,6 @@
+total 5531
+called by the model: [('lathe', 1099), ('wall', 856), ('box', 720), ('tube', 690), ('plaque', 392), ('bar', 352), ('walllamp', 348), ('-', 306), ('gable', 224), ('awning', 142), ('disc', 92), ('crate', 60), ('pic', 58), ('heap', 48), ('plinth', 32), ('tufts', 32), ('ball', 20), ('plant', 16)]
+made by: [('bar', 2020), ('lathe', 1327), ('tube', 780), ('wall', 466), ('-', 306), ('awning', 112), ('disc', 110), ('heap', 72), ('slope', 64), ('plant', 60), ('pic', 58), ('lantern', 36)]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
