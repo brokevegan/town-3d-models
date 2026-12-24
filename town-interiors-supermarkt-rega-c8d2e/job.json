@@ -1,0 +1,20 @@
+{
+ "name": "town-interiors-supermarkt-rega-c8d2e",
+ "id": "1798114489",
+ "exit": 0,
+ "seconds": 78,
+ "files": [
+  "design/blender/town/sm/kasse.png",
+  "design/blender/town/sm/regal-d.png",
+  "design/blender/town/sm/theke-d.png",
+  "design/blender/town/sm/theke.png",
+  "design/blender/town/sm/regal.png",
+  "design/blender/town/sm/kasse-d.png",
+  "design/blender/town/work/interiors/shop_regal-d.png",
+  "design/blender/town/work/interiors/shop_regal.png",
+  "design/blender/town/work/interiors/shop_theke-d.png",
+  "design/blender/town/work/interiors/shop_theke.png",
+  "design/blender/town/work/interiors/shop_kasse-d.png",
+  "design/blender/town/work/interiors/shop_kasse.png"
+ ]
+}
