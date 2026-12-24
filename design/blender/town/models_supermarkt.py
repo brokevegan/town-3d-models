@@ -44,6 +44,7 @@ def cart(k, x, z, ry=0, bar=TEAL):
             for sx, sz in ((-1, 0), (1, 0), (-1, 1), (1, 1)):
                 X, Z = sx * (W0 * .84 if not sz else W1 * .92), zb + .050 if not sz else zf - .014
                 with k.at(X, .020, Z, rz=PI / 2): k.lathe([(.017, -.006), (.017, .006)], "#26282B", 8, surf="painted")
+BANK = 1.35      # so high is a real one of this kind: 1.40 m beside a person of 1.75 m (.543 units beside .68)
 def bottlebank(k, x, z, ry=0, c="#3F6E54", s=1.0):
     """A round container for old glass with openings in its dome; the board says what belongs in it."""
     with k.at(x, 0, z, ry=ry, s=s):
@@ -93,6 +94,9 @@ def groceries(k, x, y, z, s=1.0, ry=0):
             e = (cx + math.sin(a) * .05, h + .052, cz + .010); k.tube([(cx, h * .7, cz), (cx + math.sin(a) * .03, h + .024, cz + .006), e], [.012, .0190, .0150], ("#D9752E", "#CC6A26", "#E08038")[i], 8, "plaster", keep=True); [k.spray(e, (math.sin(a) + .5 * math.sin(q * 2.4), 1, .5 * math.cos(q * 2.4)), .085, "potato", q, .3, .8, e, (.7, 1), wind=(.1, .5), segs=1) for q in range(3 if k.near else 1)]
         if not k.far:      # milk and an apple
             with glazed(k, "satin"): k.box(.058, .120, .050, "#F1F0E8", .066, h * .7, .030, b=.004, ry=.12, keep=True); k.near and k.box(.0592, .036, .0512, "#4E82A6", .066, h + .004, .030, b=0, ry=.12); fruit(k, .012, h * .96, .010, .034, "#B23B2C", n=9); k.poly([(.038, h * .7 + .120, .026), (.094, h * .7 + .120, .026), (.092, h * .7 + .152, .030), (.040, h * .7 + .152, .030)], [(0, 0)] * 4, "#F1F0E8", "painted", two=True)
+def fanblade(k, a, r=.055, w=.0085):
+    """Two opposite blades of a fan as one flat strip (for the middle shape; near they are tubes)."""
+    s, c = math.sin(a), math.cos(a); k.poly([(s * r * u + c * w * v, .003, c * r * u - s * w * v) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 0), (.2, 0), (.2, .03), (0, .03)], "#8E989C", "metal", (0, 1, 0))
 def solar(k, x, w=.205, d=.335, n=2, rows=1):
     """A panel of dark glass with fine silver lines, lying on the roof (in the frame of the slope: y is its normal, z down the slope)."""
     for i in range(n):
@@ -157,7 +161,10 @@ def supermarkt(k):
         k.poly([(x, y, -.030) for x, y in T], [(x / .8, y / .8) for x, y in T], WALL, "plaster", (0, 0, 1))
         rake = lambda s: ((s * (W + .035), PY - .032, -t / 2 + .006), (0, top - .022, -t / 2 + .006)); [beam(*rake(s), t + .006, .052, up=(s * prise, W, 0)) for s in (-1, 1)]; beam((0, PY + .01, -t / 2), (0, top - .05, -t / 2), .040, .036, up=(0, 0, 1))
         if not k.far: [beam((s * .02, PY + .035, -t / 2 - .003), (s * .245, g(.245) - .012, -t / 2 - .003), .030, .030, up=(0, 0, 1)) for s in (-1, 1)]
-        with k.at(0, PY + .148, .004, rx=PI / 2): k.lathe([(.098, -.016), (.100, -.004), (.094, .004), (.088, .001)], CREAM, 20 if k.near else 12, surf="painted", cap=False, keep=True); k.disc(.090, "#3D716B", 0, .001, 0, 20 if k.near else 12, surf="painted")
+        with k.at(0, PY + .148, .004, rx=PI / 2):      # the player sees the middle shape from the pavement: ring and plate have the same 20 / 12 / 8 corners, so no edge of one looks out behind the other
+            if k.far: k.disc(.100, CREAM, 0, -.004, 0, 8, surf="painted", exact=True)
+            else: k.lathe([(.098, -.016), (.100, -.004), (.094, .004), (.088, .001)], CREAM, 20 if k.near else 22, surf="painted", cap=False, keep=True)      # (22 * .55 = 12)
+            k.disc(.090, "#3D716B", 0, .001, 0, (20, 12, 8)[k.lod], surf="painted", exact=True)
         k.pic(0, PY + .148 - .056, .112, .112, "trolley", .0075)
     with k.on("+z", pf, px): gate(k)
     for s, fc in ((-1, "-x"), (1, "+x")):      # its sides: a narrow pane between posts, boards above it
@@ -187,7 +194,7 @@ def supermarkt(k):
         k.box(.32, .20, .085, "#D5D3C8", .56, .28, .048, b=.006, surf="painted", hide="-z", keep=True)
         if not k.far:
             for q in (-1, 1):
-                with k.at(.56 + q * .076, .38, .0915, rx=PI / 2): k.disc(.062, "#2E3436", 0, 0, 0, 16, surf="metal"); k.near and [k.tube([(0, .003, 0), (math.sin(i * PI / 2 + .4) * .055, .003, math.cos(i * PI / 2 + .4) * .055)], .0085, "#8E989C", 3, "metal") for i in range(4)]; k.near and k.tube([(math.sin(i * PI / 6) * .063, .002, math.cos(i * PI / 6) * .063) for i in range(13)], .004, "#B9BDB8", 4)
+                with k.at(.56 + q * .076, .38, .0915, rx=PI / 2): k.disc(.062, "#2E3436", 0, 0, 0, 16 if k.near else 12, surf="metal", exact=True); [fanblade(k, a) for a in (.4, .4 + PI / 2) if not k.near]; k.near and [k.tube([(0, .003, 0), (math.sin(i * PI / 2 + .4) * .055, .003, math.cos(i * PI / 2 + .4) * .055)], .0085, "#8E989C", 3, "metal") for i in range(4)]; k.near and k.tube([(math.sin(i * PI / 6) * .063, .002, math.cos(i * PI / 6) * .063) for i in range(13)], .004, "#B9BDB8", 4)
             dustbin(k, .92, .085, 1.05); dustbin(k, 1.07, .080, .95); climber(k, 1.02, 0, .30, .98, 9, "ivy", size=.25)
         k.bar((-.56, .862, .085), (.12, .862, .085), .20, .014, "#7D8A8C", "metal", norm((0, 1, .22)), .003, 0, 9, keep=True, caps="flat"); [k.bar((-.22 + s * .31, .700, .010), (-.22 + s * .31, .838, .150), .022, .022, HONEYD, "timber", (0, 1, 0), 0, 0, caps=False) for s in (-1, 1) if not k.far]      # a small roof over the gate
         for i in range((4, 2, 0)[k.lod]):      # empty pallets
@@ -218,19 +225,19 @@ def supermarkt(k):
     tx = -1.255; k.block(tx - .15, tx + .15, .02, .84)
     for x in (-1, 1):
         for z in (.05, .80): beam((tx + x * .165, .012, z), (tx + x * .165, .600 if x < 0 else .655, z), .030, .030, HONEY, up=(0, 0, 1))
-        beam((tx + x * .165, .605 if x < 0 else .660, -.01), (tx + x * .165, .605 if x < 0 else .660, .88), .030, .032)
+        beam((tx + x * .165, .596 if x < 0 else .652, -.01), (tx + x * .165, .596 if x < 0 else .652, .88), .030, .032)
     k.bar((tx, .660, -.045), (tx, .660, .915), .43, .014, "#7D8A8C", "metal", norm((-.17, 1, 0)), .003, 0, 9, keep=True, caps="flat"); k.tube([(tx - .222, .614, -.04), (tx - .222, .614, .91)], .014, ZINC, 5)
     if not k.far: k.tube([(tx - .118, .10, .04), (tx - .118, .10, .82)], .007, ZINC, 4, keep=True); k.tube([(tx + .118, .10, .04), (tx + .118, .10, .82)], .007, ZINC, 4, keep=True)
     with k.at(tx, .600, .826): framed(k, 0, 0, .32, .080, "sign:wagen", .010)
     if k.far: k.box(.18, .26, .52, "#9AA4A8", tx, .05, .36, b=0, surf="metal", keep=True)
     for i in range(4): cart(k, tx, .22 + .092 * i, 0)
     # bottles, bicycles, light
-    bottlebank(k, 1.215, .70, -.35); cyclestand(k, .92, .74, 2, .135); bike(k, .90, .74, PI / 2 + .03, "#A5503C", .10, basketful=((("#B23B2C", -.01, .01), ("#98A24A", .02, -.02)))); k.block(.82, 1.02, .52, .95); streetlamp(k, 1.425, .925, PI * 1.12)
+    bottlebank(k, 1.235, .69, -.35, s=BANK); cyclestand(k, .92, .74, 2, .135); bike(k, .90, .74, PI / 2 + .03, "#A5503C", .10, basketful=((("#B23B2C", -.01, .01), ("#98A24A", .02, -.02)))); k.block(.82, 1.02, .52, .95); streetlamp(k, 1.425, .925, PI * 1.12)
     k.anchor("queue", px + .02, 0, pf + .30, PI); k.anchor("light", px, .80, pf + .06)
     hanglamp(k, px - pw / 2 - .11, Y - .085, fe - .10, .02, TEAL, .042); hanglamp(k, px + pw / 2 + .11, Y - .085, fe - .10, .02, TEAL, .042)
     k.seam(bw + .03, bd + .03, X, Z, gap=.24, skip=[(-1.1, 1.45, .15, .4)]); k.tufts([(-1.45, .94), (1.45, .52), (1.45, .30), (-1.44, -.94), (1.40, -.92), (.55, .95), (-1.02, -.93), (1.05, .93)])
     with k.level(1, 2):      # beside the hall: two more containers for glass
-        bottlebank(k, -1.27, -.30, -PI / 2, "#8A6A3E"); bottlebank(k, -1.27, -.60, -PI / 2, "#C9CCC0")
+        bottlebank(k, -1.27, -.355, -PI / 2, "#8A6A3E", BANK); bottlebank(k, -1.27, -.735, -PI / 2, "#C9CCC0", BANK)
     with k.level(2):
         sheet_ = ("#2F6F6A", "#EADFC6"); clothblind(k, -.72, Y - .100, fe + .030, .62, .22, .115, sheet_)
         for i, (x, fl) in enumerate(((.745, "tulip"), (.865, "daisy"), (.985, "lavender"), (1.105, "rose"))): bucket(k, x, .125 if i % 2 == 0 else .012, .325 if i % 2 == 0 else .385, fl, .92, ZINC if i % 2 else "#7E9A94", .19, .15, 4)
