@@ -2,7 +2,6 @@
 Its signs, posters and the rooms behind its windows lie on the second sheet of boards (town-b2.webp): the signs in the upper half, the
 four rooms (interiors_supermarkt.py) in the lower half. The loader treats the lower half of that sheet as rooms with depth."""
 import math
-from contextlib import nullcontext
 from registry import asset
 from kit import *
 import layout
@@ -53,8 +52,8 @@ def bottlebank(k, x, z, ry=0, c="#3F6E54", s=1.0):
         k.lathe(body, c, 20, surf="plaster", cap=False, keep=True)
         if k.far: return
         k.lathe([(.129, .196), (.134, .204), (.129, .214)] if k.near else [(.1335, .196), (.1335, .214)], mixhex(c, "#1E2A26", .35), 20, surf="painted", cap=False); k.tube([(0, .372, -.018), (0, .402, -.014), (0, .402, .014), (0, .372, .018)], .0052, ZINC, 4)
-        for a in (-.62, .62, PI - .62, PI + .62)[:4 if k.near else 3]:      # the holes: a rubber ring and a dark disc (middle shape: only at levels 1 and 2, because at level 3 the builder would throw them out, and then at every level)
-            with k.level(1, 2) if k.lod == 1 else nullcontext(), k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004 if k.near else .011, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
+        for a in (-.62, .62, PI - .62, PI + .62)[:4 if k.near else 3]:      # the holes: a rubber ring and a dark disc
+            with k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004 if k.near else .011, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
         with k.at(0, .118, .1262): k.pic(0, -.044, .132, .088, "altglas", .004); k.box(.140, .096, .006, "#D8CDB4", 0, -.048, -.003, b=0, surf="painted")
 def cyclestand(k, x, z, n=3, gap=.115, ry=0):
     """Hoops of steel tube to lean a bicycle on."""
@@ -117,7 +116,7 @@ def solar(k, x, w=.205, d=.335, n=2, rows=1):
 # ---------- the house ----------
 def crumbs(k, least=.125):
     """Middle shape: leaves out separate pieces smaller than `least` before the builder counts. At level 3 it would throw them out anyway, and at every level;
-    but it goes through levels 1 and 2 first, and there it took the holes of the glass containers ("lv1-2"), which level 3 does not have."""
+    the holes of the glass containers would be among them, so they are the only small pieces that stay."""
     up = {}
     def top(a):
         while up.setdefault(a, a) != a: a = up[a]
@@ -127,7 +126,7 @@ def crumbs(k, least=.125):
         for p in q[2][1:]: up[top(key(q, p))] = top(key(q, q[2][0]))
     for q in k.polys: G.setdefault(top(key(q, q[2][0])), []).append(q)
     size = lambda Q: sum((max(p[c] for q in Q for p in q[2]) - min(p[c] for q in Q for p in q[2])) ** 2 for c in range(3)) ** .5 * (1.6 if Q[0][1] == "leaf" else 1)
-    gone = {id(q) for Q in G.values() if Q[0][0] != "lv1-2" and Q[0][1] not in ("windows", "shops", "boards") and size(Q) < least for q in Q}; k.polys = [q for q in k.polys if id(q) not in gone]
+    gone = {id(q) for Q in G.values() if Q[0][5] != "#1C2220" and Q[0][1] not in ("windows", "shops", "boards") and size(Q) < least for q in Q}; k.polys = [q for q in k.polys if id(q) not in gone]
 @asset("supermarkt", 3, 2, "shops", seed=29, colors=dict(roof="#74493D"))
 def supermarkt(k):
     """A low hall with a tiled roof that reaches far out over the pavement on wooden posts, and a glazed porch with a gable of honey-coloured
