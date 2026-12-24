@@ -128,9 +128,9 @@ class Shoe:
         if s.q:      # a few clean rings that are kept out of the reduction, or the hem would be torn
             if FAR[0] > 1 and y1 > .6: return
             n = [12, 8, 6][FAR[0]]; o = (.011 if FAR[0] else .023) + .17 * (1 - math.cos(pi / n)); low = lambda p, y: V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p
-            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(s.shaft[-1][0] - .008, 0)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
-        n = [17, 10][s.q]; R = [s.m.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o, n)], None) for y, o in [(y, .034) for y in ys] + [(y1 - .035, .042), (y1 - .030, .050), (y1, .051), (y1, .051), (y1 + .004, .014)]]
-        for k, (a, b) in enumerate(zip(R, R[1:])): k == len(R) - 3 or s.m.bridge(b, a, slot=slot, reg="legL", tone=tone)
+            R = [s.x.ring([low(p, y) for p in s.B.leg(y, o + d, n)], None) for y, d in ([(.25, 0), (.36, 0)] if ys[0] < .30 else [(s.shaft[-1][0] - .008, -.010)]) + ([(y1 - .012, .004), (y1 + .002, -.006)] if not FAR[0] else [(y1, .004)])]; [s.x.bridge(b, a, slot=slot, reg="legL", tone=tone) for a, b in zip(R, R[1:])]; return
+        n = 17; R = [s.x.ring([V3(p[0], p[1], min(p[2], lerp(.09, .17, smooth(.19, .29, y)))) if y < .30 else p for p in s.B.leg(y, o, n)], None) for y, o in [(y, .034 if not s.shaft else .026 if y < s.shaft[-1][0] else .038) for y in ys] + [(y1 - .035, .042), (y1 - .030, .050), (y1, .051), (y1, .051), (y1 + .004, .014)]]
+        for k, (a, b) in enumerate(zip(R, R[1:])): k == len(R) - 3 or s.x.bridge(b, a, slot=slot, reg="legL", tone=tone)
     def lining(s, T, vs, d, slot, tone=.8):
         """The inside of an open upper."""
         R = [s.m.ring([(lambda p, n: p - n * d)(*s.on(t, v)) for t in T], None) for v in vs]; [s.m.bridge(a, b, closed=False, slot=slot, reg="shoe", tone=tone) for a, b in zip(R, R[1:])]
@@ -300,14 +300,15 @@ def shoe(*names):
                         if tall: belt(m, .72)
                         if count(m) <= b: break
                         n_ -= count(m) - b
-                    m.add(x)
                 if q > 1:
+                    m.add(x)
                     for i in {i for f, a in zip(m.f, m.a) if a[0] == "skin" for i in f}:      # the foot reaches well up into the skin of the leg
                         if m.v[i][1] > .37: m.v[i] = m.v[i] + V3(0, .06, 0)
                 ease = meta.pop("ease", 0.0)
                 if q > 1 and not free:      # (nearer than that figure.js itself puts the skin under the shoes)
                     k = [i for i, a in enumerate(ref.a) if a[0] != "skin"]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), [0, .005, .006, .012][q], into=.035) if k else None
                 under(B, q, m, free=free, ease=ease)
+                if q < 2: m.add(x)      # the sock keeps its distance from the leg: pressed in like the shaft, the calf came through it
                 if q == 1 and max(p[1] for p in m.v) > .5: k = [i for i, a in enumerate(ref.a) if a[0] != "skin" and a[1] > .5]; ref.f, ref.a = [ref.f[i] for i in k], [ref.a[i] for i in k]; cover(B, m, ref, leg_points(B), .004)
                 if free: m.add(calf(B, q, m))
                 return m.both(), dict(uv=lambda p, a, fc: (p[2] + .3 * p[0], p[1]), noao=q > 1, meta={"hide": ["foot"], **meta})
@@ -347,9 +348,9 @@ def hightops(B, q, id):
 @shoe("hiking")
 def hiking(B, q, id):
     """A sturdy walking boot: deep tread, rubber rand, suede, padded collar, hooks for the red laces, a woollen sock."""
-    s = Shoe(B, q, "round", (-.258, .670), 1.05, heel=.022, base=.104, toe=.034, n=[24, 16][q]); s.boxy, s.full = .158, .44; s.top = THROAT; s.shaft = [(.46, .043), (.53, .048), (.60, .058)]; s.wr = crease(.007); tip, back = s.cap(pi, .24, 1.05, .13, True), s.cap(0, .80, .95, .13)
+    s = Shoe(B, q, "round", (-.258, .670), 1.05, heel=.022, base=.104, toe=.034, n=[24, 16][q]); s.boxy, s.full = .158, .44; s.top = THROAT; s.shaft = [(.46, .043), (.53, .048), (.60, .058)] if q == 0 else [(.50, .046), (.55, .050), (.60, .058)]; s.wr = crease(.007); tip, back = s.cap(pi, .24, 1.05, .13, True), s.cap(0, .80, .95, .13)
     s.plate([(0, -.016, "dark"), (.004, -.006, "dark"), (.004, -.006, "dark"), (.048, .006, "dark"), (.048, .006, "dark"), (.054, .009, "sole"), (.054, .009, "sole"), (.088, .007, "sole"), (.088, .007, "sole"), (.108, .001, "dark"), (.112, -.012, "dark")] if not q else [(0, -.012, "dark"), (.05, .010, "dark"), (.05, .010, "dark"), (.088, .010, "sole"), (.112, -.012, "dark")] if not FAR[0] else [(0, -.012, "dark"), (.112, .008, "dark"), (.114, -.012, "dark")])
-    sl = lambda t, v: "dark" if v < .13 or tip(t, v) or q and v < .24 else "shoes2" if near_(t, pi) < .23 and v > .56 or v > 1.60 or back(t, v) else "shoes"; rows = [0, .13, .13, .24, .24, .40, .56, .80, .80, 1.0, 1 + 1 / 3, 1.60, 1.60, 1.80, 2.0] if not q else [0, .24, .56, .8, 1.0, 1 + 1 / 3, 1.6, 2.0]
+    sl = lambda t, v: "dark" if v < .13 or tip(t, v) or q and v < .24 else "shoes2" if near_(t, pi) < .23 and v > .56 or v > [1.60, 1.34][q] or back(t, v) else "shoes"; rows = [0, .13, .13, .24, .24, .40, .56, .80, .80, 1.0, 1 + 1 / 3, 1.60, 1.60, 1.80, 2.0] if not q else [0, .24, .56, .8, 1.0, 1 + 1 / 3, 2.0]
     R = s.shell(rows, slot=sl, tone=lambda t, v: .80 if near_(t, pi) < .23 and v > .56 else 1.0, reg=s.lr); s.rim(R[-1], lip=.026, up_=.014, slot="shoes2", inside="shoes2", reg="legL"); s.sock(.74, "cream", ys=(.58, .66), tone=.86)
     if not q:
         s.laces([.54, .67, .82, 1.16, 1.52], .33, slot="red", r=(.0100, .0062)); 
