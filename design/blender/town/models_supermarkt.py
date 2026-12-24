@@ -54,7 +54,7 @@ def bottlebank(k, x, z, ry=0, c="#3F6E54", s=1.0):
         if k.far: return
         k.lathe([(.129, .196), (.134, .204), (.129, .214)] if k.near else [(.1335, .196), (.1335, .214)], mixhex(c, "#1E2A26", .35), 20, surf="painted", cap=False); k.tube([(0, .372, -.018), (0, .402, -.014), (0, .402, .014), (0, .372, .018)], .0052, ZINC, 4)
         for a in (-.62, .62, PI - .62, PI + .62):      # the holes: a rubber ring and a dark disc (middle shape: only at levels 1 and 2, because at level 3 the builder would throw them out, and then at every level)
-            with k.level(1, 2) if k.lod == 1 else nullcontext(), k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
+            with k.level(1, 2) if k.lod == 1 else nullcontext(), k.at(ry=a), k.at(0, .286, .1165, rx=PI / 2 - .56): k.disc(.031, "#1C2220", 0, .004 if k.near else .011, 0, 12, surf="painted"); k.near and k.tube([(math.sin(i * PI / 5) * .032, .004, math.cos(i * PI / 5) * .032) for i in range(11)], .0050, "#2A2E2C", 4)
         with k.at(0, .118, .1262): k.pic(0, -.044, .132, .088, "altglas", .004); k.box(.140, .096, .006, "#D8CDB4", 0, -.048, -.003, b=0, surf="painted")
 def cyclestand(k, x, z, n=3, gap=.115, ry=0):
     """Hoops of steel tube to lean a bicycle on."""
