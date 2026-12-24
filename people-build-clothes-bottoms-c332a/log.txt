@@ -1,0 +1,51 @@
+   armpit: still 3 faces turn over
+   armpit: still 3 faces turn over
+   armpit: still 2 faces turn over
+   armpit: still 2 faces turn over
+   weld: 2 faces upside down, 0 left
+   weld: level 1 still upside down at [-0.21, 4.84, 0.17] edges [0.09, 0.11, 0.14, 0.06]
+   weld: 2 faces upside down, 1 left
+   weld: level 1 still upside down at [-0.24, 4.82, 0.17] edges [0.31, 0.21, 0.13]
+   weld: 2 faces upside down, 1 left
+   weld: level 1 still upside down at [0.2, 4.81, 0.19] edges [0.07, 0.1, 0.11]
+   weld: level 1 still upside down at [-0.2, 4.81, 0.19] edges [0.11, 0.1, 0.07]
+   weld: 4 faces upside down, 2 left
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.13, 0.11, 0.06, 0.18]
+   weld: level 1 still upside down at [-0.2, 4.83, 0.17] edges [0.11, 0.13, 0.18, 0.06]
+   weld: 2 faces upside down, 2 left
+   weld: 1 faces upside down, 0 left
+   weld: level 1 still upside down at [-0.17, 4.8, 0.19] edges [0.16, 0.11, 0.08]
+   weld: level 1 still upside down at [-0.07, 4.76, 0.23] edges [0.25, 0.08, 0.27]
+   weld: 2 faces upside down, 2 left
+   weld: level 1 still upside down at [-0.23, 4.82, 0.17] edges [0.32, 0.24, 0.12]
+   weld: level 1 still upside down at [0.2, 4.83, 0.17] edges [0.12, 0.11, 0.06, 0.17]
+   weld: 2 faces upside down, 2 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   weld: 1 faces upside down, 0 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   weld: level 2 still upside down at [-0.0, 4.75, 0.25] edges [0.28, 0.14, 0.14]
+   weld: 1 faces upside down, 1 left
+   armpit: still 1 faces turn over
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+   weld: 2 faces upside down, 0 left
+  bottom:trousers: 1578 / 600 / 232 / 80 triangles, 66.0 s
+  bottom:chinos: 1804 / 592 / 256 / 100 triangles, 0.9 s
+  bottom:shorts: 1130 / 460 / 168 / 104 triangles, 0.8 s
+  bottom:cargo: 1814 / 600 / 232 / 80 triangles, 1.0 s
+  bottom:leggings: 1776 / 584 / 248 / 100 triangles, 0.8 s
+  bottom:joggers: 1740 / 588 / 256 / 100 triangles, 0.9 s
+  bottom:wide: 1312 / 496 / 208 / 86 triangles, 0.7 s
+  bottom:culottes: 1164 / 440 / 168 / 80 triangles, 0.6 s
+  bottom:skirt: 1232 / 464 / 132 / 40 triangles, 0.8 s
+  bottom:longskirt: 1768 / 572 / 144 / 60 triangles, 0.8 s
+  bottom:pleated: 1128 / 564 / 84 / 40 triangles, 0.7 s
+  bottom:overalls: 2070 / 580 / 260 / 106 triangles, 20.3 s
+  bottom:pinafore: 1788 / 548 / 140 / 84 triangles, 19.0 s
+written kB [159, 306]
+time 129.2
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
