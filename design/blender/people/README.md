@@ -63,7 +63,7 @@ Part ids come from `js/cast2/parts.js`; `figure.js` falls back to a similar part
 
 `any.py --online` runs on GitHub's machines (20 to 40 s, several jobs at once) and copies the result into `out/`.
 Only `*.py` files are sent. The repository is public: no names of people, no e-mail, no folder of this computer in a script.
-`install.py` joins all files of a family and copies them to `js/town/assets`.
+`install.py` joins all files of a family and copies them to `js/town/assets`. `install.py clothes hair` does only these families (since 2026-12-24; use it: without names the clips are also written again, and the calm standing, whose file is not in `out/`, would be lost).
 If a job says "another helper is sending", run it again.
 
 Test page: `view=one|face|bust|hands|feet|line|game`, `look=` a name or JSON, `clip=`, `mood=`, `hold=`, `level=0..3`,
@@ -124,7 +124,7 @@ Never type a point number or a measured position. Body shapes, face shapes and a
 4. Layers (distance off the body): trousers .024, top .080 at the hem, .056 at the waist, .022 at the chest, sleeve .012 to .034. A jacket or apron lies at
    least .03 further out than the shirt at every height and also covers its hem: .11 at the hem, .09 at the waist, .055 at the chest, sleeve .045 to .065.
    At levels 2 and 3 add another .03 (large triangles cut corners). `hide=` only zones that are covered completely:
-   chest, belly, hips, uparmA, uparmB, forearmA, forearmB, collar, thighA, thighB, shinA, shinB. `covers=["waist"]` hides trousers above 3.15.
+   chest, belly, hips, uparmA, uparmB, forearmA, forearmB, collar, thighA, thighB, shinA, shinB. `covers=["waist"]` hides trousers above 3.15. On a bottom `covers` works on the SHOES: `"leg"` (all long trousers) takes away the shaft and sock above .46, `"under"` (also the leggings) the bare calf that boots and wellies bring with them at levels 2 and 3. Chinos, joggers and leggings bring the bare ankle below their hem themselves (`shin`) and hide the skin of the whole leg.
 5. Shoes: `sole`, `upper`, `outline` loft the shoe from the edge of the sole to its opening. Trouser hems lie on the shoe, higher in front.
 
 ## Hats, glasses, beards (examples in headgear.py)

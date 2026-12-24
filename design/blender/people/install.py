@@ -28,6 +28,9 @@ for f, L in sorted(done.items()):
     p = os.path.join(A, f)
     if L != 1:
         z = open(L[0], "rb").read() if len(L) == 1 else join(sorted(L, key=len))
+        if f == "people-clips.bin": # the app stands in the plain clip idle, without a word, when one of these is missing
+            import re, sys; b = zlib.decompress(z); have = json.loads(b[8:8 + struct.unpack("<I", b[4:8])[0]])["clips"]; js = open(os.path.join(A, "..", "figure.js"), encoding="utf-8").read(); lack = sorted(set(re.findall(r'"(rest_\w+)"', js)) - set(have))
+            if lack: sys.exit("people-clips.bin is NOT written: figure.js asks for " + ", ".join(lack) + ". Build clips_rest.py first (design/idle/hand2/HOW.md).")
         with open(p, "wb") as o: o.write(z)
     s = os.path.getsize(p); total += s; print(f"{s / 1024:7.0f} kB  {f}" + (f"  ({len(L)} files)" if L != 1 and len(L) > 1 else ""))
 print(f"{total / 1024:7.0f} kB  together")

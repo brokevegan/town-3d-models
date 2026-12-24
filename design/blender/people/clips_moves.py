@@ -209,42 +209,36 @@ def walk_hurry(t):
 # ====================================================================== standing with character ======================================================================
 def stand_on(o, x, z, turn, fl, fr, dip=0.0): L, R = foot_goal(fl), foot_goal(fr); o.update(hipsR=turn, footL=L, footR=R, hips=(x, fit(x, z, turn, L, R) - dip, z)); return o
 def go(t, *ks): return keys(ks)(t % 1)      # a loop through a few values
-@clip("idle_calm", 8.0, fps=7)
-def idle_calm(t):
+def idle_calm(t):      # (no clip any more: clips_rest.py has the stands; the picture tools below still use the poses)
     """Quiet standing for a long time: the weight goes slowly over to the other leg and back, the eyes wander, the arms hang and follow."""
     x = go(t, (0, .075), (.36, .070), (.50, -.050), (.84, -.045), (.97, .075)); k = (x - .0125) / .0625; br = S1(t, 3); g = go(t - .02, (.05, .03), (.20, .20), (.34, .12), (.52, -.06), (.68, -.20), (.82, -.05)); up_ = go(t, (.36, 0), (.43, .035), (.50, 0), (.84, 0), (.90, .035), (.97, 0))
     o = stand_on(dict(tail=(0, 0, .03 * S1(t, 1))), x, .012, (-.030, .03, .045 * k), foot(-.06, -.02, .15), foot(-.02, .13, .29), dip=up_); o["spine"] = (.020 - .008 * br, -.02, -.034 * k); o["chest"] = (-.035 - .018 * br, .20 * g, -.026 * k); o["neck"] = (.075, .25 * g, .01 * k); o["head"] = (-.030 + .02 * S1(t, 1, .2) + .010 * S1(t, 3, -.07), .55 * g, .025 * k)
     for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(.10 + .02 * m * S1(t, 1, -.1) - .02 * m, .155 + .02 * m * k - .006 * br, .31 + .03 * S1(t, 3, -.08), wrist=(-.10, 0, 0), clav=(.016 * br, 0)))
     return o
-@clip("idle_shy", 6.4, fps=10)
-def idle_shy(t):
+def idle_shy(t):      # (no clip any more: clips_rest.py has the stands; the picture tools below still use the poses)
     """Toes turned in, shoulders drawn up, one hand holds the other arm, eyes on the ground; a short look up, and the tip of the foot turns."""
     br = S1(t, 3); lk = go(t, (0, 0), (.46, 0), (.54, 1), (.66, 1), (.76, 0)); tw = go(t, (.10, 0), (.20, 1), (.30, 0), (.40, 1), (.48, 0)); sh = S1(t, 1)
     o = stand_on(dict(tail=(0, 0, .02 * sh)), .085 + .008 * sh, -.02, (.0, -.05, .055), foot(-.07, -.01, -.03), foot(-.07, .10, -.24 + .34 * tw, pitch=.30 + .05 * tw), dip=.015); o["spine"] = (.075 - .006 * br, .03, -.05); o["chest"] = (.115 - .016 * br - .04 * lk, .05, -.02 + .015 * sh); o["neck"] = (.15 - .05 * lk, .03, .0); o["head"] = (.15 - .20 * lk, .16 - .12 * lk, .10 + .04 * lk)
     o["armL"] = arm_goal(hung(.33, .15, .24, .08, curl=(.40, .45, .25), clav=(.13 + .02 * br, .16))); o["armR"] = arm_goal(arm((-.30, 3.98 + .008 * br, .70), (1, -.55, -.15), (-1, -.10, -.42), (-.25, .25, 1), curl=(.42, .40, .25), clav=(.10 + .02 * br, .20))); return o
 HIP, ON_HIP = (.87, 3.71, -.13), ((-.42, -.26, .87), (.88, .16, .45))      # a hand on the hip: the wrist beside the bone, the fingers in front, the thumb behind, the elbow no higher than the chest
-@clip("idle_proud", 6.0, fps=7.4)
-def idle_proud(t):
+def idle_proud(t):      # (no clip any more: clips_rest.py has the stands; the picture tools below still use the poses)
     """Hands on the hips, feet apart, chest out, chin up; one deep breath, then a look to both sides."""
     br = S1(t, 2); big = .5 - .5 * cos(tau * t); lk = sin(tau * (t - .08)); sh = S1(t, 1); o = stand_on(dict(tail=(0, 0, .02 * sh)), .015 * sh, .02, (-.045, .03 * sh, .012 * sh), foot(.10, -.02, .34), foot(.10, .07, .40))
     o["spine"] = (-.015 - .010 * br, .02 * S1(t, 1, -.05), -.008 * sh); o["chest"] = (-.085 - .022 * br - .015 * big, .05 * S1(t, 1, -.09), -.006 * sh); o["neck"] = (.06, .10 * lk, 0); o["head"] = (-.085 - .02 * big, .20 * sin(tau * (t - .11)), -.03 * sin(tau * (t - .13)))
     for s in "LR": o["arm" + s] = arm_goal(held(o, s, HIP, *ON_HIP, pole=(1, .0, -.45), curl=(.26, .34, .10), clav=(-.10 + .03 * br, -.14)))
     return o
-@clip("idle_playful", 4.8, fps=9.5)
-def idle_playful(t):
+def idle_playful(t):      # (no clip any more: clips_rest.py has the stands; the picture tools below still use the poses)
     """Cannot stand still: springs from foot to foot, twists, lets the arms fly round and tilts the head."""
     s1 = S1(t, 3); b = .5 - .5 * cos(tau * 6 * t); tw = S1(t, 3, -.05); al = S1(t, 3, -.11); hd = S1(t, 3, -.13); hop = go(t, (.60, 0), (.70, 1), (.80, 0)); hl = max(0, -s1); hr = max(0, s1)
     o = stand_on(dict(tail=(.05 * b, 0, .12 * S1(t, 3, -.2))), .085 * s1, .03, (-.01, .24 * tw, .070 * s1), foot(.0, -.02, .18, pitch=.42 * max(hl, .9 * hop)), foot(.01, .06, .24, pitch=.42 * max(hr, .9 * hop)), dip=.060 * (1 - b) * (1 - hop)); o["spine"] = (-.01, .10 * tw, -.055 * s1); o["chest"] = (-.055 - .02 * b, .15 * S1(t, 3, -.08), -.035 * s1); o["neck"] = (.05, -.16 * tw, 0); o["head"] = (-.05 - .03 * S1(t, 6, -.1), -.24 * tw, .17 * hd)
     for s, m in (("L", 1), ("R", -1)): o["arm" + s] = arm_goal(hung(-.52 * m * al + .02, .26 + .10 * abs(al), .40 + .22 * S1(t, 6, -.05), .10 + .62 * max(0, -m * al), curl=(.30, .36, .2), clav=(.06 * b, -.12 * m * al)))
     return o
-@clip("idle_cool", 5.6, fps=11)
-def idle_cool(t):
+def idle_cool(t):      # (no clip any more: clips_rest.py has the stands; the picture tools below still use the poses)
     """Leans back on one leg, the other foot in front, a hand in the pocket; the head and the tip of the foot keep a slow beat."""
     bt = .5 - .5 * cos(tau * 7 * t); tap = max(0, sin(tau * 7 * (t - .02))) * go(t, (.05, 1), (.45, 1), (.55, 0), (.92, 0)); br = S1(t, 2); lk = go(t, (0, .10), (.30, .14), (.44, -.30), (.70, -.28), (.86, .10)); sh = S1(t, 1)
     o = stand_on(dict(tail=(.03 * bt, 0, 0)), .165 + .01 * sh, -.05, (-.075, -.10, .090), foot(-.05, -.06, .22), foot(.12, .34, .52, pitch=-.26 * tap)); o["spine"] = (-.070 - .006 * br, .04, -.075); o["chest"] = (.045 - .014 * br, .06, -.045); o["neck"] = (.09, .25 * lk, .01); o["head"] = (-.085 + .045 * bt, .62 * lk, .05 - .03 * lk)
     o["armR"] = arm_goal(held(o, "R", (.70, 3.44, .06), (-.42, -1, .22), (.90, -.35, .30), pole=(.75, .1, -1), curl=(.20, .25, .15), clav=(-.04 + .02 * br, -.04))); o["armL"] = arm_goal(hung(.04 + .015 * sh, .25, .34 + .02 * br, .30, curl=(.42, .48, .3), clav=(.01 * br, -.06))); return o
-@clip("idle_dreamy", 7.6, fps=5.4)
-def idle_dreamy(t):
+def idle_dreamy(t):      # (no clip any more: clips_rest.py has the stands; the picture tools below still use the poses)
     """Hands behind the back, eyes in the sky: sways like a tree, rises on the toes and sinks back again."""
     s1 = S1(t, 1); s2 = S1(t, 1, -.06); s3 = S1(t, 1, -.12); br = S1(t, 3); up_ = go(t, (.0, 0), (.30, 0), (.42, 1), (.50, 1), (.62, 0))
     o = stand_on(dict(tail=(.02, 0, .06 * s3)), .075 * s1, .02, (-.03, .06 * s2, .050 * s1), foot(-.05, .0, .12, pitch=.34 * up_), foot(-.05, .05, .16, pitch=.34 * up_)); o["spine"] = (-.02 - .006 * br, .03 * s2, -.015 * s2); o["chest"] = (-.075 - .014 * br, .04 * s3, .035 * s3); o["neck"] = (-.01, .06 * s3, .02 * s3); o["head"] = (-.20 - .03 * S1(t, 1, .2), .20 * s3, .15 * S1(t, 1, -.16))

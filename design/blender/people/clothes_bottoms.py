@@ -114,9 +114,6 @@ def fluent(m, lo=2.2, hi=3.31, n=2):
                     if lo < y < hi: t = (X[j][1] - X[i][1]) / max(X[l][1] - X[i][1], 1e-6); m.v[j] = X[j] + (lerp(X[i], X[l], t) - X[j]) * V3(1, 0, 1) * k
     return m
 def over_shirt(m, B, q): B.lift(m, (.018, .036, .036, .040)[q], only=lambda p: 3.03 < dn(p[1]) < 3.45); return m      # a shirt that is tucked in lies on the skin down to 3.08
-def calf_free(m, B, q):
-    """Where the lower leg stays visible under the hem, the skin is there: at the far levels with their few corners the cloth stands off more, so no calf comes through."""
-    B.lift(m, (.024, .036, .050, .088)[q], only=lambda p: dn(p[1]) < (1.62 if q else 1.3) and (q or p[2] < .02)); q == 1 and B.lift(m, .060, only=lambda p: dn(p[1]) < 1.02)      # the tendon above the heel lies between two rows of points
 def hem_room(m, B, q, y1=.62): B.lift(m, (.024, .036, .050, .070)[q], only=lambda p: dn(p[1]) < y1); return m      # the hem stands off a little, so that the ankle of a shoe goes into it
 def clear(m, B, margin=.012, lo=.62, hi=1.62, P=None):
     """The faces, not only the corners, stay outside the calf: from the middle of the leg through every point of the skin (or of P)."""
