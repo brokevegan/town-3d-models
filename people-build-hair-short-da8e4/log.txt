@@ -1,0 +1,24 @@
+  style:side: 1822 / 512 / 216 / 84 triangles, 6.5 s
+  style:short: 1818 / 596 / 222 / 102 triangles, 2.8 s
+  style:crop: 1930 / 526 / 228 / 84 triangles, 1.8 s
+  style:buzz: 1216 / 624 / 126 / 60 triangles, 2.6 s
+  style:fade: 2404 / 1050 / 318 / 84 triangles, 4.1 s
+  style:slick: 1718 / 562 / 284 / 108 triangles, 1.9 s
+  style:quiff: 1818 / 662 / 242 / 108 triangles, 3.2 s
+  style:spiky: 2402 / 466 / 210 / 108 triangles, 2.8 s
+  style:messy: 2000 / 548 / 270 / 96 triangles, 1.8 s
+  style:curtain: 1800 / 646 / 258 / 90 triangles, 2.3 s
+  style:bangs: 1680 / 598 / 282 / 108 triangles, 1.7 s
+  style:undercut: 1502 / 558 / 176 / 84 triangles, 2.7 s
+  style:mullet: 2290 / 846 / 338 / 110 triangles, 2.0 s
+  style:receding: 1404 / 462 / 188 / 96 triangles, 2.5 s
+  style:ring: 1194 / 374 / 120 / 50 triangles, 0.5 s
+  style:pixie: 1964 / 622 / 276 / 96 triangles, 2.0 s
+  style:bob: 2330 / 874 / 314 / 110 triangles, 1.9 s
+  style:bluntbob: 2262 / 848 / 332 / 108 triangles, 1.8 s
+  style:perm: 2332 / 954 / 276 / 98 triangles, 3.0 s
+written kB [310, 566]
+time 62.8
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
