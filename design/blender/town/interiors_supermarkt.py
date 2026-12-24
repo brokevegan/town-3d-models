@@ -74,8 +74,8 @@ def shop_obst():
     pendant(-.48, .80, -.55, .12, "#2C6462"); pendant(.48, .80, -.55, .12, "#2C6462")
 def shop_theke():
     card(.10, .245, -.36)
-    room(SW, H, CREAM, FLOOR, deep=1.35, low=-.40, high=.32, power=24, sill=False, back="#D9D8CC")
-    for i in range(15): [box(-1.05 + i * .15, y, -1.335, .143, .143, .012, ("#E9E4D6", "#DDE0D8", "#E4DFCF")[(i + j) % 3], .003, rough=.2) for j, y in enumerate((.28, .43))]; box(0, -.40, -1.205, 2.24, .655, .24, "#B7A888", .006); box(0, .252, -1.20, 2.24, .022, .27, "#D9D2C2", .005)      # a plain cupboard with a worktop
+    room(SW, H, CREAM, FLOOR, deep=1.35, low=-.40, high=.32, power=24, sill=False, back="#D9D8CC", dado=(.65, "#CFC4AC"))
+    for i in range(15): [box(-1.05 + i * .15, y, -1.335, .143, .143, .012, ("#E9E4D6", "#DDE0D8", "#E4DFCF")[(i + j) % 3], .003, rough=.2) for j, y in enumerate((.28, .43))]; box(0, .252, -1.25, 2.20, .022, .18, "#D9D2C2", .005)      # plain below the worktop, because the cards lie before it
     box(0, .60, -1.24, 1.9, .025, .20, WOOD); [ball(-.80 + i * .27, .70, -1.22, .105, .075, .09, ("#D9A545", "#C98A3A", "#E0BE62", "#B5432F")[i % 4], 0, 0, rough=.5) for i in range(7)]      # whole cheeses on the board
     box(0, .985, -1.10, 1.9, .018, .018, METAL, .003, metal=1, rough=.3)
     for i in range(9): x = -.82 + i * .205; [turn(x, .985 - L, -1.10, [(.006, 0), (r_, .02), (r_ * 1.05, L * .5), (r_, L - .03), (.006, L)], c, 14, rough=.45) for r_, L, c in (((.034, .26, "#7A2E26"), (.042, .20, "#A8604A"), (.028, .30, "#8A3A2A"))[i % 3],)]
@@ -86,7 +86,7 @@ def shop_theke():
         if i % 3 == 2: [turn(x - .06 + j * .06, .142, -.40, [(.027, 0), (.027, .05), (0, .05)], ("#B5604A", "#A84E3E")[j % 2], 14, rough=.4) for j in range(3)]; ball(x, .185, -.52, .10, .040, .040, "#8A3A2A", .1, rough=.45)
         else: turn(x, .142, -.48, [(.090, 0), (.095, .02), (.095, .085), (.088, .095), (0, .095)], C[i % 6], 26, rough=.55); box(x + .02, .142, -.36, .13, .055, .06, C[(i + 2) % 6], .004, ry=.3)
         box(x, .150, -.31, .085, .050, .004, "#F7F0DC", 0, rz=0); box(x, .162, -.307, .060, .012, .002, "#2C6462", 0)
-    x = .78; box(x, .274, -1.16, .22, .10, .17, "#E9E4D6", .012); box(x, .374, -1.16, .24, .012, .19, METAL, .003, metal=1, rough=.25); box(x, .389, -1.21, .20, .14, .02, "#2B2F33", .006); box(x, .414, -1.197, .15, .08, .003, "#A9D3D0", 0, glow=.9)      # the scales, on the worktop behind the counter
+    x = .78; box(x, .274, -1.25, .22, .10, .15, "#E9E4D6", .012); box(x, .374, -1.25, .24, .012, .17, METAL, .003, metal=1, rough=.25); box(x, .389, -1.29, .20, .14, .02, "#2B2F33", .006); box(x, .414, -1.277, .15, .08, .003, "#A9D3D0", 0, glow=.9)      # the scales, on the worktop behind the counter
     hung("Käsetheke", 0, .80, -.72, .72, TEAL, .10); strip(-.80, -.42, 1.20, -.55); strip(.42, .80, 1.20, -.55)
 for n in PLACE: setattr(I, n.replace(":", "_"), globals()[n.replace(":", "_")])
 def main():
