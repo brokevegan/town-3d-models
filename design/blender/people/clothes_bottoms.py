@@ -650,7 +650,7 @@ def longskirt(B, q):
     """A long, full skirt to the ankle: gathered at the waist, many soft folds, a deep border in the second colour."""
     C = apart(folds_free(13, q, 9, .26)) if q < 2 else folds_free(9, 2, 9) if q == 2 else [(TAU * i / 10, 0) for i in range(10)]
     ys = [[3.22, 3.07, 2.92, 2.70, 2.40, 2.06, 1.72, 1.40, 1.08, .765, .76, .40], [3.20, 3.07, 2.90, 2.4, 1.9, 1.4, .76, .40], [3.07, 2.3, 1.4, .40], [3.07, 1.6, .40]][q]
-    U = body_of(B); m = skirt(B, q, ys, C, (.32, .22), .080 if q < 2 else .05, band=((3.460, -.006), (3.335, .016)) if q == 1 else None, w=follow(U, .06, (2.30, 1.10, 1.0), swing=.45), base=hipline(U, lambda y: lerp(.050, .012, smooth(2.9, 3.3, y)) + (.010 if y < .762 else 0) + (.012 if q > 1 else 0)), power=.8, hem=lambda a: .02 * math.cos(2 * a)); tucked(m, B, q, gap=(.040, .046, .044, .044), lo=2.30, slope=.5); fluent(m); B.lift(m, .014 if q < 2 else .024, only=THIGH); over_shirt(m, B, q)
+    U = body_of(B); m = skirt(B, q, ys, C, (.32, .22), .080 if q < 2 else .05, band=((3.460, -.006), (3.335, .016)) if q == 1 else None, w=follow(U, .06, (2.30, 1.10, 1.0), swing=.7), base=hipline(U, lambda y: lerp(.050, .012, smooth(2.9, 3.3, y)) + (.010 if y < .762 else 0) + (.012 if q > 1 else 0)), power=.8, hem=lambda a: .02 * math.cos(2 * a)); tucked(m, B, q, gap=(.040, .046, .044, .044), lo=2.30, slope=.5); fluent(m); B.lift(m, .014 if q < 2 else .024, only=THIGH); over_shirt(m, B, q)
     m.paint(lambda c, a: ("bottom2", a[1], a[2]) if dn(c[1]) < .77 and q < 3 else a)
     if q < 2: m.hem(.018, .06, keep=lambda p: p[1] > 3)
     return finish(m, B, q, "skirt", uv=cloth_uv, hide=["hips", "thighA", "thighB", "shinA"], mats={"bottom": ["cotton", .88], "bottom2": ["cotton", .88]})
