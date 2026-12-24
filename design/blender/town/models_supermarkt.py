@@ -88,7 +88,9 @@ def groceries(k, x, y, z, s=1.0, ry=0):
         if k.near:
             for t in (.34, .50, .66, .82): p = lerp(b0, b1, t); k.ball(.016, "#E6C48C", p[0] - .004, p[1], p[2] + .025, sx=1.25, sy=.42, sz=.62, seg=7, surf="plaster")
         for dx, dz, lean, L, g in ((-.062, -.026, -.10, .235, "#E8E6CE"), (-.030, -.040, -.02, .262, "#E8E6CE")):      # leeks
-            a = (dx, h * .7, dz); m = (dx + lean * .45, h + L * .42, dz - .004); e = (dx + lean, h + L, dz - .012); k.tube([a, m], [.0165, .0150], g, 8, "plaster", keep=True); k.tube([m, lerp(m, e, .5), e], [.0150, .0175, .0130], "#7E9E52", 7, "plaster", keep=True)
+            a = (dx, h * .7, dz); m = (dx + lean * .45, h + L * .42, dz - .004); e = (dx + lean, h + L, dz - .012)
+            if k.far: k.tube([a, e], [.020, .017], "#A3BB7C", 7, "plaster", keep=True)      # in one piece: white and green alone are so short that the builder leaves them out, and the leaves would float
+            else: k.tube([a, m], [.0165, .0150], g, 8, "plaster", keep=True); k.tube([m, lerp(m, e, .5), e], [.0150, .0175, .0130], "#7E9E52", 7, "plaster", keep=True)
             [k.spray(lerp(m, e, .55), (math.sin(q * 2.1) * .55 + lean, 1, math.cos(q * 2.1) * .55), .135 if not k.far else .19, "leafy", q * 1.1, .5, .62, (m[0], m[1] - .06, m[2]), (.7, 1), "#A9C27E", wind=(.1, .4), segs=1) for q in range((4, 2, 1)[k.lod])]
         for i, (cx, cz, a) in enumerate(((-.070, .036, -.35), (-.028, .044, -.10), (.012, .042, .18))):      # carrots with their green
             if k.far: break
