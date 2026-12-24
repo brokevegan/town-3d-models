@@ -1,0 +1,27 @@
+/home/runner/work/town-3d-models/town-3d-models/design/blender/town/preview_supermarkt.py:17: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  surf, color, fin = key; m = D.materials.new("m"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; c, _, f = color.partition("*"); c = lin(c if c.startswith("#") else COLORS.get(c, "#888888")); c = tuple(min(1, v * float(f or 1)) for v in c); b.inputs["Base Color"].default_value = (*c, 1); b.inputs["Roughness"].default_value = {0: .85, 1: .5, 2: .25, 3: .08}.get(fin, .4); b.inputs["Metallic"].default_value = .8 if surf == "metal" and fin > 3 else 0
+/home/runner/work/town-3d-models/town-3d-models/design/blender/town/preview_supermarkt.py:39: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  me = D.meshes.new("g"); me.from_pydata([V(p) for p in ((-9, 0, 9), (9, 0, 9), (9, 0, -9), (-9, 0, -9))], [], [(0, 1, 2, 3)]); m = D.materials.new("g"); m.use_nodes = True; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.16, .22, .07, 1); me.materials.append(m); bpy.context.collection.objects.link(D.objects.new("g", me))
+/home/runner/work/town-3d-models/town-3d-models/design/blender/town/preview_supermarkt.py:41: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = D.worlds.new("w"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.03, .04, .08, 1) if night else (.55, .68, .85, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1; bpy.context.scene.world = w
+00:15.422  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+00:24.251  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+00:32.871  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+00:41.906  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+00:52.217  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+01:04.486  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+01:17.871  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+01:30.708  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+01:39.513  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+01:48.489  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+01:57.416  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+02:06.530  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+02:16.947  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+02:29.417  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+02:42.970  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+02:56.587  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/sm/look/one.png'
+saved supermarkt-2.jpg 1600 2400 552 KB
+saved supermarkt-3.jpg 1600 2400 585 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
