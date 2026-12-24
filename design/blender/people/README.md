@@ -63,7 +63,8 @@ Part ids come from `js/cast2/parts.js`; `figure.js` falls back to a similar part
 
 `any.py --online` runs on GitHub's machines (20 to 40 s, several jobs at once) and copies the result into `out/`.
 Only `*.py` files are sent. The repository is public: no names of people, no e-mail, no folder of this computer in a script.
-`install.py` joins all files of a family and copies them to `js/town/assets`. `install.py clothes hair` does only these families (since 2026-12-24; use it: without names the clips are also written again, and the calm standing, whose file is not in `out/`, would be lost).
+`install.py` joins all files of a family and copies them to `js/town/assets`, good for looking at a new part in the test page. `install.py clothes hair` does only these families. It stops when a calm stand (`rest_…`, `clips_rest.py`) is missing in `out/`.
+**When you are done, and before every release: `python design/people59/pack.py`** (one minute; `--dry` tries it without changing the app). It installs all families, makes the files small (11.8 -> 7 MB), makes the small first files of a first visit out of them and writes the list in `sw.js`. After `install.py` alone the app works, but its files are large and the first visit still shows the parts as they were.
 If a job says "another helper is sending", run it again.
 
 Test page: `view=one|face|bust|hands|feet|line|game`, `look=` a name or JSON, `clip=`, `mood=`, `hold=`, `level=0..3`,
@@ -178,7 +179,8 @@ who has to get ahead faster takes longer strides, and after that runs.
 | `clothes_tops.py` | tee longsleeve polo henley scoop boat tank turtle hoodie sweater cable blouse ruffle peter shirt_rolled shirt_open mandarin jersey raglan wrap dress sundress tunic chef scrubs |
 | `clothes_outer.py` | the 19 jackets, aprons and coats; neck: scarf knitscarf neckerchief bowtie tie lanyard stethoscope headphones_neck shawl whistle tape |
 | `clothes_bottoms.py` | trousers chinos shorts cargo leggings joggers wide skirt longskirt pleated culottes overalls pinafore |
-| `clips_moves.py` | run (first), walk_calm walk_bouncy idle_shy idle_proud idle_playful wave talk listen think cheer sad sit dance point |
+| `clips_moves.py` | run (first), walk_calm walk_bouncy wave talk listen think cheer sad sit dance point |
+| `clips_rest.py` | the calm stands and their small movements: rest_calm rest_shy rest_proud rest_playful rest_cool rest_dreamy … (they replace the former idle_calm …) |
 | `clips_work.py` | carry pick_up give harvest sow water hammer saw bake stir sweep paint fish read write phone |
 
 Jewellery, hair clips and headbands (`earrings:`, `necklace:`, `hairAcc:`) go to whoever has finished the hats.
