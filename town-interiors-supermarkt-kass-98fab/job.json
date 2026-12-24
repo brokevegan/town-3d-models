@@ -1,0 +1,16 @@
+{
+ "name": "town-interiors-supermarkt-kass-98fab",
+ "id": "1798114741",
+ "exit": 0,
+ "seconds": 45,
+ "files": [
+  "design/blender/town/sm/kasse.png",
+  "design/blender/town/sm/theke-d.png",
+  "design/blender/town/sm/theke.png",
+  "design/blender/town/sm/kasse-d.png",
+  "design/blender/town/work/interiors/shop_theke-d.png",
+  "design/blender/town/work/interiors/shop_theke.png",
+  "design/blender/town/work/interiors/shop_kasse-d.png",
+  "design/blender/town/work/interiors/shop_kasse.png"
+ ]
+}
