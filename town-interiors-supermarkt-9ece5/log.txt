@@ -1,0 +1,23 @@
+00:30.085  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_regal.png'
+00:30.242  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_regal-d.png'
+  shop:regal: mean brightness 0.17, depth 0.52 to 1.65, 27 s
+00:53.165  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_kasse.png'
+00:53.316  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_kasse-d.png'
+saved regal.png 512 256 161 KB
+saved regal-d.png 512 256 19 KB
+  shop:kasse: mean brightness 0.18, depth 0.52 to 1.75, 23 s
+01:11.582  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_obst.png'
+01:11.733  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_obst-d.png'
+saved kasse.png 512 256 143 KB
+saved kasse-d.png 512 256 20 KB
+  shop:obst: mean brightness 0.12, depth 0.17 to 1.35, 18 s
+01:32.770  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_theke.png'
+01:32.903  render           | Saved: '/home/runner/work/town-3d-models/town-3d-models/design/blender/town/work/interiors/shop_theke-d.png'
+saved obst.png 512 256 139 KB
+saved obst-d.png 512 256 14 KB
+  shop:theke: mean brightness 0.23, depth 0.30 to 1.35, 21 s
+saved theke.png 512 256 130 KB
+saved theke-d.png 512 256 14 KB
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

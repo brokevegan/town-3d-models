@@ -1,0 +1,24 @@
+{
+ "name": "town-interiors-supermarkt-9ece5",
+ "id": "1798102605",
+ "exit": 0,
+ "seconds": 97,
+ "files": [
+  "design/blender/town/supermarkt/kasse.png",
+  "design/blender/town/supermarkt/regal-d.png",
+  "design/blender/town/supermarkt/theke-d.png",
+  "design/blender/town/supermarkt/theke.png",
+  "design/blender/town/supermarkt/obst.png",
+  "design/blender/town/supermarkt/regal.png",
+  "design/blender/town/supermarkt/kasse-d.png",
+  "design/blender/town/supermarkt/obst-d.png",
+  "design/blender/town/work/interiors/shop_regal-d.png",
+  "design/blender/town/work/interiors/shop_obst-d.png",
+  "design/blender/town/work/interiors/shop_regal.png",
+  "design/blender/town/work/interiors/shop_theke-d.png",
+  "design/blender/town/work/interiors/shop_obst.png",
+  "design/blender/town/work/interiors/shop_theke.png",
+  "design/blender/town/work/interiors/shop_kasse-d.png",
+  "design/blender/town/work/interiors/shop_kasse.png"
+ ]
+}
