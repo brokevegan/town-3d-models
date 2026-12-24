@@ -553,7 +553,7 @@ def shorts(B, q):
     rows = [[(2.70,), (2.54, .004), (2.38, -.002), (2.24, .004), (2.125, .000), (2.12, .016), (1.96, .018)], [(2.6,), (2.35,), (2.125,), (2.12, .016), (1.96, .018)], [(2.50,), (2.24,), (1.96, .012)], [(2.52,), (2.24,), (1.96, .012)]][q]
     fl = lambda a, y, sg: .015 * smooth(2.75, 2.1, y) * (math.cos(4 * a + .3) + .4 * math.sin(a * 2 + sg)) if q == 0 else 0
     m = legs(B, q, prof, rows, trunk=TRUNK[q], band=BAND if q == 0 else ((3.37, .004), (3.470, -.012)) if q == 1 else ((3.44, 0),), ease=.045, drape=.35, flute=fl)
-    tucked(m, B, q); soften(m); B.lift(m, (.014, .038, .056, .080)[q], only=BELOW); on = None; m.paint(lambda c, a: (a[0], 1.10, a[2]) if dn(c[1]) < 2.122 and a[2][:3] == "leg" and q < 2 else a)
+    tucked(m, B, q); soften(m); B.lift(m, (.014, .038, .056, .080)[q], only=BELOW); q > 1 and clear(m, B, .030, 1.98, 2.95); on = None; m.paint(lambda c, a: (a[0], 1.10, a[2]) if dn(c[1]) < 2.122 and a[2][:3] == "leg" and q < 2 else a)
     if q < 2: m.hem(.020, .07, keep=lambda p: p[1] > 3.2); on = On(m, m.U)
     if q == 0:
         front_pockets(m, on, ((3.30, .785), (3.18, .95), (3.07, 1.16), (3.02, 1.40)), .026, .82, .005); fly(m, on); seam(m, on, rows, .014, .84, ends=(0, -2)); loops(m, on, [rad(d) for d in (55, 125, 180, 235, 305, 0)]); waist_button(m, on)

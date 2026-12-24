@@ -1,6 +1,7 @@
 # Brings the finished people files from design/blender/people/out to the app (js/town/assets) and lists their sizes.
 # Families that are spread over several files (hair, hair_long, hair_short …) are joined to one file the app loads.
-import json, os, shutil, struct, zlib
+# install.py clothes hair : only these families; the files of the others stay as they are (without names: all of them. Careful with the clips then: people-clips_rest.bin has to be in out/, or the calm standing is lost).
+import json, os, shutil, struct, sys, zlib
 H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "out"); A = os.path.normpath(os.path.join(H, "..", "..", "..", "js", "town", "assets")); total = 0
 OFFSETS = ("p", "nrm", "c", "i", "uv", "wi", "ww", "ci", "cw"); CLIP = ("q", "f", "h")
 def read(f): b = zlib.decompress(open(f, "rb").read()); n = struct.unpack("<I", b[4:8])[0]; return json.loads(b[8:8 + n]), b[8 + n:]
@@ -18,8 +19,8 @@ def join(files):
             if twice: print("  defined twice:", ", ".join(sorted(twice)))
             if k in h: head.setdefault(k, {}).update(h[k])
     j = json.dumps(head, separators=(",", ":")).encode(); j += b" " * (-(len(j) + 8) % 4); return zlib.compress(b"BPPL" + struct.pack("<I", len(j)) + j + bytes(data), 9)
-done = {}
-for f in sorted(os.listdir(O)):
+done = {}; ONLY = sys.argv[1:]
+for f in sorted(x for x in os.listdir(O) if not ONLY or x.startswith("people-") and x[7:].replace("-hi", "").split(".")[0].split("_")[0] in ONLY):
     if f.startswith("people-") and f.endswith(".webp"): shutil.copy(os.path.join(O, f), os.path.join(A, f)); done[f] = 1
     if f.startswith("people-") and f.endswith(".bin"):
         m = f[7:-4]; hi = "-hi" if m.endswith("-hi") else ""; fam = m[:len(m) - len(hi)].split("_")[0]; done.setdefault(f"people-{fam}{hi}.bin", []).append(os.path.join(O, f))
