@@ -1,0 +1,13 @@
+{
+ "id": "1798427264",
+ "script": "design/blender/people/faces3/hair_long.py",
+ "args": [
+  "pony",
+  "highpony",
+  "bun",
+  "messybun",
+  "bunlow",
+  "manbun",
+  "spacebuns"
+ ]
+}
