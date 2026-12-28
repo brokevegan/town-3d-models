@@ -1,9 +1,14 @@
 {
- "id": "1798426665",
+ "id": "1798427252",
  "script": "design/blender/people/faces3/hair_long.py",
  "args": [
   "bob",
+  "bluntbob",
+  "shoulder",
+  "wavy",
   "long",
-  "bun"
+  "longbangs",
+  "sweptlong",
+  "halfup"
  ]
 }
