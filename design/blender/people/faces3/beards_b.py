@@ -19,7 +19,7 @@ def mass(lo, v, line=CHEEK, slim=1.0, front=.5, wave=(0, 5)):
     E = Coat(line, None, round_=1.4); E.h = np.where(np.abs(E.g) > 102, -2.5, E.h); S = skull(0); a, n = wave
     W = lambda x, y, z: y + a * (.5 + .5 * np.cos(n * angle(x, z) + .5)) * step(-.70, -1.08, y)
     def g(x, y, z):
-        y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .012 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(100, 80, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), -1.02 - y, .04)
+        y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .022 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(100, 80, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), -1.02 - y, .04)
     C = Clay(); C.add(Prim(g, (-1.3, -1.2, -.7), (1.3, .5, 1.2)), 0); b = 1.08
     P = loft([(-.74, .60 + v, -.10, .84), (-.90, .56 + v, .06, .87), (-1.02, .56 + v * .8, .12, .885 + v * .3), (-b - .30 * lo, .59 * slim, .16, .875 + v * .3), (-b - .62 * lo, .49 * slim, .24, .83 + v * .3), (-b - .90 * lo, .30 * slim, .32, .74), (-b - lo, .10, .44, .60)], .06)
     C.add(Prim(lambda x, y, z: P.f(x, W(x, y, z), z), tuple(A(*P.lo) - (0, a, 0)), P.hi), .10); return C
@@ -92,7 +92,7 @@ def chops():
         d = np.full(np.broadcast(u, y).shape, 9.0); w = np.zeros(d.shape, bool)
         for a, b in zip(X, np.roll(X, -1, 0)): v = b - a; t = np.clip(((u - a[0]) * v[0] + (y - a[1]) * v[1]) / (v @ v), 0, 1); d = np.minimum(d, np.hypot(u - a[0] - t * v[0], y - a[1] - t * v[1])); w ^= ((a[1] > y) != (b[1] > y)) & (u < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1] + 1e-9) + a[0])
         return np.where(w, -d, d)
-    def g(x, y, z): e = poly(np.abs(angle(x, z)) * .82, y); return smax(S(x, y, z) - .014 - .050 * step(.0, -.17, e) * step(.1, -.45, y) - .014 * np.sin(2 * angle(x, z)) ** 2, e, .03)
+    def g(x, y, z): e = poly(np.abs(angle(x, z)) * .82, y); return smax(S(x, y, z) - .022 - .042 * step(.0, -.17, e) * step(.1, -.45, y) - .014 * np.sin(2 * angle(x, z)) ** 2, e, .03)
     C.add(Prim(g, (-1.25, -1.1, -.5), (1.25, .3, 1.1)), 0); p.form(grid(C, (-1.3, -1.25, -.6), (1.3, .35, 1.2), .022), "hair", (760, 260, 90), relax=2, dirt=0, tone=lambda P: lerp(.86, 1.02, step(-.90, -.5, P[:, 1]))); p.save()
 
 
