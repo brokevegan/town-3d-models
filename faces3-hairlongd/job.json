@@ -1,0 +1,9 @@
+{
+ "name": "faces3-hairlongd",
+ "id": "1798427682",
+ "exit": 0,
+ "seconds": 16,
+ "files": [
+  "design/blender/people/faces3/out/style-long.npz"
+ ]
+}
