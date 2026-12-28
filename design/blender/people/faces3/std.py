@@ -24,7 +24,7 @@ def skull(off=0.0):
     return Prim(f, (-1.2 - off, -1.3, -1.3 - off), (1.2 + off, 1.2 + off, 1.2 + off))
 
 
-SLOTS = ["hair", "light", "deep", "acc", "hat", "hat2", "white", "gold", "dark", "red", "thin"]  # thin: hair through which the skin is seen
+SLOTS = ["hair", "light", "deep", "acc", "hat", "hat2", "white", "gold", "dark", "red", "thin", "navy"]  # thin: hair through which the skin is seen
 
 
 class Part:
