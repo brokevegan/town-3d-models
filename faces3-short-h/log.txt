@@ -1,0 +1,25 @@
+style:buzz thin fine: 72924
+  level 1 900
+style:buzz thin fine: 75920
+  level 2 320
+  level 3 130
+saved style:buzz level 1 900 triangles 452 points
+saved style:buzz level 2 320 triangles 162 points
+saved style:buzz level 3 130 triangles 67 points
+buzz 1 s
+style:undercut thin fine: 62836
+  level 1 640
+style:undercut thin fine: 65256
+  level 2 220
+  level 3 90
+style:undercut hair fine: 34688
+  level 1 1250
+  level 2 420
+  level 3 160
+saved style:undercut level 1 2034 triangles 1111 points
+saved style:undercut level 2 640 triangles 324 points
+saved style:undercut level 3 250 triangles 129 points
+undercut 5 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

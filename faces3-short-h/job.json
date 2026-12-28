@@ -1,0 +1,10 @@
+{
+ "name": "faces3-short-h",
+ "id": "1798430519",
+ "exit": 0,
+ "seconds": 12,
+ "files": [
+  "design/blender/people/faces3/out/style-undercut.npz",
+  "design/blender/people/faces3/out/style-buzz.npz"
+ ]
+}
