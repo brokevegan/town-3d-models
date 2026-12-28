@@ -1,4 +1,5 @@
 # Hairstyles, first batch. blender -b --python hair_a.py -- curls bunches ring fade
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from std import *
 
 
