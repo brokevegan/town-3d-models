@@ -87,7 +87,7 @@ def done(p, coat, L, tris=(2100, 640, 220), lo=(-1.5, -1.0, -1.55), hi=(1.5, 1.7
 # the same skirts for several styles: from the crown down over the sides and the back
 def skirt(L, coat, r, degs, y0=.86, vol=.10, w=.17, lean=6, end=.05, lift=.03, rnd=.12):
     for i, d in enumerate(degs):
-        h = float(coat.at(d)); t = y0 + r.uniform(-.06, .06); k = w * r.uniform(.8, 1.25); m = lerp(t, h, .5); e = h + end + r.uniform(-rnd, rnd) * .4; L.way([(d * .86, t, vol), (d + lean * .4, m, lerp(lift, vol, .6)), (d + lean, e, lift)], [k * .7, k, k * .75, .03], .36, .04, r.uniform(.92, 1.05))
+        h = float(coat.at(d)); t = y0 + r.uniform(-.06, .06); k = w * r.uniform(.8, 1.25); m = lerp(t, h, .5); e = h + end + r.uniform(-rnd, rnd) * .4; L.way([(d * .86, t, vol * .55), (d + lean * .4, m, lerp(lift, vol, .6)), (d + lean, e, lift)], [k * .7, k, k * .75, .03], .36, .04, r.uniform(.92, 1.05))
 
 
 def burns(L, w=.10, low=-.20, d=76, vol=.03):
@@ -117,10 +117,10 @@ def quiff():
     p = Part("style:quiff"); line = turned(both([(0, -68), (18, -68), (38, -60), (52, -42), (62, -14), (68, 18), (76, 20), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])); C = Coat(line, lambda y: lerp(.028, .07, np.clip((y - .4) / .6, 0, 1)), thin=.5); L = Locks(); r = np.random.default_rng(2)
     n = 7
     for i in range(n):  # the wave: seven broad locks beside each other, up from the forehead, over and back down to the crown
-        u = i / (n - 1) * 2 - 1; x = u * .60; h = 1.47 - .17 * u * u + .05 * (i % 2) + .03 * u; b = .85 - .22 * u * u
-        L.add([(x * .92, .66 + .02 * (i % 2), b - .10), (x * 1.02 - .03, .92, b + .03), (x * 1.06, h - .17, b + .01), (x * 1.04 + .06, h, b - .24), (x * 1.0 + .10, h - .12, b - .62), (x * .98 + .07, 1.09 - .10 * u * u, b - 1.08), (x * 1.02 + .03, .87 - .10 * u * u, -.62 + .10 * u * u), (x * 1.04, .42 + .07 * (i % 2), -.96 + .16 * u * u)], [.11, .18, .20, .20, .18, .15, .13, .03], .76, .035, 1 + .04 * (-1) ** i, 17)
+        u = i / (n - 1) * 2 - 1; x = u * .60; h = 1.50 - .17 * u * u + .025 * (i % 2) + .05 * u; b = .85 - .22 * u * u
+        L.add([(x * .92, .66 + .02 * (i % 2), b - .10), (x * 1.02 - .03, .92, b + .03), (x * 1.06, h - .17, b + .01), (x * 1.04 + .09, h, b - .24), (x * 1.0 + .12, h - .12, b - .62), (x * .98 + .07, 1.09 - .10 * u * u, b - 1.08), (x * 1.02 + .03, .87 - .10 * u * u, -.62 + .10 * u * u), (x * 1.04, .42 + .07 * (i % 2), -.96 + .16 * u * u)], [.11, .18, .20, .20, .18, .15, .13, .03], .58, .06, 1 + .04 * (-1) ** i, 17)
     B = Clay(); B.add(C.prim(), 0); B.add(ell((.02, 1.02, .22), (.66, .30, .62)), .14); S = Locks(); burns(S); skirt(S, C, r, [s * d for d in (100, 126, 152) for s in (1, -1)] + [180], .70, .05, .18, lift=.02); nape(S, C, r); [L.L.append((q[0], q[1], .22, .05, q[4])) for q in S.L]; L.onto(B)
-    v = Vox((-1.4, -.9, -1.45), (1.4, 1.75, 1.35), .028).clay(B); v.cut(skull(-.05), .015); v.smooth(1); g = L.paint(dark=.68, seam=.62, root=.80)
+    v = Vox((-1.4, -.9, -1.45), (1.4, 1.75, 1.35), .028).clay(B); v.cut(skull(-.05), .015); v.smooth(1); g = L.paint(dark=.72, seam=.76, root=.80)
     p.form(v, "hair", (1900, 600, 220), relax=1, dirt=.3, tone=g, keep=most(rim(C, .14, .6), tips([(q[0][3]) for q in L.L[:7]], .3, .35)))
     p.ribbons(B, L.strokes(range(7), B, a=.05, b=.8, n=8), .018, "light", off=.008, seg=7, wide_at=(.15, 1, .8, .1)); p.ribbons(B, L.strokes((10, 11, 13, 14), B), .013, "light", off=.008, seg=5, wide_at=(.15, 1, .8, .1)); p.save()
 
@@ -143,7 +143,7 @@ TOP = lambda a, y0, y1, lo, hi: (lambda y: lerp(lo, hi, np.clip((y - y0) / (y1 -
 def top(x, z, off=.0): return SK.pull(A(x, 1.12 - .45 * (x * x + z * z), z), off, 16)
 def sheaf(L, r, tips_, root, w, vol=.10, end=.035, sweep=.42, tip=.028, flat=.42):
     """The front hair: tips = [(degrees, height)], root(degrees) -> where that lock begins."""
-    for b, z in tips_: a, y = root(b); k = w * r.uniform(.80, 1.22); L.way([(a, y, vol), (lerp(a, b, sweep), lerp(y, z, .42), vol * 1.15), (b, z, end)], [k * .6, k, k * .85, tip], flat, .03, r.uniform(.94, 1.06))
+    for b, z in tips_: a, y = root(b); k = w * r.uniform(.80, 1.22); L.way([(a, y, vol * .5), (lerp(a, b, sweep), lerp(y, z, .42), vol * 1.15), (b, z, end)], [k * .6, k, k * .85, tip], flat, .03, r.uniform(.94, 1.06))
 
 
 def shaved(p, C, tris, h, tone):
@@ -237,9 +237,9 @@ def mullet():
         for i in range(m):
             d = 64 + (i + .4 * row) * 232 / (m - 1 + .4); d = d if d < 180 else d - 360; s = 1 if d > 0 else -1; k = r.uniform(.17, .23); e = on(d + s * r.uniform(0, 10), y - ln * r.uniform(.7, 1.0), up * r.uniform(.8, 1.15)); L.add([on(d - s * 3, y + .30, .09), on(d + s * 2, y, .13), e], [k * .8, k, .03], .6, .03, r.uniform(.92, 1.07)); E.append(e)
     for x, z, a, b in ((-.42, .16, -.20, .06), (-.12, .26, -.14, .10), (.20, .24, .10, .12), (.48, .12, .20, .04), (-.30, -.34, -.16, -.14), (.06, -.12, .10, -.04), (.40, -.38, .18, -.12)): q = top(x, z); t = q + A(a, .23, b); L.add([q - A(a * .7, .06, b * .7), q + A(a * .2, .11, b * .2), t], [.20, .16, .03], .75, .04, 1.03); E.append(t)
-    burns(L, .09, -.18, vol=.05); RX, RZ = (lambda y: np.interp(y, (-1.3, -.6, 0), (.72, .77, .97))), (lambda y: -np.interp(y, (-1.3, -.6, 0), (.74, .84, 1.06)))
+    burns(L, .09, -.18, vol=.05); RX, RZ = (lambda y: np.interp(y, (-1.3, -.6, 0), (.76, .81, .98))), (lambda y: -np.interp(y, (-1.3, -.6, 0), (.74, .84, 1.06)))
     for i in range(9):  # the long hair in the neck: broad locks beside each other, uneven at the end
-        a = math.radians(107 + i * 146 / 8); lo = -1.12 - .16 * (i % 2) - r.uniform(0, .10); at = lambda y, f=1.0: A(RX(y) * math.sin(a) * f, y, RZ(y) * abs(math.cos(a)) ** .8 * f); L.add([at(.25), at(-.15, 1.03), at(-.6, 1.02), at(-.95), at(lo, 1.02 + .03 * (i % 2))], [.16, .20, .20, .15, .03], .42, .05, r.uniform(.92, 1.06), 11)
+        a = math.radians(107 + i * 146 / 8); lo = -1.18 - .16 * (i % 2) - r.uniform(0, .10); at = lambda y, f=1.0: A(RX(y) * math.sin(a) * f, y, RZ(y) * abs(math.cos(a)) ** .8 * f); L.add([at(.25), at(-.15, 1.03), at(-.6, 1.02), at(-.95), at(lo, 1.02 + .03 * (i % 2))], [.16, .20, .20, .15, .03], .42, .05, r.uniform(.92, 1.06), 11)
     K = Clay(); K.add(C.prim(), 0); L.onto(K); v = Vox((-1.65, -1.45, -1.7), (1.65, 1.7, 1.45), .030).clay(K); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (2500, 780, 280), relax=1, dirt=.3, tone=L.paint(dark=.66, seam=.64), keep=most(rim(C, .14, .5), tips(E, .13, .5), lambda P: step(-.95, -1.15, P[:, 1]) * .5))
     p.ribbons(K, L.strokes([i for i in range(len(L.L)) if i < 8 or i % 2], K), .017, "light", off=.008, seg=5, wide_at=(.15, 1, .8, .1)); p.save()
 
