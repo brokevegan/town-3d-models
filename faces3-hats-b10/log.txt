@@ -1,0 +1,39 @@
+hat:hijab hat fine: 65580
+  level 1 1120
+  level 2 420
+  level 3 160
+saved hat:hijab level 1 1406 triangles 772 points
+saved hat:hijab level 2 510 triangles 276 points
+saved hat:hijab level 3 160 triangles 82 points
+hijab 3 s
+saved hat:turban level 1 1280 triangles 860 points
+saved hat:turban level 2 262 triangles 200 points
+saved hat:turban level 3 77 triangles 60 points
+turban 3 s
+saved hat:headwrap level 1 1380 triangles 1024 points
+saved hat:headwrap level 2 354 triangles 312 points
+saved hat:headwrap level 3 97 triangles 96 points
+headwrap 3 s
+hat:hood hat fine: 54896
+  level 1 820
+  level 2 330
+  level 3 130
+hat:hood hair fine: 24900
+  level 1 240
+  level 2 110
+  level 3 40
+saved hat:hood level 1 1478 triangles 830 points
+saved hat:hood level 2 592 triangles 334 points
+saved hat:hood level 3 218 triangles 125 points
+hood 3 s
+saved hat:hardhat level 1 1042 triangles 746 points
+saved hat:hardhat level 2 308 triangles 238 points
+saved hat:hardhat level 3 120 triangles 101 points
+hardhat 4 s
+saved hat:sunhat level 1 1274 triangles 964 points
+saved hat:sunhat level 2 338 triangles 267 points
+saved hat:sunhat level 3 141 triangles 116 points
+sunhat 4 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
