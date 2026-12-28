@@ -81,7 +81,7 @@ def plait(p, pts, w, out=None, end=True, slim=.62, pitch=.42, k=(6, 2), mid=4, f
         for g in range(rings - 1):
             for j in range(m): a, b_, c_, d_ = base + 1 + g * m + j, base + 1 + g * m + (j + 1) % m, base + 1 + (g + 1) * m + j, base + 1 + (g + 1) * m + (j + 1) % m; I += [[a, b_, c_], [b_, d_, c_]]
     put(p, 1, P, N, I, np.array(S), A_); prof = (1, 1) if closed else (1.05, slim)
-    if mid: tubes(p, 2, pts, w * 1.08, mid, max(4, round(n * .55)), True, prof, out=out)
+    if mid: tubes(p, 2, pts, w * 1.08, mid, max(4, round(n * .9)), True, prof, out=out)
     if far: tubes(p, 3, pts, w * 1.10, far, 9 if closed else 3, True, prof, out=out)
     if end: # the tie and the loose end below it, like a brush
         e, t = C[-1], unit(T[-1]); r = w / 2 * slim; bead(p, e + t * .01, t, r * .95, r * .42, ((1, 7), (2, 4), (3, 3)))
@@ -168,26 +168,26 @@ def twists():
     for tier, (y, off, d) in enumerate(((.36, .05, 18), (.62, .07, 21), (.84, .08, 27), (1.00, .08, 40), (1.09, .08, 72))):
         for j, a in enumerate(np.arange(-180 + tier * 10, 180 + tier * 10 - 1, d)):
             e = abs((a + 180) % 360 - 180); low = float(np.interp(e, a_, h_)); y_ = max(y, low + .16) if e < 100 else y - (.22 if tier == 0 else .06 if tier == 1 else 0); q = onskull(a, y_, off - .03) if y_ < .60 else skull_at(a, y_, off - .03); n = unit(q - A(0, .15, -.05)); l = .29 + .08 * rn.random(); g = a + rn.uniform(-14, 14); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g)))); h = step(.8, 1.1, y)
-            rope(p, [q, q + n * (.09 + .09 * h) + t * .02 * h, q + n * (.10 + .10 * h) + t * lerp(.04, .16, h) + A(0, -l * lerp(.55, .28, h), 0), q + n * .02 + t * lerp(.05, .26, h) + A(0, -l * lerp(1, .74, h), 0)], .15, False, step_=.80, far=0, end=.62, mid=(3, 2), shade=rn.uniform(.92, 1.06))
+            rope(p, [q, q + n * (.09 + .09 * h) + t * .02 * h, q + n * (.10 + .10 * h) + t * lerp(.04, .16, h) + A(0, -l * lerp(.55, .28, h), 0), q + n * .02 + t * lerp(.05, .26, h) + A(0, -l * lerp(1, .74, h), 0)], .15, False, step_=.80, far=2.0 if (j + tier) % 4 == 0 and tier < 4 else 0, end=.62, mid=(3, 2), shade=rn.uniform(.92, 1.06))
     p.save()
 
 
 def cornrows():
     """Nine braids that lie flat on the head, from the forehead over the crown to the nape, skin-coloured partings between them; short ends with beads."""
     line = [(0, .68), (18, .68), (38, .58), (52, .41), (62, .13), (68, -.10), (76, -.10), (83, .10), (92, .14), (104, .10), (112, -.16), (126, -.34), (152, -.42), (180, -.44)]; a_, h_ = [q[0] for q in line], [q[1] for q in line]
-    p = Hair("style:cornrows"); C = Clay(); C.add(shell(.022, line, k=.015)); v = Vox((-1.2, -.8, -1.25), (1.2, 1.25, 1.1), .026).clay(C); v.smooth(1); rim = lambda P: step(.14, .03, P[:, 1] - np.interp(np.degrees(np.abs(angle(P[:, 0], P[:, 2]))), a_, h_)) * .5; p.form(v, "thin", (460, 190, 0), relax=1, dirt=.1, keep=rim); p.form(v, "hair", (0, 0, 110), relax=1, dirt=.1); w = .150
+    p = Hair("style:cornrows"); C = Clay(); C.add(shell(.022, line, k=.015)); v = Vox((-1.2, -.8, -1.25), (1.2, 1.25, 1.1), .026).clay(C); v.smooth(1); rim = lambda P: step(.14, .03, P[:, 1] - np.interp(np.degrees(np.abs(angle(P[:, 0], P[:, 2]))), a_, h_)) * .5; p.form(v, "thin", (460, 190, 100), relax=1, dirt=.1, keep=rim); w = .150
     for r, X0 in enumerate((-.86, -.66, -.44, -.215, .01, .235, .46, .68, .87)):
         yt = max(y for y in np.linspace(-.2, 1.10, 131) if wide(y) > abs(X0) + .015); fz = lambda y, x, b: (-1 if b else 1) * float(np.interp(y, Y, DB if b else DF)) * math.sqrt(max(0, 1 - (x / max(wide(y), abs(x) + 1e-3)) ** 2))
         ys = [y for y in np.linspace(yt, -.3, 200) if fz(y, X0, 0) > 0]; y0 = min(y for y in ys if y > np.interp(math.degrees(abs(math.atan2(X0, fz(y, X0, 0)))), a_, h_) + .02) if ys else yt; G = []
         for t in np.linspace(-1, 1, 41): # one plane from the forehead over the crown; towards the nape the rows draw together
             b = t > 0; x = X0 * (lerp(1, .80, step(.2, 1, t)) if b else 1); y = lerp(-.36 if b else y0, yt, math.sqrt(max(0, 1 - t * t))); z = fz(y, x, b); q = A(x, y, z); n = unit(q - A(0, .1, -.05)); G.append(q + n * .028)
         G = np.array(G); G = A(*[G[max(0, i - 1):i + 2].mean(0) for i in range(len(G))]).reshape(-1, 3)
-        for q, n, m in ((1, max(9, round(path(G, 2)[1] / .135)), 4), (2, 9, 3)): # the row itself: open below, plaited above
+        for q, n, m in ((1, max(9, round(path(G, 2)[1] / .135)), 4), (2, 9, 3), (3, 4, 3)): # the row itself: open below, plaited above
             C_, L = path(G, n + 1); T, O, B = frame(C_, lambda c: c - A(0, .1, -.05)); P, N, A_, S, I = [], [], [], [], []
             for i in range(n + 1):
                 k = .55 if i in (0, n) else 1
                 for j in range(m):
-                    e = (j / (m - 1) - .5) * 2; hi = 1 - abs(e) ** 2 * .98 if m == 3 else (.0 if j in (0, 3) else 1); u = (i + j) % 2; top = m == 4 and j in (1, 2); P.append(C_[i] + B[i] * e * w / 2 * k * (1 if not top else (1.25 if u else .95)) + O[i] * (hi * (.060 + (.016 if u else -.010) * top) - .022) * k); N.append(O[i] * (.35 + hi) + B[i] * e); A_.append((1.22 if u else .62) if top else (.60 if m == 4 else (.95 if j == 1 else .68))); S.append(HAIR_)
+                    e = (j / (m - 1) - .5) * 2; hi = 1 - abs(e) ** 2 * .98 if m == 3 else (.0 if j in (0, 3) else 1); u = (i + j) % 2; top = m == 4 and j in (1, 2); P.append(C_[i] + B[i] * e * w / 2 * k * (1 if not top else (1.25 if u else .95)) + O[i] * (hi * (.060 + (.016 if u else -.010) * top) - .022) * k); N.append(O[i] * (.35 + hi) + B[i] * e); A_.append((1.22 if u else .62) if top else (.60 if m == 4 else (.95 if j == 1 else .68 if q == 2 else .80))); S.append(HAIR_)
             for i in range(n):
                 for j in range(m - 1): a, b, c, d = i * m + j, i * m + j + 1, (i + 1) * m + j, (i + 1) * m + j + 1; I += [[a, b, c], [b, d, c]] if (i + j) % 2 else [[a, b, d], [a, d, c]]
             put(p, q, P, N, I, np.array(S), A_)
