@@ -16,16 +16,16 @@ def tilted(q, deg, at=(0, .7, 0)):
 def postcap():
     """A postman's cap: a wide soft crown that stands out all round, a dark blue band, a short peak, an envelope in front."""
     p = Part("hat:postcap"); T = 5; C = Clay()
-    for x, y, z, a, b, c in ((0, 1.40, -.04, 1.42, .50, 1.36), (-.55, 1.56, .10, .80, .42, .85), (.50, 1.52, -.10, .80, .40, .90)): C.add(ell((x, y, z), (a, b, c)), .25)
-    C.add(ringwall(1.00, 1.04, .84, 1.12, .10), .22); v = Vox((-1.75, .7, -1.7), (1.75, 2.25, 1.7), .035).clay(Clay().add(tilted(Prim(C, (-1.6, .8, -1.55), (1.6, 2.05, 1.5)), T), 0)); v.smooth(2)
+    for x, y, z, a, b, c in ((0, 1.36, -.04, 1.42, .52, 1.36), (-.50, 1.58, .10, .82, .46, .88), (.55, 1.48, -.10, .80, .42, .90)): C.add(ell((x, y, z), (a, b, c)), .25)
+    C.add(ringwall(1.00, 1.04, .78, 1.10, .10), .22); v = Vox((-1.75, .7, -1.7), (1.75, 2.25, 1.7), .035).clay(Clay().add(tilted(Prim(C, (-1.6, .8, -1.55), (1.6, 2.05, 1.5)), T), 0)); v.smooth(2)
     fold = lambda P: 1 - .20 * step(.10, .02, np.abs(np.sin(angle(P[:, 0], P[:, 2]) * 4.5 + .6))) * step(1.35, 1.0, P[:, 1])
     p.form(v, "hat", (620, 260, 110), relax=2, dirt=.15, tone=lambda P: lerp(.70, 1.06, step(.95, 1.45, P[:, 1])) * fold(P))
-    v = Vox((-1.3, .4, -1.3), (1.3, 1.15, 1.3), .028).clay(Clay().add(tilted(ringwall(1.03, 1.07, .60, .96), T), 0)); p.form(v, "hat2", (260, 120, 56), relax=1, dirt=0)
-    peak = Prim(lambda x, y, z: smax(smax((np.sqrt((x / .98) ** 2 + ((z - .62) / .82) ** 2) - 1) * .8, np.abs(y - (.66 - .30 * np.clip(z - .85, 0, 1) - .10 * x * x)) - .035, .03), .70 - z, .02), (-1.1, .3, .6), (1.1, .9, 1.6))
+    v = Vox((-1.3, .4, -1.3), (1.3, 1.15, 1.3), .028).clay(Clay().add(tilted(ringwall(1.03, 1.07, .50, .90), T), 0)); p.form(v, "hat2", (260, 120, 56), relax=1, dirt=0)
+    peak = Prim(lambda x, y, z: smax(smax((np.sqrt((x / .98) ** 2 + ((z - .62) / .82) ** 2) - 1) * .8, np.abs(y - (.57 - .30 * np.clip(z - .85, 0, 1) - .10 * x * x)) - .035, .03), .70 - z, .02), (-1.1, .3, .6), (1.1, .9, 1.6))
     v = Vox((-1.2, .2, .5), (1.2, 1.0, 1.7), .022).clay(Clay().add(tilted(peak, T), 0)); p.form(v, "navy", (220, 90, 30), relax=1, dirt=0)
     S = tilted(Prim(C, (-1.6, .8, -1.55), (1.6, 2.05, 1.5)), T); W = Clay(); W.add(S)  # the envelope lies on the crown
     e = Prim(lambda x, y, z: smax(smax(np.abs(x) - .20, np.abs(y - 1.20) - .15, .02), np.maximum(S(x, y, z) - .045, .3 - z), .01), (-.3, .95, .7), (.3, 1.45, 1.8)); v = Vox((-.35, .9, .8), (.35, 1.5, 1.8), .02).clay(Clay().add(e, 0)); p.form(v, "white", (120, 60, 24), relax=1, dirt=0)
-    p.ribbons(W, [W.on(np.linspace(-.17, .17, 5), np.array([1.31, 1.23, 1.17, 1.23, 1.31]))], .017, "gold", off=.055, levels=(1, 2), seg=6, wide_at=(1, 1, 1)); p.save()
+    p.ribbons(W, [W.on(np.linspace(-.17, .17, 5), np.array([1.31, 1.23, 1.17, 1.23, 1.31]))], .017, "gold", off=.055, levels=(1, 2), seg=6, wide_at=(1, 1, 1)); p.meta = dict(edge=-48); p.save()
 
 
 def baker():

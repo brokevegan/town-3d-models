@@ -12,7 +12,7 @@ def curls():
     side = Prim(lambda x, y, z: (.40 + .95 * step(.05, .75, y) - z) * .85, (-2.2, -2.2, .1), (2.2, 1.0, 2.2)); V.cut(side, .22)
     hole = Prim(lambda x, y, z: np.maximum(np.where(y > -.05, np.sqrt((x / .84) ** 2 + ((y + .05) / .78) ** 2 + 0 * z) - 1, np.abs(x) / (.84 + .10 * np.clip(-.05 - y, 0, 1)) - 1), .02 - z) * .8, (-1.1, -2.2, -.1), (1.1, .9, 2.2)); V.cut(hole, .12)
     # the opening: a round arch over the forehead
-    face = Prim(lambda x, y, z: np.maximum(np.sqrt((x / (.79 + .13 * step(-.12, -.42, y))) ** 2 + ((y + .20) / np.where(y > -.2, .84, 2.2)) ** 2 + 0 * z) - 1, .02 - z) * .75, (-1.05, -2., -.1), (1., .9, 2.2))
+    face = Prim(lambda x, y, z: np.maximum(np.sqrt(np.abs(x / (.79 + .13 * step(-.12, -.42, y))) ** (2 + .9 * step(-.3, .1, y)) + ((y + .20) / np.where(y > -.2, .88, 2.2)) ** 2 + 0 * z) - 1, .02 - z) * .75, (-1.05, -2., -.1), (1., .9, 2.2))
     neck = Prim(lambda x, y, z: np.maximum(np.sqrt((x / .60) ** 2 + (np.minimum(z + .10, 0) / .56) ** 2) - 1, (y + .62) / .6) * .5, (-.75, -2.2, -.80), (.75, -.5, 1.3)); V.cut(neck, .10)
     front = lambda q: q[2] > .10 and abs(q[0]) < (.84 if q[1] < 0 else .84 * math.sqrt(max(0, 1 - (max(q[1], 0) / .82) ** 2)))
     under = lambda q: q[1] < -.95 and abs(q[0]) < .72 and q[2] > -.85

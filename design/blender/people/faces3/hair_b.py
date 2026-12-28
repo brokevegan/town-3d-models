@@ -56,16 +56,16 @@ def ring():
 
 def fade():
     """Very short hair with a clean edge: dense on top, thin at the sides, so that the skin is seen through it."""
-    p = Part("style:fade"); C = Clay(); line = [(0, .62), (46, .60), (56, .50), (62, .06), (74, .02), (80, .16), (96, .14), (104, -.20), (130, -.42), (180, -.48)]
+    p = Part("style:fade"); C = Clay(); line = [(0, .66), (30, .65), (48, .58), (58, .36), (66, .14), (76, .06), (92, .06), (104, -.14), (124, -.38), (180, -.46)]
     C.add(shell(.045, line, k=.02)); C.add(Prim(lambda x, y, z: smax(skull(.10)(x, y, z), (.66 - y) * .8, .10), (-1.4, .5, -1.4), (1.4, 1.4, 1.4)), .08)
     v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .024).clay(C); v.cut(skull(-.04), .01); v.smooth(1); a, b = SLOTS.index("hair"), SLOTS.index("thin")
-    p.form(v, lambda P: np.where((P[:, 1] < .02) & (np.abs(angle(P[:, 0], P[:, 2])) > 1.7) | (P[:, 1] < .22) & (np.abs(angle(P[:, 0], P[:, 2])) < 1.5), b, a), (950, 330, 120), relax=1, dirt=.1, keep=lambda P: step(.75, .5, P[:, 1]) * .5); p.save()
+    p.form(v, lambda P: np.where(P[:, 1] < -.12, b, a), (950, 330, 120), relax=1, dirt=.1, keep=lambda P: step(.75, .5, P[:, 1]) * .5); p.save()
 
 
 def clips():
     """Two slides above the left temple."""
     p = Part("hairAcc:clips"); S = Clay(); S.add(skull(.15)); V = Clay(); L = []
-    for i in (0, 1): a, b = onskull(-50 + i * 15, .60 + i * .10, .16), onskull(-22 + i * 14, .74 + i * .10, .16); q = S.pull(curve([a, (a + b) / 2, b], 7), .0); V.add(tube(q, [.030, .042, .030]), 0); L.append(q)
+    for i in (0, 1): a, b = onskull(-52 + i * 6, .56 + i * .17, .16), onskull(-20 + i * 5, .66 + i * .17, .16); q = S.pull(curve([a, (a + b) / 2, b], 7), .0); V.add(tube(q, [.028, .040, .028]), 0); L.append(q)
     v = Vox((-1.2, .4, 0), (.4, 1.3, 1.3), .018).clay(V); p.form(v, "acc", (150, 60, 24), relax=1, dirt=0); p.save()
 
 
