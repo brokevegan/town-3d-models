@@ -30,20 +30,20 @@ def curls():
         a = len(p.lv[1]), len(p.lv[2]), len(p.lv[3]); p.form(v, "hair", tris, relax=3, dirt=dirt)
         for q, k in zip((1, 2, 3), a):
             for e in p.lv[q][k:]: w = calm(e["P"]); e["A"] = np.maximum(e["A"], .62) * (1 - w) + .86 * w
-    v = Vox((-2.0, -1.65, -1.75), (2.0, 1.85, 1.35), .030).clay(C); v.cut(skull(-.06), .02); v.cut(face, .06); v.cut(neck, .10); v.smooth(2); v1 = v; form(v, (4300, 1050, 0), .40)
+    v = Vox((-2.0, -1.65, -1.75), (2.0, 1.85, 1.35), .030).clay(C); v.cut(skull(-.06), .02); v.cut(face, .06); v.cut(neck, .10); v.smooth(2); v1 = v; form(v, (3000, 850, 0), .40)
     # far away: few large tufts, so that the outline stays round and bumpy with few triangles
     B = Clay(); B.add(Prim(V, (-1.8, -1.5, -1.6), (1.8, 1.6, 1.2)), 0); n = 22
     for i in range(n):
         q = around(V, c0, i * 2.39996 + .5, math.asin(1 - 2 * (i + .5) / n))
         if under(q) or q[2] > .10 and abs(q[0]) < .80 and q[1] < .75: continue
         B.add(ell(q - V.normal(q) * .34, (.60, .60, .60)), .12)
-    v = Vox((-2.1, -1.8, -1.85), (2.1, 1.95, 1.35), .05).clay(B); v.cut(skull(-.06), .02); v.cut(hole, .10); v.cut(neck, .10); v.smooth(2); form(v, (0, 0, 460), .40)
+    v = Vox((-2.1, -1.8, -1.85), (2.1, 1.95, 1.35), .05).clay(B); v.cut(skull(-.06), .02); v.cut(hole, .10); v.cut(neck, .10); v.smooth(2); form(v, (0, 0, 400), .40)
     L, last = [], []
     for q in sorted(spots, key=lambda q: -q[2]):
-        if any(np.linalg.norm(q - o) < .40 for o in last) or q[2] < -.2 and r.random() < .25: continue
+        if any(np.linalg.norm(q - o) < .45 for o in last) or q[2] < -.2 and r.random() < .25: continue
         last.append(q); a = C.pull(q, 0); L.append(cee(a, C.normal(a), r.uniform(.10, .18), *((lambda t: (50 + t, 290 + t) if q[0] < 0 else (130 + t, -110 + t))(r.uniform(-70, 70)))))
     near = lambda P: np.abs(v1.sample(v1.d, P)).max() < .05; L = [x for x in L if near(C.pull(x, 0))]  # (none where the opening has been cut)
-    p.ribbons(C, L, .032, "light", off=.009, seg=8); p.ribbons(C, L[::2], .045, "light", off=.03, seg=4, levels=(2,)); p.meta = dict(ears=1); p.save(); print("curls drawn:", len(L))
+    p.ribbons(C, L, .032, "light", off=.009, seg=6); p.ribbons(C, L[::2], .045, "light", off=.03, seg=4, levels=(2,)); p.meta = dict(ears=1); p.save(); print("curls drawn:", len(L))
 
 
 if __name__ == "__main__":
