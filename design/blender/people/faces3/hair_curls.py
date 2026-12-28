@@ -75,11 +75,11 @@ def grid(C, h=.026, lo=(-1.5, -1.0, -1.55), hi=(1.5, 1.7, 1.5), cut=-.05, smooth
 
 def curly():
     """Short loose curls: large tufts on the crown, smaller ones at the sides; ears and nape are free."""
-    p = Part("style:curly"); X = Coat(turned(line_(-10, 0), neck=-3), lambda y: lerp(.035, .15, np.clip((y - .1) / .85, 0, 1)), soft=.20, thin=.45); V = Clay(); V.add(X.prim(), 0)
+    p = Part("style:curly"); X = Coat(turned(line_(-10, 0), neck=-3), lambda y: lerp(.040, .165, np.clip((y - .1) / .85, 0, 1)), soft=.20, thin=.45); V = Clay(); V.add(X.prim(), 0)
     def build(sizes, rim_, sink, k, h):
         C = Clay(); C.add(V.p[0][0], 0); E = edge(V, X, *rim_); T = spots(V, X, sizes, 4, .62, inside=.19); M = lumps(C, T, sink, k, 1.12) + lumps(C, E, .30, k * .7, 1.1, 6, tilt=20); return grid(C, h), T, E, M
     v, T, E, M = build([(.31, 9), (.265, 26), (.21, 40)], (.29, .150, .045), .40, .04, .026); F = Field(v); p.form(v, "hair", (2300, 0, 0), relax=1, dirt=.15, tone=painted(V, M, .15, .72, 1.06, .80, .78, .14), keep=rim(X, .16, .4))
-    n = drawn(p, F, [t for t in T if t[2] > .22], .026, (.42, .52), every=2, seg=7, off=.008)
+    n = drawn(p, F, [t for t in T if t[2] > .22], .026, (.42, .52), every=2, seg=7, off=.008, seed=7)
     v, T, E, M = build([(.27, 16), (.22, 40)], (.30, .14, .03), .46, .05, .035); F = Field(v); p.form(v, "hair", (0, 720, 270), relax=1, dirt=.15, tone=painted(V, M, .13, .74, 1.06, .82, .78, .14)); drawn(p, F, T, .030, (.42, .5), (2,), 3, every=4); p.save(); print("curls drawn", n)
 
 
@@ -107,7 +107,7 @@ def afro():
     V = Clay(); V.add(Prim(body, (-1.6, -1.0, -1.7), (1.6, 1.75, 1.3)), 0); B = ((-1.75, -1.1, -1.8), (1.75, 1.85, 1.5)); ok = lambda q: np.linalg.norm(q - A(0, .1, 0), axis=1) > 1.12; f0 = SK
     def build(sizes, rim_, sink, k, h):
         C = Clay(); C.add(V.p[0][0], 0); T = spots(V, X, sizes, 9, .62, inside=.10, ok=ok, n=9000); M = lumps(C, T, sink, k, 1.10) + lumps(C, edge(V, X, *rim_), .35, k * .6, 1.08, 6); return grid(C, h, *B), T, M
-    v, T, M = build([(.26, 30), (.21, 80), (.155, 90)], (.20, .10, .035), .52, .05, .030); F = Field(v); p.form(v, "hair", (2250, 0, 0), relax=1, dirt=.12, tone=painted(V, M, .10, .76, 1.06, .84, .80, .16), keep=rim(X, .14, .4)); drawn(p, F, [t for t in T if t[2] > .2], .024, (.44, .58), every=3, seg=6)
+    v, T, M = build([(.26, 30), (.21, 80), (.155, 90)], (.20, .10, .035), .47, .05, .030); F = Field(v); p.form(v, "hair", (2250, 0, 0), relax=1, dirt=.12, tone=painted(V, M, .10, .76, 1.06, .84, .80, .16), keep=rim(X, .14, .4)); drawn(p, F, [t for t in T if t[2] > .2], .024, (.44, .58), every=3, seg=6)
     v, T, M = build([(.29, 80)], (.28, .13, .03), .55, .06, .04); F = Field(v); p.form(v, "hair", (0, 740, 280), relax=1, dirt=.12, tone=painted(V, M, .11, .78, 1.06, .84, .82, .16)); drawn(p, F, T, .030, (.36, .46), (2,), 3, every=5); p.save()
 
 
@@ -128,12 +128,12 @@ def perm():
     def build(rows, r, long_, sink, k, h, rim_):
         C = Clay(); C.add(V.p[0][0], 0); T = []; M = []; g = np.random.default_rng(3)
         for j, el in enumerate(rows):
-            a = np.arange(0, 360, 2.0); e = math.radians(el); q = V.pull(MID + np.stack([math.cos(e) * np.sin(np.radians(a)), np.full(len(a), math.sin(e)), math.cos(e) * np.cos(np.radians(a))], 1) * 1.8, 0, 40); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.vstack([q, q[:1]]), axis=0), axis=1))]); n = max(1, round(d[-1] / (2 * r * long_ * .86))); t = (np.arange(n) + (j % 2) / 2) / n * d[-1]; Q = np.stack([np.interp(t, d, np.append(q[:, i], q[0, i])) for i in range(3)], 1); N = V.normal(Q); o = X.over(*Q.T)
+            a = np.arange(0, 360, 2.0); e = math.radians(el); q = V.pull(MID + np.stack([math.cos(e) * np.sin(np.radians(a)), np.full(len(a), math.sin(e)), math.cos(e) * np.cos(np.radians(a))], 1) @ rot(-9, 0, 5).T * 1.8, 0, 40); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.vstack([q, q[:1]]), axis=0), axis=1))]); n = max(1, round(d[-1] / (2 * r * long_ * .86))); t = (np.arange(n) + (j % 2) / 2) / n * d[-1]; Q = np.stack([np.interp(t, d, np.append(q[:, i], q[0, i])) for i in range(3)], 1); N = V.normal(Q); o = X.over(*Q.T)
             for i in range(n):
                 if o[i] < r * .7: continue
                 u = np.cross(A(0, 1, 0), N[i]) if el < 85 else A(1, 0, 0); u /= np.linalg.norm(u) + 1e-9; w = np.cross(N[i], u); s = math.radians(g.uniform(-9, 9)); x = u * math.cos(s) + w * math.sin(s); y = np.cross(N[i], x); c = Q[i] - N[i] * r * sink; m = r * g.uniform(.95, 1.06); C.add(ell(c, (m * long_, m, m), np.stack([x, y, N[i]], 1)), k); T.append((Q[i], N[i], m)); M += [(c - x * m * .35, m), (c + x * m * .35, m)]
         E = edge(V, X, *rim_); M += lumps(C, E, .35, k, 1.15, 6, tilt=15); return grid(C, h), T, M
-    v, T, M = build((75, 51, 30, 9, -12), .200, 1.30, .32, .04, .026, (.29, .145, .04)); F = Field(v); print("rolls", len(T)); p.form(v, "hair", (2350, 0, 0), relax=1, dirt=.2, tone=painted(V, M, .14, .68, 1.08, .76, .74, .12), keep=rim(X, .16, .4)); drawn(p, F, T, .026, (.52, .62), seg=7, every=3, turn=240, off=.008)
+    v, T, M = build((76, 54, 34, 14, -6, -26), .195, 1.30, .36, .05, .026, (.29, .145, .04)); F = Field(v); print("rolls", len(T)); p.form(v, "hair", (2350, 0, 0), relax=1, dirt=.2, tone=painted(V, M, .14, .68, 1.08, .76, .74, .12), keep=rim(X, .16, .4)); drawn(p, F, T, .026, (.52, .62), seg=7, every=2, turn=240, off=.008)
     v, T, M = build((74, 42, 13, -12), .22, 1.3, .36, .03, .035, (.34, .14, .03)); F = Field(v); p.form(v, "hair", (0, 740, 280), relax=1, dirt=.3, tone=painted(V, M, .13, .70, 1.08, .76, .72, .12)); drawn(p, F, T, .030, (.45, .52), (2,), 3, every=3); p.meta = dict(ears=1); p.save()
 
 

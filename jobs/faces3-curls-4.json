@@ -1,0 +1,11 @@
+{
+ "id": "1798433645",
+ "script": "design/blender/people/faces3/hair_curls.py",
+ "args": [
+  "curly",
+  "coily",
+  "afro",
+  "hightop",
+  "perm"
+ ]
+}
