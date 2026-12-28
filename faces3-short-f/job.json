@@ -1,0 +1,15 @@
+{
+ "name": "faces3-short-f",
+ "id": "1798427893",
+ "exit": 0,
+ "seconds": 93,
+ "files": [
+  "design/blender/people/faces3/out/style-bangs.npz",
+  "design/blender/people/faces3/out/style-messy.npz",
+  "design/blender/people/faces3/out/style-mullet.npz",
+  "design/blender/people/faces3/out/style-curtain.npz",
+  "design/blender/people/faces3/out/style-receding.npz",
+  "design/blender/people/faces3/out/style-pixie.npz",
+  "design/blender/people/faces3/out/style-undercut.npz"
+ ]
+}
