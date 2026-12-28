@@ -1,0 +1,79 @@
+beard:full hair fine: 26228
+  level 1 1000
+  level 2 340
+  level 3 120
+saved beard:full level 1 1000 triangles 502 points
+saved beard:full level 2 340 triangles 172 points
+saved beard:full level 3 120 triangles 62 points
+full 0 s
+beard:short hair fine: 24272
+  level 1 900
+  level 2 300
+  level 3 110
+saved beard:short level 1 900 triangles 452 points
+saved beard:short level 2 300 triangles 152 points
+saved beard:short level 3 110 triangles 57 points
+short 1 s
+beard:long hair fine: 30540
+  level 1 1100
+  level 2 370
+  level 3 130
+saved beard:long level 1 1100 triangles 552 points
+saved beard:long level 2 370 triangles 187 points
+saved beard:long level 3 130 triangles 67 points
+long 1 s
+beard:goatee hair fine: 6640
+  level 1 320
+  level 2 118
+  level 3 44
+saved beard:goatee level 1 320 triangles 162 points
+saved beard:goatee level 2 118 triangles 61 points
+saved beard:goatee level 3 44 triangles 24 points
+goatee 1 s
+beard:circle hair fine: 11992
+  level 1 760
+  level 2 260
+  level 3 90
+saved beard:circle level 1 760 triangles 380 points
+saved beard:circle level 2 260 triangles 130 points
+saved beard:circle level 3 90 triangles 45 points
+circle 2 s
+beard:chinstrap hair fine: 13132
+  level 1 620
+  level 2 220
+  level 3 90
+saved beard:chinstrap level 1 620 triangles 312 points
+saved beard:chinstrap level 2 220 triangles 112 points
+saved beard:chinstrap level 3 90 triangles 47 points
+chinstrap 3 s
+beard:chops hair fine: 16200
+  level 1 760
+  level 2 260
+  level 3 90
+saved beard:chops level 1 760 triangles 384 points
+saved beard:chops level 2 260 triangles 134 points
+saved beard:chops level 3 90 triangles 49 points
+chops 3 s
+beard:wild hair fine: 30832
+  level 1 1100
+  level 2 370
+  level 3 130
+saved beard:wild level 1 1100 triangles 552 points
+saved beard:wild level 2 370 triangles 187 points
+saved beard:wild level 3 130 triangles 67 points
+wild 3 s
+beard:braided acc fine: 864
+  level 1 60
+  level 2 28
+  level 3 12
+beard:braided hair fine: 28724
+  level 1 1300
+  level 2 430
+  level 3 150
+saved beard:braided level 1 1360 triangles 686 points
+saved beard:braided level 2 458 triangles 235 points
+saved beard:braided level 3 162 triangles 87 points
+braided 4 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

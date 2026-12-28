@@ -1,0 +1,17 @@
+{
+ "name": "faces3-beards-b",
+ "id": "1798432931",
+ "exit": 0,
+ "seconds": 20,
+ "files": [
+  "design/blender/people/faces3/out/beard-braided.npz",
+  "design/blender/people/faces3/out/beard-wild.npz",
+  "design/blender/people/faces3/out/beard-chinstrap.npz",
+  "design/blender/people/faces3/out/beard-long.npz",
+  "design/blender/people/faces3/out/beard-full.npz",
+  "design/blender/people/faces3/out/beard-circle.npz",
+  "design/blender/people/faces3/out/beard-goatee.npz",
+  "design/blender/people/faces3/out/beard-short.npz",
+  "design/blender/people/faces3/out/beard-chops.npz"
+ ]
+}
