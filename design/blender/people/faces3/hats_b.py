@@ -93,7 +93,7 @@ def seen(f, x, y):
 
 def ball(c, r, R=None, warp=None):
     """An egg: middle c, half axes r, turned by R; warp works on it before it is turned."""
-    c, r = A(*c), A(*r) * np.ones(3)
+    c, r = A(*c), np.asarray(r, float) * np.ones(3)
     def f(u, v):
         t = v * math.pi; X = np.stack([np.sin(t) * np.sin(u), np.cos(t), np.sin(t) * np.cos(u)], -1)
         if warp: X = warp(X, u, v)
@@ -392,4 +392,6 @@ def hood():
 
 if __name__ == "__main__":
     t = __import__("time").time()
-    for a in sys.argv[sys.argv.index("--") + 1:]: globals()[a](); print(a, round(__import__("time").time() - t), "s")
+    for a in sys.argv[sys.argv.index("--") + 1:]:
+        try: globals()[a](); print(a, round(__import__("time").time() - t), "s")
+        except Exception: print("FAILED", a); __import__("traceback").print_exc()
