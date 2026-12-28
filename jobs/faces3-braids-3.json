@@ -1,0 +1,15 @@
+{
+ "id": "1798432293",
+ "script": "design/blender/people/faces3/hair_braids.py",
+ "args": [
+  "braid",
+  "braids",
+  "crownbraid",
+  "boxbraids",
+  "cornrows",
+  "twists",
+  "locs",
+  "longlocs",
+  "puffs"
+ ]
+}

@@ -35,7 +35,7 @@ def tubes(p, q, pts, w, m, n, plaited=True, prof=(.75, 1, 1, .95, .75), shade=1.
             a = TAU * (j + .5) / m; d = O[i] * math.cos(a) + B[i] * math.sin(a); up = lerp(.80, 1.06, .5 + .5 * float(d @ unit((-.5, .35, .75))))
             if q > 1: k, t, s = 1.0, up * (1 if (i + j) % 2 else .80), slot
             elif plaited: k, t, s = (1.16, up * 1.16, slot) if (i + j) % 2 else (.84, up * .60, slot)
-            else: k, t, s = ((1.10, up, LIGHT_ if slot == HAIR_ else slot), (1.0, up, slot), (.93, up * .62, slot), (1.0, up * .92, slot))[(i + j) % 4]
+            else: k, t, s = ((1.10, up * .84, LIGHT_ if slot == HAIR_ else slot), (1.0, up, slot), (.93, up * .62, slot), (1.0, up * .92, slot))[(i + j) % 4]
             P.append(C[i] + d * r[i] * k); N.append(d); S.append(s); A_.append(t * shade)
     I = []
     for i in range(n):
@@ -66,13 +66,13 @@ def plait(p, pts, w, out=None, end=True, slim=.62, pitch=.42, k=(6, 2), mid=4, f
     """A thick plait: strands overlap left and right in turn, each a lobe of its own, lit from above and dark where it dips under the next."""
     L = path(pts, 2)[1]; n = max(4, round(L / (w * pitch))); C, _ = path(pts, n + 1); T, O, B = frame(C, out); size = lambda i: 1.0 if closed else lerp(1.05, slim, i / n); m, rings = k; P, N, S, A_, I = [], [], [], [], []
     for i in range(n):
-        s = 1 if i % 2 else -1; r = w / 2 * size(i); t, o = unit(T[i] + T[i + 1]), unit(O[i] + O[i + 1]); b = np.cross(t, o); c = (C[i] + C[i + 1]) / 2 + b * s * r * .42; u = t * math.cos(.6) - b * s * math.sin(.6); v = np.cross(o, u); base = len(P); R_ = A(r * 1.10, r * .68, r * .80)
+        s = 1 if i % 2 else -1; r = w / 2 * size(i); t, o = unit(T[i] + T[i + 1]), unit(O[i] + O[i + 1]); b = np.cross(t, o); c = (C[i] + C[i + 1]) / 2 + b * s * r * .40; u = t * math.cos(.62) - b * s * math.sin(.62); v = np.cross(o, u); base = len(P); R_ = A(r * 1.32, r * .78, r * .86)
         def add(d, tone, slot=HAIR_): P.append(c + u * d[0] * R_[0] + v * d[1] * R_[1] + o * d[2] * R_[2]); N.append(u * d[0] / R_[0] + v * d[1] / R_[1] + o * d[2] / R_[2]); S.append(slot); A_.append(tone * (1.0 if s < 0 else .93))
-        add((-1, 0, 0), .98)
+        add((-1, 0, 0), .80)
         for g in range(rings):
             e = math.cos(math.pi * (g + 1) / (rings + 1)) * -1; f = math.sqrt(1 - e * e)
-            for j in range(m): a = TAU * j / m; d = (e, f * math.sin(a), f * math.cos(a)); out_ = float((v * d[1]) @ (b * s)); add(d, lerp(1.12, .60, g / max(1, rings - 1)) * lerp(.82, 1.06, .5 + .5 * np.clip(out_ * 1.4, -1, 1)), LIGHT_ if g == 0 and j in (0, m // 2) else HAIR_)
-        add((1, 0, 0), .50); z = len(P) - 1; I += [[base, base + 1 + j, base + 1 + (j + 1) % m] for j in range(m)] + [[z, base + 1 + (rings - 1) * m + j, base + 1 + (rings - 1) * m + (j + 1) % m] for j in range(m)]
+            for j in range(m): a = TAU * j / m; d = (e, f * math.sin(a), f * math.cos(a)); out_ = float((v * d[1]) @ (b * s)); add(d, lerp(1.16, .74, g / max(1, rings - 1)) * lerp(.82, 1.06, .5 + .5 * np.clip(out_ * 1.4, -1, 1)), HAIR_)
+        add((1, 0, 0), .46); z = len(P) - 1; I += [[base, base + 1 + j, base + 1 + (j + 1) % m] for j in range(m)] + [[z, base + 1 + (rings - 1) * m + j, base + 1 + (rings - 1) * m + (j + 1) % m] for j in range(m)]
         for g in range(rings - 1):
             for j in range(m): a, b_, c_, d_ = base + 1 + g * m + j, base + 1 + g * m + (j + 1) % m, base + 1 + (g + 1) * m + j, base + 1 + (g + 1) * m + (j + 1) % m; I += [[a, b_, c_], [b_, d_, c_]]
     put(p, 1, P, N, I, np.array(S), A_); prof = (1, 1) if closed else (1.05, slim)
@@ -83,7 +83,7 @@ def plait(p, pts, w, out=None, end=True, slim=.62, pitch=.42, k=(6, 2), mid=4, f
         for q, a, b_ in ((1, 5, 3), (2, 3, 2), (3, 3, 1)): tubes(p, q, [e + t * r * .3, e + t * r * 1.3 + O[-1] * .01, e + t * r * 2.6], w * slim * 1.02, a, b_, False, (.75, 1.05, .12), .92)
 
 
-def sheet(p, a0, a1, rows, n=10, shade=.55):
+def sheet(p, a0, a1, rows, n=10, shade=.60):
     """The dark mass behind single braids: seen between them, from outside and from inside. rows: [(height, half the width, depth behind)]"""
     for q, m in ((1, n), (2, 6), (3, 5)):
         t = np.radians(np.linspace(a0, a1, m + 1)); P, N = [], []
@@ -100,7 +100,7 @@ MIDDLE = [(0, .88), (8, .78), (24, .62), (40, .44), (53, .22), (62, -.02), (70, 
 def braids():
     """Two plaits from behind the ears, over the shoulders to the front."""
     p, C = pulled("braids", MIDDLE, (.88, -.34, -.34), off=.085, seed=31, part=0.0, two=True, n=15, tris=(860, 300, 110), wisps=((-63, -.02, 4, -.20), (62, -.02, -3, -.18)))
-    for s in (1, -1): plait(p, [(s * .90, -.24, -.26), (s * .99, -.50, -.14), (s * .97, -.86, .12), (s * .82, -1.28, .46), (s * .70, -1.80, .58)], .27)
+    for s in (1, -1): plait(p, [(s * .90, -.24, -.26), (s * .99, -.50, -.14), (s * .97, -.86, .12), (s * .82, -1.28, .46), (s * .70, -1.80, .58)], .30)
     p.meta = dict(hang=[-.70, -1.30]); p.save()
 
 
@@ -108,14 +108,14 @@ def braid():
     """One thick plait on one side, a parting on the other."""
     line = [(-180, -.56), (-126, -.50), (-112, -.40), (-98, -.26), (-84, -.20), (-72, -.26), (-62, -.06), (-48, .30), (-30, .54), (-8, .66), (12, .76), (24, .88), (34, .70), (46, .44), (56, .18), (65, -.10), (74, -.20), (86, -.06), (104, -.14), (126, -.46), (180, -.56)]
     p, C = swept("braid", line, (-.84, -.36, -.36), off=.085, seed=33, part=.24, n=15, tris=(860, 300, 110), wisps=((-60, .0, -4, -.28),))
-    plait(p, [(-.86, -.26, -.30), (-.99, -.50, -.16), (-.98, -.86, .14), (-.84, -1.28, .50), (-.72, -1.88, .62)], .34); p.meta = dict(hang=[-.70, -1.30]); p.save()
+    plait(p, [(-.86, -.26, -.30), (-.99, -.50, -.16), (-.98, -.86, .14), (-.84, -1.28, .50), (-.72, -1.88, .62)], .39); p.meta = dict(hang=[-.70, -1.30]); p.save()
 
 
 def crownbraid():
     """Hair combed up into a plait that lies round the head like a crown."""
     line = [(a, y + (.03 if a < 50 else 0)) for a, y in LINE]; p, C = pulled("crownbraid", line, (0, 1.10, -.10), off=.075, seed=35, n=17, tris=(820, 300, 110), wisps=((-62, -.02, 4, -.24), (62, -.02, -4, -.20)))
-    a = [0, 30, 58, 84, 110, 134, 158]; y = [.86, .83, .74, .62, .47, .36, .29]; Q = [onskull(d, h, .115) for d, h in zip(a, y)]; ring = [*Q, onskull(180, .27, .115), *[q * A(-1, 1, 1) for q in Q[1:][::-1]], Q[0]]; S = skull(0)
-    out = lambda C_: np.stack([(S(*(C_ + e).T) - S(*(C_ - e).T)) for e in np.eye(3) * .02], 1); plait(p, ring, .25, out=out, end=False, pitch=.50, k=(5, 2), closed=True); p.save()
+    a = [0, 30, 58, 84, 110, 134, 158]; y = [.86, .83, .74, .62, .47, .36, .29]; Q = [onskull(d, h, .085) for d, h in zip(a, y)]; ring = [*Q, onskull(180, .27, .085), *[q * A(-1, 1, 1) for q in Q[1:][::-1]], Q[0]]; S = skull(0)
+    out = lambda C_: np.stack([(S(*(C_ + e).T) - S(*(C_ - e).T)) for e in np.eye(3) * .02], 1); plait(p, ring, .30, out=out, end=False, pitch=.46, k=(5, 2), closed=True); p.save()
 
 
 # ---------- single braids and locs ----------
@@ -130,37 +130,41 @@ def boxbraids():
     for s in (1, -1):
         for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, step_=1.2, tip="bead", far=(0, 2.0, 0, 1.7)[i])
         for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, step_=1.25, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94, mid=(3, 4))
+        for a, X, Z, ye in ((98, 1.10, -.08, -1.16), (102, 1.11, -.42, -1.14)): q, m = onskull(a, .26, .06), onskull(a, -.16, .11); rope(p, [q * A(s, 1, 1), m * A(s, 1, 1), (s * 1.09, -.62, lerp(m[2], Z, .6)), (s * X, ye, Z)], .165, step_=1.25, tip="bead", mid=(3, 3))
     sheet(p, 78, 282, [(.30, .98, .98), (-.40, .98, 1.02), (-1.05, .96, 1.04), (-1.50, .90, 1.10)]); p.meta = dict(ears=1, hang=[-.70, -1.30]); p.save()
 
 
 def locs_(name, ye, w, long_, seed):
     p, C = pulled(name, [(a, y + .02) for a, y in LINE], (0, 1.13, -.06), off=.10, seed=seed, n=17, groove=.034, tris=(740, 280, 100)); rn = np.random.default_rng(seed)
-    if long_: F, B_ = ((62, .72, .56), (77, .90, .46), (92, 1.06, .24)), ((108, 1.04, -1.04), (123, .90, -1.16), (138, .72, -1.24), (153, .48, -1.28), (170, .18, -1.30))
+    if long_: F, B_ = ((61, .70, .58), (74, .87, .50), (87, 1.04, .32)), ((108, 1.06, -1.04), (121, .92, -1.16), (134, .74, -1.24), (147, .54, -1.28), (160, .33, -1.30), (173, .11, -1.31))
     else: F, B_ = ((62, .80, .52), (74, .92, .34), (86, 1.02, .12), (98, 1.06, -.12)), ((111, 1.02, -.42), (124, .92, -.68), (137, .76, -.88), (150, .56, -1.00), (163, .34, -1.06), (175, .11, -1.08))
     for s in (1, -1):
         for i, (a, X, Z) in enumerate((*F, *B_)):
             y = ye + rn.uniform(-.10, .10); y0 = .36 if a < 70 else .26; f = (1.7 if i % 2 == 0 else 0)
             if long_: P = fall(a, X, Z, y, y0, .07, s)
             else: q, m = onskull(a, y0, .07), onskull(a, y0 - .40, .12); P = [q * A(s, 1, 1), m * A(s, 1, 1), (s * lerp(m[0], X, .7), lerp(m[1], y, .55), lerp(m[2], Z, .7)), (s * X * .98, y, Z)]
-            rope(p, P, w, False, step_=1.0, far=f, end=.72, shade=1.0 if a < 100 else .94, mid=(3, 5 if long_ else 3))
+            rope(p, P, w, False, step_=1.1, far=f * .8, end=.72, shade=1.0 if a < 100 else .94, mid=(3, 5 if long_ else 3))
     rope(p, [onskull(-12, .86, .10), onskull(-36, .66, .115), onskull(-55, .34, .11), onskull(-63, -.04, .10)], w * .92, False, step_=.95, end=.6, mid=(3, 3))  # one that falls across the temple
-    if long_: sheet(p, 84, 276, [(.24, .96, .98), (-.40, .96, 1.02), (-1.05, .94, 1.08), (-1.62, .86, 1.16)])
+    if long_:
+        for s in (1, -1):
+            for a, Z in ((96, -.02), (102, -.40)): q, m = onskull(a, .24, .07), onskull(a, -.18, .12); rope(p, [q * A(s, 1, 1), m * A(s, 1, 1), (s * 1.10, -.62, lerp(m[2], Z, .6)), (s * 1.11, -1.18, Z)], w, False, step_=1.0, end=.7, mid=(3, 3))
+        sheet(p, 84, 276, [(.24, .96, .98), (-.40, .96, 1.02), (-1.05, .94, 1.08), (-1.62, .86, 1.16)], shade=.74)
     p.meta = dict(ears=1, **(dict(hang=[-.70, -1.30]) if long_ else {})); p.save()
 
 
-def locs(): locs_("locs", -.84, .145, False, 43)
-def longlocs(): locs_("longlocs", -1.82, .155, True, 45)
+def locs(): locs_("locs", -.84, .195, False, 43)
+def longlocs(): locs_("longlocs", -1.82, .215, True, 45)
 
 
 def twists():
     """Short two-strand twists in tiers: over the forehead they hang, on the crown they stand off a little."""
     line = [(0, .62), (18, .62), (38, .53), (52, .38), (62, .12), (68, -.12), (76, -.14), (83, .06), (92, .12), (104, .08), (112, -.18), (126, -.38), (152, -.46), (180, -.48)]
     p, C = pulled("twists", line, (0, 1.13, -.06), off=.07, seed=47, n=19, tris=(560, 230, 100), drawn=False); rn = np.random.default_rng(5); a_, h_ = [q[0] for q in line], [q[1] for q in line]
-    for tier, (y, off, d) in enumerate(((.42, .07, 20), (.74, .09, 24), (1.00, .10, 40))):
-        for j, a in enumerate(np.arange(-180 + tier * 9, 180 + tier * 9 - 1, d)):
-            low = float(np.interp(abs((a + 180) % 360 - 180), a_, h_)); y_ = max(y, low + (.20 if tier == 0 else .10)) if abs((a + 180) % 360 - 180) < 100 else y - (.18 if tier == 0 else 0); q = onskull(a, min(y_, 1.04), off - .03); n = unit(q - A(0, .15, -.05)); l = .30 + .10 * rn.random(); g = a + rn.uniform(-9, 9); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g))))
-            rope(p, [q, q + n * .11 + A(0, -.02, 0), q + n * .13 + t * .07 + A(0, -l * .55, 0), q + n * .07 + t * .08 + A(0, -l, 0)], .125, False, step_=.85, far=0, end=.6, mid=(3, 2), shade=(1.0, 1.0, 1.05)[tier])
-    rope(p, [(.02, 1.10, .02), (.06, 1.28, .05), (.16, 1.30, .12), (.24, 1.16, .20)], .125, False, step_=.85, end=.6, mid=(3, 2)); rope(p, [(-.06, 1.10, -.08), (-.12, 1.27, -.10), (-.22, 1.27, -.10), (-.31, 1.12, -.10)], .125, False, step_=.85, end=.6, mid=(3, 2)); p.save()
+    for tier, (y, off, d) in enumerate(((.36, .05, 18), (.62, .07, 21), (.84, .08, 27), (1.00, .08, 45), (1.09, .08, 120))):
+        for j, a in enumerate(np.arange(-180 + tier * 10, 180 + tier * 10 - 1, d)):
+            e = abs((a + 180) % 360 - 180); low = float(np.interp(e, a_, h_)); y_ = max(y, low + .16) if e < 100 else y - (.22 if tier == 0 else .06 if tier == 1 else 0); q = onskull(a, min(y_, 1.09), off - .03); n = unit(q - A(0, .15, -.05)); l = .29 + .08 * rn.random(); g = a + rn.uniform(-14, 14); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g)))); h = step(.8, 1.1, y)
+            rope(p, [q, q + n * .09 + t * .02 * h, q + n * .10 + t * lerp(.04, .16, h) + A(0, -l * lerp(.55, .28, h), 0), q + n * .02 + t * lerp(.05, .26, h) + A(0, -l * lerp(1, .74, h), 0)], .15, False, step_=.80, far=0, end=.62, mid=(3, 2), shade=rn.uniform(.92, 1.06))
+    p.save()
 
 
 def cornrows():
@@ -176,7 +180,7 @@ def cornrows():
         for q, n, m in ((1, max(9, round(path(G, 2)[1] / .135)), 4), (2, 9, 3)): # the row itself: open below, plaited above
             C_, L = path(G, n + 1); T, O, B = frame(C_, lambda c: c - A(0, .1, -.05)); P, N, A_, S, I = [], [], [], [], []
             for i in range(n + 1):
-                k = .72 if i in (0, n) else 1
+                k = .55 if i in (0, n) else 1
                 for j in range(m):
                     e = (j / (m - 1) - .5) * 2; hi = 1 - abs(e) ** 2 * .98 if m == 3 else (.0 if j in (0, 3) else 1); u = (i + j) % 2; top = m == 4 and j in (1, 2); P.append(C_[i] + B[i] * e * w / 2 * k * (1 if not top else (1.25 if u else .95)) + O[i] * (hi * (.060 + (.016 if u else -.010) * top) - .022) * k); N.append(O[i] * (.35 + hi) + B[i] * e); A_.append((1.14 if u else .62) if top else (.60 if m == 4 else (.95 if j == 1 else .68))); S.append(LIGHT_ if top and u and i % 4 == 1 else HAIR_)
             for i in range(n):
@@ -190,13 +194,13 @@ def puffs():
     """Combed smooth from a parting in the middle into two round puffs of small coils, a gold tie at each."""
     line = [(0, .86), (8, .77), *[(a, y) for a, y in LINE if a > 20]]; p, C = pulled("puffs", line, (.76, .80, -.24), off=.080, seed=51, part=0.0, two=True, n=15, tris=(820, 300, 110)); G = math.pi * (3 - math.sqrt(5))
     for s in (1, -1):
-        c = A(s * .95, .98, -.30); K = Clay(); K.add(ell(c, (.36, .35, .36)), 0); L = []
+        c = A(s * .99, 1.02, -.28); K = Clay(); K.add(ell(c, (.36, .35, .36)), 0); L = []
         for i in range(34):
             y = 1 - 2 * (i + .5) / 34; f = math.sqrt(1 - y * y); d = A(math.cos(G * i) * f, y, math.sin(G * i) * f)
             if d @ unit(A(-s * .75, -.55, .15)) > .80: continue
             q = c + d * .345; k = .125 + .02 * ((i * 7) % 3) / 2; K.add(ell(q, (k, k, k)), .02); L.append((q, k * 1.05))
         v = Vox(c - .62, c + .62, .024).clay(K); v.smooth(1); p.form(v, "hair", (560, 190, 64), relax=1, dirt=.4, tone=clumps(L, dark=.70, light=1.10, seam=.60)); face = [q for q, k in L if (q - c) @ unit(A(-s * .1, .1, 1)) > -.1 or (q - c) @ A(s, 0, 0) > .15]
-        p.ribbons(K, [cee(K.pull(q + unit(q - c) * .12, 0), unit(q - c), .070, 70 + 67 * i, 300 + 67 * i) for i, q in enumerate(face)], .012, "light", off=.010, seg=5, wide_at=(.2, 1, 1, .2)); d = unit(A(s * .62, .62, .10)); e = c - A(s * .27, .25, -.02); band(p, e, .20, .20, .055, rot(6, 0, -s * 47), (120, 50, 18))
+        p.ribbons(K, [cee(K.pull(q + unit(q - c) * .12, 0), unit(q - c), .070, 70 + 67 * i, 300 + 67 * i) for i, q in enumerate(face)], .012, "light", off=.010, seg=5, wide_at=(.2, 1, 1, .2)); d = unit(A(s * .62, .62, .10)); e = c - A(s * .25, .235, -.03); band(p, e, .27, .27, .062, rot(6, 0, -s * 47), (120, 50, 18))
     p.meta = dict(hat="pigtails"); p.save()
 
 
