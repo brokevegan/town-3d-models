@@ -117,8 +117,8 @@ def quiff():
     p = Part("style:quiff"); line = turned(both([(0, -68), (18, -68), (38, -60), (52, -42), (62, -14), (68, 18), (76, 20), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])); C = Coat(line, lambda y: lerp(.028, .07, np.clip((y - .4) / .6, 0, 1)), thin=.5); L = Locks(); r = np.random.default_rng(2)
     n = 7
     for i in range(n):  # the wave: seven broad locks beside each other, up from the forehead, over and back down to the crown
-        u = i / (n - 1) * 2 - 1; x = u * .60; h = 1.50 - .17 * u * u + .025 * (i % 2) + .05 * u; b = .85 - .22 * u * u
-        L.add([(x * .92, .66 + .02 * (i % 2), b - .10), (x * 1.02 - .03, .92, b + .03), (x * 1.06, h - .17, b + .01), (x * 1.04 + .09, h, b - .24), (x * 1.0 + .12, h - .12, b - .62), (x * .98 + .07, 1.09 - .10 * u * u, b - 1.08), (x * 1.02 + .03, .87 - .10 * u * u, -.62 + .10 * u * u), (x * 1.04, .42 + .07 * (i % 2), -.96 + .16 * u * u)], [.11, .18, .20, .20, .18, .15, .13, .03], .58, .06, 1 + .04 * (-1) ** i, 17)
+        u = i / (n - 1) * 2 - 1; x = u * .60; h = 1.47 - .15 * u * u + .02 * (i % 2) + .12 * u; b = .85 - .22 * u * u
+        L.add([(x * .92, .66 + .02 * (i % 2), b - .10), (x * 1.02 - .03, .92, b + .03), (x * 1.06 + .06, h - .17, b + .01), (x * 1.04 + .17, h, b - .24), (x * 1.0 + .19, h - .12, b - .62), (x * .98 + .07, 1.09 - .10 * u * u, b - 1.08), (x * 1.02 + .03, .87 - .10 * u * u, -.62 + .10 * u * u), (x * 1.04, .42 + .07 * (i % 2), -.96 + .16 * u * u)], [.11, .18, .20, .20, .18, .15, .13, .03], .58, .06, 1 + .04 * (-1) ** i, 17)
     B = Clay(); B.add(C.prim(), 0); B.add(ell((.02, 1.02, .22), (.66, .30, .62)), .14); S = Locks(); burns(S); skirt(S, C, r, [s * d for d in (100, 126, 152) for s in (1, -1)] + [180], .70, .05, .18, lift=.02); nape(S, C, r); [L.L.append((q[0], q[1], .22, .05, q[4])) for q in S.L]; L.onto(B)
     v = Vox((-1.4, -.9, -1.45), (1.4, 1.75, 1.35), .028).clay(B); v.cut(skull(-.05), .015); v.smooth(1); g = L.paint(dark=.72, seam=.76, root=.80)
     p.form(v, "hair", (1900, 600, 220), relax=1, dirt=.3, tone=g, keep=most(rim(C, .14, .6), tips([(q[0][3]) for q in L.L[:7]], .3, .35)))
@@ -133,7 +133,7 @@ def messy():
         for i in range(n):
             d = (i + .5 * (row % 2) + r.uniform(-.2, .2)) * 360 / n - 180
             if y - .24 < float(C.at(d)) or (abs(d) < 60 and y < .9): continue
-            s = 1 if d > 0 else -1; k = r.uniform(.16, .23); e = on(d + s * r.uniform(0, 14) + r.uniform(-8, 8), y - ln * r.uniform(.6, 1.0), up * r.uniform(.75, 1.15)); m = on(d + s * 3, y, .13); L.add([on(d - s * 4, min(1.06, y + .28), .08), m, e], [k * .8, k, .03], .6, .03, r.uniform(.9, 1.08)); E.append(e)
+            s = 1 if d > 0 else -1; k = r.uniform(.16, .23); e = on(d + s * r.uniform(0, 14) + r.uniform(-8, 8), y - ln * r.uniform(.6, 1.0), up * r.uniform(.75, 1.15) * (.42 if y < .3 and 55 < abs(d) < 118 else 1)); m = on(d + s * 3, y, .13); L.add([on(d - s * 4, min(1.06, y + .28), .08), m, e], [k * .8, k, .03], .6, .03, r.uniform(.9, 1.08)); E.append(e)
     for x, z, a, b in ((-.42, .22, -.22, .08), (-.12, .30, -.16, .14), (.20, .28, .10, .16), (.48, .16, .22, .08), (-.30, -.30, -.18, -.16), (.06, -.10, .12, -.04), (.40, -.36, .20, -.14)): q = A(x, float(1.10 - .30 * (x * x + z * z)), z); t = q + A(a, .27, b); L.add([q - A(a * .7, .06, b * .7), q + A(a * .2, .12, b * .2), t], [.20, .16, .03], .75, .04, 1.03); E.append(t)
     burns(L, .11, -.22, vol=.05); nape(L, C, r, 7, .17, .12, .06)
     done(p, C, L, (2300, 760, 270), keep=most(rim(C, .14, .6), tips(E, .13, .6)), lines=[i for i in range(len(L.L)) if i < 9 or i % 2], paint=L.paint(dark=.66, seam=.62)); p.save(); print("locks", len(L.L))
@@ -164,7 +164,7 @@ def crop():
 
 def buzz():
     """A few millimetres of hair: the skin is seen through it."""
-    p = Part("style:buzz"); C = Coat(turned(both([(0, -73), (18, -73), (38, -63), (52, -44), (62, -14), (68, 10), (76, 13), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); shaved(p, C, (900, 320, 130), .024, lambda P: lerp(.90, 1.02, step(-.4, .8, P[:, 1]))); p.save()
+    p = Part("style:buzz"); C = Coat(turned(both([(0, -73), (18, -73), (38, -63), (52, -44), (62, -14), (68, 10), (76, 13), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); shaved(p, C, (900, 320, 130), .024, lambda P: lerp(.76, .90, step(-.4, .8, P[:, 1]))); p.save()
 
 
 def side():
