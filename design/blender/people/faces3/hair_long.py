@@ -109,7 +109,12 @@ def _strokes(p, items, w, slot, level, wide_at, tone, net):
         q = np.array(q, float)
         for j in range(len(q)): # from outside straight onto the net
             hit = net.ray_cast((q[j] + n[j] * .12).tolist(), (-n[j]).tolist(), .26)[0]; q[j] = q[j] if hit is None else np.array(hit)
-        if len(q) > 4: k = ((q[:-2] + q[2:]) / 2 - q[1:-1]); d = (k * n[1:-1]).sum(1); q[1:-1] += n[1:-1] * np.maximum(d, 0)[:, None] # (no dips between two crests)
+        up = np.zeros(len(q))
+        for j in range(len(q) - 1): # where the net rises between two points, the stroke is lifted over it
+            for t in (.25, .5, .75):
+                c, m_ = lerp(q[j], q[j + 1], t), unit(lerp(n[j], n[j + 1], t)); hit = net.ray_cast((c + m_ * .08).tolist(), (-m_).tolist(), .08)[0]
+                if hit is not None: e = min(.022, float((np.array(hit) - c) @ m_)); up[j] = max(up[j], e); up[j + 1] = max(up[j + 1], e)
+        q = q + n * up[:, None]
         q = q + n * (.009 if level == 1 else .02); m = len(q); t = np.gradient(q, axis=0); b = np.cross(n, t); b /= np.linalg.norm(b, axis=1, keepdims=True) + 1e-9; h = np.interp(np.linspace(0, 1, m), np.linspace(0, 1, len(wide_at)), wide_at) * w; base = sum(len(x) for x in P)
         z = np.empty((2 * m, 3)); z[0::2] = q - b * h[:, None]; z[1::2] = q + b * h[:, None]; P.append(z); N.append(np.repeat(n, 2, 0)); U.append(np.stack([np.tile([0, .1], m), np.repeat(np.linspace(0, .6, m), 2)], 1))
         for i in range(m - 1): j = base + 2 * i; I += [[j, j + 1, j + 3], [j, j + 3, j + 2]]
@@ -164,10 +169,10 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
     for i, d in enumerate(ph):
         k = abs(d); w = math.radians((gaps[0] + gaps[1]) / 2) * rn.uniform(.50, .78); s = 1 if d > 0 else -1; z = lerp(.56, -.62, (k - 66) / 114); e = ye + rn.uniform(-.09, .08) * ends
         x0 = part + s * .07; top = B.pull(A(x0, 1.3, z), -.035, 25); mid = base(lerp(d, s * 90, .10) if k < 100 else d, .72); ys = [.34, -.05, *np.linspace(-.42, -e + .16, max(2, int((e - .5) / (.42 if not wave else .16)) + 1))]
-        rows = [base(d + (rn.uniform(-1.5, 1.5) if not wave else 0) * (y < -.3) + math.degrees(wave) * 2.5 * math.sin((y + .10) / .135 + .9) * float(step(.3, -.4, y)), y) for y in ys]; P = [top, mid] + rows
+        rows = [base(d + (rn.uniform(-1.5, 1.5) if not wave else 0) * (y < -.3) + math.degrees(wave) * 2.0 * math.sin((y + .10) / .135 + .9) * float(step(.3, -.4, y)), y) for y in ys]; P = [top, mid] + rows
         if i in edge and not fringe: # the lock at the face runs along the opening, then down beside the cheek
-            l = sorted(right if d > 0 else left, key=lambda t: -t[1] if t[0] > 0 else -9 - t[1]); xe = [float(wide(b)) * math.sin(math.radians(a)) * s for a, b in l]; ue = lambda t: (np.interp(t, np.linspace(0, 1, len(l)), xe), np.interp(t, np.linspace(0, 1, len(l)), [b for _, b in l])); P = [B.pull(A(part + s * .06, 1.2, .52), -.03, 25)]
-            for t in (.18, .42, .68, .90): x_, y_ = ue(t); g = lerp(.10, w * .86, t); P.append(B.pull(A(x_ + s * g, y_ + g * lerp(.9, .1, t), 1.25 if t < .8 else .7), 0, 30))
+            l = sorted(right if d > 0 else left, key=lambda t: -t[1] if t[0] > 0 else -9 - t[1]); xe = [float(wide(b)) * math.sin(math.radians(a)) * s for a, b in l]; ue = lambda t: (np.interp(t, np.linspace(0, 1, len(l)), xe), np.interp(t, np.linspace(0, 1, len(l)), [b for _, b in l])); P = [B.pull(A(part + s * .06, 1.2, .52), -.05, 25)]
+            for t in (.18, .42, .68, .90): x_, y_ = ue(t); g = lerp(.10, w * .86, t); P.append(B.pull(A(x_ + s * g, y_ + g * lerp(.9, .1, t), 1.25 if t < .8 else .7), -.035 if t < .3 else 0, 30))
             P += [q for q, y in zip(rows, ys) if y < -.3]
         q = P[-1].copy(); q[1] = -e; q[0] *= .975; q[2] = q[2] * .985; P.append(q); P = np.array(P); N = np.array([unit(B.normal(A(q[0], max(q[1], low), q[2])[None])[0] * A(1, .4 if j > 1 else 1, 1)) for j, q in enumerate(P)]); r = np.full(len(P), w); r[0] *= .55; r[1] *= .85 if i not in edge else .62; r[-2] *= .92; r[-1] = .05
         fl = .42; P = P - N * (r * fl * .62)[:, None]; n = 6 * len(P) // 2; P2 = curve(P, n); N2 = curve(N, n); r2 = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(r)), r); C.add(tube(P2, r2, flat=fl, nrm=N2), .022); L.append((P2, r2)); NN.append(N2)
@@ -190,6 +195,7 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
     for i, (c, n, r) in enumerate(zip([x[0] for x in L], NN, [x[1] for x in L])):
         for k, a, b, to, need in ((-.30, rn.uniform(.10, .26), rn.uniform(.60, .92), G, 1), (.28, rn.uniform(.24, .5), rn.uniform(.8, .95), G, i % 3 < 2), (.02, .16, .85, G2, i % 2 == 0), (-.02, rn.uniform(.04, .14), rn.uniform(.34, .52), G, i % 2), (.86, .06, rn.uniform(.75, .95), D, i % 2 == 0)):
             if not need: continue
+            if wave: b = min(b, a + .42)
             q, m, bad = crest(v, c, n, r, fl, k, a, b, (6 if not wave else 12) if to is not G2 else 4, .008 if to is not G2 else .02)
             if bad < (.022 if to is not D else .05) and free(q): to.append((q, m))
     strokes(p, G, .015); strokes(p, D, .017, "deep", wide_at=(.1, 1, .8, .1)); strokes(p, G2, .032, levels=(2,), wide_at=(.2, 1, .2))
