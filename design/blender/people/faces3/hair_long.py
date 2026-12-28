@@ -56,7 +56,7 @@ class Hair(Part):
                 I = I[order]; new = {}
                 for v in I.ravel(): new.setdefault(int(v), len(new))
                 old = np.array(list(new)); e["I"] = np.array([[new[int(v)] for v in f] for f in I])
-                for k, st in (("P", 1 / 512), ("N", 5 / 127), ("U", 1 / 128), ("A", 4 / 204), ("S", None), ("G", None)): e[k] = np.asarray(e[k])[old] if st is None else np.round(np.asarray(e[k])[old] / st) * st
+                for k, st in (("P", 1 / 256 if q == 1 else 1 / 128), ("N", 8 / 127), ("U", 1 / 64), ("A", 6 / 204), ("S", None), ("G", None)): e[k] = np.asarray(e[k])[old] if st is None else np.round(np.asarray(e[k])[old] / st) * st
         Part.save(s)
 
 
