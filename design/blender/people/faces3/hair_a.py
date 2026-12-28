@@ -5,8 +5,8 @@ from std import *
 
 def curls():
     """Long curls: large round tufts with their own light and shadow; the outline is scalloped from every side. It ends on the shoulders and leaves face and neck free."""
-    p = Part("style:longcurly"); V = Clay(); V.add(ell((0, .20, -.24), (1.33, 1.08, 1.08)))
-    for s in (1, -1): V.add(ell((s * .97, -.44, -.28), (.43, .66, .56)), .30)
+    p = Part("style:longcurly"); V = Clay(); V.add(ell((0, .20, -.24), (1.40, 1.10, 1.12)))
+    for s in (1, -1): V.add(ell((s * 1.03, -.46, -.28), (.46, .68, .58)), .30)
     V.add(ell((0, -.44, -.70), (1.12, .70, .50)), .30)
     # from the side the face is free: beside it the hair ends between ear and eye
     side = Prim(lambda x, y, z: (.40 + .95 * step(.05, .75, y) - z) * .85, (-2.2, -2.2, .1), (2.2, 1.0, 2.2)); V.cut(side, .22)
@@ -33,13 +33,13 @@ def curls():
         back.append((q, k, V.normal(q), g.uniform(-50, 50)))
     for c, k in L: C.add(ell(c, (k, k, k)), .02)
     for q, k, n, a in back:
-        u = np.cross(A(0, 1, 0), n); u /= np.linalg.norm(u) + 1e-9; v_ = np.cross(n, u); t = math.radians(a); R = np.stack([u * math.cos(t) + v_ * math.sin(t), v_ * math.cos(t) - u * math.sin(t), n], 1); c = q - n * k * (.42 if k > .35 else .22); C.add(ell(c, (k * .84, k * 1.16, k * .80), R), .075); L.append((c, k * .98))
+        u = np.cross(A(0, 1, 0), n); u /= np.linalg.norm(u) + 1e-9; v_ = np.cross(n, u); t = math.radians(a); R = np.stack([u * math.cos(t) + v_ * math.sin(t), v_ * math.cos(t) - u * math.sin(t), n], 1); c = q - n * k * (.26 if k > .35 else .12); C.add(ell(c, (k * .84, k * 1.14, k * .86), R), .045); L.append((c, k * .98))
     # smaller tufts along the hairline: a scalloped arch over the forehead, and down beside the cheeks
     edge = [(.92 * math.cos(math.radians(a)), -.05 + .88 * math.sin(math.radians(a)), .19 + .03 * (i % 2)) for i, a in enumerate(range(0, 181, 15))] + [(s * .99, -.24, .20) for s in (1, -1)] + [(s * 1.10, y, .27) for s in (1, -1) for y in (-.56, -.92)]
     for x, y, k in edge: z = float(C.front(np.array([x * 1.10]), np.array([y + .05 * (y > 0)]))[0]); c = A(x, y, min(z, 1.05) - k * .40); C.add(ell(c, (k, k, k)), .03); L.append((c, k))
     calm = lambda P: np.where(((np.abs(P[:, 0]) < .95) & (P[:, 2] > -.02) & (P[:, 2] < .50) & (P[:, 1] < .7)) | ((np.abs(P[:, 0]) < .72) & (P[:, 1] < -.7) & (P[:, 2] > -.9)), 1.0, 0.0)  # the smooth wall behind face and neck
     def paint(L):
-        f = clumps(L); h = clumps(L, dark=.70, seam=.80); return lambda P: np.where(P[:, 2] > .15, f(P), h(P)) * (1 - calm(P)) + .72 * calm(P)
+        f = clumps(L); h = clumps(L, dark=.60, seam=.68); return lambda P: np.where(P[:, 2] > .15, f(P), h(P)) * (1 - calm(P)) + .72 * calm(P)
     rim = lambda P: step(.16, .04, np.abs(np.sqrt((P[:, 0] / .80) ** 2 + ((P[:, 1] + .20) / np.where(P[:, 1] > -.2, .85, 2.2)) ** 2) - 1)) * (P[:, 2] > .30) * .85
     v = Vox((-2.1, -1.7, -1.9), (2.1, 1.9, 1.40), .030).clay(C); v.cut(skull(-.06), .02); v.cut(face, .05); v.cut(neck, .10); v.smooth(1); v1 = v; p.form(v, "hair", (2750, 900, 0), relax=2, dirt=.25, tone=paint(L), keep=rim)
     # far away: fewer, larger tufts, so that the outline stays scalloped with few triangles

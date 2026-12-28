@@ -8,7 +8,7 @@ from std import *
 def body(top, low, thick):
     """The even mass of a beard: top = [(degrees from the nose, upper edge)], low = how far below the chin, thick = how far it stands out."""
     a, h = np.radians([q[0] for q in top]), [q[1] for q in top]; S = skull(.012); C = Clay()  # (at its upper edge it lies on the skin like paint, below it stands out)
-    C.add(Prim(lambda x, y, z: smax(S(x, y, z) - thick * step(.10, -.14, y - np.interp(np.abs(angle(x, z - .10)), a, h)), np.maximum(y - .10 - np.interp(np.abs(angle(x, z - .10)), a, h), -1.06 - y) * .8, .03), (-1.4, -1.3, -1.2), (1.4, .60, 1.4))); C.add(ell((0, -.98, .36), (.62, .10 + low, .48)), .22); return C
+    C.add(Prim(lambda x, y, z: smax(S(x, y, z) - thick * lerp(1, 1.5, step(40, 60, np.abs(angle(x, z - .10)) * 57.3)) * step(.10, -.14, y - np.interp(np.abs(angle(x, z - .10)), a, h)), np.maximum(y - .10 - np.interp(np.abs(angle(x, z - .10)), a, h), -1.06 - y) * .8, .03), (-1.4, -1.3, -1.2), (1.4, .60, 1.4))); C.add(ell((0, -.98, .36), (.62, .10 + low, .48)), .22); return C
 
 
 def full():
@@ -21,7 +21,7 @@ def full():
         k = r.uniform(.15, .20) * (1.12 if q[1] < -.7 else .92) * lerp(1, .52, step(-.45, .15, q[1])); c = q - B.normal(q) * k * lerp(.32, .62, step(-.45, .10, q[1]))  # (towards the ear thinner and flatter: it runs into the hair)
         C.add(ell(c, (k, k, k)), .02); L.append((c, k))
     v = Vox((-1.5, -1.6, -.6), (1.5, .62, 1.5), .024).clay(C); v.cut(skull(-.05), .02); v.cut(Prim(lambda x, y, z: z + .30, (-2, -2, -2), (2, 1, 0)), .04); v.smooth(1); f = clumps(L, dark=.66, light=1.08, seam=.70); calm = lambda P: step(.52, .36, np.abs(P[:, 0])) * step(-.36, -.46, P[:, 1]) * step(-1.06, -.94, P[:, 1]) * step(.2, .4, P[:, 2])
-    p.form(v, "hair", (1150, 380, 130), relax=2, dirt=.2, tone=lambda P: f(P) * (1 - calm(P)) + .98 * calm(P), keep=lambda P: step(.25, .5, calm(P)) * .3); p.save(); print("tufts:", len(L))
+    p.form(v, "hair", (1300, 400, 130), relax=2, dirt=.2, tone=lambda P: f(P) * (1 - calm(P)) + .98 * calm(P), keep=lambda P: step(.25, .5, calm(P)) * .3); p.save(); print("tufts:", len(L))
 
 
 if __name__ == "__main__":
