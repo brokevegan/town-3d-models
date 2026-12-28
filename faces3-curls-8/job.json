@@ -1,0 +1,10 @@
+{
+ "name": "faces3-curls-8",
+ "id": "1798434382",
+ "exit": 1,
+ "seconds": 13,
+ "files": [
+  "design/blender/people/faces3/out/style-curly.npz",
+  "design/blender/people/faces3/out/style-coily.npz"
+ ]
+}
