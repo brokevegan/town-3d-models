@@ -1,0 +1,10 @@
+{
+ "name": "faces3-hats-b32",
+ "id": "1798432722",
+ "exit": 0,
+ "seconds": 15,
+ "files": [
+  "design/blender/people/faces3/out/hat-kufi.npz",
+  "design/blender/people/faces3/out/hat-cowboy.npz"
+ ]
+}

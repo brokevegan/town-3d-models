@@ -1,0 +1,11 @@
+saved hat:kufi level 1 666 triangles 553 points
+saved hat:kufi level 2 200 triangles 172 points
+saved hat:kufi level 3 50 triangles 44 points
+kufi 0 s
+saved hat:cowboy level 1 1286 triangles 779 points
+saved hat:cowboy level 2 470 triangles 319 points
+saved hat:cowboy level 3 210 triangles 157 points
+cowboy 0 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
