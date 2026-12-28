@@ -1,0 +1,23 @@
+saved hat:kufi level 1 666 triangles 553 points
+saved hat:kufi level 2 200 triangles 172 points
+saved hat:kufi level 3 50 triangles 44 points
+kufi 0 s
+saved hat:cowboy level 1 1286 triangles 779 points
+saved hat:cowboy level 2 470 triangles 319 points
+saved hat:cowboy level 3 210 triangles 157 points
+cowboy 0 s
+hat:hood hat fine: 59396
+  level 1 820
+  level 2 330
+  level 3 130
+saved hat:hood level 1 1238 triangles 708 points
+saved hat:hood level 2 482 triangles 277 points
+saved hat:hood level 3 178 triangles 103 points
+hood 1 s
+saved hat:party level 1 716 triangles 570 points
+saved hat:party level 2 260 triangles 252 points
+saved hat:party level 3 42 triangles 45 points
+party 1 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
