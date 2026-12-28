@@ -23,8 +23,8 @@ def curls():
             if under(q) or front(q): continue
             k = r.uniform(k0, k1); L.append((q - V.normal(q) * k * sink, k))
         return L
-    L = tufts(58, .36, .46, .30); C = Clay(); C.add(Prim(V, (-1.8, -1.5, -1.6), (1.8, 1.6, 1.2)), 0)
-    for c, k in L: C.add(ell(c, (k, k, k)), .03)
+    L = tufts(66, .33, .42, .14); C = Clay(); C.add(Prim(V, (-1.8, -1.5, -1.6), (1.8, 1.6, 1.2)), 0)
+    for c, k in L: C.add(ell(c, (k, k, k)), .015)
     # smaller tufts along the hairline: a scalloped arch over the forehead, and down beside the cheeks
     edge = [(.92 * math.cos(math.radians(a)), -.05 + .88 * math.sin(math.radians(a)), .20 + .04 * (i % 2)) for i, a in enumerate((2, 24, 46, 68, 90, 112, 134, 156, 178))] + [(s * .99, -.24, .20) for s in (1, -1)] + [(s * 1.10, y, .27) for s in (1, -1) for y in (-.56, -.92)]
     for x, y, k in edge: z = float(C.front(np.array([x * 1.10]), np.array([y + .05 * (y > 0)]))[0]); c = A(x, y, min(z, 1.05) - k * .40); C.add(ell(c, (k, k, k)), .03); L.append((c, k))
@@ -34,7 +34,7 @@ def curls():
     rim = lambda P: step(.16, .04, np.abs(np.sqrt((P[:, 0] / .80) ** 2 + ((P[:, 1] + .20) / np.where(P[:, 1] > -.2, .85, 2.2)) ** 2) - 1)) * (P[:, 2] > .30) * .85
     v = Vox((-2.0, -1.7, -1.8), (2.0, 1.9, 1.40), .030).clay(C); v.cut(skull(-.06), .02); v.cut(face, .05); v.cut(neck, .10); v.smooth(1); v1 = v; p.form(v, "hair", (2900, 900, 0), relax=2, dirt=.25, tone=paint(L), keep=rim)
     # far away: fewer, larger tufts, so that the outline stays scalloped with few triangles
-    B = Clay(); B.add(Prim(V, (-1.8, -1.5, -1.6), (1.8, 1.6, 1.2)), 0); K = tufts(22, .58, .62, .50, turn=.5)
+    B = Clay(); B.add(Prim(V, (-1.8, -1.5, -1.6), (1.8, 1.6, 1.2)), 0); K = tufts(22, .54, .60, .36, turn=.5)
     for c, k in K: B.add(ell(c, (k, k, k)), .06)
     v = Vox((-2.1, -1.8, -1.85), (2.1, 1.95, 1.40), .05).clay(B); v.cut(skull(-.06), .02); v.cut(hole, .10); v.cut(neck, .10); v.smooth(1); p.form(v, "hair", (0, 0, 330), relax=2, dirt=.2, tone=paint(K))
     # a thin drawn curl on every second tuft, along its lit edge

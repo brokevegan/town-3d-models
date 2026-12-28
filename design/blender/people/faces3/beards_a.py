@@ -13,7 +13,7 @@ def body(top, low, thick):
 
 def full():
     """A round full beard with curly tufts, from ear to ear."""
-    p = Part("beard:full"); top = [(0, -.50), (30, -.50), (46, -.42), (62, -.20), (76, .02), (88, .16), (96, .14), (100, -3), (180, -3)]; B = body(top, .14, .07); r = np.random.default_rng(6); L = []; C = Clay(); C.add(Prim(B, (-1.5, -1.6, -1.2), (1.5, .4, 1.5)), 0)
+    p = Part("beard:full"); top = [(0, -.50), (30, -.50), (46, -.42), (60, -.18), (70, .06), (79, .16), (84, .10), (88, -.55), (96, -.70), (100, -3), (180, -3)]; B = body(top, .14, .07); r = np.random.default_rng(6); L = []; C = Clay(); C.add(Prim(B, (-1.5, -1.6, -1.2), (1.5, .4, 1.5)), 0)
     mouth = lambda q: abs(q[0]) < .38 and -.98 < q[1] < -.44 and q[2] > .3
     for i in range(120):
         q = around(B, A(0, -.62, .28), i * 2.39996, math.asin(1 - 2 * (i + .5) / 120)); d = abs(math.degrees(math.atan2(q[0], q[2] - .10)))
