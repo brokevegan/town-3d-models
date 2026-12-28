@@ -22,7 +22,7 @@ def mass(lo, v, line=CHEEK, slim=1.0, front=.5, wave=(0, 5)):
     E = Coat(both(line), None, round_=1.4); E.h = np.where(np.abs(E.g) > 102, -2.5, E.h); S = skull(0); a, n = wave
     W = lambda x, y, z: y + a * (.5 + .5 * np.cos(n * angle(x, z) + .5)) * step(-.70, -1.08, y)
     def g(x, y, z):
-        y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .022 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(100, 80, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), -1.02 - y, .04)
+        y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .022 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(100, 80, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), lerp(-1.02, -.82, step(52, 96, d)) - y, .05)
     C = Clay(); C.add(Prim(g, (-1.3, -1.2, -.7), (1.3, .5, 1.2)), 0); b = 1.08
     m = .11 * step(.1, .5, lo); P = loft([(-.66, .68 + v, -.02, .84), (-.78, .64 + v, .02, .86), (-.90, .58 + v, .06, .87), (-1.02, .52 + v * .8, .12, .885 + v * .3), (-b - .30 * lo, (.46 + m) * slim, .16, .875 + v * .3), (-b - .62 * lo, (.36 + m) * slim, .24, .83 + v * .3), (-b - .90 * lo, (.22 + m * .6) * slim, .34, .74), (-b - lo, .10, .44, .60)], .06)
     C.add(Prim(lambda x, y, z: P.f(x, W(x, y, z), z), tuple(A(*P.lo) - (0, a, 0)), P.hi), .10); return C
