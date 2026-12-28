@@ -1,0 +1,9 @@
+{
+ "name": "faces3-hats-b16",
+ "id": "1798430624",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "design/blender/people/faces3/out/hat-hood.npz"
+ ]
+}
