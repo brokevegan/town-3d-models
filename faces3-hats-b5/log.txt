@@ -1,0 +1,83 @@
+saved hat:bobble level 1 1172 triangles 834 points
+saved hat:bobble level 2 242 triangles 188 points
+saved hat:bobble level 3 105 triangles 98 points
+bobble 0 s
+saved hat:capback level 1 781 triangles 568 points
+saved hat:capback level 2 243 triangles 194 points
+saved hat:capback level 3 80 triangles 68 points
+capback 0 s
+saved hat:beret level 1 762 triangles 462 points
+saved hat:beret level 2 232 triangles 162 points
+saved hat:beret level 3 88 triangles 60 points
+beret 0 s
+saved hat:bucket level 1 954 triangles 697 points
+saved hat:bucket level 2 258 triangles 177 points
+saved hat:bucket level 3 133 triangles 100 points
+bucket 0 s
+saved hat:fedora level 1 1170 triangles 742 points
+saved hat:fedora level 2 376 triangles 259 points
+saved hat:fedora level 3 160 triangles 127 points
+fedora 0 s
+saved hat:flatcap level 1 912 triangles 676 points
+saved hat:flatcap level 2 224 triangles 147 points
+saved hat:flatcap level 3 117 triangles 84 points
+flatcap 0 s
+saved hat:cowboy level 1 1376 triangles 829 points
+saved hat:cowboy level 2 462 triangles 313 points
+saved hat:cowboy level 3 208 triangles 155 points
+cowboy 0 s
+saved hat:captain level 1 1004 triangles 686 points
+saved hat:captain level 2 352 triangles 276 points
+saved hat:captain level 3 154 triangles 122 points
+captain 0 s
+saved hat:hardhat level 1 1018 triangles 718 points
+saved hat:hardhat level 2 308 triangles 238 points
+saved hat:hardhat level 3 120 triangles 101 points
+hardhat 0 s
+saved hat:helmet level 1 1226 triangles 856 points
+saved hat:helmet level 2 350 triangles 273 points
+saved hat:helmet level 3 90 triangles 77 points
+helmet 0 s
+saved hat:toque level 1 854 triangles 532 points
+saved hat:toque level 2 190 triangles 141 points
+saved hat:toque level 3 110 triangles 88 points
+toque 0 s
+saved hat:headwrap level 1 1352 triangles 915 points
+saved hat:headwrap level 2 266 triangles 218 points
+saved hat:headwrap level 3 97 triangles 96 points
+headwrap 1 s
+saved hat:turban level 1 1051 triangles 600 points
+saved hat:turban level 2 205 triangles 141 points
+saved hat:turban level 3 77 triangles 60 points
+turban 1 s
+saved hat:kufi level 1 696 triangles 571 points
+saved hat:kufi level 2 200 triangles 172 points
+saved hat:kufi level 3 50 triangles 44 points
+kufi 1 s
+saved hat:kerchief level 1 994 triangles 869 points
+saved hat:kerchief level 2 196 triangles 171 points
+saved hat:kerchief level 3 50 triangles 44 points
+kerchief 1 s
+saved hat:party level 1 716 triangles 570 points
+saved hat:party level 2 260 triangles 252 points
+saved hat:party level 3 42 triangles 45 points
+party 1 s
+saved hat:wizard level 1 1388 triangles 882 points
+saved hat:wizard level 2 420 triangles 280 points
+saved hat:wizard level 3 204 triangles 146 points
+wizard 1 s
+hat:hood hat fine: 54896
+  level 1 1150
+  level 2 420
+  level 3 150
+hat:hood hair fine: 25932
+  level 1 330
+  level 2 130
+  level 3 40
+saved hat:hood level 1 2044 triangles 1122 points
+saved hat:hood level 2 734 triangles 409 points
+saved hat:hood level 3 250 triangles 143 points
+hood 1 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
