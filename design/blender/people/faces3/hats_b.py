@@ -270,8 +270,8 @@ def flatcap():
 
 def cowboy():
     """A cowboy hat: high crown with a crease, the brim turned up at both sides, a star on the ribbon."""
-    p = Part("hat:cowboy"); high = lambda u: .17 * np.sin(u) ** 2; felt(p, [(0, 1.66), (.28, 1.705), (.60, 1.69), (.78, 1.55), (.91, 1.12), (1.0, .60)], pinched(.17, .13, .12, .20, 1.08, 1.60)); g = ribbon(p, .65, .86, size=((30, 4), (16, 3), (10, 2)), warp=lambda P, u, v, r: P + np.stack([0 * r, high(u), 0 * r], -1))
-    def curl(P, u, v, r): s = np.clip((r - 1) / .74, 0, 1.1); a = np.abs(np.sin(u)); return np.stack([P[..., 0] * (1 - .11 * s * a ** 2), P[..., 1] + high(u) + .24 * s ** 2.6 * a ** 2.4 + .20 * s ** 2 * np.cos(u) ** 4 - .05 * s * np.cos(u) ** 2, P[..., 2] * (1 - .06 * s)], -1)
+    p = Part("hat:cowboy"); high = lambda u: .17 * np.sin(u) ** 2; felt(p, [(0, 1.66), (.28, 1.705), (.60, 1.69), (.78, 1.55), (.91, 1.12), (1.0, .60)], pinched(.17, .13, .12, .20, 1.08, 1.60)); g = ribbon(p, .65, .86, size=((30, 4), (16, 3), (10, 2)), warp=lambda P, u, v, r: P * np.stack([1 - .06 * np.sin(u) ** 2, 1 + 0 * r, 1 + 0 * r], -1) + np.stack([0 * r, 1.9 * high(u), 0 * r], -1))
+    def curl(P, u, v, r): s = np.clip((r - 1) / .74, 0, 1.1); a = np.abs(np.sin(u)); return np.stack([P[..., 0] * (1 - .11 * s * a ** 2), P[..., 1] + high(u) + .30 * s ** 2.4 * a ** 2.4 + .07 * s ** 2 * np.cos(u) ** 4 - .05 * s * np.cos(u) ** 2, P[..., 2] * (1 - .06 * s)], -1)
     b = Lathe([(.96, .635), (1.25, .575), (1.55, .555), (1.74, .55), (1.785, .53), (1.75, .50), (1.5, .505), (1.2, .53), (.94, .575)], T=2, warp=curl); net(p, b, "hat", ((40, 9), (22, 6), (15, 5)), lambda P, u, v, q: np.where(v > .53, .66, lerp(.84, 1.08, step(.05, .45, v)))); mark(p, g, 0, .5, star(.115), "gold", 1.05, .02, (NEAR, MID)); p.meta = dict(edge=-56); p.save()
 
 
@@ -344,7 +344,7 @@ def browned(p, was):
     """What was added since then becomes brown: there is no brown slot, so gold and red points take turns and the thin lines mix them."""
     g, d = SLOTS.index("gold"), SLOTS.index("red")
     for q in (NEAR, MID, FAR):
-        for e in p.lv[q][was[q]:]: k = np.arange(len(e["P"])) % 2; e["S"] = np.where(k == 0, g, d); e["A"] = np.where(k == 0, .72, .72)
+        for e in p.lv[q][was[q]:]: k = np.arange(len(e["P"])) % 2; e["S"] = np.where(k == 0, g, d); e["A"] = np.where(k == 0, .66, .56)
 
 
 def kufi():
