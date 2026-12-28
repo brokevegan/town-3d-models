@@ -1,0 +1,9 @@
+{
+ "id": "1798426327",
+ "script": "design/blender/people/faces3/hair_short.py",
+ "args": [
+  "short",
+  "quiff",
+  "messy"
+ ]
+}
