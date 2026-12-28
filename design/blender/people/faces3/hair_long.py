@@ -38,6 +38,27 @@ class Hair(Part):
             s.lv[q].append(dict(P=P, N=n_, I=I, U=np.stack([np.arctan2(P[:, 0], P[:, 2]) * .9, P[:, 1]], 1), S=slot(P) if callable(slot) else np.full(len(P), SLOTS.index(slot)), A=sh, G=np.zeros(len(P)))); print("  level", q, len(I))
         bpy.data.objects.remove(o); return s
 
+    def save(s):
+        """Smaller files: neighbours stand beside each other in the lists, and nothing is stored finer than the eye can see."""
+        for q, L in s.lv.items():
+            for e in L:
+                I = e["I"]; at = {}
+                for t, f in enumerate(I):
+                    for v in f: at.setdefault(int(v), []).append(t)
+                seen = np.zeros(len(I), bool); order = []; stack = []
+                for t0 in np.argsort(-e["P"][I].mean(1)[:, 1]):
+                    if seen[t0]: continue
+                    stack = [t0]
+                    while stack:
+                        t = stack.pop()
+                        if seen[t]: continue
+                        seen[t] = True; order.append(t); near = [x for v in I[t] for x in at[int(v)] if not seen[x]]; near.sort(key=lambda x: len(set(I[x]) & set(I[t]))); stack += near
+                I = I[order]; new = {}
+                for v in I.ravel(): new.setdefault(int(v), len(new))
+                old = np.array(list(new)); e["I"] = np.array([[new[int(v)] for v in f] for f in I])
+                for k, st in (("P", 1 / 512), ("N", 5 / 127), ("U", 1 / 128), ("A", 4 / 204), ("S", None), ("G", None)): e[k] = np.asarray(e[k])[old] if st is None else np.round(np.asarray(e[k])[old] / st) * st
+        Part.save(s)
+
 
 # ---------- tools ----------
 def table(*rows):
@@ -135,7 +156,7 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
         k = abs(d); w = math.radians((gaps[0] + gaps[1]) / 2) * rn.uniform(.50, .78); s = 1 if d > 0 else -1; z = lerp(.56, -.62, (k - 66) / 114); e = ye + rn.uniform(-.09, .08) * ends
         x0 = part + s * .07; top = B.pull(A(x0, 1.3, z), -.035, 25); mid = base(lerp(d, s * 90, .10) if k < 100 else d, .72); ys = [.34, -.05, *np.linspace(-.42, -e + .16, max(2, int((e - .5) / .42) + 1))]
         P = [top, mid] + [base(d + rn.uniform(-1.5, 1.5) * (y < -.3), y) for y in ys]; q = P[-1].copy(); q[1] = -e; q[0] *= .975; q[2] = q[2] * .985; P.append(q); P = np.array(P); N = np.array([unit(B.normal(q[None])[0] * A(1, .4 if j > 1 else 1, 1)) for j, q in enumerate(P)]); r = np.full(len(P), w); r[0] *= .55; r[1] *= .85; r[-2] *= .92; r[-1] = .05
-        fl = .42; P = P - N * (r * fl * .62)[:, None]; n = 6 * len(P) // 2; P2 = curve(P, n); N2 = curve(N, n); r2 = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(r)), r); C.add(tube(P2, r2, flat=fl, nrm=N2), .022); L.append((P2, r2)); NN.append(N2)
+        fl = .42; P = P - N * (r * fl * .62)[:, None]; n = 6 * len(P) // 2; P2 = curve(P, n); N2 = curve(N, n); r2 = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(r)), r); C.add(tube(P2, r2, flat=fl, nrm=N2), .022); L.append((P2, r2)); NN.append(N2); print('LOCK', round(d), np.round(P, 2).tolist(), 'N', np.round(N, 2).tolist(), 'r', np.round(r, 2).tolist())
     NN = NN; fl = .42
     if more: more(C, L, NN, B, base)
     C.cut(Prim(lambda x, y, z: (zlim(y) - z) * .8, (-2, -4, .2), (2, 1.3, 2)), .10)
@@ -144,6 +165,7 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
     if fringe:
         for i, d in enumerate((-63, -45, -27, -9, 8, 26, 44, 62)): # broad locks beside each other, each with its own end; notches between them
             y = (.27, .24, .285, .25, .275, .24, .28, .25)[i] - (.10 if abs(d) > 55 else 0); a, b, e = onskull(d * .45, .93, off * .7), onskull(d * .92, .58, off * .72), onskull(d + 2, y, off * .75); P2 = curve([a, b, e], 9); N2 = np.array([unit(q * A(1, .7, 1)) for q in P2]); r2 = np.interp(np.linspace(0, 1, 9), [0, .45, .82, 1], [.11, .185, .165, .06]); C.add(tube(P2, r2, flat=.42, nrm=N2, power=2.6), .02); L.append((P2, r2)); NN.append(N2)
+    print('AT', [(x, round(float(B(x, -1.4, -.4)), 3), round(float(C(x, -1.4, -.4)), 3), [round(float(q(x, -1.4, -.4)), 2) for q, _, _ in C.p]) for x in (1.0, 1.2, 1.35)])
     lo, hi = (-1.42, -ye - .16, -1.62), (1.42, 1.42, 1.36); v = Vox(lo, hi, .029).clay(C); v.smooth(1)
     f = shades(L, seed=seed); isin = lambda P: step(.07, .0, neck(*P.T)) * (P[:, 1] < -.35)
     def tone(P): i = isin(P); g = lerp(.93, 1.03, step(-ye, -.2, P[:, 1])); return f(P) * g * (1 - i) + .60 * i
