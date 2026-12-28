@@ -84,7 +84,7 @@ def curly():
     def build(sizes, rim_, sink, k, h):
         C = Clay(); C.add(V.p[0][0], 0); E = edge(V, X, *rim_); T = spots(V, X, sizes, 4, .62, inside=.19); M = lumps(C, T, sink, k, 1.12) + lumps(C, E, .30, k * .7, 1.1, 6, tilt=20); return grid(C, h), T, E, M
     v, T, E, M = build([(.31, 9), (.265, 26), (.21, 40)], (.29, .150, .045), .40, .04, .026); F = Field(v); p.form(v, "hair", (2200, 0, 0), relax=1, dirt=.15, tone=painted(V, M, .15, .72, 1.06, .80, .78, .14), keep=rim(X, .16, .4))
-    n = drawn(p, F, [t for t in T if t[2] > .22], .026, (.42, .52), every=2, seg=7, off=.008, seed=7)
+    n = drawn(p, F, [t for t in T if t[2] > .2], .026, (.42, .52), every=2, seg=7, off=.008, seed=7)
     v, T, E, M = build([(.27, 16), (.22, 40)], (.30, .14, .03), .46, .05, .035); F = Field(v); p.form(v, "hair", (0, 720, 0), relax=1, dirt=.15, tone=painted(V, M, .13, .74, 1.06, .82, .78, .14)); drawn(p, F, T, .030, (.42, .5), (2,), 3, every=4); far(p, V, X, .33, .46, 270, 1); p.save(); print("curls drawn", n)
 
 
@@ -107,7 +107,7 @@ def afro():
     """A round soft cloud, even all round, down to the jaw behind the ears; over the forehead and at the temples it begins at the hairline and swells."""
     line = turned(both([(0, -68), (18, -68), (38, -58), (52, -40), (62, -16), (68, 2), (76, 0), (83, -14), (92, -16), (100, -4), (106, 20), (114, 42), (126, 50), (152, 54), (180, 55)]), 4, None); p = Part("style:afro"); X = Coat(line, lambda y: 0 * y + .4)
     # the cloud: nearly a ball, a little squarer, its middle above and behind the middle of the head; in front it stands only a little over the forehead
-    def cloud(x, y, z): n = 2.0 + .45 * step(.3, -.2, y); q = (np.abs(x / 1.41) ** n + np.abs((y - .24) / np.where(y > .24, 1.29, .84)) ** n + np.abs((z + .30) / np.where(z > -.30, 1.27, 1.16)) ** n) ** (1 / n); return (q - 1) * .95
+    def cloud(x, y, z): n = 2.0 + .45 * step(.3, -.2, y); q = (np.abs(x / (1.41 - .10 * step(.15, -.5, y))) ** n + np.abs((y - .24) / np.where(y > .24, 1.29, .84)) ** n + np.abs((z + .30) / np.where(z > -.30, 1.27, 1.16)) ** n) ** (1 / n); return (q - 1) * .95
     def body(x, y, z): return smax(cloud(x, y, z), -X.over(x, y, z) * .75, .16 + .10 * step(.1, -.3, y))
     V = Clay(); V.add(Prim(body, (-1.6, -1.0, -1.7), (1.6, 1.75, 1.3)), 0); B = ((-1.75, -1.1, -1.8), (1.75, 1.85, 1.5)); ok = lambda q: np.linalg.norm(q - A(0, .1, 0), axis=1) > 1.12; f0 = SK
     def build(sizes, rim_, sink, k, h):
