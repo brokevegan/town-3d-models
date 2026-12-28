@@ -33,7 +33,7 @@ def tubes(p, q, pts, w, m, n, plaited=True, prof=(.75, 1, 1, .95, .75), shade=1.
     for i in range(n + 1):
         for j in range(m):
             a = TAU * (j + .5) / m; d = O[i] * math.cos(a) + B[i] * math.sin(a); up = lerp(.80, 1.06, .5 + .5 * float(d @ unit((-.5, .35, .75))))
-            if q > 1: k, t, s = 1.0, up * (1 if (i + j) % 2 else .80), slot
+            if q > 1: k, t, s = 1.0, up * ((1.10 if (i + j) % 2 else .66) if plaited else 1 if (i + j) % 2 else .80), slot
             elif plaited: k, t, s = (1.16, up * 1.16, slot) if (i + j) % 2 else (.84, up * .60, slot)
             else: k, t, s = ((1.10, up * 1.22, slot), (1.0, up, slot), (.94, up * .72, slot), (1.0, up * .94, slot))[(i + j) % 4]
             P.append(C[i] + d * r[i] * k); N.append(d); S.append(s); A_.append(t * shade)

@@ -6,6 +6,9 @@ from hair_short import *
 CHEEK = [(0, -.51), (30, -.54), (50, -.545), (60, -.47), (67, -.30), (72, -.08), (76, .10), (79, .20), (83, .20), (85, .02), (87, -.36), (92, -.52), (97, -.78), (102, -2.5), (180, -2.5)]  # upper edge: from under the nose over the cheek up in front of the ear, below the ear back to the jaw
 
 
+def both(line): return [(-d, h) for d, h in line[:0:-1]] + list(line)   # the same line on the left and on the right
+
+
 def loft(rows, k=.03):
     """A form given by its cross-sections: rows = [(height, half width, back, front)]."""
     R = curve(rows, 60); R = R[np.argsort(R[:, 0])]; Y, w, b, f = R.T; hi, lo = Y[-1], Y[0]
@@ -16,17 +19,17 @@ def loft(rows, k=.03):
 
 def mass(lo, v, line=CHEEK, slim=1.0, front=.5, wave=(0, 5)):
     """The even body of a beard. At its upper edge it lies on the skin like paint, below it stands out a little. wave: (height, number) of the wide shallow waves of its lower edge."""
-    E = Coat(line, None, round_=1.4); E.h = np.where(np.abs(E.g) > 102, -2.5, E.h); S = skull(0); a, n = wave
+    E = Coat(both(line), None, round_=1.4); E.h = np.where(np.abs(E.g) > 102, -2.5, E.h); S = skull(0); a, n = wave
     W = lambda x, y, z: y + a * (.5 + .5 * np.cos(n * angle(x, z) + .5)) * step(-.70, -1.08, y)
     def g(x, y, z):
         y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .022 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(100, 80, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), -1.02 - y, .04)
     C = Clay(); C.add(Prim(g, (-1.3, -1.2, -.7), (1.3, .5, 1.2)), 0); b = 1.08
-    P = loft([(-.74, .60 + v, -.10, .84), (-.90, .56 + v, .06, .87), (-1.02, .56 + v * .8, .12, .885 + v * .3), (-b - .30 * lo, .59 * slim, .16, .875 + v * .3), (-b - .62 * lo, .49 * slim, .24, .83 + v * .3), (-b - .90 * lo, .30 * slim, .32, .74), (-b - lo, .10, .44, .60)], .06)
+    m = .11 * step(.1, .5, lo); P = loft([(-.66, .68 + v, -.02, .84), (-.78, .64 + v, .02, .86), (-.90, .58 + v, .06, .87), (-1.02, .52 + v * .8, .12, .885 + v * .3), (-b - .30 * lo, (.46 + m) * slim, .16, .875 + v * .3), (-b - .62 * lo, (.36 + m) * slim, .24, .83 + v * .3), (-b - .90 * lo, (.22 + m * .6) * slim, .34, .74), (-b - lo, .10, .44, .60)], .06)
     C.add(Prim(lambda x, y, z: P.f(x, W(x, y, z), z), tuple(A(*P.lo) - (0, a, 0)), P.hi), .10); return C
 
 
 CALM = lambda P: step(.50, .34, np.abs(P[:, 0])) * step(-.34, -.44, P[:, 1]) * step(-1.02, -.92, P[:, 1]) * step(.2, .4, P[:, 2])   # where the mouth lives
-def edge(line=CHEEK, w=.10, a=.5): E = Coat(line, None, round_=1.4); return lambda P: step(w, w * .4, np.abs(E.over(P[:, 0], P[:, 1], P[:, 2]))) * step(0, -.1, -np.abs(P[:, 1]) + .0) * a
+def edge(line=CHEEK, w=.10, a=.5): E = Coat(both(line), None, round_=1.4); return lambda P: step(w, w * .4, np.abs(E.over(P[:, 0], P[:, 1], P[:, 2]))) * step(0, -.1, -np.abs(P[:, 1]) + .0) * a
 def on_(B, d, y, off=0.0, z0=.12): a = np.radians(d); return B.pull(A(1.25 * math.sin(a), y, z0 + 1.25 * math.cos(a)), off, 24)
 def grid(C, lo, hi, h=.024, inner=-.05): v = Vox(lo, hi, h).clay(C); v.cut(skull(inner), .015); return v.smooth(1)
 def under(P): return lerp(.84, 1.03, step(-1.22, -.62, P[:, 1]))   # the light comes from above
