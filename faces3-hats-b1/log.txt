@@ -1,0 +1,23 @@
+saved hat:beanie level 1 832 triangles 525 points
+saved hat:beanie level 2 194 triangles 143 points
+saved hat:beanie level 3 81 triangles 70 points
+beanie 0 s
+saved hat:cap level 1 760 triangles 544 points
+saved hat:cap level 2 236 triangles 185 points
+saved hat:cap level 3 80 triangles 68 points
+cap 0 s
+saved hat:sunhat level 1 1274 triangles 964 points
+saved hat:sunhat level 2 338 triangles 267 points
+saved hat:sunhat level 3 141 triangles 116 points
+sunhat 0 s
+hat:hijab hat fine: 65544
+  level 1 1350
+  level 2 480
+  level 3 170
+saved hat:hijab level 1 1734 triangles 941 points
+saved hat:hijab level 2 582 triangles 314 points
+saved hat:hijab level 3 170 triangles 87 points
+hijab 3 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
