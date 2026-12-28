@@ -1,0 +1,9 @@
+{
+ "id": "1798426665",
+ "script": "design/blender/people/faces3/hair_long.py",
+ "args": [
+  "bob",
+  "long",
+  "bun"
+ ]
+}
