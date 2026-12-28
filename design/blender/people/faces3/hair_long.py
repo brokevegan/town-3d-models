@@ -202,10 +202,10 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
         for i, d in enumerate((-63, -44, -23, -4, 17, 37, 60)): # broad locks beside each other, each with its own end; notches between them
             y = (.31, .20, .285, .165, .27, .19, .32)[i] - (.10 if abs(d) > 55 else 0); a, b, e = onskull(d * .45, .93, off * .7), onskull(d * .92, .58, off * .72), onskull(d + 2, y, off * .75); P2 = curve([a, b, e], 9); N2 = np.array([unit(q * A(1, .7, 1)) for q in P2]); r2 = np.interp(np.linspace(0, 1, 9), [0, .45, .82, 1], np.array([.12, .205, .185, .07]) * (.86, 1.16, .74, 1.24, .82, 1.14, .92)[i]); C.add(tube(P2, r2, flat=.42, nrm=N2, power=2.6), .02); L.append((P2, r2)); NN.append(N2)
     lo, hi = (-1.42, -ye - .16, -1.62), (1.42, 1.42, 1.36); v = Vox(lo, hi, .029).clay(C); v.smooth(1)
-    f = shades(L, seed=seed); isin = lambda P: step(.07, .0, neck(*P.T)) * (P[:, 1] < -.35)
+    f0 = shades(L, dark=.80, light=1.06, seam=.74, vary=.08, seed=seed); f = lambda P: sum(f0(P + A(0, d, 0)) for d in (-.24, -.12, 0, .12, .24)) / 5; isin = lambda P: step(.07, .0, neck(*P.T)) * (P[:, 1] < -.35)
     def tone(P): i = isin(P); g = lerp(.93, 1.03, step(-ye, -.2, P[:, 1])); return lerp(.98, f(P), step(1.04, .55, P[:, 1])) * g * (1 - i) + .60 * i
     rim = lambda P: step(.10, .02, np.abs(face(P[:, 0], P[:, 1]))) * (P[:, 2] > .15) * (P[:, 1] > -.6) * .7
-    p.form(v, "hair", tris, tone=tone, keep=rim)
+    p.form(v, "hair", tris, tone=tone, keep=rim, dirt=.15)
     # brush strokes: thin light ones along the locks, a few dark ones between them, and the parting
     free = lambda q: float(neck(*q.T).min()) > .05 and float(face(q[:, 0], np.where(q[:, 2] > .1, q[:, 1], 9)).min()) > .03
     G, G2, D = [], [], []
@@ -218,7 +218,6 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
             q, m, bad = crest(v, c, n, r, fl, k, a, b, (10 if not wave else 24) if to is not G2 else 5, .008 if to is not G2 else .02)
             if bad < (.022 if to is not D else .05) and free(q): to.append((q, m))
     sf = 3 if wave else None; strokes(p, G, .017, wide_at=(.1, .8, 1, .7, .1), soft=sf); strokes(p, D, .015, "deep", wide_at=(.1, 1, .8, .1), soft=sf); strokes(p, G2, .032, levels=(2,), wide_at=(.2, 1, .2))
-    if not fringe and parting: q = np.array([B.pull(A(part, 1.2, z), 0, 25) for z in np.linspace(.60, .36, 5)]); n = B.normal(q); q = q - n * v.sample(v.d, q)[:, None]; strokes(p, [(q + n * .012, n)], .012, "deep", levels=(1, 2), wide_at=(.7, 1, .6, .02), tone=1.15)
     p.meta = dict(ears=1, **(meta or {})); return p, C, B, L
 
 
