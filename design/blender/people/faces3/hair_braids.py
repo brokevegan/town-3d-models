@@ -5,7 +5,7 @@
 import os, sys, inspect; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from std import *
 import hair_long
-from hair_long import Hair, pulled, band, unit, LINE, SIDE
+from hair_long import *
 exec(inspect.getsource(pulled).replace("def pulled", "def swept").replace("np.interp(np.abs(angle(x, z)), a, h)", "np.interp(angle(x, z), a, h)").replace("np.radians(abs(q))", "np.radians(q)").replace("math.radians(abs(q))", "math.radians(q)"))  # the same cap with a hairline that differs left and right
 TAU = 2 * math.pi
 
@@ -128,8 +128,8 @@ def boxbraids():
     """Single braids from partings all round the head, down to the chest and the back, a bead at every end."""
     p, C = pulled("boxbraids", LINE, (0, 1.13, -.06), off=.085, seed=41, n=20, groove=.030, tris=(760, 280, 100))
     for s in (1, -1):
-        for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, tip="bead", far=(0, 2.0, 0, 1.7)[i])
-        for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94)
+        for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, step_=1.2, tip="bead", far=(0, 2.0, 0, 1.7)[i])
+        for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, step_=1.25, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94, mid=(3, 4))
     sheet(p, 78, 282, [(.30, .98, .98), (-.40, .98, 1.02), (-1.05, .96, 1.04), (-1.50, .90, 1.10)]); p.meta = dict(ears=1, hang=[-.70, -1.30]); p.save()
 
 
@@ -159,7 +159,7 @@ def twists():
     for tier, (y, off, d) in enumerate(((.42, .07, 20), (.74, .09, 24), (1.00, .10, 40))):
         for j, a in enumerate(np.arange(-180 + tier * 9, 180 + tier * 9 - 1, d)):
             low = float(np.interp(abs((a + 180) % 360 - 180), a_, h_)); y_ = max(y, low + (.20 if tier == 0 else .10)) if abs((a + 180) % 360 - 180) < 100 else y - (.18 if tier == 0 else 0); q = onskull(a, min(y_, 1.04), off - .03); n = unit(q - A(0, .15, -.05)); l = .30 + .10 * rn.random(); g = a + rn.uniform(-9, 9); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g))))
-            rope(p, [q, q + n * .11 + A(0, -.02, 0), q + n * .13 + t * .07 + A(0, -l * .55, 0), q + n * .07 + t * .08 + A(0, -l, 0)], .125, False, step_=.85, far=1.5 if j % 2 == 0 else 0, end=.6, mid=(3, 2), shade=(1.0, 1.0, 1.05)[tier])
+            rope(p, [q, q + n * .11 + A(0, -.02, 0), q + n * .13 + t * .07 + A(0, -l * .55, 0), q + n * .07 + t * .08 + A(0, -l, 0)], .125, False, step_=.85, far=0, end=.6, mid=(3, 2), shade=(1.0, 1.0, 1.05)[tier])
     rope(p, [(.02, 1.10, .02), (.06, 1.28, .05), (.16, 1.30, .12), (.24, 1.16, .20)], .125, False, step_=.85, end=.6, mid=(3, 2)); rope(p, [(-.06, 1.10, -.08), (-.12, 1.27, -.10), (-.22, 1.27, -.10), (-.31, 1.12, -.10)], .125, False, step_=.85, end=.6, mid=(3, 2)); p.save()
 
 
