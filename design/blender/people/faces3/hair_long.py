@@ -266,7 +266,7 @@ def knot(p, c, r, seed=1, sq=.90, wild=0.0, tilt=(0, 0, 0), tris=(340, 130, 52),
             a = i * 2.4 + rn.uniform(-.3, .3); e = rn.uniform(-.6, .9); u = unit((math.cos(a), e, math.sin(a))); s = unit(np.cross(u, (0, 1, .2))) * (1 if i % 2 else -1); h = rn.uniform(1.12, 1.40); g = rn.uniform(.45, .85) # they come out, bend and fall back in a curl
             P = curve([c + u * r * .75, c + u * r * 1.02 + s * r * .10, c + u * r * h + s * r * g * .55, c + u * r * (h - .04) + s * r * g, c + u * r * (h - .20) + s * r * (g + .16) + A(0, -.12 * r, 0)], 9); w = r * np.array([.24, .24, .22, .20, .17, .14, .11, .08, .03]); C.add(tube(P, w), .03); L.append((P, w))
     m = r * (1.6 if not wild else 2.05); v = Vox(c - m, c + m, max(.017, r * .062)).clay(C); v.smooth(1); f = shades(L, dark=.74, light=1.08, seam=.62, vary=.05); p.form(v, "hair", tris, relax=1, dirt=.4, tone=f, inside=-.05)
-    U_ = lambda q: (lambda z: z / np.linalg.norm(z, axis=1, keepdims=True))(q - c); T_ = [q[np.linspace(1.6, 7, 6).astype(int)] + unit((-.4, .8, .3)) * r * .12 for q, _ in L[:n]]; strokes(p, [(c + U_(q) * r * 1.05, U_(q)) for q in T_], r * .05, wide_at=(.2, 1, .8, .1)); return C
+    U_ = lambda q: (lambda z: z / np.linalg.norm(z, axis=1, keepdims=True))(q - c); T_ = [q[np.linspace(1.6, 7, 6).astype(int)] + unit((-.4, .8, .3)) * r * .12 for q, _ in (L[:n] if not wild else [])]; T_ and strokes(p, [(c + U_(q) * r * 1.05, U_(q)) for q in T_], r * .05, wide_at=(.2, 1, .8, .1)); return C
 
 
 def tail(p, line, w, seed=1, prof=(.40, .85, 1, .95, .80, .45), n=7, tris=(760, 260, 92), spread=1.0):
