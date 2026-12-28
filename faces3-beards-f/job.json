@@ -1,0 +1,13 @@
+{
+ "name": "faces3-beards-f",
+ "id": "1798434157",
+ "exit": 0,
+ "seconds": 9,
+ "files": [
+  "design/blender/people/faces3/out/beard-braided.npz",
+  "design/blender/people/faces3/out/beard-wild.npz",
+  "design/blender/people/faces3/out/beard-long.npz",
+  "design/blender/people/faces3/out/beard-full.npz",
+  "design/blender/people/faces3/out/beard-short.npz"
+ ]
+}

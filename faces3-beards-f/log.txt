@@ -1,0 +1,47 @@
+beard:full hair fine: 25852
+  level 1 1000
+  level 2 340
+  level 3 120
+saved beard:full level 1 1000 triangles 502 points
+saved beard:full level 2 340 triangles 172 points
+saved beard:full level 3 120 triangles 62 points
+full 0 s
+beard:short hair fine: 24160
+  level 1 900
+  level 2 300
+  level 3 108
+saved beard:short level 1 900 triangles 452 points
+saved beard:short level 2 300 triangles 152 points
+saved beard:short level 3 108 triangles 56 points
+short 1 s
+beard:long hair fine: 30156
+  level 1 1100
+  level 2 370
+  level 3 130
+saved beard:long level 1 1100 triangles 552 points
+saved beard:long level 2 370 triangles 187 points
+saved beard:long level 3 130 triangles 67 points
+long 1 s
+beard:wild hair fine: 30668
+  level 1 1100
+  level 2 370
+  level 3 130
+saved beard:wild level 1 1100 triangles 552 points
+saved beard:wild level 2 370 triangles 187 points
+saved beard:wild level 3 130 triangles 67 points
+wild 1 s
+beard:braided acc fine: 864
+  level 1 60
+  level 2 28
+  level 3 12
+beard:braided hair fine: 28272
+  level 1 1300
+  level 2 430
+  level 3 150
+saved beard:braided level 1 1360 triangles 686 points
+saved beard:braided level 2 458 triangles 235 points
+saved beard:braided level 3 162 triangles 87 points
+braided 2 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
