@@ -18,6 +18,7 @@ def curls():
     v = Vox((-2.0, -1.65, -1.75), (2.0, 1.85, 1.35), .030).clay(C); v.cut(skull(-.06), .02); v.cut(hole, .06); p.form(v, "hair", (4600, 1250, 330), relax=2, dirt=.6)
     L, last = [], []
     for q in sorted(spots, key=lambda q: -q[2]):
+        if q[2] > -.05 and abs(q[0]) < 1.12 and q[1] < .62: continue  # none on the edge beside the face: seen from the front it would stick out
         if any(np.linalg.norm(q - o) < .50 for o in last): continue
         last.append(q); a = C.pull(q, 0); L.append(cee(a, C.normal(a), r.uniform(.12, .20), *((50, 290) if q[0] < 0 else (130, -110))))
     p.ribbons(C, L, .034, "light", off=.010, seg=8); p.meta = dict(ears=1); p.save(); print("curls drawn:", len(L))
