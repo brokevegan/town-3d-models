@@ -1,0 +1,11 @@
+{
+ "name": "faces3-short-k",
+ "id": "1798431705",
+ "exit": 0,
+ "seconds": 80,
+ "files": [
+  "design/blender/people/faces3/out/style-messy.npz",
+  "design/blender/people/faces3/out/style-buzz.npz",
+  "design/blender/people/faces3/out/style-quiff.npz"
+ ]
+}

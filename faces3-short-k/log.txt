@@ -1,0 +1,29 @@
+style:quiff hair fine: 67856
+  level 1 1900
+  level 2 600
+  level 3 220
+saved style:quiff level 1 2038 triangles 1112 points
+saved style:quiff level 2 600 triangles 302 points
+saved style:quiff level 3 220 triangles 112 points
+quiff 18 s
+style:messy hair fine: 72092
+  level 1 2300
+  level 2 760
+  level 3 270
+saved style:messy level 1 2540 triangles 1440 points
+saved style:messy level 2 760 triangles 382 points
+saved style:messy level 3 270 triangles 137 points
+locks 38
+messy 63 s
+style:buzz thin fine: 72924
+  level 1 900
+style:buzz thin fine: 75920
+  level 2 320
+  level 3 130
+saved style:buzz level 1 900 triangles 452 points
+saved style:buzz level 2 320 triangles 162 points
+saved style:buzz level 3 130 triangles 67 points
+buzz 64 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
