@@ -1,0 +1,117 @@
+style:pony hair fine: 37333
+  level 1 900
+  level 2 320
+  level 3 119
+style:pony hair fine: 20381
+  level 1 760
+  level 2 260
+  level 3 92
+style:pony acc fine: 1712
+  level 1 130
+  level 2 60
+  level 3 24
+saved style:pony level 1 2084 triangles 1333 points
+saved style:pony level 2 690 triangles 421 points
+saved style:pony level 3 235 triangles 138 points
+pony 3 s
+style:highpony hair fine: 36339
+  level 1 898
+  level 2 320
+  level 3 119
+style:highpony hair fine: 31928
+  level 1 860
+  level 2 300
+  level 3 104
+style:highpony acc fine: 2344
+  level 1 130
+  level 2 58
+  level 3 24
+saved style:highpony level 1 2196 triangles 1392 points
+saved style:highpony level 2 738 triangles 449 points
+saved style:highpony level 3 247 triangles 145 points
+highpony 5 s
+style:bun hair fine: 36067
+  level 1 900
+  level 2 319
+  level 3 120
+style:bun hair fine: 9836
+  level 1 340
+  level 2 130
+  level 3 52
+saved style:bun level 1 1516 triangles 1034 points
+saved style:bun level 2 499 triangles 324 points
+saved style:bun level 3 172 triangles 107 points
+bun 6 s
+style:messybun hair fine: 40430
+  level 1 900
+  level 2 320
+  level 3 119
+style:messybun hair fine: 15700
+  level 1 760
+  level 2 240
+  level 3 84
+style:messybun acc fine: 3512
+  level 1 130
+  level 2 58
+  level 3 24
+saved style:messybun level 1 2084 triangles 1326 points
+saved style:messybun level 2 678 triangles 415 points
+saved style:messybun level 3 227 triangles 129 points
+messybun 8 s
+style:bunlow hair fine: 39765
+  level 1 900
+  level 2 319
+  level 3 119
+style:bunlow hair fine: 9092
+  level 1 338
+  level 2 130
+  level 3 52
+saved style:bunlow level 1 1362 triangles 850 points
+saved style:bunlow level 2 477 triangles 296 points
+saved style:bunlow level 3 171 triangles 105 points
+bunlow 10 s
+style:manbun thin fine: 14749
+  level 1 600
+  level 2 190
+  level 3 66
+style:manbun hair fine: 25218
+  level 1 760
+  level 2 259
+  level 3 96
+style:manbun hair fine: 6532
+  level 1 320
+  level 2 120
+  level 3 48
+style:manbun acc fine: 2172
+  level 1 130
+  level 2 60
+  level 3 24
+saved style:manbun level 1 2050 triangles 1383 points
+saved style:manbun level 2 679 triangles 465 points
+saved style:manbun level 3 234 triangles 161 points
+manbun 12 s
+style:spacebuns hair fine: 40786
+  level 1 900
+  level 2 319
+  level 3 120
+style:spacebuns hair fine: 8784
+  level 1 330
+  level 2 120
+  level 3 46
+style:spacebuns acc fine: 3212
+  level 1 110
+  level 2 48
+style:spacebuns hair fine: 8840
+  level 1 330
+  level 2 120
+  level 3 46
+style:spacebuns acc fine: 3208
+  level 1 110
+  level 2 48
+saved style:spacebuns level 1 2134 triangles 1393 points
+saved style:spacebuns level 2 713 triangles 438 points
+saved style:spacebuns level 3 212 triangles 127 points
+spacebuns 13 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

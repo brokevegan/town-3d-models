@@ -1,0 +1,15 @@
+{
+ "name": "faces3-hairlong2",
+ "id": "1798431953",
+ "exit": 0,
+ "seconds": 21,
+ "files": [
+  "design/blender/people/faces3/out/style-spacebuns.npz",
+  "design/blender/people/faces3/out/style-highpony.npz",
+  "design/blender/people/faces3/out/style-bunlow.npz",
+  "design/blender/people/faces3/out/style-manbun.npz",
+  "design/blender/people/faces3/out/style-messybun.npz",
+  "design/blender/people/faces3/out/style-pony.npz",
+  "design/blender/people/faces3/out/style-bun.npz"
+ ]
+}
