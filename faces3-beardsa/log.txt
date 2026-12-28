@@ -1,0 +1,12 @@
+beard:full hair fine: 39528
+  level 1 1300
+  level 2 400
+  level 3 130
+saved beard:full level 1 1300 triangles 652 points
+saved beard:full level 2 400 triangles 202 points
+saved beard:full level 3 130 triangles 67 points
+tufts: 52
+full 3 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
