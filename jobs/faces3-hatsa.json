@@ -1,0 +1,8 @@
+{
+ "id": "1798422249",
+ "script": "design/blender/people/faces3/hats_a.py",
+ "args": [
+  "postcap",
+  "baker"
+ ]
+}
