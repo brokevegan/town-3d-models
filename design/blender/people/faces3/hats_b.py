@@ -145,7 +145,7 @@ def cap():
     """A cap with a peak, seams, a button and a round badge."""
     p = Part("hat:cap"); f = Lathe(dome(.62, 1.45, 1.04, .78, [(1.03, .52), (.98, .50), (.92, .53)]), T=3); net(p, f, "hat", ((30, 9), (16, 6), (10, 4)), grad(.5, 1.25, .84, 1.06)); seams(p, f, .5)
     net(p, peak(.60, .48, .27), "hat", ((14, 7), (8, 5), (5, 4)), lambda P, u, v, q: np.where(v < .5, .80, .52)); net(p, ball((0, 1.475, -.03), (.075, .04, .075)), "hat", ((8, 4), (6, 3), None), lambda *a: .92)
-    u, v = seen(f, 0, .97); mark(p, f, u, v, oval(.145, .145, 16), "white", .98, .012, (NEAR, MID)); mark(p, f, u, v, star(.10), "hat", 1.0, .020); p.meta = dict(edge=-52); p.save()
+    u, v = seen(f, 0, .97); mark(p, f, u, v, oval(.145, .145, 16), "white", .98, .012, (NEAR, MID)); mark(p, f, u, v, star(.10), "hat", 1.0, .020); p.meta = dict(edge=-46); p.save()
 
 
 def seams(p, f, v0, us=(0, 60, 120, 180, 240, 300), turn=30, tone=.72):
@@ -208,15 +208,15 @@ def bobble():
     p = Part("hat:bobble"); f = knit(p, 1.40)
     for y in (1.16, .88): round_(p, f, f.v(y), .018, "white", 1.0, .012, n=30)
     for i in range(13): mark(p, f, TAU * i / 13, f.v(1.02), diamond(.068, .082), "white", 1.0, .012)
-    puff = lambda X, u, v: X * (1 + .07 * np.cos(5 * u) * np.sin(4 * math.pi * v))[..., None]
-    net(p, ball((0, 1.56, -.05), .235, None, puff), "white", ((14, 8), (8, 5), (6, 4)), lambda P, u, v, q: lerp(.74, 1.04, step(1.38, 1.72, P[..., 1])) * (1 + .10 * np.cos(5 * u) * np.sin(4 * math.pi * v))); p.meta = dict(edge=-38); p.save()
+    puff = lambda X, u, v: X * (1 + .10 * np.cos(6 * u) * np.sin(5 * math.pi * v))[..., None]
+    net(p, ball((0, 1.60, -.05), .25, None, puff), "white", ((18, 10), (8, 5), (6, 4)), lambda P, u, v, q: lerp(.72, 1.04, step(1.40, 1.76, P[..., 1])) * (1 + .16 * np.cos(6 * u) * np.sin(5 * math.pi * v))); p.meta = dict(edge=-38); p.save()
 
 
 def capback():
     """The cap worn the other way round: the opening with its strap in front, the peak behind."""
     p = Part("hat:capback"); f = Lathe(dome(.62, 1.45, 1.04, .78, [(1.03, .50), (.98, .48), (.92, .51)]), T=4); net(p, f, "hat", ((30, 9), (16, 6), (10, 4)), grad(.5, 1.25, .84, 1.06)); seams(p, f, .5, (0, 60, 120, 180, 240, 300), 30)
-    net(p, peak(.56, .46, .20, back=1, T=4), "hat", ((14, 7), (8, 5), (5, 4)), lambda P, u, v, q: np.where(v < .5, .84, .55)); net(p, ball((0, 1.475, -.05), (.075, .04, .075)), "hat", ((8, 4), (6, 3), None), lambda *a: .92)
-    v0 = f.v(.62); arch = [(-.27, -.07), (-.25, .06), (-.15, .17), (0, .205), (.15, .17), (.25, .06), (.27, -.07)]; mark(p, f, 0, v0, arch, "hair", .80, .012, (NEAR, MID)); mark(p, f, 0, v0, arch, "hat", 1.0, .010, (FAR,), .6) if 0 else None
+    net(p, peak(.60, .62, .14, back=1, T=3), "hat", ((14, 7), (8, 5), (5, 4)), lambda P, u, v, q: np.where(v < .5, .84, .55)); net(p, ball((0, 1.475, -.05), (.075, .04, .075)), "hat", ((8, 4), (6, 3), None), lambda *a: .92)
+    v0 = f.v(.62); arch = [(-.27, -.07), (-.25, .06), (-.15, .17), (0, .205), (.15, .17), (.25, .06), (.27, -.07)]; mark(p, f, 0, v0, arch, "hair", .50, .012, (NEAR, MID))
     e = [(x / .97, v0 - y * (f.v(.62) - f.v(.82)) / .20) for x, y in arch]; strip(p, f, e, .024, "hat", .66, .018, n=12); strip(p, f, [(-.34, f.v(.55)), (0, f.v(.55)), (.34, f.v(.55))], .038, "hat", .70, .022, (NEAR, MID), 8); p.meta = dict(edge=-48); p.save()
 
 
@@ -231,7 +231,7 @@ def bucket():
     """A bucket hat: a flat crown, a brim that slopes down with rows of stitches."""
     p = Part("hat:bucket"); f = Lathe([(0, 1.335), (.48, 1.33), (.72, 1.30), (.80, 1.24), (.92, .96), (1.0, .66)], T=3); net(p, f, "hat", ((26, 7), (14, 5), (9, 4)), grad(.7, 1.25, .82, 1.05)); round_(p, f, f.v(1.19), .012, "hat", .70, .008, n=24)
     for d in (0, 180): strip(p, f, [(math.radians(d), f.v(.72)), (math.radians(d), f.v(.95)), (math.radians(d), f.v(1.18))], .011, "hat", .72, .008, n=5)
-    b = Lathe([(.97, .75), (1.0, .72), (1.18, .575), (1.37, .425), (1.385, .39), (1.35, .365), (1.15, .50), (.96, .60)], T=3); net(p, b, "hat", ((30, 8), (16, 6), (11, 5)), lambda P, u, v, q: np.where(v > .56, .58, lerp(.90, 1.12, step(.10, .45, v))))
+    b = Lathe([(.97, .75), (1.0, .72), (1.16, .575), (1.32, .43), (1.335, .395), (1.30, .37), (1.13, .50), (.96, .60)], T=3); net(p, b, "hat", ((30, 8), (16, 6), (11, 5)), lambda P, u, v, q: np.where(v > .56, .58, lerp(.90, 1.12, step(.10, .45, v))))
     for v in (.22, .32, .42): round_(p, b, v, .010, "hat", .78, .008, n=30)
     p.meta = dict(edge=-56); p.save()
 
@@ -260,7 +260,7 @@ def fedora():
 def flatcap():
     """A flat cap: eight soft panels, a button, a short peak that the cloth almost covers."""
     def fwd(P, u, v, r): k = step(.62, 1.1, P[..., 1]); z = P[..., 2]; return np.stack([P[..., 0], P[..., 1] - .13 * k * step(.0, 1.2, z) + .02 * k * np.cos(u * 8), z + .15 * step(.45, 1.1, z) * step(.5, .8, P[..., 1])], -1)
-    p = Part("hat:flatcap"); f = Lathe([(0, 1.21), (.45, 1.205), (.92, 1.09), (1.15, .88), (1.15, .70), (1.04, .55), (.96, .54)], T=3, warp=fwd); net(p, f, "hat", ((32, 9), (16, 6), (11, 5)), lambda P, u, v, q: lerp(.76, 1.06, step(.6, 1.08, P[..., 1]))); seams(p, f, .62, (0, 45, 90, 135, 180, 225, 270, 315), 0, .66)
+    p = Part("hat:flatcap"); f = Lathe([(0, 1.21), (.45, 1.205), (.95, 1.09), (1.21, .88), (1.22, .70), (1.07, .55), (.96, .54)], T=3, warp=fwd); net(p, f, "hat", ((32, 9), (16, 6), (11, 5)), lambda P, u, v, q: lerp(.76, 1.06, step(.6, 1.08, P[..., 1]))); seams(p, f, .62, (0, 45, 90, 135, 180, 225, 270, 315), 0, .66)
     net(p, peak(.53, .36, .17, T=3), "hat", ((14, 7), (8, 5), (5, 4)), lambda P, u, v, q: np.where(v < .5, .62, .45)); net(p, ball(f(0, .0) + A(0, .015, 0), (.07, .04, .07)), "hat", ((8, 4), None, None), lambda *a: .70); g = np.random.default_rng(3)
     for i in range(22): mark(p, f, g.uniform(0, TAU), g.uniform(.28, .74), diamond(.055, .013), "hat", 1.22 if i % 2 else .70, .008)
     p.meta = dict(edge=-52); p.save()
@@ -325,7 +325,7 @@ def headwrap():
     ph = lambda u, y: y - .20 * np.sin(u - .3); p = Part("hat:headwrap"); w = .26; f = Lathe([(0, 1.62), (.35, 1.61), (.76, 1.50), (1.06, 1.24), (1.13, .94), (1.10, .68), (1.03, .47), (.94, .48)], T=3, warp=folds(ph, .10, w)); net(p, f, "hat", ((34, 15), (18, 7), (11, 5)), lambda P, u, v, q: lerp(.80, 1.05, step(.5, 1.2, P[..., 1])) * (lerp(.66, 1.04, np.abs(np.sin(math.pi * ph(u, tilt(P, -3)[..., 1]) / w)) ** .6) if q == NEAR else .92))
     for k in (2.5, 3.5, 4.5): strip(p, f, [(u, f.v(np.clip(k * w + .20 * math.sin(u - .3), .5, 1.6))) for u in np.linspace(0, TAU, 17)], .020, "acc", 1.0, .012, n=30)
     c = f(.13, vy(f, .13, 1.40)); c = c + A(0, .02, -.02)
-    for s in (-1, 1): e = ball(c + A(s * .27, .17, -.02), (.27, .175, .085), rot(0, s * 12, s * 26), lambda X, u, v, s=s: np.stack([X[..., 0], X[..., 1] * lerp(.45, 1.1, step(-1, .5, s * X[..., 0])), X[..., 2]], -1)); net(p, e, "hat", ((10, 7), (7, 4), (5, 3)), lambda P, u, v, q, s=s: (.86 if s > 0 else 1.04)); strip(p, e, [(0, .32), (.0, .5), (0, .68)], .02, "hat", .72, .008, n=3) if 0 else None
+    for s in (-1, 1): e = ball(c + A(s * .27, .17, -.02), (.27, .175, .085), rot(0, s * 12, s * 26), lambda X, u, v, s=s: np.stack([X[..., 0], X[..., 1] * lerp(.45, 1.1, step(-1, .5, s * X[..., 0])), X[..., 2]], -1)); net(p, e, "hat", ((10, 7), (7, 4), (5, 3)), lambda P, u, v, q, s=s: (.86 if s > 0 else 1.04))
     net(p, ball(c + A(0, .03, .05), (.125, .135, .10)), "hat", ((9, 5), (6, 3), None), lambda *a: .82); p.meta = dict(edge=-46); p.save()
 
 
