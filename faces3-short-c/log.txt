@@ -1,0 +1,43 @@
+style:crop hair fine: 64708
+  level 1 1800
+  level 2 580
+  level 3 230
+saved style:crop level 1 1900 triangles 1022 points
+saved style:crop level 2 580 triangles 292 points
+saved style:crop level 3 230 triangles 117 points
+crop 13 s
+style:side hair fine: 63996
+  level 1 1650
+  level 2 560
+  level 3 210
+saved style:side level 1 1782 triangles 981 points
+saved style:side level 2 560 triangles 282 points
+saved style:side level 3 210 triangles 107 points
+side 24 s
+style:slick hair fine: 61948
+  level 1 1650
+  level 2 560
+  level 3 210
+saved style:slick level 1 1760 triangles 959 points
+saved style:slick level 2 560 triangles 282 points
+saved style:slick level 3 210 triangles 107 points
+slick 35 s
+style:curtain hair fine: 69292
+  level 1 1700
+  level 2 560
+  level 3 210
+saved style:curtain level 1 1832 triangles 1006 points
+saved style:curtain level 2 560 triangles 282 points
+saved style:curtain level 3 210 triangles 107 points
+curtain 46 s
+style:bangs hair fine: 67272
+  level 1 1650
+  level 2 560
+  level 3 210
+saved style:bangs level 1 1780 triangles 983 points
+saved style:bangs level 2 560 triangles 282 points
+saved style:bangs level 3 210 triangles 107 points
+bangs 59 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
