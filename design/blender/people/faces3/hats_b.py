@@ -195,7 +195,7 @@ def hijab():
     v = Vox((-1.45, -2.25, -1.55), (1.45, 1.4, 1.2), .036).clay(C); v.cut(hole, .035); v.smooth(1)
     p.form(v, "hat", (1120, 420, 160), relax=2, dirt=.55, tone=lambda P: lerp(.80, 1.05, step(-1.9, .9, P[:, 1])), keep=lambda P: np.exp(-(face(P[:, 0], P[:, 1]) / .07) ** 2) * (P[:, 2] > 0) * .5)
     E = [(x * 1.05, y) for x, y in both([(0, .60), (.36, .52), (.76, .26), (.885, -.14), (.83, -.52), (.62, -.86), (.30, -1.06), (0, -1.125)])]; q = C.on(np.array([x for x, _ in E]), np.array([y for _, y in E]), -.034); cord(p, [*q, q[0]], .056, "hat", ((4, 30), (3, 16), None), tone=.62)  # the under-scarf: a darker rim
-    line = lambda L: C.on(np.array([a for a, _ in L], float), np.array([b for _, b in L], float)); p.ribbons(C, [line([(.10, 1.16), (-.42, 1.0), (-.84, .52), (-.98, -.1)]), line([(.22, 1.14), (.66, .92), (.94, .42)]), line([(-.80, -.62), (-.60, -1.04), (-.1, -1.26), (.44, -1.18), (.76, -.90)])], .022, "hat", off=.010, seg=9, tone=.84, wide_at=(.1, 1, .9, .1)); p.meta = dict(edge=300, ears=1); p.save()
+    line = lambda L: C.on(np.array([a for a, _ in L], float), np.array([b for _, b in L], float)); p.ribbons(C, [line([(.10, 1.16), (-.42, 1.0), (-.84, .52), (-.98, -.1)]), line([(.22, 1.14), (.66, .92), (.94, .42)]), line([(-.80, -.62), (-.60, -1.04), (-.1, -1.26), (.44, -1.18), (.76, -.90)])], .026, "hat", off=.012, seg=9, tone=.70, wide_at=(.1, 1, .9, .1)); p.meta = dict(edge=300, ears=1); p.save()
 
 
 def vy(f, u, y):
@@ -269,7 +269,7 @@ def flatcap():
 def cowboy():
     """A cowboy hat: high crown with a crease, the brim turned up at both sides, a star on the ribbon."""
     p = Part("hat:cowboy"); felt(p, [(0, 1.57), (.28, 1.615), (.60, 1.60), (.78, 1.46), (.91, 1.08), (1.0, .60)], pinched(.17, .13, .12, .20, 1.0, 1.52)); g = ribbon(p, .64, .84)
-    def curl(P, u, v, r): s = np.clip((r - 1) / .74, 0, 1.1); a = np.abs(np.sin(u)); return np.stack([P[..., 0] * (1 - .02 * s), P[..., 1] + .40 * s ** 1.8 * a ** 2.4 + .13 * s ** 1.6 * np.cos(u) ** 4 - .05 * s * np.cos(u) ** 2, P[..., 2] * (1 - .11 * s)], -1)
+    def curl(P, u, v, r): s = np.clip((r - 1) / .74, 0, 1.1); a = np.abs(np.sin(u)); return np.stack([P[..., 0] * (1 - .02 * s), P[..., 1] + .36 * s ** 1.8 * a ** 2.4 + .13 * s ** 1.6 * np.cos(u) ** 4 - .05 * s * np.cos(u) ** 2, P[..., 2] * (1 - .11 * s)], -1)
     b = Lathe([(.96, .635), (1.25, .575), (1.55, .555), (1.74, .55), (1.785, .53), (1.75, .50), (1.5, .505), (1.2, .53), (.94, .575)], T=2, warp=curl); net(p, b, "hat", ((40, 9), (22, 6), (15, 5)), lambda P, u, v, q: np.where(v > .53, .66, lerp(.84, 1.08, step(.05, .45, v)))); mark(p, g, 0, .5, star(.115), "gold", 1.05, .02, (NEAR, MID)); p.meta = dict(edge=-56); p.save()
 
 
@@ -288,7 +288,7 @@ def along(f, x, y0=.68):
 
 def hardhat():
     """A builder's helmet: smooth, three ribs from front to back, a short peak, a rim."""
-    p = Part("hat:hardhat"); f = Lathe(dome(.60, 1.47, 1.065, .82, [(1.04, .55)]), T=3); net(p, f, "hat", ((30, 9), (16, 6), (10, 4)), grad(.6, 1.3, .76, .97))
+    p = Part("hat:hardhat"); f = Lathe(dome(.60, 1.47, 1.065, .82, [(1.04, .55)]), T=3); net(p, f, "hat", ((30, 9), (16, 6), (10, 4)), grad(.6, 1.3, .72, .93))
     for x in (-.42, .42):
         L = along(f, x); strip(p, f, L, .045, "hat", 1.22, .022, n=22); strip(p, f, [(u + math.copysign(.075, x) * (1 if i < 9 else -1), v) for i, (u, v) in enumerate(L)][:9], .012, "hat", .72, .010, n=10)
     for d in (0, math.pi): strip(p, f, [(d, f.v(.68)), (d, f.v(1.1)), (d, .012)], .062, "hat", 1.22, .024, (NEAR, MID), 9)
@@ -314,16 +314,18 @@ def toque():
     net(p, Lathe([(.94, 1.11), (1.0, 1.10), (1.04, .84), (1.05, .60), (1.01, .53), (.93, .56)], T=2), "hat", ((28, 5), (16, 3), (10, 3)), grad(.5, .7, .88, 1.03)); p.meta = dict(edge=-52); p.save()
 
 
-def wound(p, prof, w, rise, low, size, T=3, amp=.10, y0=.45):
-    """Wound cloth: soft rolls of the height w. rise(u): how much higher they lie in this direction; low: whether the lower edge rises too. The rows of the net follow the rolls."""
+def wound(p, prof, w, rise, low, size, T=3, amp=.045, y0=.45):
+    """Wound cloth: soft rolls of the height w. rise(u): how much higher they lie in this direction; low: whether the lower edge rises too. The rows of the net follow the rolls; between them lies a painted line."""
     top = prof[0][1]; roll = lambda y: np.sqrt(np.abs(np.sin(math.pi * (y - y0) / w)) + .01)
     def warp(P, u, v, r): y = P[..., 1]; k = 1 + amp * (roll(y) - .75) * step(.1, .5, r); return np.stack([P[..., 0] * k, y + rise(u) * lerp(low, 1, step(y0, y0 + .22, y)) * step(top - .05, top - .45, y), P[..., 2] * k], -1)
-    f = Lathe(prof, T=T, warp=warp); net(p, f, "hat", size, lambda P, u, v, q: lerp(.82, 1.05, step(.5, 1.2, P[..., 1])) * (lerp(.62, 1.05, roll(np.interp(v, f.t, f.L[:, 1]))) if q == NEAR else .92)); return f
+    f = Lathe(prof, T=T, warp=warp); net(p, f, "hat", size, lambda P, u, v, q: lerp(.82, 1.05, step(.5, 1.2, P[..., 1])) * (lerp(.72, 1.05, roll(np.interp(v, f.t, f.L[:, 1]))) if q == NEAR else .94), at=[f.v(y0 + k * w / 2) for k in range(1, int((top - .12 - y0) / w * 2) + 1)])
+    for k in range(1, int((top - .12 - y0) / w) + 1): round_(p, f, f.v(y0 + k * w), .019, "hat", .60, .010, (NEAR, MID) if k == 2 else (NEAR,), 28)
+    return f
 
 
 def headwrap():
     """A wound cloth with slanting folds and thin coloured lines, tied above the forehead."""
-    p = Part("hat:headwrap"); w = .27; f = wound(p, [(0, 1.62), (.35, 1.61), (.76, 1.50), (1.06, 1.24), (1.13, .94), (1.10, .68), (1.03, .47), (.94, .48)], w, lambda u: .15 * np.sin(u - .3), 0, ((32, 14), (18, 7), (11, 5)))
+    p = Part("hat:headwrap"); w = .27; f = wound(p, [(0, 1.62), (.35, 1.61), (.76, 1.50), (1.06, 1.24), (1.13, .94), (1.10, .68), (1.03, .47), (.94, .48)], w, lambda u: .19 * np.sin(u - .3), 0, ((30, 7), (18, 7), (11, 5)))
     for k, a, b in ((.5, -1.3, .2), (1.5, -1.0, .6), (2.5, -1.2, .3), (.5, 1.0, 2.6), (1.5, 1.3, 3.0), (2.5, 1.1, 2.7), (1.5, 3.5, 4.8), (.5, 3.2, 4.4), (2.5, 3.4, 4.6)): strip(p, f, [(a, f.v(.45 + k * w)), ((a + b) / 2, f.v(.45 + k * w)), (b, f.v(.45 + k * w))], .022, "acc", 1.0, .010, (NEAR, MID) if a < 1 and k > 1 else (NEAR,), n=8, wide_at=(.3, 1, 1, .3))
     c = f(.13, vy(f, .13, 1.40)); c = c + A(0, .02, -.02)
     for s in (-1, 1): e = ball(c + A(s * .27, .13, -.03), (.31, .21, .13), rot(0, s * 14, s * 28), lambda X, u, v, s=s: np.stack([X[..., 0], X[..., 1] * lerp(.45, 1.1, step(-1, .5, s * X[..., 0])), X[..., 2]], -1)); net(p, e, "hat", ((10, 7), (7, 4), (5, 3)), lambda P, u, v, q, s=s: (.86 if s > 0 else 1.04))
@@ -332,7 +334,7 @@ def headwrap():
 
 def turban():
     """A wound cloth: the folds rise from both sides to the middle of the forehead."""
-    p = Part("hat:turban"); f = wound(p, [(0, 1.52), (.32, 1.51), (.78, 1.38), (1.08, 1.10), (1.16, .82), (1.13, .60), (1.04, .42), (.94, .44)], .205, lambda u: .19 * np.clip(np.cos(u), 0, 1) ** 2.5 - .05 * np.clip(-np.cos(u), 0, 1), .85, ((36, 15), (18, 7), (11, 5)), y0=.42)
+    p = Part("hat:turban"); f = wound(p, [(0, 1.52), (.32, 1.51), (.78, 1.38), (1.08, 1.10), (1.16, .82), (1.13, .60), (1.04, .42), (.94, .44)], .205, lambda u: .19 * np.clip(np.cos(u), 0, 1) ** 2.5 - .05 * np.clip(-np.cos(u), 0, 1), .85, ((32, 7), (18, 7), (11, 5)), y0=.42)
     mark(p, f, 0, vy(f, 0, .93), [(0, -.19), (.09, -.08), (.13, .04), (.09, .17), (0, .21), (-.09, .17), (-.13, .04), (-.09, -.08)], "hat", 1.16, .016, (NEAR, MID)); p.meta = dict(edge=-46); p.save()
 
 

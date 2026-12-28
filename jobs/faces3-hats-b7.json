@@ -1,0 +1,11 @@
+{
+ "id": "1798428460",
+ "script": "design/blender/people/faces3/hats_b.py",
+ "args": [
+  "headwrap",
+  "turban",
+  "cowboy",
+  "hardhat",
+  "hijab"
+ ]
+}
