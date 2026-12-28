@@ -168,7 +168,7 @@ def twists():
     for tier, (y, off, d) in enumerate(((.36, .05, 18), (.62, .07, 21), (.84, .08, 27), (1.00, .08, 40), (1.09, .08, 72))):
         for j, a in enumerate(np.arange(-180 + tier * 10, 180 + tier * 10 - 1, d)):
             e = abs((a + 180) % 360 - 180); low = float(np.interp(e, a_, h_)); y_ = max(y, low + .16) if e < 100 else y - (.22 if tier == 0 else .06 if tier == 1 else 0); q = onskull(a, y_, off - .03) if y_ < .60 else skull_at(a, y_, off - .03); n = unit(q - A(0, .15, -.05)); l = .29 + .08 * rn.random(); g = a + rn.uniform(-14, 14); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g)))); h = step(.8, 1.1, y)
-            rope(p, [q, q + n * (.09 + .09 * h) + t * .02 * h, q + n * (.10 + .10 * h) + t * lerp(.04, .16, h) + A(0, -l * lerp(.55, .28, h), 0), q + n * .02 + t * lerp(.05, .26, h) + A(0, -l * lerp(1, .74, h), 0)], .15, False, step_=.80, far=2.0 if (j + tier) % 4 == 0 and tier < 4 else 0, end=.62, mid=(3, 2), shade=rn.uniform(.92, 1.06))
+            rope(p, [q, q + n * (.09 + .04 * h) + t * .03 * h, q + n * (.10 + .02 * h) + t * lerp(.04, .16, h) + A(0, -l * lerp(.55, .28, h), 0), q + n * .02 + t * lerp(.05, .26, h) + A(0, -l * lerp(1, .74, h), 0)], .15, False, step_=.80, far=2.0 if (j + tier) % 4 == 0 and tier < 4 else 0, end=.62, mid=(3, 2), shade=rn.uniform(.92, 1.06))
     p.save()
 
 

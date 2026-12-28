@@ -84,7 +84,7 @@ def circle():
 
 def chinstrap():
     """A narrow band from one ear along the jaw to the other."""
-    p = Part("beard:chinstrap"); C = Clay(); Q = [(77, .16), (80, -.08), (84, -.34), (85, -.56), (80, -.78), (64, -.95), (42, -1.055), (20, -1.09), (0, -1.10)]; at = lambda d, y: on(d, max(y, -1.0), .012) + A(0, min(y + 1.0, 0), 0); P = [at(-d, y) for d, y in Q] + [at(d, y) for d, y in Q[-2::-1]]; P = curve(P, 49); N = SK.normal(P); N[:, 1] = np.clip(N[:, 1], -.75, 1); C.add(tube(P, [.035, .075, .085, .09, .095, .10, .105, .105, .105, .10, .105, .105, .105, .10, .095, .09, .085, .075, .035], flat=.46, nrm=N), 0)
+    p = Part("beard:chinstrap"); C = Clay(); Q = [(77, .16), (80, -.08), (84, -.34), (85, -.58), (81, -.83), (66, -1.00), (42, -1.065), (20, -1.08), (0, -1.08)]; at = lambda d, y: on(d, max(y, -1.0), .012) + A(0, min(y + 1.0, 0), 0); P = [at(-d, y) for d, y in Q] + [at(d, y) for d, y in Q[-2::-1]]; P = curve(P, 49); N = SK.normal(P); N[:, 1] = np.clip(N[:, 1], -.75, 1); C.add(tube(P, [.035, .075, .085, .09, .095, .10, .105, .105, .105, .10, .105, .105, .105, .10, .095, .09, .085, .075, .035], flat=.46, nrm=N), 0)
     C.add(ell(SK.pull(A(0, -.905, 1.1), .0, 20), (.05, .045, .03)), .01); p.form(Vox((-1.2, -1.35, -.5), (1.2, .4, 1.15), .02).clay(C).smooth(1), "hair", (620, 220, 90), relax=1, dirt=0, tone=lambda P: lerp(.80, 1.03, step(-1.15, -.8, P[:, 1]))); p.save()
 
 
