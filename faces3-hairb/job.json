@@ -1,0 +1,12 @@
+{
+ "name": "faces3-hairb",
+ "id": "1798423164",
+ "exit": 0,
+ "seconds": 23,
+ "files": [
+  "design/blender/people/faces3/out/style-fade.npz",
+  "design/blender/people/faces3/out/style-ring.npz",
+  "design/blender/people/faces3/out/hairAcc-clips.npz",
+  "design/blender/people/faces3/out/style-pigtails.npz"
+ ]
+}
