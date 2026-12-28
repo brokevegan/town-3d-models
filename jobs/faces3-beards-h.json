@@ -1,0 +1,13 @@
+{
+ "id": "1798434451",
+ "script": "design/blender/people/faces3/beards_b.py",
+ "args": [
+  "full",
+  "short",
+  "long",
+  "wild",
+  "braided",
+  "chops",
+  "chinstrap"
+ ]
+}

@@ -3,7 +3,7 @@
 # Measures from beardShape() and beard2() of the drawings: lo = how far below the chin, v = how far it stands out at the cheeks.
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hair_short import *
-CHEEK = [(0, -.51), (30, -.54), (50, -.545), (60, -.47), (67, -.30), (72, -.08), (76, .10), (79, .20), (83, .20), (85, .02), (87, -.36), (92, -.52), (97, -.78), (102, -2.5), (180, -2.5)]  # upper edge: from under the nose over the cheek up in front of the ear, below the ear back to the jaw
+CHEEK = [(0, -.51), (30, -.54), (50, -.545), (60, -.47), (67, -.30), (72, -.08), (76, .10), (79, .20), (83, .20), (85, .02), (87, -.34), (94, -.47), (101, -.64), (106, -.86), (110, -2.5), (180, -2.5)]  # upper edge: from under the nose over the cheek up in front of the ear, below the ear back to the jaw
 
 
 def both(line): return [(-d, h) for d, h in line[:0:-1]] + list(line)   # the same line on the left and on the right
@@ -19,12 +19,12 @@ def loft(rows, k=.03):
 
 def mass(lo, v, line=CHEEK, slim=1.0, front=.5, wave=(0, 5)):
     """The even body of a beard. At its upper edge it lies on the skin like paint, below it stands out a little. wave: (height, number) of the wide shallow waves of its lower edge."""
-    E = Coat(both(line), None, round_=1.4); E.h = np.where(np.abs(E.g) > 102, -2.5, E.h); S = skull(0); a, n = wave
+    E = Coat(both(line), None, round_=1.4); E.h = np.where(np.abs(E.g) > 109, -2.5, E.h); S = skull(0); a, n = wave
     W = lambda x, y, z: y + a * (.5 + .5 * np.cos(n * angle(x, z) + .5)) * step(-.70, -1.08, y)
     def g(x, y, z):
-        y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .022 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(100, 80, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), lerp(-1.02, -.82, step(52, 96, d)) - y, .05)
+        y = W(x, y, z); e = -E.over(x, y, z); d = np.abs(np.degrees(angle(x, z))); t = .022 + v * lerp(front, 1, step(18, 60, d)) * step(.0, .34, e) * step(.05, -.62, y) * step(108, 88, d) + .012 * np.sin(2 * angle(x, z)) ** 2 * step(0, .2, e); return smax(smax(S(x, y, z) - t, -e * .85, .02), lerp(-1.02, -.93, step(60, 104, d)) - y, .05)
     C = Clay(); C.add(Prim(g, (-1.3, -1.2, -.7), (1.3, .5, 1.2)), 0); b = 1.08
-    m = .11 * step(.1, .5, lo); P = loft([(-.66, .68 + v, -.02, .84), (-.78, .64 + v, .02, .86), (-.90, .58 + v, .06, .87), (-1.02, .52 + v * .8, .12, .885 + v * .3), (-b - .30 * lo, (.46 + m) * slim, .16, .875 + v * .3), (-b - .62 * lo, (.36 + m) * slim, .24, .83 + v * .3), (-b - .90 * lo, (.22 + m * .6) * slim, .34, .74), (-b - lo, .10, .44, .60)], .06)
+    m = .11 * step(.1, .5, lo); P = loft([(-.66, .68 + v, -.02, .84), (-.78, .64 + v, .02, .86), (-.90, .58 + v, -.02, .87), (-1.02, .52 + v * .8, .04, .885 + v * .3), (-b - .30 * lo, (.46 + m) * slim, .10, .875 + v * .3), (-b - .62 * lo, (.36 + m) * slim, .20, .83 + v * .3), (-b - .90 * lo, (.22 + m * .6) * slim, .34, .74), (-b - lo, .10, .44, .60)], .06)
     C.add(Prim(lambda x, y, z: P.f(x, W(x, y, z), z), tuple(A(*P.lo) - (0, a, 0)), P.hi), .10); return C
 
 
@@ -84,13 +84,13 @@ def circle():
 
 def chinstrap():
     """A narrow band from one ear along the jaw to the other."""
-    p = Part("beard:chinstrap"); C = Clay(); Q = [(77, .16), (80, -.08), (84, -.34), (83, -.56), (76, -.76), (60, -.90), (38, -.995), (18, -1.04), (0, -1.055)]; P = [on(-d, y, .012) for d, y in Q] + [on(d, y, .012) for d, y in Q[-2::-1]]; P = curve(P, 49); N = SK.normal(P); N[:, 1] = np.clip(N[:, 1], -.75, 1); C.add(tube(P, [.035, .075, .085, .09, .095, .10, .105, .105, .105, .10, .105, .105, .105, .10, .095, .09, .085, .075, .035], flat=.46, nrm=N), 0)
+    p = Part("beard:chinstrap"); C = Clay(); Q = [(77, .16), (80, -.08), (84, -.34), (85, -.56), (80, -.78), (64, -.95), (42, -1.055), (20, -1.09), (0, -1.10)]; at = lambda d, y: on(d, max(y, -1.0), .012) + A(0, min(y + 1.0, 0), 0); P = [at(-d, y) for d, y in Q] + [at(d, y) for d, y in Q[-2::-1]]; P = curve(P, 49); N = SK.normal(P); N[:, 1] = np.clip(N[:, 1], -.75, 1); C.add(tube(P, [.035, .075, .085, .09, .095, .10, .105, .105, .105, .10, .105, .105, .105, .10, .095, .09, .085, .075, .035], flat=.46, nrm=N), 0)
     C.add(ell(SK.pull(A(0, -.905, 1.1), .0, 20), (.05, .045, .03)), .01); p.form(Vox((-1.2, -1.35, -.5), (1.2, .4, 1.15), .02).clay(C).smooth(1), "hair", (620, 220, 90), relax=1, dirt=0, tone=lambda P: lerp(.80, 1.03, step(-1.15, -.8, P[:, 1]))); p.save()
 
 
 def chops():
     """Mutton chops: broad on the cheeks, the chin is free."""
-    p = Part("beard:chops"); C = Clay(); Q = np.array([(82, .14), (75, .14), (70, -.14), (64, -.32), (46, -.44), (35, -.54), (31, -.68), (35, -.81), (50, -.87), (72, -.86), (90, -.75), (102, -.54), (98, -.38), (84, -.10)], float); X = np.stack([np.radians(Q[:, 0]) * .82, Q[:, 1]], 1); S = skull(0); L = []
+    p = Part("beard:chops"); C = Clay(); Q = np.array([(82, .14), (75, .14), (70, -.14), (64, -.32), (44, -.44), (32, -.54), (28, -.68), (32, -.81), (48, -.87), (72, -.86), (90, -.75), (102, -.54), (98, -.38), (84, -.10)], float); X = np.stack([np.radians(Q[:, 0]) * .82, Q[:, 1]], 1); S = skull(0); L = []
     def poly(u, y):
         d = np.full(np.broadcast(u, y).shape, 9.0); w = np.zeros(d.shape, bool)
         for a, b in zip(X, np.roll(X, -1, 0)): v = b - a; t = np.clip(((u - a[0]) * v[0] + (y - a[1]) * v[1]) / (v @ v), 0, 1); d = np.minimum(d, np.hypot(u - a[0] - t * v[0], y - a[1] - t * v[1])); w ^= ((a[1] > y) != (b[1] > y)) & (u < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1] + 1e-9) + a[0])
