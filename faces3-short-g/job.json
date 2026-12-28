@@ -1,0 +1,10 @@
+{
+ "name": "faces3-short-g",
+ "id": "1798428695",
+ "exit": 0,
+ "seconds": 47,
+ "files": [
+  "design/blender/people/faces3/out/style-mullet.npz",
+  "design/blender/people/faces3/out/style-quiff.npz"
+ ]
+}

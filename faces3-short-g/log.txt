@@ -1,0 +1,19 @@
+style:quiff hair fine: 67676
+  level 1 1900
+  level 2 600
+  level 3 220
+saved style:quiff level 1 2038 triangles 1122 points
+saved style:quiff level 2 600 triangles 312 points
+saved style:quiff level 3 220 triangles 122 points
+quiff 10 s
+style:mullet hair fine: 74408
+  level 1 2500
+  level 2 780
+  level 3 280
+saved style:mullet level 1 2740 triangles 1540 points
+saved style:mullet level 2 780 triangles 392 points
+saved style:mullet level 3 280 triangles 142 points
+mullet 38 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
