@@ -1,0 +1,62 @@
+style:curly hair fine: 85960
+  level 1 2200
+style:curly hair fine: 45200
+  level 2 720
+style:curly hair fine: 27784
+  level 3 270
+saved style:curly level 1 2480 triangles 1422 points
+saved style:curly level 2 804 triangles 474 points
+saved style:curly level 3 270 triangles 137 points
+curls drawn 20
+curly 5 s
+coils 187 53
+style:coily hair fine: 115232
+  level 1 1950
+style:coily hair fine: 41128
+  level 2 700
+style:coily hair fine: 23032
+  level 3 260
+saved style:coily level 1 2508 triangles 1721 points
+saved style:coily level 2 828 triangles 544 points
+saved style:coily level 3 260 triangles 132 points
+coily 12 s
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hair_curls.py", line 147, in <module>
+    for a in sys.argv[sys.argv.index("--") + 1:]: globals()[a](); print(a, round(__import__("time").time() - t), "s", flush=True)
+                                                  ~~~~~~~~~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hair_curls.py", line 115, in afro
+    v, T, M = build([(.26, 30), (.21, 80), (.155, 90)], (.20, .10, .035), .47, .05, .030); F = Field(v); p.form(v, "hair", (2150, 0, 0), relax=1, dirt=.12, tone=painted(V, M, .10, .76, 1.06, .84, .80, .16), keep=rim(X, .14, .4)); drawn(p, F, [t for t in T if t[2] > .2], .024, (.44, .58), every=3, seg=6)
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hair_curls.py", line 114, in build
+    C = Clay(); C.add(V.p[0][0], 0); T = spots(V, X, sizes, 9, .62, inside=.10, ok=ok, n=9000); M = lumps(C, T, sink, k, 1.10) + lumps(C, edge(V, X, *rim_), .35, k * .6, 1.08, 6); return grid(C, h, *B), T, M
+                                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hair_curls.py", line 32, in spots
+    i = np.arange(n); r = np.random.default_rng(seed); u = 1 - 2 * (i + .5) / n; a = i * 2.39996; s = np.sqrt(1 - u * u); q = V.pull(MID + np.stack([s * np.sin(a), u, s * np.cos(a)], 1) * 1.9, 0, 40); o = coat.over(q[:, 0], q[:, 1], q[:, 2]); g = (np.abs(V(*q.T)) < .02) & (o > inside)
+                                                                                                                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/clay.py", line 106, in pull
+    for _ in range(n): p = p - s.normal(p) * np.clip(s(*np.moveaxis(p, -1, 0)) - off, -.3, .3)[..., None]
+                               ~~~~~~~~^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/clay.py", line 102, in normal
+    p = np.asarray(p, float); g = np.stack([s(*np.moveaxis(p + d, -1, 0)) - s(*np.moveaxis(p - d, -1, 0)) for d in np.eye(3) * e], -1); return g / (np.linalg.norm(g, axis=-1, keepdims=True) + 1e-9)
+                                            ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/clay.py", line 91, in __call__
+    for q, k, m in s.p: e = q(x, y, z); d = e if d is None else smax(d, -e, k) if m else smin(d, e, k)
+                            ~^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/clay.py", line 31, in __call__
+    def __call__(s, x, y, z): return s.f(x, y, z)
+                                     ~~~^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hair_curls.py", line 111, in body
+    def body(x, y, z): return smax(cloud(x, y, z), -X.over(x, y, z) * .75, .16 + .10 * step(.1, -.3, y))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/clay.py", line 16, in smax
+    def smax(a, b, k): return -smin(-a, -b, k)
+                               ~~~~^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/clay.py", line 11, in smin
+    if k <= 0: return np.minimum(a, b)
+       ^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+Error: script failed, file: 'design/blender/people/faces3/hair_curls.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
