@@ -33,6 +33,10 @@ class Hair(Part):
                 for a, p in enumerate(P):
                     r = [i for _, i, _ in kd.find_range(p, .06 * q) if N[i] @ N[idx[a]] > .2]; n_[a] = N[r].mean(0) if r else n_[a]
                 n_ /= np.linalg.norm(n_, axis=1, keepdims=True) + 1e-9
+            if q > 1: # few triangles cut the corners of a round head: the coarse nets are pushed out, so the skin never shows through
+                out = P + n_ * (.012 if q == 2 else .035); mid = out[I].mean(1); low = np.maximum(0, (.012 if q == 2 else .022) - skull(0)(*mid.T)); low[skull(0)(*mid.T) < -.05] = 0; up = np.zeros(len(P))
+                for c in range(3): np.maximum.at(up, I[:, c], low)
+                P = out + n_ * np.minimum(up, .05)[:, None]
             sh = np.clip(1 - dirt * np.clip(cr[idx], 0, 1) + .08 * np.clip(-cr[idx], 0, 1), .3, 1.1)
             if tone is not None: sh = sh * tone(P)
             s.lv[q].append(dict(P=P, N=n_, I=I, U=np.stack([np.arctan2(P[:, 0], P[:, 2]) * .9, P[:, 1]], 1), S=slot(P) if callable(slot) else np.full(len(P), SLOTS.index(slot)), A=sh, G=np.zeros(len(P)))); print("  level", q, len(I))
@@ -343,7 +347,7 @@ def bunlow():
 
 def manbun():
     top = [(0, .74), (20, .73), (36, .66), (48, .52), (62, .46), (90, .40), (120, .30), (150, .22), (180, .18)]; a, h = np.radians([q[0] for q in top]), [q[1] for q in top]
-    p, _ = pulled("manbun", LINE, (0, 1.0, -.66), off=.052, n=9, groove=.004, seed=19, slot="thin", tris=(600, 190, 66), hide=lambda P: P[:, 1] > np.interp(np.abs(angle(P[:, 0], P[:, 2])), a, h) + .09, drawn=False)
+    p, _ = pulled("manbun", [(0, .82), (20, .81), (36, .74), (46, .60)] + LINE[3:], (0, 1.0, -.66), off=.052, n=9, groove=.004, seed=19, slot="thin", tris=(600, 190, 66), hide=lambda P: P[:, 1] > np.interp(np.abs(angle(P[:, 0], P[:, 2])), a, h) + .09, drawn=False)
     pulled("manbun", top, (0, 1.0, -.66), off=.098, seed=20, p=p, tris=(760, 260, 96)); knot(p, (0, 1.16, -.74), .27, sq=.94, seed=22, tilt=(-36, 0, 0), tris=(320, 120, 48)); band(p, (0, 1.00, -.655), .15, .15, .045, rot(-36, 0, 0)); p.save()
 
 
