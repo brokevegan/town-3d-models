@@ -35,13 +35,18 @@ def tubes(p, q, pts, w, m, n, plaited=True, prof=(.75, 1, 1, .95, .75), shade=1.
             a = TAU * (j + .5) / m; d = O[i] * math.cos(a) + B[i] * math.sin(a); up = lerp(.80, 1.06, .5 + .5 * float(d @ unit((-.5, .35, .75))))
             if q > 1: k, t, s = 1.0, up * (1 if (i + j) % 2 else .80), slot
             elif plaited: k, t, s = (1.16, up * 1.16, slot) if (i + j) % 2 else (.84, up * .60, slot)
-            else: k, t, s = ((1.10, up * .84, LIGHT_ if slot == HAIR_ else slot), (1.0, up, slot), (.94, up * .72, slot), (1.0, up * .94, slot))[(i + j) % 4]
+            else: k, t, s = ((1.10, up * 1.22, slot), (1.0, up, slot), (.94, up * .72, slot), (1.0, up * .94, slot))[(i + j) % 4]
             P.append(C[i] + d * r[i] * k); N.append(d); S.append(s); A_.append(t * shade)
     I = []
     for i in range(n):
         for j in range(m):
             a, b, c, d = i * m + j, i * m + (j + 1) % m, (i + 1) * m + j, (i + 1) * m + (j + 1) % m; I += [[a, b, c], [b, d, c]]
     e = len(P); P.append(C[-1] + T[-1] * r[-1] * .8); N.append(T[-1]); S.append(slot); A_.append(.6 * shade); I += [[n * m + j, n * m + (j + 1) % m, e] for j in range(m)]; put(p, q, P, N, I, np.array(S), A_); return C, T
+
+
+def skull_at(deg, y, off):
+    """As onskull, also right on the crown: measured from the middle of the head."""
+    d = math.radians(deg); e = math.asin(min(1, (y - .14) / .985)); C = Clay(); C.add(skull(off)); return C.pull(A(0, .14, -.02) + 1.2 * A(math.cos(e) * math.sin(d), math.sin(e), math.cos(e) * math.cos(d)), 0, 20)
 
 
 def bead(p, c, t, r, h, levels=((1, 5),)):
@@ -126,11 +131,11 @@ def fall(a, X, Z, ye, y0, off=.06, s=1):
 
 def boxbraids():
     """Single braids from partings all round the head, down to the chest and the back, a bead at every end."""
-    p, C = pulled("boxbraids", LINE, (0, 1.13, -.06), off=.085, seed=41, n=20, groove=.030, tris=(760, 280, 100))
+    p, C = pulled("boxbraids", LINE, (0, 1.13, -.06), off=.085, seed=41, n=20, groove=.030, tris=(620, 260, 100))
     for s in (1, -1):
-        for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, step_=1.2, tip="bead", far=(0, 2.0, 0, 1.7)[i])
-        for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, step_=1.25, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94, mid=(3, 4))
-        for a, X, Z, ye in ((98, 1.10, -.08, -1.16), (102, 1.11, -.42, -1.14)): q, m = onskull(a, .26, .06), onskull(a, -.16, .11); rope(p, [q * A(s, 1, 1), m * A(s, 1, 1), (s * 1.09, -.62, lerp(m[2], Z, .6)), (s * X, ye, Z)], .165, step_=1.25, tip="bead", mid=(3, 3))
+        for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, step_=1.45, tip="bead", far=(0, 2.0, 0, 1.7)[i])
+        for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, step_=1.5, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94, mid=(3, 4))
+        for a, X, Z, ye in ((98, 1.10, -.08, -1.16), (102, 1.11, -.42, -1.14)): q, m = onskull(a, .26, .06), onskull(a, -.16, .11); rope(p, [q * A(s, 1, 1), m * A(s, 1, 1), (s * 1.09, -.62, lerp(m[2], Z, .6)), (s * X, ye, Z)], .165, step_=1.5, tip="bead", mid=(3, 3))
     sheet(p, 78, 282, [(.30, .98, .98), (-.40, .98, 1.02), (-1.05, .96, 1.04), (-1.50, .90, 1.10)]); p.meta = dict(ears=1, hang=[-.70, -1.30]); p.save()
 
 
@@ -160,9 +165,9 @@ def twists():
     """Short two-strand twists in tiers: over the forehead they hang, on the crown they stand off a little."""
     line = [(0, .62), (18, .62), (38, .53), (52, .38), (62, .12), (68, -.12), (76, -.14), (83, .06), (92, .12), (104, .08), (112, -.18), (126, -.38), (152, -.46), (180, -.48)]
     p, C = pulled("twists", line, (0, 1.13, -.06), off=.07, seed=47, n=19, tris=(560, 230, 100), drawn=False); rn = np.random.default_rng(5); a_, h_ = [q[0] for q in line], [q[1] for q in line]
-    for tier, (y, off, d) in enumerate(((.36, .05, 18), (.62, .07, 21), (.84, .08, 27), (1.00, .08, 45), (1.09, .08, 120))):
+    for tier, (y, off, d) in enumerate(((.36, .05, 18), (.62, .07, 21), (.84, .08, 27), (1.00, .08, 40), (1.09, .08, 72))):
         for j, a in enumerate(np.arange(-180 + tier * 10, 180 + tier * 10 - 1, d)):
-            e = abs((a + 180) % 360 - 180); low = float(np.interp(e, a_, h_)); y_ = max(y, low + .16) if e < 100 else y - (.22 if tier == 0 else .06 if tier == 1 else 0); q = onskull(a, min(y_, 1.09), off - .03); n = unit(q - A(0, .15, -.05)); l = .29 + .08 * rn.random(); g = a + rn.uniform(-14, 14); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g)))); h = step(.8, 1.1, y)
+            e = abs((a + 180) % 360 - 180); low = float(np.interp(e, a_, h_)); y_ = max(y, low + .16) if e < 100 else y - (.22 if tier == 0 else .06 if tier == 1 else 0); q = onskull(a, y_, off - .03) if y_ < .60 else skull_at(a, y_, off - .03); n = unit(q - A(0, .15, -.05)); l = .29 + .08 * rn.random(); g = a + rn.uniform(-14, 14); t = unit(A(math.sin(math.radians(g)), 0, math.cos(math.radians(g)))); h = step(.8, 1.1, y)
             rope(p, [q, q + n * (.09 + .09 * h) + t * .02 * h, q + n * (.10 + .10 * h) + t * lerp(.04, .16, h) + A(0, -l * lerp(.55, .28, h), 0), q + n * .02 + t * lerp(.05, .26, h) + A(0, -l * lerp(1, .74, h), 0)], .15, False, step_=.80, far=0, end=.62, mid=(3, 2), shade=rn.uniform(.92, 1.06))
     p.save()
 
@@ -182,7 +187,7 @@ def cornrows():
             for i in range(n + 1):
                 k = .55 if i in (0, n) else 1
                 for j in range(m):
-                    e = (j / (m - 1) - .5) * 2; hi = 1 - abs(e) ** 2 * .98 if m == 3 else (.0 if j in (0, 3) else 1); u = (i + j) % 2; top = m == 4 and j in (1, 2); P.append(C_[i] + B[i] * e * w / 2 * k * (1 if not top else (1.25 if u else .95)) + O[i] * (hi * (.060 + (.016 if u else -.010) * top) - .022) * k); N.append(O[i] * (.35 + hi) + B[i] * e); A_.append((1.14 if u else .62) if top else (.60 if m == 4 else (.95 if j == 1 else .68))); S.append(LIGHT_ if top and u and i % 4 == 1 else HAIR_)
+                    e = (j / (m - 1) - .5) * 2; hi = 1 - abs(e) ** 2 * .98 if m == 3 else (.0 if j in (0, 3) else 1); u = (i + j) % 2; top = m == 4 and j in (1, 2); P.append(C_[i] + B[i] * e * w / 2 * k * (1 if not top else (1.25 if u else .95)) + O[i] * (hi * (.060 + (.016 if u else -.010) * top) - .022) * k); N.append(O[i] * (.35 + hi) + B[i] * e); A_.append((1.22 if u else .62) if top else (.60 if m == 4 else (.95 if j == 1 else .68))); S.append(HAIR_)
             for i in range(n):
                 for j in range(m - 1): a, b, c, d = i * m + j, i * m + j + 1, (i + 1) * m + j, (i + 1) * m + j + 1; I += [[a, b, c], [b, d, c]] if (i + j) % 2 else [[a, b, d], [a, d, c]]
             put(p, q, P, N, I, np.array(S), A_)
