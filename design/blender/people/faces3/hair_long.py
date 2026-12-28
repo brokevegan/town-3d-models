@@ -123,9 +123,15 @@ def _strokes(p, items, w, slot, level, wide_at, tone, net):
     for q in levels: p.lv[q].append(dict(P=P, N=N, I=I, U=U, S=np.full(len(P), SLOTS.index(slot)), A=np.full(len(P), float(tone)), G=np.zeros(len(P))))
 
 
+def smoothly(x, u):
+    # soft curve through the points of a lock (Catmull-Rom), so waves have no corners
+    x = np.asarray(x, float); e = np.vstack([2 * x[0] - x[1], x, 2 * x[-1] - x[-2]]); i = np.clip(np.floor(u).astype(int), 0, len(x) - 2); t = (u - i)[:, None]; a, b, c, d = e[i], e[i + 1], e[i + 2], e[i + 3]
+    return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3)
+
+
 def crest(v, c, n, r, fl, k, a, b, m=6, off=.008):
     """A line on the back of a lock (k = -1 .. 1 across it) between the places a and b (0 .. 1) of its length, just above the finished surface."""
-    u = np.linspace(a, b, m) * (len(c) - 1); g = lambda x: np.stack([np.interp(u, np.arange(len(c)), x[:, i]) for i in range(3)], 1); C, N = g(c), g(n); N /= np.linalg.norm(N, axis=1, keepdims=True); R_ = np.interp(u, np.arange(len(c)), r); t = np.gradient(C, axis=0); s = np.cross(t, N); s /= np.linalg.norm(s, axis=1, keepdims=True) + 1e-9
+    u = np.linspace(a, b, m) * (len(c) - 1); g = lambda x: smoothly(x, u); C, N = g(c), g(n); N /= np.linalg.norm(N, axis=1, keepdims=True); R_ = np.interp(u, np.arange(len(c)), r); t = np.gradient(C, axis=0); s = np.cross(t, N); s /= np.linalg.norm(s, axis=1, keepdims=True) + 1e-9
     P = C + s * (R_ * k)[:, None] + N * (R_ * fl * math.sqrt(1 - min(.99, k * k)))[:, None]; h = v.sample(v.d, P); P = P - N * (np.clip(h, -.09, .05))[:, None]; h = v.sample(v.d, P); L = np.convolve(np.pad(np.clip(h, -.05, .05), 2, "edge"), [.1, .2, .4, .2, .1], "valid"); return P + N * (off - L)[:, None], N, float(np.abs(h).max())
 
 
@@ -196,7 +202,7 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
         for k, a, b, to, need in ((-.30, rn.uniform(.10, .26), rn.uniform(.60, .92), G, 1), (.28, rn.uniform(.24, .5), rn.uniform(.8, .95), G, i % 3 < 2), (.02, .16, .85, G2, i % 2 == 0), (-.02, rn.uniform(.04, .14), rn.uniform(.34, .52), G, i % 2), (.86, .06, rn.uniform(.75, .95), D, i % 2 == 0)):
             if not need: continue
             if wave: b = min(b, a + .42)
-            q, m, bad = crest(v, c, n, r, fl, k, a, b, (6 if not wave else 12) if to is not G2 else 4, .008 if to is not G2 else .02)
+            q, m, bad = crest(v, c, n, r, fl, k, a, b, (6 if not wave else 14) if to is not G2 else 4, .008 if to is not G2 else .02)
             if bad < (.022 if to is not D else .05) and free(q): to.append((q, m))
     strokes(p, G, .015); strokes(p, D, .017, "deep", wide_at=(.1, 1, .8, .1)); strokes(p, G2, .032, levels=(2,), wide_at=(.2, 1, .2))
     if not fringe and parting: q = np.array([B.pull(A(part, 1.2, z), 0, 25) for z in np.linspace(.54, -.45, 7)]); n = B.normal(q); q = q - n * v.sample(v.d, q)[:, None]; strokes(p, [(q + n * .012, n)], .016, "deep", levels=(1, 2), wide_at=(.7, 1, .8, .1))
@@ -327,7 +333,7 @@ def bun():
 
 def messybun():
     line = [(0, .66), (18, .66), (36, .56), (50, .36), (60, .08), (66, -.26), (71, -.34), (76, -.12), (84, .08), (104, .08), (114, -.24), (126, -.46), (180, -.56)]
-    p, C = pulled("messybun", line, (.05, 1.10, -.24), off=.092, n=12, groove=.040, seed=11, wisps=((-60, .0, 5, -.36), (60, .0, -4, -.34), (-22, .66, -9, -.20), (-120, -.40, -4, -.24), (-150, -.50, -6, -.20), (155, -.50, 6, -.20))); knot(p, (.05, 1.49, -.30), .45, seed=12, sq=.92, wild=1, tilt=(-14, 0, 5), tris=(520, 190, 72)); band(p, (.05, 1.125, -.22), .25, .25, .05, rot(-14, 0, 5)); p.save()
+    p, C = pulled("messybun", line, (.05, 1.10, -.24), off=.092, n=12, groove=.040, seed=11, wisps=((-60, .0, 5, -.36), (60, .0, -4, -.34), (-120, -.40, -4, -.24), (-150, -.50, -6, -.20), (155, -.50, 6, -.20))); knot(p, (.05, 1.49, -.30), .45, seed=12, sq=.92, wild=1, tilt=(-14, 0, 5), tris=(520, 190, 72)); band(p, (.05, 1.125, -.22), .25, .25, .05, rot(-14, 0, 5)); p.save()
 
 
 def bunlow():
@@ -337,8 +343,8 @@ def bunlow():
 
 def manbun():
     top = [(0, .74), (20, .73), (36, .66), (48, .52), (62, .46), (90, .40), (120, .30), (150, .22), (180, .18)]; a, h = np.radians([q[0] for q in top]), [q[1] for q in top]
-    p, _ = pulled("manbun", LINE, (0, 1.0, -.66), off=.030, n=9, groove=.004, seed=19, slot="thin", tris=(520, 170, 60), hide=lambda P: P[:, 1] > np.interp(np.abs(angle(P[:, 0], P[:, 2])), a, h) + .09, drawn=False)
-    pulled("manbun", top, (0, 1.0, -.66), off=.085, seed=20, p=p, tris=(760, 260, 96)); knot(p, (0, 1.16, -.74), .27, sq=.94, seed=22, tilt=(-36, 0, 0), tris=(320, 120, 48)); band(p, (0, 1.00, -.655), .15, .15, .045, rot(-36, 0, 0)); p.save()
+    p, _ = pulled("manbun", LINE, (0, 1.0, -.66), off=.052, n=9, groove=.004, seed=19, slot="thin", tris=(600, 190, 66), hide=lambda P: P[:, 1] > np.interp(np.abs(angle(P[:, 0], P[:, 2])), a, h) + .09, drawn=False)
+    pulled("manbun", top, (0, 1.0, -.66), off=.098, seed=20, p=p, tris=(760, 260, 96)); knot(p, (0, 1.16, -.74), .27, sq=.94, seed=22, tilt=(-36, 0, 0), tris=(320, 120, 48)); band(p, (0, 1.00, -.655), .15, .15, .045, rot(-36, 0, 0)); p.save()
 
 
 def spacebuns():
