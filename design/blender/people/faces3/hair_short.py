@@ -146,6 +146,12 @@ def sheaf(L, r, tips_, root, w, vol=.10, end=.035, sweep=.42, tip=.028, flat=.42
     for b, z in tips_: a, y = root(b); k = w * r.uniform(.80, 1.22); L.way([(a, y, vol), (lerp(a, b, sweep), lerp(y, z, .42), vol * 1.15), (b, z, end)], [k * .6, k, k * .85, tip], flat, .03, r.uniform(.94, 1.06))
 
 
+def shaved(p, C, tris, h, tone):
+    """The thin coat of a shaved head; further away it is a little thicker, because there the head itself has only a few corners."""
+    for up, n in ((0, (tris[0], 0, 0)), (.028, (0, *tris[1:]))):
+        c = C.vol; C.vol = lambda y: c(y) + up; K = Clay(); K.add(C.prim()); v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), h).clay(K); C.vol = c; v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", n, relax=1, dirt=0, tone=tone, keep=rim(C, .10, .7))
+
+
 def crop():
     """Cropped, with a fringe of small tips and short tufts that stand up on the crown."""
     p = Part("style:crop"); r = np.random.default_rng(8); C = Coat(turned(both([(0, -48), (28, -47), (46, -42), (56, -28), (64, -8), (69, 12), (76, 14), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), TOP(0, .3, 1.0, .05, .10)); L = Locks()
@@ -158,8 +164,7 @@ def crop():
 
 def buzz():
     """A few millimetres of hair: the skin is seen through it."""
-    p = Part("style:buzz"); C = Coat(turned(both([(0, -73), (18, -73), (38, -63), (52, -44), (62, -14), (68, 10), (76, 13), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); K = Clay(); K.add(C.prim())
-    v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .024).clay(K); v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", (900, 320, 120), relax=1, dirt=.0, tone=lambda P: lerp(.90, 1.02, step(-.4, .8, P[:, 1])), keep=rim(C, .10, .7)); p.save()
+    p = Part("style:buzz"); C = Coat(turned(both([(0, -73), (18, -73), (38, -63), (52, -44), (62, -14), (68, 10), (76, 13), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); shaved(p, C, (900, 320, 130), .024, lambda P: lerp(.90, 1.02, step(-.4, .8, P[:, 1]))); p.save()
 
 
 def side():
@@ -218,8 +223,7 @@ def bangs():
 
 def undercut():
     """Shaved sides through which the skin is seen; long hair on top, combed over to the right of the picture."""
-    p = Part("style:undercut"); r = np.random.default_rng(6); C = Coat(turned(both([(0, -70), (18, -70), (38, -60), (52, -42), (62, -14), (68, 13), (76, 15), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); K = Clay(); K.add(C.prim())
-    v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .026).clay(K); v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", (640, 220, 80), relax=1, dirt=0, tone=lambda P: lerp(.90, 1.0, step(-.4, .6, P[:, 1])), keep=rim(C, .10, .7))
+    p = Part("style:undercut"); r = np.random.default_rng(6); C = Coat(turned(both([(0, -70), (18, -70), (38, -60), (52, -42), (62, -14), (68, 13), (76, 15), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); shaved(p, C, (640, 220, 90), .026, lambda P: lerp(.90, 1.0, step(-.4, .6, P[:, 1])))
     M = Coat([(-180, .62), (-140, .68), (-95, .74), (-60, .72), (-44, .66), (-28, .70), (-8, .72), (12, .69), (28, .60), (42, .46), (56, .30), (70, .36), (95, .52), (140, .58), (180, .62)], TOP(0, .5, 1.05, .09, .17), soft=.08, thin=.75, round_=5); L = Locks()
     for (a, y), m, (b, z), k in (((-42, .72), (2, .86, .17), (52, .27), .16), ((-50, .76), (14, 1.0, .20), (62, .34), .17), ((-66, .79), (60, 1.06, .20), (76, .42), .18), ((-92, .80), (110, 1.06, .20), (96, .52), .18), ((-120, .78), (140, 1.02, .18), (122, .56), .18), ((-150, .74), (175, .90, .16), (152, .58), .17)): L.way([(a, y, .07), (lerp(a, m[0], .5) if abs(a) < 80 else a + 8, lerp(y, m[1], .75), .15), m, (lerp(m[0], b, .6), lerp(m[1], z, .5), .14), (b, z, .07)], [k * .6, k, k * 1.05, k, .03], .42, .045, r.uniform(.95, 1.07), 12)
     K = Clay(); K.add(M.prim(), 0); L.onto(K); v = Vox((-1.45, -.1, -1.5), (1.45, 1.6, 1.45), .028).clay(K); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (1250, 420, 160), relax=1, dirt=.3, tone=L.paint(root=.82), keep=rim(M, .12, .6)); p.ribbons(K, L.strokes(range(6), K, a=.1, b=.9, n=8) + L.strokes((1, 2, 3), K, a=.2, b=.85, n=8, side=-.4), .018, "light", off=.008, seg=8, wide_at=(.15, 1, .8, .1)); p.save()
