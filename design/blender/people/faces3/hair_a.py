@@ -26,7 +26,7 @@ def curls():
     L = tufts(58, .36, .46, .30); C = Clay(); C.add(Prim(V, (-1.8, -1.5, -1.6), (1.8, 1.6, 1.2)), 0)
     for c, k in L: C.add(ell(c, (k, k, k)), .03)
     # smaller tufts along the hairline: a scalloped arch over the forehead, and down beside the cheeks
-    edge = [(.92 * math.cos(math.radians(a)), -.05 + .88 * math.sin(math.radians(a)), .20 + .04 * (i % 2)) for i, a in enumerate((6, 28, 50, 72, 95, 117, 139, 160, 178))] + [(s * .99, -.24, .20) for s in (1, -1)] + [(s * 1.10, y, .27) for s in (1, -1) for y in (-.56, -.92)]
+    edge = [(.92 * math.cos(math.radians(a)), -.05 + .88 * math.sin(math.radians(a)), .20 + .04 * (i % 2)) for i, a in enumerate((2, 24, 46, 68, 90, 112, 134, 156, 178))] + [(s * .99, -.24, .20) for s in (1, -1)] + [(s * 1.10, y, .27) for s in (1, -1) for y in (-.56, -.92)]
     for x, y, k in edge: z = float(C.front(np.array([x * 1.10]), np.array([y + .05 * (y > 0)]))[0]); c = A(x, y, min(z, 1.05) - k * .40); C.add(ell(c, (k, k, k)), .03); L.append((c, k))
     calm = lambda P: np.where(((np.abs(P[:, 0]) < .95) & (P[:, 2] > -.02) & (P[:, 2] < .50) & (P[:, 1] < .7)) | ((np.abs(P[:, 0]) < .72) & (P[:, 1] < -.7) & (P[:, 2] > -.9)), 1.0, 0.0)  # the smooth wall behind face and neck
     def paint(L):
