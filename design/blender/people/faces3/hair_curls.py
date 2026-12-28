@@ -65,7 +65,7 @@ def drawn(p, F, L, w=.024, k=(.44, .56), levels=(1,), seg=5, seed=5, off=.012, e
     """Drawn curls (an open C each) on the tufts, looking all ways."""
     r = np.random.default_rng(seed); S = []
     for i, (q, n, R) in enumerate(L):
-        if R < big or i % every: continue
+        if R < big or (i % every and not (n[2] > .45 and q[1] > .55 and len(levels) and levels[0] == 1 and i % 3)): continue
         a = F.pull(q + n * .1, 0, 12); t = r.uniform(20, 90) + (180 if i % 3 == 0 else 0); s = 1 if i % 2 else -1; S.append(cee(a, F.normal(a), R * r.uniform(*k), t, t + s * turn))
     S = [x for x in S if np.abs(F(*F.pull(x, 0, 12).T)).max() < .02]; p.ribbons(F, S, w, "light", off=off, seg=seg, levels=levels, wide_at=(.3, .9, 1, .8, .15)); return len(S)
 
@@ -107,13 +107,13 @@ def afro():
     """A round soft cloud, even all round, down to the jaw behind the ears; over the forehead and at the temples it begins at the hairline and swells."""
     line = turned(both([(0, -68), (18, -68), (38, -58), (52, -40), (62, -16), (68, 2), (76, 0), (83, -14), (92, -16), (100, -4), (106, 20), (114, 42), (126, 50), (152, 54), (180, 55)]), 4, None); p = Part("style:afro"); X = Coat(line, lambda y: 0 * y + .4)
     # the cloud: nearly a ball, a little squarer, its middle above and behind the middle of the head; in front it stands only a little over the forehead
-    def cloud(x, y, z): n = 2.0 + .7 * step(.3, -.2, y); q = (np.abs(x / 1.41) ** n + np.abs((y - .24) / np.where(y > .24, 1.29, .84)) ** n + np.abs((z + .30) / np.where(z > -.30, 1.27, 1.16)) ** n) ** (1 / n); return (q - 1) * .95
-    def body(x, y, z): return smax(cloud(x, y, z), -X.over(x, y, z) * .75, .16)
+    def cloud(x, y, z): n = 2.0 + .45 * step(.3, -.2, y); q = (np.abs(x / 1.41) ** n + np.abs((y - .24) / np.where(y > .24, 1.29, .84)) ** n + np.abs((z + .30) / np.where(z > -.30, 1.27, 1.16)) ** n) ** (1 / n); return (q - 1) * .95
+    def body(x, y, z): return smax(cloud(x, y, z), -X.over(x, y, z) * .75, .16 + .10 * step(.1, -.3, y))
     V = Clay(); V.add(Prim(body, (-1.6, -1.0, -1.7), (1.6, 1.75, 1.3)), 0); B = ((-1.75, -1.1, -1.8), (1.75, 1.85, 1.5)); ok = lambda q: np.linalg.norm(q - A(0, .1, 0), axis=1) > 1.12; f0 = SK
     def build(sizes, rim_, sink, k, h):
         C = Clay(); C.add(V.p[0][0], 0); T = spots(V, X, sizes, 9, .62, inside=.10, ok=ok, n=9000); M = lumps(C, T, sink, k, 1.10) + lumps(C, edge(V, X, *rim_), .35, k * .6, 1.08, 6); return grid(C, h, *B), T, M
     v, T, M = build([(.26, 30), (.21, 80), (.155, 90)], (.20, .10, .035), .47, .05, .030); F = Field(v); p.form(v, "hair", (2150, 0, 0), relax=1, dirt=.12, tone=painted(V, M, .10, .76, 1.06, .84, .80, .16), keep=rim(X, .14, .4)); drawn(p, F, [t for t in T if t[2] > .2], .024, (.44, .58), every=3, seg=6)
-    v, T, M = build([(.29, 80)], (.28, .13, .03), .60, .06, .04); F = Field(v); p.form(v, "hair", (0, 740, 0), relax=1, dirt=.12, tone=painted(V, M, .11, .78, 1.06, .84, .82, .16)); drawn(p, F, T, .030, (.36, .46), (2,), 3, every=5); far(p, V, X, .34, .74, ok=ok); p.meta = dict(ramp=60); p.save()  # ramp: under a hat it comes out slowly below the brim
+    v, T, M = build([(.29, 80)], (.28, .13, .03), .60, .06, .04); F = Field(v); p.form(v, "hair", (0, 740, 0), relax=1, dirt=.12, tone=painted(V, M, .11, .78, 1.06, .84, .82, .16)); drawn(p, F, T, .030, (.36, .46), (2,), 3, every=5); far(p, V, X, .34, .74, ok=ok); p.meta = dict(ramp=84); p.save()  # ramp: under a hat it comes out slowly below the brim
 
 
 def hightop():
@@ -129,7 +129,7 @@ def hightop():
 
 def perm():
     """A set perm: rolls of one size in rows round the head, each row shifted by half a roll; full at the sides, over the ears, short in the nape."""
-    line = turned(both([(0, -62), (18, -62), (36, -54), (50, -38), (60, -10), (66, 14), (72, 24), (82, 27), (96, 29), (110, 38), (126, 48), (180, 54)]), 6, None); p = Part("style:perm"); X = Coat(line, lambda y: lerp(.095, .125, np.clip((y + .2) / 1.2, 0, 1)), soft=.24, thin=.45, k=.06); V = Clay(); V.add(X.prim(), 0)
+    line = turned(both([(0, -62), (18, -62), (36, -54), (50, -38), (60, -10), (66, 14), (72, 24), (82, 27), (96, 29), (110, 38), (126, 48), (180, 54)]), 6, None); p = Part("style:perm"); X = Coat(line, lambda y: lerp(.15, .165, np.clip((y + .2) / 1.2, 0, 1)), soft=.24, thin=.45, k=.06); V = Clay(); V.add(X.prim(), 0)
     def build(rows, r, long_, sink, k, h, rim_):
         C = Clay(); C.add(V.p[0][0], 0); T = []; M = []; g = np.random.default_rng(3)
         for j, el in enumerate(rows):
