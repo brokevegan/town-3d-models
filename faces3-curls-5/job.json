@@ -1,0 +1,13 @@
+{
+ "name": "faces3-curls-5",
+ "id": "1798433825",
+ "exit": 0,
+ "seconds": 28,
+ "files": [
+  "design/blender/people/faces3/out/style-curly.npz",
+  "design/blender/people/faces3/out/style-afro.npz",
+  "design/blender/people/faces3/out/style-coily.npz",
+  "design/blender/people/faces3/out/style-perm.npz",
+  "design/blender/people/faces3/out/style-hightop.npz"
+ ]
+}
