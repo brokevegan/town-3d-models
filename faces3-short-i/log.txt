@@ -1,0 +1,61 @@
+style:short hair fine: 61696
+  level 1 1700
+  level 2 560
+  level 3 210
+saved style:short level 1 1800 triangles 974 points
+saved style:short level 2 560 triangles 284 points
+saved style:short level 3 210 triangles 109 points
+short 9 s
+style:crop hair fine: 64432
+  level 1 1800
+  level 2 580
+  level 3 230
+saved style:crop level 1 1900 triangles 1022 points
+saved style:crop level 2 580 triangles 292 points
+saved style:crop level 3 230 triangles 117 points
+crop 18 s
+style:side hair fine: 63084
+  level 1 1650
+  level 2 560
+  level 3 210
+saved style:side level 1 1782 triangles 981 points
+saved style:side level 2 560 triangles 282 points
+saved style:side level 3 210 triangles 107 points
+side 26 s
+style:slick hair fine: 60028
+  level 1 1650
+  level 2 560
+  level 3 210
+saved style:slick level 1 1760 triangles 959 points
+saved style:slick level 2 560 triangles 282 points
+saved style:slick level 3 210 triangles 107 points
+slick 33 s
+style:quiff hair fine: 68780
+  level 1 1900
+  level 2 600
+  level 3 220
+saved style:quiff level 1 2038 triangles 1114 points
+saved style:quiff level 2 600 triangles 304 points
+saved style:quiff level 3 220 triangles 114 points
+quiff 42 s
+style:spiky hair fine: 70044
+  level 1 2500
+  level 2 820
+style:spiky hair fine: 41272
+  level 3 300
+saved style:spiky level 1 2612 triangles 1392 points
+saved style:spiky level 2 820 triangles 412 points
+saved style:spiky level 3 300 triangles 152 points
+spikes 16
+spiky 53 s
+style:curtain hair fine: 68176
+  level 1 1700
+  level 2 560
+  level 3 210
+saved style:curtain level 1 1832 triangles 1006 points
+saved style:curtain level 2 560 triangles 282 points
+saved style:curtain level 3 210 triangles 107 points
+curtain 60 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

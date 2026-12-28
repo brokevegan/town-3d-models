@@ -1,0 +1,15 @@
+{
+ "name": "faces3-short-i",
+ "id": "1798430794",
+ "exit": 0,
+ "seconds": 67,
+ "files": [
+  "design/blender/people/faces3/out/style-slick.npz",
+  "design/blender/people/faces3/out/style-crop.npz",
+  "design/blender/people/faces3/out/style-spiky.npz",
+  "design/blender/people/faces3/out/style-curtain.npz",
+  "design/blender/people/faces3/out/style-quiff.npz",
+  "design/blender/people/faces3/out/style-side.npz",
+  "design/blender/people/faces3/out/style-short.npz"
+ ]
+}
