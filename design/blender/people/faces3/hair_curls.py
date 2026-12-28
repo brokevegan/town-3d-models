@@ -73,9 +73,9 @@ def drawn(p, F, L, w=.024, k=(.44, .56), levels=(1,), seg=5, seed=5, off=.012, e
 def grid(C, h=.026, lo=(-1.5, -1.0, -1.55), hi=(1.5, 1.7, 1.5), cut=-.05, smooth=1): v = Vox(lo, hi, h).clay(C); v.cut(skull(cut), .015); v.smooth(smooth); return v
 
 
-def far(p, V, X, r, sink=.74, n=260, h=.045, lo=(-1.75, -1.1, -1.8), hi=(1.75, 1.85, 1.6), ok=None, tone=None):
+def far(p, V, X, r, sink=.74, n=260, calm=2, h=.045, lo=(-1.75, -1.1, -1.8), hi=(1.75, 1.85, 1.6), ok=None, tone=None):
     """Far away: the same outline with few low tufts, light and shade as a whole."""
-    C = Clay(); C.add(V.p[0][0], 0); [C.add(*q[:2]) for q in V.p[1:]]; T = spots(V, X, [(r, 60)], 5, .66, inside=.12, ok=ok); M = lumps(C, T, sink, .10, 1.1); v = Vox(lo, hi, h).clay(C); v.cut(skull(-.05), .015); v.smooth(2); F = Field(v); f = painted(V, M, .06, .80, 1.05, .86, .88, .16); p.form(v, "hair", (0, 0, n), relax=2, dirt=.1, tone=f if tone is None else lambda P: tone(P, f(P)))
+    C = Clay(); C.add(V.p[0][0], 0); [C.add(*q[:2]) for q in V.p[1:]]; T = spots(V, X, [(r, 60)], 5, .66, inside=.12, ok=ok); M = lumps(C, T, sink, .10, 1.1); v = Vox(lo, hi, h).clay(C); v.cut(skull(-.05), .015); v.smooth(calm); F = Field(v); f = painted(V, M, .06, .80, 1.05, .86, .88, .16); p.form(v, "hair", (0, 0, n), relax=calm, dirt=.1, tone=f if tone is None else lambda P: tone(P, f(P)))
 
 
 def curly():
@@ -85,7 +85,7 @@ def curly():
         C = Clay(); C.add(V.p[0][0], 0); E = edge(V, X, *rim_); T = spots(V, X, sizes, 4, .62, inside=.19); M = lumps(C, T, sink, k, 1.12) + lumps(C, E, .30, k * .7, 1.1, 6, tilt=20); return grid(C, h), T, E, M
     v, T, E, M = build([(.31, 9), (.265, 26), (.21, 40)], (.29, .150, .045), .40, .04, .026); F = Field(v); p.form(v, "hair", (2200, 0, 0), relax=1, dirt=.15, tone=painted(V, M, .15, .72, 1.06, .80, .78, .14), keep=rim(X, .16, .4))
     n = drawn(p, F, [t for t in T if t[2] > .22], .026, (.42, .52), every=2, seg=7, off=.008, seed=7)
-    v, T, E, M = build([(.27, 16), (.22, 40)], (.30, .14, .03), .46, .05, .035); F = Field(v); p.form(v, "hair", (0, 720, 0), relax=1, dirt=.15, tone=painted(V, M, .13, .74, 1.06, .82, .78, .14)); drawn(p, F, T, .030, (.42, .5), (2,), 3, every=4); far(p, V, X, .30, .62); p.save(); print("curls drawn", n)
+    v, T, E, M = build([(.27, 16), (.22, 40)], (.30, .14, .03), .46, .05, .035); F = Field(v); p.form(v, "hair", (0, 720, 0), relax=1, dirt=.15, tone=painted(V, M, .13, .74, 1.06, .82, .78, .14)); drawn(p, F, T, .030, (.42, .5), (2,), 3, every=4); far(p, V, X, .33, .46, 270, 1); p.save(); print("curls drawn", n)
 
 
 def coily():
@@ -113,7 +113,7 @@ def afro():
     def build(sizes, rim_, sink, k, h):
         C = Clay(); C.add(V.p[0][0], 0); T = spots(V, X, sizes, 9, .62, inside=.10, ok=ok, n=9000); M = lumps(C, T, sink, k, 1.10) + lumps(C, edge(V, X, *rim_), .35, k * .6, 1.08, 6); return grid(C, h, *B), T, M
     v, T, M = build([(.26, 30), (.21, 80), (.155, 90)], (.20, .10, .035), .47, .05, .030); F = Field(v); p.form(v, "hair", (2150, 0, 0), relax=1, dirt=.12, tone=painted(V, M, .10, .76, 1.06, .84, .80, .16), keep=rim(X, .14, .4)); drawn(p, F, [t for t in T if t[2] > .2], .024, (.44, .58), every=3, seg=6)
-    v, T, M = build([(.29, 80)], (.28, .13, .03), .60, .06, .04); F = Field(v); p.form(v, "hair", (0, 740, 0), relax=1, dirt=.12, tone=painted(V, M, .11, .78, 1.06, .84, .82, .16)); drawn(p, F, T, .030, (.36, .46), (2,), 3, every=5); far(p, V, X, .34, .74, ok=ok); p.save()
+    v, T, M = build([(.29, 80)], (.28, .13, .03), .60, .06, .04); F = Field(v); p.form(v, "hair", (0, 740, 0), relax=1, dirt=.12, tone=painted(V, M, .11, .78, 1.06, .84, .82, .16)); drawn(p, F, T, .030, (.36, .46), (2,), 3, every=5); far(p, V, X, .34, .74, ok=ok); p.meta = dict(ramp=60); p.save()  # ramp: under a hat it comes out slowly below the brim
 
 
 def hightop():
@@ -124,7 +124,7 @@ def hightop():
     def build(sizes, sink, k, h): C = Clay(); C.add(V.p[0][0], 0); C.add(W, .05); T = spots(V, X, sizes, 11, .68, inside=.05, ok=up); M = lumps(C, T, sink, k, 1.1); return grid(C, h, hi=(1.4, 1.85, 1.4)), T, M
     v, T, M = build([(.115, 400)], .45, .02, .022); F = Field(v); print("coils", len(T)); top = lambda P: step(.74, .86, P[:, 1]); f = painted(V, M, .06, .76, 1.08, .84, .72, .12); comb = lambda P: lerp(.80, .98, .5 + .5 * np.sin(np.degrees(angle(P[:, 0], P[:, 2])) * .5)) * lerp(1.0, .80, step(.45, .80, P[:, 1]))
     p.form(v, "hair", (2000, 0, 0), relax=1, dirt=.2, tone=lambda P: lerp(comb(P), f(P), top(P)), keep=rim(X, .12, .35)); cees(p, F, [t for i, t in enumerate(T) if i % 2], .016, .055)
-    v, T, M = build([(.18, 200)], .62, .03, .035); F = Field(v); g = painted(V, M, .05, .74, 1.08, .8, .7); p.form(v, "hair", (0, 720, 0), relax=1, dirt=.2, tone=lambda P: lerp(comb(P), g(P), top(P))); cees(p, F, T[::3], .024, .07, (2,), 2); far(p, V, X, .22, .80, ok=up, tone=lambda P, f: lerp(comb(P), f, top(P))); p.save()
+    v, T, M = build([(.18, 200)], .62, .03, .035); F = Field(v); g = painted(V, M, .05, .74, 1.08, .8, .7); p.form(v, "hair", (0, 720, 0), relax=1, dirt=.2, tone=lambda P: lerp(comb(P), g(P), top(P))); cees(p, F, T[::3], .024, .07, (2,), 2); V.add(Coat(turned(line_(-2, 2)), lambda y: .085, soft=.10, thin=.9).prim(), .02); far(p, V, X, .22, .80, ok=up, tone=lambda P, f: lerp(comb(P), f, top(P))); p.save()
 
 
 def perm():
@@ -139,7 +139,7 @@ def perm():
                 u = np.cross(A(0, 1, 0), N[i]) if el < 85 else A(1, 0, 0); u /= np.linalg.norm(u) + 1e-9; w = np.cross(N[i], u); s = math.radians(g.uniform(-9, 9)); x = u * math.cos(s) + w * math.sin(s); y = np.cross(N[i], x); c = Q[i] - N[i] * r * sink; m = r * g.uniform(.95, 1.06); C.add(ell(c, (m * long_, m, m), np.stack([x, y, N[i]], 1)), k); T.append((Q[i], N[i], m)); M += [(c - x * m * .35, m), (c + x * m * .35, m)]
         E = edge(V, X, *rim_); M += lumps(C, E, .35, k, 1.15, 6, tilt=15); return grid(C, h), T, M
     v, T, M = build((76, 54, 34, 14, -6, -26), .195, 1.30, .36, .05, .026, (.29, .145, .04)); F = Field(v); print("rolls", len(T)); p.form(v, "hair", (2150, 0, 0), relax=1, dirt=.2, tone=painted(V, M, .14, .68, 1.08, .76, .74, .12), keep=rim(X, .16, .4)); drawn(p, F, T, .026, (.52, .62), seg=6, every=2, turn=240, off=.008)
-    v, T, M = build((74, 42, 13, -12), .22, 1.3, .36, .03, .035, (.34, .14, .03)); F = Field(v); p.form(v, "hair", (0, 740, 0), relax=1, dirt=.3, tone=painted(V, M, .13, .70, 1.08, .76, .72, .12)); drawn(p, F, T, .030, (.45, .52), (2,), 3, every=3); far(p, V, X, .27, .50); p.meta = dict(ears=1); p.save()
+    v, T, M = build((74, 42, 13, -12), .22, 1.3, .36, .03, .035, (.34, .14, .03)); F = Field(v); p.form(v, "hair", (0, 740, 0), relax=1, dirt=.3, tone=painted(V, M, .13, .70, 1.08, .76, .72, .12)); drawn(p, F, T, .030, (.45, .52), (2,), 3, every=3); far(p, V, X, .31, .40, 280, 1); p.meta = dict(ears=1); p.save()
 
 
 if __name__ == "__main__":
