@@ -1,0 +1,28 @@
+{
+ "id": "1798430822",
+ "script": "design/blender/people/faces3/hats_b.py",
+ "args": [
+  "beanie",
+  "bobble",
+  "cap",
+  "capback",
+  "beret",
+  "bucket",
+  "sunhat",
+  "fedora",
+  "flatcap",
+  "cowboy",
+  "captain",
+  "hardhat",
+  "helmet",
+  "toque",
+  "headwrap",
+  "hijab",
+  "turban",
+  "kufi",
+  "kerchief",
+  "hood",
+  "party",
+  "wizard"
+ ]
+}
