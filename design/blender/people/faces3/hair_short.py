@@ -23,8 +23,9 @@ def on(d, y, off=0.0):
     d, y, off = np.broadcast_arrays(np.asarray(d, float), np.asarray(y, float), np.asarray(off, float)); a = np.radians(d); r = np.sqrt(np.clip(1.25 - np.clip(y, 0, 1.12) ** 2, .0, 1)); p = np.stack([1.1 * r * np.sin(a), y, 1.1 * r * np.cos(a)], -1); return SK.pull(p, off[..., None][..., 0], 16)
 
 
-def turned(line, k=7):
-    """The drawing's hairline (degrees, y down) as heights here; at the temples a little further back, as the drawing does it from the side."""
+def turned(line, k=7, neck=0):
+    """The drawing's hairline (degrees, y down) as heights here; at the temples a little further back, as the drawing does it from the side. In the neck it falls from behind the ear to the middle (neck: that much lower; None: as in the list)."""
+    if neck is not None: line = [(-a, np.interp(a, (112, 126, 150, 180), (14, 29, 47, 57)) + neck) for a in (180, 165, 150, 138, 126, 112)] + [q for q in line if abs(q[0]) < 111] + [(a, np.interp(a, (112, 126, 150, 180), (14, 29, 47, 57)) + neck) for a in (112, 126, 138, 150, 165, 180)]
     return [(a + math.copysign(k * math.sin(math.pi * (abs(a) - 24) / 88), a) if 24 < abs(a) < 112 else a, -y / 100) for a, y, *_ in line]
 
 
@@ -39,7 +40,7 @@ class Coat:
     def over(s, x, y, z): d = np.degrees(angle(x, z)); return (y - np.interp(d, s.g, s.h)) / np.interp(d, s.g, s.sl)
     def prim(s):
         S = skull(0)
-        def f(x, y, z): e = s.over(x, y, z); return smax(S(x, y, z) - s.vol(y) * lerp(s.thin, 1, step(0, s.soft, e)), -e * .8, s.k)
+        def f(x, y, z): e = s.over(x, y, z); return smax(S(x, y, z) - s.vol(y) * lerp(s.thin, 1, step(0, s.soft, e)) - .022 * np.sin(2 * angle(x, z)) ** 2, -e * .8, s.k)  # (the head in the app is a little squarer than an ellipse)
         return Prim(f, (-1.35, -1.3, -1.4), (1.35, 1.45, 1.35))
 
 
@@ -70,7 +71,7 @@ class Locks:
         return res
 
 
-def rim(coat, w=.16, a=.8): return lambda P: step(w, w * .4, np.abs(coat.over(P[:, 0], P[:, 1], P[:, 2]))) * a
+def rim(coat, w=.16, a=.55): return lambda P: step(w, w * .4, np.abs(coat.over(P[:, 0], P[:, 1], P[:, 2]))) * a
 def most(*f): return lambda P: np.max([g(P) for g in f], 0)
 def tips(at, r=.12, a=.9):
     """Keeps the net fine round these points (tips in the outline)."""
@@ -86,7 +87,7 @@ def done(p, coat, L, tris=(2100, 640, 220), lo=(-1.5, -1.0, -1.55), hi=(1.5, 1.7
 # the same skirts for several styles: from the crown down over the sides and the back
 def skirt(L, coat, r, degs, y0=.86, vol=.10, w=.17, lean=6, end=.05, lift=.03, rnd=.12):
     for i, d in enumerate(degs):
-        h = float(coat.at(d)); t = y0 + r.uniform(-.06, .06); k = w * r.uniform(.8, 1.25); m = lerp(t, h, .5); e = h + end + r.uniform(-rnd, rnd) * .4; L.way([(d * .86, t, vol), (d + lean * .4, m, vol * .85), (d + lean, e, lift)], [k * .7, k, k * .75, .03], .42, .04, r.uniform(.92, 1.05))
+        h = float(coat.at(d)); t = y0 + r.uniform(-.06, .06); k = w * r.uniform(.8, 1.25); m = lerp(t, h, .5); e = h + end + r.uniform(-rnd, rnd) * .4; L.way([(d * .86, t, vol), (d + lean * .4, m, lerp(lift, vol, .6)), (d + lean, e, lift)], [k * .7, k, k * .75, .03], .36, .04, r.uniform(.92, 1.05))
 
 
 def burns(L, w=.10, low=-.20, d=76, vol=.03):
@@ -97,7 +98,7 @@ def nape(L, coat, r, n=7, w=.15, low=.07, vol=.03):
     for i in range(n): d = 118 + i * 124 / (n - 1); h = float(coat.at(d if d < 180 else d - 360)); L.way([(d, h + .36, vol + .03), (d + 2, h + .14, vol + .02), (d + 5, h - low * r.uniform(.6, 1.4), vol - .005)], [w * .8, w, .03], .4, .05, r.uniform(.92, 1.05))
 
 
-SWEPT = turned([(-180, 52), (-152, 50), (-126, 42), (-112, 20), (-104, -10), (-92, -14), (-83, -8), (-76, 19), (-68, 17), (-62, -10), (-53, -38), (-40, -48), (-20, -56), (0, -64), (20, -72), (38, -66), (52, -46), (62, -14), (68, 17), (76, 19), (83, -8), (92, -14), (104, -10), (112, 20), (126, 42), (152, 50), (180, 52)])
+SWEPT = turned([(-180, 52), (-152, 50), (-126, 42), (-112, 20), (-104, -10), (-92, -14), (-83, -8), (-76, 19), (-68, 17), (-62, -10), (-53, -38), (-40, -48), (-20, -56), (0, -64), (20, -72), (38, -66), (52, -46), (62, -14), (68, 17), (76, 19), (83, -8), (92, -14), (104, -10), (112, 20)])
 
 
 def short():
@@ -142,7 +143,7 @@ TOP = lambda a, y0, y1, lo, hi: (lambda y: lerp(lo, hi, np.clip((y - y0) / (y1 -
 def top(x, z, off=.0): return SK.pull(A(x, 1.12 - .45 * (x * x + z * z), z), off, 16)
 def sheaf(L, r, tips_, root, w, vol=.10, end=.035, sweep=.42, tip=.028, flat=.42):
     """The front hair: tips = [(degrees, height)], root(degrees) -> where that lock begins."""
-    for b, z in tips_: a, y = root(b); k = w * r.uniform(.88, 1.15); L.way([(a, y, vol), (lerp(a, b, sweep), lerp(y, z, .42), vol * 1.15), (b, z, end)], [k * .6, k, k * .85, tip], flat, .03, r.uniform(.94, 1.06))
+    for b, z in tips_: a, y = root(b); k = w * r.uniform(.80, 1.22); L.way([(a, y, vol), (lerp(a, b, sweep), lerp(y, z, .42), vol * 1.15), (b, z, end)], [k * .6, k, k * .85, tip], flat, .03, r.uniform(.94, 1.06))
 
 
 def crop():
@@ -150,15 +151,15 @@ def crop():
     p = Part("style:crop"); r = np.random.default_rng(8); C = Coat(turned(both([(0, -48), (28, -47), (46, -42), (56, -28), (64, -8), (69, 12), (76, 14), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), TOP(0, .3, 1.0, .05, .10)); L = Locks()
     sheaf(L, r, ((-55, .25), (-39, .34), (-22, .37), (-6, .385), (11, .375), (27, .355), (42, .34), (56, .24)), lambda b: (b * .8, .95), .135, .09); n = len(L.L)
     skirt(L, C, r, [s * d for d in (80, 104, 128, 153) for s in (1, -1)] + [180], .82, .08, .18); burns(L, .09, -.14); nape(L, C, r); E = []
-    for x, z, a, b, e in ((-.52, .12, -.10, .02, .15), (-.27, .22, -.05, .06, .19), (.0, .12, .05, .03, .20), (.27, .24, -.04, .05, .18), (.52, .10, .08, .0, .15), (-.40, -.34, -.08, -.10, .18), (-.05, -.30, -.03, -.08, .20), (.34, -.36, .06, -.10, .18), (-.16, -.70, -.04, -.18, .15), (.22, -.70, .05, -.18, .14)):
-        q = top(x, z, .06); t = q + SK.normal(q) * e + A(a, .05, b); L.add([q - A(a, .10, b), q + SK.normal(q) * e * .4, t], [.15, .125, .028], .8, .05, 1.03); E.append(t)
+    for x, z, a, b, e in ((-.62, .10, -.12, .0, .15), (-.36, .24, -.10, .04, .16), (-.08, .10, -.03, .02, .20), (.22, .24, -.05, .04, .17), (.46, .08, .10, .0, .18), (.68, .02, .08, -.03, .13), (-.46, -.40, -.10, -.08, .17), (-.10, -.40, .03, -.10, .19), (.30, -.44, .08, -.08, .17), (-.24, -.80, -.06, -.14, .16), (.18, -.82, .05, -.14, .15)):
+        q = top(x, z, .06); t = q + SK.normal(q) * e + A(a, .05, b); L.add([q - A(a, .10, b), q + SK.normal(q) * e * .4, t], [.20, .15, .028], .75, .06, 1.03); E.append(t)
     done(p, C, L, (1800, 580, 230), keep=most(rim(C), tips(E, .13, .8)), lines=(0, 2, 3, 5, 6, 8, 9, 11, 13, 15)); p.save()
 
 
 def buzz():
     """A few millimetres of hair: the skin is seen through it."""
-    p = Part("style:buzz"); C = Coat(turned(both([(0, -73), (18, -73), (38, -63), (52, -44), (62, -14), (68, 10), (76, 13), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .034 + 0 * y, thin=.55, soft=.10); K = Clay(); K.add(C.prim())
-    v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .024).clay(K); v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", (760, 300, 120), relax=1, dirt=.0, tone=lambda P: lerp(.90, 1.02, step(-.4, .8, P[:, 1])), keep=rim(C, .10, .7)); p.save()
+    p = Part("style:buzz"); C = Coat(turned(both([(0, -73), (18, -73), (38, -63), (52, -44), (62, -14), (68, 10), (76, 13), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); K = Clay(); K.add(C.prim())
+    v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .024).clay(K); v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", (900, 320, 120), relax=1, dirt=.0, tone=lambda P: lerp(.90, 1.02, step(-.4, .8, P[:, 1])), keep=rim(C, .10, .7)); p.save()
 
 
 def side():
@@ -172,8 +173,8 @@ def side():
 
 def slick():
     """Combed back from the forehead over the crown down to the neck."""
-    p = Part("style:slick"); r = np.random.default_rng(9); C = Coat(turned(both([(0, -77), (16, -76), (32, -72), (46, -56), (58, -26), (66, 8), (72, 15), (79, 12), (86, -10), (104, -10), (114, 20), (126, 42), (152, 50), (180, 52)])), TOP(0, .3, 1.0, .05, .16), thin=.7, soft=.10); L = Locks()
-    for i, a in enumerate((-47, -32, -16, 0, 16, 32, 47)): x = math.sin(math.radians(a)) * .86; y = float(C.at(a)); L.add([on(a, y + .03, .045), on(a * .97, y + (.16 if abs(a) < 40 else .22), .14), top(x * .92, .34 - .2 * abs(x), .19), top(x * .96, -.28, .17), on(180 - a * 1.05, .58, .12), on(180 - a * .92, .0 - .05 * (i % 2), .06)], [.09, .15, .165, .17, .16, .03], .42, .035, r.uniform(.95, 1.06), 14)
+    p = Part("style:slick"); r = np.random.default_rng(9); C = Coat(turned(both([(0, -77), (16, -76), (32, -72), (46, -56), (58, -26), (66, 8), (72, 15), (79, 12), (86, -10), (104, -10), (114, 20), (126, 42), (152, 50), (180, 52)])), TOP(0, .3, .95, .05, .16), thin=.65, soft=.16); L = Locks()
+    for i, a in enumerate((-47, -32, -16, 0, 16, 32, 47)): x = math.sin(math.radians(a)) * .86; y = float(C.at(a)); L.add([on(a, y + .10, .06), on(a * .97, y + (.19 if abs(a) < 40 else .24), .14), top(x * .92, .34 - .2 * abs(x), .19), top(x * .96, -.28, .17), on(180 - a * 1.05, .58, .12), on(180 - a * .92, .0 - .05 * (i % 2), .06)], [.05, .15, .165, .17, .16, .03], .36, .035, r.uniform(.95, 1.06), 14)
     for s in (1, -1):
         for (a, y), (m, h), (b, z), k in (((61, .42), (95, .66), (140, .10), .15), ((70, .18), (100, .38), (140, -.18), .14)): L.way([(s * a, y, .03), (s * m, h, .09), (s * lerp(m, b, .6), lerp(h, z, .5), .09), (s * b, z, .035)], [k * .6, k, k, .03], .42, .035, r.uniform(.95, 1.06), 11)
     burns(L, .08); nape(L, C, r); done(p, C, L, (1650, 560, 210), lines=range(11), keep=rim(C), paint=L.paint(root=.92)); p.save()
@@ -186,22 +187,22 @@ def spiky():
     def spikes(n, w, seed, grow=1.0):
         q = np.random.default_rng(seed); out = []
         for i in range(n):
-            y = 1 - (i + .5) / n * .66; d = i * 137.5 + q.uniform(-10, 10); s = math.sqrt(1 - y * y); u = A(s * math.sin(math.radians(d)), y, s * math.cos(math.radians(d)))
+            y = 1 - (i + .5) / n * .70; d = i * 137.5 + q.uniform(-10, 10); s = math.sqrt(1 - y * y); u = A(s * math.sin(math.radians(d)), y, s * math.cos(math.radians(d)))
             if u[2] > .55 and u[1] < .55: continue
-            e = SK.pull(u * 1.05 + A(0, .06, 0), 0.0, 16); m = u + A(0, .30, 0); m /= np.linalg.norm(m); k = grow * (.36 + .16 * q.uniform(-1, 1)); b = np.cross(m, A(0, 0, 1)) * q.uniform(-.07, .07); out.append(([e - m * .04, e + m * k * .5 + b, e + m * k + b * .4], w * q.uniform(.85, 1.15)))
+            e = SK.pull(u * 1.05 + A(0, .06, 0), 0.0, 16); m = u + A(0, .30, 0); m /= np.linalg.norm(m); k = grow * (.46 + .13 * q.uniform(-1, 1)); b = np.cross(m, A(0, 0, 1)) * q.uniform(-.07, .07); out.append(([e - m * .04, e + m * k * .5 + b, e + m * k + b * .4], w * q.uniform(.85, 1.15)))
         return out
-    S = spikes(27, .165, 3); E = []
-    for q, k in S: L.add(q, [k, k * .66, .026], 1.0, .03, 1.0, 7); E.append(q[2])
+    S = spikes(19, .215, 3); E = []
+    for q, k in S: L.add(q, [k, k * .60, .03], 1.0, .035, 1.0, 7); E.append(q[2])
     K = Clay(); K.add(C.prim(), 0); L.onto(K); v = Vox((-1.75, -.95, -1.75), (1.75, 1.8, 1.6), .028).clay(K); v.cut(skull(-.05), .015); v.smooth(1); g = L.paint(root=.80, seam=.66); p.form(v, "hair", (2500, 820, 0), relax=1, dirt=.3, tone=g, keep=most(rim(C, .14, .6), tips(E, .26, .55)))
     B = Clay(); B.add(C.prim(), 0); M = Locks()
-    for q, k in spikes(15, .24, 5, 1.06): M.add(q, [k, k * .6, .04], 1.0, .03, 1.0, 5)
-    M.onto(B); v = Vox((-1.75, -.95, -1.75), (1.75, 1.8, 1.6), .036).clay(B); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (0, 0, 300), relax=1, dirt=.2, tone=M.paint(root=.8), keep=tips([q[2] for q, _ in spikes(15, .24, 5, 1.06)], .3, .6))
+    for q, k in spikes(13, .27, 3, 1.08): M.add(q, [k, k * .6, .04], 1.0, .03, 1.0, 5)
+    M.onto(B); v = Vox((-1.75, -.95, -1.75), (1.75, 1.8, 1.6), .036).clay(B); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (0, 0, 300), relax=1, dirt=.2, tone=M.paint(root=.8), keep=tips([q[2] for q, _ in spikes(13, .27, 3, 1.08)], .3, .6))
     p.ribbons(K, L.strokes([n0 + i for i in range(0, len(S), 2)] + [1, 3, 5, 8, 9, 12], K, a=.0, b=.8), .017, "light", off=.008, seg=4, wide_at=(.3, 1, .5, .1)); p.save(); print("spikes", len(S))
 
 
 def curtain():
     """Parted in the middle: on both sides a smooth curtain from the parting past the eye to the cheek."""
-    p = Part("style:curtain"); r = np.random.default_rng(4); C = Coat(turned(both([(0, -90), (8, -78), (20, -59), (34, -42), (48, -22), (58, 0), (65, 14), (72, 10), (80, 4), (88, -8), (104, -6), (114, 24), (126, 44), (180, 51)])), TOP(0, .0, 1.0, .07, .14), thin=.5); L = Locks()
+    p = Part("style:curtain"); r = np.random.default_rng(4); C = Coat(turned(both([(0, -90), (8, -78), (20, -59), (34, -42), (48, -22), (58, 0), (65, 14), (72, 10), (80, 4), (88, -8), (104, -6), (114, 24)])), TOP(0, .0, 1.0, .07, .14), thin=.5); L = Locks()
     for s in (1, -1):
         for w, k in (([(2, .90, .06), (17, .74, .11), (36, .46, .11), (52, .14, .09), (62, -.24, .045)], .13), ([(4, .98, .11), (28, .84, .14), (52, .48, .13), (68, .04, .09), (73, -.20, .04)], .17), ([(8, 1.05, .13), (52, .92, .15), (76, .48, .13), (86, .10, .07)], .19), ([(30, 1.08, .13), (88, .92, .15), (104, .48, .12), (108, .06, .06)], .20), ([(150, 1.08, .12), (124, .90, .14), (128, .40, .12), (130, -.25, .06)], .21)): L.way([(s * a, y, o) for a, y, o in w], [k * .6, k, k, k * .8, .03], .42, .035, r.uniform(.95, 1.06), 12)
     skirt(L, C, r, (152, 180, -152), .95, .12, .20); nape(L, C, r); K = Clay(); K.add(C.prim(), 0); L.onto(K); K.cut(tube(np.vstack([on(0, y, .13) for y in (.80, .90, 1.0)] + [top(0, z, .16) for z in (.35, .1, -.15, -.35)]), [.05, .05, .045, .012]), .06)
@@ -217,24 +218,24 @@ def bangs():
 
 def undercut():
     """Shaved sides through which the skin is seen; long hair on top, combed over to the right of the picture."""
-    p = Part("style:undercut"); r = np.random.default_rng(6); C = Coat(turned(both([(0, -70), (18, -70), (38, -60), (52, -42), (62, -14), (68, 13), (76, 15), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .034 + 0 * y, thin=.55, soft=.10); K = Clay(); K.add(C.prim())
-    v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .026).clay(K); v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", (520, 200, 80), relax=1, dirt=0, tone=lambda P: lerp(.90, 1.0, step(-.4, .6, P[:, 1])), keep=rim(C, .10, .7))
+    p = Part("style:undercut"); r = np.random.default_rng(6); C = Coat(turned(both([(0, -70), (18, -70), (38, -60), (52, -42), (62, -14), (68, 13), (76, 15), (83, -8), (92, -14), (104, -10), (112, 18), (126, 38), (152, 46), (180, 48)])), lambda y: .052 + 0 * y, thin=.55, soft=.10); K = Clay(); K.add(C.prim())
+    v = Vox((-1.3, -.8, -1.4), (1.3, 1.4, 1.3), .026).clay(K); v.cut(skull(-.04), .01); v.smooth(1); p.form(v, "thin", (640, 220, 80), relax=1, dirt=0, tone=lambda P: lerp(.90, 1.0, step(-.4, .6, P[:, 1])), keep=rim(C, .10, .7))
     M = Coat([(-180, .62), (-140, .68), (-95, .74), (-60, .72), (-44, .66), (-28, .70), (-8, .72), (12, .69), (28, .60), (42, .46), (56, .30), (70, .36), (95, .52), (140, .58), (180, .62)], TOP(0, .5, 1.05, .09, .17), soft=.08, thin=.75, round_=5); L = Locks()
-    for (a, y), m, (b, z), k in (((-42, .72), (2, .86, .17), (52, .27), .16), ((-50, .76), (14, 1.0, .20), (62, .34), .17), ((-66, .79), (60, 1.06, .20), (76, .42), .18), ((-92, .80), (110, 1.06, .20), (96, .52), .18), ((-120, .78), (140, 1.02, .18), (122, .56), .18), ((-150, .74), (175, .90, .16), (152, .58), .17)): L.way([(a, y, .07), (lerp(a, m[0], .5) if abs(a) < 80 else a + 8, lerp(y, m[1], .75), .15), m, (lerp(m[0], b, .6), lerp(m[1], z, .5), .14), (b, z, .07)], [k * .6, k, k * 1.05, k, .03], .5, .035, r.uniform(.95, 1.07), 12)
+    for (a, y), m, (b, z), k in (((-42, .72), (2, .86, .17), (52, .27), .16), ((-50, .76), (14, 1.0, .20), (62, .34), .17), ((-66, .79), (60, 1.06, .20), (76, .42), .18), ((-92, .80), (110, 1.06, .20), (96, .52), .18), ((-120, .78), (140, 1.02, .18), (122, .56), .18), ((-150, .74), (175, .90, .16), (152, .58), .17)): L.way([(a, y, .07), (lerp(a, m[0], .5) if abs(a) < 80 else a + 8, lerp(y, m[1], .75), .15), m, (lerp(m[0], b, .6), lerp(m[1], z, .5), .14), (b, z, .07)], [k * .6, k, k * 1.05, k, .03], .42, .045, r.uniform(.95, 1.07), 12)
     K = Clay(); K.add(M.prim(), 0); L.onto(K); v = Vox((-1.45, -.1, -1.5), (1.45, 1.6, 1.45), .028).clay(K); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (1250, 420, 160), relax=1, dirt=.3, tone=L.paint(root=.82), keep=rim(M, .12, .6)); p.ribbons(K, L.strokes(range(6), K, a=.1, b=.9, n=8) + L.strokes((1, 2, 3), K, a=.2, b=.85, n=8, side=-.4), .018, "light", off=.008, seg=8, wide_at=(.15, 1, .8, .1)); p.save()
 
 
 def mullet():
     """Tousled and short in front, long in the neck."""
-    p = Part("style:mullet"); r = np.random.default_rng(15); C = Coat(turned(both([(0, -54), (16, -52), (34, -48), (50, -38), (60, -12), (67, 16), (74, 14), (82, -8), (96, -12), (106, 4), (114, 40), (126, 56), (180, 56)])), TOP(0, .1, 1.0, .06, .15)); L = Locks(); E = []
-    sheaf(L, r, ((-58, .16), (-43, .30), (-26, .40), (-9, .37), (9, .43), (26, .36), (42, .32), (57, .16)), lambda b: (b * .75, .95), .155, .13, .05); n = len(L.L)
+    p = Part("style:mullet"); r = np.random.default_rng(15); C = Coat(turned(both([(0, -54), (16, -52), (34, -48), (50, -38), (60, -12), (67, 16), (74, 14), (82, -8), (96, -12), (106, 4), (114, 40), (126, 56), (180, 56)]), neck=None), TOP(0, .1, 1.0, .06, .15)); L = Locks(); E = []
+    sheaf(L, r, ((-58, .14), (-41, .32), (-25, .36), (-5, .45), (12, .38), (30, .42), (44, .28), (58, .14)), lambda b: (b * .75, .95), .155, .13, .05); n = len(L.L)
     for row, (y, m, ln, up) in enumerate(((.26, 7, .34, .19), (.62, 8, .34, .24))):
         for i in range(m):
             d = 64 + (i + .4 * row) * 232 / (m - 1 + .4); d = d if d < 180 else d - 360; s = 1 if d > 0 else -1; k = r.uniform(.17, .23); e = on(d + s * r.uniform(0, 10), y - ln * r.uniform(.7, 1.0), up * r.uniform(.8, 1.15)); L.add([on(d - s * 3, y + .30, .09), on(d + s * 2, y, .13), e], [k * .8, k, .03], .6, .03, r.uniform(.92, 1.07)); E.append(e)
     for x, z, a, b in ((-.42, .16, -.20, .06), (-.12, .26, -.14, .10), (.20, .24, .10, .12), (.48, .12, .20, .04), (-.30, -.34, -.16, -.14), (.06, -.12, .10, -.04), (.40, -.38, .18, -.12)): q = top(x, z); t = q + A(a, .23, b); L.add([q - A(a * .7, .06, b * .7), q + A(a * .2, .11, b * .2), t], [.20, .16, .03], .75, .04, 1.03); E.append(t)
-    burns(L, .09, -.18, vol=.05); RX, RZ = (lambda y: np.interp(y, (-1.3, -.6, 0), (.80, .88, 1.0))), (lambda y: -np.interp(y, (-1.3, -.6, 0), (.74, .84, 1.06)))
+    burns(L, .09, -.18, vol=.05); RX, RZ = (lambda y: np.interp(y, (-1.3, -.6, 0), (.76, .84, 1.0))), (lambda y: -np.interp(y, (-1.3, -.6, 0), (.74, .84, 1.06)))
     for i in range(9):  # the long hair in the neck: broad locks beside each other, uneven at the end
-        a = math.radians(107 + i * 146 / 8); lo = -1.12 - .14 * (i % 2) - r.uniform(0, .06); at = lambda y, f=1.0: A(RX(y) * math.sin(a) * f, y, RZ(y) * abs(math.cos(a)) ** .8 * f); L.add([at(.25), at(-.15, 1.03), at(-.6, 1.02), at(-.95), at(lo, 1.02 + .03 * (i % 2))], [.16, .20, .20, .15, .03], .42, .05, r.uniform(.92, 1.06), 11)
+        a = math.radians(107 + i * 146 / 8); lo = -1.12 - .16 * (i % 2) - r.uniform(0, .10); at = lambda y, f=1.0: A(RX(y) * math.sin(a) * f, y, RZ(y) * abs(math.cos(a)) ** .8 * f); L.add([at(.25), at(-.15, 1.03), at(-.6, 1.02), at(-.95), at(lo, 1.02 + .03 * (i % 2))], [.16, .20, .20, .15, .03], .42, .05, r.uniform(.92, 1.06), 11)
     K = Clay(); K.add(C.prim(), 0); L.onto(K); v = Vox((-1.65, -1.45, -1.7), (1.65, 1.7, 1.45), .030).clay(K); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (2500, 780, 280), relax=1, dirt=.3, tone=L.paint(dark=.66, seam=.64), keep=most(rim(C, .14, .5), tips(E, .13, .5), lambda P: step(-.95, -1.15, P[:, 1]) * .5))
     p.ribbons(K, L.strokes([i for i in range(len(L.L)) if i < 8 or i % 2], K), .017, "light", off=.008, seg=5, wide_at=(.15, 1, .8, .1)); p.save()
 
