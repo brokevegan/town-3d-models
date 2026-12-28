@@ -1,0 +1,13 @@
+{
+ "name": "faces3-hats-b7",
+ "id": "1798428460",
+ "exit": 0,
+ "seconds": 11,
+ "files": [
+  "design/blender/people/faces3/out/hat-hardhat.npz",
+  "design/blender/people/faces3/out/hat-cowboy.npz",
+  "design/blender/people/faces3/out/hat-turban.npz",
+  "design/blender/people/faces3/out/hat-hijab.npz",
+  "design/blender/people/faces3/out/hat-headwrap.npz"
+ ]
+}
