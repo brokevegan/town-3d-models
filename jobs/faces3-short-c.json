@@ -1,0 +1,11 @@
+{
+ "id": "1798427108",
+ "script": "design/blender/people/faces3/hair_short.py",
+ "args": [
+  "crop",
+  "side",
+  "slick",
+  "curtain",
+  "bangs"
+ ]
+}
