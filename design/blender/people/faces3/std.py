@@ -24,25 +24,30 @@ def skull(off=0.0):
     return Prim(f, (-1.2 - off, -1.3, -1.3 - off), (1.2 + off, 1.2 + off, 1.2 + off))
 
 
-SLOTS = ["hair", "light", "deep", "acc", "hat", "hat2", "white", "gold", "dark", "red"]
+SLOTS = ["hair", "light", "deep", "acc", "hat", "hat2", "white", "gold", "dark", "red", "thin"]  # thin: hair through which the skin is seen
 
 
 class Part:
     """One part of the wardrobe: forms (closed volumes) and ribbons (brush strokes) in three finenesses."""
     def __init__(s, name): s.name = name; s.lv = {q: [] for q in (1, 2, 3)}; s.meta = {}
-    def form(s, vox, slot="hair", tris=(3000, 900, 240), relax=2, dirt=.55, tone=None, uv=None, smooth=0, group=0):
-        """vox: the grid with the sculpted form. Its normals come from the fine form, so few triangles still look round."""
+    def form(s, vox, slot="hair", tris=(3000, 900, 240), relax=2, dirt=.55, tone=None, uv=None, smooth=0, group=0, keep=None):
+        """vox: the grid with the sculpted form. Its normals come from the fine form, so few triangles still look round.
+        slot: a name, or a function of the points that gives names' numbers; tone: light and dark painted on; keep: 0..1, where the net must stay finer (an outline that is seen close by)."""
         if smooth: vox.smooth(smooth)
         m = vox.mesh(); m.relax(relax); N = m.N; cr = np.clip(m.crease(2), -1, 1); hi = m.P
         me = bpy.data.meshes.new("m"); T = np.vstack([m.Q[:, [0, 1, 2]], m.Q[:, [0, 2, 3]], m.T]) if len(m.T) else np.vstack([m.Q[:, [0, 1, 2]], m.Q[:, [0, 2, 3]]])
         me.from_pydata(hi.tolist(), [], T.tolist()); me.update(); o = bpy.data.objects.new("m", me); bpy.context.scene.collection.objects.link(o)
         from mathutils.kdtree import KDTree
+        if keep is not None:
+            g = o.vertex_groups.new(name="k"); w = np.clip(keep(hi), 0, 1)
+            for i in np.nonzero(w > .02)[0]: g.add([int(i)], float(w[i]), "REPLACE")
         kd = KDTree(len(hi))
         for i, p in enumerate(hi): kd.insert(p, i)
-        kd.balance(); print(s.name, slot, "fine:", len(T))
+        kd.balance(); print(s.name, slot if isinstance(slot, str) else "mixed", "fine:", len(T))
         for q, n in zip((1, 2, 3), tris):
             if not n: continue
             md = o.modifiers.new("d", "DECIMATE"); md.ratio = min(1, n / len(T)); md.use_symmetry = False
+            if keep is not None: md.vertex_group = "k"; md.invert_vertex_group = True; md.vertex_group_factor = 1.0
             dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); k = e.to_mesh(); k.calc_loop_triangles()
             P = np.array([v.co[:] for v in k.vertices]); I = np.array([t.vertices[:] for t in k.loop_triangles]); e.to_mesh_clear(); o.modifiers.remove(md)
             idx = np.array([kd.find(p)[1] for p in P]); n_ = N[idx].copy()
@@ -52,7 +57,7 @@ class Part:
             sh = np.clip(1 - dirt * np.clip(cr[idx], 0, 1) + .10 * np.clip(-cr[idx], 0, 1), .25, 1.1)
             if tone is not None: sh = sh * tone(P)
             u = np.stack([np.arctan2(P[:, 0], P[:, 2]) * .9, P[:, 1]], 1) if uv is None else uv(P)
-            s.lv[q].append(dict(P=P, N=n_, I=I, U=u, S=np.full(len(P), SLOTS.index(slot)), A=sh, G=np.full(len(P), group))); print("  level", q, len(I))
+            s.lv[q].append(dict(P=P, N=n_, I=I, U=u, S=slot(P) if callable(slot) else np.full(len(P), SLOTS.index(slot)), A=sh, G=np.full(len(P), group))); print("  level", q, len(I))
         bpy.data.objects.remove(o); return s
     def ribbons(s, C, lines, w, slot="light", off=.006, levels=(1,), seg=7, tone=1.0, wide_at=(.25, .85, 1, .9, .2), group=0):
         """Brush strokes on the form C: flat bands, two triangles a step."""
@@ -84,3 +89,25 @@ def around(C, c0, phi, el): d = A(math.cos(el) * math.sin(phi), math.sin(el), ma
 def cee(p, n, r, a0, a1, up=(0, 1, 0)):
     """The points of a curl drawn as a C on the surface at p."""
     e = np.cross(A(*up), n); e /= np.linalg.norm(e) + 1e-9; f = np.cross(n, e); t = np.radians(np.linspace(a0, a1, 9)); k = np.linspace(1.1, .62, 9); return p + (e * np.cos(t)[:, None] + f * np.sin(t)[:, None]) * (r * k)[:, None]
+
+
+# ---------- tools for hair and hats ----------
+def clumps(L, u=(-.40, .80, .45), dark=.62, light=1.10, seam=.60):
+    """Light and shadow of round tufts, each for itself: L = [(middle, radius)]. Lighter above, darker below, a soft dark line where two of them meet."""
+    c = np.array([q for q, _ in L]); r = np.array([k for _, k in L]); u = A(*u) / np.linalg.norm(u)
+    def f(P):
+        d = np.linalg.norm(P[:, None] - c[None], axis=2) / r[None]; i = np.argsort(d, 1)[:, :2]; j = np.arange(len(P)); a, b = d[j, i[:, 0]], d[j, i[:, 1]]
+        t = ((P - c[i[:, 0]]) @ u) / r[i[:, 0]]; return lerp(dark, light, step(-.75, .75, t)) * lerp(seam, 1, step(.0, .22, b - a))
+    return f
+
+
+def angle(x, z): return np.arctan2(x, z)      # 0 = the nose, half a turn = behind
+def shell(off, line, lo=-1.3, k=.05):
+    """A cap of hair of the thickness off, above the line: line = [(degrees from the nose, height)], the same on both sides."""
+    a, h = np.radians([q[0] for q in line]), [q[1] for q in line]; S = skull(off)
+    return Prim(lambda x, y, z: smax(S(x, y, z), (np.interp(np.abs(angle(x, z)), a, h) - y) * .8, k), (-1.35 - off, lo, -1.4 - off), (1.35 + off, 1.3 + off, 1.35 + off))
+
+
+def onskull(deg, y, off=0.0):
+    """A point on the standard head: degrees from the nose (+ = right in the picture), height, distance."""
+    C = Clay(); C.add(skull(off)); d = math.radians(deg); return C.pull(A(1.2 * math.sin(d), y, 1.2 * math.cos(d)), 0, 20)
