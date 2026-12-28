@@ -8,6 +8,8 @@ def curls():
     p = Part("style:longcurly"); V = Clay(); V.add(ell((0, .20, -.24), (1.42, 1.22, 1.20)))
     for s in (1, -1): V.add(ell((s * .98, -.46, -.28), (.48, .74, .60)), .30)
     V.add(ell((0, -.46, -.72), (1.25, .78, .60)), .30)
+    # from the side the face is free: beside it the hair ends between ear and eye
+    side = Prim(lambda x, y, z: (.40 + .95 * step(.05, .75, y) - z) * .85, (-2.2, -2.2, .1), (2.2, 1.0, 2.2)); V.cut(side, .22)
     # the opening: wide at the cheeks, a soft arch over the forehead
     hole = Prim(lambda x, y, z: np.maximum(np.where(y > -.05, np.sqrt((x / .84) ** 2 + ((y + .05) / .76) ** 2 + 0 * z) - 1, np.abs(x) / (.84 + .10 * np.clip(-.05 - y, 0, 1)) - 1), .02 - z) * .8, (-1.1, -2.2, -.1), (1.1, .9, 2.2)); V.cut(hole, .12)
     face = Prim(lambda x, y, z: np.maximum(np.sqrt((x / (.77 + .15 * step(-.12, -.42, y))) ** 2 + ((y + .20) / np.where(y > -.2, .82, 2.2)) ** 2 + 0 * z) - 1, .02 - z) * .75, (-1.05, -2., -.1), (1., .9, 2.2))
@@ -40,10 +42,10 @@ def curls():
     v = Vox((-2.1, -1.8, -1.85), (2.1, 1.95, 1.35), .05).clay(B); v.cut(skull(-.06), .02); v.cut(hole, .10); v.cut(neck, .10); v.smooth(2); form(v, (0, 0, 400), .40)
     L, last = [], []
     for q in sorted(spots, key=lambda q: -q[2]):
-        if any(np.linalg.norm(q - o) < .45 for o in last) or q[2] < -.2 and r.random() < .25: continue
+        if any(np.linalg.norm(q - o) < .50 for o in last) or q[2] < -.2 and r.random() < .25: continue
         last.append(q); a = C.pull(q, 0); L.append(cee(a, C.normal(a), r.uniform(.10, .18), *((lambda t: (50 + t, 290 + t) if q[0] < 0 else (130 + t, -110 + t))(r.uniform(-70, 70)))))
     near = lambda P: np.abs(v1.sample(v1.d, P)).max() < .05; L = [x for x in L if near(C.pull(x, 0))]  # (none where the opening has been cut)
-    p.ribbons(C, L, .032, "light", off=.009, seg=6); p.ribbons(C, L[::2], .045, "light", off=.03, seg=4, levels=(2,)); p.meta = dict(ears=1); p.save(); print("curls drawn:", len(L))
+    p.ribbons(C, L, .032, "light", off=.009, seg=8); p.ribbons(C, L[::2], .045, "light", off=.03, seg=4, levels=(2,)); p.meta = dict(ears=1); p.save(); print("curls drawn:", len(L))
 
 
 if __name__ == "__main__":
