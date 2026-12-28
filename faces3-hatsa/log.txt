@@ -1,0 +1,35 @@
+hat:postcap hat fine: 38920
+  level 1 560
+  level 2 250
+  level 3 84
+hat:postcap hat2 fine: 29176
+  level 1 220
+  level 2 110
+  level 3 40
+hat:postcap navy fine: 12920
+  level 1 190
+  level 2 84
+  level 3 22
+hat:postcap white fine: 5176
+  level 1 120
+  level 2 60
+  level 3 24
+saved hat:postcap level 1 1102 triangles 567 points
+saved hat:postcap level 2 516 triangles 274 points
+saved hat:postcap level 3 170 triangles 93 points
+postcap 1 s
+hat:baker hat fine: 44892
+  level 1 1220
+  level 2 440
+  level 3 120
+hat:baker hat fine: 28116
+  level 1 240
+  level 2 110
+  level 3 40
+saved hat:baker level 1 1460 triangles 734 points
+saved hat:baker level 2 550 triangles 279 points
+saved hat:baker level 3 160 triangles 84 points
+baker 2 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

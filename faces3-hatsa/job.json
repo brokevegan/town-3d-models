@@ -1,0 +1,10 @@
+{
+ "name": "faces3-hatsa",
+ "id": "1798424310",
+ "exit": 0,
+ "seconds": 12,
+ "files": [
+  "design/blender/people/faces3/out/hat-baker.npz",
+  "design/blender/people/faces3/out/hat-postcap.npz"
+ ]
+}
