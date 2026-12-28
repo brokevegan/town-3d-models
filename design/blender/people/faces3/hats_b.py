@@ -192,9 +192,11 @@ def hijab():
         t = np.linspace(0, TAU, 25); C.add(tube(np.stack([a * np.sin(t), y - d * np.cos(t), z + b * np.cos(t)], 1), r), .09)  # three soft folds, lower in front
     face = Shape2(both([(0, .60), (.36, .52), (.76, .26), (.885, -.14), (.83, -.52), (.62, -.86), (.30, -1.06), (0, -1.125)])); near_, far_ = skull(-.05), skull(-.16); deep_ = lambda x, y, z: np.where(np.asarray(y) < -.35, near_(x, y, z), lerp(near_(x, y, z), far_(x, y, z), step(-.35, .0, np.asarray(y))))
     hole = Prim(lambda x, y, z: smax(smax(np.broadcast_to(face(x, y), np.broadcast_shapes(np.shape(x), np.shape(y), np.shape(z))), -deep_(x, y, z), .02), .05 - z, .03), (-1, -1.2, 0), (1, .7, 1.4))
-    v = Vox((-1.45, -2.25, -1.55), (1.45, 1.4, 1.2), .036).clay(C); v.cut(hole, .035); v.smooth(1)
+    v = Vox((-1.45, -2.25, -1.55), (1.45, 1.4, 1.2), .036).clay(C); v.cut(hole, .035)
+    E = [(x * 1.05, y) for x, y in both([(0, .60), (.36, .52), (.76, .26), (.885, -.14), (.83, -.52), (.62, -.86), (.30, -1.06), (0, -1.125)])]; q = C.on(np.array([x for x, _ in E]), np.array([y for _, y in E]), -.034);
+    v.add(tube(curve([*(q * A(1.05, 1, 1) - A(0, 0, .07)), q[0] * A(1.05, 1, 1) - A(0, 0, .07)], 40), .085), .05); v.smooth(1)  # a band under the rim, one piece with the cloth: no gap at the jaw
     p.form(v, "hat", (1120, 420, 160), relax=2, dirt=.55, tone=lambda P: lerp(.80, 1.05, step(-1.9, .9, P[:, 1])), keep=lambda P: np.exp(-(face(P[:, 0], P[:, 1]) / .07) ** 2) * (P[:, 2] > 0) * .5)
-    E = [(x * 1.05, y) for x, y in both([(0, .60), (.36, .52), (.76, .26), (.885, -.14), (.83, -.52), (.62, -.86), (.30, -1.06), (0, -1.125)])]; q = C.on(np.array([x for x, _ in E]), np.array([y for _, y in E]), -.034); cord(p, [*q, q[0]], .056, "hat", ((4, 30), (3, 16), None), tone=.62)  # the under-scarf: a darker rim
+    cord(p, [*q, q[0]], .056, "hat", ((4, 30), (3, 16), None), tone=.62)  # the under-scarf: a darker rim
     line = lambda L: C.on(np.array([a for a, _ in L], float), np.array([b for _, b in L], float)); p.ribbons(C, [line([(.10, 1.16), (-.42, 1.0), (-.84, .52), (-.98, -.1)]), line([(.22, 1.14), (.66, .92), (.94, .42)]), line([(-.80, -.62), (-.60, -1.04), (-.1, -1.26), (.44, -1.18), (.76, -.90)])], .026, "hat", off=.012, seg=9, tone=.70, wide_at=(.1, 1, .9, .1)); p.meta = dict(edge=300, ears=1); p.save()
 
 
@@ -383,10 +385,12 @@ def hood():
     """A soft hood: open in front from above the forehead to the throat, the hair of its wearer round the face, two cords."""
     p = Part("hat:hood"); S = skull(.24); C = Clay(); C.add(Prim(lambda x, y, z: smax(S(x, y, z), -.95 - y, .2), (-1.4, -1.2, -1.5), (1.4, 1.45, 1.3))); C.add(ell((0, .15, -.62), (1.02, 1.05, .84)), .2); C.add(ell((0, -.80, -.45), (.98, .72, .74)), .2); C.add(ell((0, -1.35, -.14), (.96, .50, .80)), .2); C.add(ell((0, -1.62, -.20), (1.10, .34, .86)), .16)
     Yh, Zh = A(-1.62, -1.50, -1.40, -1.28, -1.12, -.85, -.4, .1, .5, .8, .95, 1.4), A(1.6, 1.4, .72, .42, .24, .10, .02, .10, .34, .58, .68, .74); cut = Prim(lambda x, y, z: np.interp(y, Yh, Zh) - z, (-1.6, -1.5, 0), (1.6, 1.4, 1.6))
-    throat = ell((0, -1.05, .55), (.52, .40, .75)); v = Vox((-1.5, -2.15, -1.7), (1.5, 1.6, 1.3), .036).clay(C); v.cut(cut, .06); v.cut(throat, .06); v.cut(Prim(lambda x, y, z: smax(y + 1.60, z + .25, .1), (-1.5, -2.2, -1.7), (1.5, -1.5, -.2)), .10); v.smooth(2); I_ = skull(.09)
+    throat = ell((0, -1.05, .55), (.52, .40, .75)); v = Vox((-1.5, -2.15, -1.7), (1.5, 1.6, 1.3), .036).clay(C); v.cut(cut, .06); v.cut(throat, .06); v.cut(Prim(lambda x, y, z: smax(y + 1.60, z + .25, .1), (-1.5, -2.2, -1.7), (1.5, -1.5, -.2)), .10); I_ = skull(.09)
+    half = [(.40, .96), (.80, .66), (1.05, .20), (1.10, -.30), (.98, -.78), (.66, -1.14), (.26, -1.40)]; q = lambda s: [A(s * x, y, float(np.interp(y, Yh, Zh)) - .02) for x, y in half]; ring = [A(0, 1.06, .68), *q(1), A(0, -1.47, .80), *q(-1)[::-1], A(0, 1.06, .68)];
+    v.add(tube(curve([w * A(1.05, 1, 1) - A(0, 0, .10) for w in ring], 40), .12), .08); v.smooth(2)  # the hem is one piece with the cloth
     p.form(v, "hat", (820, 330, 130), relax=2, dirt=.45, tone=lambda P: lerp(.82, 1.05, step(-1.6, .9, P[:, 1])) * lerp(.42, 1, np.maximum(step(.0, .10, I_(*P.T)), step(.0, .15, np.interp(P[:, 1], Yh, Zh) - .12 - P[:, 2]))))
-    half = [(.40, .96), (.80, .66), (1.05, .20), (1.10, -.30), (.98, -.78), (.66, -1.14), (.26, -1.40)]; q = lambda s: [A(s * x, y, float(np.interp(y, Yh, Zh)) - .02) for x, y in half]; ring = [A(0, 1.06, .68), *q(1), A(0, -1.47, .80), *q(-1)[::-1], A(0, 1.06, .68)]; cord(p, ring, .085, "hat", ((5, 26), (4, 14), (3, 9)), tone=.88)
-    hairy = shell(.06, [(0, .78), (14, .70), (32, .67), (48, .48), (60, .20), (70, -.15), (78, -.50), (95, -.80), (180, -.8)]); w = Vox((-1.3, -1.0, -.2), (1.3, 1.35, 1.2), .034).clay(Clay().add(hairy, 0)); w.smooth(1); p.form(w, "hair", (240, 110, 40), relax=2, dirt=.2, tone=lambda P: lerp(.80, 1.0, step(-.6, .8, P[:, 1])))
+    cord(p, ring, .085, "hat", ((5, 26), (4, 14), (3, 9)), tone=.88)
+    hairy = shell(.06, [(0, .78), (14, .70), (32, .67), (48, .50), (60, .28), (70, .02), (78, -.22), (95, -.40), (180, -.4)]); w = Vox((-1.3, -1.0, -.2), (1.3, 1.35, 1.2), .034).clay(Clay().add(hairy, 0)); w.smooth(1); p.form(w, "hair", (240, 110, 40), relax=2, dirt=.2, tone=lambda P: lerp(.80, 1.0, step(-.6, .8, P[:, 1])))
     for s in (-1, 1): cord(p, [(s * .15, -1.44, .78), (s * .20, -1.68, .84), (s * .17, -1.95, .80)], .026, "white", ((5, 7), (4, 4), None)); net(p, ball((s * .17, -1.97, .80), (.04, .055, .04)), "white", ((6, 4), None, None), lambda *a: .9)
     p.meta = dict(edge=300, ears=1); p.save()
 
