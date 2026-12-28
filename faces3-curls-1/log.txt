@@ -1,0 +1,52 @@
+style:curly hair fine: 80360
+  level 1 2150
+style:curly hair fine: 45716
+  level 2 720
+  level 3 270
+saved style:curly level 1 2680 triangles 1713 points
+saved style:curly level 2 804 triangles 474 points
+saved style:curly level 3 270 triangles 137 points
+curls drawn 53
+curly 3 s
+coils 232 58
+style:coily hair fine: 111616
+  level 1 2250
+style:coily hair fine: 40904
+  level 2 720
+  level 3 260
+saved style:coily level 1 2718 triangles 1751 points
+saved style:coily level 2 870 triangles 562 points
+saved style:coily level 3 260 triangles 132 points
+coily 7 s
+style:afro hair fine: 74768
+  level 1 2250
+style:afro hair fine: 43540
+  level 2 740
+  level 3 280
+saved style:afro level 1 2620 triangles 1571 points
+saved style:afro level 2 818 triangles 476 points
+saved style:afro level 3 280 triangles 142 points
+afro 9 s
+coils 198
+style:hightop hair fine: 113500
+  level 1 2250
+style:hightop hair fine: 45116
+  level 2 720
+  level 3 270
+saved style:hightop level 1 2646 triangles 1655 points
+saved style:hightop level 2 828 triangles 506 points
+saved style:hightop level 3 270 triangles 137 points
+hightop 12 s
+rolls 68
+style:perm hair fine: 90344
+  level 1 2200
+style:perm hair fine: 49628
+  level 2 740
+  level 3 280
+saved style:perm level 1 2540 triangles 1510 points
+saved style:perm level 2 812 triangles 468 points
+saved style:perm level 3 280 triangles 142 points
+perm 14 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
