@@ -1,0 +1,63 @@
+beard:full hair fine: 27124
+  level 1 1000
+  level 2 340
+  level 3 120
+saved beard:full level 1 1000 triangles 502 points
+saved beard:full level 2 340 triangles 172 points
+saved beard:full level 3 120 triangles 62 points
+full 1 s
+beard:short hair fine: 25264
+  level 1 898
+  level 2 300
+  level 3 110
+saved beard:short level 1 898 triangles 451 points
+saved beard:short level 2 300 triangles 152 points
+saved beard:short level 3 110 triangles 57 points
+short 1 s
+beard:long hair fine: 31644
+  level 1 1100
+  level 2 370
+  level 3 130
+saved beard:long level 1 1100 triangles 552 points
+saved beard:long level 2 370 triangles 187 points
+saved beard:long level 3 130 triangles 67 points
+long 1 s
+beard:wild hair fine: 32008
+  level 1 1100
+  level 2 370
+  level 3 130
+saved beard:wild level 1 1100 triangles 552 points
+saved beard:wild level 2 370 triangles 187 points
+saved beard:wild level 3 130 triangles 67 points
+wild 2 s
+beard:braided acc fine: 864
+  level 1 60
+  level 2 28
+  level 3 12
+beard:braided hair fine: 29472
+  level 1 1300
+  level 2 430
+  level 3 150
+saved beard:braided level 1 1360 triangles 686 points
+saved beard:braided level 2 458 triangles 235 points
+saved beard:braided level 3 162 triangles 87 points
+braided 2 s
+beard:chops hair fine: 17148
+  level 1 760
+  level 2 260
+  level 3 90
+saved beard:chops level 1 760 triangles 384 points
+saved beard:chops level 2 260 triangles 134 points
+saved beard:chops level 3 90 triangles 49 points
+chops 3 s
+beard:chinstrap hair fine: 14052
+  level 1 620
+  level 2 220
+  level 3 90
+saved beard:chinstrap level 1 620 triangles 312 points
+saved beard:chinstrap level 2 220 triangles 112 points
+saved beard:chinstrap level 3 90 triangles 47 points
+chinstrap 4 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
