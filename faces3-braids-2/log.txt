@@ -1,0 +1,92 @@
+style:braid hair fine: 40670
+  level 1 860
+  level 2 299
+  level 3 109
+saved style:braid level 1 1325 triangles 816 points
+saved style:braid level 2 416 triangles 261 points
+saved style:braid level 3 151 triangles 98 points
+braid 2 s
+style:braids hair fine: 40999
+  level 1 858
+  level 2 300
+  level 3 110
+saved style:braids level 1 1806 triangles 1099 points
+saved style:braids level 2 532 triangles 330 points
+saved style:braids level 3 194 triangles 128 points
+braids 3 s
+style:crownbraid hair fine: 36828
+  level 1 820
+  level 2 300
+  level 3 109
+saved style:crownbraid level 1 2106 triangles 1393 points
+saved style:crownbraid level 2 586 triangles 367 points
+saved style:crownbraid level 3 166 triangles 103 points
+crownbraid 5 s
+style:boxbraids hair fine: 37759
+  level 1 759
+  level 2 279
+  level 3 99
+saved style:boxbraids level 1 3669 triangles 2313 points
+saved style:boxbraids level 2 1239 triangles 823 points
+saved style:boxbraids level 3 369 triangles 242 points
+boxbraids 6 s
+style:cornrows thin fine: 33265
+  level 1 459
+  level 2 190
+style:cornrows hair fine: 33265
+  level 3 110
+saved style:cornrows level 1 2617 triangles 1681 points
+saved style:cornrows level 2 811 triangles 593 points
+saved style:cornrows level 3 173 triangles 113 points
+cornrows 7 s
+style:twists hair fine: 37445
+  level 1 559
+  level 2 229
+  level 3 100
+saved style:twists level 1 2367 triangles 1367 points
+saved style:twists level 2 889 triangles 583 points
+saved style:twists level 3 100 triangles 65 points
+twists 8 s
+style:locs hair fine: 38467
+  level 1 739
+  level 2 280
+  level 3 99
+saved style:locs level 1 2347 triangles 1458 points
+saved style:locs level 2 771 triangles 506 points
+saved style:locs level 3 309 triangles 194 points
+locs 10 s
+style:longlocs hair fine: 38503
+  level 1 739
+  level 2 280
+  level 3 100
+saved style:longlocs level 1 2989 triangles 1801 points
+saved style:longlocs level 2 961 triangles 617 points
+saved style:longlocs level 3 328 triangles 216 points
+longlocs 12 s
+style:puffs hair fine: 37094
+  level 1 819
+  level 2 300
+  level 3 110
+style:puffs hair fine: 14264
+  level 1 560
+  level 2 190
+  level 3 63
+style:puffs acc fine: 3156
+  level 1 118
+  level 2 48
+  level 3 18
+style:puffs hair fine: 14382
+  level 1 559
+  level 2 190
+  level 3 63
+style:puffs acc fine: 3128
+  level 1 118
+  level 2 50
+  level 3 18
+saved style:puffs level 1 2852 triangles 1999 points
+saved style:puffs level 2 846 triangles 516 points
+saved style:puffs level 3 272 triangles 161 points
+puffs 18 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
