@@ -1,0 +1,16 @@
+{
+ "name": "faces3-braids-1",
+ "id": "1798431867",
+ "exit": 0,
+ "seconds": 25,
+ "files": [
+  "design/blender/people/faces3/out/style-crownbraid.npz",
+  "design/blender/people/faces3/out/style-braids.npz",
+  "design/blender/people/faces3/out/style-twists.npz",
+  "design/blender/people/faces3/out/style-cornrows.npz",
+  "design/blender/people/faces3/out/style-locs.npz",
+  "design/blender/people/faces3/out/style-boxbraids.npz",
+  "design/blender/people/faces3/out/style-puffs.npz",
+  "design/blender/people/faces3/out/style-longlocs.npz"
+ ]
+}
