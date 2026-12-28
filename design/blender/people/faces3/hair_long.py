@@ -98,10 +98,19 @@ def shades(L, dark=.72, light=1.06, seam=.56, vary=.10, seed=1):
 
 
 def strokes(p, items, w, slot="light", levels=(1,), wide_at=(.15, 1, .9, .1), tone=1.0):
-    """Drawn strokes: items = [(points, directions)], laid exactly where they are asked for (smooth lines, no zigzag over the furrows)."""
-    P, N, I, U = [], [], [], []
+    """Drawn strokes: items = [(points, directions)], laid onto the finished net of each level, so they neither float nor sink."""
+    from mathutils.bvhtree import BVHTree
+    for lv in levels: _strokes(p, items, w, slot, lv, wide_at, tone, BVHTree.FromPolygons(np.vstack([e["P"] for e in p.lv[lv]]).tolist(), np.vstack([e["I"] + a for e, a in zip(p.lv[lv], np.cumsum([0] + [len(e["P"]) for e in p.lv[lv]]))]).tolist()))
+
+
+def _strokes(p, items, w, slot, level, wide_at, tone, net):
+    P, N, I, U = [], [], [], []; levels = (level,)
     for q, n in items:
-        m = len(q); t = np.gradient(q, axis=0); b = np.cross(n, t); b /= np.linalg.norm(b, axis=1, keepdims=True) + 1e-9; h = np.interp(np.linspace(0, 1, m), np.linspace(0, 1, len(wide_at)), wide_at) * w; base = sum(len(x) for x in P)
+        q = np.array(q, float)
+        for j in range(len(q)): # from outside straight onto the net
+            hit = net.ray_cast((q[j] + n[j] * .12).tolist(), (-n[j]).tolist(), .26)[0]; q[j] = q[j] if hit is None else np.array(hit)
+        if len(q) > 4: k = ((q[:-2] + q[2:]) / 2 - q[1:-1]); d = (k * n[1:-1]).sum(1); q[1:-1] += n[1:-1] * np.maximum(d, 0)[:, None] # (no dips between two crests)
+        q = q + n * (.009 if level == 1 else .02); m = len(q); t = np.gradient(q, axis=0); b = np.cross(n, t); b /= np.linalg.norm(b, axis=1, keepdims=True) + 1e-9; h = np.interp(np.linspace(0, 1, m), np.linspace(0, 1, len(wide_at)), wide_at) * w; base = sum(len(x) for x in P)
         z = np.empty((2 * m, 3)); z[0::2] = q - b * h[:, None]; z[1::2] = q + b * h[:, None]; P.append(z); N.append(np.repeat(n, 2, 0)); U.append(np.stack([np.tile([0, .1], m), np.repeat(np.linspace(0, .6, m), 2)], 1))
         for i in range(m - 1): j = base + 2 * i; I += [[j, j + 1, j + 3], [j, j + 3, j + 2]]
     if not P: return
@@ -155,7 +164,7 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
     for i, d in enumerate(ph):
         k = abs(d); w = math.radians((gaps[0] + gaps[1]) / 2) * rn.uniform(.50, .78); s = 1 if d > 0 else -1; z = lerp(.56, -.62, (k - 66) / 114); e = ye + rn.uniform(-.09, .08) * ends
         x0 = part + s * .07; top = B.pull(A(x0, 1.3, z), -.035, 25); mid = base(lerp(d, s * 90, .10) if k < 100 else d, .72); ys = [.34, -.05, *np.linspace(-.42, -e + .16, max(2, int((e - .5) / (.42 if not wave else .16)) + 1))]
-        rows = [base(d + (rn.uniform(-1.5, 1.5) if not wave else 0) * (y < -.3) + math.degrees(wave) * 1.2 * math.sin((y + .10) / .135 + .9) * float(step(.3, -.4, y)), y) for y in ys]; P = [top, mid] + rows
+        rows = [base(d + (rn.uniform(-1.5, 1.5) if not wave else 0) * (y < -.3) + math.degrees(wave) * 2.5 * math.sin((y + .10) / .135 + .9) * float(step(.3, -.4, y)), y) for y in ys]; P = [top, mid] + rows
         if i in edge and not fringe: # the lock at the face runs along the opening, then down beside the cheek
             l = sorted(right if d > 0 else left, key=lambda t: -t[1] if t[0] > 0 else -9 - t[1]); xe = [float(wide(b)) * math.sin(math.radians(a)) * s for a, b in l]; ue = lambda t: (np.interp(t, np.linspace(0, 1, len(l)), xe), np.interp(t, np.linspace(0, 1, len(l)), [b for _, b in l])); P = [B.pull(A(part + s * .06, 1.2, .52), -.03, 25)]
             for t in (.18, .42, .68, .90): x_, y_ = ue(t); g = lerp(.10, w * .86, t); P.append(B.pull(A(x_ + s * g, y_ + g * lerp(.9, .1, t), 1.25 if t < .8 else .7), 0, 30))
@@ -172,7 +181,7 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
             y = (.27, .245, .285, .25, .275, .24, .28)[i] - (.10 if abs(d) > 55 else 0); a, b, e = onskull(d * .45, .93, off * .7), onskull(d * .92, .58, off * .72), onskull(d + 2, y, off * .75); P2 = curve([a, b, e], 9); N2 = np.array([unit(q * A(1, .7, 1)) for q in P2]); r2 = np.interp(np.linspace(0, 1, 9), [0, .45, .82, 1], np.array([.12, .205, .185, .07]) * (.95, 1.08, .92, 1.12, 1.0, 1.06, .95)[i]); C.add(tube(P2, r2, flat=.42, nrm=N2, power=2.6), .02); L.append((P2, r2)); NN.append(N2)
     lo, hi = (-1.42, -ye - .16, -1.62), (1.42, 1.42, 1.36); v = Vox(lo, hi, .029).clay(C); v.smooth(1)
     f = shades(L, seed=seed); isin = lambda P: step(.07, .0, neck(*P.T)) * (P[:, 1] < -.35)
-    def tone(P): i = isin(P); g = lerp(.93, 1.03, step(-ye, -.2, P[:, 1])); return f(P) * g * (1 - i) + .60 * i
+    def tone(P): i = isin(P); g = lerp(.93, 1.03, step(-ye, -.2, P[:, 1])); return lerp(.98, f(P), step(1.04, .55, P[:, 1])) * g * (1 - i) + .60 * i
     rim = lambda P: step(.10, .02, np.abs(face(P[:, 0], P[:, 1]))) * (P[:, 2] > .15) * (P[:, 1] > -.6) * .7
     p.form(v, "hair", tris, tone=tone, keep=rim)
     # brush strokes: thin light ones along the locks, a few dark ones between them, and the parting
@@ -181,10 +190,10 @@ def loose(name, ye, sect, xs, part=0.0, left=DEEP, right=DEEP, off=.115, cut=.0,
     for i, (c, n, r) in enumerate(zip([x[0] for x in L], NN, [x[1] for x in L])):
         for k, a, b, to, need in ((-.30, rn.uniform(.10, .26), rn.uniform(.60, .92), G, 1), (.28, rn.uniform(.24, .5), rn.uniform(.8, .95), G, i % 3 < 2), (.02, .16, .85, G2, i % 2 == 0), (-.02, rn.uniform(.04, .14), rn.uniform(.34, .52), G, i % 2), (.86, .06, rn.uniform(.75, .95), D, i % 2 == 0)):
             if not need: continue
-            q, m, bad = crest(v, c, n, r, fl, k, a, b, 6 if to is not G2 else 4, .008 if to is not G2 else .02)
+            q, m, bad = crest(v, c, n, r, fl, k, a, b, (6 if not wave else 12) if to is not G2 else 4, .008 if to is not G2 else .02)
             if bad < (.022 if to is not D else .05) and free(q): to.append((q, m))
     strokes(p, G, .015); strokes(p, D, .017, "deep", wide_at=(.1, 1, .8, .1)); strokes(p, G2, .032, levels=(2,), wide_at=(.2, 1, .2))
-    if not fringe and parting: q = np.array([B.pull(A(part, 1.2, z), 0, 25) for z in np.linspace(.66, -.45, 7)]); n = B.normal(q); q = q - n * v.sample(v.d, q)[:, None]; strokes(p, [(q + n * .012, n)], .016, "deep", levels=(1, 2), wide_at=(.7, 1, .8, .1))
+    if not fringe and parting: q = np.array([B.pull(A(part, 1.2, z), 0, 25) for z in np.linspace(.54, -.45, 7)]); n = B.normal(q); q = q - n * v.sample(v.d, q)[:, None]; strokes(p, [(q + n * .012, n)], .016, "deep", levels=(1, 2), wide_at=(.7, 1, .8, .1))
     p.meta = dict(ears=1, **(meta or {})); return p, C, B, L
 
 
@@ -228,10 +237,11 @@ def knot(p, c, r, seed=1, sq=.90, wild=0.0, tilt=(0, 0, 0), tris=(340, 130, 52),
     for i in range(n): # each strand runs from low on the ball over it to the middle on top
         a0 = i / n * 2 * math.pi + rn.uniform(-.2, .2); t = np.linspace(0, 1, 9); la = np.radians(lerp(-52, 80, t ** .9)); lo = a0 + t * turns; P = np.stack([np.cos(la) * np.cos(lo), np.sin(la) * sq, np.cos(la) * np.sin(lo)], 1) * r * (.72 + wild * rn.uniform(-.1, .22)); P = c + P @ M.T; w = r * fat * rn.uniform(.8, 1.15) * np.array([.35, .8, 1, 1.05, 1, .95, .85, .7, .45]); C.add(tube(P, w), .02); L.append((P, w))
     if wild:
+        for i in range(9): u = unit((math.cos(i * 2.4), rn.uniform(-.45, .95), math.sin(i * 2.4))); w = r * rn.uniform(.30, .40); q = c + u * r * .78; C.add(ell(q, (w, w, w)), .02); L.append((np.array([q - unit(np.cross(u, (0, 1, .1))) * w * .3, q + unit(np.cross(u, (0, 1, .1))) * w * .3]), np.array([w, w])))
         for i in range(7): # ends that stand out
             a = i / 7 * 2 * math.pi + rn.uniform(-.3, .3); e = rn.uniform(-.35, 1.0); u = unit((math.cos(a), e, math.sin(a))); s = unit(np.cross(u, (0, 1, .2))); P = curve([c + u * r * .7, c + u * r * 1.05 + s * r * .10, c + u * r * rn.uniform(1.30, 1.55) + s * r * .42], 6); w = r * np.array([.28, .25, .18, .12, .07, .02]); C.add(tube(P, w), .03); L.append((P, w))
     m = r * 1.6; v = Vox(c - m, c + m, max(.017, r * .062)).clay(C); v.smooth(1); f = shades(L, dark=.74, light=1.08, seam=.62, vary=.05); p.form(v, "hair", tris, relax=1, dirt=.4, tone=f, inside=-.05)
-    p.ribbons(C, [q[np.linspace(2, 7, 5).astype(int)] + unit((-.4, .8, .3)) * r * .16 for q, _ in L[:n]][::1], r * .05, "light", off=.006, seg=4, wide_at=(.2, 1, .8, .1)); return C
+    U_ = lambda q: (lambda z: z / np.linalg.norm(z, axis=1, keepdims=True))(q - c); T_ = [q[np.linspace(1.6, 7, 6).astype(int)] + unit((-.4, .8, .3)) * r * .12 for q, _ in L[:n]]; strokes(p, [(c + U_(q) * r * 1.05, U_(q)) for q in T_], r * .05, wide_at=(.2, 1, .8, .1)); return C
 
 
 def tail(p, line, w, seed=1, prof=(.40, .85, 1, .92, .72, .10), n=6, tris=(620, 220, 80), spread=1.0):
@@ -241,7 +251,7 @@ def tail(p, line, w, seed=1, prof=(.40, .85, 1, .92, .72, .10), n=6, tris=(620, 
     for i in range(n):
         a = i / n * 2 * math.pi + rn.uniform(-.25, .25); e = rn.uniform(.86, 1.06); tw = a + u * .5; P = c + (s1 * np.cos(tw)[:, None] + s2 * np.sin(tw)[:, None]) * (k * .52 * lerp(1, spread, u))[:, None]; P = P[0] + (P - P[0]) * 1.0; P[-3:] += (P[-1] - P[-4]) * (e - 1) * np.array([.3, .7, 1.0])[:, None] * 2; q = k * rn.uniform(.46, .66); q[-1] = .014; q[-2] = max(q[-2], .05); C.add(tube(P, q), .018); L.append((P, q))
     lo, hi = c.min(0) - w * .8, c.max(0) + w * .8; v = Vox(lo, hi, .026).clay(C); v.smooth(1); f = shades(L, dark=.76, light=1.07, seam=.64, vary=.06); p.form(v, "hair", tris, relax=1, dirt=.35, tone=lambda P: f(P) * lerp(.90, 1.02, step(-1.1, .2, P[:, 1])), inside=-.05)
-    p.ribbons(C, [P[np.linspace(2, 9, 6).astype(int)] + unit((-.5, .4, .3)) * w * .12 for P, _ in L], .017, "light", off=.008, seg=5, wide_at=(.15, 1, .8, .1)); return C
+    j = np.linspace(1, 10, 8).astype(int); out = [(P[j] - c[j]) / (np.linalg.norm(P[j] - c[j], axis=1, keepdims=True) + 1e-6) for P, _ in L]; strokes(p, [(P[j] + m * q[j][:, None], m) for (P, q), m in zip(L, out)], .016, wide_at=(.15, 1, .8, .1)); return C
 
 
 # ---------- the styles ----------
@@ -265,11 +275,11 @@ def bluntbob():
 
 
 def shoulder():
-    p, *_ = loose("shoulder", 1.40, STRAIGHT + [(-1.1, 1.085, .42, 1.23), (-1.5, 1.09, .46, 1.26)], [(-.55, .86), (-.9, .80), (-1.3, .76), (-3, .76)], left=PARTED, right=PARTED, seed=11, tip=.12, gaps=(17, 25), tris=(1350, 460, 160)); p.save()
+    p, *_ = loose("shoulder", 1.40, STRAIGHT + [(-1.1, 1.10, .42, 1.23), (-1.5, 1.13, .46, 1.26)], [(-.55, .86), (-.9, .80), (-1.3, .76), (-3, .76)], left=PARTED, right=PARTED, seed=11, tip=.12, gaps=(17, 25), tris=(1350, 460, 160)); p.save()
 
 
 def wavy():
-    p, *_ = loose("wavy", 1.72, [(.42, 1.11, .34, 1.15), (0, 1.13, .42, 1.18), (-.4, 1.12, .40, 1.18), (-.8, 1.11, .40, 1.20), (-1.2, 1.12, .46, 1.26), (-1.8, 1.10, .54, 1.28)], [(-.55, .86), (-.9, .78), (-1.3, .74), (-3, .74)], left=PARTED, right=PARTED, off=.14, wave=.075, seed=14, tip=.12, gaps=(17, 26), tris=(1650, 540, 190)); p.save()
+    p, *_ = loose("wavy", 1.72, [(.42, 1.11, .34, 1.15), (0, 1.13, .42, 1.18), (-.4, 1.12, .40, 1.18), (-.8, 1.11, .40, 1.20), (-1.2, 1.12, .46, 1.26), (-1.8, 1.10, .54, 1.28)], [(-.55, .86), (-.9, .78), (-1.3, .74), (-3, .74)], left=PARTED, right=PARTED, off=.14, wave=.055, seed=14, tip=.12, gaps=(17, 26), tris=(1650, 540, 190)); p.save()
 
 
 def long():
@@ -290,7 +300,7 @@ def halfup():
         for d, y, m in ((-14, .80, (-.12, 1.15, .05)), (12, .80, (.10, 1.15, .05)), (-38, .62, (-.40, 1.03, .0)), (36, .62, (.38, 1.03, .0)), (-58, .34, (-.80, .72, -.12)), (58, .34, (.80, .72, -.12)), (-68, .10, (-1.02, .44, -.22)), (68, .10, (1.02, .44, -.22))):
             a, b = onskull(d, y, .07), B.pull(A(*m), .0, 25); c = B.pull((b + K * 1.1) / 2 + A(0, .1, -.1), 0, 25); e = B.pull(K * 1.1, 0, 25); P = curve([a, b, c, e], 13); N = np.array([unit(q * A(1, .8, 1)) for q in P]); r = np.interp(np.linspace(0, 1, 13), [0, .3, .7, 1], [.14, .165, .15, .08]); P = P - N * (r * .42 * .55)[:, None]; C.add(tube(P, r, flat=.42, nrm=N), .02); L.append((P, r)); NN.append(N)
     up = [(0, .77), (24, .72), (41, .58), (55, .30), (65, -.06), (67, -.42)]
-    p, *_ = loose("halfup", 1.76, STRAIGHT + [(-1.2, 1.05, .44, 1.23), (-1.8, 1.02, .52, 1.27)], [(-.55, .86), (-.9, .78), (-1.3, .72), (-3, .72)], left=up, right=up, seed=25, tip=.14, off=.105, more=back, parting=False, tris=(1550, 500, 170)); knot(p, (0, 1.25, -.62), .25, sq=.92, seed=6, tilt=(-28, 0, 0), tris=(300, 110, 44)); band(p, (0, 1.075, -.535), .18, .18, .048, rot(-28, 0, 0), (110, 50, 0)); p.save()
+    p, *_ = loose("halfup", 1.76, STRAIGHT + [(-1.2, 1.05, .44, 1.23), (-1.8, 1.02, .52, 1.27)], [(-.55, .86), (-.9, .78), (-1.3, .72), (-3, .72)], left=up, right=up, seed=25, tip=.14, off=.105, more=back, parting=False, tris=(1550, 500, 170)); knot(p, (0, 1.30, -.56), .27, sq=.92, seed=6, tilt=(-28, 0, 0), tris=(300, 110, 44)); band(p, (0, 1.09, -.48), .18, .18, .048, rot(-28, 0, 0), (110, 50, 0)); p.save()
 
 
 SIDE = ((-63, .02, 4, -.20), (62, .02, -3, -.18))
@@ -298,7 +308,7 @@ SIDE = ((-63, .02, 4, -.20), (62, .02, -3, -.18))
 
 def pony():
     line = [(0, .70), (20, .68), (38, .56), (52, .34), (62, .06), (69, -.18), (76, -.10), (85, .10), (104, .10), (114, -.20), (126, -.40), (180, -.48)]
-    p, C = pulled("pony", line, (.0, .42, -1.10), off=.075, seed=5, wisps=SIDE + ((-150, -.42, 4, -.18),)); tail(p, [(.0, .44, -1.04), (.20, .47, -1.27), (.58, .14, -1.36), (.80, -.48, -1.26), (.92, -1.16, -1.28)], .56, seed=5); band(p, (.02, .45, -1.15), .125, .125, .05, rot(80, 0, 0)); p.save()
+    p, C = pulled("pony", line, (.0, .42, -1.10), off=.075, seed=5, wisps=SIDE + ((-150, -.42, 4, -.18),)); tail(p, [(.0, .44, -1.04), (.20, .47, -1.27), (.58, .14, -1.36), (.88, -.48, -1.24), (1.0, -1.16, -1.26)], .58, seed=5); band(p, (.02, .45, -1.15), .125, .125, .05, rot(80, 0, 0)); p.save()
 
 
 def highpony():
