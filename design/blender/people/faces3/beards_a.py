@@ -7,8 +7,8 @@ from std import *
 
 def body(top, low, thick):
     """The even mass of a beard: top = [(degrees from the nose, upper edge)], low = how far below the chin, thick = how far it stands out."""
-    a, h = np.radians([q[0] for q in top]), [q[1] for q in top]; S = skull(thick); C = Clay()
-    C.add(Prim(lambda x, y, z: smax(S(x, y, z), np.maximum(y - np.interp(np.abs(angle(x, z - .10)), a, h), -1.06 - y) * .8, .05), (-1.4, -1.3, -1.2), (1.4, .4, 1.4))); C.add(ell((0, -.98, .36), (.62, .10 + low, .48)), .22); return C
+    a, h = np.radians([q[0] for q in top]), [q[1] for q in top]; S = skull(.012); C = Clay()  # (at its upper edge it lies on the skin like paint, below it stands out)
+    C.add(Prim(lambda x, y, z: smax(S(x, y, z) - thick * step(.10, -.14, y - np.interp(np.abs(angle(x, z - .10)), a, h)), np.maximum(y - .10 - np.interp(np.abs(angle(x, z - .10)), a, h), -1.06 - y) * .8, .03), (-1.4, -1.3, -1.2), (1.4, .4, 1.4))); C.add(ell((0, -.98, .36), (.62, .10 + low, .48)), .22); return C
 
 
 def full():
