@@ -1,0 +1,14 @@
+{
+ "name": "faces3-short-d",
+ "id": "1798427291",
+ "exit": 0,
+ "seconds": 74,
+ "files": [
+  "design/blender/people/faces3/out/style-mullet.npz",
+  "design/blender/people/faces3/out/style-spiky.npz",
+  "design/blender/people/faces3/out/style-buzz.npz",
+  "design/blender/people/faces3/out/style-receding.npz",
+  "design/blender/people/faces3/out/style-pixie.npz",
+  "design/blender/people/faces3/out/style-undercut.npz"
+ ]
+}

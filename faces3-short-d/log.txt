@@ -1,0 +1,57 @@
+style:buzz thin fine: 70492
+  level 1 760
+  level 2 300
+  level 3 120
+saved style:buzz level 1 760 triangles 382 points
+saved style:buzz level 2 300 triangles 152 points
+saved style:buzz level 3 120 triangles 62 points
+buzz 1 s
+style:spiky hair fine: 68588
+  level 1 2500
+  level 2 820
+style:spiky hair fine: 38928
+  level 3 300
+saved style:spiky level 1 2644 triangles 1432 points
+saved style:spiky level 2 820 triangles 412 points
+saved style:spiky level 3 300 triangles 152 points
+spikes 24
+spiky 19 s
+style:undercut thin fine: 60604
+  level 1 520
+  level 2 200
+  level 3 80
+style:undercut hair fine: 35120
+  level 1 1250
+  level 2 420
+  level 3 160
+saved style:undercut level 1 1914 triangles 1051 points
+saved style:undercut level 2 620 triangles 314 points
+saved style:undercut level 3 240 triangles 124 points
+undercut 22 s
+style:mullet hair fine: 75596
+  level 1 2500
+  level 2 780
+  level 3 280
+saved style:mullet level 1 2740 triangles 1540 points
+saved style:mullet level 2 780 triangles 392 points
+saved style:mullet level 3 280 triangles 142 points
+mullet 50 s
+style:receding hair fine: 54252
+  level 1 1500
+  level 2 520
+  level 3 200
+saved style:receding level 1 1610 triangles 884 points
+saved style:receding level 2 520 triangles 262 points
+saved style:receding level 3 200 triangles 102 points
+receding 57 s
+style:pixie hair fine: 70644
+  level 1 1800
+  level 2 580
+  level 3 220
+saved style:pixie level 1 1920 triangles 1046 points
+saved style:pixie level 2 580 triangles 292 points
+saved style:pixie level 3 220 triangles 112 points
+pixie 67 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
