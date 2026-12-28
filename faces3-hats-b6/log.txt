@@ -1,0 +1,67 @@
+saved hat:cap level 1 760 triangles 544 points
+saved hat:cap level 2 236 triangles 185 points
+saved hat:cap level 3 80 triangles 68 points
+cap 0 s
+saved hat:capback level 1 781 triangles 568 points
+saved hat:capback level 2 243 triangles 194 points
+saved hat:capback level 3 80 triangles 68 points
+capback 0 s
+saved hat:flatcap level 1 912 triangles 676 points
+saved hat:flatcap level 2 224 triangles 147 points
+saved hat:flatcap level 3 117 triangles 84 points
+flatcap 0 s
+saved hat:bobble level 1 1228 triangles 867 points
+saved hat:bobble level 2 242 triangles 188 points
+saved hat:bobble level 3 105 triangles 98 points
+bobble 0 s
+saved hat:cowboy level 1 1376 triangles 829 points
+saved hat:cowboy level 2 462 triangles 313 points
+saved hat:cowboy level 3 208 triangles 155 points
+cowboy 0 s
+saved hat:hardhat level 1 1018 triangles 718 points
+saved hat:hardhat level 2 308 triangles 238 points
+saved hat:hardhat level 3 120 triangles 101 points
+hardhat 0 s
+saved hat:toque level 1 854 triangles 532 points
+saved hat:toque level 2 190 triangles 141 points
+saved hat:toque level 3 110 triangles 88 points
+toque 0 s
+saved hat:headwrap level 1 1198 triangles 828 points
+saved hat:headwrap level 2 298 triangles 254 points
+saved hat:headwrap level 3 97 triangles 96 points
+headwrap 0 s
+saved hat:turban level 1 980 triangles 564 points
+saved hat:turban level 2 206 triangles 142 points
+saved hat:turban level 3 77 triangles 60 points
+turban 0 s
+saved hat:party level 1 716 triangles 570 points
+saved hat:party level 2 260 triangles 252 points
+saved hat:party level 3 42 triangles 45 points
+party 0 s
+saved hat:wizard level 1 1396 triangles 891 points
+saved hat:wizard level 2 420 triangles 280 points
+saved hat:wizard level 3 204 triangles 146 points
+wizard 0 s
+hat:hood hat fine: 54896
+  level 1 820
+  level 2 330
+  level 3 130
+hat:hood hair fine: 25932
+  level 1 240
+  level 2 110
+  level 3 40
+saved hat:hood level 1 1478 triangles 830 points
+saved hat:hood level 2 592 triangles 334 points
+saved hat:hood level 3 218 triangles 125 points
+hood 1 s
+hat:hijab hat fine: 64916
+  level 1 1120
+  level 2 420
+  level 3 160
+saved hat:hijab level 1 1406 triangles 772 points
+saved hat:hijab level 2 510 triangles 276 points
+saved hat:hijab level 3 160 triangles 82 points
+hijab 3 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
