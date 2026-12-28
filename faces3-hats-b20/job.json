@@ -1,0 +1,30 @@
+{
+ "name": "faces3-hats-b20",
+ "id": "1798430822",
+ "exit": 0,
+ "seconds": 20,
+ "files": [
+  "design/blender/people/faces3/out/hat-hardhat.npz",
+  "design/blender/people/faces3/out/hat-kufi.npz",
+  "design/blender/people/faces3/out/hat-capback.npz",
+  "design/blender/people/faces3/out/hat-fedora.npz",
+  "design/blender/people/faces3/out/hat-cowboy.npz",
+  "design/blender/people/faces3/out/hat-helmet.npz",
+  "design/blender/people/faces3/out/hat-captain.npz",
+  "design/blender/people/faces3/out/hat-turban.npz",
+  "design/blender/people/faces3/out/hat-sunhat.npz",
+  "design/blender/people/faces3/out/hat-cap.npz",
+  "design/blender/people/faces3/out/hat-hijab.npz",
+  "design/blender/people/faces3/out/hat-bucket.npz",
+  "design/blender/people/faces3/out/hat-beanie.npz",
+  "design/blender/people/faces3/out/hat-party.npz",
+  "design/blender/people/faces3/out/hat-kerchief.npz",
+  "design/blender/people/faces3/out/hat-flatcap.npz",
+  "design/blender/people/faces3/out/hat-bobble.npz",
+  "design/blender/people/faces3/out/hat-beret.npz",
+  "design/blender/people/faces3/out/hat-toque.npz",
+  "design/blender/people/faces3/out/hat-headwrap.npz",
+  "design/blender/people/faces3/out/hat-wizard.npz",
+  "design/blender/people/faces3/out/hat-hood.npz"
+ ]
+}
