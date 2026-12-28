@@ -1,0 +1,11 @@
+{
+ "name": "faces3-braids-22",
+ "id": "1798434689",
+ "exit": 0,
+ "seconds": 17,
+ "files": [
+  "design/blender/people/faces3/out/style-twists.npz",
+  "design/blender/people/faces3/out/style-puffs.npz",
+  "design/blender/people/faces3/out/style-longlocs.npz"
+ ]
+}

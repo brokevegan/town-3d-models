@@ -1,0 +1,51 @@
+style:twists hair fine: 37445
+  level 1 559
+  level 2 229
+  level 3 100
+saved style:twists level 1 2999 triangles 1749 points
+saved style:twists level 2 1219 triangles 803 points
+saved style:twists level 3 394 triangles 247 points
+twists 1 s
+style:longlocs hair fine: 38503
+  level 1 739
+  level 2 280
+  level 3 100
+saved style:longlocs level 1 2805 triangles 1727 points
+saved style:longlocs level 2 1111 triangles 707 points
+saved style:longlocs level 3 370 triangles 242 points
+longlocs 3 s
+style:puffs hair fine: 37094
+  level 1 819
+  level 2 300
+  level 3 110
+style:puffs hair fine: 14356
+  level 1 560
+  level 2 190
+  level 3 64
+style:puffs acc fine: 4872
+  level 1 118
+  level 2 50
+  level 3 18
+style:puffs acc fine: 700
+  level 1 70
+  level 2 36
+  level 3 16
+style:puffs hair fine: 14520
+  level 1 560
+  level 2 190
+  level 3 64
+style:puffs acc fine: 4868
+  level 1 120
+  level 2 50
+  level 3 20
+style:puffs acc fine: 704
+  level 1 70
+  level 2 36
+  level 3 16
+saved style:puffs level 1 2995 triangles 2057 points
+saved style:puffs level 2 920 triangles 552 points
+saved style:puffs level 3 308 triangles 180 points
+puffs 9 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
