@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hats_b.py", line 395, in <module>
+    for a in sys.argv[sys.argv.index("--") + 1:]: globals()[a](); print(a, round(__import__("time").time() - t), "s")
+                                                  ~~~~~~~~~~~~^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hats_b.py", line 212, in bobble
+    net(p, ball((0, 1.56, -.05), .235, None, puff), "white", ((14, 8), (8, 5), (6, 4)), lambda P, u, v, q: lerp(.74, 1.04, step(1.38, 1.72, P[..., 1])) * (1 + .10 * np.cos(5 * u) * np.sin(4 * math.pi * v))); p.meta = dict(edge=-38); p.save()
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/town-3d-models/town-3d-models/design/blender/people/faces3/hats_b.py", line 96, in ball
+    c, r = A(*c), A(*r) * np.ones(3)
+                  ~^^^^
+TypeError: clay.<lambda>() argument after * must be an iterable, not float
+
+Error: script failed, file: 'design/blender/people/faces3/hats_b.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
