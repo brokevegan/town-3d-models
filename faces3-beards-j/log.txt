@@ -1,0 +1,11 @@
+beard:chinstrap hair fine: 16036
+  level 1 620
+  level 2 220
+  level 3 90
+saved beard:chinstrap level 1 620 triangles 312 points
+saved beard:chinstrap level 2 220 triangles 112 points
+saved beard:chinstrap level 3 90 triangles 47 points
+chinstrap 2 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit
