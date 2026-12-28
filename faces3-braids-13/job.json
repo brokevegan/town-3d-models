@@ -1,0 +1,12 @@
+{
+ "name": "faces3-braids-13",
+ "id": "1798433992",
+ "exit": 0,
+ "seconds": 14,
+ "files": [
+  "design/blender/people/faces3/out/style-braids.npz",
+  "design/blender/people/faces3/out/style-twists.npz",
+  "design/blender/people/faces3/out/style-cornrows.npz",
+  "design/blender/people/faces3/out/style-braid.npz"
+ ]
+}
