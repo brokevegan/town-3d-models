@@ -118,7 +118,7 @@ def quiff():
     n = 7
     for i in range(n):  # the wave: seven broad locks beside each other, up from the forehead, over and back down to the crown
         u = i / (n - 1) * 2 - 1; x = u * .60; h = 1.47 - .17 * u * u + .05 * (i % 2) + .03 * u; b = .85 - .22 * u * u
-        L.add([(x * .92, .66 + .02 * (i % 2), b - .10), (x * 1.02 - .03, .92, b + .03), (x * 1.06, h - .17, b + .01), (x * 1.04 + .06, h, b - .24), (x * 1.0 + .10, h - .07, b - .62), (x * .92 + .08, 1.17 - .10 * u * u, b - 1.10), (x * .74 + .04, .92, b - 1.52)], [.11, .18, .20, .20, .19, .17, .04], .80, .035, 1 + .04 * (-1) ** i, 14)
+        L.add([(x * .92, .66 + .02 * (i % 2), b - .10), (x * 1.02 - .03, .92, b + .03), (x * 1.06, h - .17, b + .01), (x * 1.04 + .06, h, b - .24), (x * 1.0 + .10, h - .12, b - .62), (x * .98 + .07, 1.09 - .10 * u * u, b - 1.08), (x * 1.02 + .03, .87 - .10 * u * u, -.62 + .10 * u * u), (x * 1.04, .42 + .07 * (i % 2), -.96 + .16 * u * u)], [.11, .18, .20, .20, .18, .15, .13, .03], .76, .035, 1 + .04 * (-1) ** i, 17)
     B = Clay(); B.add(C.prim(), 0); B.add(ell((.02, 1.02, .22), (.66, .30, .62)), .14); S = Locks(); burns(S); skirt(S, C, r, [s * d for d in (100, 126, 152) for s in (1, -1)] + [180], .70, .05, .18, lift=.02); nape(S, C, r); [L.L.append((q[0], q[1], .22, .05, q[4])) for q in S.L]; L.onto(B)
     v = Vox((-1.4, -.9, -1.45), (1.4, 1.75, 1.35), .028).clay(B); v.cut(skull(-.05), .015); v.smooth(1); g = L.paint(dark=.68, seam=.62, root=.80)
     p.form(v, "hair", (1900, 600, 220), relax=1, dirt=.3, tone=g, keep=most(rim(C, .14, .6), tips([(q[0][3]) for q in L.L[:7]], .3, .35)))
@@ -233,7 +233,7 @@ def mullet():
         for i in range(m):
             d = 64 + (i + .4 * row) * 232 / (m - 1 + .4); d = d if d < 180 else d - 360; s = 1 if d > 0 else -1; k = r.uniform(.17, .23); e = on(d + s * r.uniform(0, 10), y - ln * r.uniform(.7, 1.0), up * r.uniform(.8, 1.15)); L.add([on(d - s * 3, y + .30, .09), on(d + s * 2, y, .13), e], [k * .8, k, .03], .6, .03, r.uniform(.92, 1.07)); E.append(e)
     for x, z, a, b in ((-.42, .16, -.20, .06), (-.12, .26, -.14, .10), (.20, .24, .10, .12), (.48, .12, .20, .04), (-.30, -.34, -.16, -.14), (.06, -.12, .10, -.04), (.40, -.38, .18, -.12)): q = top(x, z); t = q + A(a, .23, b); L.add([q - A(a * .7, .06, b * .7), q + A(a * .2, .11, b * .2), t], [.20, .16, .03], .75, .04, 1.03); E.append(t)
-    burns(L, .09, -.18, vol=.05); RX, RZ = (lambda y: np.interp(y, (-1.3, -.6, 0), (.76, .84, 1.0))), (lambda y: -np.interp(y, (-1.3, -.6, 0), (.74, .84, 1.06)))
+    burns(L, .09, -.18, vol=.05); RX, RZ = (lambda y: np.interp(y, (-1.3, -.6, 0), (.72, .77, .97))), (lambda y: -np.interp(y, (-1.3, -.6, 0), (.74, .84, 1.06)))
     for i in range(9):  # the long hair in the neck: broad locks beside each other, uneven at the end
         a = math.radians(107 + i * 146 / 8); lo = -1.12 - .16 * (i % 2) - r.uniform(0, .10); at = lambda y, f=1.0: A(RX(y) * math.sin(a) * f, y, RZ(y) * abs(math.cos(a)) ** .8 * f); L.add([at(.25), at(-.15, 1.03), at(-.6, 1.02), at(-.95), at(lo, 1.02 + .03 * (i % 2))], [.16, .20, .20, .15, .03], .42, .05, r.uniform(.92, 1.06), 11)
     K = Clay(); K.add(C.prim(), 0); L.onto(K); v = Vox((-1.65, -1.45, -1.7), (1.65, 1.7, 1.45), .030).clay(K); v.cut(skull(-.05), .015); v.smooth(1); p.form(v, "hair", (2500, 780, 280), relax=1, dirt=.3, tone=L.paint(dark=.66, seam=.64), keep=most(rim(C, .14, .5), tips(E, .13, .5), lambda P: step(-.95, -1.15, P[:, 1]) * .5))
