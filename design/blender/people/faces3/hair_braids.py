@@ -133,9 +133,9 @@ def boxbraids():
     """Single braids from partings all round the head, down to the chest and the back, a bead at every end."""
     p, C = pulled("boxbraids", LINE, (0, 1.13, -.06), off=.085, seed=41, n=20, groove=.030, tris=(620, 260, 100))
     for s in (1, -1):
-        for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, step_=1.45, tip="bead", far=(0, 2.0, 0, 1.7)[i])
-        for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, step_=1.5, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94, mid=(3, 4))
-        for a, X, Z, ye in ((98, 1.10, -.08, -1.16), (102, 1.11, -.42, -1.14)): q, m = onskull(a, .26, .06), onskull(a, -.16, .11); rope(p, [q * A(s, 1, 1), m * A(s, 1, 1), (s * 1.09, -.62, lerp(m[2], Z, .6)), (s * X, ye, Z)], .165, step_=1.5, tip="bead", mid=(3, 3))
+        for i, (a, X, Z, ye) in enumerate(((55, .66, .60, -1.62), (67, .82, .54, -1.80), (79, .97, .42, -1.68), (92, 1.07, .24, -1.74))): rope(p, fall(a, X, Z, ye, .40 if a < 60 else .30, s=s), .165, step_=1.62, tip="bead", far=(0, 2.0, 0, 1.7)[i])
+        for i, (a, X, Z, ye) in enumerate(((106, 1.04, -1.00, -1.80), (120, .92, -1.10, -1.90), (134, .75, -1.17, -1.82), (147, .56, -1.21, -1.94), (160, .36, -1.23, -1.84), (173, .14, -1.24, -1.92))): rope(p, fall(a, X, Z, ye + .02 * s, .24, s=s), .165, step_=1.7, tip="bead", far=(1.9, 0, 2.2, 0, 2.2, 0)[i], shade=.94, mid=(3, 4))
+        for a, X, Z, ye in ((98, 1.10, -.08, -1.16), (102, 1.11, -.42, -1.14)): q, m = onskull(a, .26, .06), onskull(a, -.16, .11); rope(p, [q * A(s, 1, 1), m * A(s, 1, 1), (s * 1.09, -.62, lerp(m[2], Z, .6)), (s * X, ye, Z)], .165, step_=1.7, tip="bead", mid=(3, 3))
     sheet(p, 78, 282, [(.30, .98, .98), (-.40, .98, 1.02), (-1.05, .96, 1.04), (-1.50, .90, 1.10)]); p.meta = dict(ears=1, hang=[-.70, -1.30]); p.save()
 
 
