@@ -1,0 +1,35 @@
+style:braid hair fine: 40670
+  level 1 860
+  level 2 299
+  level 3 109
+saved style:braid level 1 1229 triangles 760 points
+saved style:braid level 2 424 triangles 265 points
+saved style:braid level 3 151 triangles 98 points
+braid 3 s
+style:braids hair fine: 40999
+  level 1 858
+  level 2 300
+  level 3 110
+saved style:braids level 1 1662 triangles 1015 points
+saved style:braids level 2 580 triangles 354 points
+saved style:braids level 3 194 triangles 128 points
+braids 5 s
+style:boxbraids hair fine: 37759
+  level 1 620
+  level 2 259
+  level 3 99
+saved style:boxbraids level 1 3442 triangles 2231 points
+saved style:boxbraids level 2 1351 triangles 899 points
+saved style:boxbraids level 3 369 triangles 242 points
+boxbraids 8 s
+style:longlocs hair fine: 38503
+  level 1 739
+  level 2 280
+  level 3 100
+saved style:longlocs level 1 2805 triangles 1727 points
+saved style:longlocs level 2 1111 triangles 707 points
+saved style:longlocs level 3 370 triangles 242 points
+longlocs 11 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

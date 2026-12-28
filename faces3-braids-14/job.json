@@ -1,0 +1,12 @@
+{
+ "name": "faces3-braids-14",
+ "id": "1798434125",
+ "exit": 0,
+ "seconds": 27,
+ "files": [
+  "design/blender/people/faces3/out/style-braids.npz",
+  "design/blender/people/faces3/out/style-boxbraids.npz",
+  "design/blender/people/faces3/out/style-longlocs.npz",
+  "design/blender/people/faces3/out/style-braid.npz"
+ ]
+}
