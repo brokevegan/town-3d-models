@@ -1,0 +1,74 @@
+style:bob hair fine: 56686
+  level 1 1250
+  level 2 440
+  level 3 149
+saved style:bob level 1 1466 triangles 931 points
+saved style:bob level 2 456 triangles 271 points
+saved style:bob level 3 149 triangles 89 points
+bob 5 s
+style:bluntbob hair fine: 60557
+  level 1 1399
+  level 2 460
+  level 3 159
+saved style:bluntbob level 1 1831 triangles 1246 points
+saved style:bluntbob level 2 492 triangles 300 points
+saved style:bluntbob level 3 159 triangles 94 points
+bluntbob 10 s
+style:shoulder hair fine: 64979
+  level 1 1349
+  level 2 459
+  level 3 160
+saved style:shoulder level 1 1547 triangles 961 points
+saved style:shoulder level 2 475 triangles 281 points
+saved style:shoulder level 3 160 triangles 93 points
+shoulder 15 s
+style:wavy hair fine: 79724
+  level 1 1650
+  level 2 539
+  level 3 189
+saved style:wavy level 1 2248 triangles 1518 points
+saved style:wavy level 2 571 triangles 339 points
+saved style:wavy level 3 189 triangles 106 points
+wavy 25 s
+style:long hair fine: 81141
+  level 1 1498
+  level 2 500
+  level 3 170
+saved style:long level 1 1750 triangles 1099 points
+saved style:long level 2 516 triangles 300 points
+saved style:long level 3 170 triangles 98 points
+long 34 s
+style:longbangs hair fine: 84875
+  level 1 1650
+  level 2 529
+  level 3 180
+saved style:longbangs level 1 2118 triangles 1416 points
+saved style:longbangs level 2 553 triangles 326 points
+saved style:longbangs level 3 180 triangles 104 points
+longbangs 42 s
+style:sweptlong hair fine: 80923
+  level 1 1499
+  level 2 500
+  level 3 170
+saved style:sweptlong level 1 1733 triangles 1083 points
+saved style:sweptlong level 2 516 triangles 303 points
+saved style:sweptlong level 3 170 triangles 99 points
+sweptlong 50 s
+style:halfup hair fine: 72150
+  level 1 1549
+  level 2 500
+  level 3 169
+style:halfup hair fine: 7012
+  level 1 300
+  level 2 110
+  level 3 44
+style:halfup acc fine: 2232
+  level 1 110
+  level 2 50
+saved style:halfup level 1 2387 triangles 1538 points
+saved style:halfup level 2 708 triangles 426 points
+saved style:halfup level 3 213 triangles 124 points
+halfup 59 s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

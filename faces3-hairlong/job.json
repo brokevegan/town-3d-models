@@ -1,0 +1,16 @@
+{
+ "name": "faces3-hairlong",
+ "id": "1798431940",
+ "exit": 0,
+ "seconds": 73,
+ "files": [
+  "design/blender/people/faces3/out/style-bluntbob.npz",
+  "design/blender/people/faces3/out/style-halfup.npz",
+  "design/blender/people/faces3/out/style-long.npz",
+  "design/blender/people/faces3/out/style-wavy.npz",
+  "design/blender/people/faces3/out/style-sweptlong.npz",
+  "design/blender/people/faces3/out/style-bob.npz",
+  "design/blender/people/faces3/out/style-longbangs.npz",
+  "design/blender/people/faces3/out/style-shoulder.npz"
+ ]
+}
